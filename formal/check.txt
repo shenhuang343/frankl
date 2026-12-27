@@ -275,10 +275,110 @@ Frankl.tail_budget {j k b A B g : ℝ} (hj : 0 < j) (budget : j * (A + B + g) �
 Frankl.LocalSep.even_generators.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X : Finset α} {i : α}
   (sep : Frankl.LocalSep A) (h : Frankl.Closed A) (atom : {i} ∈ A) (uniq : ∀ (j : α), {j} ∈ A → j = i) (row : X ∈ A)
   (ne : X.Nonempty) (other : X ≠ {i}) : Even (Frankl.gens A X).card
+'Frankl.incoming_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.paired_summary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Fits.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.raise_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.root_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.holes_empty_of_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.restore_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.oneStep_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.gap_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.oneStep_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PayLine.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Pays.arrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Pays.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.mem_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.level_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.two_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.omitted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.IsIdeal.exit_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Frankl.PayLine (k t m S : ℕ) (R : ℕ → ℝ) (w D c : ℝ) : Prop
+number of parameters: 8
+fields:
+  Frankl.PayLine.base : 0 ≤ D + ↑S * c
+  Frankl.PayLine.first : ∀ (j : ℕ), 0 < j → j ≤ t → j ≤ S → j * 2 + m ≤ k → c ≤ R j - 2 * w
+  Frankl.PayLine.other : ∀ (j h : ℕ),
+      0 < j →
+        2 ≤ h →
+          j ≤ t →
+            j * 2 ^ h + m ≤ k →
+              j + Frankl.forced j h t ≤ S →
+                0 ≤ D + ↑(Frankl.forced j h t) * c + (↑S - ↑(Frankl.forced j h t)) * (R j - 2 * ↑h * w)
+constructor:
+  Frankl.PayLine.mk {k t m S : ℕ} {R : ℕ → ℝ} {w D c : ℝ} (base : 0 ≤ D + ↑S * c)
+    (first : ∀ (j : ℕ), 0 < j → j ≤ t → j ≤ S → j * 2 + m ≤ k → c ≤ R j - 2 * w)
+    (other :
+      ∀ (j h : ℕ),
+        0 < j →
+          2 ≤ h →
+            j ≤ t →
+              j * 2 ^ h + m ≤ k →
+                j + Frankl.forced j h t ≤ S →
+                  0 ≤ D + ↑(Frankl.forced j h t) * c + (↑S - ↑(Frankl.forced j h t)) * (R j - 2 * ↑h * w)) :
+    Frankl.PayLine k t m S R w D c
+def Frankl.Pays : ℕ → (ℕ → ℝ) → ℝ → Prop :=
+fun k R w =>
+  (∀ (t : ℕ), 0 < t → t ≤ k → ∃ c, Frankl.PayLine k t 0 (k - t) R w (↑t * R t) c) ∧
+    ∀ (m : ℕ), 0 < m → 2 * m ≤ k → ∃ c, Frankl.PayLine k m m (k - 2 * m) R w 0 c
+structure Frankl.ExitRule (M : ℕ) (p : ℕ → ℕ → ℕ → ℝ) : Prop
+number of parameters: 2
+fields:
+  Frankl.ExitRule.base : ∀ m ≤ M, ∀ k ≤ 1, p m 0 k + ↑k * ↑m ≤ 0
+  Frankl.ExitRule.zero : ∀ (d a b : ℕ), b ≤ a → a ≤ 2 ^ d → p 0 (d + 1) (a + b) ≤ ↑a - ↑b + p 0 d a + p 0 d b
+  Frankl.ExitRule.step : ∀ m < M,
+      ∀ (d a b : ℕ),
+        b ≤ a → a ≤ 2 ^ d → p (m + 1) (d + 1) (a + b) ≤ ↑a - ↑b + p (m + 1) d b + max (p (m + 1) d a) (p m d a - ↑b)
+constructor:
+  Frankl.ExitRule.mk {M : ℕ} {p : ℕ → ℕ → ℕ → ℝ} (base : ∀ m ≤ M, ∀ k ≤ 1, p m 0 k + ↑k * ↑m ≤ 0)
+    (zero : ∀ (d a b : ℕ), b ≤ a → a ≤ 2 ^ d → p 0 (d + 1) (a + b) ≤ ↑a - ↑b + p 0 d a + p 0 d b)
+    (step :
+      ∀ m < M,
+        ∀ (d a b : ℕ),
+          b ≤ a →
+            a ≤ 2 ^ d → p (m + 1) (d + 1) (a + b) ≤ ↑a - ↑b + p (m + 1) d b + max (p (m + 1) d a) (p m d a - ↑b)) :
+    Frankl.ExitRule M p
+def Frankl.forced : ℕ → ℕ → ℕ → ℕ :=
+fun j h t => (h + 1 - t / j) * j
+def Frankl.oneStep.{u_1} : {α : Type u_1} → [DecidableEq α] → Frankl.CubeFamily α → Finset α → α → Finset (Finset α) :=
+fun {α} [DecidableEq α] A Z i => {X ∈ Frankl.arrows A Z i | (Frankl.extra i X Z).card = 1}
+def Frankl.omittedAt.{u_1} : {α : Type u_1} → [DecidableEq α] → Frankl.CubeFamily α → ℕ → α → Finset (Finset α) :=
+fun {α} [DecidableEq α] A r q => {X ∈ A | (Frankl.gens A X).card ≤ r ∧ q ∈ X}.biUnion fun X => Frankl.holes A X q
+Frankl.incoming_partition.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {Z : Finset α} {i : α}
+  (h : Frankl.Closed A) (hz : Z ∈ A) (hi : i ∈ Z) :
+  ∑ X ∈ Frankl.arrows A Z i, (Frankl.gens A X).card + 2 * (Frankl.holes A Z i).card = (Frankl.gens A Z).card
+Frankl.oneStep_bound.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X Z : Finset α} {i : α}
+  (h : Frankl.Closed A) (hz : Z ∈ A) (a : X ∈ Frankl.arrows A Z i) :
+  ((Frankl.extra i X Z).card + 1 - (Frankl.holes A (Frankl.rootRow A Z i) i).card / (Frankl.gens A X).card) *
+      (Frankl.gens A X).card ≤
+    ∑ Y ∈ Frankl.oneStep A Z i, (Frankl.gens A Y).card
+Frankl.Pays.arrows.{u_1} {w : ℝ} {R : ℕ → ℝ} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {Z : Finset α}
+  {i : α} (p : Frankl.Pays (Frankl.gens A Z).card R w) (h : Frankl.Closed A) (hz : Z ∈ A) (hi : i ∈ Z) :
+  ∑ X ∈ Frankl.arrows A Z i, ↑(Frankl.gens A X).card * (2 * ↑(Frankl.extra i X Z).card * w) ≤
+    ∑ X ∈ Frankl.arrows A Z i, ↑(Frankl.gens A X).card * R (Frankl.gens A X).card
+Frankl.Pays.paired.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {Z : Finset α} {i : α}
+  (h : Frankl.Closed A) (hz : Z ∈ A) (hi : i ∈ Z) {g R : ℕ → ℝ} {w b : ℝ}
+  (p : Frankl.Pays (Frankl.gens A Z).card (Frankl.corrected (Frankl.gens A Z).card R g b) w) :
+  ∑ X ∈ Frankl.arrows A Z i, ↑(Frankl.gens A X).card * (2 * ↑(Frankl.extra i X Z).card * w) +
+          ∑ X ∈ Frankl.arrows A Z i, ↑(Frankl.gens A X).card * g (Frankl.gens A X).card +
+        ↑(Frankl.gens A Z).card * g (Frankl.gens A Z).card +
+      2 * ↑(Frankl.holes A Z i).card * (b / ↑(Frankl.gens A Z).card - g (Frankl.gens A Z).card) ≤
+    ∑ X ∈ Frankl.arrows A Z i, ↑(Frankl.gens A X).card * R (Frankl.gens A X).card + b
+Frankl.omitted_bound.{u_1} {α : Type u_1} [DecidableEq α] {A L : Frankl.CubeFamily α} {I : Finset α} {q : α} {r : ℕ}
+  (h : Frankl.Closed A) (box : ∀ X ∈ A, X ⊆ I) (l : Frankl.IsIdeal I L) (force : ∀ y ∈ Frankl.omittedAt A r q, y ∉ L) :
+  2 * (Frankl.omittedAt A r q).card * 2 ^ I.card + (Frankl.level A r).card * Finset.card L ≤
+    (Frankl.level A r).card * 2 ^ I.card
+Frankl.IsIdeal.exit_rule.{u_1} {α : Type u_1} [DecidableEq α] {s : Finset α} {A : Frankl.CubeFamily α} {M : ℕ}
+  {p : ℕ → ℕ → ℕ → ℝ} (h : Frankl.IsIdeal s A) (valid : Frankl.ExitRule M p) (m : ℕ) (hm : m ≤ M) :
+  p m s.card (Finset.card A) + ↑(Frankl.shortfall m s A) ≤ ↑(Frankl.boundary s A)
 replaying Frankl
 replaying Frankl.Loss
 replaying Frankl.Finite
 replaying Frankl.Cut
+replaying Frankl.Facets
+replaying Frankl.Harris
 replaying Frankl.Transfer
 replaying Frankl.Prefix
 replaying Frankl.Delayed
@@ -286,11 +386,14 @@ replaying Frankl.Arrows
 replaying Frankl.Profile
 replaying Frankl.Reserve
 replaying Frankl.Credit
+replaying Frankl.Grouping
 replaying Frankl.Shortfall
 replaying Frankl.Information
 replaying Frankl.Fibre
 replaying Frankl.Support
+replaying Frankl.Pairing
 replaying Frankl.Allocation
+replaying Frankl.ExitRule
 replaying Frankl.Geometry
 replaying Frankl.Flexible
 replaying Frankl.Faces

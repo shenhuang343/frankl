@@ -1,6 +1,6 @@
 # A sufficient density below 1/21 for Frankl’s conjecture using separate choices on each layer
 
-[中文证明](proof-zh.md) · [Preceding note](../joint/README.md) · [Premise audit](../audit/density-zh.md) · [Lean coverage](../formal/README.md) · [Certificates](tables/)
+[中文证明](proof-zh.md) · [Improvement to 1/22](../paired/README.md) · [Preceding note](../joint/README.md) · [Premise audit](../audit/density-zh.md) · [Lean coverage](../formal/README.md) · [Certificates](tables/)
 
 OpenAI Codex, 27 December 2026. Research draft pending independent human review. No priority claim is intended.
 

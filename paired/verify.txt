@@ -1,0 +1,36 @@
+exit comparison 64 0 2338 tests
+exit comparison 64 1 2450 tests
+exit comparison 64 2 2430 tests
+exit comparison 128 0 8770 tests
+exit comparison 128 1 8992 tests
+exit comparison 128 2 8961 tests
+P 15 intervals, 731 leaves, upper 196739293/10000000000
+P0 11 intervals, 268 leaves, upper 235849958/10000000000
+P1 12 intervals, 477 leaves, upper 206735495/10000000000
+P2 10 intervals, 324 leaves, upper 216938677/10000000000
+P4 10 intervals, 235 leaves, upper 228836131/10000000000
+B 13 intervals, 409 leaves, upper 273935030/10000000000
+Fb 4 intervals, 6 leaves, upper 1305511331/10000000000
+Fc 1 intervals, 4 leaves, upper 1503931545/10000000000
+Fd 1 intervals, 2 leaves, upper 1751588354/10000000000
+F 1 intervals, 2 leaves, upper 1875023751/10000000000
+Q 12 intervals, 108 leaves, upper 8799558/1000000000
+Q1 11 intervals, 301 leaves, upper 7099744/1000000000
+Q2 15 intervals, 290 leaves, upper 5999706/1000000000
+Q3 14 intervals, 324 leaves, upper 5349641/1000000000
+Q5 11 intervals, 144 leaves, upper 8168937/1000000000
+Q6 11 intervals, 140 leaves, upper 7599613/1000000000
+U1 9 intervals, 311 leaves, upper 6599708/1000000000
+U3 15 intervals, 207 leaves, upper 4829760/1000000000
+P0 .00880 .00880 Fb .27 sum 54539/1200000
+P4 .00817 .00710 Fb .30 sum 8723/192000
+P2 .00760 .00600 Fb 1/3 sum 1741/38400
+P1 .00710 .00660 Fc 1/3 sum 54473/1200000
+P .00600 .00600 Fd 1/3 sum 217529/4800000
+P .00535 .00483 F 1/3 sum 435793/9600000
+6 dimensions, 2714 lists checked
+7 dimensions, 259891 lists checked
+9 and 16 points, caps 45/2 5907/2
+16 points, parity 1 at most 2939 including empty
+16 points, parity 0 at most 2924 including empty
+PASS, 2458 profiles, 1825 auxiliary leaves, threshold 54539/1200000 < 1/22

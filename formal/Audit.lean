@@ -147,3 +147,35 @@ import Frankl
 #check Frankl.residual_identity
 #check Frankl.tail_budget
 #check Frankl.LocalSep.even_generators
+#print axioms Frankl.incoming_partition
+#print axioms Frankl.paired_summary
+#print axioms Frankl.Fits.paired
+#print axioms Frankl.raise_rate
+#print axioms Frankl.root_capacity
+#print axioms Frankl.holes_empty_of_direct
+#print axioms Frankl.restore_one
+#print axioms Frankl.oneStep_size
+#print axioms Frankl.gap_capacity
+#print axioms Frankl.oneStep_bound
+#print axioms Frankl.root_bound
+#print axioms Frankl.endpoint
+#print axioms Frankl.PayLine.sum
+#print axioms Frankl.Pays.arrows
+#print axioms Frankl.Pays.paired
+#print axioms Frankl.mem_level
+#print axioms Frankl.level_ideal
+#print axioms Frankl.two_points
+#print axioms Frankl.omitted_bound
+#print axioms Frankl.IsIdeal.exit_rule
+#print Frankl.PayLine
+#print Frankl.Pays
+#print Frankl.ExitRule
+#print Frankl.forced
+#print Frankl.oneStep
+#print Frankl.omittedAt
+#check Frankl.incoming_partition
+#check Frankl.oneStep_bound
+#check Frankl.Pays.arrows
+#check Frankl.Pays.paired
+#check Frankl.omitted_bound
+#check Frankl.IsIdeal.exit_rule

@@ -3,7 +3,7 @@ two-cutoff inequality in exact integer arithmetic."""
 from math import lcm
 
 
-def test_dimension(d,strict_first=False):
+def test_dimension(d,strict_first=False,equal_first=False):
     n = 2**d
     top = (n-1)//3
     s = lcm(*range(1,n+1))
@@ -46,7 +46,13 @@ def test_dimension(d,strict_first=False):
                 start += j
             # Sign sum is congruent to d times the number of rows mod 2.
             val = 2*((raw-parity*scale)//(2*scale))+parity
-            if d==6:
+            if equal_first:
+                # Equal coefficients on every sign except the first.
+                units = sizes.count(1)
+                ordinary = (t==1 or units>=3 or (units==2 and not any(j%2 for j in sizes[2:])))
+                if 2*val+t<=0 and (not ordinary or val+t<=d-9):
+                    break
+            elif d==6:
                 # If the three-row score is zero, two columns agree by
                 # intersection, as proved in the note.
                 # For an ideal of the first section with distinct global

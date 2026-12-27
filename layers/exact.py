@@ -185,7 +185,7 @@ def replay(name,a,goal,where=HERE/'sections',bottom=F(0),end=F(1,3),bonus=None,n
     return n
 
 
-def small(d,strict_first=False):
+def small(d,strict_first=False,equal_first=False):
     n = 2**d
     p = [d*i-2*digits(i) for i in range(n+1)]
     l = lcm(*range(1,n+1))
@@ -212,7 +212,11 @@ def small(d,strict_first=False):
             seq = part+(1,)
             rows = len(seq)
             # Least sign sum of the required parity strictly above the cap.
-            if d==6:
+            if equal_first:
+                goal = -F(rows,2)
+                if rows==1 or seq.count(1)>=3 or (seq.count(1)==2 and sum(i%2 for i in seq)==2):
+                    goal = min(goal,F(-rows-(3 if d==6 else 2)))
+            elif d==6:
                 goal = F(-4*rows-(2 if rows!=3 else 0),3)
                 if strict_first:
                     units = seq.count(1)

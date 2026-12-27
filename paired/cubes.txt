@@ -1,0 +1,6 @@
+Families per dimension {2: 1, 3: 7, 4: 110, 5: 9062}
+marked False exit grid 0 profiles 423 distinct truncations 423 distinct scores 188
+marked True exit grid 0 profiles 618 distinct truncations 615 distinct scores 587
+marked True exit grid 64 profiles 1112 distinct truncations 1110 distinct scores 587
+marked True exit grid 128 profiles 305 distinct truncations 305 distinct scores 587
+PASS, 97031195 cases before grouping

@@ -10,3 +10,6 @@ public import Frankl.Credit
 public import Frankl.Prefix
 public import Frankl.Flexible
 public import Frankl.Atoms
+public import Frankl.Grouping
+public import Frankl.Harris
+public import Frankl.ExitRule

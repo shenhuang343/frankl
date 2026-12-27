@@ -30,6 +30,11 @@ The [recorded output](check.txt) gives the theorem types, axiom reports and kern
 | [Prefix](Frankl/Prefix.lean) | Sizes of lifted events, inclusion for nonconsecutive prefixes and the characterization of an omitted coordinate in an ideal |
 | [Flexible](Frankl/Flexible.lean) | The general layer split, arbitrary groups of incoming classes for both local tests, a marked direction, and the uniform tail comparison from [the 1/21 estimate](../flexible/README.md) |
 | [Atoms](Frankl/Atoms.lean) | Separation in first-section ideals, existence of singletons and pairing of generators when there is a unique singleton |
+| [Pairing](Frankl/Pairing.lean) | Paired and incoming generators, the exact balance of their counts, and the marked-coordinate deduction in the [1/22 estimate](../paired/README.md) |
+| [Facets](Frankl/Facets.lean) | Restoring all but one coordinate forces a one-step source or uses space in the root class |
+| [Grouping](Frankl/Grouping.lean) | Payment by all sources together, including signed residuals, from the endpoint conditions in (7) of the [1/22 estimate](../paired/README.md) |
+| [Harris](Frankl/Harris.lean) | The cumulative bound on omissions in a fixed direction using Harris–Kleitman |
+| [ExitRule](Frankl/ExitRule.lean) | The induction on two faces for any functions satisfying the exit inequalities through a given order |
 | [Information](Frankl/Information.lean) | Finite log-sum with zeros, variational bound, posterior samples, both marginals and the entropy bound for any finite mark channel with positive overlap |
 | [Finite](Frankl/Finite.lean) | The four-union score on a lattice, including arbitrary weights with the stated marginal and common join. The thinning algebra and the final two constants given the entropy and mask inequalities |
 | [Support](Frankl/Support.lean) | The two bounds on the number of columns of a separated union-closed family with minimal maximum frequency below one half |
@@ -38,7 +43,7 @@ The real-weight level-set argument, the translation from a grouped sum to the va
 
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 85 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. All 85 axiom reports list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `998704f18f1a5e419ba33892b3df024df4aff310237498eb8a2d8bec4c144bdb`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 105 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. All 105 axiom reports list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `8b10d245e113272053dd9a05a2a45a86e218fa9d442afd0d615de8cbf6ea77e9`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 

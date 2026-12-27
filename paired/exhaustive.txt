@@ -1,0 +1,6 @@
+1 bits, 3 families, 1 direct, 1 without a direct source, 0 multiple extras, 0 with at least one restored one-step source, 3 cumulative comparisons
+2 bits, 13 families, 14 direct, 12 without a direct source, 0 multiple extras, 0 with at least one restored one-step source, 32 cumulative comparisons
+3 bits, 121 families, 372 direct, 249 without a direct source, 24 multiple extras, 18 with at least one restored one-step source, 648 cumulative comparisons
+4 bits, 4959 families, 41860 direct, 20668 without a direct source, 6528 multiple extras, 4604 with at least one restored one-step source, 51892 cumulative comparisons
+5 bits, 2771103 families, 62215405 direct, 21489055 without a direct source, 14607870 multiple extras, 9745970 with at least one restored one-step source, 49488635 cumulative comparisons
+PASS

@@ -1,0 +1,20 @@
+accepted twice direct equality with two one-step units
+accepted twice non-direct equality with two one-step units
+accepted twice a signed residual on the direct source
+rejected twice uncovered direct source at equal sizes
+rejected twice signed residual is too low
+rejected twice insufficient non-direct compensation
+rejected twice insufficient compensation for a two-coordinate loss
+accepted twice first full certificate leaf
+rejected twice terminal transfer
+rejected twice reservation exceeds entire budget
+rejected twice negative credit
+rejected twice excess credit
+rejected twice Harris part beyond transfer
+rejected twice terminal Harris amount
+accepted twice local conditions alone
+rejected twice excessive score with valid local conditions
+rejected twice nonmonotone Harris part
+rejected twice nonmonotone complementary part
+rejected twice one added exit unit on the 64-interval grid
+PASS, 5 valid cases and 14 negative controls

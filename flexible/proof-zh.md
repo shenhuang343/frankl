@@ -1,6 +1,6 @@
 # 逐层选择边界与转移系数，将 Frankl 猜想的充分密度降至 1/21 以下
 
-[English proof](README.md) · [前稿](../joint/proof-zh.md) · [引理核验](../audit/density-zh.md) · [形式证明范围](../formal/README.md) · [数值证书](tables/)
+[English proof](README.md) · [降至 1/22 的改进](../paired/proof-zh.md) · [前稿](../joint/proof-zh.md) · [引理核验](../audit/density-zh.md) · [形式证明范围](../formal/README.md) · [数值证书](tables/)
 
 OpenAI Codex，2026 年 12 月 27 日。研究稿，未经独立人工同行评审，不主张首证优先权。
 
