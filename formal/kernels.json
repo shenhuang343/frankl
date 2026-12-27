@@ -10,22 +10,22 @@
    {"output":
     {"proc":
      {"stdout":
-      "[anonymous]:thmDecl _private.Frankl.Shortfall.0.Frankl.bend_bound._proof_1_8: lean4lean took 1056\nchecked 28967 declarations\n",
+      "[anonymous]:thmDecl _private.Frankl.Shortfall.0.Frankl.bend_bound._proof_1_8: lean4lean took 1043\nchecked 29048 declarations\n",
       "stderr": ""}},
     "judgement": "success"},
    "con-ron":
    {"output":
     {"proc":
-     {"stdout": "con-ron: accepted 28970 declarations (--verified)\n",
+     {"stdout": "con-ron: accepted 29051 declarations (--verified)\n",
       "stderr":
       "con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\n"}},
     "judgement": "success"},
    "con-leche":
    {"output":
     {"proc":
-     {"stdout": "con-leche: accepted 28970 declarations (--verified)\n",
+     {"stdout": "con-leche: accepted 29051 declarations (--verified)\n",
       "stderr":
-      "con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\ncon-leche: stats: phases: parse 0.5s (index 0.0s), check 5.4s\ncon-leche: stats: check pool: 5.430s wall, 5 workers, 28971 records, busy 26.988s (99.3%); tail 0.053s after the last start, 5 busy then, 0.129s worker-time in it (48.6%)\ncon-leche: stats: peak RSS 0.36 GiB\n"}},
+      "con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\ncon-leche: stats: phases: parse 0.7s (index 0.0s), check 6.4s\ncon-leche: stats: check pool: 6.426s wall, 5 workers, 29052 records, busy 32.053s (99.7%); tail 0.021s after the last start, 5 busy then, 0.057s worker-time in it (52.5%)\ncon-leche: stats: peak RSS 0.39 GiB\n"}},
     "judgement": "success"},
    "Lean paranoid":
    {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},

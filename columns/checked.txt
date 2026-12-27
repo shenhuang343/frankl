@@ -1,0 +1,39 @@
+81372f18d9fde8804b4d89107a74349ff625197771b52b27947883ee19dc1dc1  bands.txt
+846c34b2da06c9c942bfb1a353b72b8e14ab5277cc8496a0a357fb77b23c4e3f  cert.txt
+PASS cap, entropy slopes and shifted distance polynomial
+PASS tail inputs, distance and mass bounds
+PASS tail tests, cubic, marking errors and variance
+PASS both tail signs, normalized margins > 3.47 and 0.039
+10^5   coefficient > 8.15000680   D0 <= 12269   Long formula <= 15954
+10^6   coefficient > 8.11519388   D0 <= 123225   Long formula <= 159751
+10^9   coefficient > 7.89799847   D0 <= 126614357   Long formula <= 160092263
+10^12   coefficient > 7.67999704   D0 <= 130208383418   Long formula <= 160262435301
+10^20   coefficient > 7.28432870
+10^100   coefficient > 6.53197581
+10^1000   coefficient > 6.26877619
+10^10000   coefficient > 6.23048389
+PASS 179 size intervals and two shared lower ranges
+PASS 186 frequency intervals and 10127 closed row intervals
+After normalization the outer gap exceeds 1783285 e-8
+Row slack exceeds 1873898917 e-14
+PASS 181 bands, 186 trials, 19241 row intervals
+PASS 2976 outer evaluations, least bound 17832868317212611876153 e-24
+PASS one-scale trial passes rows and gives > 0.55 with upper scale alone
+PASS its lower-scale test gives < -2
+Rejected upper scale alone
+Rejected left size omitted
+Rejected incompatible powers
+Rejected epsilon rounded down
+Rejected small cap
+Rejected large cap
+Rejected missing final sizes
+Rejected frequency hole
+Rejected bad score
+Rejected nonmonotone cross score
+Rejected negative marking price
+Rejected invalid hinge power
+Rejected negative penalty
+Rejected invalid outer bound
+Rejected invalid row
+Rejected wrong moment interval
+PASS sixteen rejections in Python and C++

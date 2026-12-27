@@ -583,3 +583,98 @@ import Frankl
 #check Frankl.PairCurve.slope_zero
 #check Frankl.PairCurve.decreasing
 #check Frankl.PairCurve.transfer
+
+#print axioms Frankl.Branches.base
+#print axioms Frankl.Branches.low
+#print axioms Frankl.Branches.high
+#print axioms Frankl.Branches.combined
+#print axioms Frankl.Branches.regression
+#print axioms Frankl.Branches.log_tangent
+#print axioms Frankl.Branches.exclude
+#print axioms Frankl.Wide.parameters
+#print axioms Frankl.Wide.low_slope
+#print axioms Frankl.Wide.polynomial
+#print axioms Frankl.Wide.first
+#print axioms Frankl.Wide.last
+#print axioms Frankl.Wide.on_segment
+#print axioms Frankl.Wide.triangle
+#print axioms Frankl.Wide.distance_bound
+#print axioms Frankl.Wide.column_bound
+#print axioms Frankl.Moments.translate
+#print axioms Frankl.Moments.input
+#print axioms Frankl.Moments.product
+#print axioms Frankl.Moments.reduce
+#print axioms Frankl.Moments.high
+#print axioms Frankl.Moments.middle
+#print axioms Frankl.Moments.crude
+#print axioms Frankl.Window.step
+#print axioms Frankl.Window.decreasing
+#print axioms Frankl.Window.one
+#print axioms Frankl.Window.twice
+#print axioms Frankl.Window.marked
+#print axioms Frankl.Window.tangent
+#print axioms Frankl.Window.scaled
+#print axioms Frankl.Window.upper
+#print axioms Frankl.Window.lower
+#print axioms Frankl.Window.frequency
+#print axioms Frankl.MarkScore.comparison
+#print axioms Frankl.MarkScore.affine_log
+#print axioms Frankl.MarkScore.quad_monotone
+#print axioms Frankl.MarkScore.quad_lattice
+#print axioms Frankl.MarkScore.hinge
+#print axioms Frankl.MarkScore.square
+#print axioms Frankl.MarkScore.centered
+#print axioms Frankl.MarkScore.pair_square
+#print axioms Frankl.MarkScore.concave_quadratic
+#print axioms Frankl.Discount.cubic
+#print axioms Frankl.Discount.damping
+#print axioms Frankl.Discount.row
+#print axioms Frankl.Discount.integrate
+#print axioms Frankl.Discount.absorb
+#check Frankl.Branches.base
+#check Frankl.Branches.low
+#check Frankl.Branches.high
+#check Frankl.Branches.combined
+#check Frankl.Branches.regression
+#check Frankl.Branches.log_tangent
+#check Frankl.Branches.exclude
+#check Frankl.Wide.parameters
+#check Frankl.Wide.low_slope
+#check Frankl.Wide.polynomial
+#check Frankl.Wide.first
+#check Frankl.Wide.last
+#check Frankl.Wide.on_segment
+#check Frankl.Wide.triangle
+#check Frankl.Wide.distance_bound
+#check Frankl.Wide.column_bound
+#check Frankl.Moments.translate
+#check Frankl.Moments.input
+#check Frankl.Moments.product
+#check Frankl.Moments.reduce
+#check Frankl.Moments.high
+#check Frankl.Moments.middle
+#check Frankl.Moments.crude
+#check Frankl.Window.step
+#check Frankl.Window.decreasing
+#check Frankl.Window.one
+#check Frankl.Window.twice
+#check Frankl.Window.marked
+#check Frankl.Window.tangent
+#check Frankl.Window.scaled
+#check Frankl.Window.upper
+#check Frankl.Window.lower
+#check Frankl.Window.frequency
+#check Frankl.MarkScore.comparison
+#check Frankl.MarkScore.affine_log
+#check Frankl.MarkScore.quad_monotone
+#check Frankl.MarkScore.quad_lattice
+#check Frankl.MarkScore.hinge
+#check Frankl.MarkScore.square
+#check Frankl.MarkScore.centered
+#check Frankl.MarkScore.pair_square
+#check Frankl.MarkScore.concave_quadratic
+#check Frankl.Discount.cubic
+#check Frankl.Discount.damping
+#check Frankl.Discount.row
+#check Frankl.Discount.integrate
+#check Frankl.Discount.absorb

@@ -57,12 +57,18 @@ The [recorded output](check.txt) gives the theorem types, axiom reports and kern
 | [Dozen](Frankl/Dozen.lean) | Arbitrary powers of missing mass, the diameter and fractional marking reductions, algebra of the entropy test and the frequency interpolation error |
 | [PairSign](Frankl/PairSign.lean) | Odds ratio comparison and the cleared polynomial for the mixed derivative over the entire specified domain |
 | [PairCurve](Frankl/PairCurve.lean) | The two-bit mutual information gain, derivatives and signs, convexity, monotonicity and the [transfer from a single certified tangent](../dozen/pair.md), including the singular endpoint |
+| [Branches](Frankl/Branches.lean) | Both signs of the entropy multiplier, a counterexample to the earlier one-denominator inequality, the logarithmic tangent and a tail exclusion given the two margins |
+| [Wide](Frankl/Wide.lean) | Three-column estimate on $[.34,.4]$, including the cubic test, diameter induction and its application to equal-frequency binary columns |
+| [Moments](Frankl/Moments.lean) | Uncentered union moment, covering the three choices in [the all-size column proof](../columns/README.md) |
+| [Window](Frankl/Window.lean) | Marked normalization estimates and frequency relaxation for all positive integral powers |
+| [MarkScore](Frankl/MarkScore.lean) | Entropy accounting given the cost bounds, endpoint selection, quadratic submodularity and penalty estimates |
+| [Discount](Frankl/Discount.lean) | The cubic comparison near marked rows, the pointwise penalty, the sum over fractional marks and the variance cancellation in [the tail](../columns/tail.md) |
 
 The translation from a grouped sum to the variation of a function, the greedy order, the closing induction and the certificate computations are outside this formalization. The entropy arguments about conditioning on prefixes, the analytic lower estimates of Dumitru and Shao–Zhou, and the conversion of all numerical witnesses into theorems remain outside the formalization. The hidden-label resampling argument, the limiting order law, covariance arguments, analytic variance lemma and scalar enclosure code are also outside Lean. There is no end-to-end Lean theorem about Frankl’s conjecture here.
 
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 304 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. All 304 axiom reports list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `8a12558085f4649ee8203cd533134e8d1a865ef2179f36e873f2605a473af534`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 351 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. All 351 axiom reports list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `2ef48f0f33a478827c7f3b708c050b46b23193eb1db634ddb594cd5b676035f5`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 

@@ -25,3 +25,4 @@ public import Frankl.Distances
 public import Frankl.Majorant
 public import Frankl.Hidden
 public import Frankl.PairCurve
+public import Frankl.Discount
