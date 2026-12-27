@@ -1,0 +1,11 @@
+P 15 intervals, 481 leaves, upper 29998916/1000000000
+Q 12 intervals, 108 leaves, upper 8799558/1000000000
+U 12 intervals, 191 leaves, upper 11499587/1000000000
+B 13 intervals, 353 leaves, upper 45497807/1000000000
+F 2 intervals, 3 leaves, upper 260416667/1000000000
+6 dimensions, 2714 lists checked
+7 dimensions, 259891 lists checked
+16 points, parity 1 at most 3359 rows including the empty set
+16 points, parity 0 at most 3346 rows including the empty set
+Density coefficient 3497/67500 < 1/19
+PASS, 5 tables, 1136 leaves

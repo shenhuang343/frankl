@@ -4,25 +4,25 @@
 
 含中英文证明和可复核的数值证书。一般情形仍未解决。本文未经人工同行评审，不主张首证优先权。
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 45 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 56 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
-## 1. 密度达到 1/18 时，除分划代数外有严格多数
+## 1. 密度达到 1/19 时，除分划代数外有严格多数
 
-[中文证明](boundary/proof-zh.md) · [English proof](boundary/README.md) · [证书](boundary/sections/) · [前一稿](density/proof-zh.md)
+[中文证明](layers/proof-zh.md) · [English proof](layers/README.md) · [证书](layers/sections/)
 
 更精确的充分条件是
 
 $$
 \frac{|\mathcal F\cup\{\varnothing\}|}{2^n}\ \ge\
-\frac{31079}{560000},\qquad
-\frac{31079}{560000}<\frac1{18}.
+\frac{3497}{67500},\qquad
+\frac{3497}{67500}<\frac1{19}.
 $$
 
-在该条件下，若 $p^*\le 1/2$，则 $\mathcal F$ 必由底集某个分划的所有块并集组成，每个元素的频率都等于 $1/2$。还给出了带单调权重的版本。[Long 第 2 版](https://hexagonmath.org/pdf/2612.08301v2) 的密度门槛为 $3/50$。前一稿改变了偏差求和系数，降至 $3293/56000<1/17$。本稿证明了[任意阶的下集边界不等式](formal/Frankl/Shortfall.lean)，并把[转移中未用的边](formal/Frankl/Reserve.lean)单独计入，进一步降低了门槛。
+在该条件下，若 $p^*\le 1/2$，则 $\mathcal F$ 必由底集某个分划的所有块并集组成，每个元素的频率都等于 $1/2$。还给出了带单调权重的版本。[Long 第 2 版](https://hexagonmath.org/pdf/2612.08301v2) 的密度门槛为 $3/50$。[第一稿](density/proof-zh.md)改变了偏差求和系数，降至 $3293/56000<1/17$。[第二稿](boundary/proof-zh.md)用任意阶下集边界不等式降至 $31079/560000<1/18$。本稿把出口扣减限制在一条边实际跨过的层，并证明了[剩余变差的转移估计](formal/Frankl/Delayed.lean)。
 
-例如，若 $n=16$ 且每个元素的频率都严格低于一半，添入空集后的大小若为奇数则至多为 **3,601**，若为偶数则至多为 **3,588**。
+例如，若 $n=16$ 且每个元素的频率都严格低于一半，添入空集后的大小若为奇数则至多为 **3,359**，若为偶数则至多为 **3,346**。
 
 ## 2. 只用成员个数的频率下界
 
@@ -39,9 +39,11 @@ $$
 
 ## 核验方法 · Reproduction
 
-克隆仓库后在根目录运行。以下五个程序只需 Python 3.10 或更新版本的标准库，均可离线执行。
+克隆仓库后在根目录运行。以下七个程序只需 Python 3.10 或更新版本的标准库，均可离线执行。
 
 ```sh
+python3 -IBS layers/verify.py
+python3 -IBS layers/exact.py
 python3 -IBS boundary/verify.py
 python3 -IBS boundary/check_fraction.py
 python3 -IBS density/verify.py
@@ -51,8 +53,9 @@ python3 -IBS finite/check_integer.py
 
 | 核验对象 | 已检查的范围 |
 |---|---|
-| 密度定理 | 4 张表、875 个叶节点、2,714 个列表，经两套有理数程序核验。另见[逐边枚举结果](boundary/explore.txt) |
-| 前一稿 | 10 张表、930 个叶节点、2,714 个六维生成元类列表、各分支的有理数运算 |
+| 密度定理 | 5 张表、1,136 个叶节点、六维和七维共 262,605 个列表，经两套有理数程序核验。另见[跨层逐边枚举](layers/edges.txt) |
+| 1/18 稿 | 4 张表、875 个叶节点、2,714 个列表，经两套有理数程序核验。另见[逐边枚举结果](boundary/explore.txt) |
+| 1/17 稿 | 10 张表、930 个叶节点、2,714 个六维生成元类列表、各分支的有理数运算 |
 | 有限规模下界 | 11 个分支中的 4,924 对向量，另用整数程序复核 9,536 个有序对和 911,000 对并集分解 |
 | 熵不等式 | [独立核心复算](audit/entropy/core.txt)、[报告](audit/entropy/report.txt)、[矩区间](audit/entropy/moments.txt)、[反向测试](audit/entropy/challenge.txt) |
 | 引用的计算 | [Long 检查器交叉核验](density/check_upstream.py)与 [Dumitru 完整复算日志](finite/dumitru-replay.txt)、[独立 C 复算日志](finite/dumitru-independent.txt) |
@@ -61,9 +64,9 @@ python3 -IBS finite/check_integer.py
 
 ## English guide
 
-These are two partial results on Frankl’s union-closed sets conjecture. Both are research drafts, without human peer review or a priority claim. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [45 separately checked statements](formal/README.md) cover selected lemmas. The complete proofs still include written arguments.
+These are two partial results on Frankl’s union-closed sets conjecture. Both are research drafts, without human peer review or a priority claim. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [56 separately checked statements](formal/README.md) cover selected lemmas. The complete proofs still include written arguments.
 
-- [Density and rigidity](boundary/README.md) proves a strict majority at augmented cube density at least $31079/560000<1/18$, with partition algebras as the only exception. It includes increasing positive weights. A new boundary inequality strengthens the [earlier 1/17 result](density/README.md).
+- [Density and rigidity](layers/README.md) proves a strict majority at augmented cube density at least $3497/67500<1/19$, with partition algebras as the only exception. It includes increasing positive weights. The [1/17 note](density/README.md) and [1/18 note](boundary/README.md) give earlier stages of the argument.
 - [A finite-size frequency bound](finite/README.md) adds $40420/(347071\ln N)$ to Dumitru’s constant, capped at $1/2$. It uses up to five coordinates and a submodular score for the cross-unions.
 
-Run the five commands above with Python 3.10 or newer. They use only the standard library and require no network access. They verify the finite certificates. The analytic arguments and dependence on earlier work are explained in each note.
+Run the seven commands above with Python 3.10 or newer. They use only the standard library and require no network access. They verify the finite certificates. The analytic arguments and dependence on earlier work are explained in each note.

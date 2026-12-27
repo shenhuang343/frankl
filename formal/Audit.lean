@@ -79,3 +79,22 @@ import Frankl
 #check Frankl.IsIdeal.exit_profile_all
 #check Frankl.IsIdeal.disjoint_drop
 #check Frankl.IsIdeal.reserve
+
+#print axioms Frankl.lateTau_anti
+#print axioms Frankl.lateDrop_nonneg
+#print axioms Frankl.late_single
+#print axioms Frankl.late_one
+#print axioms Frankl.late_two
+#print axioms Frankl.late_group
+#print axioms Frankl.arrows_late
+#print axioms Frankl.IsIdeal.layer
+#print axioms Frankl.share_bounds
+#print axioms Frankl.crossed_layers
+#print axioms Frankl.lateDrop_formula
+#print Frankl.lateTau
+#print Frankl.lateDrop
+#print Frankl.share
+#check Frankl.arrows_late
+#check Frankl.IsIdeal.layer
+#check Frankl.crossed_layers
+#check Frankl.lateDrop_formula

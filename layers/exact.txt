@@ -1,0 +1,8 @@
+P maximum rational leaf bound 1013723352287/33791999966208
+Q maximum rational leaf bound 188144391100891/21381119978618880
+U maximum rational leaf bound 558250631762987/48545280000000000
+B maximum rational leaf bound 152581444225709/3353600003353600
+F maximum rational leaf bound 25/96
+6 dimensions, 2714 reverse lists checked
+7 dimensions, 259891 reverse lists checked
+PASS, 1136 leaves, density, small cases and parity bounds

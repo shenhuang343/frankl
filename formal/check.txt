@@ -155,16 +155,47 @@ Frankl.IsIdeal.reserve.{u_1, u_2} {α : Type u_1} [DecidableEq α] {s : Finset �
   (sub : ∀ r ∈ T, H ⊆ L r ∨ ∀ x ∈ H, a r x = 0) (budget : ∀ x ∈ H, ∑ r ∈ T, a r x ≤ u x) :
   Frankl.insideDrop s H u + ∑ x ∈ H, ∑ r ∈ T, a r x * ↑(m r) + ∑ r ∈ T, p r * Frankl.adjusted s (L r) (m r) ≤
     Frankl.totalDrop s u + ∑ r ∈ T, p r * ↑(Frankl.boundary s (L r))
+'Frankl.lateTau_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.lateDrop_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.late_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.late_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.late_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.late_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.arrows_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.IsIdeal.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.share_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.crossed_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.lateDrop_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Frankl.lateTau : ℝ → ℝ :=
+fun r => min (Frankl.tau r) (max (5 / 4 - r / 2 + max (1 - 3 * r / 4) 0) 0)
+def Frankl.lateDrop : ℝ → ℝ → ℝ :=
+fun u r => Frankl.drop u r - max (min (r * u) (max (1 - r * u) 0) - u) 0
+def Frankl.share : ℝ → ℕ → ℝ :=
+fun b r => min b (1 / ↑r) - min b (1 / ↑(r + 1))
+Frankl.arrows_late.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {Z : Finset α} {i : α}
+  (h : Frankl.Closed A) (hz : Z ∈ A) (hi : i ∈ Z) (r : ℝ) :
+  ∑ X ∈ Frankl.arrows A Z i, 2 * ↑(Frankl.extra i X Z).card * Frankl.sizeRatio A Z X * Frankl.lateTau r ≤
+    ∑ X ∈ Frankl.arrows A Z i, Frankl.lateDrop (Frankl.sizeRatio A Z X) r
+Frankl.IsIdeal.layer.{u_1} {α : Type u_1} [DecidableEq α] {s : Finset α} {H : Frankl.CubeFamily α}
+  (h : Frankl.IsIdeal s H) (m : ℕ) {p : ℝ} (hp : 0 ≤ p) (a : Finset α → ℝ) (cap : ∀ x ∈ H, 0 ≤ a x ∧ a x ≤ p) :
+  ∑ x ∈ H, a x * ↑m + p * Frankl.adjusted s H m ≤ ∑ x ∈ H, a x * ↑(Frankl.exits s H x) + p * ↑(Frankl.boundary s H)
+Frankl.crossed_layers (b : ℝ) {l k : ℕ} (lk : l ≤ k) (bl : b ≤ 1 / ↑l) :
+  ∑ r ∈ Finset.Ico l k, Frankl.share b r = max (b - 1 / ↑k) 0
+Frankl.lateDrop_formula {j k l : ℝ} (hj : 0 < j) (hk : 0 < k) (hl : 0 < l) :
+  j * (max (1 / j - 1 / l) 0 - max (1 / k - 1 / l) 0 - max (min (1 / l) (max (1 / j - 1 / l) 0) - 1 / k) 0) =
+    Frankl.lateDrop (j / k) (k / l)
 replaying Frankl
 replaying Frankl.Loss
 replaying Frankl.Finite
 replaying Frankl.Cut
 replaying Frankl.Transfer
+replaying Frankl.Delayed
 replaying Frankl.Arrows
 replaying Frankl.Profile
 replaying Frankl.Reserve
 replaying Frankl.Shortfall
 replaying Frankl.Information
 replaying Frankl.Support
+replaying Frankl.Allocation
 replaying Frankl.Geometry
 replaying Frankl.Faces

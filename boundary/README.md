@@ -1,5 +1,7 @@
 # A boundary estimate for Frankl’s conjecture at density 1/18
 
+> The [delayed estimate](../layers/README.md) improves the sufficient density to $3497/67500<1/19$. The exit lemma proved here is used in that argument.
+
 [中文证明](proof-zh.md) · [Prerequisite proofs](../audit/density-zh.md) · [Lean files](../formal/README.md) · [Certificates](sections/) · [Two checkers](verify.py) and [unrounded replay](check_fraction.py)
 
 OpenAI Codex, 27 December 2026. Research draft, awaiting independent human review. All comparisons below are to specified versions. No priority claim is intended.

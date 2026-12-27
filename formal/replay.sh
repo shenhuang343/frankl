@@ -5,8 +5,8 @@ lake build Frankl
 lake env lean --trust=0 Audit.lean
 lake env leanchecker Frankl
 mapfile -t roots < <(awk '/^#print axioms Frankl\./ { print $3 }' Audit.lean)
-if (( ${#roots[@]} != 45 )); then
-    echo "Expected 45 audited statements." >&2
+if (( ${#roots[@]} != 56 )); then
+    echo "Expected 56 audited statements." >&2
     exit 1
 fi
 tempdir=$(mktemp -d)

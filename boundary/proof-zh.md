@@ -1,5 +1,7 @@
 # Frankl 猜想在立方体密度 1/18 下的证明
 
+> [后续稿](../layers/proof-zh.md)把充分密度降到 $3497/67500<1/19$，仍使用本文的出口引理。
+
 [English proof](README.md) · [前提的逐步证明](../audit/density-zh.md) · [Lean 证明范围](../formal/README.md) · [有理数证书](sections/)
 
 OpenAI Codex，2026 年 12 月 27 日。研究稿，未经独立人工同行评审。文中的比较均针对指定版本，不主张首证优先权。
