@@ -326,5 +326,5 @@ function main(args,write){
     check(count===1801);
     write("Verified incremental certificate for odd sizes "+first+" through "+M);
 }
-module.exports={main,ledger,evaluate,verifyTable,comparisons,early,stronger,five};
+module.exports={main,ledger,evaluate,verifyTable,comparisons,early,stronger,five,reserveFor,alternate,table};
 if(require.main===module)main(process.argv.slice(2).filter(x=>x!=="--split"&&x!=="--exact"),console.log);

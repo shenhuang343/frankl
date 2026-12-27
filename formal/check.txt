@@ -3340,6 +3340,138 @@ Frankl.BasePattern.rank.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Fins
 Frankl.BasePattern.five.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {i : α} {A : Finset α}
   (hc : ∀ A ∈ F, ∀ D ∈ F, A ∪ D ∈ F) (ha : A ∈ Frankl.BasePattern.bases F i)
   (he : (Frankl.BasePattern.bases F i).card ≤ 5) (hm : 321 ≤ (Frankl.BasePattern.without F i).card) : 6 < A.card
+'Frankl.ZeroEvent.loss_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroEvent.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroEvent.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroEvent.unit_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroEvent.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroEvent.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroEvent.mem_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroEvent.output_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroEvent.sum_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroEvent.squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroEvent.output_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroEvent.input_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroEvent.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroEvent.scaled_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroTrace.mark_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroTrace.avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroTrace.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroTrace.no_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroTrace.erase_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroTrace.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroTrace.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroPrefix.group_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroPrefix.pair_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroPrefix.pair_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroPrefix.output_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroPrefix.entropy_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroPrefix.extreme_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroPrefix.diameter_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroPrefix.debit_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroPrefix.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroPrefix.adjusted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ZeroPrefix.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.ZeroEvent.loss_nonneg {x y : ℝ} (hx : 0 ≤ x) (hy : 0 < y) : 0 ≤ Frankl.ZeroEvent.loss x y
+Frankl.ZeroEvent.scale {x y m : ℝ} (hx : 0 ≤ x) (hy : 0 < y) (hm : 0 < m) :
+  Frankl.ZeroEvent.loss (m * x) (m * y) = m * Frankl.ZeroEvent.loss x y
+Frankl.ZeroEvent.price {x y g v : ℝ} (hx : 0 ≤ x) (hy : 0 < y) (hg : 0 ≤ g) :
+  (1 - Real.exp (-v)) * (y + g) - v * x ≤ Frankl.ZeroEvent.loss x y + g
+Frankl.ZeroEvent.unit_price {x y g v t f b : ℝ} (hx : 0 ≤ x) (hy : 0 < y) (hg : 0 ≤ g) (hv : 0 ≤ v)
+  (h : b ≤ y + g + t * f) : (1 - Real.exp (-v)) * (b - t * f) - v * x ≤ Frankl.ZeroEvent.loss x y + g
+Frankl.ZeroEvent.selected.{u_1} {ι : Type u_1} {A : Finset ι} {p y g f : ι → ℝ} {v t b : ℝ} (hv : 0 ≤ v)
+  (hp : ∀ i ∈ A, 0 ≤ p i) (hy : ∀ i ∈ A, 0 < y i) (hg : ∀ i ∈ A, 0 ≤ g i) (hb : ∀ i ∈ A, b ≤ y i + g i + t * f i) :
+  (1 - Real.exp (-v)) * (↑A.card * b - t * ∑ i ∈ A, f i) - v * ∑ i ∈ A, p i ≤
+    ∑ i ∈ A, (Frankl.ZeroEvent.loss (p i) (y i) + g i)
+Frankl.ZeroEvent.bound.{u_1} {ι : Type u_1} {A R : Finset ι} {p y g f : ι → ℝ} {v t b P F : ℝ} {n : ℕ} (hs : A ⊆ R)
+  (hc : n ≤ A.card) (hv : 0 ≤ v) (ht : 0 ≤ t) (hb : 0 ≤ b) (hp : ∀ i ∈ R, 0 ≤ p i) (hy : ∀ i ∈ R, 0 < y i)
+  (hg : ∀ i ∈ R, 0 ≤ g i) (hl : ∀ i ∈ A, b ≤ y i + g i + t * f i) (hP : ∑ i ∈ A, p i ≤ P) (hF : ∑ i ∈ A, f i ≤ F) :
+  (1 - Real.exp (-v)) * (↑n * b - t * F) - v * P ≤ ∑ i ∈ R, (Frankl.ZeroEvent.loss (p i) (y i) + g i)
+Frankl.ZeroEvent.mem_avoid.{u_2} {α : Type u_2} [DecidableEq α] {𝓕 : Finset (Finset α)} {I X : Finset α} :
+  X ∈ Frankl.ZeroEvent.avoid 𝓕 I ↔ X ∈ 𝓕 ∧ Disjoint X I
+Frankl.ZeroEvent.output_nonneg.{u_2} {α : Type u_2} [DecidableEq α] {𝓕 : Finset (Finset α)} {ν : Finset α → ℝ}
+  (hν : ∀ X ∈ 𝓕, 0 ≤ ν X) (X : Finset α) : 0 ≤ Frankl.ZeroEvent.output 𝓕 ν X
+Frankl.ZeroEvent.sum_output.{u_2} {α : Type u_2} [DecidableEq α] {𝓕 : Finset (Finset α)} {ν : Finset α → ℝ}
+  {T : Finset (Finset α)} :
+  ∑ X ∈ T, Frankl.ZeroEvent.output 𝓕 ν X = ∑ A ∈ 𝓕, ∑ B ∈ 𝓕, if A ∪ B ∈ T then ν A * ν B else 0
+Frankl.ZeroEvent.squared.{u_2} {α : Type u_2} [DecidableEq α] {𝓕 : Finset (Finset α)} {ν : Finset α → ℝ} {I : Finset α}
+  (hc : ∀ X ∈ 𝓕, ∀ Y ∈ 𝓕, X ∪ Y ∈ 𝓕) :
+  ∑ X ∈ Frankl.ZeroEvent.avoid 𝓕 I, Frankl.ZeroEvent.output 𝓕 ν X = (∑ X ∈ Frankl.ZeroEvent.avoid 𝓕 I, ν X) ^ 2
+Frankl.ZeroEvent.output_bound.{u_2} {α : Type u_2} [DecidableEq α] {𝓕 : Finset (Finset α)} {ν : Finset α → ℝ}
+  {I : Finset α} {T : Finset (Finset α)} {x M m : ℝ} (hc : ∀ X ∈ 𝓕, ∀ Y ∈ 𝓕, X ∪ Y ∈ 𝓕) (hν : ∀ X ∈ 𝓕, 0 ≤ ν X)
+  (hs : T ⊆ Frankl.ZeroEvent.avoid 𝓕 I) (hm : 0 ≤ m) (hM : m ≤ M) (hx : ∑ X ∈ Frankl.ZeroEvent.avoid 𝓕 I, ν X ≤ x) :
+  ∑ X ∈ T, m * Frankl.ZeroEvent.output 𝓕 ν X ≤ M * x ^ 2
+Frankl.ZeroEvent.input_bound.{u_2} {α : Type u_2} [DecidableEq α] {𝓕 : Finset (Finset α)} {ν : Finset α → ℝ}
+  {I : Finset α} {T : Finset (Finset α)} {x s : ℝ} (he : ∅ ∈ 𝓕) (hν : ∀ X ∈ 𝓕, 0 ≤ ν X)
+  (hs : T ⊆ (Frankl.ZeroEvent.avoid 𝓕 I).erase ∅) (h : 0 ≤ s) (hz : s * ν ∅ = 1)
+  (hx : ∑ X ∈ Frankl.ZeroEvent.avoid 𝓕 I, ν X ≤ x) : ∑ X ∈ T, s * ν X ≤ s * x - 1
+Frankl.ZeroEvent.certificate.{u_2} {α : Type u_2} [DecidableEq α] {𝓕 : Finset (Finset α)} {ν : Finset α → ℝ}
+  {I : Finset α} {T : Finset (Finset α)} {x m M s v t b : ℝ} {n : ℕ} {V G : Finset α → ℝ}
+  (hc : ∀ X ∈ 𝓕, ∀ Y ∈ 𝓕, X ∪ Y ∈ 𝓕) (he : ∅ ∈ 𝓕) (hν : ∀ X ∈ 𝓕, 0 ≤ ν X)
+  (hts : T ⊆ (Frankl.ZeroEvent.avoid 𝓕 I).erase ∅) (hn : n ≤ T.card) (hm : 0 < m) (hM : m ≤ M) (hs : 0 ≤ s)
+  (hz : s * ν ∅ = 1) (hx : ∑ X ∈ Frankl.ZeroEvent.avoid 𝓕 I, ν X ≤ x) (hv : 0 ≤ v) (ht : 0 ≤ t) (hb : 0 ≤ b)
+  (hV : ∀ X ∈ 𝓕.erase ∅, 0 < V X) (hG : ∀ X ∈ 𝓕.erase ∅, 0 ≤ G X) (hl : ∀ X ∈ T, b ≤ V X + G X + t * (s * ν X)) :
+  (1 - Real.exp (-v)) * (↑n * b - t * (s * x - 1)) - v * (M * x ^ 2) ≤
+    m * ∑ X ∈ 𝓕.erase ∅, (Frankl.ZeroEvent.loss (Frankl.ZeroEvent.output 𝓕 ν X) (V X / m) + G X / m)
+Frankl.ZeroEvent.scaled_certificate {m M D B : ℝ} (hm : 0 < m) (hM : m ≤ M) (h : B ≤ m * D) (hB : 0 ≤ B) : B ≤ M * D
+Frankl.ZeroTrace.mark_mem.{u_1} {α : Type u_1} [DecidableEq α] {𝓕 : Finset (Finset α)} {i j : α}
+  (hj : Frankl.ZeroTrace.active 𝓕 j) (h : i ≠ j) : j ∈ Frankl.ZeroTrace.mark 𝓕 i
+Frankl.ZeroTrace.avoids.{u_1} {α : Type u_1} [DecidableEq α] {𝓕 : Finset (Finset α)} {I V : Finset α}
+  (hd : Disjoint V I) : Frankl.ZeroTrace.inside 𝓕 V ⊆ Frankl.ZeroEvent.avoid 𝓕 I
+Frankl.ZeroTrace.ordinary.{u_1} {α : Type u_1} [DecidableEq α] {𝓕 : Finset (Finset α)} {I V X : Finset α} {i j : α}
+  (hd : Disjoint V I) (hi : i ∈ I) (hj : j ∈ I) (hij : i ≠ j) (ha : Frankl.ZeroTrace.active 𝓕 i)
+  (hb : Frankl.ZeroTrace.active 𝓕 j) (hx : X ∈ Frankl.ZeroTrace.inside 𝓕 V) (l : α) : X ≠ Frankl.ZeroTrace.mark 𝓕 l
+Frankl.ZeroTrace.no_top.{u_1} {α : Type u_1} [DecidableEq α] {𝓕 : Finset (Finset α)} {I V X : Finset α} {i : α}
+  (hd : Disjoint V I) (hi : i ∈ I) (h : X ∈ Frankl.ZeroTrace.inside 𝓕 V) : i ∉ X
+Frankl.ZeroTrace.erase_avoid.{u_1} {α : Type u_1} [DecidableEq α] {𝓕 : Finset (Finset α)} {I V : Finset α}
+  (hd : Disjoint V I) : (Frankl.ZeroTrace.inside 𝓕 V).erase ∅ ⊆ (Frankl.ZeroEvent.avoid 𝓕 I).erase ∅
+Frankl.ZeroTrace.count.{u_1} {α : Type u_1} [DecidableEq α] {𝓕 : Finset (Finset α)} {V : Finset α} {n : ℕ} (he : ∅ ∈ 𝓕)
+  (hn : n + 1 ≤ (Frankl.ZeroTrace.inside 𝓕 V).card) : n ≤ ((Frankl.ZeroTrace.inside 𝓕 V).erase ∅).card
+Frankl.ZeroTrace.exclusion.{u_1} {α : Type u_1} [DecidableEq α] {𝓕 : Finset (Finset α)} {ν : Finset α → ℝ}
+  {I V : Finset α} {i j : α} {x m M s v t b : ℝ} {n : ℕ} {Y G : Finset α → ℝ} (hc : ∀ A ∈ 𝓕, ∀ B ∈ 𝓕, A ∪ B ∈ 𝓕)
+  (he : ∅ ∈ 𝓕) (hν : ∀ A ∈ 𝓕, 0 ≤ ν A) (hd : Disjoint V I) (hi : i ∈ I) (hj : j ∈ I) (hij : i ≠ j)
+  (ha : Frankl.ZeroTrace.active 𝓕 i) (hb : Frankl.ZeroTrace.active 𝓕 j)
+  (hn : n + 1 ≤ (Frankl.ZeroTrace.inside 𝓕 V).card) (hm : 0 < m) (hM : m ≤ M) (hs : 0 ≤ s) (hz : s * ν ∅ = 1)
+  (hx : ∑ A ∈ Frankl.ZeroEvent.avoid 𝓕 I, ν A ≤ x) (hv : 0 ≤ v) (ht : 0 ≤ t) (hb' : 0 ≤ b)
+  (hY : ∀ A ∈ 𝓕.erase ∅, 0 < Y A) (hG : ∀ A ∈ 𝓕.erase ∅, 0 ≤ G A)
+  (hl : ∀ A ∈ 𝓕, A ≠ ∅ → i ∉ A → (∀ (l : α), A ≠ Frankl.ZeroTrace.mark 𝓕 l) → b ≤ Y A + G A + t * (s * ν A)) :
+  (1 - Real.exp (-v)) * (↑n * b - t * (s * x - 1)) - v * (M * x ^ 2) ≤
+    m * ∑ A ∈ 𝓕.erase ∅, (Frankl.ZeroEvent.loss (Frankl.ZeroEvent.output 𝓕 ν A) (Y A / m) + G A / m)
+Frankl.ZeroPrefix.group_two {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
+  a.negMulLog + b.negMulLog = (a + b).negMulLog + (a + b) * Real.binEntropy (a / (a + b))
+Frankl.ZeroPrefix.pair_upper {a b c d : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d)
+  (he : a + b + c + d = 1) : Frankl.ZeroPrefix.four a b c d ≤ Real.binEntropy (a + d) + Real.log 2
+Frankl.ZeroPrefix.pair_lower {a b d : ℝ} (ha : 0 ≤ a) (hb : 0 < b) (hd : 0 ≤ d) (he : a + b + b + d = 1) :
+  Real.binEntropy (2 * b) + 2 * b * Real.log 2 ≤ Frankl.ZeroPrefix.four a b b d
+Frankl.ZeroPrefix.output_range {q D : ℝ} (hl : 1 / 2 ≤ q) (hu : q ≤ 524 / 1000) (hd : 465 / 1000 ≤ D) (h : D ≤ 1 / 2) :
+  490 / 1000 ≤ 2 * (q ^ 2 - (q - D) ^ 2) ∧ 2 * (q ^ 2 - (q - D) ^ 2) ≤ 550 / 1000
+Frankl.ZeroPrefix.entropy_gain {q D l : ℝ} (hl : 1 / 2 ≤ q) (hu : q ≤ 524 / 1000) (hd : 465 / 1000 ≤ D) (h : D ≤ 1 - q)
+  (hn : 0 ≤ l) (hm : l ≤ 848 / 1000) (hi : Real.binEntropy (70 / 1000) + Real.log 2 ≤ 948 / 1000)
+  (ho : 688 / 1000 ≤ Real.binEntropy (550 / 1000)) (ht : 693 / 1000 ≤ Real.log 2) :
+  have y := q ^ 2 - (q - D) ^ 2;
+  875 / 10000 <
+    Frankl.ZeroPrefix.four ((q - D) ^ 2) y y (1 - 2 * q ^ 2 + (q - D) ^ 2) -
+      l * Frankl.ZeroPrefix.four (q - D) D D (1 - q - D)
+Frankl.ZeroPrefix.extreme_gain {q D l B μ : ℝ} (hl : 1 / 2 ≤ q) (hu : q ≤ 524 / 1000) (hd : 465 / 1000 ≤ D)
+  (h : D ≤ 1 - q) (hn : 0 ≤ l) (hm : l ≤ 848 / 1000) (hc : B ≤ 10) (hμ : 0 ≤ μ) (hu' : μ ≤ 1 / 4)
+  (hi : Real.binEntropy (70 / 1000) + Real.log 2 ≤ 948 / 1000) (ho : 688 / 1000 ≤ Real.binEntropy (550 / 1000))
+  (ht : 693 / 1000 ≤ Real.log 2) :
+  have y := q ^ 2 - (q - D) ^ 2;
+  B * μ * (D - 465 / 1000) ≤
+    Frankl.ZeroPrefix.four ((q - D) ^ 2) y y (1 - 2 * q ^ 2 + (q - D) ^ 2) -
+      l * Frankl.ZeroPrefix.four (q - D) D D (1 - q - D)
+Frankl.ZeroPrefix.diameter_price {B μ D e g : ℝ} (hB : 0 ≤ B) (ht : e ≤ D * μ) (hg : B * μ * (D - 465 / 1000) ≤ g) :
+  -B * (465 / 1000) * μ ≤ g - B * e
+Frankl.ZeroPrefix.debit_nonneg {c : ℝ} (d t x z v : ℝ) (hc : 0 ≤ c) : 0 ≤ Frankl.ZeroPrefix.debit d t x c z v
+Frankl.ZeroPrefix.tangent {d t h x u v z l c f q r : ℝ} (hd : 0 ≤ d) (hl : d ≤ l) (hx : x ≤ h + u) (hv : v ≤ u)
+  (hc : 0 ≤ c) (hf : f ≤ q) :
+  z - l * (h + u) - Frankl.ZeroPrefix.debit d t (h + v) c q r ≤ z - l * x - Frankl.ZeroPrefix.debit d t x c f r
+Frankl.ZeroPrefix.adjusted {d t x c z v M a : ℝ} (hm : 0 ≤ M) (ha : 0 ≤ a) (hd : a ≤ M * d) :
+  (a * (t - x) + if v ≤ z then M * c else 0) ≤ M * Frankl.ZeroPrefix.debit d t x c z v
+Frankl.ZeroPrefix.alternative {d t x c z v M a S H T : ℝ} (hm : 0 ≤ M) (ha : 0 ≤ a) (hd : a ≤ M * d)
+  (small : z < v → T < S ∨ T < S + a * (H - x) - a * (H - t))
+  (large : v ≤ z → T - M * c < S ∨ T - M * c < S + a * (H - x) - a * (H - t)) :
+  T < S + M * Frankl.ZeroPrefix.debit d t x c z v
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
@@ -3354,6 +3486,7 @@ replaying Frankl.SignalGram
 replaying Frankl.Cone
 replaying Frankl.TriangleSort
 replaying Frankl.SignalCap
+replaying Frankl.ZeroEvent
 replaying Frankl.CommonParabola
 replaying Frankl.CouplingVariation
 replaying Frankl.Dozen
@@ -3362,6 +3495,7 @@ replaying Frankl.Moments
 replaying Frankl.Tent
 replaying Frankl.CommonLoss
 replaying Frankl.SevenRolle
+replaying Frankl.ZeroTrace
 replaying Frankl.RowPower
 replaying Frankl.Window
 replaying Frankl.SignalHistory
@@ -3447,6 +3581,7 @@ replaying Frankl.Atoms
 replaying Frankl.SignalFifth
 replaying Frankl.Branches
 replaying Frankl.Envelope
+replaying Frankl.ZeroPrefix
 replaying Frankl.PrefixReserve
 replaying Frankl.TriangleDiameter
 replaying Frankl.CommonBudget

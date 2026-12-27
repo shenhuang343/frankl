@@ -114,6 +114,8 @@ The [recorded output](check.txt) gives the theorem types, axiom reports and kern
 | [TriangleSupport](Frankl/TriangleSupport.lean) | Small-support comparison for equifrequent binary columns |
 | [TriangleBits](Frankl/TriangleBits.lean) | Weighted comparison for equifrequent binary columns |
 
+The 32 statements associated with [the 685-member stage](../rows/eighth.md) include the exact square law for the all-zero event in [ZeroEvent](Frankl/ZeroEvent.lean), the family-level divergence bound for an internal restriction in [ZeroTrace](Frankl/ZeroTrace.lean) and the extreme distance and prefix estimates in [ZeroPrefix](Frankl/ZeroPrefix.lean). Their inputs include the internal count, three numerical log bounds and the row bounds. The interval calculations, choice of prefix, full row argument and final size exclusion are outside Lean.
+
 The 34 statements associated with [the 653-member stage](../rows/weighted.md) include the finite distribution proof of the weighted entropy bound in [WeightedBit](Frankl/WeightedBit.lean), assuming the diagonal comparison. [PrefixReserve](Frankl/PrefixReserve.lean) checks the prefix adjustment and weight accounting. [BasePattern](Frankl/BasePattern.lean) proves the exact count of exterior patterns at any complete edge and a lower bound on the size of its base. The numerical coefficient tests and the complete argument for 653 remain outside Lean.
 
 The 21 additional statements on [small dimensions](../rows/small.md) include [RowPower](Frankl/RowPower.lean), a proof of the power test for binary missing indicators. It centers the vectors, retains two terms of the Gram expansion and uses the projection of dimension one less than the column count. [SmallColumns](Frankl/SmallColumns.lean) verifies the two size reductions given their arithmetic hypotheses. The bounds on sections, the column estimate and the row exclusions are separate inputs.
@@ -126,7 +128,7 @@ The translation from a grouped sum to the variation of a function, the greedy or
 
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 808 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The report for `Frankl.SmallColumns.dyadic_caps` lists only `propext`. The other 807 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `b61518fe02affbd7c8bb7c8c941f34df889f9a0f0ef0bde0c898f20069c45740`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 840 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The report for `Frankl.SmallColumns.dyadic_caps` lists only `propext`. The other 839 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `e63d325182d05b08ad8186b66418b9a2e551d43794fc203979af562b41bd0770`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 

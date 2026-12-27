@@ -37,3 +37,5 @@ public import Frankl.GoldenPair
 public import Frankl.SmallColumns
 public import Frankl.PrefixReserve
 public import Frankl.BasePattern
+public import Frankl.ZeroTrace
+public import Frankl.ZeroPrefix

@@ -810,5 +810,5 @@ function main(args,write){
 }
 
 module.exports={main,S,U,check,exact,down,up,el,lu,ll,binaryL,arithmetic,cover,grid,env,
-                cells,fill,scalar,slope,ambiguity,pieces};
+                cells,fill,scalar,slope,ambiguity,pieces,lines};
 if(require.main===module)main(process.argv.slice(2),console.log);

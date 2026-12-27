@@ -177,3 +177,44 @@ The first two commands check 15 modified comparisons. Directed arithmetic can st
 The controls include rejection of inadequate constants in the capped entropy inequality, an invalid partition of the total weight, and a test that an increased target cannot be paid. The [formalized parts](../formal/README.md) include finite distributions under the pointwise diagonal bound, algebra for the prefix and a separate count of traces outside a base. The written prefix selection, complete-edge accounting, interval arithmetic and derivation from the starting assumptions require independent review. The two checks share their mathematical argument and most of the code.
 
 The [additional trace counts](../free/trace.md) are separate from the 653-member test. They use two evaluations with different choices of variables and common multiplier lists.
+
+## Extension to 685
+
+Use the earlier checks through 653, including the 233,302 scalar subdivisions, and run the [internal counts](../free/trace.md). For the [additional proof](eighth.md) use Node.js and a C++20 compiler with signed 128-bit support. Run the following commands in the repository root in Bash. The intermediate row stream takes about 182 MiB.
+
+~~~sh
+set -euo pipefail
+work=$(mktemp -d)
+python3 -IBS free/trace.py | diff -u free/trace.txt -
+node rows/eighth.cjs --test --exact
+node rows/eighth.cjs --comparisons --exact | diff -u rows/eighth-exact.txt -
+node rows/eighth.cjs --comparisons | diff -u rows/eighth-comparisons.txt -
+g++ -std=c++20 -O3 -Wall -Wextra \
+    -fsanitize=signed-integer-overflow,integer-divide-by-zero \
+    -fno-sanitize-recover=all rows/suffix.cpp -o "$work/suffix"
+node rows/eighth.cjs --stream --exact > "$work/boxes"
+node rows/eighth.cjs --stream --split | cmp "$work/boxes" -
+sha256sum "$work/boxes"
+"$work/suffix" < "$work/boxes" | diff -u rows/eighth-suffix.txt -
+"$work/suffix" --scan < "$work/boxes" | diff -u rows/eighth-suffix.txt -
+node rows/eighth.cjs --legacy --exact > "$work/old"
+"$work/suffix" --legacy < "$work/old" | diff -u rows/legacy-suffix.txt -
+"$work/suffix" --legacy --scan < "$work/old" | diff -u rows/legacy-suffix.txt -
+~~~
+
+The row stream for the new sizes has SHA-256 `19e703939c16f56badc7e744706bf8c0170a9909616d03908e070c0c197cfb40`. The legacy stream has SHA-256 `4dd4a5f221ae9581e9928a69ff4e6c97101d8c83fe8592b7ce976bcb892ce42d`. These digests refer to the streams with LF line endings. A direct pipeline from `node` to the compiled executable also works.
+
+For individual comparisons use e.g. `node rows/eighth.cjs --comparisons 13 631 --exact`. This checks a subset only. The [exact record](eighth-exact.txt) contains 29,714,938 visited nodes, the [outward-rounded record](eighth-comparisons.txt) has 29,715,595. The integer record was collected in batches and sorted after checking the 59 row indices, comparison parameters, entropy reserves, deductions and mode selections against the program. Both algorithms apply the same adjustment to the affine lower bound of a tested triple. Only the first also uses signed BigInt divisions throughout the product bounds. The comparison table does not replace the original checks for unmodified boxes.
+
+`eighth.cjs` verifies the cover, proposed subdivisions, parameters for the selected comparisons, coefficient limits and the two scalar tables used in `suffix.cpp`. It produces the target, the bounds on $p,h,W$, the row parameters needed for slacks, and two arrays on the mesh of denominator 4,000. The suffix program expects the entire stream in order with a final marker. Generate it with the supplied program. Checks for format and ranges cannot validate arbitrary externally supplied row estimates.
+
+The second implementation uses scaled integers with denominator $10^{11}$. Products in directed divisions use signed 128-bit intermediates. The build above makes checked signed overflow or integer division by zero fatal. For a log, reduce to $1\le x\le2$ and use
+$$
+ \log x=2\sum_{j=1,3,\ldots,37}\frac{w^j}{j}+R,\qquad
+ w=(x-1)/(x+1),\quad 0\le R\le\frac{2\cdot3^{-39}}{39(1-1/9)}.
+$$
+One rounding unit covers the remainder. Powers of two use the same calculation at 2. For $e^x$ first evaluate the degree 14 exponential polynomial at $|x|/128\le1/4$ with denominator $10^{16}$. The remainder is at most $(1/4)^{15}/(15!(1-1/64))$, also covered by one unit at this scale. Take a reciprocal for negative $x$ and square seven times. Square roots in the high-entropy test only suggest integers whose two defining upper bounds are verified by multiplication.
+
+The lower envelope stores prices $a+bx/10^{11}$ on integer arguments from 0 to $10^{11}$. Insert lines in decreasing order of slope and round each crossing up to the first integer where the newer line is no larger. Taking floors commutes with minima. The `--scan` option instead examines all scores directly. The two approaches agree on the [summary for the new range](eighth-suffix.txt) and the [previous 9,896 cases](legacy-suffix.txt). The latter reproduce the counts and method choices of the JavaScript evaluation, which has a different implementation of the suffix estimates. All approaches use the written arguments, the same certificates and the row generator. The checks do not constitute a formal verification of the whole theorem.
+
+Controls include invalid comparison ranges and coefficient counts, an unknown comparison and a small envelope tested by direct evaluation. Additional test runs rejected empty and truncated streams, a wrong index or dimension, the wrong size range and an excessively large target. The [530 all-zero tests](eighth-suffix.txt) have least excess $0.36018862895$ after scaling by $M=683$. Across the direct and remaining tests the smallest recorded excess is $.0001$, the search cap.

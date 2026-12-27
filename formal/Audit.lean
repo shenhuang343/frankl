@@ -1600,3 +1600,68 @@ import Frankl
 #check Frankl.BasePattern.bound
 #check Frankl.BasePattern.rank
 #check Frankl.BasePattern.five
+
+#print axioms Frankl.ZeroEvent.loss_nonneg
+#print axioms Frankl.ZeroEvent.scale
+#print axioms Frankl.ZeroEvent.price
+#print axioms Frankl.ZeroEvent.unit_price
+#print axioms Frankl.ZeroEvent.selected
+#print axioms Frankl.ZeroEvent.bound
+#print axioms Frankl.ZeroEvent.mem_avoid
+#print axioms Frankl.ZeroEvent.output_nonneg
+#print axioms Frankl.ZeroEvent.sum_output
+#print axioms Frankl.ZeroEvent.squared
+#print axioms Frankl.ZeroEvent.output_bound
+#print axioms Frankl.ZeroEvent.input_bound
+#print axioms Frankl.ZeroEvent.certificate
+#print axioms Frankl.ZeroEvent.scaled_certificate
+#print axioms Frankl.ZeroTrace.mark_mem
+#print axioms Frankl.ZeroTrace.avoids
+#print axioms Frankl.ZeroTrace.ordinary
+#print axioms Frankl.ZeroTrace.no_top
+#print axioms Frankl.ZeroTrace.erase_avoid
+#print axioms Frankl.ZeroTrace.count
+#print axioms Frankl.ZeroTrace.exclusion
+#print axioms Frankl.ZeroPrefix.group_two
+#print axioms Frankl.ZeroPrefix.pair_upper
+#print axioms Frankl.ZeroPrefix.pair_lower
+#print axioms Frankl.ZeroPrefix.output_range
+#print axioms Frankl.ZeroPrefix.entropy_gain
+#print axioms Frankl.ZeroPrefix.extreme_gain
+#print axioms Frankl.ZeroPrefix.diameter_price
+#print axioms Frankl.ZeroPrefix.debit_nonneg
+#print axioms Frankl.ZeroPrefix.tangent
+#print axioms Frankl.ZeroPrefix.adjusted
+#print axioms Frankl.ZeroPrefix.alternative
+#check Frankl.ZeroEvent.loss_nonneg
+#check Frankl.ZeroEvent.scale
+#check Frankl.ZeroEvent.price
+#check Frankl.ZeroEvent.unit_price
+#check Frankl.ZeroEvent.selected
+#check Frankl.ZeroEvent.bound
+#check Frankl.ZeroEvent.mem_avoid
+#check Frankl.ZeroEvent.output_nonneg
+#check Frankl.ZeroEvent.sum_output
+#check Frankl.ZeroEvent.squared
+#check Frankl.ZeroEvent.output_bound
+#check Frankl.ZeroEvent.input_bound
+#check Frankl.ZeroEvent.certificate
+#check Frankl.ZeroEvent.scaled_certificate
+#check Frankl.ZeroTrace.mark_mem
+#check Frankl.ZeroTrace.avoids
+#check Frankl.ZeroTrace.ordinary
+#check Frankl.ZeroTrace.no_top
+#check Frankl.ZeroTrace.erase_avoid
+#check Frankl.ZeroTrace.count
+#check Frankl.ZeroTrace.exclusion
+#check Frankl.ZeroPrefix.group_two
+#check Frankl.ZeroPrefix.pair_upper
+#check Frankl.ZeroPrefix.pair_lower
+#check Frankl.ZeroPrefix.output_range
+#check Frankl.ZeroPrefix.entropy_gain
+#check Frankl.ZeroPrefix.extreme_gain
+#check Frankl.ZeroPrefix.diameter_price
+#check Frankl.ZeroPrefix.debit_nonneg
+#check Frankl.ZeroPrefix.tangent
+#check Frankl.ZeroPrefix.adjusted
+#check Frankl.ZeroPrefix.alternative
