@@ -1,0 +1,6 @@
+Nonempty union-closed families on four labelled points: 4959
+Proper nonempty covers: 12366, including 316 at the half cap
+Shared-threshold experiments: 17544, positive ordered input pairs: 408672
+Rejected dynamic marking on three rows: 1.732156128 > 1.584962501 bits.
+Rejected missing closure, missing cover and a reversed read order.
+At log2(m) = 400 and b = 100 the lower bound on n - b is 4769.

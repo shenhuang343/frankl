@@ -1041,3 +1041,256 @@ import Frankl
 #check Frankl.SignalFamily.half
 #check Frankl.SignalFamily.frequency
 #check Frankl.SignalFamily.label_frequency
+
+#print axioms Frankl.CommonBinary.ln
+#print axioms Frankl.CommonBinary.nn
+#print axioms Frankl.CommonBinary.unit
+#print axioms Frankl.CommonBinary.symm
+#print axioms Frankl.CommonBinary.chord
+#print axioms Frankl.CommonBinary.lower
+#print axioms Frankl.CommonBinary.high
+#print axioms Frankl.CommonBinary.decreasing
+#print axioms Frankl.CommonBinary.secant
+#print axioms Frankl.CommonBinary.profile_range
+#print axioms Frankl.CommonBinary.ordered
+#print axioms Frankl.CommonBinary.product
+#print axioms Frankl.CommonBinary.marked
+#print axioms Frankl.CommonBinary.logratio
+#print axioms Frankl.CommonBinary.tangent
+#print axioms Frankl.CommonBlocks.trace_union
+#print axioms Frankl.CommonBlocks.tests
+#print axioms Frankl.CommonBlocks.read_rest
+#print axioms Frankl.CommonBlocks.output
+#print axioms Frankl.CommonBlocks.linear
+#print axioms Frankl.CommonBlocks.square
+#print axioms Frankl.CommonBudget.expectation_log
+#print axioms Frankl.CommonBudget.input_bound
+#print axioms Frankl.CommonBudget.count
+#print axioms Frankl.CommonBudget.alphabet
+#print axioms Frankl.CommonBudget.merge_law
+#print axioms Frankl.CommonBudget.output_bound
+#print axioms Frankl.CommonCoarse.contract
+#print axioms Frankl.CommonCoarse.scaled
+#print axioms Frankl.CommonCoarse.binary_sum
+#print axioms Frankl.CommonCoarse.conditional
+#print axioms Frankl.CommonCoarse.compose
+#print axioms Frankl.CommonCoarse.commute
+#print axioms Frankl.CommonCoarse.prediction
+#print axioms Frankl.CommonCoarse.pair_push
+#print axioms Frankl.CommonCoarse.selected_pair
+#print axioms Frankl.CommonCoarse.pair_merge
+#print axioms Frankl.CommonCoarse.pair_selected
+#print axioms Frankl.CommonCoarse.joint_law
+#print axioms Frankl.CommonCoarse.union_bit
+#print axioms Frankl.CommonCoarse.loss
+#print axioms Frankl.CommonCount.included
+#print axioms Frankl.CommonCount.united
+#print axioms Frankl.CommonCount.omission
+#print axioms Frankl.CommonCount.identify
+#print axioms Frankl.CommonCount.loss
+#print axioms Frankl.CommonCount.size
+#print axioms Frankl.CommonCount.count
+#print axioms Frankl.CommonFamily.test
+#print axioms Frankl.CommonFamily.eliminate
+#print axioms Frankl.CommonFamily.tests
+#print axioms Frankl.CommonFamily.family
+#print axioms Frankl.CommonFamily.gap
+#print axioms Frankl.CommonFamily.kl
+#print axioms Frankl.CommonFamily.endpoint
+#print axioms Frankl.CommonFamily.exact_case
+#print axioms Frankl.CommonKL.positive
+#print axioms Frankl.CommonKL.support_push
+#print axioms Frankl.CommonKL.nonneg
+#print axioms Frankl.CommonKL.injective
+#print axioms Frankl.CommonKL.binary
+#print axioms Frankl.CommonKL.cell
+#print axioms Frankl.CommonKL.step
+#print axioms Frankl.CommonKL.sum_le
+#print axioms Frankl.CommonLoss.injective_support
+#print axioms Frankl.CommonLoss.trivial
+#print axioms Frankl.CommonLoss.expand
+#print axioms Frankl.CommonLoss.induction_loss
+#print axioms Frankl.CommonLoss.bound
+#print axioms Frankl.CommonMean.gain_basic
+#print axioms Frankl.CommonMean.local_bound
+#print axioms Frankl.CommonMean.common
+#print axioms Frankl.CommonMean.loss_range
+#print axioms Frankl.CommonMean.average
+#print axioms Frankl.CommonMean.rescale
+#print axioms Frankl.CommonMean.residual
+#print axioms Frankl.CommonMean.obstruction
+#print axioms Frankl.CommonMixture.marg_law
+#print axioms Frankl.CommonMixture.absolute
+#print axioms Frankl.CommonMixture.weights
+#print axioms Frankl.CommonMixture.recover
+#print axioms Frankl.CommonMixture.law
+#print axioms Frankl.CommonMixture.mean
+#print axioms Frankl.CommonMixture.KL_preserved
+#print axioms Frankl.CommonMixture.more_entropy
+#print axioms Frankl.CommonMixture.entropy_le
+#print axioms Frankl.CommonMixture.conditional
+#print axioms Frankl.CommonMixture.inherit
+#print axioms Frankl.CommonMixture.transfer
+#print axioms Frankl.CommonMixture.approximation
+#print axioms Frankl.CommonMixture.exact_mixture
+#print axioms Frankl.CommonParabola.constants
+#print axioms Frankl.CommonParabola.posA
+#print axioms Frankl.CommonParabola.posB
+#print axioms Frankl.CommonParabola.at_half
+#print axioms Frankl.CommonParabola.kappa
+#print axioms Frankl.CommonParabola.diagonal
+#print axioms Frankl.CommonParabola.pairwise
+#print axioms Frankl.CommonParabola.simple
+#print axioms Frankl.CommonParabola.cap_id
+#print axioms Frankl.CommonParabola.cap_mono
+#print axioms Frankl.CommonParabola.combine
+#print axioms Frankl.CommonParabola.mean
+#print axioms Frankl.CommonSlope.domain
+#print axioms Frankl.CommonSlope.log_bounds
+#print axioms Frankl.CommonSlope.h_bound
+#print axioms Frankl.CommonSlope.hpos
+#print axioms Frankl.CommonSlope.price_bounds
+#print axioms Frankl.CommonSlope.root_secant
+#print axioms Frankl.CommonSlope.root_error
+#print axioms Frankl.CommonSlope.majorant
+#print axioms Frankl.CommonSlope.low
+#print axioms Frankl.CommonSlope.charge
+#print axioms Frankl.CommonThreshold.exists_rule
+#print axioms Frankl.CommonThreshold.weights_mean
+#print axioms Frankl.CommonThreshold.exchange
+#print axioms Frankl.CommonThreshold.update
+#print axioms Frankl.CommonThreshold.average
+#print axioms Frankl.CommonThreshold.decrease
+#print axioms Frankl.CommonThreshold.gain
+#print axioms Frankl.CommonTree.prefix_choice
+#print axioms Frankl.CommonTree.square_choice
+#print axioms Frankl.CommonTree.total_nonneg
+#print axioms Frankl.CommonTree.chain
+#print axioms Frankl.CommonTree.induction_bound
+#print axioms Frankl.CommonTree.bound
+#check Frankl.CommonBinary.ln
+#check Frankl.CommonBinary.nn
+#check Frankl.CommonBinary.unit
+#check Frankl.CommonBinary.symm
+#check Frankl.CommonBinary.chord
+#check Frankl.CommonBinary.lower
+#check Frankl.CommonBinary.high
+#check Frankl.CommonBinary.decreasing
+#check Frankl.CommonBinary.secant
+#check Frankl.CommonBinary.profile_range
+#check Frankl.CommonBinary.ordered
+#check Frankl.CommonBinary.product
+#check Frankl.CommonBinary.marked
+#check Frankl.CommonBinary.logratio
+#check Frankl.CommonBinary.tangent
+#check Frankl.CommonBlocks.trace_union
+#check Frankl.CommonBlocks.tests
+#check Frankl.CommonBlocks.read_rest
+#check Frankl.CommonBlocks.output
+#check Frankl.CommonBlocks.linear
+#check Frankl.CommonBlocks.square
+#check Frankl.CommonBudget.expectation_log
+#check Frankl.CommonBudget.input_bound
+#check Frankl.CommonBudget.count
+#check Frankl.CommonBudget.alphabet
+#check Frankl.CommonBudget.merge_law
+#check Frankl.CommonBudget.output_bound
+#check Frankl.CommonCoarse.contract
+#check Frankl.CommonCoarse.scaled
+#check Frankl.CommonCoarse.binary_sum
+#check Frankl.CommonCoarse.conditional
+#check Frankl.CommonCoarse.compose
+#check Frankl.CommonCoarse.commute
+#check Frankl.CommonCoarse.prediction
+#check Frankl.CommonCoarse.pair_push
+#check Frankl.CommonCoarse.selected_pair
+#check Frankl.CommonCoarse.pair_merge
+#check Frankl.CommonCoarse.pair_selected
+#check Frankl.CommonCoarse.joint_law
+#check Frankl.CommonCoarse.union_bit
+#check Frankl.CommonCoarse.loss
+#check Frankl.CommonCount.included
+#check Frankl.CommonCount.united
+#check Frankl.CommonCount.omission
+#check Frankl.CommonCount.identify
+#check Frankl.CommonCount.loss
+#check Frankl.CommonCount.size
+#check Frankl.CommonCount.count
+#check Frankl.CommonFamily.test
+#check Frankl.CommonFamily.eliminate
+#check Frankl.CommonFamily.tests
+#check Frankl.CommonFamily.family
+#check Frankl.CommonFamily.gap
+#check Frankl.CommonFamily.kl
+#check Frankl.CommonFamily.endpoint
+#check Frankl.CommonFamily.exact_case
+#check Frankl.CommonKL.positive
+#check Frankl.CommonKL.support_push
+#check Frankl.CommonKL.nonneg
+#check Frankl.CommonKL.injective
+#check Frankl.CommonKL.binary
+#check Frankl.CommonKL.cell
+#check Frankl.CommonKL.step
+#check Frankl.CommonKL.sum_le
+#check Frankl.CommonLoss.injective_support
+#check Frankl.CommonLoss.trivial
+#check Frankl.CommonLoss.expand
+#check Frankl.CommonLoss.induction_loss
+#check Frankl.CommonLoss.bound
+#check Frankl.CommonMean.gain_basic
+#check Frankl.CommonMean.local_bound
+#check Frankl.CommonMean.common
+#check Frankl.CommonMean.loss_range
+#check Frankl.CommonMean.average
+#check Frankl.CommonMean.rescale
+#check Frankl.CommonMean.residual
+#check Frankl.CommonMean.obstruction
+#check Frankl.CommonMixture.marg_law
+#check Frankl.CommonMixture.absolute
+#check Frankl.CommonMixture.weights
+#check Frankl.CommonMixture.recover
+#check Frankl.CommonMixture.law
+#check Frankl.CommonMixture.mean
+#check Frankl.CommonMixture.KL_preserved
+#check Frankl.CommonMixture.more_entropy
+#check Frankl.CommonMixture.entropy_le
+#check Frankl.CommonMixture.conditional
+#check Frankl.CommonMixture.inherit
+#check Frankl.CommonMixture.transfer
+#check Frankl.CommonMixture.approximation
+#check Frankl.CommonMixture.exact_mixture
+#check Frankl.CommonParabola.constants
+#check Frankl.CommonParabola.posA
+#check Frankl.CommonParabola.posB
+#check Frankl.CommonParabola.at_half
+#check Frankl.CommonParabola.kappa
+#check Frankl.CommonParabola.diagonal
+#check Frankl.CommonParabola.pairwise
+#check Frankl.CommonParabola.simple
+#check Frankl.CommonParabola.cap_id
+#check Frankl.CommonParabola.cap_mono
+#check Frankl.CommonParabola.combine
+#check Frankl.CommonParabola.mean
+#check Frankl.CommonSlope.domain
+#check Frankl.CommonSlope.log_bounds
+#check Frankl.CommonSlope.h_bound
+#check Frankl.CommonSlope.hpos
+#check Frankl.CommonSlope.price_bounds
+#check Frankl.CommonSlope.root_secant
+#check Frankl.CommonSlope.root_error
+#check Frankl.CommonSlope.majorant
+#check Frankl.CommonSlope.low
+#check Frankl.CommonSlope.charge
+#check Frankl.CommonThreshold.exists_rule
+#check Frankl.CommonThreshold.weights_mean
+#check Frankl.CommonThreshold.exchange
+#check Frankl.CommonThreshold.update
+#check Frankl.CommonThreshold.average
+#check Frankl.CommonThreshold.decrease
+#check Frankl.CommonThreshold.gain
+#check Frankl.CommonTree.prefix_choice
+#check Frankl.CommonTree.square_choice
+#check Frankl.CommonTree.total_nonneg
+#check Frankl.CommonTree.chain
+#check Frankl.CommonTree.induction_bound
+#check Frankl.CommonTree.bound

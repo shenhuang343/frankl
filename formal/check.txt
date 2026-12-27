@@ -2113,9 +2113,628 @@ Frankl.SignalFamily.label_frequency {B C : Type} [Fintype B] [Fintype C] [Decida
         (Real.log ↑F.card -
           2 * Frankl.Information.entropy (Frankl.SignalSplit.push (Frankl.SignalFamily.uniform F) L)) ≤
       ↑(Frankl.SignalFamily.degree F i) / ↑F.card * Real.log ↑F.card
+'Frankl.CommonBinary.ln' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBinary.nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBinary.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBinary.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBinary.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBinary.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBinary.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBinary.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBinary.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBinary.profile_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBinary.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBinary.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBinary.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBinary.logratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBinary.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBlocks.trace_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBlocks.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBlocks.read_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBlocks.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBlocks.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBlocks.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBudget.expectation_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBudget.input_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBudget.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBudget.alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBudget.merge_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonBudget.output_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonCoarse.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonCoarse.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonCoarse.binary_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonCoarse.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonCoarse.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonCoarse.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonCoarse.prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonCoarse.pair_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonCoarse.selected_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonCoarse.pair_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonCoarse.pair_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonCoarse.joint_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonCoarse.union_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonCoarse.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonCount.included' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonCount.united' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonCount.omission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonCount.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonCount.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonCount.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonCount.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonFamily.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonFamily.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonFamily.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonFamily.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonFamily.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonFamily.kl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonFamily.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonFamily.exact_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonKL.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonKL.support_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonKL.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonKL.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonKL.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonKL.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonKL.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonKL.sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonLoss.injective_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonLoss.trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonLoss.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonLoss.induction_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonLoss.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonMean.gain_basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonMean.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonMean.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonMean.loss_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonMean.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonMean.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonMean.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonMean.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonMixture.marg_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonMixture.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonMixture.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonMixture.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonMixture.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonMixture.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonMixture.KL_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonMixture.more_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonMixture.entropy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonMixture.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonMixture.inherit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonMixture.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonMixture.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonMixture.exact_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonParabola.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonParabola.posA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonParabola.posB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonParabola.at_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonParabola.kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonParabola.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonParabola.pairwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonParabola.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonParabola.cap_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonParabola.cap_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonParabola.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonParabola.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonSlope.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonSlope.log_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonSlope.h_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonSlope.hpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonSlope.price_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonSlope.root_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonSlope.root_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonSlope.majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonSlope.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonSlope.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonThreshold.exists_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonThreshold.weights_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonThreshold.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonThreshold.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonThreshold.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonThreshold.decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonThreshold.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonTree.prefix_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonTree.square_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonTree.total_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonTree.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonTree.induction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CommonTree.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.CommonBinary.ln : 0 < Real.log 2
+Frankl.CommonBinary.nn {x : ℝ} (hx : x ∈ Set.Icc 0 1) : 0 ≤ Frankl.CommonBinary.h x
+Frankl.CommonBinary.unit (x : ℝ) : Frankl.CommonBinary.h x ≤ 1
+Frankl.CommonBinary.symm (x : ℝ) : Frankl.CommonBinary.h (1 - x) = Frankl.CommonBinary.h x
+Frankl.CommonBinary.chord {x y : ℝ} (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+  (e : a + b = 1) : a * Frankl.CommonBinary.h x + b * Frankl.CommonBinary.h y ≤ Frankl.CommonBinary.h (a * x + b * y)
+Frankl.CommonBinary.lower {x : ℝ} (hx : x ∈ Set.Icc 0 (1 / 2)) : 2 * x ≤ Frankl.CommonBinary.h x
+Frankl.CommonBinary.high {x : ℝ} (hx : x ∈ Set.Icc (1 / 2) 1) : 2 * (1 - x) ≤ Frankl.CommonBinary.h x
+Frankl.CommonBinary.decreasing {x y : ℝ} (hx : 1 / 2 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) :
+  Frankl.CommonBinary.h y ≤ Frankl.CommonBinary.h x
+Frankl.CommonBinary.secant {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) :
+  (1 - y) * Frankl.CommonBinary.h x ≤ (1 - x) * Frankl.CommonBinary.h y
+Frankl.CommonBinary.profile_range {x : ℝ} (hx : x ∈ Set.Icc 0 1) :
+  Frankl.CommonBinary.h x ≤ Frankl.CommonBinary.profile x ∧
+    0 ≤ Frankl.CommonBinary.profile x ∧ Frankl.CommonBinary.profile x ≤ 1
+Frankl.CommonBinary.ordered {x y : ℝ} (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) (u : x ≤ y) :
+  Frankl.CommonBinary.profile x * Frankl.CommonBinary.profile y ≤ Frankl.CommonBinary.h x
+Frankl.CommonBinary.product {x y : ℝ} (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) :
+  Frankl.CommonBinary.profile x * Frankl.CommonBinary.profile y ≤ Frankl.CommonBinary.h (min x y)
+Frankl.CommonBinary.marked {x y : ℝ} (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) {a b : ℝ}
+  (ha : a = 0 ∨ a = 1 ∧ x = 1) (hb : b = 0 ∨ b = 1 ∧ y = 1) :
+  Frankl.CommonBinary.profile x * Frankl.CommonBinary.profile y +
+      (a * Frankl.CommonBinary.h y + Frankl.CommonBinary.h x * b) ≤
+    Frankl.CommonBinary.h (min x y)
+Frankl.CommonBinary.logratio {x y : ℝ} (hy : 0 < y) : x * Real.log (x / y) = x * Real.log x - x * Real.log y
+Frankl.CommonBinary.tangent {x y : ℝ} (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Ioo 0 1) :
+  2 * (x - y) ^ 2 ≤
+    (Frankl.CommonBinary.h y - Frankl.CommonBinary.h x) * Real.log 2 - (Real.log y - Real.log (1 - y)) * (x - y)
+Frankl.CommonBlocks.trace_union {C : Type} [DecidableEq C] (R a b : Finset C) :
+  Frankl.CommonBlocks.trace R (a ∪ b) = Frankl.CommonBlocks.trace R a ∪ Frankl.CommonBlocks.trace R b
+Frankl.CommonBlocks.tests {C : Type} [DecidableEq C] {F : Finset (Finset C)} {R : Finset C} {r : C → C} {P : ℝ}
+  (hF : 0 < F.card) (cov : Frankl.CommonBlocks.covered F R r)
+  (bound : ∀ (i : C), ↑(Frankl.SignalFamily.degree F i) / ↑F.card ≤ P) :
+  Frankl.SignalTree.Tests (Frankl.SignalFamily.uniform F) (fun a b => ↑a ∪ ↑b) (fun a => Frankl.CommonBlocks.trace R ↑a)
+    (Frankl.SignalFamily.bit fun a => ↑a) (Frankl.SignalFamily.bit id) (Frankl.CommonBlocks.flag r) 0 (1 - P)
+Frankl.CommonBlocks.read_rest {C : Type} [Fintype C] [DecidableEq C] (F : Finset (Finset C)) (R : Finset C) (a b : ↥F)
+  (e : Frankl.CommonBlocks.trace R ↑a = Frankl.CommonBlocks.trace R ↑b)
+  (bits : ∀ i ∈ Rᶜ.toList, Frankl.SignalFamily.bit (fun r => ↑r) i a = Frankl.SignalFamily.bit (fun r => ↑r) i b) :
+  a = b
+Frankl.CommonBlocks.output {C : Type} [Fintype C] [DecidableEq C] {F : Finset (Finset C)} {R : Finset C}
+  (hF : 0 < F.card) (closed : Frankl.SignalFamily.Closed F) :
+  Frankl.SignalMean.pair (Frankl.CommonBlocks.labels F R)
+          (Frankl.SignalCap.cap fun i j => Frankl.CommonBudget.fibre F (Frankl.CommonBlocks.trace R) (i ∪ j)) /
+        Real.log 2 +
+      Frankl.CommonBlocks.D F R ≤
+    Frankl.CommonBudget.capacity F
+Frankl.CommonBlocks.linear {C : Type} [Fintype C] [DecidableEq C] {F : Finset (Finset C)} {R : Finset C} {r : C → C}
+  {P : ℝ} (hF : 0 < F.card) (closed : Frankl.SignalFamily.Closed F) (cov : Frankl.CommonBlocks.covered F R r)
+  (bound : ∀ (i : C), ↑(Frankl.SignalFamily.degree F i) / ↑F.card ≤ P) (z : ℝ) :
+  (1 - 2 * P + 2 * z) * (Frankl.CommonBudget.capacity F - Frankl.CommonBlocks.K F R) ≤
+    Frankl.CommonBlocks.K F R - Frankl.CommonBlocks.D F R + ↑Rᶜ.card * z ^ 2
+Frankl.CommonBlocks.square {C : Type} [Fintype C] [DecidableEq C] {F : Finset (Finset C)} {R : Finset C} {r : C → C}
+  {P : ℝ} (hF : 0 < F.card) (closed : Frankl.SignalFamily.Closed F) (cov : Frankl.CommonBlocks.covered F R r)
+  (bound : ∀ (i : C), ↑(Frankl.SignalFamily.degree F i) / ↑F.card ≤ P) (extra : 0 < Rᶜ.card) :
+  (1 - 2 * P) * (Frankl.CommonBudget.capacity F - Frankl.CommonBlocks.K F R) +
+      (Frankl.CommonBudget.capacity F - Frankl.CommonBlocks.K F R) ^ 2 / ↑Rᶜ.card ≤
+    Frankl.CommonBlocks.K F R - Frankl.CommonBlocks.D F R
+Frankl.CommonBudget.expectation_log {A B : Type} [Fintype A] [Fintype B] {μ : A → ℝ} (l : A → B) :
+  (Frankl.SignalMean.E μ fun a => Real.log (Frankl.SignalSplit.push μ l (l a))) =
+    -Frankl.Information.entropy (Frankl.SignalSplit.push μ l)
+Frankl.CommonBudget.input_bound {A B Ω : Type} [Fintype A] [Fintype B] {μ : A → ℝ} (P : Frankl.SignalMean.Law μ)
+  {F : Finset Ω} (m : 0 < F.card) {l : A → B} {X : A → Ω} (rows : ∀ (a : A), 0 < μ a → X a ∈ F)
+  (inj : ∀ (a b : A), l a = l b → X a = X b → a = b) :
+  Frankl.CommonTree.bits μ - Frankl.CommonTree.bits (Frankl.SignalSplit.push μ l) ≤ Frankl.CommonBudget.capacity F
+Frankl.CommonBudget.count {B Ω : Type} [Fintype B] (F : Finset Ω) (T : Ω → B) :
+  ∑ j, ↑(Frankl.CommonBudget.fibre F T j).card = ↑F.card
+Frankl.CommonBudget.alphabet {B Ω : Type} [Fintype B] {w : B → ℝ} (hw : Frankl.SignalMean.Law w) {F : Finset Ω}
+  (T : Ω → B) (h : ∀ (j : B), 0 < w j → (Frankl.CommonBudget.fibre F T j).Nonempty) :
+  (Frankl.SignalMean.E w fun j => Frankl.SignalCap.size (Frankl.CommonBudget.fibre F T j)) / Real.log 2 +
+      Frankl.CommonTree.bits w ≤
+    Frankl.CommonBudget.capacity F
+Frankl.CommonBudget.merge_law {B : Type} [Fintype B] {w : B → ℝ} (hw : Frankl.SignalMean.Law w) (U : B → B → B) :
+  Frankl.SignalMean.Law (Frankl.CommonBudget.merged w U)
+Frankl.CommonBudget.output_bound {B Ω : Type} [Fintype B] {w : B → ℝ} (hw : Frankl.SignalMean.Law w) (F : Finset Ω)
+  (T : Ω → B) (U : B → B → B) (s : ∀ (i j : B), 0 < w i → 0 < w j → (Frankl.CommonBudget.fibre F T (U i j)).Nonempty) :
+  Frankl.SignalMean.pair w (Frankl.SignalCap.cap fun i j => Frankl.CommonBudget.fibre F T (U i j)) / Real.log 2 +
+      Frankl.CommonTree.bits (Frankl.CommonBudget.merged w U) ≤
+    Frankl.CommonBudget.capacity F
+Frankl.CommonCoarse.contract {I J : Type} [Fintype I] [Fintype J] {u w : I → ℝ} (hu : ∀ (i : I), 0 ≤ u i)
+  (hw : ∀ (i : I), 0 ≤ w i) (s : ∀ (i : I), 0 < u i → 0 < w i) (f : I → J) :
+  ∑ j, Frankl.Information.term (Frankl.SignalSplit.push u f j) (Frankl.SignalSplit.push w f j) ≤
+    ∑ i, Frankl.Information.term (u i) (w i)
+Frankl.CommonCoarse.scaled (w x : ℝ) : Frankl.Information.term (w * x) w = w * (x * Real.log x)
+Frankl.CommonCoarse.binary_sum {I : Type} [Fintype I] (w x : I → ℝ) :
+  Frankl.SignalMean.E w (Frankl.SignalMean.bitH x) =
+    -(∑ i, Frankl.Information.term (w i * x i) (w i) + ∑ i, Frankl.Information.term (w i * (1 - x i)) (w i))
+Frankl.CommonCoarse.conditional {I J : Type} [Fintype I] [Fintype J] {w x : I → ℝ} {y : J → ℝ} {g : I → J}
+  (hw : Frankl.SignalMean.Law w) (hx : ∀ (i : I), x i ∈ Set.Icc 0 1)
+  (avg : ∀ (j : J), Frankl.SignalSplit.push (fun i => w i * x i) g j = Frankl.SignalSplit.push w g j * y j) :
+  Frankl.SignalMean.E w (Frankl.SignalMean.bitH x) ≤
+    Frankl.SignalMean.E (Frankl.SignalSplit.push w g) (Frankl.SignalMean.bitH y)
+Frankl.CommonCoarse.compose {A I J : Type} [Fintype A] [Fintype I] (μ : A → ℝ) (f : A → I) (g : I → J) :
+  Frankl.SignalSplit.push (Frankl.SignalSplit.push μ f) g = Frankl.SignalSplit.push μ fun a => g (f a)
+Frankl.CommonCoarse.commute {A J : Type} [Fintype A] (μ : A → ℝ) (f : A → J) (b : J → Bool) :
+  Frankl.CommonCoarse.selected (Frankl.SignalSplit.push μ f) b =
+    Frankl.SignalSplit.push (Frankl.CommonCoarse.selected μ fun i => b (f i)) f
+Frankl.CommonCoarse.prediction {A I : Type} [Fintype A] [Fintype I] {μ : A → ℝ} (P : Frankl.SignalMean.Law μ)
+  (f : A → I) (b : A → Bool) :
+  Frankl.SignalSplit.push (Frankl.CommonCoarse.selected μ b) f = fun i =>
+    Frankl.SignalSplit.push μ f i * Frankl.SignalSplit.forecast μ f b i
+Frankl.CommonCoarse.pair_push {A I : Type} [Fintype A] (μ : A → ℝ) (f : A → I) :
+  (Frankl.SignalSplit.push (Frankl.CommonBudget.joint μ) fun z => (f z.1, f z.2)) =
+    Frankl.CommonBudget.joint (Frankl.SignalSplit.push μ f)
+Frankl.CommonCoarse.selected_pair {A : Type} (μ : A → ℝ) (b : A → Bool) :
+  (Frankl.CommonCoarse.selected (Frankl.CommonBudget.joint μ) fun z => b z.1 && b z.2) =
+    Frankl.CommonBudget.joint (Frankl.CommonCoarse.selected μ b)
+Frankl.CommonCoarse.pair_merge {A I : Type} [Fintype A] [Fintype I] (μ : A → ℝ) (U : A → A → A) (f : A → I)
+  (V : I → I → I) (join : ∀ (a b : A), f (U a b) = V (f a) (f b)) :
+  Frankl.SignalSplit.push (Frankl.CommonBudget.merged μ U) f =
+    Frankl.CommonBudget.merged (Frankl.SignalSplit.push μ f) V
+Frankl.CommonCoarse.pair_selected {A I : Type} [Fintype A] [Fintype I] (μ : A → ℝ) (U : A → A → A) (f : A → I)
+  (V : I → I → I) (join : ∀ (a b : A), f (U a b) = V (f a) (f b)) (b : A → Bool)
+  (hom : ∀ (a r : A), b (U a r) = (b a && b r)) :
+  Frankl.SignalSplit.push (Frankl.CommonCoarse.selected (Frankl.CommonBudget.merged μ U) b) f =
+    Frankl.CommonBudget.merged (Frankl.SignalSplit.push (Frankl.CommonCoarse.selected μ b) f) V
+Frankl.CommonCoarse.joint_law {A : Type} [Fintype A] {μ : A → ℝ} (hw : Frankl.SignalMean.Law μ) :
+  Frankl.SignalMean.Law (Frankl.CommonBudget.joint μ)
+Frankl.CommonCoarse.union_bit {A I : Type} [Fintype A] [Fintype I] {μ : A → ℝ} (P : Frankl.SignalMean.Law μ)
+  (U : A → A → A) (f : A → I) (V : I → I → I) (join : ∀ (a b : A), f (U a b) = V (f a) (f b)) (b : A → Bool)
+  (hom : ∀ (a r : A), b (U a r) = (b a && b r)) :
+  Frankl.SignalMean.pair (Frankl.SignalSplit.push μ f) (Frankl.SignalMean.iidH (Frankl.SignalSplit.forecast μ f b)) ≤
+    Frankl.SignalMean.E (Frankl.SignalSplit.push (Frankl.CommonBudget.merged μ U) f)
+      (Frankl.SignalMean.bitH (Frankl.SignalSplit.forecast (Frankl.CommonBudget.merged μ U) f b))
+Frankl.CommonCoarse.loss {A I : Type} [Fintype A] [Fintype I] {μ : A → ℝ} (P : Frankl.SignalMean.Law μ) (U : A → A → A)
+  (f : A → I) (V : I → I → I) (join : ∀ (a b : A), f (U a b) = V (f a) (f b)) (b : A → Bool)
+  (hom : ∀ (a r : A), b (U a r) = (b a && b r)) {q : ℝ} (hq : 1 / 2 ≤ q)
+  (omitBit : q ≤ Frankl.SignalMean.E μ fun a => Frankl.SignalSplit.miss (b a)) :
+  Frankl.SignalMean.E (Frankl.SignalSplit.push μ f) (Frankl.SignalMean.bitH (Frankl.SignalSplit.forecast μ f b)) -
+      Frankl.SignalMean.E (Frankl.SignalSplit.push (Frankl.CommonBudget.merged μ U) f)
+        (Frankl.SignalMean.bitH (Frankl.SignalSplit.forecast (Frankl.CommonBudget.merged μ U) f b)) ≤
+    Frankl.CommonParabola.cap q
+Frankl.CommonCount.included {C : Type} [DecidableEq C] {F : Finset (Finset C)} {R : Finset C} (S : Finset C)
+  (h : 0 < Frankl.CommonBlocks.labels F R S) : S ⊆ R
+Frankl.CommonCount.united {C : Type} [Fintype C] [DecidableEq C] {F : Finset (Finset C)} {R : Finset C}
+  (hF : 0 < F.card) (S : Finset C)
+  (h : 0 < Frankl.CommonBudget.merged (Frankl.CommonBlocks.labels F R) (fun a b => a ∪ b) S) : S ⊆ R
+Frankl.CommonCount.omission {C : Type} [Fintype C] [DecidableEq C] {F : Finset (Finset C)} {R : Finset C} {P : ℝ}
+  (hF : 0 < F.card) (bound : ∀ (i : C), ↑(Frankl.SignalFamily.degree F i) / ↑F.card ≤ P) (i : C) :
+  1 - P ≤
+    Frankl.SignalMean.E (Frankl.CommonBlocks.labels F R) fun a =>
+      Frankl.SignalSplit.miss (Frankl.SignalFamily.bit id i a)
+Frankl.CommonCount.identify {C : Type} [DecidableEq C] {R : Finset C} (a b : Finset C) (s : a ⊆ R) (t : b ⊆ R)
+  (h : ∀ i ∈ R.toList, Frankl.SignalFamily.bit id i a = Frankl.SignalFamily.bit id i b) : a = b
+Frankl.CommonCount.loss {C : Type} [Fintype C] [DecidableEq C] {F : Finset (Finset C)} {R : Finset C} {P : ℝ}
+  (hF : 0 < F.card) (hP : P ≤ 1 / 2) (bound : ∀ (i : C), ↑(Frankl.SignalFamily.degree F i) / ↑F.card ≤ P) :
+  Frankl.CommonBlocks.K F R - Frankl.CommonBlocks.D F R ≤ ↑R.card * Frankl.CommonCount.lossRate P
+Frankl.CommonCount.size {C : Type} [Fintype C] [DecidableEq C] {F : Finset (Finset C)} {R : Finset C}
+  (hF : 0 < F.card) : Frankl.CommonBlocks.K F R ≤ ↑R.card
+Frankl.CommonCount.count {C : Type} [Fintype C] [DecidableEq C] {F : Finset (Finset C)} {R : Finset C} {r : C → C}
+  {P : ℝ} (hF : 0 < F.card) (closed : Frankl.SignalFamily.Closed F) (cov : Frankl.CommonBlocks.covered F R r)
+  (bound : ∀ (i : C), ↑(Frankl.SignalFamily.degree F i) / ↑F.card ≤ P) (hP : P ≤ 1 / 2) (extra : 0 < Rᶜ.card)
+  (large : ↑R.card ≤ Frankl.CommonBudget.capacity F) :
+  (1 - 2 * P) * (Frankl.CommonBudget.capacity F - ↑R.card) + (Frankl.CommonBudget.capacity F - ↑R.card) ^ 2 / ↑Rᶜ.card ≤
+    ↑R.card * Frankl.CommonCount.lossRate P
+Frankl.CommonFamily.test {A B C Ω : Type} [Fintype A] [Fintype B] {μ : A → ℝ} {J : A → A → Ω} {label : A → B}
+  {b : C → A → Bool} {c : C → Ω → Bool} {M : C → B → ℝ} {q δ y : ℝ} (P : Frankl.SignalMean.Law μ)
+  (g : Frankl.SignalTree.Tests μ J label b c M q δ) (hy : y ∈ Set.Ioc (1 / 2) (5 / 8)) (cs : List C) {F : Finset Ω}
+  (hold : ∀ (a r : A), 0 < μ a → 0 < μ r → J a r ∈ F)
+  (inj : ∀ (a r : A), label a = label r → (∀ i ∈ cs, b i a = b i r) → a = r) :
+  (2 * q - (2 * y - 1) + Frankl.CommonSlope.price y * Frankl.CommonSlope.rate y) * Frankl.CommonFamily.given μ label ≤
+    Frankl.CommonBudget.capacity F + Frankl.CommonSlope.price y * Frankl.CommonFamily.rateCost μ b M cs label
+Frankl.CommonFamily.eliminate {y L H R : ℝ} (hy : y ∈ Set.Ioc (1 / 2) (5 / 8)) (eh : H ≤ L)
+  (t :
+    (2 * y - (2 * y - 1) + Frankl.CommonSlope.price y * Frankl.CommonSlope.rate y) * H ≤
+      L + Frankl.CommonSlope.price y * R) :
+  Frankl.CommonSlope.rate y * L ≤ L - H + R
+Frankl.CommonFamily.tests {A B C : Type} [Fintype A] {μ : A → ℝ} {label : A → B} {q : ℝ} [DecidableEq C]
+  {X : A → Finset C} (P : Frankl.SignalMean.Law μ) (mean : ∀ (i : C), Frankl.SignalFamily.freq μ X i ≤ 1 - q) :
+  Frankl.SignalTree.Tests μ (fun a r => X a ∪ X r) label (Frankl.SignalFamily.bit X) (Frankl.SignalFamily.bit id)
+    (Frankl.SignalFamily.mark μ X label) q 0
+Frankl.CommonFamily.family {A B C : Type} [Fintype A] [Fintype B] {μ : A → ℝ} {label : A → B} {q y : ℝ} [DecidableEq C]
+  {F : Finset (Finset C)} {X : A → Finset C} (P : Frankl.SignalMean.Law μ) (closed : Frankl.SignalFamily.Closed F)
+  (rows : ∀ (a : A), 0 < μ a → X a ∈ F) (hy : y ∈ Set.Ioc (1 / 2) (5 / 8))
+  (mean : ∀ (i : C), Frankl.SignalFamily.freq μ X i ≤ 1 - q) (cs : List C)
+  (inj :
+    ∀ (a r : A),
+      label a = label r → (∀ i ∈ cs, Frankl.SignalFamily.bit X i a = Frankl.SignalFamily.bit X i r) → a = r) :
+  (2 * q - (2 * y - 1) + Frankl.CommonSlope.price y * Frankl.CommonSlope.rate y) * Frankl.CommonFamily.given μ label ≤
+    Frankl.CommonBudget.capacity F + Frankl.CommonSlope.price y * Frankl.CommonFamily.forecastCost μ X label cs
+Frankl.CommonFamily.gap {A B C : Type} [Fintype A] [Fintype B] {μ : A → ℝ} {label : A → B} {y : ℝ} [DecidableEq C]
+  {F : Finset (Finset C)} {X : A → Finset C} (P : Frankl.SignalMean.Law μ) (closed : Frankl.SignalFamily.Closed F)
+  (hF : 0 < F.card) (rows : ∀ (a : A), 0 < μ a → X a ∈ F) (hy : y ∈ Set.Ioc (1 / 2) (5 / 8))
+  (mean : ∀ (i : C), Frankl.SignalFamily.freq μ X i ≤ 1 - y) (cs : List C)
+  (inj :
+    ∀ (a r : A),
+      label a = label r → (∀ i ∈ cs, Frankl.SignalFamily.bit X i a = Frankl.SignalFamily.bit X i r) → a = r) :
+  Frankl.CommonSlope.rate y * Frankl.CommonBudget.capacity F ≤
+    Frankl.CommonBudget.capacity F - Frankl.CommonFamily.given μ label + Frankl.CommonFamily.forecastCost μ X label cs
+Frankl.CommonFamily.kl {A B C : Type} [Fintype A] [Fintype B] {μ ν : A → ℝ} {label : A → B} {y : ℝ} [DecidableEq C]
+  {F : Finset (Finset C)} {X : A → Finset C} (P : Frankl.SignalMean.Law μ) (Q : Frankl.SignalMean.Law ν)
+  (s : Frankl.CommonKL.supports μ ν) (closed : Frankl.SignalFamily.Closed F) (hF : 0 < F.card)
+  (rows : ∀ (a : A), 0 < μ a → X a ∈ F) (hy : y ∈ Set.Ioc (1 / 2) (5 / 8))
+  (mean : ∀ (i : C), Frankl.SignalFamily.freq μ X i ≤ 1 - y) (cs : List C)
+  (inj :
+    ∀ (a r : A), label a = label r → (∀ i ∈ cs, Frankl.SignalFamily.bit X i a = Frankl.SignalFamily.bit X i r) → a = r)
+  (model : Frankl.CommonFamily.fits μ ν X label cs) :
+  Frankl.CommonSlope.rate y * Frankl.CommonBudget.capacity F +
+      Frankl.CommonKL.D (Frankl.SignalSplit.push μ label) (Frankl.SignalSplit.push ν label) ≤
+    Frankl.CommonBudget.capacity F - Frankl.CommonFamily.given μ label + Frankl.CommonKL.D μ ν
+Frankl.CommonFamily.endpoint {q H L : ℝ} (positive : 0 ≤ q) (zero : 0 ≤ L)
+  (u :
+    ∀ y ∈ Set.Ioc (1 / 2) (5 / 8),
+      (2 * q - (2 * y - 1) + Frankl.CommonSlope.price y * Frankl.CommonSlope.rate y) * H ≤ L) :
+  2 * q * H ≤ L
+Frankl.CommonFamily.exact_case {A B C : Type} [Fintype A] [Fintype B] {μ : A → ℝ} {label : A → B} {q : ℝ}
+  [DecidableEq C] {F : Finset (Finset C)} {X : A → Finset C} (P : Frankl.SignalMean.Law μ)
+  (closed : Frankl.SignalFamily.Closed F) (rows : ∀ (a : A), 0 < μ a → X a ∈ F) (positive : 0 ≤ q)
+  (mean : ∀ (i : C), Frankl.SignalFamily.freq μ X i ≤ 1 - q) (cs : List C)
+  (inj :
+    ∀ (a r : A), label a = label r → (∀ i ∈ cs, Frankl.SignalFamily.bit X i a = Frankl.SignalFamily.bit X i r) → a = r)
+  (model : Frankl.CommonFamily.fits μ μ X label cs) :
+  2 * q * Frankl.CommonFamily.given μ label ≤ Frankl.CommonBudget.capacity F
+Frankl.CommonKL.positive {A I : Type} [Fintype A] {μ : A → ℝ} (P : Frankl.SignalMean.Law μ) (f : A → I) (a : A)
+  (ha : 0 < μ a) : 0 < Frankl.SignalSplit.push μ f (f a)
+Frankl.CommonKL.support_push {A I : Type} [Fintype A] {μ ν : A → ℝ} (Q : Frankl.SignalMean.Law ν)
+  (s : Frankl.CommonKL.supports μ ν) (f : A → I) :
+  Frankl.CommonKL.supports (Frankl.SignalSplit.push μ f) (Frankl.SignalSplit.push ν f)
+Frankl.CommonKL.nonneg {A : Type} [Fintype A] {μ ν : A → ℝ} (p : Frankl.SignalMean.Law μ) (q : Frankl.SignalMean.Law ν)
+  (s : Frankl.CommonKL.supports μ ν) : 0 ≤ Frankl.CommonKL.D μ ν
+Frankl.CommonKL.injective {A I : Type} [Fintype A] [Fintype I] {f : A → I} (μ ν : A → ℝ) (inj : Function.Injective f) :
+  Frankl.CommonKL.D (Frankl.SignalSplit.push μ f) (Frankl.SignalSplit.push ν f) = Frankl.CommonKL.D μ ν
+Frankl.CommonKL.binary {x y : ℝ} (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) (s : 0 < x → 0 < y) (s' : x < 1 → y < 1)
+  (m : ℝ) (legal : m = 0 → y ≤ 1 / 2) (hm : m = 0 ∨ m = 1) :
+  Frankl.CommonSlope.loss x m * Real.log 2 ≤ Frankl.Information.term x y + Frankl.Information.term (1 - x) (1 - y)
+Frankl.CommonKL.cell {A I : Type} [Fintype A] [Fintype I] {μ ν : A → ℝ} (P : Frankl.SignalMean.Law μ)
+  (Q : Frankl.SignalMean.Law ν) (s : Frankl.CommonKL.supports μ ν) (f : A → I) (b : A → Bool) (i : I) (m : ℝ)
+  (legal : 0 < Frankl.SignalSplit.push μ f i → m = 0 → Frankl.SignalSplit.forecast ν f b i ≤ 1 / 2)
+  (hm : m = 0 ∨ m = 1) :
+  Frankl.Information.term (Frankl.SignalSplit.push μ f i) (Frankl.SignalSplit.push ν f i) +
+      Frankl.SignalSplit.push μ f i * Frankl.CommonSlope.loss (Frankl.SignalSplit.forecast μ f b i) m * Real.log 2 ≤
+    ∑ r,
+      Frankl.Information.term (Frankl.SignalSplit.push μ (Frankl.SignalSplit.refineBy f b) (i, r))
+        (Frankl.SignalSplit.push ν (Frankl.SignalSplit.refineBy f b) (i, r))
+Frankl.CommonKL.step {A I : Type} [Fintype A] [Fintype I] {μ ν : A → ℝ} (P : Frankl.SignalMean.Law μ)
+  (Q : Frankl.SignalMean.Law ν) (s : Frankl.CommonKL.supports μ ν) (f : A → I) (b : A → Bool) (m : I → ℝ)
+  (legal : ∀ (i : I), 0 < Frankl.SignalSplit.push μ f i → m i = 0 → Frankl.SignalSplit.forecast ν f b i ≤ 1 / 2)
+  (hm : ∀ (i : I), m i = 0 ∨ m i = 1) :
+  Frankl.CommonKL.D (Frankl.SignalSplit.push μ f) (Frankl.SignalSplit.push ν f) +
+      Frankl.CommonMean.charge (Frankl.SignalSplit.push μ f) (Frankl.SignalSplit.forecast μ f b) m ≤
+    Frankl.CommonKL.D (Frankl.SignalSplit.push μ (Frankl.SignalSplit.refineBy f b))
+      (Frankl.SignalSplit.push ν (Frankl.SignalSplit.refineBy f b))
+Frankl.CommonKL.sum_le {A B I C : Type} [Fintype A] [Fintype I] {μ ν : A → ℝ} (P : Frankl.SignalMean.Law μ)
+  (Q : Frankl.SignalMean.Law ν) (s : Frankl.CommonKL.supports μ ν) (b : C → A → Bool) (M : C → B → ℝ)
+  (binary : ∀ (i : C) (j : B), M i j = 0 ∨ M i j = 1) (cs : List C) (f : A → I) (l : I → B)
+  (legal : Frankl.CommonKL.model μ ν b M cs f l) (inj : ∀ (a r : A), f a = f r → (∀ i ∈ cs, b i a = b i r) → a = r) :
+  Frankl.CommonKL.D (Frankl.SignalSplit.push μ f) (Frankl.SignalSplit.push ν f) + Frankl.CommonTree.total μ b M cs f l ≤
+    Frankl.CommonKL.D μ ν
+Frankl.CommonLoss.injective_support {A I : Type} [Fintype A] [Fintype I] {μ : A → ℝ} (P : Frankl.SignalMean.Law μ)
+  (f : A → I) (inj : ∀ (a b : A), 0 < μ a → 0 < μ b → f a = f b → a = b) :
+  Frankl.Information.entropy (Frankl.SignalSplit.push μ f) = Frankl.Information.entropy μ
+Frankl.CommonLoss.trivial {A : Type} [Fintype A] {μ : A → ℝ} (P : Frankl.SignalMean.Law μ) :
+  Frankl.Information.entropy (Frankl.SignalSplit.push μ fun x => ()) = 0
+Frankl.CommonLoss.expand {A I : Type} [Fintype A] [Fintype I] {μ : A → ℝ} (P : Frankl.SignalMean.Law μ) (f : A → I)
+  (b : A → Bool) :
+  Frankl.Information.entropy (Frankl.SignalSplit.push μ (Frankl.SignalSplit.refineBy f b)) =
+    Frankl.Information.entropy (Frankl.SignalSplit.push μ f) +
+      Frankl.SignalMean.E (Frankl.SignalSplit.push μ f) (Frankl.SignalMean.bitH (Frankl.SignalSplit.forecast μ f b))
+Frankl.CommonLoss.induction_loss {A C I : Type} [Fintype A] [Fintype I] {μ : A → ℝ} {U : A → A → A} {q : ℝ}
+  {b : C → A → Bool} (P : Frankl.SignalMean.Law μ) (hq : 1 / 2 ≤ q)
+  (hom : ∀ (i : C) (a r : A), b i (U a r) = (b i a && b i r))
+  (m : ∀ (i : C), q ≤ Frankl.SignalMean.E μ fun a => Frankl.SignalSplit.miss (b i a)) (cs : List C) {T : A → Prop}
+  (inT : ∀ (a : A), 0 < μ a → T a) (outT : ∀ (a : A), 0 < Frankl.CommonBudget.merged μ U a → T a) {f : A → I}
+  {V : I → I → I} (join : ∀ (a r : A), f (U a r) = V (f a) (f r))
+  (inj : ∀ (a r : A), T a → T r → f a = f r → (∀ i ∈ cs, b i a = b i r) → a = r) :
+  Frankl.Information.entropy μ - Frankl.Information.entropy (Frankl.SignalSplit.push μ f) -
+      (Frankl.Information.entropy (Frankl.CommonBudget.merged μ U) -
+        Frankl.Information.entropy (Frankl.SignalSplit.push (Frankl.CommonBudget.merged μ U) f)) ≤
+    ↑cs.length * Frankl.CommonParabola.cap q
+Frankl.CommonLoss.bound {A C : Type} [Fintype A] {μ : A → ℝ} {U : A → A → A} {q : ℝ} {b : C → A → Bool}
+  (P : Frankl.SignalMean.Law μ) (hq : 1 / 2 ≤ q) (hom : ∀ (i : C) (a r : A), b i (U a r) = (b i a && b i r))
+  (m : ∀ (i : C), q ≤ Frankl.SignalMean.E μ fun a => Frankl.SignalSplit.miss (b i a)) (cs : List C) {T : A → Prop}
+  (inT : ∀ (a : A), 0 < μ a → T a) (outT : ∀ (a : A), 0 < Frankl.CommonBudget.merged μ U a → T a)
+  (inj : ∀ (a r : A), T a → T r → (∀ i ∈ cs, b i a = b i r) → a = r) :
+  Frankl.Information.entropy μ - Frankl.Information.entropy (Frankl.CommonBudget.merged μ U) ≤
+    ↑cs.length * Frankl.CommonParabola.cap q
+Frankl.CommonMean.gain_basic {I : Type} [Fintype I] {w x a : I → ℝ} (hw : Frankl.SignalMean.Law w)
+  (hx : ∀ (i : I), x i ∈ Set.Icc 0 1) :
+  2 * Frankl.SignalMean.E w a * Frankl.CommonMean.entropy w x + Frankl.CommonMean.entropy w x ^ 2 ≤
+    Frankl.CommonMean.localGain w x a
+Frankl.CommonMean.local_bound {I : Type} [Fintype I] {w x a : I → ℝ} (hw : Frankl.SignalMean.Law w)
+  (hx : ∀ (i : I), x i ∈ Set.Icc 0 1) (ha : ∀ (i : I), a i = 0 ∨ a i = 1 ∧ x i = 1) :
+  Frankl.CommonMean.localGain w x a ≤ Frankl.SignalMean.pair w (Frankl.CommonMean.minH x)
+Frankl.CommonMean.common {I S : Type} [Fintype I] [Fintype S] {w x a : I → ℝ} {v : S → ℝ} {u : S → I → ℝ}
+  (hv : Frankl.SignalMean.Law v) (hu : ∀ (s : S), Frankl.SignalMean.Law (u s))
+  (m : ∀ (i : I), (Frankl.SignalMean.E v fun s => u s i) = w i) (hx : ∀ (i : I), x i ∈ Set.Icc 0 1)
+  (ha : ∀ (i : I), a i = 0 ∨ a i = 1 ∧ x i = 1)
+  (mark : ∀ (s : S), Frankl.SignalMean.E (u s) a = Frankl.SignalMean.E w a) :
+  Frankl.CommonMean.localGain w x a ≤
+    Frankl.SignalMean.E v fun s => Frankl.SignalMean.pair (u s) (Frankl.CommonMean.minH x)
+Frankl.CommonMean.loss_range {I : Type} [Fintype I] {w : I → ℝ} (hw : Frankl.SignalMean.Law w) (x a : I → ℝ) :
+  0 ≤ Frankl.CommonMean.charge w x a ∧ Frankl.CommonMean.charge w x a ≤ 1 - Frankl.CommonMean.entropy w x
+Frankl.CommonMean.average {I : Type} [Fintype I] {w x a : I → ℝ} {y : ℝ} (hy : y ∈ Set.Ioc (1 / 2) (5 / 8))
+  (hw : Frankl.SignalMean.Law w) (hx : ∀ (i : I), x i ∈ Set.Icc 0 1) (ha : ∀ (i : I), a i = 0 ∨ a i = 1 ∧ x i = 1) :
+  2 * (Frankl.SignalMean.E w x - Frankl.SignalMean.E w a) -
+        2 * Frankl.CommonMean.score w x / √(Frankl.CommonBinary.h y) +
+      Frankl.CommonMean.entropy w x / Frankl.CommonBinary.h y ≤
+    2 * y - 1 + Frankl.CommonSlope.slope y * (Frankl.CommonMean.charge w x a - (1 - Frankl.CommonBinary.h y))
+Frankl.CommonMean.rescale {y e u : ℝ} (hy : y ∈ Set.Ioc (1 / 2) (5 / 8)) (he : 0 ≤ e) (hu : 0 ≤ u) (cost : u ≤ 1 - e) :
+  Frankl.CommonSlope.slope y * e * (u - (1 - Frankl.CommonBinary.h y)) ≤
+    Frankl.CommonSlope.price y * (u - Frankl.CommonSlope.rate y * e)
+Frankl.CommonMean.residual {y q e s r u : ℝ} (hy : y ∈ Set.Ioc (1 / 2) (5 / 8)) (he : 0 ≤ e) (hu : 0 ≤ u)
+  (cost : u ≤ 1 - e)
+  (pay :
+    2 * (q - r) - 2 * s / √(Frankl.CommonBinary.h y) + e / Frankl.CommonBinary.h y ≤
+      2 * y - 1 + Frankl.CommonSlope.slope y * (u - (1 - Frankl.CommonBinary.h y))) :
+  (2 * q - (2 * y - 1) + Frankl.CommonSlope.price y * Frankl.CommonSlope.rate y) * e ≤
+    2 * r * e + s ^ 2 + Frankl.CommonSlope.price y * u
+Frankl.CommonMean.obstruction {I : Type} [Fintype I] {w x a : I → ℝ} {y : ℝ} (hy : y ∈ Set.Ioc (1 / 2) (5 / 8))
+  (hw : Frankl.SignalMean.Law w) (hx : ∀ (i : I), x i ∈ Set.Icc 0 1) (ha : ∀ (i : I), a i = 0 ∨ a i = 1 ∧ x i = 1)
+  {q : ℝ} (cap : q ≤ Frankl.SignalMean.E w x) :
+  (2 * q - (2 * y - 1) + Frankl.CommonSlope.price y * Frankl.CommonSlope.rate y) * Frankl.CommonMean.entropy w x ≤
+    Frankl.CommonMean.localGain w x a + Frankl.CommonSlope.price y * Frankl.CommonMean.charge w x a
+Frankl.CommonMixture.marg_law {R B : Type} [Fintype R] [Fintype B] {ν : R × B → ℝ} (Q : Frankl.SignalMean.Law ν) :
+  Frankl.SignalMean.Law (Frankl.CommonMixture.marginal ν)
+Frankl.CommonMixture.absolute {R B : Type} [Fintype R] [Fintype B] {p : R → ℝ} {ν : R × B → ℝ}
+  (P : Frankl.SignalMean.Law p) (Q : Frankl.SignalMean.Law ν) :
+  Frankl.CommonKL.supports (Frankl.CommonMixture.posterior p ν) ν
+Frankl.CommonMixture.weights {R B : Type} [Fintype R] [Fintype B] {p : R → ℝ} {ν : R × B → ℝ}
+  (P : Frankl.SignalMean.Law p) (Q : Frankl.SignalMean.Law ν) (z : R × B) : 0 ≤ Frankl.CommonMixture.posterior p ν z
+Frankl.CommonMixture.recover {R B : Type} [Fintype R] [Fintype B] {p : R → ℝ} {ν : R × B → ℝ}
+  (P : Frankl.SignalMean.Law p) (s : Frankl.CommonKL.supports p (Frankl.CommonMixture.marginal ν)) (r : R) :
+  ∑ j, Frankl.CommonMixture.posterior p ν (r, j) = p r
+Frankl.CommonMixture.law {R B : Type} [Fintype R] [Fintype B] {p : R → ℝ} {ν : R × B → ℝ} (P : Frankl.SignalMean.Law p)
+  (Q : Frankl.SignalMean.Law ν) (s : Frankl.CommonKL.supports p (Frankl.CommonMixture.marginal ν)) :
+  Frankl.SignalMean.Law (Frankl.CommonMixture.posterior p ν)
+Frankl.CommonMixture.mean {R B : Type} [Fintype R] [Fintype B] {p : R → ℝ} {ν : R × B → ℝ} (P : Frankl.SignalMean.Law p)
+  (s : Frankl.CommonKL.supports p (Frankl.CommonMixture.marginal ν)) (g : R → ℝ) :
+  (Frankl.SignalMean.E (Frankl.CommonMixture.posterior p ν) fun z => g z.1) = Frankl.SignalMean.E p g
+Frankl.CommonMixture.KL_preserved {R B : Type} [Fintype R] [Fintype B] {p : R → ℝ} {ν : R × B → ℝ}
+  (P : Frankl.SignalMean.Law p) (Q : Frankl.SignalMean.Law ν)
+  (s : Frankl.CommonKL.supports p (Frankl.CommonMixture.marginal ν)) :
+  Frankl.CommonKL.D (Frankl.CommonMixture.posterior p ν) ν = Frankl.CommonKL.D p (Frankl.CommonMixture.marginal ν)
+Frankl.CommonMixture.more_entropy {R B : Type} [Fintype R] [Fintype B] {p : R → ℝ} {ν : R × B → ℝ}
+  (P : Frankl.SignalMean.Law p) (Q : Frankl.SignalMean.Law ν)
+  (s : Frankl.CommonKL.supports p (Frankl.CommonMixture.marginal ν)) :
+  Frankl.CommonTree.bits p ≤ Frankl.CommonTree.bits (Frankl.CommonMixture.posterior p ν)
+Frankl.CommonMixture.entropy_le {B : Type} [Fintype B] {v : B → ℝ} (V : Frankl.SignalMean.Law v) :
+  Frankl.CommonTree.bits v ≤ Real.log ↑(Fintype.card B) / Real.log 2
+Frankl.CommonMixture.conditional {R B : Type} [Fintype R] [Fintype B] {p : R → ℝ} {ν : R × B → ℝ}
+  (P : Frankl.SignalMean.Law p) (Q : Frankl.SignalMean.Law ν)
+  (s : Frankl.CommonKL.supports p (Frankl.CommonMixture.marginal ν)) :
+  Frankl.CommonTree.bits p - Real.log ↑(Fintype.card B) / Real.log 2 ≤
+    Frankl.CommonFamily.given (Frankl.CommonMixture.posterior p ν) Prod.snd
+Frankl.CommonMixture.inherit {B A I C : Type} [Fintype A] [Fintype I] {μ ν : A → ℝ} {b : C → A → Bool} {M N : C → B → ℝ}
+  (Q : Frankl.SignalMean.Law ν) (s : Frankl.CommonKL.supports μ ν) (same : ∀ (i : C) (j : B), M i j = 0 → N i j = 0)
+  (cs : List C) (f : A → I) (l : I → B) (legal : Frankl.CommonKL.model ν ν b N cs f l) :
+  Frankl.CommonKL.model μ ν b M cs f l
+Frankl.CommonMixture.transfer {B : Type} [Fintype B] {A C : Type} [Fintype A] [DecidableEq C] {μ ν : A → ℝ}
+  {X : A → Finset C} {label : A → B} (P : Frankl.SignalMean.Law μ) (Q : Frankl.SignalMean.Law ν)
+  (s : Frankl.CommonKL.supports μ ν) (cs : List C) (legal : Frankl.CommonFamily.fits ν ν X label cs) :
+  Frankl.CommonFamily.fits μ ν X label cs
+Frankl.CommonMixture.approximation {R B : Type} [Fintype R] [Fintype B] {p : R → ℝ} {ν : R × B → ℝ} {C : Type}
+  [DecidableEq C] {X : R → Finset C} {F : Finset (Finset C)} {y : ℝ} (P : Frankl.SignalMean.Law p)
+  (Q : Frankl.SignalMean.Law ν) (s : Frankl.CommonKL.supports p (Frankl.CommonMixture.marginal ν))
+  (closed : Frankl.SignalFamily.Closed F) (hF : 0 < F.card) (rows : ∀ (a : R), 0 < p a → X a ∈ F)
+  (hy : y ∈ Set.Ioc (1 / 2) (5 / 8)) (bound : ∀ (i : C), Frankl.SignalFamily.freq p X i ≤ 1 - y) (cs : List C)
+  (inj : ∀ (a r : R), (∀ i ∈ cs, Frankl.SignalFamily.bit X i a = Frankl.SignalFamily.bit X i r) → a = r)
+  (test : Frankl.CommonMixture.regular ν X cs) :
+  Frankl.CommonSlope.rate y * Frankl.CommonBudget.capacity F ≤
+    Frankl.CommonBudget.capacity F - Frankl.CommonTree.bits p + Real.log ↑(Fintype.card B) / Real.log 2 +
+      Frankl.CommonKL.D p (Frankl.CommonMixture.marginal ν)
+Frankl.CommonMixture.exact_mixture {R B : Type} [Fintype R] [Fintype B] {ν : R × B → ℝ} {C : Type} [DecidableEq C]
+  {X : R → Finset C} {F : Finset (Finset C)} {y : ℝ} (Q : Frankl.SignalMean.Law ν)
+  (closed : Frankl.SignalFamily.Closed F) (rows : ∀ (a : R), 0 < Frankl.CommonMixture.marginal ν a → X a ∈ F)
+  (pos : 0 ≤ y) (bound : ∀ (i : C), Frankl.SignalFamily.freq (Frankl.CommonMixture.marginal ν) X i ≤ 1 - y)
+  (cs : List C) (inj : ∀ (a r : R), (∀ i ∈ cs, Frankl.SignalFamily.bit X i a = Frankl.SignalFamily.bit X i r) → a = r)
+  (test : Frankl.CommonMixture.regular ν X cs) :
+  2 * y * (Frankl.CommonTree.bits (Frankl.CommonMixture.marginal ν) - Real.log ↑(Fintype.card B) / Real.log 2) ≤
+    Frankl.CommonBudget.capacity F
+Frankl.CommonParabola.constants :
+  Frankl.CommonParabola.A = Real.log (256 / 243) ∧ Frankl.CommonParabola.B = 2 * Real.log (9 / 8)
+Frankl.CommonParabola.posA : 0 < Frankl.CommonParabola.A
+Frankl.CommonParabola.posB : 0 < Frankl.CommonParabola.B
+Frankl.CommonParabola.at_half :
+  Frankl.SignalGram.deficit (1 / 2) (1 / 2) = Frankl.CommonParabola.κ ∧
+    Frankl.SignalChain.d₁ (1 / 2) = Frankl.CommonParabola.B + Frankl.CommonParabola.A
+Frankl.CommonParabola.kappa : Frankl.CommonParabola.κ = Real.log 2 - Real.binEntropy (1 / 4)
+Frankl.CommonParabola.diagonal {x : ℝ} (hx : x ∈ Set.Icc 0 1) :
+  Frankl.SignalGram.deficit x x ≤ Frankl.CommonParabola.Q x
+Frankl.CommonParabola.pairwise {x y : ℝ} (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) :
+  x * Real.binEntropy y + y * Real.binEntropy x ≤
+    Real.binEntropy (x * y) + (Frankl.CommonParabola.B / 2 * (x + y) + Frankl.CommonParabola.A * (x * y))
+Frankl.CommonParabola.simple {x y : ℝ} (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) :
+  x * Real.binEntropy y ≤ Real.binEntropy (x * y)
+Frankl.CommonParabola.cap_id (q : ℝ) :
+  Frankl.CommonParabola.cap q =
+    Frankl.CommonParabola.κ - Frankl.CommonParabola.B * (q - 1 / 2) - Frankl.CommonParabola.A * (q - 1 / 2) ^ 2
+Frankl.CommonParabola.cap_mono {q r : ℝ} (h : 1 / 2 ≤ q) (t : q ≤ r) :
+  Frankl.CommonParabola.cap r ≤ Frankl.CommonParabola.cap q
+Frankl.CommonParabola.combine {q e u : ℝ} (hq : q ∈ Set.Icc (1 / 2) 1) (a : q * e ≤ u)
+  (b : 2 * q * e ≤ u + (Frankl.CommonParabola.B * q + Frankl.CommonParabola.A * q ^ 2)) :
+  e - u ≤ Frankl.CommonParabola.cap q
+Frankl.CommonParabola.mean {I : Type} [Fintype I] {w z : I → ℝ} (hw : Frankl.SignalMean.Law w)
+  (hz : ∀ (i : I), z i ∈ Set.Icc 0 1) (m : 1 / 2 ≤ Frankl.SignalMean.E w z) :
+  Frankl.SignalMean.E w (Frankl.SignalMean.bitH z) - Frankl.SignalMean.pair w (Frankl.SignalMean.iidH z) ≤
+    Frankl.CommonParabola.cap (Frankl.SignalMean.E w z)
+Frankl.CommonSlope.domain {y : ℝ} (hy : y ∈ Set.Ioc (1 / 2) (5 / 8)) : y ∈ Set.Ioo 0 1
+Frankl.CommonSlope.log_bounds {y : ℝ} (hy : y ∈ Set.Ioc (1 / 2) (5 / 8)) :
+  0 < Frankl.CommonSlope.ell y ∧ Frankl.CommonSlope.ell y ≤ 0.516
+Frankl.CommonSlope.h_bound {y : ℝ} (hy : y ∈ Set.Ioc (1 / 2) (5 / 8)) : 3 / 4 ≤ Frankl.CommonBinary.h y
+Frankl.CommonSlope.hpos {y : ℝ} (hy : y ∈ Set.Ioc (1 / 2) (5 / 8)) : 0 < Frankl.CommonBinary.h y
+Frankl.CommonSlope.price_bounds {y : ℝ} (hy : y ∈ Set.Ioc (1 / 2) (5 / 8)) :
+  1 < Frankl.CommonSlope.price y ∧
+    1 + Frankl.CommonSlope.price y * Frankl.CommonSlope.rate y < Frankl.CommonSlope.price y
+Frankl.CommonSlope.root_secant {y x : ℝ} (hx : 1 / 2 ≤ x) (hxy : x ≤ y) (h1 : y ≤ 1) :
+  (1 - y) * √(Frankl.CommonBinary.h x) ≤ (1 - x) * √(Frankl.CommonBinary.h y)
+Frankl.CommonSlope.root_error {y x : ℝ} (hy : y ∈ Set.Ioc (1 / 2) (5 / 8)) (hx : x ∈ Set.Icc (1 / 2) 1) :
+  (1 - √(Frankl.CommonBinary.h x) / √(Frankl.CommonBinary.h y)) ^ 2 * (1 - y) ^ 2 ≤ (x - y) ^ 2
+Frankl.CommonSlope.majorant {y x : ℝ} (hy : y ∈ Set.Ioc (1 / 2) (5 / 8)) (hx : x ∈ Set.Icc (1 / 2) 1) :
+  2 * x - 1 + (1 - √(Frankl.CommonBinary.h x) / √(Frankl.CommonBinary.h y)) ^ 2 ≤
+    2 * y - 1 + Frankl.CommonSlope.slope y * (Frankl.CommonBinary.h y - Frankl.CommonBinary.h x)
+Frankl.CommonSlope.low {y x : ℝ} (hy : y ∈ Set.Ioc (1 / 2) (5 / 8)) (hx : x ∈ Set.Icc 0 (1 / 2)) :
+  2 * x - 2 * Frankl.CommonBinary.profile x / √(Frankl.CommonBinary.h y) +
+      Frankl.CommonBinary.h x / Frankl.CommonBinary.h y ≤
+    2 * y - 1 + Frankl.CommonSlope.slope y * (Frankl.CommonBinary.h y - 1)
+Frankl.CommonSlope.charge {y x a : ℝ} (hy : y ∈ Set.Ioc (1 / 2) (5 / 8)) (hx : x ∈ Set.Icc 0 1)
+  (ha : a = 0 ∨ a = 1 ∧ x = 1) :
+  2 * (x - a) - 2 * Frankl.CommonBinary.profile x / √(Frankl.CommonBinary.h y) +
+      Frankl.CommonBinary.h x / Frankl.CommonBinary.h y ≤
+    2 * y - 1 + Frankl.CommonSlope.slope y * (Frankl.CommonSlope.loss x a - (1 - Frankl.CommonBinary.h y))
+Frankl.CommonThreshold.exists_rule {I : Type} [Fintype I] {x : I → ℝ} (hx : ∀ (i : I), x i ∈ Set.Icc 0 1) :
+  ∃ D p z, Frankl.CommonThreshold.Rule x p z
+Frankl.CommonThreshold.weights_mean {S T : Type} [Fintype S] [Fintype T] (v : S → ℝ) (p : T → ℝ) (g : S × T → ℝ) :
+  Frankl.SignalMean.E (Frankl.CommonThreshold.weights v p) g =
+    Frankl.SignalMean.E v fun s => Frankl.SignalMean.E p fun t => g (s, t)
+Frankl.CommonThreshold.exchange {I T : Type} [Fintype I] [Fintype T] (p : T → ℝ) (w : I → ℝ) (f : T → I → ℝ) :
+  (Frankl.SignalMean.E p fun t => Frankl.SignalMean.E w (f t)) =
+    Frankl.SignalMean.E w fun i => Frankl.SignalMean.E p fun t => f t i
+Frankl.CommonThreshold.update {I S T : Type} [Fintype I] [Fintype S] [Fintype T] {x w : I → ℝ} {p : T → ℝ}
+  {z : T → I → ℝ} {v : S → ℝ} {u : S → I → ℝ} (a : Frankl.SignalHistory.Data w v u)
+  (r : Frankl.CommonThreshold.Rule x p z) :
+  Frankl.SignalHistory.Data (Frankl.SignalSplit.child w x) (Frankl.CommonThreshold.weights v p)
+    (Frankl.CommonThreshold.extend u z)
+Frankl.CommonThreshold.average {I T : Type} [Fintype I] [Fintype T] {x : I → ℝ} {p : T → ℝ} {z : T → I → ℝ} {Ω : Type}
+  (r : Frankl.CommonThreshold.Rule x p z) (w : I → ℝ) (F : I → I → Finset Ω) (c : Ω → Bool) :
+  (Frankl.SignalMean.E p fun t =>
+      Frankl.SignalMean.pair (Frankl.SignalSplit.child w (z t)) (Frankl.SignalCap.cap (Frankl.SignalCap.next F c))) =
+    Frankl.SignalMean.pair w (Frankl.SignalCap.lower F c fun i j => min (x i) (x j))
+Frankl.CommonThreshold.decrease {I S T : Type} [Fintype I] [Fintype S] [Fintype T] {p : T → ℝ} {z : T → I → ℝ}
+  {v : S → ℝ} {u : S → I → ℝ} {A Ω : Type} [Fintype A] {μ : A → ℝ} {f : A → I} {J : A → A → Ω} {F : I → I → Finset Ω}
+  {b : A → Bool} {c : Ω → Bool} (P : Frankl.SignalMean.Law μ)
+  (a : Frankl.SignalHistory.Data (Frankl.SignalSplit.push μ f) v u) (h : Frankl.SignalCap.Contains μ f J F)
+  (g : Frankl.SignalCap.Compatible J b c) (r : Frankl.CommonThreshold.Rule (Frankl.SignalSplit.forecast μ f b) p z) :
+  Frankl.SignalHistory.value (Frankl.CommonThreshold.weights v p) (Frankl.CommonThreshold.extend u z)
+        (Frankl.SignalCap.next F c) +
+      (Frankl.SignalMean.E v fun s =>
+          Frankl.SignalMean.pair (u s) (Frankl.CommonMean.minH (Frankl.SignalSplit.forecast μ f b))) *
+        Real.log 2 ≤
+    Frankl.SignalHistory.value v u F
+Frankl.CommonThreshold.gain {I S T : Type} [Fintype I] [Fintype S] [Fintype T] {p : T → ℝ} {z : T → I → ℝ} {v : S → ℝ}
+  {u : S → I → ℝ} {A Ω : Type} [Fintype A] {μ : A → ℝ} {f : A → I} {J : A → A → Ω} {F : I → I → Finset Ω} {b : A → Bool}
+  {c : Ω → Bool} (P : Frankl.SignalMean.Law μ) (a : Frankl.SignalHistory.Data (Frankl.SignalSplit.push μ f) v u)
+  (h : Frankl.SignalCap.Contains μ f J F) (g : Frankl.SignalCap.Compatible J b c)
+  (r : Frankl.CommonThreshold.Rule (Frankl.SignalSplit.forecast μ f b) p z) {m : I → ℝ}
+  (hm : ∀ (i : I), m i = 0 ∨ m i = 1 ∧ Frankl.SignalSplit.forecast μ f b i = 1)
+  (mark : ∀ (s : S), Frankl.SignalMean.E (u s) m = Frankl.SignalMean.E (Frankl.SignalSplit.push μ f) m) :
+  Frankl.CommonMean.localGain (Frankl.SignalSplit.push μ f) (Frankl.SignalSplit.forecast μ f b) m * Real.log 2 +
+      Frankl.SignalHistory.value (Frankl.CommonThreshold.weights v p) (Frankl.CommonThreshold.extend u z)
+        (Frankl.SignalCap.next F c) ≤
+    Frankl.SignalHistory.value v u F
+Frankl.CommonTree.prefix_choice {y : ℝ} (hy : y ∈ Set.Ioc (1 / 2) (5 / 8)) (q δ : ℝ) :
+  Frankl.CommonTree.admissible q δ (2 * q - (2 * y - 1) + Frankl.CommonSlope.price y * Frankl.CommonSlope.rate y)
+    (Frankl.CommonSlope.price y) 0
+Frankl.CommonTree.square_choice (q δ z : ℝ) : Frankl.CommonTree.admissible q δ (2 * δ + 2 * z) 0 (z ^ 2)
+Frankl.CommonTree.total_nonneg {A B C : Type} [Fintype A] {μ : A → ℝ} (P : Frankl.SignalMean.Law μ) (b : C → A → Bool)
+  (M : C → B → ℝ) (cs : List C) {I : Type} [Fintype I] (f : A → I) (l : I → B) :
+  0 ≤ Frankl.CommonTree.total μ b M cs f l
+Frankl.CommonTree.chain {A : Type} [Fintype A] {μ : A → ℝ} {I : Type} [Fintype I] (P : Frankl.SignalMean.Law μ)
+  (f : A → I) (e : A → Bool) :
+  Frankl.CommonTree.bits (Frankl.SignalSplit.push μ (Frankl.SignalSplit.refineBy f e)) =
+    Frankl.CommonTree.bits (Frankl.SignalSplit.push μ f) +
+      Frankl.CommonMean.entropy (Frankl.SignalSplit.push μ f) (Frankl.SignalSplit.forecast μ f e)
+Frankl.CommonTree.induction_bound {A B C Ω : Type} [Fintype A] {μ : A → ℝ} {J : A → A → Ω} {label : A → B}
+  {b : C → A → Bool} {c : C → Ω → Bool} {M : C → B → ℝ} {q δ α τ cost : ℝ} (P : Frankl.SignalMean.Law μ)
+  (g : Frankl.SignalTree.Tests μ J label b c M q δ) (choice : Frankl.CommonTree.admissible q δ α τ cost) (cs : List C)
+  {I S : Type} [Fintype I] [Fintype S] {f : A → I} {F : I → I → Finset Ω} {u : S → I → ℝ} {v : S → ℝ}
+  (a : Frankl.SignalHistory.Data (Frankl.SignalSplit.push μ f) v u) (hold : Frankl.SignalCap.Contains μ f J F)
+  (l : I → B) (lab : ∀ (r : A), l (f r) = label r)
+  (pres :
+    ∀ (s : S) (y : B → ℝ), (Frankl.SignalMean.E (u s) fun i => y (l i)) = Frankl.SignalMean.E μ fun r => y (label r))
+  (inj : ∀ (r s : A), f r = f s → (∀ i ∈ cs, b i r = b i s) → r = s) :
+  α * (Frankl.CommonTree.bits μ - Frankl.CommonTree.bits (Frankl.SignalSplit.push μ f)) ≤
+    Frankl.SignalHistory.value v u F / Real.log 2 + τ * Frankl.CommonTree.total μ b M cs f l + ↑cs.length * cost
+Frankl.CommonTree.bound {A B C Ω : Type} [Fintype A] {μ : A → ℝ} {J : A → A → Ω} {label : A → B} {b : C → A → Bool}
+  {c : C → Ω → Bool} {M : C → B → ℝ} {q δ α τ cost : ℝ} [Fintype B] (P : Frankl.SignalMean.Law μ)
+  (g : Frankl.SignalTree.Tests μ J label b c M q δ) (choice : Frankl.CommonTree.admissible q δ α τ cost) (cs : List C)
+  {F : B → B → Finset Ω} (hold : Frankl.SignalCap.Contains μ label J F)
+  (inj : ∀ (r s : A), label r = label s → (∀ i ∈ cs, b i r = b i s) → r = s) :
+  α * (Frankl.CommonTree.bits μ - Frankl.CommonTree.bits (Frankl.SignalSplit.push μ label)) ≤
+    Frankl.SignalMean.pair (Frankl.SignalSplit.push μ label) (Frankl.SignalCap.cap F) / Real.log 2 +
+        τ * Frankl.CommonTree.total μ b M cs label id +
+      ↑cs.length * cost
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
+replaying Frankl.CommonSlope
 replaying Frankl.First
 replaying Frankl.Slice
 replaying Frankl.CouplingGain
@@ -2125,14 +2744,18 @@ replaying Frankl.Hidden
 replaying Frankl.SignalGram
 replaying Frankl.Cone
 replaying Frankl.SignalCap
+replaying Frankl.CommonParabola
 replaying Frankl.CouplingVariation
 replaying Frankl.Dozen
+replaying Frankl.CommonKL
 replaying Frankl.Moments
 replaying Frankl.Tent
+replaying Frankl.CommonLoss
 replaying Frankl.Window
 replaying Frankl.SignalHistory
 replaying Frankl.BlockLift
 replaying Frankl.Finite
+replaying Frankl.CommonBlocks
 replaying Frankl.SignalTree
 replaying Frankl.SectionCaps
 replaying Frankl.Clipped
@@ -2142,7 +2765,9 @@ replaying Frankl.Cut
 replaying Frankl.Facets
 replaying Frankl.BlockRate
 replaying Frankl.SignalLog
+replaying Frankl.CommonMean
 replaying Frankl.Harris
+replaying Frankl.CommonCoarse
 replaying Frankl.Transfer
 replaying Frankl.Intrinsic
 replaying Frankl.Prefix
@@ -2152,8 +2777,12 @@ replaying Frankl.Projection
 replaying Frankl.BlockTrace
 replaying Frankl.CouplingRate
 replaying Frankl.Delayed
+replaying Frankl.CommonTree
 replaying Frankl.Wide
+replaying Frankl.CommonBinary
+replaying Frankl.CommonFamily
 replaying Frankl.Stabilize
+replaying Frankl.CommonCount
 replaying Frankl.SignalSplit
 replaying Frankl.Arrows
 replaying Frankl.Multiple
@@ -2172,7 +2801,9 @@ replaying Frankl.Pairing
 replaying Frankl.Distances
 replaying Frankl.SignalRolle
 replaying Frankl.Allocation
+replaying Frankl.CommonMixture
 replaying Frankl.BlockKernel
+replaying Frankl.CommonThreshold
 replaying Frankl.SignalSharp
 replaying Frankl.Discount
 replaying Frankl.PairSign
@@ -2187,3 +2818,4 @@ replaying Frankl.Atoms
 replaying Frankl.SignalFifth
 replaying Frankl.Branches
 replaying Frankl.Envelope
+replaying Frankl.CommonBudget

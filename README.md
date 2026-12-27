@@ -4,9 +4,9 @@
 
 含中英文证明和可复核的数值证书。一般情形仍未解决。本文未经人工同行评审。
 
-[短标签与精确系数](signals/proof-zh.md) · [四列分组与频率](coupling/transfer-zh.md) · [极大列数与行数](blocks/proof-zh.md) · [全规模列数上界](columns/proof-zh.md) · [有限规模列数上界](dozen/proof-zh.md) · [有限规模频率下界](hidden/proof-zh.md) · [隐藏标签的熵估计](hidden/labels-zh.md) · [数值复核](hidden/verification.md)
+[共用阈值与列数](common/columns-zh.md) · [混合模型](common/proof-zh.md) · [短标签与精确系数](signals/proof-zh.md) · [四列分组与频率](coupling/transfer-zh.md) · [极大列数与行数](blocks/proof-zh.md) · [全规模列数上界](columns/proof-zh.md) · [有限规模列数上界](dozen/proof-zh.md) · [有限规模频率下界](hidden/proof-zh.md) · [隐藏标签的熵估计](hidden/labels-zh.md) · [数值复核](hidden/verification.md)
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 531 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 657 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -167,11 +167,32 @@ $$
 
 [逐点不等式](formal/Frankl/SignalSharp.lean)达到了 [Jiang 第 4 节](https://arxiv.org/abs/2609.08291)给出的该方法上限。[集合族定理](formal/Frankl/SignalFamily.lean)从有限并封闭族的定义直接推出条件下界，也证明了无标签时较弱的 $p^*>0.38288525996679779$。这里的 Lean 证明不依赖 Dumitru 和 Shao–Zhou 的数值输入。一般的 $1/2$ 结论仍未解决。
 
+## 11. 共用阈值、分量数与代表列以外的列数
+
+[模型条件和证明](common/proof-zh.md) · [列数证明](common/columns-zh.md) · [English](common/README.md) · [核验范围](common/verification.md)
+
+记 $L=\log_2 N$，设 $p^*\le1/2-\eta$，其中 $\eta>0$。取 $k$ 个分布的混合 $Q$，所有分量用同一个读列顺序。每个分量中，每列要么始终缺失，要么在每个正概率前缀下都至少以一半概率出现。列间依赖和列数不限。对均匀行分布 $p$，以比特计有
+
+$$
+ \log_2 k+D_{\mathrm{KL}}(p\Vert Q)\ge (1/h(1/2-\eta)-1)L .
+$$
+
+精确表示时 $k\ge N^{2\eta/(1+2\eta)}$。这里 $h$ 为二元熵。
+
+**不需要模型的列数结论。** 设共有 $n$ 个互异非零列，其中按包含关系极大的有 $b$ 个。只要 $p^*\le1/2$ 且 $L>b$，就有
+
+$$
+ n-b\ge\frac{(L-b)^2}{(1-h(1/4))\,b}.
+$$
+
+[有限定理](formal/Frankl/CommonCount.lean)还保留了最大频率与一半之差。若 $L/b^2$ 趋于正数，至少需要三次方量级的列数。[更强的渐近系数](common/columns-zh.md#3-渐近推论)另外用了第 8 节的书面论证。
+
 ## 核验方法 · Reproduction
 
-克隆仓库后在根目录运行。四列定理用 `bash coupling/verify.sh`，需要 C++20、GMP 与 Python。以下四十六条 Python 命令只需 Python 3.10 或更新版本的标准库，均可离线执行。
+克隆仓库后在根目录运行。四列定理用 `bash coupling/verify.sh`，需要 C++20、GMP 与 Python。以下四十七条 Python 命令只需 Python 3.10 或更新版本的标准库，均可离线执行。
 
 ```sh
+python3 -IBS common/check.py
 python3 -IBS signals/check.py
 python3 -IBS blocks/count.py
 python3 -IBS blocks/kernel.py
@@ -249,6 +270,7 @@ g++ -std=c++20 -O3 paired/exhaustive.cpp -o /tmp/paired-check
 
 | 核验对象 | 已检查的范围 |
 |---|---|
+| 共用阈值 | [有限定理的 Lean 证明](common/verification.md)与[四点复核](common/check.txt)，含 17,544 次实验和临时标记的反例 |
 | 短标签 | [集合族定理](formal/Frankl/SignalFamily.lean)含随机标签、均匀行与显式小数结论。[另一种求导和展开](signals/check.txt)核对 374 个正系数与四个常数区间 |
 | 四列分组 | [闭合支撑](coupling/replayed.txt)核对 911,296 对，涵盖 11,533,512 对读列顺序。[其余支撑](coupling/read.txt)核对 128,828,816 对，含 2,400,892 张调整表。见[两条验证路径和证明修正](coupling/verification.md) |
 | 极大列数与行数 | [整数检查](blocks/count.txt)遍历 1,302,613 个有序支撑对，[分数检查](blocks/kernel.txt)核对 225 组带阈值的合成矩阵，另有 [Lean 投影构造](formal/Frankl/BlockKernel.lean)及[验证边界](blocks/verification.md) |
@@ -275,7 +297,7 @@ g++ -std=c++20 -O3 paired/exhaustive.cpp -o /tmp/paired-check
 
 ## English guide
 
-These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [531 separately checked statements](formal/README.md) cover selected lemmas and the full finite signal theorem. The other proofs still include written arguments.
+These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [657 separately checked statements](formal/README.md) cover selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
 
 - The [two-downset estimate](envelope/lines.md) proves the large-parameter bound and nine rational section bounds directly from finite intersection-closed families in Lean.
 - [Density and rigidity](envelope/README.md) proves a strict majority at augmented cube density at least $127947/3200000<1/25$, with partition algebras as the only exception. It includes increasing positive weights. The [1/17 note](density/README.md), [1/18 note](boundary/README.md), [1/19 note](layers/README.md), [1/20 note](joint/README.md), [1/21 note](flexible/README.md), [1/22 note](paired/README.md), [1/23 note](multiple/README.md) and [1/24 note](projection/README.md) give earlier stages of the argument. A [separate small-dimension proof](small/README.md) couples the later sections via a minimal nonempty row.
@@ -291,4 +313,6 @@ These research drafts give partial results on Frankl’s union-closed sets conje
 
 - [A frequency bound from short signals](signals/README.md) obtains $0.42024650111937058-o(1)$ when $I(X;B)=o(\ln N)$ and the signal makes each point either absent or at least half frequent. The [pointwise comparison](signals/scalar.md) attains Jiang's endpoint. [SignalFamily](formal/Frankl/SignalFamily.lean) proves the finite results from union closure in Lean, including an unconditional bound of $0.38288525996679779$ that is weaker than the resampling bounds.
 
-Run the forty-six Python commands above with Python 3.10 or newer. They use only the standard library and require no network access. They verify the finite certificates. The second verifier for the all-size bound needs GMP. Additional C++20 checks cover the eight-bit first-section lists and all nonempty intersection-closed families through dimension five. The analytic arguments and dependence on earlier work are explained in each note.
+- [Common thresholds](common/README.md) give $\log_2 k+D_{\mathrm{KL}}(p\Vert Q)\ge(1/h(1/2-\eta)-1)\log_2 N$ for the stated model when $p^*\le1/2-\eta$. Without a model assumption, a [count below the maximal columns](common/columns.md) gives $n-b\ge(\log_2 N-b)^2/[(1-h(1/4))b]$ for $\log_2 N>b$ and $p^*\le1/2$. [Lean and test coverage](common/verification.md).
+
+Run the forty-seven Python commands above with Python 3.10 or newer. They use only the standard library and require no network access. They verify the finite certificates. The second verifier for the all-size bound needs GMP. Additional C++20 checks cover the eight-bit first-section lists and all nonempty intersection-closed families through dimension five. The analytic arguments and dependence on earlier work are explained in each note.
