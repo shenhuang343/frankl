@@ -1,0 +1,7 @@
+1 coordinates, 3 families, 1 eligible, 0 moves tested, 0 effective (0 rows moved), 1 stationary, 1 deletion tests
+2 coordinates, 13 families, 4 eligible, 2 moves tested, 0 effective (0 rows moved), 4 stationary, 4 deletion tests
+3 coordinates, 121 families, 58 eligible, 60 moves tested, 18 effective (18 rows moved), 46 stationary, 46 deletion tests
+4 coordinates, 4959 families, 3846 eligible, 4920 moves tested, 2352 effective (3468 rows moved), 2494 stationary, 2810 deletion tests
+5 coordinates, 2771103 families, 2685550 eligible, 2232360 moves tested, 1333440 effective (2878740 rows moved), 1897180 stationary, 2311620 deletion tests
+500000 weighted pairs of decompositions, 7844 far, 3272 far from both second rows
+PASS

@@ -1,10 +1,10 @@
-# Frankl 猜想的两项部分结果
+# Frankl 猜想的部分结果
 
 **研究稿 · 2026 年 12 月 27 日 · OpenAI Codex**
 
 含中英文证明和可复核的数值证书。一般情形仍未解决。本文未经人工同行评审，不主张首证优先权。
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 152 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 182 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -42,11 +42,28 @@ $$
 
 证明从 [Dumitru 第 2 版](https://hexagonmath.org/pdf/2612.04815v2) 的两个熵不等式出发，在两个抽样实验中保留熵损失，用至多五个元素的联合分布估计它们。这给出约 $0.11646032/\ln N$ 的有限规模修正。关于其他渐近界及比较范围，见正文。
 
+## 3. 反例中成员数与互异列数的渐近关系
+
+[中文证明](collision/proof-zh.md) · [English proof](collision/README.md) · [带标签的前提核验](collision/labels-zh.md) · [复算与反向测试](collision/verification.md)
+
+记 $m=|\mathcal F|$，$n_0$ 为互异非零列数，$\alpha=701604297/1735355000$。若存在 $m\to\infty$ 且所有元素频率都严格小于一半的反例序列，稿件推出
+
+$$
+ \liminf\left(\frac{m-1}{n_0}-1-\frac1{1-2\alpha}\right)
+ \frac{\ln m}{\ln\ln m} \ >\ 22.2925 .
+$$
+
+基准 $1+1/(1-2\alpha)$ 约为 $6.224668907$。这里没有具体起算点。该估计使用[保持列数的变换](formal/Frankl/Stabilize.lean)，并将频率界推到删行后可能不再并封闭的族。它改善了 [Long 双重投影稿](https://github.com/long-mathematics/frankl-union-closed-sets/blob/ef35895eeb40cd8d4b6a2c359ee71751abf7b701/entropy/deletion/omission/rate/README.md)中这条不等式的基准和修正系数，仍需独立评审。
+
+同一证明对原族给出 $\liminf(p^*-\alpha)\ln m/\ln\ln m>.40833$。若比 $\alpha$ 更高的通用常数成立，这个下极限自动为正无穷。因此本文不据此主张通用频率纪录。删行后的结论需要单独证明。第 3 节将 Dumitru 的输入推广到了[有限标签](collision/labels-zh.md)，还用到了[无标记抽样的条件熵](collision/returns-zh.md)和[截断熵区间计算](collision/clipped-zh.md)。
+
 ## 核验方法 · Reproduction
 
-克隆仓库后在根目录运行。以下二十九个程序只需 Python 3.10 或更新版本的标准库，均可离线执行。
+克隆仓库后在根目录运行。以下三十一个程序只需 Python 3.10 或更新版本的标准库，均可离线执行。
 
 ```sh
+python3 -ESB collision/clipped.py
+python3 -ESB collision/examples.py
 python3 -IBS envelope/verify.py
 python3 -IBS envelope/exact.py
 python3 -IBS envelope/challenge.py
@@ -81,6 +98,10 @@ python3 -IBS finite/check_integer.py
 另可用 C++20 检验[八位第一截面的全部候选列表](small/direct.txt)及[五维以内全部非空交封闭族](paired/exhaustive.txt)。
 
 ```sh
+g++ -std=c++20 -O3 collision/direct.cpp -o /tmp/verify-clipping
+/tmp/verify-clipping
+g++ -std=c++20 -O3 collision/exhaustive.cpp -o /tmp/verify-stability
+/tmp/verify-stability
 g++ -std=c++20 -O3 projection/exhaustive.cpp -o /tmp/verify-projection
 /tmp/verify-projection
 g++ -std=c++20 -O3 small/direct.cpp -o /tmp/frankl-lists
@@ -91,6 +112,7 @@ g++ -std=c++20 -O3 paired/exhaustive.cpp -o /tmp/paired-check
 
 | 核验对象 | 已检查的范围 |
 |---|---|
+| 截断熵与近重合 | [有理数](collision/clipped.txt)和[整数](collision/direct.txt)程序分别检查 24,500 和 4,652,360 个闭矩形。另见[带标签的例子](collision/examples.txt)和[列变换穷举](collision/exhaustive.txt) |
 | 密度定理 | [正向](envelope/verify.txt)与[反向](envelope/exact.txt)核验 19,401 个叶节点和 262,605 个小维数列表。分区分别有 25,920 和 23,328 个组合，逐项[交叉核对](envelope/challenge.txt) |
 | 1/24 稿 | [正向](projection/verify.txt)与[反向](projection/exact.txt)核验 9,934 个叶节点、262,605 个小维数列表及 480 种区间组合。另有[故障测试](projection/challenge.txt)和[生成元投影穷举](projection/exhaustive.txt) |
 | 1/23 稿 | [正向](multiple/verify.txt)和[反向](multiple/exact.txt)核验 8,490 个叶节点、262,605 个小维数列表。另有[故障测试](multiple/challenge.txt)和[逐族计数](multiple/cubes.txt) |
@@ -105,14 +127,15 @@ g++ -std=c++20 -O3 paired/exhaustive.cpp -o /tmp/paired-check
 | 熵不等式 | [独立核心复算](audit/entropy/core.txt)、[报告](audit/entropy/report.txt)、[矩区间](audit/entropy/moments.txt)、[反向测试](audit/entropy/challenge.txt) |
 | 引用的计算 | [Long 检查器交叉核验](density/check_upstream.py)与 [Dumitru 完整复算日志](finite/dumitru-replay.txt)、[独立 C 复算日志](finite/dumitru-independent.txt) |
 
-程序核验的是有限计算部分。组合论和熵不等式的推导见证明，两份研究稿均引用了近期预印本的引理和命题。请按链接中的版本复核。
+程序核验的是有限计算部分。组合论和熵不等式的推导见证明，各篇研究稿引用了近期预印本的引理和命题。请按链接中的版本复核。
 
 ## English guide
 
-These are two partial results on Frankl’s union-closed sets conjecture. Both are research drafts, without human peer review or a priority claim. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [152 separately checked statements](formal/README.md) cover selected lemmas. The complete proofs still include written arguments.
+These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. We make no claim of priority. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [182 separately checked statements](formal/README.md) cover selected lemmas. The complete proofs still include written arguments.
 
 - The [two-downset estimate](envelope/lines.md) proves the large-parameter bound and nine rational section bounds directly from finite intersection-closed families in Lean.
 - [Density and rigidity](envelope/README.md) proves a strict majority at augmented cube density at least $127947/3200000<1/25$, with partition algebras as the only exception. It includes increasing positive weights. The [1/17 note](density/README.md), [1/18 note](boundary/README.md), [1/19 note](layers/README.md), [1/20 note](joint/README.md), [1/21 note](flexible/README.md), [1/22 note](paired/README.md), [1/23 note](multiple/README.md) and [1/24 note](projection/README.md) give earlier stages of the argument. A [separate small-dimension proof](small/README.md) couples the later sections via a minimal nonempty row.
 - [A finite-size frequency bound](finite/README.md) adds $40420/(347071\ln N)$ to Dumitru’s constant, capped at $1/2$. It uses up to five coordinates and a submodular score for the cross-unions.
+- [Near collisions and the size-to-column ratio](collision/README.md) gives a baseline near $6.224668907$ with a limiting correction coefficient above $22.2925$ in any growing sequence of strict counterexamples. The argument uses a [label extension](collision/labels.md), [unmarked returns](collision/returns.md) and a [clipped entropy inequality](collision/clipped.md). There is no explicit size cutoff.
 
-Run the twenty-nine Python commands above with Python 3.10 or newer. They use only the standard library and require no network access. They verify the finite certificates. Additional C++20 checks cover the eight-bit first-section lists and all nonempty intersection-closed families through dimension five. The analytic arguments and dependence on earlier work are explained in each note.
+Run the thirty-one Python commands above with Python 3.10 or newer. They use only the standard library and require no network access. They verify the finite certificates. Additional C++20 checks cover the eight-bit first-section lists and all nonempty intersection-closed families through dimension five. The analytic arguments and dependence on earlier work are explained in each note.

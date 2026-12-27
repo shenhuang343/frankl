@@ -573,6 +573,135 @@ Frankl.section_D7D.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily
   (closed : Frankl.Closed A) (box : ∀ X ∈ A, X ⊆ I) (small : ↑(Frankl.shadowPoints A).card ≤ 1 / 3 * 2 ^ I.card)
   (few : ↑(Frankl.level A 1).card ≤ 3 / 10 * 2 ^ I.card) :
   ∑ X ∈ A, Frankl.rankScore I.card (35 / 8) X ≤ 361 / 480 * 2 ^ I.card
+'Frankl.Finite.liftRow_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Finite.liftRow_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Finite.liftRow_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Finite.liftRows_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Finite.Separated.liftRows_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Finite.liftRows_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Finite.Separated.bottom_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Finite.Separated.liftRows_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Finite.Separated.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Finite.Separated.stars_of_settled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Finite.Separated.stabilize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Finite.Separated.remove_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Finite.Separated.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Collision.labelled_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Collision.projection_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Collision.bias_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Collision.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Collision.atom_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Collision.atom_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Collision.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Collision.ratio_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Collision.posterior_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Collision.return_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Collision.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Collision.combine_gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Collision.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Cap.quad_interp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Cap.quad_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Cap.price_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Cap.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Finite.liftRow_inj.{u_1} {α : Type u_1} [DecidableEq α] (A : Finset (Finset α)) (x y : α) :
+  Set.InjOn (Frankl.Finite.liftRow A x y) ↑A
+Frankl.Finite.liftRow_keeps.{u_1} {α : Type u_1} [DecidableEq α] (A : Finset (Finset α)) (x y : α) (X : Finset α) :
+  X ⊆ Frankl.Finite.liftRow A x y X
+Frankl.Finite.liftRow_other.{u_1} {α : Type u_1} [DecidableEq α] {A : Finset (Finset α)} {i x y : α} {X : Finset α}
+  (hne : i ≠ y) : i ∈ Frankl.Finite.liftRow A x y X ↔ i ∈ X
+Frankl.Finite.liftRows_up.{u_1} {α : Type u_1} [DecidableEq α] {A : Finset (Finset α)} {x y : α} {X : Finset α}
+  (hx : X ∈ A) (hi : x ∈ X) : insert y X ∈ Frankl.Finite.liftRows A x y
+Frankl.Finite.Separated.liftRows_closed.{u_1} {α : Type u_1} [DecidableEq α] {A : Finset (Finset α)}
+  (h : Frankl.Finite.Separated A) (x y : α) (U : Finset α) :
+  U ∈ Frankl.Finite.liftRows A x y → ∀ V ∈ Frankl.Finite.liftRows A x y, U ∪ V ∈ Frankl.Finite.liftRows A x y
+Frankl.Finite.liftRows_cap.{u_1} {α : Type u_1} [DecidableEq α] {A : Finset (Finset α)} {x y : α} {d : ℕ}
+  (hy : Frankl.Finite.col A y ⊆ Frankl.Finite.col A x) (cap : ∀ (i : α), (Frankl.Finite.col A i).card ≤ d) (i : α) :
+  (Frankl.Finite.col (Frankl.Finite.liftRows A x y) i).card ≤ d
+Frankl.Finite.Separated.bottom_witness.{u_1} {α : Type u_1} [DecidableEq α] {A : Finset (Finset α)} {y : α} [Fintype α]
+  (h : Frankl.Finite.Separated A) (hy : Frankl.Finite.bottomCol A y) :
+  ∃ C ∈ A, y ∉ C ∧ insert y C ∈ A ∧ ∀ (j : α), j ≠ y → j ∈ C
+Frankl.Finite.Separated.liftRows_sep.{u_1} {α : Type u_1} [DecidableEq α] {A : Finset (Finset α)} {y : α} [Fintype α]
+  (h : Frankl.Finite.Separated A) (hy : Frankl.Finite.bottomCol A y) (x : α) :
+  Frankl.Finite.Separated (Frankl.Finite.liftRows A x y)
+Frankl.Finite.Separated.descend.{u_1} {α : Type u_1} [DecidableEq α] {A : Finset (Finset α)} [Fintype α]
+  (h : Frankl.Finite.Separated A) (i : α) :
+  ∃ y, Frankl.Finite.col A y ⊆ Frankl.Finite.col A i ∧ Frankl.Finite.bottomCol A y
+Frankl.Finite.Separated.stars_of_settled.{u_1} {α : Type u_1} [DecidableEq α] {A : Finset (Finset α)} [Fintype α]
+  (h : Frankl.Finite.Separated A) (hs : Frankl.Finite.settled A) : Frankl.Finite.stars A
+Frankl.Finite.Separated.stabilize.{u_1} {α : Type u_1} [DecidableEq α] {A : Finset (Finset α)} [Fintype α] {d : ℕ}
+  (h : Frankl.Finite.Separated A) (cap : ∀ (i : α), (Frankl.Finite.col A i).card ≤ d) :
+  ∃ B,
+    Frankl.Finite.Separated B ∧ B.card = A.card ∧ (∀ (i : α), (Frankl.Finite.col B i).card ≤ d) ∧ Frankl.Finite.stars B
+Frankl.Finite.Separated.remove_top.{u_1} {α : Type u_1} [DecidableEq α] {A : Finset (Finset α)} [Fintype α] {d : ℕ}
+  (h : Frankl.Finite.Separated A) (hn : A.Nonempty) (cap : ∀ (i : α), (Frankl.Finite.col A i).card ≤ d)
+  (hs : Frankl.Finite.stars A) :
+  ∃ D ⊆ A,
+    D.card = Fintype.card α + 1 ∧
+      (∀ (i : α), (Frankl.Finite.avoid D i).card ≤ 2) ∧
+        ∀ (i : α), (Frankl.Finite.col (A \ D) i).card + Fintype.card α ≤ d
+Frankl.Finite.Separated.trim.{u_1} {α : Type u_1} [DecidableEq α] {A : Finset (Finset α)} [Fintype α] {d : ℕ}
+  (h : Frankl.Finite.Separated A) (hn : A.Nonempty) (cap : ∀ (i : α), (Frankl.Finite.col A i).card ≤ d) :
+  ∃ B,
+    Frankl.Finite.Separated B ∧
+      B.card = A.card ∧
+        (∀ (i : α), (Frankl.Finite.col B i).card ≤ d) ∧
+          ∃ D ⊆ B,
+            D.card = Fintype.card α + 1 ∧
+              (∀ (i : α), (Frankl.Finite.avoid D i).card ≤ 2) ∧
+                ∀ (i : α), (Frankl.Finite.col (B \ D) i).card + Fintype.card α ≤ d
+Frankl.Collision.labelled_budget {t M U V P : ℝ} (ht : 0 < t) (hp : t * P = Frankl.Finite.base)
+  (score :
+    Frankl.Finite.rho * (t * M) ≤
+      3 / 2 * t * (1 - t) * M + t ^ 2 * V - t * M + Frankl.Finite.b * (2 * t * (1 - t) * M + t ^ 2 * U - t * M)) :
+  Frankl.Collision.α / Frankl.Finite.K * (Frankl.Finite.b * (M - U) + (M - V)) ≤ (P - Frankl.Collision.α) * M
+Frankl.Collision.projection_budget {L M X W P H U V : ℝ} (hH : 0 ≤ H) (hM : H ≤ M) (hX : M - X ≤ H)
+  (ordinary : U ≤ L - W) (cross : V ≤ (H + L - W) / 2)
+  (budget :
+    Frankl.Collision.α / Frankl.Finite.K * (Frankl.Finite.b * (H - U) + (H - V)) ≤ (P - Frankl.Collision.α) * H) :
+  W - X ≤ L - M + max (P - Frankl.Collision.α) 0 / Frankl.Collision.α * M
+Frankl.Collision.bias_variance {P A d V : ℝ} (cap : A ≤ 1 / 2) (hV : 0 ≤ V) (hd : 0 ≤ d)
+  (omitted : -d ≤ (A - P) * (1 - A) - V) : P ≤ A + 2 * d ∧ V ≤ (A - P) * (1 - A) + d
+Frankl.Collision.second_moment {A c d v : ℝ} (score : -d ≤ (1 - c) * (A - c) - v) : v ≤ (1 - c) * (A - c) + d
+Frankl.Collision.atom_mix {φ v e q z h : ℝ} (hcomp : q = v + (1 - v) * z) (hs : φ * z * e ≤ h) :
+  (2 * v + φ * (q - v)) * ((1 - v) * e) ≤ 2 * v * (1 - v) * e + (1 - v) ^ 2 * h
+Frankl.Collision.atom_margin {φ r v q : ℝ} (hφ : φ < 2) (hr : (2 - φ) * r = 1 - φ * (1 - Frankl.Collision.α))
+  (hv : r < v) (hq : 1 - Frankl.Collision.α ≤ q) (hf : 0 ≤ φ) : 1 < 2 * v + φ * (q - v)
+Frankl.Collision.squares.{u_1} {ι : Type u_1} [Fintype ι] (a : ι → ℝ) {r : ℝ} (hr : 0 ≤ r) (hn : ∀ (i : ι), 0 ≤ a i)
+  (hb : ∀ (i : ι), a i ≤ r) (pair : ∀ (i j : ι), i ≠ j → a i + a j ≤ r) (total : ∑ i, a i ≤ 2 * r) :
+  ∑ i, a i ^ 2 ≤ r ^ 2
+Frankl.Collision.ratio_tangent {p c : ℝ} (hp : p < 1 / 2) (hc : c < 1 / 2) :
+  1 + 1 / (1 - 2 * c) + 2 * (p - c) / (1 - 2 * c) ^ 2 ≤ 1 + 1 / (1 - 2 * p)
+Frankl.Collision.posterior_budget {M L X R W x0 H U V U0 A η : ℝ} (deficit : L - M ≤ η) (hX : x0 ≤ X)
+  (loss : X - x0 ≤ η) (fine : H = M - x0) (hU : U ≤ L - W) (hV : V ≤ (H + L - W) / 2)
+  (score : Frankl.Finite.b * (H - U) + (H - V) ≤ Frankl.Finite.K * η) (orig : U0 ≤ L) (chain : A = 2 * x0 + U - U0)
+  (union : X + R ≤ W) : X + R ≤ A + 5 * η
+Frankl.Collision.return_budget {X R A η C₁ C₂ M₁ M₂ d P D₁ D₂ h : ℝ} (lower : X + R ≤ A + 5 * η)
+  (upper : A ≤ X - R - C₁ - C₂ + h) (cost₁ : M₁ - d * D₁ ≤ C₁) (cost₂ : M₂ - d * D₂ ≤ C₂) (clip₁ : P ≤ R + M₁)
+  (clip₂ : P ≤ R + M₂) : 2 * P ≤ d * (D₁ + D₂) + h + 5 * η
+Frankl.Collision.crossing.{u_2} {β : Type u_2} [Lattice β] {f : β → ℝ} (hm : Monotone f)
+  (hs : Frankl.Finite.submodular f) {x y r s : β} {c e : ℝ} (same : x ⊔ y = r ⊔ s) (small : c - e ≤ f x) (he : 0 ≤ e)
+  (large : c + 5 * e < f (x ⊔ y)) : c + e < f (x ⊔ r) ∨ c + e < f (x ⊔ s)
+Frankl.Collision.combine_gains {r R D E : ℝ} (ordinary : 1 - r ^ 2 ≤ D)
+  (cross : (1 - r ^ 2 + Frankl.Collision.weight * (31 / 50)) / 2 ≤ E)
+  (bound : Frankl.Collision.α / Frankl.Finite.K * (Frankl.Finite.b * D + E) ≤ R) : Frankl.Collision.gain r ≤ R
+Frankl.Collision.constants {φ r : ℝ} (h : 0 < φ) (eq : φ ^ 2 = φ + 1)
+  (hr : (2 - φ) * r = 1 - φ * (1 - Frankl.Collision.α)) :
+  0 < r ∧
+    r < 94609 / 1000000 ∧
+      40833 / 100000 < Frankl.Collision.gain r ∧
+        222925 / 10000 < 2 * Frankl.Collision.gain r / (1 - 2 * Frankl.Collision.α) ^ 2
+Frankl.Cap.quad_interp {a b c : ℝ} (gap : a + c ≤ 2 * b) (x y : ℝ) {t : ℝ} (lo : 0 ≤ t) (hi : t ≤ 1) :
+  Frankl.Cap.mix (Frankl.Cap.quad a b c x) (Frankl.Cap.quad a b c y) t ≤ Frankl.Cap.quad a b c (Frankl.Cap.mix x y t)
+Frankl.Cap.quad_box {a b c x y u v : ℝ} (gap : a + c ≤ 2 * b) (lo : x ≤ u) (hi : u ≤ y)
+  (left : v ≤ Frankl.Cap.quad a b c x) (right : v ≤ Frankl.Cap.quad a b c y) : v ≤ Frankl.Cap.quad a b c u
+Frankl.Cap.price_cut {a b u v : ℝ} (hi : v < a) (lo : b ≤ v) :
+  0 ≤ (v - b) / (a - b) ∧
+    (v - b) / (a - b) < 1 ∧
+      Frankl.Cap.mix a b ((v - b) / (a - b)) = v ∧ (Frankl.Cap.mix a b u ≤ v ↔ u ≤ (v - b) / (a - b))
+Frankl.Cap.transfer {q q0 G e z m v k : ℝ} (small : 0 < q0) (lo : q0 ≤ q) (hi : q ≤ 1) (mean : q * z ≤ m) (hv : 0 ≤ v)
+  (hz : 0 ≤ z) (hz' : z ≤ G) (he : 0 ≤ e) (hk : 1 ≤ k) (below : z ≤ v → k * e ≤ q0 * G)
+  (above : v ≤ z → e ≤ q0 * G + (1 - q0) * (z - v)) :
+  (m ≤ q0 * v → k * e ≤ q * G) ∧ (q0 * v ≤ m → (1 - q) * (q0 * v) ≤ q * (q * G - e) + (1 - q) * m)
 replaying Frankl
 replaying Frankl.First
 replaying Frankl.Slice
@@ -581,6 +710,7 @@ replaying Frankl.Cone
 replaying Frankl.Tent
 replaying Frankl.Finite
 replaying Frankl.SectionCaps
+replaying Frankl.Clipped
 replaying Frankl.Cut
 replaying Frankl.Facets
 replaying Frankl.Harris
@@ -588,6 +718,7 @@ replaying Frankl.Transfer
 replaying Frankl.Prefix
 replaying Frankl.Projection
 replaying Frankl.Delayed
+replaying Frankl.Stabilize
 replaying Frankl.Arrows
 replaying Frankl.Multiple
 replaying Frankl.Profile
@@ -598,6 +729,7 @@ replaying Frankl.Shortfall
 replaying Frankl.Information
 replaying Frankl.Fibre
 replaying Frankl.Support
+replaying Frankl.Collision
 replaying Frankl.Pairing
 replaying Frankl.Allocation
 replaying Frankl.ExitRule

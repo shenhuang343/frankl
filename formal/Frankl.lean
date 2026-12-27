@@ -18,3 +18,5 @@ public import Frankl.Slice
 public import Frankl.Multiple
 public import Frankl.Projection
 public import Frankl.SectionCaps
+public import Frankl.Stabilize
+public import Frankl.Clipped

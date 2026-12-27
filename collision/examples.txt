@@ -1,0 +1,6 @@
+Nonminimal move merges two columns. Clipped test at .621 fails as expected.
+3 columns, 8 rows, marked = False joint cells = 2965 factorization failures after forgetting mark = 0
+3 columns, 8 rows, marked = True joint cells = 2965 factorization failures after forgetting mark = 1968
+4 columns, 10 rows, marked = False joint cells = 6977 factorization failures after forgetting mark = 0
+4 columns, 10 rows, marked = True joint cells = 6977 factorization failures after forgetting mark = 5895
+PASS

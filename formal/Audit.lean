@@ -275,3 +275,64 @@ import Frankl
 #check Frankl.section_D7B
 #check Frankl.section_D7C
 #check Frankl.section_D7D
+
+#print axioms Frankl.Finite.liftRow_inj
+#print axioms Frankl.Finite.liftRow_keeps
+#print axioms Frankl.Finite.liftRow_other
+#print axioms Frankl.Finite.liftRows_up
+#print axioms Frankl.Finite.Separated.liftRows_closed
+#print axioms Frankl.Finite.liftRows_cap
+#print axioms Frankl.Finite.Separated.bottom_witness
+#print axioms Frankl.Finite.Separated.liftRows_sep
+#print axioms Frankl.Finite.Separated.descend
+#print axioms Frankl.Finite.Separated.stars_of_settled
+#print axioms Frankl.Finite.Separated.stabilize
+#print axioms Frankl.Finite.Separated.remove_top
+#print axioms Frankl.Finite.Separated.trim
+#print axioms Frankl.Collision.labelled_budget
+#print axioms Frankl.Collision.projection_budget
+#print axioms Frankl.Collision.bias_variance
+#print axioms Frankl.Collision.second_moment
+#print axioms Frankl.Collision.atom_mix
+#print axioms Frankl.Collision.atom_margin
+#print axioms Frankl.Collision.squares
+#print axioms Frankl.Collision.ratio_tangent
+#print axioms Frankl.Collision.posterior_budget
+#print axioms Frankl.Collision.return_budget
+#print axioms Frankl.Collision.crossing
+#print axioms Frankl.Collision.combine_gains
+#print axioms Frankl.Collision.constants
+#print axioms Frankl.Cap.quad_interp
+#print axioms Frankl.Cap.quad_box
+#print axioms Frankl.Cap.price_cut
+#print axioms Frankl.Cap.transfer
+#check Frankl.Finite.liftRow_inj
+#check Frankl.Finite.liftRow_keeps
+#check Frankl.Finite.liftRow_other
+#check Frankl.Finite.liftRows_up
+#check Frankl.Finite.Separated.liftRows_closed
+#check Frankl.Finite.liftRows_cap
+#check Frankl.Finite.Separated.bottom_witness
+#check Frankl.Finite.Separated.liftRows_sep
+#check Frankl.Finite.Separated.descend
+#check Frankl.Finite.Separated.stars_of_settled
+#check Frankl.Finite.Separated.stabilize
+#check Frankl.Finite.Separated.remove_top
+#check Frankl.Finite.Separated.trim
+#check Frankl.Collision.labelled_budget
+#check Frankl.Collision.projection_budget
+#check Frankl.Collision.bias_variance
+#check Frankl.Collision.second_moment
+#check Frankl.Collision.atom_mix
+#check Frankl.Collision.atom_margin
+#check Frankl.Collision.squares
+#check Frankl.Collision.ratio_tangent
+#check Frankl.Collision.posterior_budget
+#check Frankl.Collision.return_budget
+#check Frankl.Collision.crossing
+#check Frankl.Collision.combine_gains
+#check Frankl.Collision.constants
+#check Frankl.Cap.quad_interp
+#check Frankl.Cap.quad_box
+#check Frankl.Cap.price_cut
+#check Frankl.Cap.transfer

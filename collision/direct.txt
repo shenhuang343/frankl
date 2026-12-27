@@ -1,0 +1,4 @@
+Scalar intervals: 3289
+Closed rectangles: 4652360
+Outside the boundary test: 0
+PASS
