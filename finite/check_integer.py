@@ -9,7 +9,7 @@ from pathlib import Path
 
 S = 1_000_000_000
 B, M = 888628, 1000000
-D = 10000 * 47
+D = 10000 * 23
 BASE = Path(__file__).with_name("witnesses.json")
 
 
@@ -67,11 +67,11 @@ def record(data, k, lo, hi):
     # Bit columns and indicators of the event that the first i bits vanish.
     cols = [[(x // 2**i) % 2 for x in masks] for i in range(k)]
     zero = [[int(x % 2**i == 0) for x in masks] for i in range(k)]
-    bank = [[D*x-47*lo for x in cols[0]], [47*hi-D*x for x in cols[0]]]
+    bank = [[D*x-23*lo for x in cols[0]], [23*hi-D*x for x in cols[0]]]
     for col in cols[1:]:
         bank.append([D*(cols[0][x]-col[x]) for x in masks])
     for i in range(1, k):
-        bank.append([(D*cols[i][x]-47*lo)*zero[i][x] for x in masks])
+        bank.append([(D*cols[i][x]-23*lo)*zero[i][x] for x in masks])
 
     # Accumulate an unsymmetrized matrix of charges in units 1/(S*D^2).
     c = iter(coeff)
@@ -109,15 +109,33 @@ def record(data, k, lo, hi):
 def main():
     data = json.loads(BASE.read_text(encoding="utf8"))
     endpoints = [4043, 4140, 4210, 4260, 4300, 4330, 4350]
-    cases = [(k, 4043, 4350) for k in [3, 4]]
+    cases = [(k, 4043, 4400) for k in [3, 4]]
     cases.extend((5, i, j) for i, j in zip(endpoints, endpoints[1:]))
+    cases.extend([(5, 4350, 4359), (5, 4375, 4375), (5, 4400, 4400)])
     check(len(data) == len(cases))
     total = pairs = 0
     for row, region in zip(data, cases):
         a, b = record(row, *region)
         total += a
         pairs += b
+    # Recheck every possible degree up to size 46, using only integers.
+    # Cases outside the mask tests must already satisfy the conclusion.
+    base_num, base_den = 701604297, 1735355000
+    for n in range(2, 48):
+        for d in range(1, n):
+            if 2*d >= n or d*base_den < n*base_num:
+                continue
+            if not any(n+q <= 2**q and n*(q-1) <= d*d for q in range(1, d+1)):
+                continue
+            if n >= 23 and 100*d <= 44*n and any(
+                    k == 5 and n*left <= 10000*d <= n*right
+                    for k, left, right in cases):
+                continue
+            log_cap = next(t for t in range(380, 0, -1)
+                           if exponential(t*S//100) < (n-1)*S)
+            check((d*base_den-n*base_num)*347071*log_cap > 40420*n*base_den*100)
     check(exponential(38*S//10) < 46*S)
+    check((435*base_den-1000*base_num)*347071*38 > 40420*1000*base_den*10)
     print(f"PASS  {pairs} ordered mask pairs, {total} pairs of decompositions")
 
 

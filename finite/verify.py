@@ -13,8 +13,9 @@ UNIT = 10**9
 BETA = Q(888628, 10**6)
 TARGET = Q(2, 5)
 KNOTS = (4043, 4140, 4210, 4260, 4300, 4330, 4350)
-REGIONS = [(3, 4043, 4350), (4, 4043, 4350)]
+REGIONS = [(3, 4043, 4400), (4, 4043, 4400)]
 REGIONS += [(5, l, r) for l, r in zip(KNOTS, KNOTS[1:])]
+REGIONS += [(5, 4350, 4359), (5, 4375, 4375), (5, 4400, 4400)]
 
 
 def require(ok, message):
@@ -61,8 +62,8 @@ def charges(k, x, y, bx, by):
         yield (bx[a]*by[b] + bx[b]*by[a]) * Q(1, 2)
     if k < 5:
         for s in range(1 << k):
-            yield ((Q(1, 47) - (x == 0)) * (s == y)
-                   + (Q(1, 47) - (y == 0)) * (s == x)) / 2
+            yield ((Q(1, 23) - (x == 0)) * (s == y)
+                   + (Q(1, 23) - (y == 0)) * (s == x)) / 2
 
 
 def check_record(record, region):
@@ -105,9 +106,30 @@ def constants():
     base, gain = a*K/(K-rho), a*TARGET/(K-rho)
     require(base == Q(701604297, 1735355000) and base > Q(4043, 10000), "base")
     require(gain == Q(40420, 347071) and gain > Q("0.11646"), "gain")
-    require(exp_minus_one_upper(Q(19, 5)) < 46, "log(47) lower bound")
-    require((Q(4350, 10000)-base) * Q(19, 5) > gain, "upper interval")
-    require(1 - 2*Q(4350, 10000) > Q(1, 47), "at least three pivots")
+    cutoffs = [(19, "0.450", "2.9"), (23, "0.442", "3.1"),
+               (32, "0.438", "3.46"), (39, "0.4362", "3.66"),
+               (47, "0.435", "3.8")]
+    for start, cap, log_bound in cutoffs:
+        require(exp_minus_one_upper(Q(log_bound)) < start-1, "logarithm")
+        require((Q(cap)-base)*Q(log_bound) > gain, "upper interval")
+    extra = set()
+    for n in range(2, 47):
+        for d in range(1, (n+1)//2):
+            p = Q(d, n)
+            q = 1 + d*d//n
+            if p < base or n+q > 2**q:
+                continue
+            caps = [Q(x) for start, x, _ in cutoffs if start <= n]
+            require(caps, "small size not ruled out")
+            if p >= min(caps):
+                continue
+            require(n >= 23 and p <= Q(44, 100), "range of remaining cases")
+            if p > Q(435, 1000):
+                extra.add((n, d))
+            require(any(k == 5 and l <= p*10000 <= r
+                        for k, l, r in REGIONS), "no five-coordinate region")
+    require(extra == {(25, 11), (32, 14), (39, 17)}, "exceptional degrees")
+    require(1 - 2*Q(4400, 10000) > Q(1, 23), "at least three pivots")
 
 
 def verify(records, verbose=True):

@@ -4,7 +4,7 @@
 
 含中英文证明和可复核的数值证书。一般情形仍未解决。本文未经人工同行评审，不主张首证优先权。
 
-**依赖与可信范围。** 第一份证明引用 Long 第 2 版引理 3–5、命题 6 和第 7 节。第二份证明引用 Dumitru 第 2 版命题 2.2、2.3 及 Roberts–Simpson 的反例规模下界。当前按这些输入成立给出推论。下方的计算核验不能单独证明这些输入或全文。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。
+**依赖与可信范围。** 第一份证明引用 Long 第 2 版引理 3–5、命题 6 和第 7 节。第二份证明引用 Dumitru 第 2 版命题 2.2、2.3。小规模情形有独立的计数证明。当前按这些输入成立给出推论。下方的计算核验不能单独证明这些输入或全文。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -50,7 +50,7 @@ python3 -IBS finite/check_integer.py
 | 核验对象 | 已检查的范围 |
 |---|---|
 | 密度定理 | 10 张表、930 个叶节点、2,714 个六维生成元类列表、各分支的有理数运算 |
-| 有限规模下界 | 8 个区间中的 3,340 对向量，另用整数程序复核 6,464 个有序对和 611,000 对并集分解 |
+| 有限规模下界 | 11 个分支中的 4,924 对向量，另用整数程序复核 9,536 个有序对和 911,000 对并集分解 |
 | 引用的计算 | [Long 检查器交叉核验](density/check_upstream.py)与 [Dumitru 完整复算日志](finite/dumitru-replay.txt)、[独立 C 复算日志](finite/dumitru-independent.txt) |
 
 程序核验的是有限计算部分。组合论和熵不等式的推导见证明，两份研究稿均引用了近期预印本的引理和命题。请按链接中的版本复核。

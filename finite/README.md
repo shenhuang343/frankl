@@ -16,7 +16,7 @@ $$
 
 The two constants are approximately $0.404300155875887$ and $0.116460320798914$. The limit as $N$ tends to infinity is Dumitru’s constant. The half-frequency conjecture remains open.
 
-The proof uses [Dumitru, version 2, Propositions 2.2 and 2.3](https://hexagonmath.org/pdf/2612.04815v2) and [Roberts and Simpson, pp. 265–267](https://ajc.maths.uq.edu.au/pdf/47/ajc_v47_p265.pdf), which gives $N\ge47$ for any counterexample. Only the former involves substantial external computations. Restricting the ground set to one distinguishing point for each pair of members preserves unions and the number of members. Thus both references can be applied on a finite ground set, which suffices for the original family.
+We use [Dumitru, version 2, Propositions 2.2 and 2.3](https://hexagonmath.org/pdf/2612.04815v2) as explicit hypotheses. They involve substantial external computations. The small-size argument below is self-contained. Restricting the ground set to one distinguishing point for each pair of members preserves unions and the number of members. Thus both references can be applied on a finite ground set, which suffices for the original family.
 
 ## 1. Keep both entropy losses
 
@@ -71,13 +71,29 @@ In particular $p\ge c>0.4043$.
 
 Choose a union-closed subfamily $\mathcal A\subseteq\mathcal F$ of size at least two minimizing $p^*$. Write $p=p^*(\mathcal A)$ and $n=|\mathcal A|$. The choice ensures that every union-closed subfamily of $\mathcal A$ with at least two members has maximum frequency at least $p$. It suffices to prove the bound at $n$, since $n\le N$ and $p\le p^*(\mathcal F)$.
 
-We may assume $p<1/2$, whence $n\ge47$. For $p\ge0.435$ the conclusion follows from
+We may assume $p<1/2$. We will use a counting argument inspired by [Roberts and Simpson](https://ajc.maths.uq.edu.au/pdf/47/ajc_v47_p265.pdf), with the minimality of $p$ replacing minimality of size. Put $d=np$. Identify columns with identical incidence patterns and discard zero columns. Write $q$ for the number left. The projection is a union-preserving bijection, and the maximum frequencies of subfamilies are unchanged.
+
+For each remaining column $i$, let $C_i$ be the union of all rows omitting $i$. These rows exist because $p<1/2$. The $q$ sets $C_i$ are distinct, since $C_i=C_j$ would make $i,j$ occur in precisely the same rows. Set aside those $q$ rows and the top row. A column whose incidence set is maximal under inclusion occurs in all the set-aside rows except its own $C_i$. Each column is contained, as an incidence set, in such a maximal column, so among the other rows its degree is at most $d-q$.
+
+Fix a maximum-degree column $x$. It is maximal, so exactly one set-aside row omits $x$. The $n-d\ge2$ rows avoiding $x$ form a union-closed subfamily. Their largest degree is at least $p(n-d)$ by minimality, and at most $d-q+1$ by the preceding count. Hence $q\le1+d^2/n$. A singleton row would give a half-frequency column by adjoining its point to every row avoiding it. Thus $n+q\le 2^q$. Since $2^q-q$ is increasing for positive integer $q$, we obtain the necessary condition
 
 $$
-(0.435-c)\ln47>(0.435-c)\frac{19}{5}>\frac{40420}{347071}.
+n+Q\le 2^Q,\qquad Q=1+\lfloor d^2/n\rfloor.
 $$
 
-Hence take $0.4043\le p\le0.435$. First choose a point of frequency $p$. Repeatedly restrict to rows avoiding **all** points chosen so far. If there are at least two such rows, they form a union-closed family, so some new point occurs in at least a fraction $p$ of them. Choose it. Stop after five points or when the restriction has at most one member. Avoiding two points has probability at least $1-2p>1/47$, so the number $k$ of chosen points lies in $\{3,4,5\}$.
+The table gives $p_0$ and $L$ such that $\ln n>L$ and $(p_0-c)L>40420/347071$. If $p\ge p_0$ we are done.
+
+| $n$ | $p_0$ | $L$ |
+|---|---:|---:|
+| 19–22 | 0.450 | 2.9 |
+| 23–31 | 0.442 | 3.1 |
+| 32–38 | 0.438 | 3.46 |
+| 39–46 | 0.4362 | 3.66 |
+| 47 and above | 0.435 | 3.8 |
+
+Loop over $2\le n\le46$, $cn\le d<n/2$, testing the necessary condition and removing the cases settled by the table. Nothing survives below 23. Above $p=0.435$ the only surviving $(n,d)$ are $(25,11),(32,14),(39,17)$. Both checkers repeat this calculation. It suffices to handle $n\ge23$ and $p\in[0.4043,0.435]\cup\{11/25,7/16,17/39\}$.
+
+First choose a point of frequency $p$. Repeatedly restrict to rows avoiding **all** points chosen so far. If there are at least two such rows, they form a union-closed family, so some new point occurs in at least a fraction $p$ of them. Choose it. Stop after five points or when the restriction has at most one member. Avoiding two points has probability at least $1-2p>1/23$, so the number $k$ of chosen points lies in $\{3,4,5\}$.
 
 Let $P$ be the law of the resulting membership mask in a uniform row. Number bits from zero, and put $u_i(x)=1$ if bits $0,\ldots,i-1$ of $x$ all vanish, and zero otherwise. For $x\sim P$ we have
 
@@ -87,7 +103,7 @@ $$
 \tag{4}
 $$
 
-For $k<5$ we also have $P(0)\le1/47$. Each mask lives in the Boolean lattice with join $\vee$ and meet $\wedge$. We do not assume that its bits are independent.
+For $k<5$ we also have $P(0)\le1/23$. Each mask lives in the Boolean lattice with join $\vee$ and meet $\wedge$. We do not assume that its bits are independent.
 
 ## 3. A test for the cross-unions
 
@@ -135,7 +151,7 @@ Write $[a,d](x,y)=(a(x)d(y)+a(y)d(x))/2$ and $e_s(x)=\mathbf 1_{x=s}$. The list 
 1. For each $1\le i<k$, take the symmetrization of $u_i(x)(x_i-y_0)$.
 2. For every component $B_i$ and then every mask $s$, take $[B_i,e_s]$.
 3. For component pairs $i\le j$ in lexicographic order, take $[B_i,B_j]$.
-4. If $k<5$, for each mask $s$ take $[1/47-e_0,e_s]$.
+4. If $k<5$, for each mask $s$ take $[1/23-e_0,e_s]$.
 
 All have nonnegative expectation under $P\otimes P$. For the first group use independence of the two rows to replace $y_0$ in expectation by $p$. For every other group the expectation factors.
 
@@ -155,14 +171,17 @@ since the later ratios are at most $5/38$. Rounding this quantity **up** to a mu
 
 | $k$ | $[l,r]$ | Mask pairs | Lower bound |
 |---|---|---:|---:|
-| 3 | [0.4043, 0.435] | 36 | 0.66717474 |
-| 4 | [0.4043, 0.435] | 136 | 0.47676552 |
+| 3 | [0.4043, 0.44] | 36 | 0.58111301 |
+| 4 | [0.4043, 0.44] | 136 | 0.43945982 |
 | 5 | [0.4043, 0.414] | 528 | 0.40045080 |
 | 5 | [0.414, 0.421] | 528 | 0.40073941 |
 | 5 | [0.421, 0.426] | 528 | 0.40091092 |
 | 5 | [0.426, 0.43] | 528 | 0.40070863 |
 | 5 | [0.43, 0.433] | 528 | 0.40064233 |
 | 5 | [0.433, 0.435] | 528 | 0.40073709 |
+| 5 | [0.435, 0.4359] | 528 | 0.40108070 |
+| 5 | [0.4375, 0.4375] | 528 | 0.40118808 |
+| 5 | [0.44, 0.44] | 528 | 0.40068151 |
 
 Taking expectations in (7) gives $bD+E\ge 2/5$. Equation (3) now gives the stated result since $2a/(5(K-\rho))=40420/347071$. The proof uses the finite calculation only in (7) and for elementary rational comparisons, in addition to the cited external input.
 

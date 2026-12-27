@@ -1,0 +1,428 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Frequency344/Interpolation.lean
+Checking Frequency344/Finite.lean
+Checking Frequency344/StripData.lean
+Checking Frequency344/Bounds.lean
+Checking Frequency344/Price.lean
+Checking Frequency344/Mixing.lean
+Checking Frequency344/Corner.lean
+Checking Frequency344/Clock.lean
+Checking Frequency344/Plane.lean
+Checking Frequency344/Pairing.lean
+Checking Frequency344/Rows.lean
+Checking Frequency344/Order.lean
+Checking Frequency344/Balance.lean
+Checking Frequency344/Masks.lean
+Checking Frequency344/Suffix.lean
+Checking Frequency344/Cost.lean
+Checking Frequency344/Signal.lean
+Checking Frequency344/Core.lean
+Checking Frequency344.lean
+def Frequency344.EntropyInputs.{u} : Prop :=
+∀ {β : Type u} [Finite β] (G : Finset (Set β)) (closed : Frequency344.UnionClosed G) (big : 1 < G.card),
+  (∀ (x : β), ∃ A ∈ G, x ∈ A) →
+    ∀ (t : ℝ) (pos : 0 < t) (le_one : t ≤ 1),
+      (∀ (x : β), t * Frequency344.frequency G x ≤ Frequency344.p) →
+        ∃ tail r s R M x,
+          (∀ (i : β), i ∈ tail ↔ i ∉ Set.range R ∪ Set.range M) ∧
+            { G := G, t := t, tail := tail, closed := closed, nonempty := ⋯, pos := pos, le_one := le_one }.rows.Inputs
+              R M ((2 * t - t ^ 2) * Real.log ↑G.card) x
+structure Frequency344.Setting.{u_1} (α : Type u_1) : Type u_1
+number of parameters: 1
+fields:
+  Frequency344.Setting.G : Finset (Set α)
+  Frequency344.Setting.t : ℝ
+  Frequency344.Setting.tail : List α
+  Frequency344.Setting.closed : Frequency344.UnionClosed self.G
+  Frequency344.Setting.nonempty : self.G.Nonempty
+  Frequency344.Setting.pos : 0 < self.t
+  Frequency344.Setting.le_one : self.t ≤ 1
+constructor:
+  Frequency344.Setting.mk.{u_1} {α : Type u_1} (G : Finset (Set α)) (t : ℝ) (tail : List α)
+    (closed : Frequency344.UnionClosed G) (nonempty : G.Nonempty) (pos : 0 < t) (le_one : t ≤ 1) :
+    Frequency344.Setting α
+def Frequency344.shift.{u_1} : {α : Type u_1} → List α → Finset (Set α) → Set α → Set α :=
+fun {α} x x_1 x_2 => List.brecOn (motive := fun x => Finset (Set α) → Set α → Set α) x Frequency344.shift._f x_1 x_2
+def Frequency344.Setting.label.{u_1} : {α : Type u_1} → {z : Frequency344.Setting α} → Bool × Set α → Set α :=
+fun {α} {z} q => {x | x ∈ z.tail ∧ x ∉ Frequency344.shift z.tail (z.fam q.1) q.2}
+def Frequency344.Setting.rows.{u_1} : {α : Type u_1} → (z : Frequency344.Setting α) → Frequency344.Rows (↥z.points) α :=
+fun {α} z =>
+  { P := fun q => z.weight (↑q).1 / ↑(z.fam (↑q).1).card, pos := ⋯, total := ⋯, X := fun q => (↑q).2,
+    V := {x | x ∉ z.tail}, sig := Setoid.ker fun q => (↑q).1,
+    lab := (Setoid.ker fun q => (↑q).1) ⊓ Setoid.ker fun q => Frequency344.Setting.label ↑q, finer := ⋯, even := ⋯,
+    separate := ⋯, join := ⋯ }
+def Frequency344.Public.prob : {r : ℕ} → Frequency344.Public r → ℝ :=
+fun {r} a => (↑(Fintype.card (Equiv.Perm (Fin r))))⁻¹ * ∏ k, Frequency344.stageLaw r (↑k) (a.2 k)
+def Frequency344.stageLaw : ℕ → ℕ → Frequency344.Stage → ℝ :=
+fun r k l => Frequency344.Stage.part (Frequency344.density r k) l
+structure Frequency344.Scores (r s : ℕ) : Type
+number of parameters: 2
+fields:
+  Frequency344.Scores.table : Fin r ⊕ Fin s → Frequency344.Public r → Frequency344.Table
+  Frequency344.Scores.marked : Fin r ⊕ Fin s → Frequency344.Public r → ℝ
+  Frequency344.Scores.unmarked : Fin r ⊕ Fin s → Frequency344.Public r → ℝ
+  Frequency344.Scores.tail : ℝ
+constructor:
+  Frequency344.Scores.mk {r s : ℕ} (table : Fin r ⊕ Fin s → Frequency344.Public r → Frequency344.Table)
+    (marked unmarked : Fin r ⊕ Fin s → Frequency344.Public r → ℝ) (tail : ℝ) : Frequency344.Scores r s
+structure Frequency344.Rows.Inputs.{u_1, u_2} {Ω : Type u_1} {α : Type u_2} [Fintype Ω] {r s : ℕ}
+  (m : Frequency344.Rows Ω α) (R : Fin r → α) (M : Fin s → α) (cap : ℝ) (x : Frequency344.Scores r s) : Prop
+number of parameters: 10
+fields:
+  Frequency344.Rows.Inputs.node : ∀ (i : Fin r ⊕ Fin s) (a : Frequency344.Public r),
+      (x.table i a).node = Frequency344.Rows.nodeOf a i
+  Frequency344.Rows.Inputs.supported : ∀ (i : Fin r ⊕ Fin s) (a : Frequency344.Public r),
+      (m.entryOf R M x i a).supported
+  Frequency344.Rows.Inputs.upper : (∑ i,
+          Frequency344.avg Frequency344.Public.prob fun a => (m.entryOf R M x i a).score) +
+        x.tail ≤
+      Frequency344.B * (m.unionH - m.rowH) + (cap - m.rowH) / 2
+  Frequency344.Rows.Inputs.tailBound : Frequency344.ρ * m.tailH + Frequency344.γ * m.correctionA ≤ x.tail
+constructor:
+  Frequency344.Rows.Inputs.mk.{u_1, u_2} {Ω : Type u_1} {α : Type u_2} [Fintype Ω] {r s : ℕ} {m : Frequency344.Rows Ω α}
+    {R : Fin r → α} {M : Fin s → α} {cap : ℝ} {x : Frequency344.Scores r s}
+    (node : ∀ (i : Fin r ⊕ Fin s) (a : Frequency344.Public r), (x.table i a).node = Frequency344.Rows.nodeOf a i)
+    (supported : ∀ (i : Fin r ⊕ Fin s) (a : Frequency344.Public r), (m.entryOf R M x i a).supported)
+    (upper :
+      (∑ i, Frequency344.avg Frequency344.Public.prob fun a => (m.entryOf R M x i a).score) + x.tail ≤
+        Frequency344.B * (m.unionH - m.rowH) + (cap - m.rowH) / 2)
+    (tailBound : Frequency344.ρ * m.tailH + Frequency344.γ * m.correctionA ≤ x.tail) : m.Inputs R M cap x
+def Frequency344.Rows.entryOf.{u_1, u_2} : {Ω : Type u_1} →
+  {α : Type u_2} →
+    [inst : Fintype Ω] →
+      {r s : ℕ} →
+        Frequency344.Rows Ω α →
+          (Fin r → α) →
+            (Fin s → α) → Frequency344.Scores r s → Fin r ⊕ Fin s → Frequency344.Public r → Frequency344.Entry :=
+fun {Ω} {α} [Fintype Ω] {r s} m R M x i a =>
+  { table := x.table i a, entropy := m.ent (Frequency344.Rows.before R M a i) (Sum.elim R M i), marked := x.marked i a,
+    unmarked := x.unmarked i a, khat := m.costOf R M a i }
+def Frequency344.Rows.costOf.{u_1, u_2} : {Ω : Type u_1} →
+  {α : Type u_2} →
+    [inst : Fintype Ω] →
+      {r s : ℕ} → Frequency344.Rows Ω α → (Fin r → α) → (Fin s → α) → Frequency344.Public r → Fin r ⊕ Fin s → ℝ :=
+fun {Ω} {α} [Fintype Ω] {r s} m R M a x =>
+  match x with
+  | Sum.inl i => m.costR (a.2 ((Equiv.symm a.1) i)) (Frequency344.Rows.before R M a (Sum.inl i)) (R i)
+  | Sum.inr k => m.costM (Frequency344.Rows.before R M a (Sum.inr k)) (M k)
+def Frequency344.Rows.baseCost.{u_1, u_2} : {Ω : Type u_1} →
+  {α : Type u_2} → [inst : Fintype Ω] → Frequency344.Rows Ω α → ℝ → Set α → α → ℝ :=
+fun {Ω} {α} [Fintype Ω] m l S i =>
+  (1 + Frequency344.c - Frequency344.theta - l) * m.entLab S i + l * m.pair S i + Frequency344.theta * m.free S i -
+    m.joint S i
+def Frequency344.Rows.costM.{u_1, u_2} : {Ω : Type u_1} →
+  {α : Type u_2} → [inst : Fintype Ω] → Frequency344.Rows Ω α → Set α → α → ℝ :=
+fun {Ω} {α} [Fintype Ω] m S i => m.baseCost Frequency344.lam S i + Frequency344.theta * m.wide S i
+def Frequency344.Rows.costR.{u_1, u_2} : {Ω : Type u_1} →
+  {α : Type u_2} → [inst : Fintype Ω] → Frequency344.Rows Ω α → Frequency344.Stage → Set α → α → ℝ :=
+fun {Ω} {α} [Fintype Ω] m l S i =>
+  m.baseCost (Frequency344.lam - Frequency344.del) S i + (Frequency344.theta - l.ξ) * m.wide S i + l.ν * m.plain S i -
+        l.f * m.excess S i -
+      l.d * m.gain S i +
+    l.t
+def Frequency344.Rows.free.{u_1, u_2} : {Ω : Type u_1} →
+  {α : Type u_2} → [inst : Fintype Ω] → Frequency344.Rows Ω α → Set α → α → ℝ :=
+fun {Ω} {α} [Fintype Ω] m S i => m.two.ex fun ω => m.x S i ω.2 * Real.binEntropy (m.v S i ω)
+def Frequency344.Rows.joint.{u_1, u_2} : {Ω : Type u_1} →
+  {α : Type u_2} → [inst : Fintype Ω] → Frequency344.Rows Ω α → Set α → α → ℝ :=
+fun {Ω} {α} [Fintype Ω] m S i => m.two.ex fun ω => Real.binEntropy (m.x S i ω.2 * m.v S i ω)
+def Frequency344.Rows.wide.{u_1, u_2} : {Ω : Type u_1} →
+  {α : Type u_2} → [inst : Fintype Ω] → Frequency344.Rows Ω α → Set α → α → ℝ :=
+fun {Ω} {α} [Fintype Ω] m S i => m.two.ex fun ω => (1 - m.x S i ω.2) * Frequency344.J (1 - m.v S i ω) (m.β S i ω)
+def Frequency344.Rows.plain.{u_1, u_2} : {Ω : Type u_1} →
+  {α : Type u_2} → [inst : Fintype Ω] → Frequency344.Rows Ω α → Set α → α → ℝ :=
+fun {Ω} {α} [Fintype Ω] m S i => m.two.ex fun ω => (1 - m.x S i ω.2) * Frequency344.j (m.v S i ω)
+def Frequency344.Rows.v.{u_1, u_2} : {Ω : Type u_1} →
+  {α : Type u_2} → [inst : Fintype Ω] → Frequency344.Rows Ω α → Set α → α → Ω × Ω → ℝ :=
+fun {Ω} {α} [Fintype Ω] m S i => m.two.cond (m.maskPast S) fun ω => Frequency344.ind (i ∉ m.X ω.1)
+def Frequency344.Rows.β.{u_1, u_2} : {Ω : Type u_1} →
+  {α : Type u_2} → [inst : Fintype Ω] → Frequency344.Rows Ω α → Set α → α → Ω × Ω → ℝ :=
+fun {Ω} {α} [Fintype Ω] m S i => m.two.cond (m.maskPast S) fun ω => Frequency344.u (m.x S i ω.1)
+def Frequency344.Rows.excess.{u_1, u_2} : {Ω : Type u_1} →
+  {α : Type u_2} → [inst : Fintype Ω] → Frequency344.Rows Ω α → Set α → α → ℝ :=
+fun {Ω} {α} [Fintype Ω] m S i =>
+  m.entLab S i + Frequency344.p * Real.log (1 - (Frequency344.knot (m.err S i)).1) +
+      m.err S i * Real.log (Frequency344.knot (m.err S i)).1 +
+    (Frequency344.knot (m.err S i)).2
+def Frequency344.Rows.gain.{u_1, u_2} : {Ω : Type u_1} →
+  {α : Type u_2} → [inst : Fintype Ω] → Frequency344.Rows Ω α → Set α → α → ℝ :=
+fun {Ω} {α} [Fintype Ω] m S i =>
+  min ((m.ex fun ω => Frequency344.G (30 / 100) (m.Q S i ω)) - 501 / 10000)
+    ((m.ex fun ω => Frequency344.G (475 / 1000) (m.Q S i ω)) - 621 / 10000)
+def Frequency344.knot : ℝ → ℝ × ℝ :=
+fun b => if b ≤ 24 / 100 then (30 / 100, 501 / 10000) else (475 / 1000, 621 / 10000)
+def Frequency344.Rows.tailH.{u_1, u_2} : {Ω : Type u_1} →
+  {α : Type u_2} → [inst : Fintype Ω] → Frequency344.Rows Ω α → ℝ :=
+fun {Ω} {α} [Fintype Ω] m => m.H ⊥ - m.H (m.sig ⊓ Frequency344.obs m.X m.V)
+def Frequency344.Rows.labelH.{u_1, u_2} : {Ω : Type u_1} →
+  {α : Type u_2} → [inst : Fintype Ω] → Frequency344.Rows Ω α → ℝ :=
+fun {Ω} {α} [Fintype Ω] m => m.H m.lab - m.H m.sig
+def Frequency344.Rows.shiftH.{u_1, u_2} : {Ω : Type u_1} →
+  {α : Type u_2} → [inst : Fintype Ω] → Frequency344.Rows Ω α → ℝ :=
+fun {Ω} {α} [Fintype Ω] m =>
+  m.two.H (m.unionPast m.V) - m.two.H (m.sig.prod m.sig ⊓ Frequency344.obs m.join₂ m.V) -
+    (m.two.H (m.sig.prod m.sig ⊓ Frequency344.obs m.join₂ Set.univ) -
+      m.two.H (m.sig.prod m.sig ⊓ Frequency344.obs m.join₂ m.V))
+def Frequency344.Rows.correctionA.{u_1, u_2} : {Ω : Type u_1} →
+  {α : Type u_2} → [inst : Fintype Ω] → Frequency344.Rows Ω α → ℝ :=
+fun {Ω} {α} [Fintype Ω] m => m.shiftH - (1 - Frequency344.c) * m.labelH - Frequency344.c * m.tailH
+def Frequency344.Entry.supported : Frequency344.Entry → Prop :=
+fun x =>
+  ∃ r ∈ Frequency344.strips x.table,
+    r.contains x.entropy ∧ Frequency344.LocalBounds r x.entropy x.marked x.unmarked x.correction
+def Frequency344.LocalBounds : Frequency344.Strip → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun r e sm su D =>
+  match r.basis with
+  | Frequency344.Basis.common => r.lower ≤ sm + Frequency344.γ * D ∧ r.lower ≤ su + Frequency344.γ * D
+  | Frequency344.Basis.mixed m unmarked =>
+    Frequency344.preScore m ≤ sm + Frequency344.γm * D ∧
+      ∀ a ∈ Frequency344.active r, (a.clip r).contains e → a.atEntropy e ≤ su
+Frequency344.frequency_bound_of_entropy.{u} {α : Type u} (input : Frequency344.EntropyInputs) (F : Finset (Set α))
+  (hu : Frequency344.UnionClosed F) (hn : ∃ A ∈ F, A.Nonempty) :
+  ∃ x, (∃ A ∈ F, x ∈ A) ∧ 701604297 / 1735355000 ≤ Frequency344.frequency F x
+structure Frequency344.Band.Verified.{u_1} {ι : Type u_1} [Fintype ι] (d : Frequency344.Band ι) : Prop
+number of parameters: 3
+fields:
+  Frequency344.Band.Verified.grid : ∀ (i : ι), 0 ≤ d.y i ∧ d.y i ≤ 1
+  Frequency344.Band.Verified.knot : 1 / 2 < d.t
+  Frequency344.Band.Verified.slopes : (d.p₂ - d.p₁) * (1 / 2) ≤ (d.p₁ - d.p₀) * (d.t - 1 / 2)
+  Frequency344.Band.Verified.band : d.b₀ ≤ d.b₁
+  Frequency344.Band.Verified.order : d.n₁ ≤ d.n₀
+  Frequency344.Band.Verified.left : 0 ≤ d.w₀
+  Frequency344.Band.Verified.right : 0 ≤ d.w₁
+  Frequency344.Band.Verified.points : ∀ (i : ι), d.Accepts (Frequency344.Band.pointLaw i)
+  Frequency344.Band.Verified.pairs : ∀ (i j : ι), d.y i < d.t → d.t < d.y j → d.Accepts (d.pairLaw i j)
+constructor:
+  Frequency344.Band.Verified.mk.{u_1} {ι : Type u_1} [Fintype ι] {d : Frequency344.Band ι}
+    (grid : ∀ (i : ι), 0 ≤ d.y i ∧ d.y i ≤ 1) (knot : 1 / 2 < d.t)
+    (slopes : (d.p₂ - d.p₁) * (1 / 2) ≤ (d.p₁ - d.p₀) * (d.t - 1 / 2)) (band : d.b₀ ≤ d.b₁) (order : d.n₁ ≤ d.n₀)
+    (left : 0 ≤ d.w₀) (right : 0 ≤ d.w₁) (points : ∀ (i : ι), d.Accepts (Frequency344.Band.pointLaw i))
+    (pairs : ∀ (i j : ι), d.y i < d.t → d.t < d.y j → d.Accepts (d.pairLaw i j)) : d.Verified
+def Frequency344.Band.Accepts.{u_1} : {ι : Type u_1} → [Fintype ι] → Frequency344.Band ι → (ι → ℝ) → Prop :=
+fun {ι} [Fintype ι] d π =>
+  ∃ k D L,
+    0 ≤ D ∧
+      (∀ (v β : ℝ),
+          0 ≤ v → v ≤ 1 → 0 ≤ β → β ≤ min v (1 - v) → k + D * v - L * β ≤ Frequency344.mean π fun i => d.Ψ i v β) ∧
+        d.EndTest π k D L d.b₀ d.n₀ d.w₀ ∧ d.EndTest π k D L d.b₁ d.n₁ d.w₁
+@Frequency344.Band.price_bound : ∀ {ι : Type u_1} [inst : Fintype ι] {d : Frequency344.Band ι} {κ : Type u_2}
+  [inst_1 : Fintype κ] {Λ : Type u_3} [inst_2 : Fintype Λ] {μ : Λ → ℝ} {π : Λ → ι → ℝ} {χ v β : Λ → κ → ℝ} {m b : ℝ},
+  d.Verified →
+    Frequency344.IsLaw μ →
+      (∀ (a : Λ), Frequency344.IsLaw (π a)) →
+        (∀ (a : Λ), Frequency344.Band.Mask (χ a) (v a) (β a) m b) →
+          d.s ≤ m →
+            d.b₀ ≤ b →
+              b ≤ d.b₁ →
+                (Frequency344.mean μ fun a => Frequency344.mean (π a) d.y) = m →
+                  (Frequency344.mean μ fun a => Frequency344.mean (π a) d.u) = b →
+                    ((d.R b * Frequency344.mean μ fun a => Frequency344.mean (π a) d.top) + d.C b -
+                        Frequency344.mean μ fun a =>
+                          Frequency344.mean (π a) fun i => Frequency344.mean (χ a) fun k => d.Ψ i (v a k) (β a k)) ≤
+                      Frequency344.mean μ fun a => d.P (Frequency344.mean (π a) d.y)
+@Frequency344.Band.price_bound_of_rounding : ∀ {ι : Type u_1} [inst : Fintype ι] {d : Frequency344.Band ι}
+  {κ : Type u_2} [inst_1 : Fintype κ] {Λ : Type u_3} [inst_2 : Fintype Λ] {μ : Λ → ℝ} {π : Λ → ι → ℝ}
+  {χ v β : Λ → κ → ℝ} {m b e Ψ₀ : ℝ},
+  d.Verified →
+    Frequency344.IsLaw μ →
+      (∀ (a : Λ), Frequency344.IsLaw (π a)) →
+        (∀ (a : Λ), Frequency344.Band.Mask (χ a) (v a) (β a) m b) →
+          d.s ≤ m →
+            d.b₀ ≤ b →
+              b ≤ d.b₁ →
+                (Frequency344.mean μ fun a => Frequency344.mean (π a) d.y) = m →
+                  (Frequency344.mean μ fun a => Frequency344.mean (π a) d.u) = b →
+                    0 ≤ d.R b →
+                      (e ≤ Frequency344.mean μ fun a => Frequency344.mean (π a) d.top) →
+                        (Frequency344.mean μ fun a =>
+                              Frequency344.mean (π a) fun i => Frequency344.mean (χ a) fun k => d.Ψ i (v a k) (β a k)) ≤
+                            Ψ₀ →
+                          d.R b * e + d.C b - Ψ₀ ≤ Frequency344.mean μ fun a => d.P (Frequency344.mean (π a) d.y)
+structure Frequency344.Comparison.Valid (c : Frequency344.Comparison) : Prop
+number of parameters: 1
+fields:
+  Frequency344.Comparison.Valid.g : 0 ≤ c.g
+  Frequency344.Comparison.Valid.d : 0 ≤ c.d
+  Frequency344.Comparison.Valid.o : 0 < c.o ∧ c.o < 1
+  Frequency344.Comparison.Valid.q₀ : 0 ≤ c.q₀
+  Frequency344.Comparison.Valid.a : ∀ (x : ℝ), 0 ≤ x → x ≤ 1 → 0 ≤ c.a x
+  Frequency344.Comparison.Valid.A : ∀ (x : ℝ), 0 ≤ x → x ≤ 1 → 0 ≤ c.A x ∧ c.A x ≤ c.κ - c.g * c.d
+  Frequency344.Comparison.Valid.C : ∀ (x : ℝ), 0 ≤ x → x ≤ 1 → 0 ≤ c.C x
+constructor:
+  Frequency344.Comparison.Valid.mk {c : Frequency344.Comparison} (g : 0 ≤ c.g) (d : 0 ≤ c.d) (o : 0 < c.o ∧ c.o < 1)
+    (q₀ : 0 ≤ c.q₀) (a : ∀ (x : ℝ), 0 ≤ x → x ≤ 1 → 0 ≤ c.a x)
+    (A : ∀ (x : ℝ), 0 ≤ x → x ≤ 1 → 0 ≤ c.A x ∧ c.A x ≤ c.κ - c.g * c.d) (C : ∀ (x : ℝ), 0 ≤ x → x ≤ 1 → 0 ≤ c.C x) :
+    c.Valid
+structure Frequency344.Comparison.Cell (c : Frequency344.Comparison) (u v : ℝ) : Prop
+number of parameters: 3
+fields:
+  Frequency344.Comparison.Cell.left : 0 ≤ u
+  Frequency344.Comparison.Cell.right : v ≤ 1
+  Frequency344.Comparison.Cell.affine : ∀ f ∈ [c.P, c.a, c.A, c.C], ∃ m k, ∀ x ∈ Set.Icc u v, f x = m + k * x
+constructor:
+  Frequency344.Comparison.Cell.mk {c : Frequency344.Comparison} {u v : ℝ} (left : 0 ≤ u) (right : v ≤ 1)
+    (affine : ∀ f ∈ [c.P, c.a, c.A, c.C], ∃ m k, ∀ x ∈ Set.Icc u v, f x = m + k * x) : c.Cell u v
+@Frequency344.Comparison.rectangle : ∀ {c : Frequency344.Comparison} {u v u' v' x y : ℝ},
+  c.Valid →
+    c.Cell u v →
+      c.Cell u' v' →
+        ∀ (l : Fin 4 → ℝ),
+          x ∈ Set.Icc u v →
+            y ∈ Set.Icc u' v' →
+              (∀ p ∈ [u, v], ∀ q ∈ [u', v'], 0 ≤ c.gap (Frequency344.template l p q) p q) →
+                0 ≤ c.gap (Frequency344.template l x y) x y
+@Frequency344.Comparison.score_bound : ∀ {c : Frequency344.Comparison} {Λ : Type u_1} [inst : Fintype Λ] {μ Q : Λ → ℝ}
+  {L : ℝ → ℝ → ℝ} {m e B k S cost : ℝ},
+  c.Valid →
+    Frequency344.IsLaw μ →
+      (∀ (i : Λ), 0 ≤ Q i ∧ Q i ≤ 1) →
+        Frequency344.mean μ Q = m →
+          (Frequency344.mean μ fun i => Real.binEntropy (Q i)) = e →
+            c.s ≤ m →
+              c.lo ≤ e →
+                e ≤ c.hi →
+                  (∀ (i j : Λ), 0 ≤ c.gap (L (Q i) (Q j)) (Q i) (Q j)) →
+                    c.κ = 3 * B - 1 + c.g * k →
+                      (Frequency344.mean μ fun i => Frequency344.mean μ fun j => L (Q i) (Q j)) + (3 * B - 1) * e ≤ S →
+                        (cost ≤ Frequency344.mean μ fun i => c.P (Q i) - c.d * Frequency344.G c.o (Q i)) →
+                          c.z ≤ S + c.g * (k * e - cost)
+@Frequency344.tangent_bound : ∀ {a L v z : ℝ},
+  0 ≤ a →
+    v ∈ Set.Icc 0 1 →
+      0 < z →
+        z < 1 → a * (1 - v) * Real.log (1 - z) + Frequency344.u v * min 0 (L + a * Real.log z) ≤ Frequency344.g a L v
+@Frequency344.concave_left_half : ∀ {a : ℝ},
+  0 ≤ a → ∀ (L : ℝ), ConcaveOn ℝ (Set.Icc 0 (1 / 2)) fun v => Frequency344.g a L v + a * Real.binEntropy v
+@Frequency344.concave_right_half : ∀ {a : ℝ},
+  0 ≤ a → ∀ (L : ℝ), ConcaveOn ℝ (Set.Icc (1 / 2) 1) fun v => Frequency344.g a L v + a * Real.binEntropy v
+@Frequency344.plane_cell : ∀ {ι : Type u_1} [inst : Fintype ι] {π y : ι → ℝ} {a D L v₀ v₁ v m k right : ℝ},
+  Frequency344.IsLaw π →
+    (∀ (i : ι), 0 ≤ y i ∧ y i ≤ 1) →
+      0 ≤ a →
+        Set.Icc v₀ v₁ ⊆ Set.Icc 0 (1 / 2) ∨ Set.Icc v₀ v₁ ⊆ Set.Icc (1 / 2) 1 →
+          v ∈ Set.Icc v₀ v₁ →
+            m + k * v₀ ≤ Frequency344.planeLeft π y a D L v₀ →
+              m + k * v₁ ≤ Frequency344.planeLeft π y a D L v₁ →
+                right ≤ m + k * v → right ≤ Frequency344.planeLeft π y a D L v
+@Frequency344.plane_of_reduced : ∀ {ι : Type u_1} [inst : Fintype ι] {π y : ι → ℝ} {θ α ξ ν k D L v β : ℝ} {j : ℝ → ℝ},
+  Frequency344.IsLaw π →
+    (∀ (i : ι), 0 ≤ y i ∧ y i ≤ 1) →
+      ξ ≤ θ →
+        v ∈ Set.Icc 0 1 →
+          0 ≤ β →
+            β ≤ Frequency344.u v →
+              k +
+                      (θ * Frequency344.mean π y +
+                            α * (Frequency344.mean π y - Frequency344.mean π fun i => Frequency344.u (y i)) +
+                          (θ - ξ) * (1 - Frequency344.mean π y)) *
+                        Real.binEntropy v +
+                    ν * (1 - Frequency344.mean π y) * j v ≤
+                  Frequency344.planeLeft π y ((θ - ξ) * (1 - Frequency344.mean π y)) D L v →
+                k + D * v - L * β ≤ Frequency344.mean π fun i => Frequency344.Psi θ α ξ ν j (y i) v β
+def Frequency344.J : ℝ → ℝ → ℝ :=
+fun x β => (x + β) * Real.binEntropy (x / (x + β))
+def Frequency344.u : ℝ → ℝ :=
+fun v => min v (1 - v)
+def Frequency344.rowAvg.{u_1} : {β : Type u_1} → Finset β → (β → ℝ) → ℝ :=
+fun {β} G f => (∑ x ∈ G, f x) / ↑G.card
+def Frequency344.absence.{u_1} : {α : Type u_1} → Finset (Set α) → Set α → α → Set α → ℝ :=
+fun {α} G P i A => ↑{D ∈ {D ∈ G | D ∩ P = A ∩ P} | i ∉ D}.card / ↑{D ∈ G | D ∩ P = A ∩ P}.card
+@Frequency344.pairing : ∀ {α : Type u_1} {G : Finset (Set α)},
+  Frequency344.UnionClosed G →
+    G.Nonempty →
+      ∀ {n : ℕ} (order : Fin n → α),
+        (∀ A ∈ G, ∀ D ∈ G, A ∩ Set.range order = D ∩ Set.range order → A = D) →
+          Real.log ↑G.card ≤
+            ∑ i,
+              Frequency344.J (Frequency344.rowAvg G fun A => if order i ∈ A then 1 else 0)
+                (Frequency344.rowAvg G fun A =>
+                  Frequency344.u (Frequency344.absence G (Frequency344.seen order ↑i) (order i) A))
+@Frequency344.Rows.cost : ∀ {Ω : Type u_1} {α : Type u_2} [inst : Fintype Ω] {m : Frequency344.Rows Ω α} {r s : ℕ}
+  {R : Fin r → α} {M : Fin s → α},
+  Set.range R ∪ Set.range M = m.V →
+    (∀ (i : α), m.prob i ≤ Frequency344.p) → ∑ a, a.prob * m.defect R M a ≤ m.unionH - m.rowH + m.correctionA
+'Frequency344.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.mix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.rate_column' does not depend on any axioms
+'Frequency344.printed_rates' does not depend on any axioms
+'Frequency344.all_strips' depends on axioms: [propext]
+'Frequency344.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.strip_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.auxiliary_intervals' does not depend on any axioms
+'Frequency344.all_mixtures' does not depend on any axioms
+'Frequency344.affine_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.mixed_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.exists_balanced_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.clock_integrals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.mean_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.core_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.exact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.frequency_bound_of_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.endpoint_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.frequency_gt_of_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.law_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.price_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.price_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.Band.every_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.Band.price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.Band.price_bound_of_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.entropy_le_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.Comparison.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.Comparison.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.Comparison.score_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.J_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.J_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.tangent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.concave_left_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.concave_right_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.plane_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.plane_of_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.exists_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.interval_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.missing_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.pairing_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.Space.entropy_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.Rows.class_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.Rows.first_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.Rows.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.Rows.mask_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.Rows.second_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.Rows.cross_le_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.Rows.cross_le_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.Rows.middle_le_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.Rows.union_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.stage_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.stage_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.stage_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.public_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.Rows.averaged_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.Rows.union_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.Rows.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.Setting.row_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.Setting.union_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.Rows.node_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency344.Rows.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  axiom audit for 64 declarations
+replaying Frequency344.StripData
+replaying Frequency344.Interpolation
+replaying Frequency344.Finite
+replaying Frequency344.Bounds
+replaying Frequency344.Price
+replaying Frequency344.Mixing
+replaying Frequency344.Corner
+replaying Frequency344.Clock
+replaying Frequency344.Plane
+replaying Frequency344.Pairing
+replaying Frequency344.Rows
+replaying Frequency344.Order
+replaying Frequency344.Balance
+replaying Frequency344.Suffix
+replaying Frequency344.Masks
+replaying Frequency344.Cost
+replaying Frequency344.Core
+replaying Frequency344.Signal
+replaying Frequency344
+PASS  conditional frequency theorem and kernel replay
