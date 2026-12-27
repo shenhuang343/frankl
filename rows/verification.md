@@ -2,6 +2,8 @@
 
 **Research draft without independent human peer review.** [Theorem](README.md) · [Detailed proof in Chinese](proof-zh.md) · [Checker](check.cjs)
 
+For the route that proves the 601-member starting size before applying the fifteen-point argument, see the [four ranges](range.md), [upstream replay](upstream.md) and [binary inequality](golden.md). This page also records the earlier two incremental checks.
+
 ## Reproduction
 
 With Node.js 18 or newer, from the repository root run
@@ -136,7 +138,7 @@ For the [second stage](advance.md), keep the first stage's inputs and run
 node rows/advance.cjs --exact
 ~~~
 
-Compare with [advanced.txt](advanced.txt). This tests the original cover, basic arithmetic, additional negative controls, all six revised comparisons, 1,801 boxes and the scalar subdivision. A revised comparison is used only where both endpoints of the mean range qualify. The comparison checker uses BigInt for scaled products with `--exact`. Without the flag it uses the default mode described above. Both versions check the same six inequalities on 783,043 nodes in total. The box and scalar calculations always use the integer code in [check.cjs](check.cjs).
+Compare with [advanced.txt](advanced.txt). This tests the original cover, basic arithmetic, additional negative controls, all six revised comparisons, 1,801 boxes and the scalar subdivision. A revised comparison is used only where both endpoints of the mean range qualify. The comparison checker uses BigInt for scaled products with `--exact`. Without the flag it uses the default mode described above. Both versions check the same six inequalities on 783,043 nodes in total. The box and scalar calculations always use the integer code in [check.cjs](check.cjs). The separate range driver also offers an optional split product calculation.
 
 Short tests and ranges can be run separately.
 

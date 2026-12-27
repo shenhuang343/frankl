@@ -2989,6 +2989,135 @@ Frankl.Triangle.Diameter.small_support.{u_1, u_2} {I : Type u_1} {J : Type u_2} 
                   (2 * V + C + 2 * t) * (Γ + a)) :
   (B * Frankl.SignalMean.pair w fun i j => Frankl.Distances.dist u X i j ^ 2) - Γ ≤
     B * C * Frankl.SignalMean.pair w (Frankl.Distances.dist u X) + a
+'Frankl.SevenRolle.seventh_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SevenRolle.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SevenRolle.support_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.root_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.root_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.at_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.first_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.last_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.continuous_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.log_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.log_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.log_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.location' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.tangent_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.tangent_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.pos_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.value_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.slope_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.coefficient_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.finite_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.correction_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.cost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.chase_lovett' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.pair_coefficient_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.best_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Golden.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.SevenRolle.seventh_zero (A : Frankl.SevenRolle.Jet) {t u x : ℝ} (l : A.f 0 = 0) (r : A.f 1 = 0) (l' : A.g 0 = 0)
+  (ht : 0 < t) (tu : t < u) (hu : u < 1) (z : A.f t = 0) (w : A.f u = 0) (p : A.g t = 0) (q : A.g u = 0)
+  (hx : x ∈ Set.Ioo 0 1) (v : A.f x = 0) (xt : x ≠ t) (xu : x ≠ u) : ∃ y ∈ Set.Ioo 0 1, A.v₇ y = 0
+Frankl.SevenRolle.tangent (F : Frankl.SevenRolle.Jet) {t u : ℝ} (l : F.f 0 = 0) (r : F.f 1 = 0) (l' : F.g 0 = 0)
+  (ht : 0 < t) (tu : t < u) (hu : u < 1) (w : F.f u = 0) (q : F.g u = 0) (neg : ∀ y ∈ Set.Ioo 0 1, F.v₇ y < 0) {A B : ℝ}
+  (z : F.f t = Frankl.SevenRolle.mass u t * (A + B * t))
+  (p : F.g t = Frankl.SevenRolle.mass₁ u t * (A + B * t) + Frankl.SevenRolle.mass u t * B) {x : ℝ}
+  (hx : x ∈ Set.Ioo 0 1) (xt : x ≠ t) (xu : x ≠ u) : Frankl.SevenRolle.mass u x * (A + B * x) < F.f x
+Frankl.SevenRolle.support_line (F : Frankl.SevenRolle.Jet) {t u : ℝ} (l : F.f 0 = 0) (r : F.f 1 = 0) (l' : F.g 0 = 0)
+  (ht : 0 < t) (tu : t < u) (hu : u < 1) (w : F.f u = 0) (q : F.g u = 0) (neg : ∀ y ∈ Set.Ioo 0 1, F.v₇ y < 0) {A B : ℝ}
+  (z : F.f t = Frankl.SevenRolle.mass u t * (A + B * t))
+  (p : F.g t = Frankl.SevenRolle.mass₁ u t * (A + B * t) + Frankl.SevenRolle.mass u t * B) {x : ℝ}
+  (hx : x ∈ Set.Icc 0 1) : Frankl.SevenRolle.mass u x * (A + B * x) ≤ F.f x
+Frankl.Golden.root_rel : Frankl.Golden.r * Frankl.Golden.r = 1 - Frankl.Golden.r
+Frankl.Golden.bracket : 0.61803398874989484820458683 ≤ Frankl.Golden.r ∧ Frankl.Golden.r ≤ 0.61803398874989484820458684
+Frankl.Golden.root_range : Frankl.Golden.r ∈ Set.Ioo 0 1
+Frankl.Golden.formula (x : ℝ) :
+  Frankl.Golden.F x = Real.binEntropy (x * x) - (1 + Frankl.Golden.r) * x * Real.binEntropy x
+Frankl.Golden.endpoints : Frankl.Golden.F 0 = 0 ∧ Frankl.Golden.F 1 = 0 ∧ Frankl.Golden.G 0 = 0
+Frankl.Golden.at_root : Frankl.Golden.F Frankl.Golden.r = 0 ∧ Frankl.Golden.G Frankl.Golden.r = 0
+Frankl.Golden.first_five :
+  Frankl.SignalRolle.Step Frankl.Golden.F Frankl.Golden.G ∧
+    Frankl.SignalRolle.Step Frankl.Golden.G Frankl.Golden.G₂ ∧
+      Frankl.SignalRolle.Step Frankl.Golden.G₂ Frankl.Golden.G₃ ∧
+        Frankl.SignalRolle.Step Frankl.Golden.G₃ Frankl.Golden.G₄ ∧
+          Frankl.SignalRolle.Step Frankl.Golden.G₄ Frankl.Golden.G₅
+Frankl.Golden.last_two :
+  Frankl.SignalRolle.Step Frankl.Golden.G₅ Frankl.Golden.G₆ ∧ Frankl.SignalRolle.Step Frankl.Golden.G₆ Frankl.Golden.G₇
+Frankl.Golden.sign {x : ℝ} (hx : x ∈ Set.Ioo 0 1) : Frankl.Golden.G₇ x < 0
+Frankl.Golden.continuous_G : ContinuousAt Frankl.Golden.G 0
+Frankl.Golden.bound {t A B : ℝ} (ht : 0 < t) (tu : t < Frankl.Golden.r)
+  (h : Frankl.Golden.F t = Frankl.SevenRolle.mass Frankl.Golden.r t * (A + B * t))
+  (k :
+    Frankl.Golden.G t =
+      Frankl.SevenRolle.mass₁ Frankl.Golden.r t * (A + B * t) + Frankl.SevenRolle.mass Frankl.Golden.r t * B)
+  {x : ℝ} (hx : x ∈ Set.Icc 0 1) : Frankl.SevenRolle.mass Frankl.Golden.r x * (A + B * x) ≤ Frankl.Golden.F x
+Frankl.Golden.log_t :
+  -0.81879490947034863956234020 ≤ Real.log Frankl.Golden.t ∧ Real.log Frankl.Golden.t ≤ -0.81879490947034863956234019
+Frankl.Golden.log_left :
+  -0.58153914339292992475655233 ≤ Real.log (1 - Frankl.Golden.t) ∧
+    Real.log (1 - Frankl.Golden.t) ≤ -0.58153914339292992475655232
+Frankl.Golden.log_right :
+  0.36531145579280015744896207 ≤ Real.log (1 + Frankl.Golden.t) ∧
+    Real.log (1 + Frankl.Golden.t) ≤ 0.36531145579280015744896208
+Frankl.Golden.location : 0 < Frankl.Golden.t ∧ Frankl.Golden.t < Frankl.Golden.r
+Frankl.Golden.tangent_value :
+  30386873679160153159397e-25 ≤ Frankl.Golden.F Frankl.Golden.t ∧
+    Frankl.Golden.F Frankl.Golden.t ≤ 30386873679160153159398e-25
+Frankl.Golden.tangent_deriv :
+  -259751461394371747867981e-25 ≤ Frankl.Golden.G Frankl.Golden.t ∧
+    Frankl.Golden.G Frankl.Golden.t ≤ -259751461394371747867980e-25
+Frankl.Golden.masses :
+  34083223646698632946983e-25 ≤ Frankl.SevenRolle.mass Frankl.Golden.r Frankl.Golden.t ∧
+    Frankl.SevenRolle.mass Frankl.Golden.r Frankl.Golden.t ≤ 34083223646698632946984e-25 ∧
+      -291348404075304210618210e-25 ≤ Frankl.SevenRolle.mass₁ Frankl.Golden.r Frankl.Golden.t ∧
+        Frankl.SevenRolle.mass₁ Frankl.Golden.r Frankl.Golden.t ≤ -291348404075304210618209e-25
+Frankl.Golden.pos_mass : 0 < Frankl.SevenRolle.mass Frankl.Golden.r Frankl.Golden.t
+Frankl.Golden.value_bounds : 0.89154928518926890284 ≤ Frankl.Golden.value ∧ Frankl.Golden.value ≤ 0.89154928518926890285
+Frankl.Golden.slope_bounds : 0 ≤ Frankl.Golden.slope ∧ Frankl.Golden.slope ≤ 16e-19
+Frankl.Golden.remainder {x : ℝ} (hx : x ∈ Set.Icc 0 1) :
+  Frankl.Golden.coeff * Frankl.SevenRolle.mass Frankl.Golden.r x ≤ Frankl.Golden.F x
+Frankl.Golden.coefficient_upper {c : ℝ}
+  (h : ∀ x ∈ Set.Icc 0 1, c * Frankl.SevenRolle.mass Frankl.Golden.r x ≤ Frankl.Golden.F x) : c < 0.891549285189268903
+Frankl.Golden.squares {x y : ℝ} (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) :
+  HasSum (fun n => (x * y) ^ 2 * Frankl.Golden.term x y n)
+    (y ^ 2 * Frankl.SignalGram.deficit x x - 2 * y * x * Frankl.SignalGram.deficit x y +
+      x ^ 2 * Frankl.SignalGram.deficit y y)
+Frankl.Golden.finite_squares {x y : ℝ} (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) (s : Finset ℕ) :
+  Frankl.Golden.main x y + Frankl.Golden.cost x y + x * y / 2 * ∑ n ∈ s, Frankl.Golden.term x y n ≤
+    Real.binEntropy (x * y)
+Frankl.Golden.pair_bound {x y : ℝ} (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) :
+  Frankl.Golden.main x y + Frankl.Golden.cost x y + x * y * (x - y) ^ 2 / 4 ≤ Real.binEntropy (x * y)
+Frankl.Golden.correction_nonneg {x : ℝ} (hx : x ∈ Set.Icc 0 1) : 0 ≤ Frankl.Golden.correction x
+Frankl.Golden.cost_nonneg {x y : ℝ} (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) : 0 ≤ Frankl.Golden.cost x y
+Frankl.Golden.chase_lovett {x y : ℝ} (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) :
+  (1 + √5) / 4 * (x * Real.binEntropy y + y * Real.binEntropy x) ≤ Real.binEntropy (x * y)
+Frankl.Golden.pair_coefficient_upper {c : ℝ}
+  (h :
+    ∀ x ∈ Set.Icc 0 1,
+      ∀ y ∈ Set.Icc 0 1,
+        Frankl.Golden.main x y + c / 2 * (y * Frankl.Golden.correction x + x * Frankl.Golden.correction y) +
+            x * y * (x - y) ^ 2 / 4 ≤
+          Real.binEntropy (x * y)) :
+  c < 0.891549285189268903
+Frankl.Golden.equality {x y : ℝ} (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) :
+  Real.binEntropy (x * y) = Frankl.Golden.main x y ↔ x = 0 ∨ y = 0 ∨ x = y ∧ (x = Frankl.Golden.r ∨ x = 1)
+Frankl.Golden.best_interval : sSup Frankl.Golden.admissible ∈ Set.Ico 0.891549285189268902 0.891549285189268903
+Frankl.Golden.average.{u_1} {I : Type u_1} [Fintype I] {w x : I → ℝ} (hw : Frankl.SignalMean.Law w)
+  (hx : ∀ (i : I), x i ∈ Set.Icc 0 1) :
+  (((1 + Frankl.Golden.r) * Frankl.SignalMean.E w x * Frankl.SignalMean.E w fun i => Real.binEntropy (x i)) +
+        Frankl.Golden.coeff * Frankl.SignalMean.E w x * Frankl.SignalMean.E w fun i => Frankl.Golden.correction (x i)) +
+      (Frankl.SignalMean.E w x * Frankl.Golden.moment w x 3 - Frankl.Golden.moment w x 2 ^ 2) / 2 ≤
+    Frankl.SignalMean.pair w fun i j => Real.binEntropy (x i * x j)
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
@@ -3010,6 +3139,7 @@ replaying Frankl.CommonKL
 replaying Frankl.Moments
 replaying Frankl.Tent
 replaying Frankl.CommonLoss
+replaying Frankl.SevenRolle
 replaying Frankl.Window
 replaying Frankl.SignalHistory
 replaying Frankl.BlockLift
@@ -3017,6 +3147,7 @@ replaying Frankl.Finite
 replaying Frankl.CommonBlocks
 replaying Frankl.SignalTree
 replaying Frankl.TrianglePrice
+replaying Frankl.GoldenLogs
 replaying Frankl.SectionCaps
 replaying Frankl.Clipped
 replaying Frankl.SignalChain
@@ -3031,9 +3162,11 @@ replaying Frankl.Harris
 replaying Frankl.CommonCoarse
 replaying Frankl.Transfer
 replaying Frankl.Intrinsic
+replaying Frankl.GoldenRemainder
 replaying Frankl.Prefix
 replaying Frankl.SignalMean
 replaying Frankl.SignalRoot
+replaying Frankl.GoldenPair
 replaying Frankl.Projection
 replaying Frankl.TriangleAverage
 replaying Frankl.BlockTrace
@@ -3055,6 +3188,7 @@ replaying Frankl.Reserve
 replaying Frankl.PairCurve
 replaying Frankl.Credit
 replaying Frankl.Grouping
+replaying Frankl.GoldenCurve
 replaying Frankl.Shortfall
 replaying Frankl.TriangleWedge
 replaying Frankl.Information

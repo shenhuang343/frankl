@@ -4,9 +4,9 @@
 
 含中英文证明和可复核的数值证书。一般情形仍未解决。本文未经人工同行评审。
 
-[641 行条件下界](rows/advance-zh.md) · [900 行内的自由集](free/proof-zh.md) · [共用阈值与列数](common/columns-zh.md) · [混合模型](common/proof-zh.md) · [短标签与精确系数](signals/proof-zh.md) · [四列分组与频率](coupling/transfer-zh.md) · [极大列数与行数](blocks/proof-zh.md) · [全规模列数上界](columns/proof-zh.md) · [有限规模列数上界](dozen/proof-zh.md) · [有限规模频率下界](hidden/proof-zh.md) · [隐藏标签的熵估计](hidden/labels-zh.md) · [数值复核](hidden/verification.md)
+[641 行条件下界](rows/range-zh.md) · [二元熵不等式的定量余项](rows/golden-zh.md) · [900 行内的自由集](free/proof-zh.md) · [共用阈值与列数](common/columns-zh.md) · [混合模型](common/proof-zh.md) · [短标签与精确系数](signals/proof-zh.md) · [四列分组与频率](coupling/transfer-zh.md) · [极大列数与行数](blocks/proof-zh.md) · [全规模列数上界](columns/proof-zh.md) · [有限规模列数上界](dozen/proof-zh.md) · [有限规模频率下界](hidden/proof-zh.md) · [隐藏标签的熵估计](hidden/labels-zh.md) · [数值复核](hidden/verification.md)
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 717 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 753 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -197,15 +197,28 @@ $$
 
 ## 13. 反例至少有 641 行的条件证明
 
-[推进到 641 行](rows/advance-zh.md) · [English proof](rows/advance.md) · [前一步](rows/proof-zh.md) · [核验范围和外部输入](rows/verification.md) · [运行记录](rows/advanced.txt)
+[从十四点定理起算](rows/range-zh.md) · [English proof](rows/range.md) · [早期增量证明](rows/advance-zh.md) · [上游前提核查](rows/upstream.md) · [运行记录](rows/ranged.txt)
 
-采用 [Long 第 10 版](https://hexagonmath.org/pdf/2612.01184v10) 的 601 行、16 列下界，方向引理和三列比较，以及 Chase–Lovett 的二元熵不等式，结合第 12 节的自由集定理，第一步排除最小反例有 601 至 617 行中的任一奇数行。第二步利用两次抽样给出相同并集历史时的额外熵，以及平行边合并的距离限制，再排除 619 至 639 行的 11 个奇数行数。由此，严格反例至少有 **641 行**，并有至少三个互异非零列各出现至少 **320 次**。
+新证明从十四点定理出发，在 15 列使用六个自由末位，在至少 16 列使用七个自由末位，先推出严格反例至少有 601 行。然后使用 [Long 的十五点推导](https://github.com/long-mathematics/frankl-union-closed-sets/tree/7ceeb46451867e7c180c6c7b59b35041cdd374cb/research/fifteen)排除 15 列，再排除 601 至 639 行的所有奇数行数。由此，严格反例至少有 **641 行**，并有至少三个互异非零列各出现至少 **320 次**。
 
-[第一步的 1,803 个区间](rows/checked.txt)和[第二步的 1,801 个区间](rows/advanced.txt)均通过了整数检查。用到的 [104 条基础比较](rows/triples-zh.md)已从三列联合分布另算，并给出[方向引理的删行证明](rows/directions-zh.md)。从逐对、逐三元组检验推出距离矩上界的步骤有 [Lean 证明](formal/Frankl/TriangleBits.lean)。数值检查和完整行数证明未形式化，Long 的两项起始定理仍为外部输入。
+四段共 7,204 次参数盒检查和 35,568 个末位情形。用到的 [104 条基础比较](rows/triples-zh.md)已从三列联合分布另算，并给出[方向引理的删行证明](rows/directions-zh.md)。从逐对、逐三元组检验推出距离矩上界的步骤有 [Lean 证明](formal/Frankl/TriangleBits.lean)。数值检查和完整行数证明未形式化。十四点定理、十五点条件推导和引用的局部定理等仍有外部依赖。
+
+## 14. 二元熵乘积不等式的定量余项
+
+[中文证明](rows/golden-zh.md) · [English proof](rows/golden.md) · [Lean 定理](formal/Frankl/GoldenPair.lean)
+
+用自然对数记二元熵为 $h$，令 $r=(\sqrt5-1)/2$，$C(x)=x(1-x)(x-r)^2$。对所有 $x,y\in[0,1]$，有
+
+$$
+ h(xy)\ge\frac{1+r}2\big[xh(y)+yh(x)\big]
+       +\frac c2\big[yC(x)+xC(y)\big]+\frac{xy}4(x-y)^2 .
+$$
+
+固定最后一项，系数 $c$ 的上确界在 $[0.891549285189268902,0.891549285189268903)$。删去两项余量即为 [Chase–Lovett 推论 3.2](https://arxiv.org/abs/2211.11689)。这里的不等式、上确界区间和独立抽样下的平均式均已在 Lean 中证明。
 
 ## 核验方法 · Reproduction
 
-克隆仓库后在根目录运行。第 13 节依次用 `node rows/check.cjs` 和 `node rows/advance.cjs --exact`，需要 Node.js 18 或更新版本，可离线执行。四列定理用 `bash coupling/verify.sh`，需要 C++20、GMP 与 Python。以下五十条 Python 命令只需 Python 3.10 或更新版本的标准库，均可离线执行。
+克隆仓库后在根目录运行。第 13 节用 `node rows/range.cjs --exact --split` 和[基础比较复核命令](rows/verification.md#testing-the-underlying-comparisons)，需要 Node.js 18 或更新版本，可离线执行。四列定理用 `bash coupling/verify.sh`，需要 C++20、GMP 与 Python。以下五十条 Python 命令只需 Python 3.10 或更新版本的标准库，均可离线执行。
 
 ```sh
 python3 -IBS free/check.py
@@ -316,9 +329,10 @@ g++ -std=c++20 -O3 paired/exhaustive.cpp -o /tmp/paired-check
 
 ## English guide
 
-These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [717 separately checked statements](formal/README.md) cover the two reductions from pointwise tests to bounds for column distances, selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
+These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [753 separately checked statements](formal/README.md) cover the quantitative binary entropy bound, the two reductions from pointwise tests to bounds for column distances, selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
 
-- The [conditional 641-member lower bound](rows/advance.md) excludes odd minimal sizes 601 through 639 under the stated inputs from Long v10 and Chase–Lovett. See the [first stage](rows/README.md), [first checker](rows/check.cjs) and [second checker](rows/advance.cjs). The [verification notes](rows/verification.md) distinguish the external inputs from the reproduced comparisons.
+- The [conditional 641-member lower bound](rows/range.md) now starts with the fourteen-point theorem. It proves the 601-member bound before using the conditional fifteen-point exclusion. See the [checker](rows/range.cjs) and [upstream audit](rows/upstream.md).
+- The [binary entropy remainder](rows/golden.md) gives a two-variable correction and encloses its best coefficient for the stated form within $10^{-18}$. The [Lean proof](formal/Frankl/GoldenPair.lean) includes the equality cases of the Chase–Lovett inequality and the averaged estimate.
 - [Free sets through 900 rows](free/README.md) shows that in any strict counterexample of this size every choice of columns contains a subset of at least half its size containing no nonempty member. Every 18 columns contain a free ten. Through 770 rows every 16 contain a free nine. The proof includes its own local exclusions and [two rank computations](free/verification.md).
 - The [two-downset estimate](envelope/lines.md) proves the large-parameter bound and nine rational section bounds directly from finite intersection-closed families in Lean.
 - [Density and rigidity](envelope/README.md) proves a strict majority at augmented cube density at least $127947/3200000<1/25$, with partition algebras as the only exception. It includes increasing positive weights. The [1/17 note](density/README.md), [1/18 note](boundary/README.md), [1/19 note](layers/README.md), [1/20 note](joint/README.md), [1/21 note](flexible/README.md), [1/22 note](paired/README.md), [1/23 note](multiple/README.md) and [1/24 note](projection/README.md) give earlier stages of the argument. A [separate small-dimension proof](small/README.md) couples the later sections via a minimal nonempty row.

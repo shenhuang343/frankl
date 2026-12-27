@@ -1415,3 +1415,76 @@ import Frankl
 #check Frankl.Triangle.Diameter.mean_energy
 #check Frankl.Triangle.Diameter.valid
 #check Frankl.Triangle.Diameter.small_support
+
+#print axioms Frankl.SevenRolle.seventh_zero
+#print axioms Frankl.SevenRolle.tangent
+#print axioms Frankl.SevenRolle.support_line
+#print axioms Frankl.Golden.root_rel
+#print axioms Frankl.Golden.bracket
+#print axioms Frankl.Golden.root_range
+#print axioms Frankl.Golden.formula
+#print axioms Frankl.Golden.endpoints
+#print axioms Frankl.Golden.at_root
+#print axioms Frankl.Golden.first_five
+#print axioms Frankl.Golden.last_two
+#print axioms Frankl.Golden.sign
+#print axioms Frankl.Golden.continuous_G
+#print axioms Frankl.Golden.bound
+#print axioms Frankl.Golden.log_t
+#print axioms Frankl.Golden.log_left
+#print axioms Frankl.Golden.log_right
+#print axioms Frankl.Golden.location
+#print axioms Frankl.Golden.tangent_value
+#print axioms Frankl.Golden.tangent_deriv
+#print axioms Frankl.Golden.masses
+#print axioms Frankl.Golden.pos_mass
+#print axioms Frankl.Golden.value_bounds
+#print axioms Frankl.Golden.slope_bounds
+#print axioms Frankl.Golden.remainder
+#print axioms Frankl.Golden.coefficient_upper
+#print axioms Frankl.Golden.squares
+#print axioms Frankl.Golden.finite_squares
+#print axioms Frankl.Golden.pair_bound
+#print axioms Frankl.Golden.correction_nonneg
+#print axioms Frankl.Golden.cost_nonneg
+#print axioms Frankl.Golden.chase_lovett
+#print axioms Frankl.Golden.pair_coefficient_upper
+#print axioms Frankl.Golden.equality
+#print axioms Frankl.Golden.best_interval
+#print axioms Frankl.Golden.average
+#check Frankl.SevenRolle.seventh_zero
+#check Frankl.SevenRolle.tangent
+#check Frankl.SevenRolle.support_line
+#check Frankl.Golden.root_rel
+#check Frankl.Golden.bracket
+#check Frankl.Golden.root_range
+#check Frankl.Golden.formula
+#check Frankl.Golden.endpoints
+#check Frankl.Golden.at_root
+#check Frankl.Golden.first_five
+#check Frankl.Golden.last_two
+#check Frankl.Golden.sign
+#check Frankl.Golden.continuous_G
+#check Frankl.Golden.bound
+#check Frankl.Golden.log_t
+#check Frankl.Golden.log_left
+#check Frankl.Golden.log_right
+#check Frankl.Golden.location
+#check Frankl.Golden.tangent_value
+#check Frankl.Golden.tangent_deriv
+#check Frankl.Golden.masses
+#check Frankl.Golden.pos_mass
+#check Frankl.Golden.value_bounds
+#check Frankl.Golden.slope_bounds
+#check Frankl.Golden.remainder
+#check Frankl.Golden.coefficient_upper
+#check Frankl.Golden.squares
+#check Frankl.Golden.finite_squares
+#check Frankl.Golden.pair_bound
+#check Frankl.Golden.correction_nonneg
+#check Frankl.Golden.cost_nonneg
+#check Frankl.Golden.chase_lovett
+#check Frankl.Golden.pair_coefficient_upper
+#check Frankl.Golden.equality
+#check Frankl.Golden.best_interval
+#check Frankl.Golden.average

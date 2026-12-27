@@ -1,0 +1,26 @@
+Cover, arithmetic and negative controls passed
+Revised comparison 13 passed on 47185 nodes
+Revised comparison 14 passed on 44587 nodes
+Revised comparison 12 passed on 40734 nodes
+Revised comparison 88 passed on 250263 nodes
+Revised comparison 89 passed on 224639 nodes
+Revised comparison 163 passed on 175635 nodes
+All revised comparisons passed on 783043 nodes
+Stage 0   15 to 15 columns   31 to 559 odd rows   free 6
+Boxes 1801, direct 682, suffix 1119, low-count cases 7833
+Refined boxes 0
+Least certified excess scaled by 559   10000000 / 100000000000
+Stage 1   15 to 15 columns   561 to 599 odd rows   free 6
+Boxes 1801, direct 608, suffix 1193, low-count cases 8351
+Refined boxes 0
+Least certified excess scaled by 599   10000000 / 100000000000
+Stage 2   16 to 308 columns   33 to 617 odd rows   free 7
+Boxes 1801, direct 600, suffix 1201, low-count cases 9608
+Refined boxes 0
+Least certified excess scaled by 617   10000000 / 100000000000
+Stage 3   16 to 319 columns   619 to 639 odd rows   free 7
+Boxes 1801, direct 579, suffix 1222, low-count cases 9776
+Refined boxes 18   687 688 691 692 726 727 730 731 736 746 747 922 925 926 933 934 941 942
+Least certified excess scaled by 639   10000000 / 100000000000
+Scalar subintervals  233302
+All four size and column ranges passed

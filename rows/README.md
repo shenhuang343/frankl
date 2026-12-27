@@ -1,6 +1,6 @@
 # A conditional 619-member lower bound
 
-[Next stage extending the bound to 641](advance.md) · [中文增量证明](advance-zh.md) · [Certificate output](advanced.txt)
+[Current proof from the fourteen-point theorem](range.md) · [Next stage extending the bound to 641](advance.md) · [中文增量证明](advance-zh.md) · [Certificate output](advanced.txt)
 
 **AI research draft without independent human peer review.** [Full proof in Chinese](proof-zh.md) · [Verification details](verification.md) · [Checker](check.cjs) · [Run output](checked.txt)
 

@@ -75,9 +75,19 @@ const PHI=161803398874, LN=69314718055, L=1780*U, K=3270*U;
 
 function check(a,msg="check failed"){if(!a)throw new Error(msg);}
 function exact(x){check(Number.isSafeInteger(x));return x;}
+// Optional fast path for denominator 10^11. See range.md for the proof.
+const splitProducts=typeof process!=="undefined"&&process.argv.includes("--split");
 function down(a,b,d=S){
     if(!a||!b)return 0;
-    let n=BigInt(exact(a))*BigInt(exact(b)),m=BigInt(exact(d));
+    exact(a);exact(b);
+    if(splitProducts&&d===S&&Math.abs(a)<4e14&&Math.abs(b)<4e14&&
+        Math.min(Math.abs(a),Math.abs(b))<1e12){
+        const h=Math.floor(a/1e5),i=Math.floor(b/1e6),u=a-h*1e5,v=b-i*1e6;
+        const c=h*v,e=i*u,p=Math.floor(c/1e6),q=Math.floor(e/1e5);
+        const end=(c-p*1e6)*1e5+(e-q*1e5)*1e6+u*v;
+        return exact(h*i+p+q+Math.floor(end/S));
+    }
+    let n=BigInt(a)*BigInt(b),m=BigInt(exact(d));
     check(m>0n);
     return exact(Number(n<0n?-((-n+m-1n)/m):n/m));
 }
@@ -251,13 +261,16 @@ function logm(m){
 }
 function sizeTerm(lam,E){
     let diff=lam-S,{c0,c2,J,t,r,fee,M,first}=E;
-    let D=exact(2*(16*(c2-c0)+J[0]+J[N]+r-2*c0)-t);
+    let {minCols,maxCols}=E;
+    let D=exact(2*(minCols*(c2-c0)+J[0]+J[N]+r-2*c0)-t);
     let v=Infinity;
     for(let m=first;m<=M;m+=2){
         let y=logm(m)+(diff<0?300:0);
         v=Math.min(v,down(diff,y)-up(D,1,2*m));
     }
-    return v-c0-up(t,1,2)-fee+(Math.floor(M/2)-16)*Math.min(0,down(c0-c2,1,M)-fee);
+    // cost already pays for dimension 15. Keep this charge even below 15.
+    return v-c0-up(t,1,2)-Math.max(minCols-15,0)*fee+
+        (maxCols-minCols)*Math.min(0,down(c0-c2,1,M)-fee);
 }
 // Minimum over size and the endpoints of each multi-affine comparison.
 function price(E,policy){
@@ -299,7 +312,10 @@ function price(E,policy){
     return ans-allowance;
 }
 // Bound J, J minus the mark price, and the residual target for each box.
-function env(leaf,M,first=601,policy=null){
+function env(leaf,M,first=601,policy=null,minCols=16,maxCols=Math.floor(M/2)){
+    check(Number.isInteger(minCols)&&Number.isInteger(maxCols)&&minCols>=2&&minCols<=maxCols);
+    check(Number.isInteger(M)&&Number.isInteger(first)&&first%2===1&&M%2===1&&
+          2*minCols<first&&first<=M&&maxCols<=Math.floor(M/2));
     let [[p0,p1,h0,h1,w0,w1],[mode,coef]]=leaf;
     let [c,A,B,t,z,u,v,r,...beta]=coef.map(a=>exact(a*(S/100000000)));
     check(B>=0&&t>=0&&r>=0&&beta.length<=terms.length&&coef.length>=8);
@@ -351,7 +367,7 @@ function env(leaf,M,first=601,policy=null){
         let y=i*50*U;
         empty=Math.max(empty,down(S-eu(-y),Y[0])-up(peak,y));
     }
-    let E={M,first,p0,p1,h0,h1,w0,w1,mode,c,A,B,t,z,u,v,r,Y,J,ycurve,cost,fee,pad,mj,mk,c0,c2,empty};
+    let E={M,first,minCols,maxCols,p0,p1,h0,h1,w0,w1,mode,c,A,B,t,z,u,v,r,Y,J,ycurve,cost,fee,pad,mj,mk,c0,c2,empty};
     E.goal=exact(Math.max(-S,-price(E,policy))*M-empty);
     return E;
 }

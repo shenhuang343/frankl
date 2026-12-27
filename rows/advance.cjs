@@ -222,7 +222,7 @@ function transfer(C,lambda){
 }
 function lowBound(C,r,th,H,goal,kappa,lambda,pr=2*U){
  let B=transfer(C,lambda); B.past=0;
- let val=H+(16-r)*B.net-B.thetaWeight;
+ let val=H+(C.E.minCols-r)*B.net-B.thetaWeight;
  let g=goal-val;
 
  for(let j=1;j<=r&&val<goal;j++){
@@ -239,25 +239,29 @@ function requireOrder(th){
     check(th.length===7&&th.every((t,j)=>Number.isInteger(t)&&t>0&&t<450&&(!j||t<=th[j-1])),
           "thresholds must decrease weakly");
 }
-function suffix(E,G,th=theta){
+function suffix(E,G,th=theta,n=7){
     requireOrder(th);
-    check(E.M>=E.first&&E.first>=619&&E.M<=900);
+    check(E.M>=E.first&&E.first>=2*E.minCols+1&&E.M<=900);
+    check(Number.isInteger(n)&&1<=n&&n<=7&&2*n<=E.minCols-2);
     if(E.goal<0)return [];
-    let C=cells(E,G,9),v=[tails(C,th[0])[7]];
-    for(let r=1;r<=7;r++){
-        let H=r===7?0:tails(C,th[r])[7-r];
+    let C=cells(E,G,9),v=[tails(C,th[0])[n]];
+    for(let r=1;r<=n;r++){
+        let H=r===n?0:tails(C,th[r])[n-r];
         v.push(lowBound(C,r,th,H,E.goal+U/10,750*U,r<4?0:900));
     }
     return v.map(x=>exact(x-E.goal));
 }
-function ledger(i,l){
+function assign(i,l){
     let [b,[m,c]]=l;
     // These two leaves have the same quadratic coefficient as comparison 89.
     if(i===1135||i===1138){
         check(m===537);
         m=91;
     }
-    let E=env([b,[m,c]],M,first,policy);
+    return [b,[m,c]];
+}
+function ledger(i,l){
+    let E=env(assign(i,l),M,first,policy);
     for(let G of [100,200]){
         let v=suffix(E,G);
         if(v.every(a=>a>0))return {E,v,G};
@@ -317,5 +321,5 @@ function main(args,write){
     write("Scalar subintervals  "+n);
     write("Verified incremental certificate for odd sizes "+first+" through "+M);
 }
-module.exports={main,ledger,suffix,policy,adjust,tails,checkChanges};
+module.exports={main,ledger,suffix,policy,adjust,tails,checkChanges,assign,cuts};
 if(require.main===module)main(process.argv.slice(2).filter(a=>a!=="--exact"),console.log);

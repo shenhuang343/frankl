@@ -33,3 +33,4 @@ public import Frankl.SignalFamily
 public import Frankl.CommonMixture
 public import Frankl.CommonCount
 public import Frankl.TriangleBits
+public import Frankl.GoldenPair
