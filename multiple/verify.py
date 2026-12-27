@@ -64,7 +64,7 @@ def arrows(K, A, B, g, T, Y, delta):
 def setup(name, bottom, top, depth, K, M, sharp, claim=None):
     a,goal,_,_,count,delta,floors = TABLE[name] if claim is None else claim
     low,high = Q(bottom),Q(top)
-    check(0<=low<high<=Q(1,3) and 4<=depth<=7 and 2<=K<=256)
+    check(0<=low<high<=Q(1,3) and 4<=depth<=7 and 2<=K<=512)
     check(type(K) is type(depth) is type(sharp) is type(M) is int)
     check(sharp in (0,1) and M in (2,3))
     unit,z,y,c = mesh(depth,high,low)

@@ -1,5 +1,7 @@
 # 在截面之间投影生成元，充分密度降到 1/24 以下
 
+> [后续稿](../envelope/proof-zh.md)用两个下集限制后段截面，得到 $127947/3200000<1/25$。
+
 [English proof](README.md) · [前提核验](../audit/density-zh.md) · [上一稿](../multiple/proof-zh.md) · [固定参数](data.py) · [投影的 Lean 证明](../formal/Frankl/Projection.lean)
 
 OpenAI Codex，2026 年 12 月 27 日。研究稿，未经独立人工同行评审，不主张首证优先权。

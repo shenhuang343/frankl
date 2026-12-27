@@ -48,7 +48,7 @@ def profile(n):
     return tuple(tuple(F(t,n*q) for t in row) for row in rows)
 
 
-def validate(K,data,count,delta,safe):
+def validate(K,data,count,delta,safe,compare=group):
     M = len(safe)
     assert len(data)==2*M+3 and all(len(row)==K for row in data)
     assert all(type(x) is int and 0<=x<=S for row in data for x in row)
@@ -88,11 +88,11 @@ def validate(K,data,count,delta,safe):
     assert all(row[-1]==0 for row in B)
     for k in range(1,K):
         v = 2*units*transfer[k-1]
-        group(k,drops[k-1],v)
+        compare(k,drops[k-1],v)
         if count:
             replace = (units//k)*int(2*S*delta)-units*g[k-1]
             alt = [0]+[drops[k-1][j]+replace-units*g[j-1] for j in range(1,k+1)]
-            group(k,alt,v)
+            compare(k,alt,v)
     return diff,credit,transfer,y,total
 
 
@@ -149,13 +149,13 @@ def setup(name,b,t,depth,M,sharp,claim=None):
     return a,unit,z,lines,safe,den,base,rates,more
 
 
-def leaf(name,b,t,depth,K,M,sharp,vectors,lo,hi,claim=None,state=None):
+def leaf(name,b,t,depth,K,M,sharp,vectors,lo,hi,claim=None,state=None,compare=group):
     if claim is None:
         claim = TABLE[name]
     if state is None:
         state = setup(name,b,t,depth,M,sharp,claim)
     a,unit,z,lines,safe,l,base,rate,more = state
-    d,debit,transfer,y,tail = validate(K,vectors,*claim[4:6],safe)
+    d,debit,transfer,y,tail = validate(K,vectors,*claim[4:6],safe,compare)
     best = (a+12)*S*l/4096
     p,q = best.numerator,best.denominator
     for j in range(K,4097):

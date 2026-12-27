@@ -1,0 +1,45 @@
+58593 group comparisons, 7497 accepted, 51096 rejected
+32 intervals, 1024 base triangles and 3072 higher-order triangles checked
+exit comparison 32 0 658 tests
+exit comparison 32 1 714 tests
+exit comparison 32 2 712 tests
+exit comparison 32 3 718 tests
+exit comparison 64 0 2338 tests
+exit comparison 64 1 2450 tests
+exit comparison 64 2 2430 tests
+exit comparison 64 3 2411 tests
+exit comparison 128 0 8770 tests
+exit comparison 128 1 8992 tests
+exit comparison 128 2 8961 tests
+exit comparison 128 3 8923 tests
+exit comparison 256 0 33922 tests
+exit comparison 256 1 34393 tests
+exit comparison 256 2 34340 tests
+exit comparison 256 3 34232 tests
+64 intervals, 4096 base triangles and 12288 higher-order triangles checked
+128 intervals, 16384 base triangles and 49152 higher-order triangles checked
+256 intervals, 65536 base triangles and 196608 higher-order triangles checked
+642 pairs of meshes and 39193 knots match exactly
+4 terminal mutations and 2 leaf coverage errors rejected by both
+both reject S204 2 without projected restriction
+both reject S204 15 without singleton restriction
+both reject S208 2 without projected restriction
+both reject S208 8 without singleton restriction
+both reject S301 3 without projected restriction
+both reject S301 11 without singleton restriction
+both reject S303 2 without projected restriction
+both reject S303 4 without singleton restriction
+both reject S304 1 without projected restriction
+both reject S304 5 without singleton restriction
+both reject S401 1 without all restriction
+both reject S403 1 without projected restriction
+both reject S403 2 without singleton restriction
+both reject S409 1 without projected restriction
+both reject S409 3 without singleton restriction
+both reject S501 2 without upper restriction
+both reject S503 1 without upper restriction
+both reject S601 1 without upper restriction
+both reject S602 0 without upper restriction
+both reject S604 0 without upper restriction
+All 25920 explicit boxes agree with the 23328 derived boxes, section by section
+PASS, 20 removed conditions and 6 witness corruptions detected

@@ -1,0 +1,128 @@
+exit comparison 32 0 658 tests
+exit comparison 32 1 714 tests
+exit comparison 32 2 712 tests
+exit comparison 32 3 718 tests
+exit comparison 64 0 2338 tests
+exit comparison 64 1 2450 tests
+exit comparison 64 2 2430 tests
+exit comparison 64 3 2411 tests
+exit comparison 128 0 8770 tests
+exit comparison 128 1 8992 tests
+exit comparison 128 2 8961 tests
+exit comparison 128 3 8923 tests
+exit comparison 256 0 33922 tests
+exit comparison 256 1 34393 tests
+exit comparison 256 2 34340 tests
+exit comparison 256 3 34232 tests
+S101 12 intervals, 467 leaves, upper 217934590/10000000000
+S102 14 intervals, 340 leaves, upper 236361588/10000000000
+S103 12 intervals, 406 leaves, upper 251647415/10000000000
+S201 14 intervals, 314 leaves, upper 11146977/10000000000
+S202 12 intervals, 203 leaves, upper 29448490/10000000000
+S203 11 intervals, 69 leaves, upper 37839892/10000000000
+S204 17 intervals, 146 leaves, upper 38445202/10000000000
+S205 14 intervals, 130 leaves, upper 39561967/10000000000
+S206 12 intervals, 129 leaves, upper 40130209/10000000000
+S207 11 intervals, 202 leaves, upper 41345584/10000000000
+S208 13 intervals, 282 leaves, upper 44236623/10000000000
+S209 16 intervals, 219 leaves, upper 48849135/10000000000
+S210 17 intervals, 195 leaves, upper 49623639/10000000000
+S211 16 intervals, 408 leaves, upper 56946199/10000000000
+S212 12 intervals, 180 leaves, upper 75947952/10000000000
+S301 14 intervals, 250 leaves, upper 58846259/10000000000
+S302 10 intervals, 113 leaves, upper 67940291/10000000000
+S303 13 intervals, 108 leaves, upper 67761707/10000000000
+S304 13 intervals, 193 leaves, upper 73348521/10000000000
+S305 11 intervals, 340 leaves, upper 85746792/10000000000
+S306 13 intervals, 191 leaves, upper 90953478/10000000000
+S307 17 intervals, 128 leaves, upper 94626613/10000000000
+S308 15 intervals, 234 leaves, upper 101452972/10000000000
+S309 20 intervals, 1029 leaves, upper 102948312/10000000000
+S310 13 intervals, 187 leaves, upper 109750596/10000000000
+S311 9 intervals, 146 leaves, upper 112483584/10000000000
+S312 11 intervals, 222 leaves, upper 113733682/10000000000
+S313 15 intervals, 211 leaves, upper 129215663/10000000000
+S401 12 intervals, 19 leaves, upper 14581538/10000000000
+S402 15 intervals, 147 leaves, upper 41859871/10000000000
+S403 15 intervals, 78 leaves, upper 56055757/10000000000
+S404 20 intervals, 275 leaves, upper 64238257/10000000000
+S405 16 intervals, 78 leaves, upper 75881627/10000000000
+S406 17 intervals, 41 leaves, upper 82673314/10000000000
+S407 13 intervals, 71 leaves, upper 88964298/10000000000
+S408 20 intervals, 264 leaves, upper 94994598/10000000000
+S409 13 intervals, 182 leaves, upper 126048065/10000000000
+S410 13 intervals, 58 leaves, upper 133359534/10000000000
+S411 12 intervals, 88 leaves, upper 142552080/10000000000
+S412 12 intervals, 190 leaves, upper 144276626/10000000000
+S413 13 intervals, 89 leaves, upper 156472966/10000000000
+S414 12 intervals, 203 leaves, upper 160746056/10000000000
+S415 13 intervals, 114 leaves, upper 188235410/10000000000
+S416 15 intervals, 346 leaves, upper 210900731/10000000000
+S501 7 intervals, 71 leaves, upper 867933009/10000000000
+S502 10 intervals, 72 leaves, upper 1017235265/10000000000
+S503 6 intervals, 18 leaves, upper 1264902197/10000000000
+S601 3 intervals, 5 leaves, upper 2671893957/10000000000
+S602 3 intervals, 8 leaves, upper 2837429429/10000000000
+S603 1 intervals, 1 leaves, upper 3197809146/10000000000
+S604 1 intervals, 1 leaves, upper 3321312119/10000000000
+S605 1 intervals, 3 leaves, upper 3352884818/10000000000
+S606 1 intervals, 2 leaves, upper 3567729896/10000000000
+S607 1 intervals, 1 leaves, upper 4085310912/10000000000
+H 5 intervals, 1425 leaves, upper 196756111/10000000000
+B 13 intervals, 362 leaves, upper 196618166/10000000000
+E 12 intervals, 367 leaves, upper 203629877/10000000000
+K 12 intervals, 456 leaves, upper 224947773/10000000000
+M 13 intervals, 407 leaves, upper 241438200/10000000000
+L 10 intervals, 307 leaves, upper 257724223/10000000000
+U7 15 intervals, 273 leaves, upper 135041443/10000000000
+Z 16 intervals, 317 leaves, upper 138450439/10000000000
+Sa 13 intervals, 288 leaves, upper 191942895/10000000000
+R7 14 intervals, 516 leaves, upper 197448213/10000000000
+R 12 intervals, 194 leaves, upper 242880855/10000000000
+T 1 intervals, 3 leaves, upper 1510441042/10000000000
+T3 1 intervals, 3 leaves, upper 1396118102/10000000000
+T2 2 intervals, 8 leaves, upper 1169293627/10000000000
+T0 5 intervals, 12 leaves, upper 987755452/10000000000
+X6 3 intervals, 3 leaves, upper 3894554928/10000000000
+X60 2 intervals, 2 leaves, upper 3522940302/10000000000
+X7 1 intervals, 1 leaves, upper 6100024188/10000000000
+Xa 26 intervals, 531 leaves, upper 5949496/1000000000
+Xb 30 intervals, 543 leaves, upper 6529492/1000000000
+Xd 12 intervals, 288 leaves, upper 7749725/1000000000
+Xm 12 intervals, 177 leaves, upper 9049382/1000000000
+Xl 15 intervals, 198 leaves, upper 9349185/1000000000
+Ya 11 intervals, 506 leaves, upper 11599754/1000000000
+Yb 11 intervals, 390 leaves, upper 12799654/1000000000
+Yd 12 intervals, 913 leaves, upper 13359647/1000000000
+U5 14 intervals, 44 leaves, upper 14404412/10000000000
+F0 9 intervals, 51 leaves, upper 902431294/10000000000
+F1 3 intervals, 21 leaves, upper 1024860931/10000000000
+F2 4 intervals, 46 leaves, upper 1167734017/10000000000
+F3 1 intervals, 9 leaves, upper 1276063605/10000000000
+G01 7 intervals, 13 leaves, upper 2497209700/10000000000
+G02 3 intervals, 5 leaves, upper 2666894283/10000000000
+G12 2 intervals, 3 leaves, upper 3031271221/10000000000
+G03 3 intervals, 5 leaves, upper 2784085355/10000000000
+G13 2 intervals, 3 leaves, upper 3148461533/10000000000
+G23 1 intervals, 2 leaves, upper 3684919584/10000000000
+G04 2 intervals, 3 leaves, upper 2998929808/10000000000
+G14 2 intervals, 3 leaves, upper 3363305986/10000000000
+G24 1 intervals, 2 leaves, upper 3899764037/10000000000
+U64 15 intervals, 327 leaves, upper 75100212/10000000000
+Q64 12 intervals, 161 leaves, upper 65491606/10000000000
+B64 15 intervals, 59 leaves, upper 101190800/10000000000
+U62 13 intervals, 164 leaves, upper 127030893/10000000000
+B62 12 intervals, 127 leaves, upper 173008593/10000000000
+Q61 11 intervals, 140 leaves, upper 83046125/10000000000
+U63 14 intervals, 256 leaves, upper 94918920/10000000000
+6 dimensions, 2714 lists checked
+7 dimensions, 259891 lists checked
+9 analytic bounds checked
+maximum 127947/3200000 at 0 0 0 3 2 0 7 2 using S102 S204 S304 S403 F0 X60 - -
+maximum 127947/3200000 at 0 0 0 3 2 1 7 2 using S102 S204 S304 S403 F0 X60 - -
+maximum 383639/9600000 at 0 2 2 3 2 2 9 2 using B S202 U5 S401 T3 - - -
+25920 boxes, 98 distinct choices including the linear bound
+threshold 127947/3200000 ten 325/8 eleven 647/8 sixteen 20789/8
+sixteen, parity 1 at most 2583 including empty
+sixteen, parity 0 at most 2568 including empty
+PASS, 9467 new leaves, 9934 earlier leaves, threshold 127947/3200000 < 1/25

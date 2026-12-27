@@ -15,9 +15,9 @@ from multiple.data import TABLE, AUX, S
 from projection.data import CLAIMS, THIRD
 
 
-def mesh(name,b,t,d,K,M,sharp):
+def mesh(name,b,t,d,K,M,sharp,claim=None):
     """Recompute every mesh value directly from its definition."""
-    c = CLAIMS[name]
+    c = CLAIMS[name] if claim is None else claim
     state = list(ref.setup(name,b,t,d,M,sharp,c.profile()))
     knots = set(F(x,state[1]) for x in state[2])
     bounds = {}
