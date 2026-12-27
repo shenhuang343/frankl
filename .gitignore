@@ -3,3 +3,4 @@ __pycache__/
 paper/build/
 /candidate.json
 .DS_Store
+.lake/

@@ -4,7 +4,7 @@
 
 含中英文证明和可复核的数值证书。一般情形仍未解决。本文未经人工同行评审，不主张首证优先权。
 
-**依赖与可信范围。** 第一份证明引用 Long 第 2 版引理 3–5、命题 6 和第 7 节。第二份证明引用 Dumitru 第 2 版命题 2.2、2.3。小规模情形有独立的计数证明。当前按这些输入成立给出推论。下方的计算核验不能单独证明这些输入或全文。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明以 Dumitru 第 2 版命题 2.2、2.3 为前提，小规模情形有独立的计数证明。下方的计算核验不能单独证明全文。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -57,7 +57,7 @@ python3 -IBS finite/check_integer.py
 
 ## English guide
 
-These are two partial results on Frankl’s union-closed sets conjecture. Both are research drafts, without human peer review or a priority claim. The deductions use Long v2 (Lemmas 3–5, Proposition 6 and Section 7) and Dumitru v2 (Propositions 2.2 and 2.3), respectively. Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. Numerical checks alone do not prove the analytic inputs.
+These are two partial results on Frankl’s union-closed sets conjecture. Both are research drafts, without human peer review or a priority claim. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. Numerical checks alone do not prove the analytic inputs.
 
 - [Density and rigidity](density/README.md) proves a strict majority at augmented cube density at least $3293/56000$, with partition algebras as the only exception. It includes increasing positive weights.
 - [A finite-size frequency bound](finite/README.md) adds $40420/(347071\ln N)$ to Dumitru’s constant, capped at $1/2$. It uses up to five coordinates and a submodular score for the cross-unions.

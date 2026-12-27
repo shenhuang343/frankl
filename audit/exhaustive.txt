@@ -1,0 +1,12 @@
+1 bits: 3 downsets
+2 bits: 6 downsets
+3 bits: 20 downsets
+4 bits: 168 downsets
+5 bits: 7581 downsets
+6 bits: 7828354 downsets
+1 bits: 3 intersection-closed families, 1 balanced, 1 generator transitions, 0 nonzero transfer tests, 0 chosen sections
+2 bits: 13 intersection-closed families, 2 balanced, 20 generator transitions, 6 nonzero transfer tests, 0 chosen sections
+3 bits: 121 intersection-closed families, 5 balanced, 657 generator transitions, 297 nonzero transfer tests, 42 chosen sections
+4 bits: 4959 intersection-closed families, 15 balanced, 82100 generator transitions, 54564 nonzero transfer tests, 2240 chosen sections
+5 bits: 2771103 intersection-closed families, 52 balanced, 125490680 generator transitions, 131658225 nonzero transfer tests, 1208630 chosen sections
+PASS

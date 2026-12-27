@@ -1,0 +1,54 @@
+'Frankl.F_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.F_pow_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.F_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.F_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.IsIdeal.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.IsIdeal.misses_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.cut_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Closed.gen_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.gen_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.arrow_image_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.arrow_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.arrows_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.arrow_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.arrow_count_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.grouped_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.single_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.arrows_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Frankl.IsIdeal.{u_1} : {α : Type u_1} → Finset α → Frankl.CubeFamily α → Prop :=
+fun {α} s A => ∀ x ∈ A, x ⊆ s ∧ ∀ y ⊆ x, y ∈ A
+def Frankl.Closed.{u_1} : {α : Type u_1} → [DecidableEq α] → Frankl.CubeFamily α → Prop :=
+fun {α} [DecidableEq α] A => ∀ X ∈ A, ∀ Y ∈ A, X ∩ Y ∈ A
+def Frankl.enter.{u_1} : {α : Type u_1} → [DecidableEq α] → Frankl.CubeFamily α → Finset α → α → ℕ :=
+fun {α} [DecidableEq α] A x j => if x ∉ A ∧ insert j x ∈ A then 1 else 0
+def Frankl.gens.{u_1} : {α : Type u_1} → [DecidableEq α] → Frankl.CubeFamily α → Finset α → Finset (Finset α) :=
+fun {α} [DecidableEq α] A X => {y ∈ X.powerset | ∀ Z ∈ A, y ⊆ Z → X ⊆ Z}
+def Frankl.arrows.{u_1} : {α : Type u_1} → [DecidableEq α] → Frankl.CubeFamily α → Finset α → α → Finset (Finset α) :=
+fun {α} [DecidableEq α] A Z i => {X ∈ A | i ∉ X ∧ insert i X ∈ Frankl.gens A Z}
+Frankl.IsIdeal.profile.{u_1} {α : Type u_1} [DecidableEq α] {s : Finset α} {A : Frankl.CubeFamily α}
+  (h : Frankl.IsIdeal s A) :
+  s.card * Finset.card A ≤ Frankl.boundary s A + 2 * Frankl.F (Finset.card A) ∧
+    s.card * Finset.card A + Frankl.shortfall 1 s A ≤
+        Frankl.boundary s A + 2 * Frankl.F (Finset.card A) + Frankl.oneLoss (2 ^ s.card) (Finset.card A) ∧
+      s.card * Finset.card A + Frankl.shortfall 2 s A ≤
+        Frankl.boundary s A + 2 * Frankl.F (Finset.card A) + Frankl.twoLoss (2 ^ s.card) (Finset.card A)
+Frankl.IsIdeal.misses_coordinate.{u_1} {α : Type u_1} [DecidableEq α] {s : Finset α} {A : Frankl.CubeFamily α}
+  (h : Frankl.IsIdeal s A) (hn : s.Nonempty) (small : 2 * Finset.card A ≤ 2 ^ s.card)
+  (optimal : Frankl.boundary s A + 2 * Frankl.F (Finset.card A) = s.card * Finset.card A) : ∃ i ∈ s, ∀ x ∈ A, i ∉ x
+Frankl.cut_bound.{u_1} {α : Type u_1} [DecidableEq α] {s : Finset α} {A B : Frankl.CubeFamily α} {u v : ℕ}
+  (hs : B ⊆ s.powerset) (hb : Frankl.Rising s B)
+  (test : ∀ k ≤ Finset.card B, u * k + v * (2 * Frankl.F (2 ^ s.card - k)) ≤ v * (s.card * (2 ^ s.card - k)))
+  (ha : A ⊆ B) : u * Finset.card A ≤ v * Frankl.incoming s A
+Frankl.arrows_pay.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {Z : Finset α} {i : α}
+  (h : Frankl.Closed A) (hz : Z ∈ A) (hi : i ∈ Z) (r : ℝ) :
+  ∑ X ∈ Frankl.arrows A Z i, 2 * ↑(Frankl.extra i X Z).card * Frankl.sizeRatio A Z X * Frankl.tau r ≤
+    ∑ X ∈ Frankl.arrows A Z i, Frankl.drop (Frankl.sizeRatio A Z X) r
+replaying Frankl
+replaying Frankl.Loss
+replaying Frankl.Cut
+replaying Frankl.Transfer
+replaying Frankl.Arrows
+replaying Frankl.Profile
+replaying Frankl.Geometry
+replaying Frankl.Faces
