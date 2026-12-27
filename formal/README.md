@@ -37,6 +37,7 @@ The [recorded output](check.txt) gives the theorem types, axiom reports and kern
 | [ExitRule](Frankl/ExitRule.lean) | The induction on two faces for any functions satisfying the exit inequalities through a given order |
 | [Slice](Frankl/Slice.lean) | Finite level decompositions of nonnegative real functions, integration of arbitrary signed scores, the weighted entrance inequality for rational rates and the full-support equality condition |
 | [Multiple](Frankl/Multiple.lean) | Partition into destinations, sources and exits, with aggregate credit and rate increases for any finite set of marks under the stated local tests |
+| [Projection](Frankl/Projection.lean) | Projection of a generator class into a later section under intersection cuts, and Harris–Kleitman lower bounds for cumulative and singleton classes under the stated downset hypotheses |
 | [First](Frankl/First.lean) | A column with minimum shadow has a singleton row in a separated intersection-closed family if the column occurs |
 | [Cone](Frankl/Cone.lean) | Equal columns above a prefix with a minimal nonempty tail, and exclusions in later sections used [on nine points](../small/README.md) |
 | [Information](Frankl/Information.lean) | Finite log-sum with zeros, variational bound, posterior samples, both marginals and the entropy bound for any finite mark channel with positive overlap |
@@ -47,7 +48,7 @@ The translation from a grouped sum to the variation of a function, the greedy or
 
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 121 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. All 121 axiom reports list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `c310bcc62a976f653256ebf3c5a4c00280f4ce9034af9f1729c84c6191c8edc7`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 130 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. All 130 axiom reports list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `e53e6c241e4c35584c68e3a20ee4d6f472094b684ba83fab98ac91ed9c2f9497`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 

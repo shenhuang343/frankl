@@ -445,6 +445,47 @@ Frankl.Marked.many.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily
   (small : ∀ i ∈ D, d i ≤ b / 2) :
   ∑ i ∈ D, Frankl.transferCost A T i + ↑D.card * ∑ X ∈ A, Frankl.charge A g X + ∑ i ∈ D, Frankl.uplift A T (d i) i ≤
     ∑ i ∈ D, Frankl.spent A L exit i + ∑ i ∈ D, ↑(Frankl.containing A i).card * b
+'Frankl.Cuts.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Cuts.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Cuts.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.extendBy_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.projected_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.protects_of_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.fixed_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.withinAll_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.projected_singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cuts.below.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V X Z y : Finset α}
+  (cut : Frankl.Cuts A B V) (hx : X ∈ A) (hz : Z ∈ B) (h : y ∈ Frankl.gens A X) (p : y \ V ⊆ Z) : X \ V ⊆ Z
+Frankl.Cuts.project.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V X Z y w : Finset α}
+  (cut : Frankl.Cuts A B V) (hx : X ∈ A) (hz : Z ∈ B) (h : y ∈ Frankl.gens A X) (g : y \ V ∈ Frankl.gens B Z)
+  (hw : w ∈ Frankl.gens A X) : w \ V ∈ Frankl.gens B Z
+Frankl.Cuts.size.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V X Z y : Finset α}
+  (cut : Frankl.Cuts A B V) (hx : X ∈ A) (hz : Z ∈ B) (h : y ∈ Frankl.gens A X) (g : y \ V ∈ Frankl.gens B Z) :
+  (Frankl.gens A X).card ≤ 2 ^ V.card * (Frankl.gens B Z).card
+Frankl.extendBy_size.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {I V : Finset α} (hv : V ⊆ I)
+  (h : Frankl.IsIdeal (I \ V) H) : (Frankl.extendBy I V H).card = 2 ^ V.card * Finset.card H
+Frankl.projected_mass.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {I V : Finset α}
+  (ha : Frankl.Closed A) (hb : Frankl.Closed B) (a : ∀ X ∈ A, X ⊆ I) (b : ∀ Z ∈ B, Z ⊆ I \ V) (v : V ⊆ I)
+  (cut : Frankl.Cuts A B V) (k : ℕ) :
+  (Frankl.shadowPoints A).card * (2 ^ V.card * (Frankl.level B k).card) ≤
+    2 ^ I.card * (Frankl.level A (2 ^ V.card * k)).card
+Frankl.protects_of_intersection.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  (L : α → Frankl.CubeFamily α) (h : ∀ i ∈ V, ∀ u ∈ L i, ∀ X ∈ A, ∃ W ∈ A, i ∉ W ∧ X ∩ u.erase i ⊆ W) :
+  Frankl.Protects A V L
+Frankl.fixed_generators.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V X Z y : Finset α}
+  {L : α → Frankl.CubeFamily α} (cut : Frankl.Cuts A B V) (protect : Frankl.Protects A V L) (hx : X ∈ A) (hz : Z ∈ B)
+  (h : y ∈ Frankl.gens A X) (g : y \ V ∈ Frankl.gens B Z) (one : (Frankl.gens B Z).card ≤ 1) (safe : ∀ i ∈ V, y ∈ L i) :
+  (Frankl.gens A X).card ≤ 1
+Frankl.withinAll_size.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {I V : Finset α} {k : ℕ}
+  {L : α → Frankl.CubeFamily α} (h : Frankl.IsIdeal I H) (l : ∀ i ∈ V, Frankl.IsIdeal I (L i))
+  (m : ∀ i ∈ V, k ≤ Finset.card (L i)) :
+  Finset.card H * k ^ V.card ≤ (2 ^ I.card) ^ V.card * (Frankl.withinAll H L V).card
+Frankl.projected_singletons.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {I V : Finset α} {k : ℕ}
+  {L : α → Frankl.CubeFamily α} (ha : Frankl.Closed A) (hb : Frankl.Closed B) (a : ∀ X ∈ A, X ⊆ I)
+  (b : ∀ Z ∈ B, Z ⊆ I \ V) (v : V ⊆ I) (cut : Frankl.Cuts A B V) (protect : Frankl.Protects A V L)
+  (l : ∀ i ∈ V, Frankl.IsIdeal I (L i)) (m : ∀ i ∈ V, k ≤ Finset.card (L i)) :
+  (Frankl.shadowPoints A).card * (2 ^ V.card * (Frankl.level B 1).card) * k ^ V.card ≤
+    2 ^ I.card * ((2 ^ I.card) ^ V.card * (Frankl.level A 1).card)
 replaying Frankl
 replaying Frankl.First
 replaying Frankl.Slice
@@ -456,6 +497,7 @@ replaying Frankl.Facets
 replaying Frankl.Harris
 replaying Frankl.Transfer
 replaying Frankl.Prefix
+replaying Frankl.Projection
 replaying Frankl.Delayed
 replaying Frankl.Arrows
 replaying Frankl.Multiple

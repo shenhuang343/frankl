@@ -98,8 +98,8 @@ def validate(K,data,count,delta,safe):
 
 
 @cache
-def setup(name,b,t,depth,M,sharp):
-    a,_,_,_,count,delta,floors = TABLE[name]
+def setup(name,b,t,depth,M,sharp,claim=None):
+    a,_,_,_,count,delta,floors = TABLE[name] if claim is None else claim
     c,unit,(z,y,g) = grid(depth,b,t)
     size = 2**(depth+1)
     data = profile(size)
@@ -149,9 +149,13 @@ def setup(name,b,t,depth,M,sharp):
     return a,unit,z,lines,safe,den,base,rates,more
 
 
-def leaf(name,b,t,depth,K,M,sharp,vectors,lo,hi):
-    a,unit,z,lines,safe,l,base,rate,more = setup(name,b,t,depth,M,sharp)
-    d,debit,transfer,y,tail = validate(K,vectors,*TABLE[name][4:6],safe)
+def leaf(name,b,t,depth,K,M,sharp,vectors,lo,hi,claim=None,state=None):
+    if claim is None:
+        claim = TABLE[name]
+    if state is None:
+        state = setup(name,b,t,depth,M,sharp,claim)
+    a,unit,z,lines,safe,l,base,rate,more = state
+    d,debit,transfer,y,tail = validate(K,vectors,*claim[4:6],safe)
     best = (a+12)*S*l/4096
     p,q = best.numerator,best.denominator
     for j in range(K,4097):
@@ -179,7 +183,7 @@ def leaf(name,b,t,depth,K,M,sharp,vectors,lo,hi):
     if suffix[0] is None:
         return None
     result = F(vals[-1]*z[-1]+suffix[0],den*unit*S)
-    assert result<TABLE[name][1],(name,b,t,result)
+    assert result<claim[1],(name,b,t,result)
     return result
 
 

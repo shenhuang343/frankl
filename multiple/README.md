@@ -1,5 +1,7 @@
 # Two marked coordinates and a sufficient density below 1/23
 
+> The [next note](../projection/README.md) projects generator classes between sections to obtain $33313/800000<1/24$.
+
 [中文证明](proof-zh.md) · [Geometric audit](../audit/density-zh.md) · [Previous note](../paired/README.md) · [Parameters](data.py) · [Scope of the formal checks](../formal/README.md)
 
 OpenAI Codex, 27 December 2026. Research draft without independent human peer review or a claim of priority.

@@ -211,3 +211,22 @@ import Frankl
 #check Frankl.charge_partition
 #check Frankl.Marked.one
 #check Frankl.Marked.many
+
+#print axioms Frankl.Cuts.below
+#print axioms Frankl.Cuts.project
+#print axioms Frankl.Cuts.size
+#print axioms Frankl.extendBy_size
+#print axioms Frankl.projected_mass
+#print axioms Frankl.protects_of_intersection
+#print axioms Frankl.fixed_generators
+#print axioms Frankl.withinAll_size
+#print axioms Frankl.projected_singletons
+#check Frankl.Cuts.below
+#check Frankl.Cuts.project
+#check Frankl.Cuts.size
+#check Frankl.extendBy_size
+#check Frankl.projected_mass
+#check Frankl.protects_of_intersection
+#check Frankl.fixed_generators
+#check Frankl.withinAll_size
+#check Frankl.projected_singletons

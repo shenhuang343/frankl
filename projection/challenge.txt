@@ -1,0 +1,34 @@
+64 intervals, 4096 base triangles and 12288 higher-order triangles checked
+32 intervals, 1024 base triangles and 3072 higher-order triangles checked
+exit comparison 32 0 658 tests
+exit comparison 32 1 714 tests
+exit comparison 32 2 712 tests
+exit comparison 32 3 718 tests
+exit comparison 64 0 2338 tests
+exit comparison 64 1 2450 tests
+exit comparison 64 2 2430 tests
+exit comparison 64 3 2411 tests
+exit comparison 128 0 8770 tests
+exit comparison 128 1 8992 tests
+exit comparison 128 2 8961 tests
+exit comparison 128 3 8923 tests
+exit comparison 256 0 33922 tests
+exit comparison 256 1 34393 tests
+exit comparison 256 2 34340 tests
+exit comparison 256 3 34232 tests
+256 intervals, 65536 base triangles and 196608 higher-order triangles checked
+128 intervals, 16384 base triangles and 49152 higher-order triangles checked
+146 pairs of meshes and 6768 knots match exactly
+rejected by both U5 1 projected condition removed
+rejected by both U5 5 singleton condition removed
+rejected by both B64 1 projected condition removed
+rejected by both B64 1 singleton condition removed
+rejected by both U64 1 projected condition removed
+rejected by both U64 4 singleton condition removed
+rejected by both Q64 1 projected condition removed
+rejected by both Q64 5 singleton condition removed
+rejected by both G23 0 upper condition removed
+rejected by both G01 2 upper condition removed
+rejected by both F0 2 upper condition removed
+rejected by both F3 0 upper condition removed
+PASS, 12 local negative controls and 3 cell faults detected

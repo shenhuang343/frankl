@@ -1,0 +1,6 @@
+1 coordinates, 3 families, 0 pairs of sections, 0 pointwise comparisons, 0 at equality, 0 projections, 0 cumulative comparisons, 0 forced tails, 0 fully fixed points, 0 product bounds
+2 coordinates, 13 families, 4 pairs of sections, 4 pointwise comparisons, 4 at equality, 4 projections, 4 cumulative comparisons, 4 forced tails, 4 fully fixed points, 0 product bounds
+3 coordinates, 121 families, 130 pairs of sections, 182 pointwise comparisons, 106 at equality, 198 projections, 168 cumulative comparisons, 154 forced tails, 146 fully fixed points, 38 product bounds
+4 coordinates, 4959 families, 11870 pairs of sections, 25308 pointwise comparisons, 9606 at equality, 28736 projections, 20908 cumulative comparisons, 18648 forced tails, 17274 fully fixed points, 6526 product bounds
+5 coordinates, 2771103 families, 11577130 pairs of sections, 39991436 pointwise comparisons, 11406928 at equality, 46633656 projections, 29173412 cumulative comparisons, 26338118 forced tails, 24377370 fully fixed points, 9043686 product bounds
+PASS

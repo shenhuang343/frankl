@@ -61,8 +61,8 @@ def arrows(K, A, B, g, T, Y, delta):
 
 
 @cache
-def setup(name, bottom, top, depth, K, M, sharp):
-    a,goal,_,_,count,delta,floors = TABLE[name]
+def setup(name, bottom, top, depth, K, M, sharp, claim=None):
+    a,goal,_,_,count,delta,floors = TABLE[name] if claim is None else claim
     low,high = Q(bottom),Q(top)
     check(0<=low<high<=Q(1,3) and 4<=depth<=7 and 2<=K<=256)
     check(type(K) is type(depth) is type(sharp) is type(M) is int)
@@ -110,12 +110,16 @@ def setup(name, bottom, top, depth, K, M, sharp):
     return unit,z,gap,expenses,rate,boost,den
 
 
-def block(name, entry):
+def block(name, entry, claim=None, restrict=None):
     bottom,high,depth,K,M,sharp,tree,items = entry
-    a,goal,_,_,count,delta,_ = TABLE[name]
-    unit,z,gap,fees,rates,boost,den = setup(name,bottom,high,depth,K,M,sharp)
+    a,goal,_,_,count,delta,_ = TABLE[name] if claim is None else claim
+    unit,z,gap,fees,rates,boost,den = setup(name,bottom,high,depth,K,M,sharp,claim)
     infinite = ceildiv(int((a+11)*den)*S,2048*den)
-    stack = [(tree,[0]*K,[len(z)-1]*K)]
+    if restrict is None:
+        left, right = [0]*K, [len(z)-1]*K
+    else:
+        unit,z,gap,left,right = restrict(unit,z,gap,K)
+    stack = [(tree,left,right)]
     seen = set()
     maximum = None
     while stack:
