@@ -7,7 +7,7 @@
 | Input | Deduction | Scope |
 |---|---|---|
 | [Labelled comparison](labels.md) | Equations (3)–(4) for mixtures of possibly overlapping uniform union-closed subfamilies | Written extension of the proof in Dumitru v2. The earlier audit and its numerical checks are dependencies. |
-| [Near collisions](README.md) through `5 without the unmarked increment | Frequency coefficient $\alpha(1-r^2)>.40068$. Column-ratio coefficient $2\alpha(1-r^2)/(1-2\alpha)^2>21.8749$ | Does not need the new clipped entropy computations. |
+| [Near collisions](README.md) through §5 without the unmarked increment | Frequency coefficient $\alpha(1-r^2)>.40068$. Column-ratio coefficient $2\alpha(1-r^2)/(1-2\alpha)^2>21.8749$ | Does not need the new clipped entropy computations. |
 | [Clipped entropy](clipped.md) and [unmarked returns](returns.md) | With probability at least $.62-o(1)$ a selected first row is far from both second rows. This is applied only with the unmarked weight $\omega$. | Raises the respective coefficients to $>.40833$ and $>22.2925$. Neither is an all-size bound. |
 | [Stabilization](../formal/Frankl/Stabilize.lean) | Preserves distinct columns and the degree cap, then gives $n+1$ deletions with at most two omissions per point | The theorem `Frankl.Finite.Separated.trim` is proved in Lean for general finite families under the displayed assumptions. |
 

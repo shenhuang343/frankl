@@ -67,7 +67,7 @@ $$
  H(W_T)-H(X_T)\le L-M+\frac{(P-\alpha)_+}{\alpha}M . \tag{4}
 $$
 
-The second statement uses **fine labels** $(I,X_T)$. A projected uniform row need not be uniform, so a small $L-U$ alone would not justify (4). Our [finite-label extension](labels.md) is derived from the proof in [Dumitru v2, ``2–7](https://hexagonmath.org/pdf/2612.04815v2). The note records the remaining analytic and numerical dependencies.
+The second statement uses **fine labels** $(I,X_T)$. A projected uniform row need not be uniform, so a small $L-U$ alone would not justify (4). Our [finite-label extension](labels.md) is derived from the proof in [Dumitru v2, §§2–7](https://hexagonmath.org/pdf/2612.04815v2). The note records the remaining analytic and numerical dependencies.
 
 ## 2. An event on which many points are rare
 
@@ -100,7 +100,7 @@ $$
  A(z)^{-1}=\int_0^1(z^t+(1-z)^t)\,dt
 $$
 
-is symmetric and strictly concave. For $Q(z)=zh(z)/h(z^2)$ we have $z Q'(z)/Q(z)=(A(z)-A(z^2))/\ln z$. Hence the maximum is $1/\varphi$ at $z^2=1-z$. Use continuity at the ends. This single-variable argument follows [Ganz, `4](https://hexagonmath.org/pdf/2612.07043v1).
+is symmetric and strictly concave. For $Q(z)=zh(z)/h(z^2)$ we have $z Q'(z)/Q(z)=(A(z)-A(z^2))/\ln z$. Hence the maximum is $1/\varphi$ at $z^2=1-z$. Use continuity at the ends. This single-variable argument follows [Ganz, §4](https://hexagonmath.org/pdf/2612.07043v1).
 
 Read $T$ in a fixed order. Let $Z$ forecast that the current bit is zero given the indicator of $B$ and past bits, and let $e=\mathbb E h(Z),q=\mathbb E Z$. Giving the corresponding information on each side, the expected conditional entropy of the current union bit is $\mathbb E h(ZZ')$ with $Z'$ an independent copy. We claim this is at least $(1+\gamma)e$ uniformly in position.
 
@@ -223,7 +223,7 @@ The empty collection also works. The upper limit on near pairs is at most $r^2+2
 
 ## 5. The ordinary union and four cross unions
 
-Return to the experiment of `3.1 and define
+Return to the experiment of §3.1 and define
 
 $$
  \mathcal B=\{A\in\mathcal F:\alpha+1/J\le S(A)\le9/10\}.
@@ -269,7 +269,7 @@ In (3) we have $L-M\le\ln2$ and $b_0+1/2=K$, giving $(P-\alpha)L\ge(C-o(1))J$. U
 
 ## 6. Columns in a counterexample
 
-Merge equal columns to leave $n$ columns. Each original row is recoverable from its representative bits. Closure, row count and maximum frequency are unchanged. For the following stabilization from [Long v10, `14.1](https://hexagonmath.org/pdf/2612.01184v10) we give details ensuring the number of columns is preserved without any minimality hypothesis on the counterexample. Write $\mathcal C_i$ for the support of column $i$ and $M_i$ for the union of rows missing $i$. This is a row, and
+Merge equal columns to leave $n$ columns. Each original row is recoverable from its representative bits. Closure, row count and maximum frequency are unchanged. For the following stabilization from [Long v10, §14.1](https://hexagonmath.org/pdf/2612.01184v10) we give details ensuring the number of columns is preserved without any minimality hypothesis on the counterexample. Write $\mathcal C_i$ for the support of column $i$ and $M_i$ for the union of rows missing $i$. This is a row, and
 
 $$
  j\notin M_i\quad\Longleftrightarrow\quad\mathcal C_j\subseteq\mathcal C_i .
@@ -288,7 +288,7 @@ $$
  \frac{m-1}n\ge1+\frac1{1-2p}.
 $$
 
-Apply ``3–5 to the residual family and take the tangent to the last convex function at $\alpha$. This proves Theorem 2.
+Apply §§3–5 to the residual family and take the tangent to the last convex function at $\alpha$. This proves Theorem 2.
 
 ## 7. Verification scope
 

@@ -1,0 +1,18 @@
+Full: 3278 leaves, depth 21
+Hamming: 10235 leaves, depth 22
+Log: 1051 leaves, depth 18
+3/2: 1454 leaves, depth 19
+PASS
+45b5ad763b3de63ec0ee3cf06e5fc5f3de47ccedf537bbefbeb15913d15564a4  tree.txt
+Variance lemma endpoints: PASS
+Full: 3278 leaves, largest tail start 21
+Hamming: 10235 leaves, largest tail start 14
+Log: 1051 leaves, largest tail start 11
+3/2: 1454 leaves, largest tail start 10
+PASS
+Rejected: missing subtree
+Rejected: zero scale
+Rejected: positive but inadequate scale
+Rejected: excessive scale
+Rejected: interchanged first split
+PASS

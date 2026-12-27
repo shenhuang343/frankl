@@ -2,7 +2,7 @@
 
 [中文](returns-zh.md) · [Main proof](README.md) · [Labels](labels.md) · [Clipped entropy](clipped.md)
 
-Use the laws $\nu,\mu$, label $I$, score $S$ and distance $d_w$ in [`3 of the main proof](README.md). Consider the **unmarked experiment with both switches on**. Given
+Use the laws $\nu,\mu$, label $I$, score $S$ and distance $d_w$ in [§3 of the main proof](README.md). Consider the **unmarked experiment with both switches on**. Given
 
 $$
  B=(I,I',W),\qquad W=X\cup Y,
@@ -32,7 +32,7 @@ $$
  w_T=H(W_T),\quad A_0=H(X_T,Y_T\mid B).
 $$
 
-Take a common $\eta=O(J)$ dominating $L-M$ and $(P-\alpha)_+M/\alpha$. We have $a-a_0\le I(X;I)\le L-M$ by data processing. Use the fine labels in [`4 of the label argument](labels.md), and write $H'=M-a_0$ and $U',V'$ for the two output entropies there. By (3),
+Take a common $\eta=O(J)$ dominating $L-M$ and $(P-\alpha)_+M/\alpha$. We have $a-a_0\le I(X;I)\le L-M$ by data processing. Use the fine labels in [§4 of the label argument](labels.md), and write $H'=M-a_0$ and $U',V'$ for the two output entropies there. By (3),
 
 $$
  b_0(H'-U')+(H'-V')\le K\eta,\qquad
@@ -158,7 +158,7 @@ $$
    +d k\alpha(\Pr(D_X)+\Pr(D_Y))+o(k).
 $$
 
-Together with `1 and $J=o(k)$ this yields
+Together with §1 and $J=o(k)$ this yields
 
 $$
  2\mathbb E_T\left[R+\sum_j p_jm_j\right]

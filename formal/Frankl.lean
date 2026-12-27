@@ -20,3 +20,4 @@ public import Frankl.Projection
 public import Frankl.SectionCaps
 public import Frankl.Stabilize
 public import Frankl.Clipped
+public import Frankl.Intrinsic

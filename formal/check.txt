@@ -702,6 +702,88 @@ Frankl.Cap.transfer {q q0 G e z m v k : ℝ} (small : 0 < q0) (lo : q0 ≤ q) (h
   (hz : 0 ≤ z) (hz' : z ≤ G) (he : 0 ≤ e) (hk : 1 ≤ k) (below : z ≤ v → k * e ≤ q0 * G)
   (above : v ≤ z → e ≤ q0 * G + (1 - q0) * (z - v)) :
   (m ≤ q0 * v → k * e ≤ q * G) ∧ (q0 * v ≤ m → (1 - q) * (q0 * v) ≤ q * (q * G - e) + (1 - q) * m)
+'Frankl.Intrinsic.first_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Intrinsic.optimal_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Intrinsic.deficit_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Intrinsic.minimum_omission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Intrinsic.equal_on_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Intrinsic.support_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Intrinsic.deletion_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Intrinsic.split_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Intrinsic.split_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Intrinsic.square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Intrinsic.square_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Intrinsic.weighted_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Intrinsic.three_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Intrinsic.complete_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Intrinsic.triple_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Intrinsic.order_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Intrinsic.interval_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Intrinsic.rms_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Intrinsic.tangent_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Intrinsic.pair_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Intrinsic.full_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Intrinsic.polynomial_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Intrinsic.first_variation {a b : ℝ} (h : ∀ (t : ℝ), 0 < t → t ≤ 1 → 0 ≤ 2 * t * a + t ^ 2 * b) : 0 ≤ a
+Frankl.Intrinsic.optimal_exists.{u_1} {ι : Type u_1} [DecidableEq ι] [Fintype ι] [Nonempty ι] (A : Finset (Finset ι)) :
+  ∃ w, Frankl.Intrinsic.Optimal A w
+Frankl.Intrinsic.deficit_nn.{u_1} {ι : Type u_1} [DecidableEq ι] [Fintype ι] {A : Finset (Finset ι)} {w : ι → ℝ}
+  (h : Frankl.Intrinsic.Optimal A w) (X : Finset ι) : 0 ≤ Frankl.Intrinsic.deficit w X
+Frankl.Intrinsic.minimum_omission.{u_1} {ι : Type u_1} [DecidableEq ι] [Fintype ι] {A : Finset (Finset ι)} {w : ι → ℝ}
+  (h : Frankl.Intrinsic.Optimal A w) (i : ι) :
+  ∑ X ∈ A, Frankl.Intrinsic.deficit w X ^ 2 ≤ ∑ X ∈ A, Frankl.Intrinsic.deficit w X * Frankl.Intrinsic.miss X i
+Frankl.Intrinsic.equal_on_support.{u_1} {ι : Type u_1} [DecidableEq ι] [Fintype ι] {A : Finset (Finset ι)} {w : ι → ℝ}
+  {i : ι} (h : Frankl.Intrinsic.Optimal A w) (hi : 0 < w i) :
+  ∑ X ∈ A, Frankl.Intrinsic.deficit w X ^ 2 = ∑ X ∈ A, Frankl.Intrinsic.deficit w X * Frankl.Intrinsic.miss X i
+Frankl.Intrinsic.support_maximal.{u_1} {ι : Type u_1} [DecidableEq ι] [Fintype ι] {A : Finset (Finset ι)} {w : ι → ℝ}
+  {i : ι} (h : Frankl.Intrinsic.Optimal A w) (sep : Frankl.Finite.Separated A) (hi : 0 < w i) :
+  Frankl.Finite.maximal A i
+Frankl.Intrinsic.deletion_block.{u_1} {ι : Type u_1} [DecidableEq ι] [Fintype ι] {A : Finset (Finset ι)}
+  (sep : Frankl.Finite.Separated A) (ne : A.Nonempty) {M : Finset ι}
+  (hm : ∀ (i : ι), i ∈ M ↔ Frankl.Finite.maximal A i) :
+  ∃ T ⊆ A,
+    T.card = {x ∈ A | M ⊆ x}.card + M.card ∧ Fintype.card ι + 1 ≤ T.card ∧ ∀ i ∈ M, (Frankl.Finite.avoid T i).card = 1
+Frankl.Intrinsic.split_mass.{u_2} {α : Type u_2} {T : Finset α} {r S : α → ℝ} {N a E : ℝ} (hN : ∑ j ∈ T, r j = N)
+  (ha : ∑ j ∈ T, r j * S j = N * a) (he : ∑ j ∈ T, (1 - r j) * (1 - S j) = N * E) : ∑ j ∈ T, (1 - S j) = N * (1 - a + E)
+Frankl.Intrinsic.split_moment.{u_2} {α : Type u_2} {T : Finset α} {r S : α → ℝ} {N a E B V : ℝ} (hN : ∑ j ∈ T, r j = N)
+  (ha : ∑ j ∈ T, r j * S j = N * a) (he : ∑ j ∈ T, (1 - r j) * (1 - S j) = N * E)
+  (hb : ∑ j ∈ T, (1 - r j) * (1 - S j) ^ 2 = N * B) (hv : ∑ j ∈ T, r j * (S j - a) ^ 2 = N * V) :
+  ∑ j ∈ T, (1 - S j) * S j = N * (a - a ^ 2 - V + E - B)
+Frankl.Intrinsic.square_identity.{u_2} {α : Type u_2} {T : Finset α} {r S : α → ℝ} {N a E B P V : ℝ} (pos : 0 < N)
+  (hN : ∑ j ∈ T, r j = N) (ha : ∑ j ∈ T, r j * S j = N * a) (he : ∑ j ∈ T, (1 - r j) * (1 - S j) = N * E)
+  (hb : ∑ j ∈ T, (1 - r j) * (1 - S j) ^ 2 = N * B) (hv : ∑ j ∈ T, r j * (S j - a) ^ 2 = N * V)
+  (hp : ∑ j ∈ T, (1 - S j) * S j = (∑ j ∈ T, (1 - S j)) * P) : (a + E - P) * (1 - a + E) = V + E ^ 2 + B
+Frankl.Intrinsic.square_control {a E B P V : ℝ} (ha : a < 1) (he : 0 ≤ E) (hv : 0 ≤ V) (hb : 0 ≤ B)
+  (id : (a + E - P) * (1 - a + E) = V + E ^ 2 + B) :
+  P ≤ a + E ∧ E ^ 2 ≤ (a + E - P) * (1 - a + E) ∧ B ≤ (a + E - P) * (1 - a + E)
+Frankl.Intrinsic.weighted_threshold.{u_2} {α : Type u_2} (T : Finset α) (S : α → ℝ) {c : ℝ} (hc : c < 1) :
+  (∑ j ∈ T, if (1 + c) / 2 < S j then 1 - S j else S j - c) =
+    ∑ j ∈ T, (S j - c) - (1 - c) * ∑ j ∈ T, max (1 - 2 * (1 - S j) / (1 - c)) 0
+Frankl.Intrinsic.three_squares {a b c d : ℝ} (ha : |a| ≤ d) (hb : |b| ≤ d) (hc : |c| ≤ d) (ab : 0 ≤ a + b)
+  (bc : 0 ≤ b + c) (ac : 0 ≤ a + c) : a ^ 2 + b ^ 2 + c ^ 2 ≤ 3 * d * (a + b + c)
+Frankl.Intrinsic.complete_triple {a b c p : ℝ} (ha : 1 - a ≤ p) (hb : 1 - b ≤ p) (hc : 1 - c ≤ p) (ta : a ≤ 2 * p)
+  (tb : b ≤ 2 * p) (tc : c ≤ 2 * p) (ab : 1 - a + (1 - b) ≤ 1 - p) (bc : 1 - b + (1 - c) ≤ 1 - p)
+  (ac : 1 - a + (1 - c) ≤ 1 - p) :
+  3 * ((1 - p) / 2) * (4 * p - 1) ≤
+    Frankl.Intrinsic.tripleTest p a + Frankl.Intrinsic.tripleTest p b + Frankl.Intrinsic.tripleTest p c
+Frankl.Intrinsic.triple_mean.{u_2} {α : Type u_2} (T : Finset α) (w v : α → ℝ) (p u : ℝ) (hw : ∑ i ∈ T, w i = 1)
+  (h : ∑ i ∈ T, w i * v i = 1 - (1 - p) ^ 2) (var : ∑ i ∈ T, w i * (v i - (1 - (1 - p) ^ 2)) ^ 2 = u ^ 2) :
+  ∑ i ∈ T, w i * Frankl.Intrinsic.tripleTest p (v i) = p * (1 - p) * ((1 - p) ^ 2 + 3 * ((3 * p - 1) / 2)) - u ^ 2
+Frankl.Intrinsic.order_slope {A g c x R lam v z : ℝ} (hc : 0 < c) (hx : 0 < x) (hv : 0 ≤ v) (hz : z ≤ x / c)
+  (slope : v = c * A / x - R * lam) (line : A - z * v ≤ g) : x * lam * R ≤ c * g
+Frankl.Intrinsic.interval_line {A c x R lam F e n a eta z t : ℝ} (defA : A = x * F + e) (hx : 0 < x) (hn : 0 ≤ n)
+  (hF : 0 ≤ F) (h : a ≤ c) (ht : t ≤ F) (coeff : x ≤ n * a) (err : eta ≤ c * e / x)
+  (test : 0 ≤ (n * a - x) * t + n * (eta - R * lam) - e + z) : A - n * (c * A / x - R * lam) ≤ z
+Frankl.Intrinsic.rms_threshold {a R y Z V : ℝ} (ha : y ≤ a) (hr : y ≤ R) (test : V ≤ 4 * (a - y) * (R - y))
+  (rad : Z ^ 2 ≤ (a - R) ^ 2 + V) : y ≤ (a + R - Z) / 2
+Frankl.Intrinsic.tangent_error {d u t g Z : ℝ} (hd : 0 < d) (hu : 0 ≤ u) (hg : 0 ≤ g) (test : t ^ 2 * u ≤ 8 * g * d)
+  (rad : Z ^ 2 ≤ d ^ 2 + t ^ 2 * u ^ 2) : 0 ≤ 2 * g * u + (d - Z) / 2
+Frankl.Intrinsic.pair_clip {p v R : ℝ} (hp : 0 < p) (lo : p ≤ v) (hi : v ≤ 2 * p) (hr : 0 ≤ R) :
+  min 2 (R / p ^ 2) * (v - p) ^ 2 ≤ min (2 * (v - p) ^ 2) R
+Frankl.Intrinsic.full_improvement (c : ℝ) :
+  796 / 100000 < 518 / 1000 + 27 / 100 * (c - 2 / 5) + 7 * (c - 2 / 5) ^ 2 - (4 / 5 * c + 9 / 50)
+Frankl.Intrinsic.polynomial_mono {a b : ℝ} (ha : 38196 / 100000 ≤ a) (hab : a ≤ b) :
+  518 / 1000 + 27 / 100 * (a - 2 / 5) + 7 * (a - 2 / 5) ^ 2 ≤ 518 / 1000 + 27 / 100 * (b - 2 / 5) + 7 * (b - 2 / 5) ^ 2
 replaying Frankl
 replaying Frankl.First
 replaying Frankl.Slice
@@ -715,6 +797,7 @@ replaying Frankl.Cut
 replaying Frankl.Facets
 replaying Frankl.Harris
 replaying Frankl.Transfer
+replaying Frankl.Intrinsic
 replaying Frankl.Prefix
 replaying Frankl.Projection
 replaying Frankl.Delayed

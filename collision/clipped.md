@@ -72,7 +72,7 @@ Multiply by $q$ and use $m_c-\beta d\ge q(z-v)$. This step and quadratic interpo
 
 Take $a=.052,\ b=.948$. Direct comparisons give $h(b)<d,\ d/b>v,\ G(b)>v$. Hence $a\le x\le b$ and $d/x>v$. By concavity it suffices to check (C3) at $u=0,1$ and at the possible breakpoint $z=v$.
 
-**At zero.** If $G(y)\le v$, then $y\ge b$. By the derivative calculation in [`2 of the main proof](README.md), $G(y^2)/G(y)$ increases on $[b,1)$, and $q_0G(b^2)>\kappa G(b)$. At $y=1$ both sides vanish. If $G(y)\ge v$, we need $q_0(G(y^2)-G(y))\ge p_0v$. We already have this at $G(y)=v$, and $g(2t)-g(t)$ increases with $t$. In fact $2g'(2t)>g'(t)$ is equivalent to $2A(y^2)>yA(y)$ for $A(y)=-\ln(1-y)$. Using $A(y^2)=A(y)-\ln(1+y)$ it is enough to prove $(2-y)A(y)>2\ln(1+y)$. The difference starts at zero and by $A(y)<y/(1-y)$ its derivative is
+**At zero.** If $G(y)\le v$, then $y\ge b$. By the derivative calculation in [§2 of the main proof](README.md), $G(y^2)/G(y)$ increases on $[b,1)$, and $q_0G(b^2)>\kappa G(b)$. At $y=1$ both sides vanish. If $G(y)\ge v$, we need $q_0(G(y^2)-G(y))\ge p_0v$. We already have this at $G(y)=v$, and $g(2t)-g(t)$ increases with $t$. In fact $2g'(2t)>g'(t)$ is equivalent to $2A(y^2)>yA(y)$ for $A(y)=-\ln(1-y)$. Using $A(y^2)=A(y)-\ln(1+y)$ it is enough to prove $(2-y)A(y)>2\ln(1+y)$. The difference starts at zero and by $A(y)<y/(1-y)$ its derivative is
 
 $$
  -A(y)+\frac{2-y}{1-y}-\frac2{1+y}
@@ -109,4 +109,4 @@ $$
  q_0\frac{-\ln(1-xy)}{y[-\ln(1-x)]}-\frac{\kappa}{2}.
 $$
 
-By the log-convexity in `2 this is nonincreasing in $x$ and nondecreasing in $y$. The ratio lies in $[0,1]$, which also gives bounds at the ends by limits. Apply a partial derivative enclosure successively to each variable, subtracting the largest possible drop from a selected corner. The single-variable test uses this kernel and adds back $(\kappa-1)G(x)$. This implementation checked [183 intervals and 24,500 rectangles](clipped.txt). Both checks use concavity of the true quadratic. They impose no concavity assumption on the rounded coefficients.
+By the log-convexity in §2 this is nonincreasing in $x$ and nondecreasing in $y$. The ratio lies in $[0,1]$, which also gives bounds at the ends by limits. Apply a partial derivative enclosure successively to each variable, subtracting the largest possible drop from a selected corner. The single-variable test uses this kernel and adds back $(\kappa-1)G(x)$. This implementation checked [183 intervals and 24,500 rectangles](clipped.txt). Both checks use concavity of the true quadratic. They impose no concavity assumption on the rounded coefficients.

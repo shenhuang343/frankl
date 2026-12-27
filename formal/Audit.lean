@@ -336,3 +336,48 @@ import Frankl
 #check Frankl.Cap.quad_box
 #check Frankl.Cap.price_cut
 #check Frankl.Cap.transfer
+
+#print axioms Frankl.Intrinsic.first_variation
+#print axioms Frankl.Intrinsic.optimal_exists
+#print axioms Frankl.Intrinsic.deficit_nn
+#print axioms Frankl.Intrinsic.minimum_omission
+#print axioms Frankl.Intrinsic.equal_on_support
+#print axioms Frankl.Intrinsic.support_maximal
+#print axioms Frankl.Intrinsic.deletion_block
+#print axioms Frankl.Intrinsic.split_mass
+#print axioms Frankl.Intrinsic.split_moment
+#print axioms Frankl.Intrinsic.square_identity
+#print axioms Frankl.Intrinsic.square_control
+#print axioms Frankl.Intrinsic.weighted_threshold
+#print axioms Frankl.Intrinsic.three_squares
+#print axioms Frankl.Intrinsic.complete_triple
+#print axioms Frankl.Intrinsic.triple_mean
+#print axioms Frankl.Intrinsic.order_slope
+#print axioms Frankl.Intrinsic.interval_line
+#print axioms Frankl.Intrinsic.rms_threshold
+#print axioms Frankl.Intrinsic.tangent_error
+#print axioms Frankl.Intrinsic.pair_clip
+#print axioms Frankl.Intrinsic.full_improvement
+#print axioms Frankl.Intrinsic.polynomial_mono
+#check Frankl.Intrinsic.first_variation
+#check Frankl.Intrinsic.optimal_exists
+#check Frankl.Intrinsic.deficit_nn
+#check Frankl.Intrinsic.minimum_omission
+#check Frankl.Intrinsic.equal_on_support
+#check Frankl.Intrinsic.support_maximal
+#check Frankl.Intrinsic.deletion_block
+#check Frankl.Intrinsic.split_mass
+#check Frankl.Intrinsic.split_moment
+#check Frankl.Intrinsic.square_identity
+#check Frankl.Intrinsic.square_control
+#check Frankl.Intrinsic.weighted_threshold
+#check Frankl.Intrinsic.three_squares
+#check Frankl.Intrinsic.complete_triple
+#check Frankl.Intrinsic.triple_mean
+#check Frankl.Intrinsic.order_slope
+#check Frankl.Intrinsic.interval_line
+#check Frankl.Intrinsic.rms_threshold
+#check Frankl.Intrinsic.tangent_error
+#check Frankl.Intrinsic.pair_clip
+#check Frankl.Intrinsic.full_improvement
+#check Frankl.Intrinsic.polynomial_mono
