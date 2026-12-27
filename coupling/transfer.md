@@ -69,7 +69,7 @@ Indeed $\ln(u+t)\le-\ln n+\ln(1+nt)\le-\ln n+nt$ for $t>0$. All three comparison
 
 ## 3. One label, possibly different histories
 
-Set $R=\mathbb E_b\sum_A\sigma(A)$ for the original model factors, with $\sigma$ as in [`5](README.md#5-allowing-nonclosed-supports). We claim
+Set $R=\mathbb E_b\sum_A\sigma(A)$ for the original model factors, with $\sigma$ as in [Section 5](README.md#5-allowing-nonclosed-supports). We claim
 
 $$
                      .71 R\le(\ln 2)(A_0+29D).                      \tag{10}
@@ -81,7 +81,7 @@ $$
                   \ln n+2t\ln(3/2).
 $$
 
-Apply the two separate corrections of `2, even when the pasts differ. Let $r_*$ be the mass removed from the $3k$ smaller cells. By (7), $r_*^2\le(2t)4d$. Applying (8) and then (9), the linear terms cancel except for $r_*\ln(3/2)$, and the loss in nats is at most
+Apply the two separate corrections of Section 2, even when the pasts differ. Let $r_*$ be the mass removed from the $3k$ smaller cells. By (7), $r_*^2\le(2t)4d$. Applying (8) and then (9), the linear terms cancel except for $r_*\ln(3/2)$, and the loss in nats is at most
 
 $$
                   r_*\ln(3/2)+4d+nd/2 .
@@ -100,9 +100,9 @@ which proves (10). No identity between the two conditional laws on a nonclosed s
 
 ## 4. Independent labels and the change in the charges
 
-Draw labels independently. Use the common components specified in `1. On each component the model law on each arm is uniform on a product of its constituent factors. By the product property of the local theorem, model charges do not change on merging, and the sum of the two $\sigma$ allowances over components averages to at most $2R$.
+Draw labels independently. Use the common components specified in Section 1. On each component the model law on each arm is uniform on a product of its constituent factors. By the product property of the local theorem, model charges do not change on merging, and the sum of the two $\sigma$ allowances over components averages to at most $2R$.
 
-At a given step use (4a) for the two models and then correct to both actual conditional laws as in `2. In (4a) keep the model charges, but now seek the bound with **actual conditional omissions**. In nats (8) and the bound $s$ for addition give entropy loss at most $\sum_z r_z(-\ln\rho_z)+4d$. Also, when an arm changes, its omission probabilities can increase the opposite charge contribution by at most the number of present bits in the old input, hence by at most $|z|$ for the old union $z$. This uses $0\le a_i,b_i\le1$. Thus in bits the combined cost for entropy and charges is at most
+At a given step use (4a) for the two models and then correct to both actual conditional laws as in Section 2. In (4a) keep the model charges, but now seek the bound with **actual conditional omissions**. In nats (8) and the bound $s$ for addition give entropy loss at most $\sum_z r_z(-\ln\rho_z)+4d$. Also, when an arm changes, its omission probabilities can increase the opposite charge contribution by at most the number of present bits in the old input, hence by at most $|z|$ for the old union $z$. This uses $0\le a_i,b_i\le1$. Thus in bits the combined cost for entropy and charges is at most
 
 $$
             4d/\ln2+\sum_{\text{arms}}\mathbb E[\lambda_X f_Z],
@@ -169,7 +169,7 @@ This proves (5). The [Lean reduction](../formal/Frankl/CouplingRate.lean) takes 
 
 ## 6. Exact mixtures and disjoint partitions
 
-If $D=0$, all class laws agree with their models. In `3 the gain in bits is exactly $2\log_2(3/2)\,\sigma(A)$ for a nonclosed step. Hence $2\log_2(3/2)R\le A_0$. Now (14) gives
+If $D=0$, all class laws agree with their models. In Section 3 the gain in bits is exactly $2\log_2(3/2)\,\sigma(A)$ for a nonclosed step. Hence $2\log_2(3/2)R\le A_0$. Now (14) gives
 
 $$
  2\eta L\le\left(1+2\eta+\frac{8}{5\log_2(3/2)}\right)A_0 < 4A_0 .

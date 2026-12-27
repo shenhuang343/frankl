@@ -10,7 +10,7 @@ $$
  \mathbb E_{p,p}R^2\le L(K-D+1)+r^2. \tag{9}
 $$
 
-The diagonal follows from the support of the charges. The bounds are (3) and (6). The argument below uses only the linear form of $W$, these bounds and the entropy estimate of `4 of the main proof.
+The diagonal follows from the support of the charges. The bounds are (3) and (6). The argument below uses only the linear form of $W$, these bounds and the entropy estimate of Section 4 of the main proof.
 
 ## 1. Discarding rows of large conditional mean
 
