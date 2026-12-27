@@ -454,3 +454,132 @@ import Frankl
 #check Frankl.Hidden.scaled_expectation
 #check Frankl.Hidden.moment_cancellation
 #check Frankl.Hidden.posterior_variance
+
+#print axioms Frankl.Tilt.positive
+#print axioms Frankl.Tilt.nonneg
+#print axioms Frankl.Tilt.slope_nonneg
+#print axioms Frankl.Tilt.differentiate
+#print axioms Frankl.Tilt.tangent
+#print axioms Frankl.Tilt.inverse_tangent
+#print axioms Frankl.Tilt.right_min
+#print axioms Frankl.Tilt.optimal_exists
+#print axioms Frankl.Tilt.deficit_nn
+#print axioms Frankl.Tilt.minimum_omission
+#print axioms Frankl.Tilt.equal_on_support
+#print axioms Frankl.Tilt.support_maximal
+#print axioms Frankl.Tilt.normalizer_lower
+#print axioms Frankl.Tilt.normalizer_upper
+#print axioms Frankl.Tilt.mass_window
+#print axioms Frankl.Tilt.marked_block
+#print axioms Frankl.Dozen.product_sum
+#print axioms Frankl.Dozen.powers
+#print axioms Frankl.Dozen.cross_powers
+#print axioms Frankl.Dozen.power_trial
+#print axioms Frankl.Dozen.price_moment
+#print axioms Frankl.Dozen.price_diameter
+#print axioms Frankl.Dozen.price_transfer
+#print axioms Frankl.Dozen.marker
+#print axioms Frankl.Dozen.marker_sum
+#print axioms Frankl.Dozen.necessary
+#print axioms Frankl.Dozen.interpolation
+#print axioms Frankl.Dozen.integer_count
+#print axioms Frankl.PairSign.expansion
+#print axioms Frankl.PairSign.sign
+#print axioms Frankl.PairSign.sign_interval
+#print axioms Frankl.PairSign.odds
+#print axioms Frankl.PairCurve.pt
+#print axioms Frankl.PairCurve.cells
+#print axioms Frankl.PairCurve.out_minus
+#print axioms Frankl.PairCurve.out_other
+#print axioms Frankl.PairCurve.independent
+#print axioms Frankl.PairCurve.zero
+#print axioms Frankl.PairCurve.log_ratio
+#print axioms Frankl.PairCurve.ratio_in
+#print axioms Frankl.PairCurve.ratio_out
+#print axioms Frankl.PairCurve.ratio_order
+#print axioms Frankl.PairCurve.log_order
+#print axioms Frankl.PairCurve.info_cont
+#print axioms Frankl.PairCurve.gain_cont
+#print axioms Frankl.PairCurve.info_deriv
+#print axioms Frankl.PairCurve.gain_deriv
+#print axioms Frankl.PairCurve.odds_deriv
+#print axioms Frankl.PairCurve.mixed_deriv
+#print axioms Frankl.PairCurve.curve_deriv
+#print axioms Frankl.PairCurve.rising
+#print axioms Frankl.PairCurve.log_area
+#print axioms Frankl.PairCurve.mixed_logs
+#print axioms Frankl.PairCurve.mixed_sign
+#print axioms Frankl.PairCurve.input_four
+#print axioms Frankl.PairCurve.output_four
+#print axioms Frankl.PairCurve.shape
+#print axioms Frankl.PairCurve.curve_sign
+#print axioms Frankl.PairCurve.slope_increasing
+#print axioms Frankl.PairCurve.slope_decreasing
+#print axioms Frankl.PairCurve.tangent
+#print axioms Frankl.PairCurve.slope_zero
+#print axioms Frankl.PairCurve.decreasing
+#print axioms Frankl.PairCurve.transfer
+#check Frankl.Tilt.positive
+#check Frankl.Tilt.nonneg
+#check Frankl.Tilt.slope_nonneg
+#check Frankl.Tilt.differentiate
+#check Frankl.Tilt.tangent
+#check Frankl.Tilt.inverse_tangent
+#check Frankl.Tilt.right_min
+#check Frankl.Tilt.optimal_exists
+#check Frankl.Tilt.deficit_nn
+#check Frankl.Tilt.minimum_omission
+#check Frankl.Tilt.equal_on_support
+#check Frankl.Tilt.support_maximal
+#check Frankl.Tilt.normalizer_lower
+#check Frankl.Tilt.normalizer_upper
+#check Frankl.Tilt.mass_window
+#check Frankl.Tilt.marked_block
+#check Frankl.Dozen.product_sum
+#check Frankl.Dozen.powers
+#check Frankl.Dozen.cross_powers
+#check Frankl.Dozen.power_trial
+#check Frankl.Dozen.price_moment
+#check Frankl.Dozen.price_diameter
+#check Frankl.Dozen.price_transfer
+#check Frankl.Dozen.marker
+#check Frankl.Dozen.marker_sum
+#check Frankl.Dozen.necessary
+#check Frankl.Dozen.interpolation
+#check Frankl.Dozen.integer_count
+#check Frankl.PairSign.expansion
+#check Frankl.PairSign.sign
+#check Frankl.PairSign.sign_interval
+#check Frankl.PairSign.odds
+#check Frankl.PairCurve.pt
+#check Frankl.PairCurve.cells
+#check Frankl.PairCurve.out_minus
+#check Frankl.PairCurve.out_other
+#check Frankl.PairCurve.independent
+#check Frankl.PairCurve.zero
+#check Frankl.PairCurve.log_ratio
+#check Frankl.PairCurve.ratio_in
+#check Frankl.PairCurve.ratio_out
+#check Frankl.PairCurve.ratio_order
+#check Frankl.PairCurve.log_order
+#check Frankl.PairCurve.info_cont
+#check Frankl.PairCurve.gain_cont
+#check Frankl.PairCurve.info_deriv
+#check Frankl.PairCurve.gain_deriv
+#check Frankl.PairCurve.odds_deriv
+#check Frankl.PairCurve.mixed_deriv
+#check Frankl.PairCurve.curve_deriv
+#check Frankl.PairCurve.rising
+#check Frankl.PairCurve.log_area
+#check Frankl.PairCurve.mixed_logs
+#check Frankl.PairCurve.mixed_sign
+#check Frankl.PairCurve.input_four
+#check Frankl.PairCurve.output_four
+#check Frankl.PairCurve.shape
+#check Frankl.PairCurve.curve_sign
+#check Frankl.PairCurve.slope_increasing
+#check Frankl.PairCurve.slope_decreasing
+#check Frankl.PairCurve.tangent
+#check Frankl.PairCurve.slope_zero
+#check Frankl.PairCurve.decreasing
+#check Frankl.PairCurve.transfer

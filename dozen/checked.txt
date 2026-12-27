@@ -1,0 +1,22 @@
+f090781bc452b26f4b2ef29902577afab6b7334f0813f40614de9f35e03a4243  witnesses.txt
+PASS small sizes, golden ratio and log cutoffs
+PASS 91 positive Bernstein coefficients, least 24008477976163468557/30517578125000000000000
+PASS 83 frequency intervals in bands [5, 7, 9, 10, 10, 9, 14, 11, 8]
+PASS 65 tangent prices, 18 direct prices
+PASS 12233 closed row intervals
+Outer gap > 55358 e-9
+Row slack > 5725539 e-15
+PASS 83 witnesses, 65 tangents, 25645 row intervals
+PASS 4744 outer tests with margin >= 5535990931 e-14
+PASS old upper bound fails by more than 198 e-9 at y = 17509/32768
+Rejected 1 1 frequency gap
+Rejected 1 5 score signs
+Rejected 1 7 crude diameter price
+Rejected 2 3 tangent domain
+Rejected 2 3 pair tangent
+Rejected 1 10 row multipliers
+Rejected 1 4 outer gap
+Rejected 1 13 row test
+Rejected 2 20 test power
+Rejected 83 13 row test
+PASS ten rejections in Python and C++

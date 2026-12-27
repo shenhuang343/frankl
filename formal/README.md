@@ -53,12 +53,16 @@ The [recorded output](check.txt) gives the theorem types, axiom reports and kern
 | [Distances](Frankl/Distances.lean) | The three-distance bound by pair removal, its verification for binary columns, and the resulting second moment of the union of two independent rows |
 | [Majorant](Frankl/Majorant.lean) | The full exponential comparison with the cubic polynomial, including the negative interval and the constant continuation past the vertex in [the finite-size proof](../hidden/calculation.md) |
 | [Support](Frankl/Support.lean) | The two bounds on the number of columns of a separated union-closed family with minimal maximum frequency below one half |
+| [Tilt](Frankl/Tilt.lean) | Minimizers for four tilts, first variations, maximality of the support, normalizer bounds and the marked block in [the finite column estimate](../dozen/README.md) |
+| [Dozen](Frankl/Dozen.lean) | Arbitrary powers of missing mass, the diameter and fractional marking reductions, algebra of the entropy test and the frequency interpolation error |
+| [PairSign](Frankl/PairSign.lean) | Odds ratio comparison and the cleared polynomial for the mixed derivative over the entire specified domain |
+| [PairCurve](Frankl/PairCurve.lean) | The two-bit mutual information gain, derivatives and signs, convexity, monotonicity and the [transfer from a single certified tangent](../dozen/pair.md), including the singular endpoint |
 
 The translation from a grouped sum to the variation of a function, the greedy order, the closing induction and the certificate computations are outside this formalization. The entropy arguments about conditioning on prefixes, the analytic lower estimates of Dumitru and Shao–Zhou, and the conversion of all numerical witnesses into theorems remain outside the formalization. The hidden-label resampling argument, the limiting order law, covariance arguments, analytic variance lemma and scalar enclosure code are also outside Lean. There is no end-to-end Lean theorem about Frankl’s conjecture here.
 
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 240 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. All 240 axiom reports list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `6ad9d35ab920e32e5045681a0112331c22fcac0e5d5157a8d56afc3d5abd5dfa`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 304 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. All 304 axiom reports list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `8a12558085f4649ee8203cd533134e8d1a865ef2179f36e873f2605a473af534`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 

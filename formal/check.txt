@@ -960,12 +960,233 @@ Frankl.Hidden.moment_cancellation {c k e H b : ℝ} (hb : 0 < b) (hH : 0 < H) (h
 Frankl.Hidden.posterior_variance {p v s d u : ℝ} (hp : p < 1) (hv : v = 1 - p) (mean : d = p * v - s)
   (upper : 2 * (u - (1 - 2 * p) * d) ≤ p * (3 * p - 1)) :
   (2 * v * s + u) / v ^ 2 ≤ p * ((4 * p ^ 2 - 3 * p + 1) / (2 * v ^ 2)) + s / v ^ 2
+'Frankl.Tilt.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Tilt.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Tilt.slope_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Tilt.differentiate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Tilt.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Tilt.inverse_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Tilt.right_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Tilt.optimal_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Tilt.deficit_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Tilt.minimum_omission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Tilt.equal_on_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Tilt.support_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Tilt.normalizer_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Tilt.normalizer_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Tilt.mass_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Tilt.marked_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Dozen.product_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Dozen.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Dozen.cross_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Dozen.power_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Dozen.price_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Dozen.price_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Dozen.price_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Dozen.marker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Dozen.marker_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Dozen.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Dozen.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Dozen.integer_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairSign.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairSign.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairSign.sign_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairSign.odds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.out_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.out_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.log_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.ratio_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.ratio_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.ratio_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.log_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.info_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.gain_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.info_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.gain_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.odds_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.mixed_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.curve_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.rising' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.log_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.mixed_logs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.mixed_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.input_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.output_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.curve_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.slope_increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.slope_decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.slope_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCurve.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Tilt.positive (k : Frankl.Tilt.Kind) {x : ℝ} (hx : 0 < x) : 0 < Frankl.Tilt.F k x
+Frankl.Tilt.nonneg (k : Frankl.Tilt.Kind) {x : ℝ} (hx : 0 ≤ x) : 0 ≤ Frankl.Tilt.F k x
+Frankl.Tilt.slope_nonneg (k : Frankl.Tilt.Kind) {x : ℝ} (hx : 0 ≤ x) : 0 ≤ Frankl.Tilt.slope k x
+Frankl.Tilt.differentiate (k : Frankl.Tilt.Kind) (x : ℝ) : HasDerivAt (Frankl.Tilt.primitive k) (Frankl.Tilt.F k x) x
+Frankl.Tilt.tangent (k : Frankl.Tilt.Kind) {y z : ℝ} (hy : 0 ≤ y) (hz : 0 ≤ z) :
+  Frankl.Tilt.F k z + Frankl.Tilt.slope k z * (y - z) ≤ Frankl.Tilt.F k y
+Frankl.Tilt.inverse_tangent (k : Frankl.Tilt.Kind) {y z : ℝ} (hy : 0 ≤ y) (hz : 0 ≤ z) :
+  Frankl.Tilt.F k y * Frankl.Tilt.F k z - Frankl.Tilt.F k y * Frankl.Tilt.slope k z * (y - z) ≤ Frankl.Tilt.F k z ^ 2
+Frankl.Tilt.right_min {f : ℝ → ℝ} {x : ℝ} (h : HasDerivAt f x 0) (m : ∀ (t : ℝ), 0 < t → t ≤ 1 → f 0 ≤ f t) : 0 ≤ x
+Frankl.Tilt.optimal_exists.{u_1} {ι : Type u_1} [DecidableEq ι] [Fintype ι] (k : Frankl.Tilt.Kind) [Nonempty ι]
+  (A : Finset (Finset ι)) : ∃ w, Frankl.Tilt.Optimal k A w
+Frankl.Tilt.deficit_nn.{u_1} {ι : Type u_1} [DecidableEq ι] [Fintype ι] {A : Finset (Finset ι)} {w : ι → ℝ}
+  {k : Frankl.Tilt.Kind} (h : Frankl.Tilt.Optimal k A w) (X : Finset ι) : 0 ≤ Frankl.Intrinsic.deficit w X
+Frankl.Tilt.minimum_omission.{u_1} {ι : Type u_1} [DecidableEq ι] [Fintype ι] {A : Finset (Finset ι)} {w : ι → ℝ}
+  {k : Frankl.Tilt.Kind} (h : Frankl.Tilt.Optimal k A w) (i : ι) :
+  ∑ X ∈ A, Frankl.Tilt.F k (Frankl.Intrinsic.deficit w X) * Frankl.Intrinsic.deficit w X ≤
+    ∑ X ∈ A, Frankl.Tilt.F k (Frankl.Intrinsic.deficit w X) * Frankl.Intrinsic.miss X i
+Frankl.Tilt.equal_on_support.{u_1} {ι : Type u_1} [DecidableEq ι] [Fintype ι] {A : Finset (Finset ι)} {w : ι → ℝ}
+  {i : ι} {k : Frankl.Tilt.Kind} (h : Frankl.Tilt.Optimal k A w) (hi : 0 < w i) :
+  ∑ X ∈ A, Frankl.Tilt.F k (Frankl.Intrinsic.deficit w X) * Frankl.Intrinsic.deficit w X =
+    ∑ X ∈ A, Frankl.Tilt.F k (Frankl.Intrinsic.deficit w X) * Frankl.Intrinsic.miss X i
+Frankl.Tilt.support_maximal.{u_1} {ι : Type u_1} [DecidableEq ι] [Fintype ι] {A : Finset (Finset ι)} {w : ι → ℝ} {i : ι}
+  {k : Frankl.Tilt.Kind} (h : Frankl.Tilt.Optimal k A w) (sep : Frankl.Finite.Separated A) (hi : 0 < w i) :
+  Frankl.Finite.maximal A i
+Frankl.Tilt.normalizer_lower.{u_2} {Ω : Type u_2} (k : Frankl.Tilt.Kind) (s : Finset Ω) (y : Ω → ℝ)
+  (hn : ∀ a ∈ s, 0 ≤ y a) (h : ↑s.card / 2 ≤ ∑ a ∈ s, y a) :
+  ↑s.card * Frankl.Tilt.F k (1 / 2) ≤ ∑ a ∈ s, Frankl.Tilt.F k (y a)
+Frankl.Tilt.normalizer_upper.{u_2} {Ω : Type u_2} (k : Frankl.Tilt.Kind) (s : Finset Ω) (y : Ω → ℝ)
+  (hn : ∀ a ∈ s, 0 ≤ y a) {v : ℝ} (hv : 0 < v)
+  (h : ∑ a ∈ s, Frankl.Tilt.F k (y a) * y a = (∑ a ∈ s, Frankl.Tilt.F k (y a)) * v) :
+  ∑ a ∈ s, Frankl.Tilt.F k (y a) ≤ ↑s.card * Frankl.Tilt.F k v
+Frankl.Tilt.mass_window.{u_2} {Ω : Type u_2} (k : Frankl.Tilt.Kind) (s : Finset Ω) (y : Ω → ℝ) (hn : ∀ a ∈ s, 0 ≤ y a)
+  {v : ℝ} (hv : 0 < v) (ne : s.Nonempty) (h : ↑s.card / 2 ≤ ∑ a ∈ s, y a)
+  (hs : ∑ a ∈ s, Frankl.Tilt.F k (y a) * y a = (∑ a ∈ s, Frankl.Tilt.F k (y a)) * v) :
+  1 / Frankl.Tilt.F k v ≤ ↑s.card / ∑ a ∈ s, Frankl.Tilt.F k (y a) ∧
+    ↑s.card / ∑ a ∈ s, Frankl.Tilt.F k (y a) ≤ 1 / Frankl.Tilt.F k (1 / 2)
+Frankl.Tilt.marked_block.{u_1} {ι : Type u_1} [DecidableEq ι] [Fintype ι] {A : Finset (Finset ι)} {w : ι → ℝ}
+  {k : Frankl.Tilt.Kind} (h : Frankl.Tilt.Optimal k A w) (sep : Frankl.Finite.Separated A) (ne : A.Nonempty)
+  {M : Finset ι} (hm : ∀ (i : ι), i ∈ M ↔ Frankl.Finite.maximal A i) :
+  ∃ T ⊆ A,
+    T.card = {x ∈ A | M ⊆ x}.card + M.card ∧ Fintype.card ι + 1 ≤ T.card ∧ ∑ X ∈ T, Frankl.Intrinsic.deficit w X = 1
+Frankl.Dozen.product_sum.{u_1} {ι : Type u_1} [Fintype ι] (n : ℕ) (f : ι → ℝ) : (∑ i, f i) ^ n = ∑ s, ∏ i, f (s i)
+Frankl.Dozen.powers.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype ι] [Fintype Ω] (n : ℕ) (w : ι → ℝ) (Y : Ω → ι → ℝ)
+  (μ : Ω → ℝ) :
+  ∑ a, μ a * (∑ i, w i * Y a i) ^ n = ∑ s, Frankl.Dozen.indexMass n w s * ∑ a, μ a * Frankl.Dozen.avoid n Y a s
+Frankl.Dozen.cross_powers.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype ι] [Fintype Ω] (n : ℕ) (w : ι → ℝ)
+  (Y : Ω → ι → ℝ) (μ : Ω → ℝ) :
+  ∑ z, μ z.1 * μ z.2 * (∑ i, w i * (Y z.1 i * Y z.2 i)) ^ n =
+    ∑ s, Frankl.Dozen.indexMass n w s * (∑ a, μ a * Frankl.Dozen.avoid n Y a s) ^ 2
+Frankl.Dozen.power_trial.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype ι] [Fintype Ω] (n : ℕ) (w : ι → ℝ)
+  (Y : Ω → ι → ℝ) (μ : Ω → ℝ) (hw : ∀ (i : ι), 0 ≤ w i) (ht : ∑ i, w i = 1) (t : ℝ) :
+  2 * t * ∑ a, μ a * (∑ i, w i * Y a i) ^ n - t ^ 2 ≤ ∑ z, μ z.1 * μ z.2 * (∑ i, w i * (Y z.1 i * Y z.2 i)) ^ n
+Frankl.Dozen.price_moment {G μ V D d2 k u : ℝ} (hk : 0 ≤ k) (hG : 0 ≤ G) (hm : 0 ≤ μ) (hv : μ ≤ V) (h2 : d2 ≤ D * μ)
+  (hb : (k * D - u) * V ≤ G) : k * d2 - G ≤ u * μ
+Frankl.Dozen.price_diameter {p P D u k G : ℝ} (hp : 0 ≤ p) (h : p ≤ P) (hq : P ≤ 1 / 2) (hk : 0 ≤ k) (hG : 0 ≤ G)
+  (hcheap : k * (P * (1 - P)) ≤ u) (hbound : P * (1 - P) ≤ D → (k * D - u) * (P * (1 - P)) ≤ G) :
+  (k * D - u) * (p * (1 - p)) ≤ G
+Frankl.Dozen.price_transfer {p w G k u d₂ : ℝ} (hw : p ^ 2 ≤ w) (hw' : w ≤ p) (hk : 0 ≤ k) (hG : 0 ≤ G) {D : ℝ}
+  (h2 : d₂ ≤ D * (p - w)) (hb : (k * D - u) * (p * (1 - p)) ≤ G) :
+  k * (p ^ 2 + 2 * (1 - p) * w + d₂) - G ≤ k * p ^ 2 + u * p + (2 * (1 - p) * k - u) * w
+Frankl.Dozen.marker {s r J C y T E : ℝ} (hr : 0 ≤ r) (hr' : r ≤ 1) (row : J ≤ C * (s - 1 / 2) + y)
+  (marked : J ≤ C * (s - 1 / 2) + y + E * (1 - s) - T) : J ≤ C * (s - 1 / 2) + y + E * (r * (1 - s)) - T * r
+Frankl.Dozen.marker_sum.{u_2} {Ω : Type u_2} [Fintype Ω] (ν S R J : Ω → ℝ) {Q C E T Z ε θ : ℝ} (hn : ∀ (i : Ω), 0 ≤ ν i)
+  (q : ∑ i, ν i = Q) (hc : 0 ≤ C) (he : 0 ≤ E) (ht : 0 ≤ T) (freq : ∑ i, ν i * S i ≤ Q * ((1 - ε) / 2))
+  (mark : Q * θ ≤ ∑ i, ν i * R i) (miss : ∑ i, ν i * (R i * (1 - S i)) ≤ Q * ε)
+  (h : ∀ (i : Ω), J i ≤ C * (S i - 1 / 2) + Z + E * (R i * (1 - S i)) - T * R i) :
+  ∑ i, ν i * J i ≤ Q * (Z - T * θ + (E - C / 2) * ε)
+Frankl.Dozen.necessary {H N G V Y Pin Pout T D J L δ c a k u p w d A B Q Z C E M ε θ : ℝ} (hid : H = N - D)
+  (hsize : N = L - δ) (gibbs : G + Z * H + V ≤ N + Y - 1)
+  (output : V = c + a * p * (2 - p) - k * (p ^ 2 + 2 * (1 - p) * w + d) + Pout) (powers : Pin - T ≤ Pout)
+  (price : k * (p ^ 2 + 2 * (1 - p) * w + d) - G ≤ k * p ^ 2 + u * p + (2 * (1 - p) * k - u) * w)
+  (account : J = Y + Z * D + (2 * (1 - p) * k - u) * w - Pin - A - B * p) (rows : J ≤ Q * (C - M * θ + E * ε)) :
+  1 + c + a * p * (2 - p) - k * p ^ 2 - u * p - T ≤ (1 - Z) * (L - δ) + A + B * p + Q * (C - M * θ + E * ε)
+Frankl.Dozen.interpolation {t p q r h A B u v z : ℝ} (ht : 0 ≤ t) (hu : t ≤ 1) (hh : 0 ≤ h)
+  (hx : -(q - p) * (r * (q - p) + (B - A)) ≤ 4 * h) (hp : h < u - r * p ^ 2 - A * p) (hq : h < v - r * q ^ 2 - B * q)
+  (defz : z = (1 - t) * p + t * q) : 0 < (1 - t) * u + t * v - r * z ^ 2 - ((1 - t) * A + t * B) * z
+Frankl.Dozen.integer_count {N m D d : ℝ} (hn : 0 < N) (hm : 0 < m) (h : D = d + 1)
+  (h₁ : D / m < 1 / N + (1 - 1 / N) * (1 / m)) : 1 + N * d < m
+Frankl.PairSign.expansion (p t : ℝ) :
+  400 ^ 8 * Frankl.PairSign.mixed p (p * (1 - p) + t * p ^ 2) =
+    p ^ 4 * Frankl.PairSign.polynomial (50 * p - 15) (23 - 50 * p) t (1 - t)
+Frankl.PairSign.sign {p t : ℝ} (hp : 3 / 10 ≤ p) (hq : p ≤ 46 / 100) (ht : 0 ≤ t) (hu : t ≤ 1) :
+  0 ≤ Frankl.PairSign.mixed p (p * (1 - p) + t * p ^ 2)
+Frankl.PairSign.sign_interval {p d : ℝ} (hp : 3 / 10 ≤ p) (hq : p ≤ 46 / 100) (hd : p * (1 - p) ≤ d) (he : d ≤ p) :
+  0 ≤ Frankl.PairSign.mixed p d
+Frankl.PairSign.odds {p d : ℝ} (hq : p ≤ 1 / 2) (hd : p * (1 - p) ≤ d) (he : d ≤ p) :
+  (2 * (1 - p) - d) ^ 2 * (p - d) ≤ (1 - p - d) * (1 - 2 * (1 - p) ^ 2 + (1 - p - d) ^ 2)
+Frankl.PairCurve.pt {p d : ℝ} (h : Frankl.PairCurve.Interior p d) : 0 < p ∧ p < 1 / 2 ∧ 0 < 1 - p
+Frankl.PairCurve.cells {p d : ℝ} (h : Frankl.PairCurve.Interior p d) :
+  0 < d ∧
+    0 < p - d ∧
+      0 < 1 - p - d ∧
+        0 < Frankl.PairCurve.out p d ∧
+          0 < (1 - p) ^ 2 - Frankl.PairCurve.out p d ∧ 0 < 1 - (1 - p) ^ 2 - Frankl.PairCurve.out p d
+Frankl.PairCurve.out_minus (p d : ℝ) : (1 - p) ^ 2 - Frankl.PairCurve.out p d = (1 - p - d) ^ 2
+Frankl.PairCurve.out_other (p d : ℝ) :
+  1 - (1 - p) ^ 2 - Frankl.PairCurve.out p d = 1 - 2 * (1 - p) ^ 2 + (1 - p - d) ^ 2
+Frankl.PairCurve.independent {p : ℝ} (hp : 0 < p) (hu : p < 1) : Frankl.PairCurve.info p (p * (1 - p)) = 0
+Frankl.PairCurve.zero {p : ℝ} (hp : 0 < p) (hu : p < 1) : Frankl.PairCurve.gain p (p * (1 - p)) = 0
+Frankl.PairCurve.log_ratio {p d : ℝ} (hd : 0 < d) (hp : 0 < p - d) (hq : 0 < 1 - p - d) :
+  Frankl.PairCurve.oddsLog p d = Real.log (d ^ 2 / ((p - d) * (1 - p - d)))
+Frankl.PairCurve.ratio_in {p d : ℝ} (h : Frankl.PairCurve.Interior p d) : 1 ≤ d ^ 2 / ((p - d) * (1 - p - d))
+Frankl.PairCurve.ratio_out {p d : ℝ} (h : Frankl.PairCurve.Interior p d) :
+  1 ≤
+    Frankl.PairCurve.out p d ^ 2 /
+      (((1 - p) ^ 2 - Frankl.PairCurve.out p d) * (1 - (1 - p) ^ 2 - Frankl.PairCurve.out p d))
+Frankl.PairCurve.ratio_order {p d : ℝ} (h : Frankl.PairCurve.Interior p d) :
+  Frankl.PairCurve.out p d ^ 2 /
+      (((1 - p) ^ 2 - Frankl.PairCurve.out p d) * (1 - (1 - p) ^ 2 - Frankl.PairCurve.out p d)) ≤
+    d ^ 2 / ((p - d) * (1 - p - d))
+Frankl.PairCurve.log_order {p d : ℝ} (h : Frankl.PairCurve.Interior p d) :
+  0 ≤ Frankl.PairCurve.oddsLog ((1 - p) ^ 2) (Frankl.PairCurve.out p d) ∧
+    Frankl.PairCurve.oddsLog ((1 - p) ^ 2) (Frankl.PairCurve.out p d) ≤ Frankl.PairCurve.oddsLog p d
+Frankl.PairCurve.info_cont (p : ℝ) : Continuous (Frankl.PairCurve.info p)
+Frankl.PairCurve.gain_cont (p : ℝ) : Continuous (Frankl.PairCurve.gain p)
+Frankl.PairCurve.info_deriv {p d : ℝ} (hd : 0 < d) (hp : 0 < p - d) (hv : 0 < 1 - p - d) :
+  HasDerivAt (Frankl.PairCurve.info p) (Frankl.PairCurve.oddsLog p d) d
+Frankl.PairCurve.gain_deriv {p d : ℝ} (h : Frankl.PairCurve.Interior p d) :
+  HasDerivAt (Frankl.PairCurve.gain p) (Frankl.PairCurve.slope p d) d
+Frankl.PairCurve.odds_deriv {f g : ℝ → ℝ} {x a b : ℝ} (h₁ : HasDerivAt f a x) (h₂ : HasDerivAt g b x) (hd : 0 < g x)
+  (hp : 0 < f x - g x) (hv : 0 < 1 - f x - g x) :
+  HasDerivAt (fun y => Frankl.PairCurve.oddsLog (f y) (g y))
+    (2 * (b / g x) - (a - b) / (f x - g x) - (-a - b) / (1 - f x - g x)) x
+Frankl.PairCurve.mixed_deriv {p d : ℝ} (h : Frankl.PairCurve.Interior p d) :
+  HasDerivAt (fun x => Frankl.PairCurve.slope x d) (Frankl.PairCurve.mixed p d) p
+Frankl.PairCurve.curve_deriv {p d : ℝ} (h : Frankl.PairCurve.Interior p d) :
+  HasDerivAt (Frankl.PairCurve.slope p) (Frankl.PairCurve.curve p d) d
+Frankl.PairCurve.rising {f g : ℝ → ℝ} {a b : ℝ} (h : a ≤ b) (hc : ContinuousOn f (Set.Icc a b))
+  (hd : ∀ x ∈ Set.Ioo a b, HasDerivAt f (g x) x) (hn : ∀ x ∈ Set.Ioo a b, 0 ≤ g x) : f a ≤ f b
+Frankl.PairCurve.log_area {x : ℝ} (hx : 1 ≤ x) : 2 * Real.log x ≤ x - 1 / x
+Frankl.PairCurve.mixed_logs {p d : ℝ} (h : Frankl.PairCurve.Interior p d) :
+  2 * Frankl.PairCurve.oddsLog ((1 - p) ^ 2) (Frankl.PairCurve.out p d) -
+      Frankl.PairCurve.α * Frankl.PairCurve.oddsLog p d ≤
+    191 / 1000 * ((d - p * (1 - p)) * (d ^ 2 + (p - d) * (1 - p - d)) / (d ^ 2 * ((p - d) * (1 - p - d))))
+Frankl.PairCurve.mixed_sign {p d : ℝ} (h : Frankl.PairCurve.Interior p d) : Frankl.PairCurve.mixed p d ≤ 0
+Frankl.PairCurve.input_four {p d : ℝ} (h : Frankl.PairCurve.Interior p d) : 16 ≤ 2 / d + 1 / (1 - p - d) + 1 / (p - d)
+Frankl.PairCurve.output_four {v z : ℝ} (hv : 0 < v) (hu : v ≤ 7 / 10) (hz : 0 < z) (hf : z ≤ v ^ 2) :
+  4 + 8 * z ^ 2 / (v ^ 2 - z ^ 2) + 4 * z ^ 2 / (1 - 2 * v ^ 2 + z ^ 2) ≤ 4 / (1 - v ^ 2) ^ 2
+Frankl.PairCurve.shape {v : ℝ} (hl : 54 / 100 ≤ v) (hh : v ≤ 7 / 10) : 4 / (1 - v ^ 2) ^ 2 ≤ Frankl.PairCurve.α * v * 16
+Frankl.PairCurve.curve_sign {p d : ℝ} (h : Frankl.PairCurve.Interior p d) : 0 ≤ Frankl.PairCurve.curve p d
+Frankl.PairCurve.slope_increasing {p d e : ℝ} (h : Frankl.PairCurve.Interior p d) (he : e < p) (ord : d ≤ e) :
+  Frankl.PairCurve.slope p d ≤ Frankl.PairCurve.slope p e
+Frankl.PairCurve.slope_decreasing {p d q : ℝ} (lo : 3 / 10 ≤ p) (hi : q ≤ 46 / 100) (ord : p ≤ q) (hl : q * (1 - q) ≤ d)
+  (hr : d < p) : Frankl.PairCurve.slope q d ≤ Frankl.PairCurve.slope p d
+Frankl.PairCurve.tangent {p d : ℝ} (h : Frankl.PairCurve.Interior p d) {x : ℝ} (h₀ : p * (1 - p) ≤ x) (h₁ : x ≤ p) :
+  Frankl.PairCurve.gain p d + Frankl.PairCurve.slope p d * (x - d) ≤ Frankl.PairCurve.gain p x
+Frankl.PairCurve.slope_zero {p : ℝ} (hp : 0 < p) (hu : p < 1) : Frankl.PairCurve.slope p (p * (1 - p)) = 0
+Frankl.PairCurve.decreasing {p d q : ℝ} (lo : 3 / 10 ≤ p) (hi : q ≤ 46 / 100) (ord : p ≤ q) (hl : q * (1 - q) ≤ d)
+  (hr : d ≤ p) : Frankl.PairCurve.gain q d ≤ Frankl.PairCurve.gain p d
+Frankl.PairCurve.transfer {p q t D k u G : ℝ} (hp : 3 / 10 ≤ p) (hle : p ≤ q) (hc : Frankl.PairCurve.Interior q t)
+  (hk : 0 ≤ k) (hu : k * (q * (1 - q)) ≤ u)
+  (left :
+    (k * (q * (1 - q)) - u) * (q * (1 - q)) ≤
+      Frankl.PairCurve.gain q t + Frankl.PairCurve.slope q t * (q * (1 - q) - t))
+  (right : (k * q - u) * (q * (1 - q)) ≤ Frankl.PairCurve.gain q t + Frankl.PairCurve.slope q t * (q - t)) (hd : D ≤ p)
+  (hn : 0 ≤ G) (hprice : Frankl.PairCurve.gain p D ≤ G) : (k * D - u) * (p * (1 - p)) ≤ G
 replaying Frankl
 replaying Frankl.First
 replaying Frankl.Slice
 replaying Frankl.Loss
 replaying Frankl.Hidden
 replaying Frankl.Cone
+replaying Frankl.Dozen
 replaying Frankl.Tent
 replaying Frankl.Finite
 replaying Frankl.SectionCaps
@@ -983,6 +1204,7 @@ replaying Frankl.Arrows
 replaying Frankl.Multiple
 replaying Frankl.Profile
 replaying Frankl.Reserve
+replaying Frankl.PairCurve
 replaying Frankl.Credit
 replaying Frankl.Grouping
 replaying Frankl.Shortfall
@@ -990,9 +1212,11 @@ replaying Frankl.Information
 replaying Frankl.Fibre
 replaying Frankl.Support
 replaying Frankl.Collision
+replaying Frankl.Tilt
 replaying Frankl.Pairing
 replaying Frankl.Distances
 replaying Frankl.Allocation
+replaying Frankl.PairSign
 replaying Frankl.ExitRule
 replaying Frankl.Geometry
 replaying Frankl.Flexible
