@@ -1,0 +1,15 @@
+Dumitru v2 data files 407 digest 55b1591e269064c0e63cb673a94f0169607c2a97a4d171d7197d65ea3c7431f9
+Inherited ten-atom inputs 420490010 unordered pairs, digest 2432e3ddc10ef112d659fc137d542c382a36bd48bf531df576ea5e4f66288e6e
+Additional libraries 32 minimum 1 - a_minus*a_plus 18194486/10^14
+Auxiliary unmarked strips 15 corners 106704
+M 79 strips, minimum adjusted ppm 344.357880762 at M-b01d-0
+R1 31 strips, minimum adjusted ppm 344.895753094 at R1-p02-5
+R2 30 strips, minimum adjusted ppm 470.684278729 at R2-p02-3
+R3 30 strips, minimum adjusted ppm 471.594203761 at R3-p01-2
+R4 35 strips, minimum adjusted ppm 355.283736304 at R4-p02-3
+R5 27 strips, minimum adjusted ppm 359.182569206 at R5-p01-3
+R6 31 strips, minimum adjusted ppm 358.113329793 at R6-p04-9
+R7 27 strips, minimum adjusted ppm 443.139144166 at R7-p01-3
+Core strips 290 price bands 3349 corners 20937012
+Crossing two-point laws 3451736 separate planes 950361
+PASS, using the separately checked ten-atom comparisons.

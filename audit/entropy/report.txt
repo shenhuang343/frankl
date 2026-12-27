@@ -1,0 +1,6 @@
+Dumitru v2 data files 407 digest 55b1591e269064c0e63cb673a94f0169607c2a97a4d171d7197d65ea3c7431f9
+Report bands 476 boxes 2484 scalar intervals 60621
+Unmarked probability above reserve 0.0000000000365900
+Min compensation slack 0.0000000000569585
+Min price slack 0.0000152762088064
+PASS, report on

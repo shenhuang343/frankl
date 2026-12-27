@@ -1,0 +1,5 @@
+Dumitru v2 data files 407 digest 55b1591e269064c0e63cb673a94f0169607c2a97a4d171d7197d65ea3c7431f9
+PASS, sectors, coverage, high mean, very small moment and mean scaling
+Sectors 9 bands 985 intervals 153019
+Minimum band-end slack 0.0000000000000001246774269
+PASS, moment estimates

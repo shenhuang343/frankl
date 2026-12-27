@@ -1,0 +1,5 @@
+PASS, direction and product constants
+angle .21 .63 closed intervals 132
+angle .23 .62 closed intervals 114
+split Gibbs cells 441
+PASS, both entropy kernels

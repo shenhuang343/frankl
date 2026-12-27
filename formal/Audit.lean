@@ -28,3 +28,39 @@ import Frankl
 #check Frankl.IsIdeal.misses_coordinate
 #check Frankl.cut_bound
 #check Frankl.arrows_pay
+
+#print axioms Frankl.Information.log_sum
+#print axioms Frankl.Information.gibbs
+#print axioms Frankl.Information.variational
+#print axioms Frankl.Information.discard_record
+#print axioms Frankl.Information.returned_marginal
+#print axioms Frankl.Information.returned_symm
+#print axioms Frankl.Information.mark_bound
+#print axioms Frankl.Information.mutual_le_log_overlap
+#print axioms Frankl.Information.mutual_eq_entropy
+#print axioms Frankl.Information.entropy_bound
+#print axioms Frankl.Finite.four_unions
+#print axioms Frankl.Finite.four_unions_weighted
+#print axioms Frankl.Finite.thinning
+#print axioms Frankl.Finite.exclude_base
+#print axioms Frankl.Finite.conclusion
+#print axioms Frankl.Finite.Separated.designated
+#print axioms Frankl.Finite.Separated.avoid_count
+#print axioms Frankl.Finite.Separated.support_bound
+#print axioms Frankl.Finite.Separated.singleton_half
+#print axioms Frankl.Finite.Separated.support_space
+#print axioms Frankl.Finite.minimal_count
+
+#print Frankl.Information.term
+#print Frankl.Information.signal
+#print Frankl.Information.joint
+#print Frankl.Information.returned
+#print Frankl.Information.overlap
+#print Frankl.Finite.col
+#print Frankl.Finite.avoid
+#check Frankl.Information.variational
+#check Frankl.Information.mark_bound
+#check Frankl.Information.entropy_bound
+#check Frankl.Finite.four_unions_weighted
+#check Frankl.Finite.conclusion
+#check Frankl.Finite.minimal_count

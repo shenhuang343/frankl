@@ -44,11 +44,88 @@ Frankl.arrows_pay.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily 
   (h : Frankl.Closed A) (hz : Z ∈ A) (hi : i ∈ Z) (r : ℝ) :
   ∑ X ∈ Frankl.arrows A Z i, 2 * ↑(Frankl.extra i X Z).card * Frankl.sizeRatio A Z X * Frankl.tau r ≤
     ∑ X ∈ Frankl.arrows A Z i, Frankl.drop (Frankl.sizeRatio A Z X) r
+'Frankl.Information.log_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Information.gibbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Information.variational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Information.discard_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Information.returned_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Information.returned_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Information.mark_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Information.mutual_le_log_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Information.mutual_eq_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Information.entropy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Finite.four_unions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Finite.four_unions_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Finite.thinning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Finite.exclude_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Finite.conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Finite.Separated.designated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Finite.Separated.avoid_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Finite.Separated.support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Finite.Separated.singleton_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Finite.Separated.support_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Finite.minimal_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Frankl.Information.term : ℝ → ℝ → ℝ :=
+fun x y => x * (Real.log x - Real.log y)
+def Frankl.Information.signal.{u_1, u_2} : {I : Type u_1} →
+  {J : Type u_2} → [Fintype I] → (I → ℝ) → (I → J → ℝ) → J → ℝ :=
+fun {I} {J} [Fintype I] p W z => ∑ a, p a * W a z
+def Frankl.Information.joint.{u_1, u_2} : {I : Type u_1} →
+  {J : Type u_2} → [Fintype I] → (I → ℝ) → (I → J → ℝ) → I × I → J → ℝ :=
+fun {I} {J} [Fintype I] p W u z => p u.1 * W u.1 z * (p u.2 * W u.2 z) / Frankl.Information.signal p W z
+def Frankl.Information.returned.{u_1, u_2} : {I : Type u_1} →
+  {J : Type u_2} → [Fintype I] → [Fintype J] → (I → ℝ) → (I → J → ℝ) → I × I → ℝ :=
+fun {I} {J} [Fintype I] [Fintype J] p W u => ∑ z, Frankl.Information.joint p W u z
+def Frankl.Information.overlap.{u_1, u_2} : {I : Type u_1} →
+  {J : Type u_2} → [Fintype J] → (I → J → ℝ) → (J → ℝ) → I × I → ℝ :=
+fun {I} {J} [Fintype J] W μ u => ∑ z, W u.1 z * W u.2 z / μ z
+def Frankl.Finite.col.{u_1} : {α : Type u_1} → [DecidableEq α] → Finset (Finset α) → α → Finset (Finset α) :=
+fun {α} [DecidableEq α] A i => {x ∈ A | i ∈ x}
+def Frankl.Finite.avoid.{u_1} : {α : Type u_1} → [DecidableEq α] → Finset (Finset α) → α → Finset (Finset α) :=
+fun {α} [DecidableEq α] A i => {x ∈ A | i ∉ x}
+Frankl.Information.variational.{u_1} {I : Type u_1} [Fintype I] {p q : I → ℝ} (hp : ∀ (i : I), 0 ≤ p i)
+  (hq : ∀ (i : I), 0 < q i) (hp1 : ∑ i, p i = 1) (hq1 : ∑ i, q i = 1) (f : I → ℝ) :
+  ∑ i, p i * f i - ∑ i, q i * (Real.exp (f i) - 1) ≤ ∑ i, Frankl.Information.term (p i) (q i)
+Frankl.Information.mark_bound.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J] {p : I → ℝ}
+  {W : I → J → ℝ} (hp : ∀ (i : I), 0 ≤ p i) (hW : ∀ (i : I) (z : J), 0 ≤ W i z) {μ : J → ℝ} (hμ : ∀ (z : J), 0 < μ z)
+  (hov : ∀ (u : I × I), 0 < Frankl.Information.overlap W μ u) :
+  ∑ u, Frankl.Information.term (Frankl.Information.returned p W u) (p u.1 * p u.2) +
+      ∑ z, Frankl.Information.term (Frankl.Information.signal p W z) (μ z) ≤
+    ∑ u, Frankl.Information.returned p W u * Real.log (Frankl.Information.overlap W μ u)
+Frankl.Information.entropy_bound.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J] {p : I → ℝ}
+  {W : I → J → ℝ} (hp : ∀ (i : I), 0 ≤ p i) (hW : ∀ (i : I) (z : J), 0 ≤ W i z) {μ : J → ℝ} (hμ : ∀ (z : J), 0 < μ z)
+  (hov : ∀ (u : I × I), 0 < Frankl.Information.overlap W μ u) (h1 : ∀ (a : I), ∑ z, W a z = 1) :
+  2 * Frankl.Information.entropy p + ∑ z, Frankl.Information.term (Frankl.Information.signal p W z) (μ z) ≤
+    Frankl.Information.entropy (Frankl.Information.returned p W) +
+      ∑ u, Frankl.Information.returned p W u * Real.log (Frankl.Information.overlap W μ u)
+Frankl.Finite.four_unions_weighted.{u_1, u_2} {α : Type u_1} [Lattice α] {g : α → ℝ} {I : Type u_2} [Fintype I]
+  (mask : I → α) (mono : Monotone g) (sub : Frankl.Finite.submodular g) (mass : I → ℝ) (weights : I → I → I × I → ℝ)
+  (hw : ∀ (x y : I) (u : I × I), 0 ≤ weights x y u) (first : ∀ (x y : I), ∑ u, weights x y u = mass x * mass y)
+  (common : ∀ (x y : I) (u : I × I), 0 < weights x y u → mask x ⊔ mask y = mask u.1 ⊔ mask u.2) :
+  ∑ x, ∑ y, mass x * mass y * (g (mask x ⊔ mask y) / 2 + (g (mask x) + g (mask y)) / 4) ≤
+    ∑ x, ∑ y, ∑ u, weights x y u * Frankl.Finite.score g (mask x) (mask y) (mask u.1) (mask u.2)
+Frankl.Finite.conclusion {L t D E p : ℝ} (hL : 0 < L) (ht : 0 < t) (choice : t * p = Frankl.Finite.base)
+  (entropy : Frankl.Finite.rho * (t * L) ≤ Frankl.Finite.K * (1 - t) * (t * L) - t ^ 2 * (Frankl.Finite.b * D + E))
+  (certificate : 2 / 5 ≤ Frankl.Finite.b * D + E) : 701604297 / 1735355000 + 40420 / (347071 * L) ≤ p
+Frankl.Finite.minimal_count.{u_1} {α : Type u_1} [DecidableEq α] {A : Finset (Finset α)} {x : α} [Fintype α]
+  (hn : 2 ≤ A.card) (closed : ∀ X ∈ A, ∀ Y ∈ A, X ∪ Y ∈ A) (distinct : Function.Injective (Frankl.Finite.col A))
+  (active : ∀ (i : α), (Frankl.Finite.col A i).Nonempty)
+  (largest : ∀ (j : α), (Frankl.Finite.col A j).card ≤ (Frankl.Finite.col A x).card)
+  (below : 2 * (Frankl.Finite.col A x).card < A.card)
+  (minimal :
+    ∀ F ⊆ A,
+      2 ≤ F.card →
+        (∀ X ∈ F, ∀ Y ∈ F, X ∪ Y ∈ F) →
+          ∃ i, (Frankl.Finite.col A x).card * F.card ≤ A.card * (Frankl.Finite.col F i).card) :
+  Fintype.card α ≤ 1 + (Frankl.Finite.col A x).card ^ 2 / A.card ∧ A.card + Fintype.card α ≤ 2 ^ Fintype.card α
 replaying Frankl
 replaying Frankl.Loss
+replaying Frankl.Finite
 replaying Frankl.Cut
 replaying Frankl.Transfer
 replaying Frankl.Arrows
 replaying Frankl.Profile
+replaying Frankl.Information
+replaying Frankl.Support
 replaying Frankl.Geometry
 replaying Frankl.Faces

@@ -1,0 +1,4 @@
+Report off (Fraction(2979, 5000), Fraction(957, 2000), Fraction(61, 200), 100) boxes 1810 first 1769 second 41
+Report off (Fraction(2979, 5000), Fraction(4669, 10000), Fraction(266, 625), 0) boxes 3496 first 753 second 2743
+Report off (Fraction(5957, 10000), Fraction(4589, 10000), Fraction(439, 1000), Fraction(-1, 2)) boxes 2965 first 635 second 2330
+PASS, all three conditional comparisons

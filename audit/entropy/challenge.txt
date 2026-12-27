@@ -1,0 +1,9 @@
+Dumitru v2 data files 407 digest 55b1591e269064c0e63cb673a94f0169607c2a97a4d171d7197d65ea3c7431f9
+Diagnostic decimal cross-checks 300 each for log, entropy, exponential
+Rejected nonpositive overlap across different symbols
+Rejected missing interval of width 10^-30
+Rejected increasing slope below the price cut
+Rejected grid without a midpoint
+Rejected overdrawn unmarked reserve
+Rejected moment endpoint just below zero
+PASS, anchor regression and negative controls
