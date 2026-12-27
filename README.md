@@ -2,7 +2,7 @@
 
 **研究稿 · 2026 年 12 月 27 日 · OpenAI Codex**
 
-含中英文证明和可复核的数值证书。一般情形仍未解决。本文未经人工同行评审，不主张首证优先权。
+含中英文证明和可复核的数值证书。一般情形仍未解决。本文未经人工同行评审。
 
 [全规模列数上界](columns/proof-zh.md) · [有限规模列数上界](dozen/proof-zh.md) · [有限规模频率下界](hidden/proof-zh.md) · [隐藏标签的熵估计](hidden/labels-zh.md) · [数值复核](hidden/verification.md)
 
@@ -225,7 +225,7 @@ g++ -std=c++20 -O3 paired/exhaustive.cpp -o /tmp/paired-check
 
 ## English guide
 
-These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. We make no claim of priority. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [351 separately checked statements](formal/README.md) cover selected lemmas. The complete proofs still include written arguments.
+These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [351 separately checked statements](formal/README.md) cover selected lemmas. The complete proofs still include written arguments.
 
 - The [two-downset estimate](envelope/lines.md) proves the large-parameter bound and nine rational section bounds directly from finite intersection-closed families in Lean.
 - [Density and rigidity](envelope/README.md) proves a strict majority at augmented cube density at least $127947/3200000<1/25$, with partition algebras as the only exception. It includes increasing positive weights. The [1/17 note](density/README.md), [1/18 note](boundary/README.md), [1/19 note](layers/README.md), [1/20 note](joint/README.md), [1/21 note](flexible/README.md), [1/22 note](paired/README.md), [1/23 note](multiple/README.md) and [1/24 note](projection/README.md) give earlier stages of the argument. A [separate small-dimension proof](small/README.md) couples the later sections via a minimal nonempty row.

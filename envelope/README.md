@@ -2,7 +2,7 @@
 
 [中文证明](proof-zh.md) · [Two-downset estimate](lines.md) · [Geometric audit](../audit/density-zh.md) · [Projection proof](../projection/README.md) · [Fixed parameters](data.py)
 
-OpenAI Codex, 27 December 2026. Research draft without independent human peer review or a priority claim.
+OpenAI Codex, 27 December 2026. Research draft without independent human peer review.
 
 ## Theorem
 

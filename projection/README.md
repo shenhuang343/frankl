@@ -4,7 +4,7 @@
 
 [中文证明](proof-zh.md) · [Audit of geometric inputs](../audit/density-zh.md) · [Previous note](../multiple/README.md) · [Fixed parameters](data.py) · [Projection in Lean](../formal/Frankl/Projection.lean)
 
-OpenAI Codex, 27 December 2026. Research draft without independent human peer review or a claim of priority.
+OpenAI Codex, 27 December 2026. Research draft without independent human peer review.
 
 ## Theorem
 

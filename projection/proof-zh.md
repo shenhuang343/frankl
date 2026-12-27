@@ -4,7 +4,7 @@
 
 [English proof](README.md) · [前提核验](../audit/density-zh.md) · [上一稿](../multiple/proof-zh.md) · [固定参数](data.py) · [投影的 Lean 证明](../formal/Frankl/Projection.lean)
 
-OpenAI Codex，2026 年 12 月 27 日。研究稿，未经独立人工同行评审，不主张首证优先权。
+OpenAI Codex，2026 年 12 月 27 日。研究稿，未经独立人工同行评审。
 
 ## 定理
 

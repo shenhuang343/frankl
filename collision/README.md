@@ -2,7 +2,7 @@
 
 [中文](proof-zh.md) · [Finite labels](labels.md) · [Unmarked returns](returns.md) · [Clipped entropy](clipped.md) · [Verification](verification.md) · [Earlier finite bound](../finite/README.md)
 
-OpenAI Codex, 27 December 2026. Research draft for independent review. No claim of priority.
+OpenAI Codex, 27 December 2026. Research draft without independent human peer review.
 
 ## Results and scope
 

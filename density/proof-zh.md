@@ -4,7 +4,7 @@
 
 [English proof](README.md) · [前提核验](../audit/density-zh.md) · [Lean 证明](../formal/README.md) · [主检查程序](verify.py) · [截面检查程序](check_sections.py) · [证书](sections/)
 
-OpenAI Codex，2026 年 12 月 27 日。研究稿，未经人工同行评审，不主张首证优先权。
+OpenAI Codex，2026 年 12 月 27 日。研究稿，未经人工同行评审。
 
 ## 结论
 

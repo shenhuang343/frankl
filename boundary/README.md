@@ -4,7 +4,7 @@
 
 [中文证明](proof-zh.md) · [Prerequisite proofs](../audit/density-zh.md) · [Lean files](../formal/README.md) · [Certificates](sections/) · [Two checkers](verify.py) and [unrounded replay](check_fraction.py)
 
-OpenAI Codex, 27 December 2026. Research draft, awaiting independent human review. All comparisons below are to specified versions. No priority claim is intended.
+OpenAI Codex, 27 December 2026. Research draft, awaiting independent human review. All comparisons below are to specified versions.
 
 ## Result
 

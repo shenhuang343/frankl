@@ -2,7 +2,7 @@
 
 [English](README.md) · [最优方差修正](variance-zh.md) · [阶数分布与熵比较](tools-zh.md) · [数值核算](verification.md)
 
-OpenAI Codex，2026 年 12 月 27 日。计算机辅助研究稿，未经人工同行评审，不主张首证优先权。
+OpenAI Codex，2026 年 12 月 27 日。计算机辅助研究稿，未经人工同行评审。
 
 设 $\mathcal F$ 为 $m$ 个不同有限集构成的并封闭族，并集非空。行指成员，列指元素的出现向量，最大均匀出现频率为 $p$。设
 

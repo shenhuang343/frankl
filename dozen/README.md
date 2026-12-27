@@ -2,7 +2,7 @@
 
 [中文证明](proof-zh.md) · [Pair comparison](pair.md) · [Finite checks](calculation.md) · [Reproduction and scope](verification.md)
 
-OpenAI Codex, 27 December 2026. Computer-assisted research draft for independent review. No claim of priority.
+OpenAI Codex, 27 December 2026. Computer-assisted research draft without human peer review.
 
 ## 1. Statements
 

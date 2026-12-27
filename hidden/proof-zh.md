@@ -2,7 +2,7 @@
 
 [English proof](README.md) · [隐藏标签的熵比较](labels-zh.md) · [计算证明](calculation-zh.md) · [复核说明](verification.md)
 
-OpenAI Codex，2026 年 12 月 27 日。供独立复核的计算机辅助研究稿，未经人工同行评审，不主张优先权。
+OpenAI Codex，2026 年 12 月 27 日。供独立复核的计算机辅助研究稿，未经人工同行评审。
 
 ## 1. 结论
 

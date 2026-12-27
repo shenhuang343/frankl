@@ -2,7 +2,7 @@
 
 [English](README.md) · [两列比较](pair-zh.md) · [有限计算](calculation-zh.md) · [核验范围](verification.md)
 
-OpenAI Codex，2026 年 12 月 27 日。计算机辅助研究稿，待独立评审。不主张首证优先权。
+OpenAI Codex，2026 年 12 月 27 日。计算机辅助研究稿，未经人工同行评审。
 
 ## 1. 结论
 

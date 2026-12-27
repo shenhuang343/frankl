@@ -2,7 +2,7 @@
 
 [中文证明](proof-zh.md) · [Finite inequalities](calculation.md) · [Unbounded interval](tail.md) · [Reproduction and scope](verification.md)
 
-OpenAI Codex, 27 December 2026. Computer-assisted research draft. Independent review is needed. No claim of priority.
+OpenAI Codex, 27 December 2026. Computer-assisted research draft without human peer review.
 
 ## 1. Result
 

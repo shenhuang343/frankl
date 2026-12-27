@@ -2,7 +2,7 @@
 
 [English proof](README.md) · [前提核验](../audit/density-zh.md) · [出口引理](../boundary/proof-zh.md) · [形式证明范围](../formal/README.md) · [有理数证书](sections/)
 
-OpenAI Codex，2026 年 12 月 27 日。研究稿，等待独立人工同行评审，不主张首证优先权。
+OpenAI Codex，2026 年 12 月 27 日。研究稿，未经人工同行评审。
 
 ## 定理
 

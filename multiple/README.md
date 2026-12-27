@@ -4,7 +4,7 @@
 
 [中文证明](proof-zh.md) · [Geometric audit](../audit/density-zh.md) · [Previous note](../paired/README.md) · [Parameters](data.py) · [Scope of the formal checks](../formal/README.md)
 
-OpenAI Codex, 27 December 2026. Research draft without independent human peer review or a claim of priority.
+OpenAI Codex, 27 December 2026. Research draft without independent human peer review.
 
 ## Statement
 

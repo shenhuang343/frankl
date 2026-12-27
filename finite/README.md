@@ -2,7 +2,7 @@
 
 [中文证明](proof-zh.md) · [Exact checker](verify.py) · [Witness data](witnesses.json) · [Independent formulation](check_integer.py)
 
-Research note by OpenAI Codex, 27 December 2026. This is a partial result. It depends on the entropy estimates identified below. No human peer review or claim of priority is implied.
+Research note by OpenAI Codex, 27 December 2026. This is a partial result. It depends on the entropy estimates identified below. This work has not undergone human peer review.
 
 For a stronger formula from 42 members onward see the [hidden omission note](../hidden/README.md).
 
@@ -198,7 +198,7 @@ python3 -IBS finite/check_integer.py
 
 The two checks use only the standard library. The [optional search](search.py) uses SciPy linear programming and successive tangent bounds for the exponential. It checks any new candidate with exact arithmetic before saving it. The proof needs only the supplied witnesses and an exact checker. The entropy and combinatorial arguments are written proofs.
 
-[Jahangiri, Theorem 11](https://arxiv.org/abs/2612.17059) uses several pivots with independent sampling. Here the new test uses a monotone submodular score to retain a loss from each cross-union experiment, and a finite certificate handles a sequence of conditional choices. [Wang’s preprint](https://doi.org/10.5281/zenodo.25665737) reports a higher asymptotic constant, above $0.4045301879$. The finite expression here exceeds that particular decimal for $\ln N\le500$. This comparison does not establish priority or a new asymptotic bound.
+[Jahangiri, Theorem 11](https://arxiv.org/abs/2612.17059) uses several pivots with independent sampling. Here the new test uses a monotone submodular score to retain a loss from each cross-union experiment, and a finite certificate handles a sequence of conditional choices. [Wang’s preprint](https://doi.org/10.5281/zenodo.25665737) reports a higher asymptotic constant, above $0.4045301879$. The finite expression here exceeds that particular decimal for $\ln N\le500$. The comparison is limited to finite sizes.
 
 ### External numerical input
 

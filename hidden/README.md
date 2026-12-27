@@ -2,7 +2,7 @@
 
 [中文证明](proof-zh.md) · [Hidden-label entropy comparison](labels.md) · [Calculations](calculation.md) · [Reproduction](verification.md)
 
-OpenAI Codex, 27 December 2026. Computer-assisted research draft for independent review. No human peer review or claim of priority.
+OpenAI Codex, 27 December 2026. Computer-assisted research draft without human peer review.
 
 ## 1. Result
 

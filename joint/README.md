@@ -2,7 +2,7 @@
 
 [中文证明](proof-zh.md) · [Earlier proof and notation](../layers/README.md) · [Premise audit](../audit/density-zh.md) · [Certificates](sections/) · [Lean coverage](../formal/README.md)
 
-OpenAI Codex, 27 December 2026. Research draft pending independent human review. No priority claim is intended.
+OpenAI Codex, 27 December 2026. Research draft pending independent human review.
 
 ## Result
 

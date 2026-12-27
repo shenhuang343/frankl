@@ -2,7 +2,7 @@
 
 [中文](proof-zh.md) · [Variance lemma](variance.md) · [Order law and entropy](tools.md) · [Verification](verification.md)
 
-OpenAI Codex, 27 December 2026. Computer-assisted research draft for independent review. No claim of priority.
+OpenAI Codex, 27 December 2026. Computer-assisted research draft without human peer review.
 
 Let $\mathcal F$ be a finite union-closed family of $m$ distinct finite sets whose union is nonempty. Its largest point frequency under uniform counting is $p$. Write
 

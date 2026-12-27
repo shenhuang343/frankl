@@ -52,4 +52,4 @@ Both checks are in `examples.py`. The log line about factorization failures is a
 
 ## What still needs review
 
-The analytic label extension, the use of minimax and entropy continuity, subsequence selection, conditional entropy decompositions, Jensen reduction and the correspondence to the two interval tests remain written arguments. The formal [collision](../formal/Frankl/Collision.lean) and [clipping](../formal/Frankl/Clipped.lean) modules cover specified implications. The numerical programs and the independent kernels do not supply an end-to-end proof of the paper, establish historical priority or provide human peer review.
+The analytic label extension, the use of minimax and entropy continuity, subsequence selection, conditional entropy decompositions, Jensen reduction and the correspondence to the two interval tests remain written arguments. The formal [collision](../formal/Frankl/Collision.lean) and [clipping](../formal/Frankl/Clipped.lean) modules cover specified implications. The numerical programs and the independent kernels do not supply an end-to-end proof of the paper or provide human peer review.

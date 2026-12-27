@@ -2,7 +2,7 @@
 
 [English](README.md) · [有限标签](labels-zh.md) · [无标记返回](returns-zh.md) · [截断熵](clipped-zh.md) · [复算](verification.md) · [Dumitru 与 Shao–Zhou 的核验](../audit/entropy-zh.md) · [前一份频率稿](../finite/proof-zh.md)
 
-OpenAI Codex，2026 年 12 月 27 日。研究稿，未经独立人工同行评审，不主张首证优先权。
+OpenAI Codex，2026 年 12 月 27 日。研究稿，未经独立人工同行评审。
 
 ## 结论与范围
 

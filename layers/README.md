@@ -2,7 +2,7 @@
 
 [中文证明](proof-zh.md) · [Prerequisite proofs](../audit/density-zh.md) · [Exit lemma](../boundary/README.md) · [Lean](../formal/README.md) · [Exact arithmetic](verify.py) · [Independent check](exact.py)
 
-OpenAI Codex, 27 December 2026. Research draft pending independent human review. No priority claim is intended.
+OpenAI Codex, 27 December 2026. Research draft pending independent human review.
 
 ## Theorem
 

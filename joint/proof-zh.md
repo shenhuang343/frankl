@@ -2,7 +2,7 @@
 
 [English proof](README.md) · [前稿与记号](../layers/proof-zh.md) · [前提核验](../audit/density-zh.md) · [证书](sections/) · [形式证明范围](../formal/README.md)
 
-OpenAI Codex，2026 年 12 月 27 日。研究稿，等待独立人工同行评审，不主张首证优先权。
+OpenAI Codex，2026 年 12 月 27 日。研究稿，未经人工同行评审。
 
 ## 结论
 

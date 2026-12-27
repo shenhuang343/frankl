@@ -2,7 +2,7 @@
 
 [中文证明](proof-zh.md) · [Stronger small-dimension bounds](../small/README.md) · [Previous argument](../flexible/README.md) · [Premise audit](../audit/density-zh.md) · [Certificates](tables/) · [Lean coverage](../formal/README.md)
 
-OpenAI Codex, 27 December 2026. Research draft awaiting independent human review. No claim of priority.
+OpenAI Codex, 27 December 2026. Research draft awaiting independent human review.
 
 ## Theorem
 
