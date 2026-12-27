@@ -13,3 +13,4 @@ public import Frankl.Atoms
 public import Frankl.Grouping
 public import Frankl.Harris
 public import Frankl.ExitRule
+public import Frankl.Cone

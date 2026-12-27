@@ -1,0 +1,2 @@
+161994113 complete lists directly checked
+PASS, S(1) at most 1 in an eight-bit first section

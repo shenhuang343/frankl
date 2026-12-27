@@ -35,6 +35,8 @@ The [recorded output](check.txt) gives the theorem types, axiom reports and kern
 | [Grouping](Frankl/Grouping.lean) | Payment by all sources together, including signed residuals, from the endpoint conditions in (7) of the [1/22 estimate](../paired/README.md) |
 | [Harris](Frankl/Harris.lean) | The cumulative bound on omissions in a fixed direction using Harris–Kleitman |
 | [ExitRule](Frankl/ExitRule.lean) | The induction on two faces for any functions satisfying the exit inequalities through a given order |
+| [First](Frankl/First.lean) | A column with minimum shadow has a singleton row in a separated intersection-closed family if the column occurs |
+| [Cone](Frankl/Cone.lean) | Equal columns above a prefix with a minimal nonempty tail, and exclusions in later sections used [on nine points](../small/README.md) |
 | [Information](Frankl/Information.lean) | Finite log-sum with zeros, variational bound, posterior samples, both marginals and the entropy bound for any finite mark channel with positive overlap |
 | [Finite](Frankl/Finite.lean) | The four-union score on a lattice, including arbitrary weights with the stated marginal and common join. The thinning algebra and the final two constants given the entropy and mask inequalities |
 | [Support](Frankl/Support.lean) | The two bounds on the number of columns of a separated union-closed family with minimal maximum frequency below one half |
@@ -43,7 +45,7 @@ The real-weight level-set argument, the translation from a grouped sum to the va
 
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 105 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. All 105 axiom reports list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `8b10d245e113272053dd9a05a2a45a86e218fa9d442afd0d615de8cbf6ea77e9`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 112 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. All 112 axiom reports list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `65b0f577c84a93b795fc4ffc8cb864529e5cc5f054eed3696c80264918e6146e`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 

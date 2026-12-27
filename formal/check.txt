@@ -373,8 +373,33 @@ Frankl.omitted_bound.{u_1} {α : Type u_1} [DecidableEq α] {A L : Frankl.CubeFa
 Frankl.IsIdeal.exit_rule.{u_1} {α : Type u_1} [DecidableEq α] {s : Finset α} {A : Frankl.CubeFamily α} {M : ℕ}
   {p : ℕ → ℕ → ℕ → ℝ} (h : Frankl.IsIdeal s A) (valid : Frankl.ExitRule M p) (m : ℕ) (hm : m ≤ M) :
   p m s.card (Finset.card A) + ↑(Frankl.shortfall m s A) ≤ ↑(Frankl.boundary s A)
+'Frankl.mem_zeroFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.implies_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.selected_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AboveAtom.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AboveAtom.no_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AboveAtom.no_empty_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AboveAtom.no_singleton_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.selected_singleton.{u_1} {α : Type u_1} [DecidableEq α] {D : Frankl.CubeFamily α} {I : Finset α} {i : α}
+  (h : Frankl.Closed D) (box : ∀ X ∈ D, X ⊆ I) (sep : ∀ i ∈ I, ∀ j ∈ I, (∀ X ∈ D, i ∈ X ↔ j ∈ X) → i = j)
+  (hit : ∃ X ∈ D, i ∈ X) (least : ∀ j ∈ I, (Frankl.cylinder I D ∅ {i} i).card ≤ (Frankl.cylinder I D ∅ {j} j).card) :
+  {i} ∈ D
+Frankl.AboveAtom.linked.{u_1} {α : Type u_1} [DecidableEq α] {D : Frankl.CubeFamily α} {P X : Finset α} {i j : α}
+  (h : Frankl.Closed D) (a : Frankl.AboveAtom D P X) (hi : i ∈ X \ P) (hj : j ∈ X \ P) (Y : Finset α) (hy : Y ∈ D)
+  (above : P ⊆ Y) : i ∈ Y ↔ j ∈ Y
+Frankl.AboveAtom.no_section.{u_1} {α : Type u_1} [DecidableEq α] {D : Frankl.CubeFamily α} {P Q X : Finset α} {i j : α}
+  (h : Frankl.Closed D) (a : Frankl.AboveAtom D P X) (hi : i ∈ X \ P) (hj : j ∈ X \ P) (pq : P ⊆ Q) (has : i ∈ Q) :
+  ¬∃ Y ∈ D, Q ⊆ Y ∧ j ∉ Y
+Frankl.AboveAtom.no_empty_tail.{u_1} {α : Type u_1} [DecidableEq α] {D : Frankl.CubeFamily α} {P Q X : Finset α}
+  {i j : α} (h : Frankl.Closed D) (a : Frankl.AboveAtom D P X) (hi : i ∈ X \ P) (hj : j ∈ X \ P) (pq : P ⊆ Q)
+  (has : i ∈ Q) (miss : j ∉ Q) : Q ∉ D
+Frankl.AboveAtom.no_singleton_tail.{u_1} {α : Type u_1} [DecidableEq α] {D : Frankl.CubeFamily α} {P Q X : Finset α}
+  {i j : α} (h : Frankl.Closed D) (a : Frankl.AboveAtom D P X) (hi : i ∈ X \ P) (hj : j ∈ X \ P) (pq : P ⊆ Q)
+  (diff : j ≠ i) (miss : j ∉ Q) : insert i Q ∉ D
 replaying Frankl
+replaying Frankl.First
 replaying Frankl.Loss
+replaying Frankl.Cone
 replaying Frankl.Finite
 replaying Frankl.Cut
 replaying Frankl.Facets

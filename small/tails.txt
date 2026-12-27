@@ -1,0 +1,6 @@
+2 tail bits, 1 families, maximum 3
+3 tail bits, 4 families, maximum 4
+4 tail bits, 88 families, maximum 5
+5 tail bits, 8572 families, maximum 2
+Seven-bit sign caps by smallest nonempty row {1: -5, 2: -4, 3: -3, 4: -3, 5: -3}
+PASS, nine-point cap 19 at levels containing the top and 15 otherwise

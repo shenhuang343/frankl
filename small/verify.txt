@@ -1,0 +1,2 @@
+67584 nodes, 65874 terminal branches, 161994113 complete lists
+PASS, S(1) at most 1 in an eight-bit first section

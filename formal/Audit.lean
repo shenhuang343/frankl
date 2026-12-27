@@ -179,3 +179,16 @@ import Frankl
 #check Frankl.Pays.paired
 #check Frankl.omitted_bound
 #check Frankl.IsIdeal.exit_rule
+
+#print axioms Frankl.mem_zeroFace
+#print axioms Frankl.implies_back
+#print axioms Frankl.selected_singleton
+#print axioms Frankl.AboveAtom.linked
+#print axioms Frankl.AboveAtom.no_section
+#print axioms Frankl.AboveAtom.no_empty_tail
+#print axioms Frankl.AboveAtom.no_singleton_tail
+#check Frankl.selected_singleton
+#check Frankl.AboveAtom.linked
+#check Frankl.AboveAtom.no_section
+#check Frankl.AboveAtom.no_empty_tail
+#check Frankl.AboveAtom.no_singleton_tail
