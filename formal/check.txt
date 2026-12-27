@@ -1369,6 +1369,121 @@ Frankl.Discount.integrate.{u_1} {Ω : Type u_1} [Fintype Ω] (ν t r f : Ω → 
     1 + (q - m - 1) * Frankl.Discount.R a b c 1 + m * z + (3 + 2 * k) * Frankl.Discount.R a b c 1 * e - c * σ
 Frankl.Discount.absorb {d g H L q k c s r : ℝ} (hs : 0 ≤ s) (hh : 0 < H) (hr : 0 < r) (hc : k * H ≤ c)
   (hb : r ≤ H - c * s) (hg : g + q - k * s - Real.log r ≤ d) (he : H ≤ L) : g + q - Real.log L ≤ d
+'Frankl.BlockTrace.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockTrace.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockTrace.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockTrace.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockTrace.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockTrace.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockTrace.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockTrace.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockTrace.union_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockTrace.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockKernel.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockKernel.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockKernel.degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockKernel.apply_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockKernel.trace_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockKernel.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockKernel.projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockKernel.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockRate.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockRate.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockRate.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockRate.increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockRate.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockRate.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockRate.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockLift.prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockLift.error_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockLift.small_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockLift.lift_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockLift.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BlockLift.square_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.BlockTrace.switch.{u_1} {I : Type u_1} [Fintype I] (p : I → ℝ) (f : I → I → ℝ) :
+  (Frankl.BlockTrace.E p fun x y => f y x) = Frankl.BlockTrace.E p f
+Frankl.BlockTrace.add.{u_1} {I : Type u_1} [Fintype I] (p : I → ℝ) (f g : I → I → ℝ) :
+  (Frankl.BlockTrace.E p fun x y => f x y + g x y) = Frankl.BlockTrace.E p f + Frankl.BlockTrace.E p g
+Frankl.BlockTrace.trace.{u_1} {I : Type u_1} [Fintype I] (p : I → ℝ) (P : I → I → ℝ)
+  (proj : ∀ (x z : I), ∑ y, p y * (P x y * P y z) = P x z) (symm : ∀ (x y : I), P x y = P y x) :
+  (Frankl.BlockTrace.E p fun x y => P x y ^ 2) = ∑ x, p x * P x x
+Frankl.BlockTrace.zero.{u_1} {I : Type u_1} [Fintype I] (p : I → ℝ) (P : I → I → ℝ)
+  (center : ∀ (x : I), ∑ y, p y * P x y = 0) : Frankl.BlockTrace.E p P = 0
+Frankl.BlockTrace.row.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J] (p : I → ℝ) (P : I → I → ℝ)
+  (w b : I → J → ℝ) (proj : ∀ (x : I) (i : J), ∑ y, p y * (P x y * b y i) = b x i - ∑ y, p y * b y i)
+  (private_charge : ∀ (x : I) (i : J), w x i * b x i = 0) (x : I) :
+  ∑ y, p x * p y * (P x y * Frankl.BlockTrace.part w b x y) = -∑ y, p x * p y * Frankl.BlockTrace.part w b x y
+Frankl.BlockTrace.price.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J] (p : I → ℝ) (P : I → I → ℝ)
+  (w b : I → J → ℝ) (symm : ∀ (x y : I), P x y = P y x)
+  (proj : ∀ (x : I) (i : J), ∑ y, p y * (P x y * b y i) = b x i - ∑ y, p y * b y i)
+  (private_charge : ∀ (x : I) (i : J), w x i * b x i = 0) :
+  (Frankl.BlockTrace.E p fun x y => P x y * Frankl.BlockTrace.W w b x y) =
+    -Frankl.BlockTrace.E p (Frankl.BlockTrace.W w b)
+Frankl.BlockTrace.moment.{u_1} {I : Type u_1} [Fintype I] (p : I → ℝ) (F P : I → I → ℝ) {A r : ℝ}
+  (hp : ∀ (x : I), 0 ≤ p x) (ht : ∑ x, p x = 1) (hr : 0 < r) (mean : Frankl.BlockTrace.E p F = A)
+  (ortho : Frankl.BlockTrace.E p P = 0) (cross : (Frankl.BlockTrace.E p fun x y => P x y * F x y) = -A)
+  (norm : (Frankl.BlockTrace.E p fun x y => P x y ^ 2) ≤ r) :
+  (r + 1) * A ^ 2 ≤ r * Frankl.BlockTrace.E p fun x y => F x y ^ 2
+Frankl.BlockTrace.split.{u_1} {I : Type u_1} [Fintype I] (V U p a : I → ℝ) {v u d : ℝ} (V0 : ∀ (i : I), 0 ≤ V i)
+  (U0 : ∀ (i : I), 0 ≤ U i) (p0 : ∀ (i : I), 0 < p i) (a0 : ∀ (i : I), 0 < a i) (Vp : ∑ i, V i = v) (Up : ∑ i, U i = u)
+  (pt : ∑ i, p i = 1) (at' : ∑ i, a i = 1) (cap : ∀ (i : I), -Real.log (a i) ≤ d) :
+  -∑ i, (V i + U i) * Real.log (V i + U i) ≤ -v * Real.log v - u * Real.log u + d * u - ∑ i, V i * Real.log (p i)
+Frankl.BlockTrace.union_cost.{u_1} {I : Type u_1} [Fintype I] (p : I → ℝ) (F D : I → I → ℝ) {L A : ℝ}
+  (hp : ∀ (x : I), 0 ≤ p x) (hf : ∀ (x y : I), 0 ≤ F x y) (cap : ∀ (x y : I), F x y + D x y ≤ L)
+  (mean : Frankl.BlockTrace.E p F = A) :
+  ((Frankl.BlockTrace.E p fun x y => F x y ^ 2) + Frankl.BlockTrace.E p fun x y => F x y * D x y) ≤ L * A
+Frankl.BlockTrace.lift.{u_1} {I : Type u_1} (B : (I → ℝ) → (I → ℝ) → ℝ)
+  (sub₁ : ∀ (u v w : I → ℝ), B (u - v) w = B u w - B v w) (sub₂ : ∀ (u v w : I → ℝ), B u (v - w) = B u v - B u w)
+  (symm : ∀ (u v : I → ℝ), B u v = B v u) {x y : I → ℝ} (ann : B (x - y) (x - y) = 0) : B x x = 2 * B x y - B y y
+Frankl.BlockKernel.refl.{u_1} {I : Type u_1} [Fintype I] (p f g : I → ℝ) :
+  Frankl.BlockKernel.br p f g = Frankl.BlockKernel.br p g f
+Frankl.BlockKernel.sub.{u_1} {I : Type u_1} [Fintype I] (p f g h : I → ℝ) (c : ℝ) :
+  (Frankl.BlockKernel.br p f fun x => g x - c * h x) = Frankl.BlockKernel.br p f g - c * Frankl.BlockKernel.br p f h
+Frankl.BlockKernel.degenerate.{u_1} {I : Type u_1} [Fintype I] (p : I → ℝ) (hp : ∀ (i : I), 0 < p i) (f : I → ℝ)
+  (h : Frankl.BlockKernel.br p f f = 0) : f = 0
+Frankl.BlockKernel.apply_extend.{u_1} {I : Type u_1} [Fintype I] (p : I → ℝ) (P : I → I → ℝ) (u f : I → ℝ) (x : I) :
+  Frankl.BlockKernel.br p (Frankl.BlockKernel.extend p P u x) f =
+    Frankl.BlockKernel.br p (P x) f + u x / Frankl.BlockKernel.br p u u * Frankl.BlockKernel.br p u f
+Frankl.BlockKernel.trace_extend.{u_1} {I : Type u_1} [Fintype I] (p : I → ℝ) (P : I → I → ℝ) (u : I → ℝ)
+  (hu : Frankl.BlockKernel.br p u u ≠ 0) : ∑ x, p x * Frankl.BlockKernel.extend p P u x x = ∑ x, p x * P x x + 1
+Frankl.BlockKernel.construct.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] (p : I → ℝ) (hp : ∀ (i : I), 0 < p i)
+  (s : Finset J) (f : J → I → ℝ) : ∃ P, Frankl.BlockKernel.Kernel p s f P
+Frankl.BlockKernel.projector.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] (p : I → ℝ) (hp : ∀ (i : I), 0 < p i)
+  {s : Finset J} {f : J → I → ℝ} {P : I → I → ℝ} (hP : Frankl.BlockKernel.Kernel p s f P) (x z : I) :
+  ∑ y, p y * (P x y * P y z) = P x z
+Frankl.BlockKernel.rank_bound.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] (p : I → ℝ) [Fintype J]
+  (hp : ∀ (i : I), 0 < p i) (ht : ∑ i, p i = 1) (w b : I → J → ℝ) (zero_charge : ∀ (x : I) (i : J), w x i * b x i = 0)
+  (s : Finset J) (hr : 0 < s.card) (affine : ∀ (j : J), ∃ c a, ∀ (x : I), b x j = c + ∑ i ∈ s, a i * b x i) :
+  (↑s.card + 1) * Frankl.BlockTrace.E p (Frankl.BlockTrace.W w b) ^ 2 ≤
+    ↑s.card * Frankl.BlockTrace.E p fun x y => Frankl.BlockTrace.W w b x y ^ 2
+Frankl.BlockRate.thin {e d k t : ℝ} (kt : 3 / 16 ≤ k) (ku : k ≤ 1 / 5) (tl : 1 / 2 ≤ t) (tu : t ≤ 1) (gold : d ≤ e / 5)
+  (half : t ^ 2 * d + t * (1 - t) * e ≤ k - (1 - t * e) / 8) : d ≤ k - (1 - e) / 8
+Frankl.BlockRate.combine.{u_1} {I : Type u_1} [Fintype I] (d e : I → ℝ) {k : ℝ}
+  (step : ∀ (i : I), d i ≤ k - (1 - e i) / 8) : ∑ i, d i ≤ ↑(Fintype.card I) * k - (↑(Fintype.card I) - ∑ i, e i) / 8
+Frankl.BlockRate.reduce {r t y D g V C : ℝ} (hr : 0 < r) (variance : (r + 1) * (r * (t - y)) ^ 2 ≤ r * V)
+  (cost : V + C ≤ r * t * (r * (t - y))) (loss : r * t * D ≤ C + r * t * g + r * y + r * y * r) :
+  t ^ 2 ≤ ((2 + r) * y + g - D) * t + (1 + r) * y * (1 - y)
+Frankl.BlockRate.increase {r t y z g D : ℝ} (hr : 0 < r) (ht : 1 ≤ t) (hy : y ≤ z) (hz : z ≤ 1) :
+  ((2 + r) * y + g - D) * t + (1 + r) * y * (1 - y) ≤ ((2 + r) * z + g - D) * t + (1 + r) * z * (1 - z)
+Frankl.BlockRate.slope {r t k g : ℝ} (hr : 0 < r) (hk : 3 / 16 ≤ k) (hg : 1 / 2 ≤ g) (ht : 2 + g + k * r ≤ t) :
+  1 + r ≤ (2 + r / 8) * t
+Frankl.BlockRate.finite {r t y z g k V C D : ℝ} (hr : 0 < r) (hk : 3 / 16 ≤ k) (hg : 1 / 2 ≤ g) (hy : y ≤ z)
+  (hz : z ≤ 1) (deficit : r * z - D ≤ k * r - (1 - z) * r / 8) (variance : (r + 1) * (r * (t - y)) ^ 2 ≤ r * V)
+  (cost : V + C ≤ r * t * (r * (t - y))) (loss : r * t * D ≤ C + r * t * g + r * y + r * y * r) : t ≤ 2 + g + k * r
+Frankl.BlockRate.leading {x k y : ℝ} (hk : 0 ≤ k) (h : x ≤ k * y * (1 - y)) : 4 * x ≤ k
+Frankl.BlockLift.prediction.{u_1} {I : Type u_1} [Fintype I] (p keep x f : I → ℝ) (hp : ∀ (i : I), 0 ≤ p i)
+  (hi : ∀ (i : I), keep i ≤ 1) (binary : ∀ (i : I), x i = 0 ∨ x i = 1) (fl : ∀ (i : I), 0 ≤ f i)
+  (fh : ∀ (i : I), f i ≤ 1) : ∑ i, p i * (x i - f i) ^ 2 ≤ ∑ i, p i * keep i * (x i - f i) ^ 2 + ∑ i, p i * (1 - keep i)
+Frankl.BlockLift.error_bit {p : ℝ} (lo : 0 ≤ p) (hi : p ≤ 1) : min p (1 - p) ≤ 2 * p * (1 - p)
+Frankl.BlockLift.small_values.{u_1} {I : Type u_1} [Fintype I] (v : I → ℝ) {b t : ℝ} (v0 : ∀ (i : I), 0 < v i)
+  (v1 : ∀ (i : I), v i ≤ 1) (b0 : 0 < b) (det : b ^ Fintype.card I ≤ ∏ i, v i) (bad : Finset I)
+  (small : ∀ i ∈ bad, v i ≤ t) : ↑bad.card * -Real.log t ≤ ↑(Fintype.card I) * -Real.log b
+Frankl.BlockLift.lift_loss {a b r n t v : ℝ} (v0 : 0 < t) (vt : t ≤ v) (ha : a ≤ n) (hb : -b ≤ n) (hn : 0 ≤ n)
+  (eq : v ^ 2 * r = 2 * v * a - b) : r ≤ (2 / t + 1 / t ^ 2) * n
+Frankl.BlockLift.aggregate.{u_1} {I : Type u_1} [Fintype I] (x n : I → ℝ) {c V : ℝ} (hc : 0 ≤ c)
+  (bound : ∀ (i : I), x i ≤ c * n i) (budget : ∑ i, n i ^ 2 ≤ V) : ∑ i, x i ≤ c * √(↑(Fintype.card I) * V)
+Frankl.BlockLift.square_budget {e U H L v k r : ℝ} (hL : 0 < L) (hu : 0 ≤ U) (he : 0 ≤ e) (hl : L ≤ e + U)
+  (cap : U ^ 2 ≤ (r - k) * (L * v * k + H)) (vk : 0 ≤ v) : L ^ 2 ≤ 2 * L * e + L * v * r ^ 2 / 4 + (r - k) * H
 replaying Frankl
 replaying Frankl.First
 replaying Frankl.Slice
@@ -1380,16 +1495,19 @@ replaying Frankl.Dozen
 replaying Frankl.Moments
 replaying Frankl.Tent
 replaying Frankl.Window
+replaying Frankl.BlockLift
 replaying Frankl.Finite
 replaying Frankl.SectionCaps
 replaying Frankl.Clipped
 replaying Frankl.Cut
 replaying Frankl.Facets
+replaying Frankl.BlockRate
 replaying Frankl.Harris
 replaying Frankl.Transfer
 replaying Frankl.Intrinsic
 replaying Frankl.Prefix
 replaying Frankl.Projection
+replaying Frankl.BlockTrace
 replaying Frankl.Delayed
 replaying Frankl.Wide
 replaying Frankl.Stabilize
@@ -1409,6 +1527,7 @@ replaying Frankl.Tilt
 replaying Frankl.Pairing
 replaying Frankl.Distances
 replaying Frankl.Allocation
+replaying Frankl.BlockKernel
 replaying Frankl.Discount
 replaying Frankl.PairSign
 replaying Frankl.ExitRule

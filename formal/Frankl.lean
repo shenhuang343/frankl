@@ -26,3 +26,5 @@ public import Frankl.Majorant
 public import Frankl.Hidden
 public import Frankl.PairCurve
 public import Frankl.Discount
+public import Frankl.BlockKernel
+public import Frankl.BlockLift

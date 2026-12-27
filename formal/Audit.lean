@@ -678,3 +678,66 @@ import Frankl
 #check Frankl.Discount.row
 #check Frankl.Discount.integrate
 #check Frankl.Discount.absorb
+
+#print axioms Frankl.BlockTrace.switch
+#print axioms Frankl.BlockTrace.add
+#print axioms Frankl.BlockTrace.trace
+#print axioms Frankl.BlockTrace.zero
+#print axioms Frankl.BlockTrace.row
+#print axioms Frankl.BlockTrace.price
+#print axioms Frankl.BlockTrace.moment
+#print axioms Frankl.BlockTrace.split
+#print axioms Frankl.BlockTrace.union_cost
+#print axioms Frankl.BlockTrace.lift
+#print axioms Frankl.BlockKernel.refl
+#print axioms Frankl.BlockKernel.sub
+#print axioms Frankl.BlockKernel.degenerate
+#print axioms Frankl.BlockKernel.apply_extend
+#print axioms Frankl.BlockKernel.trace_extend
+#print axioms Frankl.BlockKernel.construct
+#print axioms Frankl.BlockKernel.projector
+#print axioms Frankl.BlockKernel.rank_bound
+#print axioms Frankl.BlockRate.thin
+#print axioms Frankl.BlockRate.combine
+#print axioms Frankl.BlockRate.reduce
+#print axioms Frankl.BlockRate.increase
+#print axioms Frankl.BlockRate.slope
+#print axioms Frankl.BlockRate.finite
+#print axioms Frankl.BlockRate.leading
+#print axioms Frankl.BlockLift.prediction
+#print axioms Frankl.BlockLift.error_bit
+#print axioms Frankl.BlockLift.small_values
+#print axioms Frankl.BlockLift.lift_loss
+#print axioms Frankl.BlockLift.aggregate
+#print axioms Frankl.BlockLift.square_budget
+#check Frankl.BlockTrace.switch
+#check Frankl.BlockTrace.add
+#check Frankl.BlockTrace.trace
+#check Frankl.BlockTrace.zero
+#check Frankl.BlockTrace.row
+#check Frankl.BlockTrace.price
+#check Frankl.BlockTrace.moment
+#check Frankl.BlockTrace.split
+#check Frankl.BlockTrace.union_cost
+#check Frankl.BlockTrace.lift
+#check Frankl.BlockKernel.refl
+#check Frankl.BlockKernel.sub
+#check Frankl.BlockKernel.degenerate
+#check Frankl.BlockKernel.apply_extend
+#check Frankl.BlockKernel.trace_extend
+#check Frankl.BlockKernel.construct
+#check Frankl.BlockKernel.projector
+#check Frankl.BlockKernel.rank_bound
+#check Frankl.BlockRate.thin
+#check Frankl.BlockRate.combine
+#check Frankl.BlockRate.reduce
+#check Frankl.BlockRate.increase
+#check Frankl.BlockRate.slope
+#check Frankl.BlockRate.finite
+#check Frankl.BlockRate.leading
+#check Frankl.BlockLift.prediction
+#check Frankl.BlockLift.error_bit
+#check Frankl.BlockLift.small_values
+#check Frankl.BlockLift.lift_loss
+#check Frankl.BlockLift.aggregate
+#check Frankl.BlockLift.square_budget

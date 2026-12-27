@@ -1,0 +1,3 @@
+225 laws with thresholds, 280 retained directions, 93 empty lists
+Faults detected on 132 cases
+PASS

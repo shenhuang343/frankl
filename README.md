@@ -4,9 +4,9 @@
 
 含中英文证明和可复核的数值证书。一般情形仍未解决。本文未经人工同行评审。
 
-[全规模列数上界](columns/proof-zh.md) · [有限规模列数上界](dozen/proof-zh.md) · [有限规模频率下界](hidden/proof-zh.md) · [隐藏标签的熵估计](hidden/labels-zh.md) · [数值复核](hidden/verification.md)
+[极大列数与行数](blocks/proof-zh.md) · [全规模列数上界](columns/proof-zh.md) · [有限规模列数上界](dozen/proof-zh.md) · [有限规模频率下界](hidden/proof-zh.md) · [隐藏标签的熵估计](hidden/labels-zh.md) · [数值复核](hidden/verification.md)
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 351 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 382 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -123,11 +123,28 @@ $$
 
 证明把三列的[距离估计](formal/Frankl/Wide.lean)扩展至频率 $.34$，并在[归一化](formal/Frankl/Window.lean)时单独计算未标记行的贡献。对规模非常大的族，利用[并集得分的扣减](formal/Frankl/Discount.lean)获得显式尾界。熵输入及其推广仍需独立审查。
 
+## 8. 极大列数给出的行数上界
+
+[中文证明](blocks/proof-zh.md) · [渐近证明](blocks/forecast-zh.md) · [English proof](blocks/README.md) · [核验范围](blocks/verification.md)
+
+若 $m$ 行的并封闭族中每列的频率都不超过一半，记 $b$ 为按包含关系极大的互异非零列数，令 $\kappa=\tfrac34\log_2 3-1$。则
+
+$$
+ \log_2 m\le\kappa b^2+b\log_2 6,\qquad
+ \limsup_{b\to\infty}\frac{\log_2 m}{b^2}\le\frac{\kappa}{4}<0.047180469 .
+$$
+
+例如 $b=10$ 时，$\log_2 m$ 的上界从 [Long 秩估计](https://github.com/long-mathematics/frankl-union-closed-sets/blob/ef35895eeb40cd8d4b6a2c359ee71751abf7b701/research/full-conjecture/union-products/support-rank.md) 的 110 降至 44.73 以下。在任何行数趋于无穷的反例序列中，$b/\sqrt{\log_2 m}$ 的下极限大于 4.6038。这里还不能排除十个极大列的反例。
+
+证明也适用于把底集分成任意 $b$ 个块，且每块都只与至多半数的行相交的情形。第一个界用并集支撑的熵修正[投影矩阵的二阶矩估计](formal/Frankl/BlockKernel.lean)。第二个界从同一组列的预测误差估计可用的维数。两者都无需 Dumitru 的数值常数。
+
 ## 核验方法 · Reproduction
 
-克隆仓库后在根目录运行。以下四十三条 Python 命令只需 Python 3.10 或更新版本的标准库，均可离线执行。
+克隆仓库后在根目录运行。以下四十五条 Python 命令只需 Python 3.10 或更新版本的标准库，均可离线执行。
 
 ```sh
+python3 -IBS blocks/count.py
+python3 -IBS blocks/kernel.py
 python3 -IBS columns/edges.py
 python3 -IBS columns/replay.py
 python3 -IBS columns/negative.py
@@ -202,6 +219,7 @@ g++ -std=c++20 -O3 paired/exhaustive.cpp -o /tmp/paired-check
 
 | 核验对象 | 已检查的范围 |
 |---|---|
+| 极大列数与行数 | [整数检查](blocks/count.txt)遍历 1,302,613 个有序支撑对，[分数检查](blocks/kernel.txt)核对 225 组带阈值的合成矩阵，另有 [Lean 投影构造](formal/Frankl/BlockKernel.lean)及[验证边界](blocks/verification.md) |
 | 全规模列数 | [两种程序](columns/verification.md)核验 179 个规模区间、两个共用低频区间和 186 组检验参数，分别覆盖 10,127 和 19,241 个闭区间。另有[无界区间常数和 16 项反向测试](columns/checked.txt) |
 | 有限规模列数 | [两种程序](dozen/verification.md)核对 83 个频率区间、65 条切线和 18 个直接界，分别覆盖 12,233 和 25,645 个闭区间，另有[十项反向测试](dozen/checked.txt) |
 | 隐藏一次缺席信息 | [两种程序](hidden/verification.md)核算 2,239 个叶节点，另有[无界区间的常数核验和九项反向测试](hidden/checked.txt) |
@@ -225,7 +243,7 @@ g++ -std=c++20 -O3 paired/exhaustive.cpp -o /tmp/paired-check
 
 ## English guide
 
-These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [351 separately checked statements](formal/README.md) cover selected lemmas. The complete proofs still include written arguments.
+These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [382 separately checked statements](formal/README.md) cover selected lemmas. The complete proofs still include written arguments.
 
 - The [two-downset estimate](envelope/lines.md) proves the large-parameter bound and nine rational section bounds directly from finite intersection-closed families in Lean.
 - [Density and rigidity](envelope/README.md) proves a strict majority at augmented cube density at least $127947/3200000<1/25$, with partition algebras as the only exception. It includes increasing positive weights. The [1/17 note](density/README.md), [1/18 note](boundary/README.md), [1/19 note](layers/README.md), [1/20 note](joint/README.md), [1/21 note](flexible/README.md), [1/22 note](paired/README.md), [1/23 note](multiple/README.md) and [1/24 note](projection/README.md) give earlier stages of the argument. A [separate small-dimension proof](small/README.md) couples the later sections via a minimal nonempty row.
@@ -235,5 +253,6 @@ These research drafts give partial results on Frankl’s union-closed sets conje
 - [An explicit bound from one hidden omission](hidden/README.md) gives $p^*>\alpha+.26\ln(.6L+.4)/L$ for $L=\ln N$ and $\alpha=701604297/1735355000$. It uses a [hidden-label entropy comparison](hidden/labels.md), a sharp three-column estimate and [seven checked trees](hidden/verification.md). The [tail proof](hidden/calculation.md#4-unbounded-interval) corrects an earlier sign error below the baseline without changing the bound.
 - [Finite bounds on the number of columns](dozen/README.md) proves $m>1+R D_0$ for a strict counterexample with $m$ rows, where $D_0$ dominates the distinct nonzero column count. The coefficients are 12 through 4,096 rows, 11 through 10,000 and 10 through 32,768. The [pair comparison](dozen/pair.md) is verified in Lean. The proof uses no previous size bound or numerical input from Dumitru or Shao–Zhou.
 - [A column bound at every size](columns/README.md) gives $m>1+(1+1/(1-2p))D_0$ at $p=\alpha+.262\ln(1+L^2/(2L+40))/L$. It uses the hidden-label comparison, the [three moment bounds](formal/Frankl/Moments.lean) and a [discount for almost full rows](columns/tail.md). For a million rows it gives at most 123,225 distinct nonzero columns.
+- [A size bound from maximal columns](blocks/README.md) gives $\log_2 m\le\kappa b^2+b\log_2 6$ for $b$ distinct maximal columns under a half cap, with $\kappa=1-h_2(1/4)$. The [asymptotic coefficient](blocks/forecast.md) is at most $\kappa/4<.047180469$. The proof also covers arbitrary partitions of the ground under the analogous block cap.
 
-Run the forty-three Python commands above with Python 3.10 or newer. They use only the standard library and require no network access. They verify the finite certificates. The second verifier for the all-size bound needs GMP. Additional C++20 checks cover the eight-bit first-section lists and all nonempty intersection-closed families through dimension five. The analytic arguments and dependence on earlier work are explained in each note.
+Run the forty-five Python commands above with Python 3.10 or newer. They use only the standard library and require no network access. They verify the finite certificates. The second verifier for the all-size bound needs GMP. Additional C++20 checks cover the eight-bit first-section lists and all nonempty intersection-closed families through dimension five. The analytic arguments and dependence on earlier work are explained in each note.
