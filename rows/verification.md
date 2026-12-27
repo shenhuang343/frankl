@@ -30,7 +30,7 @@ The first reads public files. The second uses `git show` on the two commits in a
 
 ## External inputs
 
-The [Long manuscript, version 10](https://hexagonmath.org/pdf/2612.01184v10) is used for the two starting bounds, the small-edge structure and the comparison of triples. The primary data come from Christopher Long's verification packages.
+The [Long manuscript, version 10](https://hexagonmath.org/pdf/2612.01184v10) is used for the two starting bounds, the small-edge structure and the comparison of triples. The [directional argument](directions-zh.md) and the [triple argument](triples-zh.md) are derived here with the needed minimality and domain checks. The primary data come from Christopher Long's verification packages.
 
 * [finite521](https://github.com/long-mathematics/frankl-union-closed-sets/tree/18258f3fbf294ec1a6cb84071dc7559620c16998/research/finite521) supplies the initial partition, 47 tests, 164 base comparisons, their signed extensions and `tables.txt`.
 * [finite551](https://github.com/long-mathematics/frankl-union-closed-sets/tree/5bacb24ef68849495be2122952ee679bb4f17bf5/research/finite551) and [finite601](https://github.com/long-mathematics/frankl-union-closed-sets/tree/5bacb24ef68849495be2122952ee679bb4f17bf5/research/finite601) supply successively finer partitions and more comparisons. The partition sizes after dropping 49 infeasible boxes are 1090, 1153, 1302, 1795 and 1797. We reuse the numerical parameters from the last partition, including parameters designed for the fifteen-column case.
@@ -41,7 +41,7 @@ $$
 $$
 These extensions occupy indices 164 to 526. Then come four additions from `finite551/verify.py`, ten from `frontier`, nine from `dense` and two from `finite601`. [The reconstruction](rebuild.cjs) matches parent coefficients to entries of `tables.txt`, `run.txt` and the three `replay.txt` files. There are 104 referenced parents after removing duplicates, 83 of them in the first 164. Their indices appear at the end of [inputs.json](inputs.json). Row indices and modes differ by two. Bounds on $p$ and on $p-W$ for restricted rows are checked on the full closed box, also when moving a parameter vector to a new box.
 
-This file documents an **incremental certificate**. Comparing the coefficients to upstream output does not reprove the triple inequalities. The upstream arguments about the sizes through 600 and the fifteen-point case are inputs as well. The separate [free-set calculation](../free/verification.md) establishes the particular local property used in the suffix. No result from the density or mixture calculations in other directories is used. The Lean checks elsewhere in the repository do not cover this directory.
+This file documents an **incremental certificate**. Comparing the coefficients to upstream output does not reprove the triple inequalities. The upstream arguments about the sizes through 600 and the fifteen-point case are inputs as well. The separate [free-set calculation](../free/verification.md) establishes the particular local property used in the suffix. No result from the density or mixture calculations in other directories is used. The Lean checks in [TriangleBits](../formal/Frankl/TriangleBits.lean) and its imports verify the implication from pointwise comparison tests to a distance-moment bound. See below for the parts checked by separate programs.
 
 ## Partition and scaling
 
@@ -109,4 +109,21 @@ Two arithmetic implementations used the same extracted parameters and suffix log
 
 The program reports a lower margin capped by the requested excess, $10^{-4}$ in units scaled by 617. The optimum may be larger. The output lines in [checked.txt](checked.txt) refer to the published checker. The mathematical proofs and the correspondence between proof and code still require independent review.
 
-The run here used the JavaScript engine V8, loading the CommonJS module with the JSON file as its input. The published output was reproduced by calling the module's full entry point on the files read back from GitHub. The reconstruction function was also run against the pinned public files. The optional Node.js download and local Git wrappers are supplied for reproduction. An attempted longer replay of Long's original Python packages stopped at an infrastructure disconnection. It is excluded from the completed checks above.
+The full checker was first run with the CommonJS entry point on the files read back from GitHub and then run with Node.js. Both gave [checked.txt](checked.txt) exactly. Both reconstruction commands were run as well. When available on recent Node.js versions, the download wrapper uses the configured HTTPS proxy.
+
+## Testing the underlying comparisons
+
+Recompute all 104 parent comparisons from the eight-cell law with no use of the stored upstream case certificates. From the repository root run
+
+~~~sh
+node rows/triples.cjs
+node rows/triples.cjs --exact
+node rows/triple-tests.cjs
+node rows/triple-tests.cjs --exact
+~~~
+
+The first two check all the two- and three-column regions. A list of zero-based parent indices can be appended to check just those rows. The default mode [visited 18,112,935 boxes](triples.txt) including intermediate nodes. Using signed BigInt division for all scaled multiply-divides [visited 18,112,341 boxes](triples-exact.txt). Both passed, with greatest bisection depth 40. The counts exclude boxes discarded by the elementary endpoint restrictions before visiting their centers. There are 15 unweighted, 25 weighted and 64 weighted Gram comparisons. The independent program follows the derivation in [the Chinese note](triples-zh.md). Its two rounding modes share code and logic.
+
+The last two commands use 9,984 diagnostic samples per run. They build the output directly from all 64 joins of three-bit patterns, check the given marginals and compare the affine lower estimate to a floating-point evaluation. Each also checks rejection of a small invalid pair price, a bad conditional range, a bad Gram cutoff, an invalid upper mean and an insufficient node budget. Diagnostics do not certify an interval by sampling.
+
+The proof of the small-support comparison here uses deletion at diameter endpoints. In Lean see [TriangleSupport](../formal/Frankl/TriangleSupport.lean) and [TriangleDiameter](../formal/Frankl/TriangleDiameter.lean). The weighted comparison starts at [TriangleBits](../formal/Frankl/TriangleBits.lean) and includes a Gram representation, conditional Cauchy bound, both signs of the split, ordering with ties, averaging and extension of the mean interval. These proofs take the pointwise inequalities as hypotheses. Neither the interval calculations nor the complete row bound are formalized. We retain the two starting theorems from Long v10 as external inputs.

@@ -125,6 +125,10 @@ function serialize(data){
 async function main(){
     const fs=require("node:fs"),crypto=require("node:crypto");
     const input={};
+    if(!process.argv[2]&&(process.env.HTTPS_PROXY||process.env.https_proxy)){
+        // Recent Node releases can apply the user's configured HTTPS proxy to fetch.
+        require("node:http").setGlobalProxyFromEnv?.();
+    }
     for(const [name,digest] of Object.entries(hashes)){
         let path="research/finite"+name,ref=revisions[name.startsWith("521/")?0:1];
         let bytes;

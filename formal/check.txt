@@ -2731,6 +2731,264 @@ Frankl.CommonTree.bound {A B C Ω : Type} [Fintype A] {μ : A → ℝ} {J : A �
     Frankl.SignalMean.pair (Frankl.SignalSplit.push μ label) (Frankl.SignalCap.cap F) / Real.log 2 +
         τ * Frankl.CommonTree.total μ b M cs label id +
       ↑cs.length * cost
+'Frankl.Triangle.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.tri_rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.tri_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.tri_cyc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.tri_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.tri_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.tri_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.tri_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.sum_of_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.distance_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.residual_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.projected_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.square_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.square_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.mixed_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.weighted_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.g_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.n_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.g_sub_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.U_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.h_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.weight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.split_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.edge_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.hp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.zp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.wedge_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.wedge_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.wedge_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.debit_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.beta_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.near_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.near_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.far_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.bound_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.sorted_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.expand_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.averaged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.pair_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Price.extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Diameter.small_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Diameter.long_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Diameter.short_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Diameter.diameter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Diameter.mean_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Diameter.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Triangle.Diameter.small_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Triangle.commute.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J] (p : I → ℝ) (q : J → ℝ)
+  (f : I → J → ℝ) :
+  (Frankl.SignalMean.E p fun i => Frankl.SignalMean.E q (f i)) =
+    Frankl.SignalMean.E q fun j => Frankl.SignalMean.E p fun i => f i j
+Frankl.Triangle.tri_rot.{u_1} {I : Type u_1} [Fintype I] (w : I → ℝ) (f : I → I → I → ℝ) :
+  (Frankl.Triangle.tri w fun i j k => f j k i) = Frankl.Triangle.tri w f
+Frankl.Triangle.tri_add.{u_1} {I : Type u_1} [Fintype I] (w : I → ℝ) (f g : I → I → I → ℝ) :
+  (Frankl.Triangle.tri w fun i j k => f i j k + g i j k) = Frankl.Triangle.tri w f + Frankl.Triangle.tri w g
+Frankl.Triangle.tri_cyc.{u_1} {I : Type u_1} [Fintype I] (w : I → ℝ) (f : I → I → I → ℝ) :
+  Frankl.Triangle.tri w (Frankl.Triangle.cyc f) = 3 * Frankl.Triangle.tri w f
+Frankl.Triangle.tri_mono.{u_1} {I : Type u_1} [Fintype I] {w : I → ℝ} (hw : Frankl.SignalMean.Law w)
+  {f g : I → I → I → ℝ} (h : ∀ (i j k : I), f i j k ≤ g i j k) : Frankl.Triangle.tri w f ≤ Frankl.Triangle.tri w g
+Frankl.Triangle.tri_zero.{u_1} {I : Type u_1} [Fintype I] {w : I → ℝ} (hw : Frankl.SignalMean.Law w) (f : I → I → I → ℝ)
+  (h : ∀ (i j k : I), Frankl.Triangle.cyc f i j k ≤ 0) : Frankl.Triangle.tri w f ≤ 0
+Frankl.Triangle.tri_adjacent.{u_1} {I : Type u_1} [Fintype I] {w : I → ℝ} (hw : Frankl.SignalMean.Law w) (d : I → I → ℝ)
+  (symm : ∀ (i j : I), d i j = d j i) :
+  2 * Frankl.SignalMean.pair w d ^ 2 ≤ Frankl.Triangle.tri w fun i j k => d i j * (d j k + d k i)
+Frankl.Triangle.tri_cross.{u_1} {I : Type u_1} [Fintype I] {w : I → ℝ} (hw : Frankl.SignalMean.Law w)
+  {d L a : I → I → ℝ} (ha : ∀ (i j : I), 0 ≤ a i j)
+  (h : ∀ (i j : I), L i j ≤ Frankl.SignalMean.E w fun k => d j k + d k i) :
+  0 ≤ Frankl.Triangle.tri w fun i j k => a i j * (d j k + d k i - L i j)
+Frankl.Triangle.symmetric.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype J] {d : I → I → ℝ} {V : ℝ}
+  (F : Frankl.Triangle.Frame J d V) (i j : I) : d i j = d j i
+Frankl.Triangle.sum_of_squares.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J] {b : J → ℝ}
+  (hb : ∀ (a : J), 0 ≤ b a) (z : I → J → ℝ) (v : I → ℝ) :
+  0 ≤ Frankl.SignalMean.pair v fun i j => Frankl.SignalMean.E b fun a => z i a * z j a
+Frankl.Triangle.distance_mean.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J] {w : I → ℝ}
+  {d : I → I → ℝ} {V : ℝ} (F : Frankl.Triangle.Frame J d V) (hw : Frankl.SignalMean.Law w) :
+  Frankl.SignalMean.pair w d ≤ V
+Frankl.Triangle.residual_prod.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype J] {d : I → I → ℝ} {V : ℝ}
+  (F : Frankl.Triangle.Frame J d V) (hV : 0 < V) (i j k : I) :
+  (Frankl.SignalMean.E F.b fun a => Frankl.Triangle.residual F i j a * Frankl.Triangle.residual F i k a) =
+    Frankl.Triangle.proj V (d i j) (d i k) (d j k)
+Frankl.Triangle.projected_nonneg.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J] {w : I → ℝ}
+  {d : I → I → ℝ} {V : ℝ} (F : Frankl.Triangle.Frame J d V) (hV : 0 < V) (hw : Frankl.SignalMean.Law w)
+  (z : I → I → ℝ) :
+  0 ≤ Frankl.Triangle.tri w fun i j k => z i j * z i k * Frankl.Triangle.proj V (d i j) (d i k) (d j k)
+Frankl.Triangle.cauchy.{u_2} {J : Type u_2} [Fintype J] {b : J → ℝ} (hb : ∀ (a : J), 0 ≤ b a) (f g : J → ℝ) :
+  (Frankl.SignalMean.E b fun a => f a * g a) ^ 2 ≤
+    (Frankl.SignalMean.E b fun a => f a ^ 2) * Frankl.SignalMean.E b fun a => g a ^ 2
+Frankl.Triangle.square_avg.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J] {w : I → ℝ} {d : I → I → ℝ}
+  {V : ℝ} (F : Frankl.Triangle.Frame J d V) (hw : Frankl.SignalMean.Law w) :
+  (Frankl.SignalMean.E F.b fun a => Frankl.Triangle.avg w F.z a ^ 2) = V - Frankl.SignalMean.pair w d
+Frankl.Triangle.square_ends.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype J] {d : I → I → ℝ} {V : ℝ}
+  (F : Frankl.Triangle.Frame J d V) (i j : I) :
+  (Frankl.SignalMean.E F.b fun a => (F.z i a + F.z j a) ^ 2) = 4 * V - 2 * d i j
+Frankl.Triangle.mixed_avg.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J] {w : I → ℝ} {d : I → I → ℝ}
+  {V : ℝ} (F : Frankl.Triangle.Frame J d V) (hw : Frankl.SignalMean.Law w) (i j : I) :
+  (Frankl.SignalMean.E F.b fun a => (F.z i a + F.z j a) * Frankl.Triangle.avg w F.z a) =
+    2 * V - Frankl.SignalMean.E w fun k => d j k + d k i
+Frankl.Triangle.gap_pos {V m D : ℝ} (hm : m < V) (hD : D < 2 * m) : D < Frankl.Triangle.lower V m D
+Frankl.Triangle.conditional.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J] {w : I → ℝ} {d : I → I → ℝ}
+  {V m : ℝ} (F : Frankl.Triangle.Frame J d V) (hw : Frankl.SignalMean.Law w) (hmu : m ≤ Frankl.SignalMean.pair w d)
+  (i j : I) : Frankl.Triangle.lower V m (d i j) ≤ Frankl.SignalMean.E w fun k => d j k + d k i
+Frankl.Triangle.weighted_bits.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J] {u : J → ℝ}
+  {X : J → I → ℝ} {p : ℝ} (P : Frankl.Triangle.Price) (h : Frankl.Distances.Columns u X p) (hV : p * (1 - p) ≤ P.V)
+  (hp : p < 2 * P.m) {w : I → ℝ} (hw : Frankl.SignalMean.Law w) {R₁ B B' Γ a : ℝ} (hB : 0 < B) (hb : 0 < B')
+  (hΓ : 0 ≤ Γ + a) (hprice : B' * (2 + P.t * R₁) ≤ B * (2 + P.t * P.r))
+  (hmu : P.m ≤ Frankl.SignalMean.pair w (Frankl.Distances.dist u X))
+  (hu : Frankl.SignalMean.pair w (Frankl.Distances.dist u X) ≤ R₁) (hr : P.r ≤ R₁)
+  (tested : P.Tested (Frankl.Distances.dist u X) ((Γ + a) / B)) :
+  (B' * Frankl.SignalMean.pair w fun i j => Frankl.Distances.dist u X i j ^ 2) - Γ ≤
+    B' * P.C * Frankl.SignalMean.pair w (Frankl.Distances.dist u X) + a
+Frankl.Triangle.Price.g_pos (P : Frankl.Triangle.Price) {d : ℝ} (hd : 0 ≤ d) : 0 ≤ P.g d
+Frankl.Triangle.Price.n_pos (P : Frankl.Triangle.Price) {d : ℝ} (hd : 0 ≤ d) : 0 ≤ P.n d
+Frankl.Triangle.Price.g_sub_n (P : Frankl.Triangle.Price) (d : ℝ) : P.g d - P.n d = d ^ 2 - P.C * d
+Frankl.Triangle.Price.scale_pos (P : Frankl.Triangle.Price) : 0 < 2 + P.t * P.r
+Frankl.Triangle.Price.U_anti (P : Frankl.Triangle.Price) {d x y : ℝ} (hd : 0 ≤ d) (hx : 0 ≤ x) (hy : x ≤ y) :
+  P.U y d ≤ P.U x d
+Frankl.Triangle.Price.h_mono (P : Frankl.Triangle.Price) {d x y : ℝ} (hd : 0 ≤ d) (hx : 0 ≤ x) (hy : x ≤ y) :
+  P.h x d ≤ P.h y d
+Frankl.Triangle.Price.weight_pos (P : Frankl.Triangle.Price) {d : ℝ} (x : ℝ) (hd : d < 2 * P.m) : 0 ≤ P.weight x d
+Frankl.Triangle.Price.expand (P : Frankl.Triangle.Price) (b x d e f : ℝ) (hd : d < 2 * P.m) :
+  P.edge x d e f + b * P.h x d = P.split b x d e f
+Frankl.Triangle.Price.split_anti (P : Frankl.Triangle.Price) {d e f x y b : ℝ} (hd : 0 ≤ d) (hd' : d < 2 * P.m)
+  (he : d ≤ e + f) (hb : b ≤ 1) (hx : 0 ≤ x) (hy : x ≤ y) : P.split b y d e f ≤ P.split b x d e f
+Frankl.Triangle.Price.edge_anti (P : Frankl.Triangle.Price) {d e f x y : ℝ} (hd : 0 ≤ d) (hd' : d < 2 * P.m)
+  (he : d ≤ e + f) (hx : 0 ≤ x) (hy : x ≤ y) : P.edge y d e f ≤ P.edge x d e f
+Frankl.Triangle.Price.hp (P : Frankl.Triangle.Price) (x d : ℝ) : 0 ≤ P.h x d
+Frankl.Triangle.Price.zp (P : Frankl.Triangle.Price) (x d : ℝ) : 0 ≤ P.z x d
+Frankl.Triangle.Price.wedge_symm (P : Frankl.Triangle.Price) (x d e f : ℝ) : P.wedge x d e f = P.wedge x e d f
+Frankl.Triangle.Price.wedge_zero (P : Frankl.Triangle.Price) (x d e f : ℝ) (he : e ≤ P.V) : P.wedge x d e f = 0
+Frankl.Triangle.Price.wedge_full (P : Frankl.Triangle.Price) (x d e f : ℝ) (hd : P.V < d) (he : P.V < e) :
+  P.wedge x d e f = -P.debit x d e f
+Frankl.Triangle.Price.debit_mono (P : Frankl.Triangle.Price) {d e f x y : ℝ} (hd : P.V < d) (he : P.V < e)
+  (hf : P.V < f) (hx : 0 ≤ x) (hy : x ≤ y) : P.debit x d e f ≤ P.debit y d e f
+Frankl.Triangle.Price.beta_bounds (P : Frankl.Triangle.Price) {f : ℝ} (hf : 0 ≤ f) (hv : f ≤ P.V) :
+  0 ≤ P.beta f ∧ P.beta f ≤ 1
+Frankl.Triangle.Price.near_wedge (P : Frankl.Triangle.Price) (x d e f : ℝ) (hf : f ≤ P.V) :
+  P.wedge x d e f ≤ P.beta f * (P.h x d + P.h x e)
+Frankl.Triangle.Price.rotate (P : Frankl.Triangle.Price) (x d e f : ℝ) : P.total x d e f = P.total x e f d
+Frankl.Triangle.Price.reverse (P : Frankl.Triangle.Price) (x d e f : ℝ) : P.total x d e f = P.total x d f e
+Frankl.Triangle.Price.near_bound (P : Frankl.Triangle.Price) {d e f : ℝ} (h1 : d < 2 * P.m) (h2 : e < 2 * P.m)
+  (h3 : f < 2 * P.m) (hv : f ≤ P.V) (x : ℝ) : P.total x d e f ≤ P.near x d e f
+Frankl.Triangle.Price.far_eq (P : Frankl.Triangle.Price) {d e f : ℝ} (h1 : d < 2 * P.m) (h2 : e < 2 * P.m)
+  (h3 : f < 2 * P.m) (hd : P.V < d) (he : P.V < e) (hf : P.V < f) (x : ℝ) : P.total x d e f = P.far x d e f
+Frankl.Triangle.Price.bound_sorted (P : Frankl.Triangle.Price) {d e f x y : ℝ} (hf : 0 ≤ f) (he : f ≤ e) (hd : e ≤ d)
+  (h1 : d < 2 * P.m) (ht : d ≤ e + f) (hx : 0 ≤ x) (hy : x ≤ y) : P.total y d e f ≤ P.check x d e f
+Frankl.Triangle.Price.below (P : Frankl.Triangle.Price) {d e f y : ℝ} (hy : 0 ≤ y) (hf : 0 ≤ f) (he : f ≤ e)
+  (hd : e ≤ d) (h1 : d < 2 * P.m) (ht : d ≤ e + f) (hc : d ≤ P.C) : P.total y d e f ≤ 0
+Frankl.Triangle.Price.sorted_test.{u_1} {I : Type u_1} (P : Frankl.Triangle.Price) {d : I → I → ℝ} {y : ℝ} (hy : 0 ≤ y)
+  (hd : ∀ (i j : I), 0 ≤ d i j) (hl : ∀ (i j : I), d i j < 2 * P.m) (ht : ∀ (i j k : I), d i j ≤ d j k + d k i)
+  (tested : P.Tested d y) (i j k : I) (h1 : d k i ≤ d j k) (h2 : d j k ≤ d i j) : P.total y (d i j) (d j k) (d k i) ≤ 0
+Frankl.Triangle.Price.all_orders.{u_1} {I : Type u_1} (P : Frankl.Triangle.Price) {d : I → I → ℝ} {y : ℝ} (hy : 0 ≤ y)
+  (hd : ∀ (i j : I), 0 ≤ d i j) (hl : ∀ (i j : I), d i j < 2 * P.m) (hs : ∀ (i j : I), d i j = d j i)
+  (ht : ∀ (i j k : I), d i j ≤ d j k + d k i) (tested : P.Tested d y) (i j k : I) :
+  P.total y (d i j) (d j k) (d k i) ≤ 0
+Frankl.Triangle.Price.projected.{u_1, u_2} (P : Frankl.Triangle.Price) {I : Type u_1} {J : Type u_2} [Fintype I]
+  [Fintype J] {w : I → ℝ} {d : I → I → ℝ} (F : Frankl.Triangle.Frame J d P.V) (hw : Frankl.SignalMean.Law w) (y : ℝ) :
+  0 ≤ Frankl.Triangle.tri w fun i j k => P.wedge y (d i j) (d k i) (d j k)
+Frankl.Triangle.Price.expand_mean.{u_1} (P : Frankl.Triangle.Price) {I : Type u_1} [Fintype I] {w : I → ℝ}
+  (hw : Frankl.SignalMean.Law w) (d : I → I → ℝ) (y : ℝ) :
+  Frankl.Triangle.tri w (P.chargeAt y d) =
+    ((Frankl.Triangle.tri w fun i j k => P.g (d i j) * (P.g (d j k) + P.g (d k i))) -
+            ((2 - P.t * P.r) * y * Frankl.SignalMean.pair w (P.positive d) + P.t * Frankl.SignalMean.pair w d * y ^ 2) +
+          Frankl.Triangle.tri w fun i j k =>
+            P.weight y (d i j) * (d j k + d k i - Frankl.Triangle.lower P.V P.m (d i j))) -
+        (2 + P.t * P.r) * y * Frankl.SignalMean.pair w (P.negative d) +
+      Frankl.Triangle.tri w fun i j k => P.wedge y (d i j) (d k i) (d j k)
+Frankl.Triangle.Price.averaged.{u_1, u_2} (P : Frankl.Triangle.Price) {I : Type u_1} {J : Type u_2} [Fintype I]
+  [Fintype J] {w : I → ℝ} {d : I → I → ℝ} {y : ℝ} (F : Frankl.Triangle.Frame J d P.V) (hw : Frankl.SignalMean.Law w)
+  (hy : 0 ≤ y) (hd : ∀ (i j : I), 0 ≤ d i j) (hl : ∀ (i j : I), d i j < 2 * P.m)
+  (ht : ∀ (i j k : I), d i j ≤ d j k + d k i) (hmu : P.m ≤ Frankl.SignalMean.pair w d) (tested : P.Tested d y) :
+  2 * Frankl.SignalMean.pair w (P.positive d) ^ 2 ≤
+    (2 - P.t * P.r) * y * Frankl.SignalMean.pair w (P.positive d) + P.t * Frankl.SignalMean.pair w d * y ^ 2 +
+      (2 + P.t * P.r) * y * Frankl.SignalMean.pair w (P.negative d)
+Frankl.Triangle.Price.pair_difference.{u_1} (P : Frankl.Triangle.Price) {I : Type u_1} [Fintype I] (w : I → ℝ)
+  (d : I → I → ℝ) :
+  Frankl.SignalMean.pair w (P.positive d) - Frankl.SignalMean.pair w (P.negative d) =
+    (Frankl.SignalMean.pair w fun i j => d i j ^ 2) - P.C * Frankl.SignalMean.pair w d
+Frankl.Triangle.Price.quadratic (P : Frankl.Triangle.Price) {M N y u R₁ : ℝ} (hy : 0 ≤ y) (hN : 0 ≤ N) (hu : u ≤ R₁)
+  (hr : P.r ≤ R₁) (h : 2 * M ^ 2 ≤ (2 - P.t * P.r) * y * M + P.t * u * y ^ 2 + (2 + P.t * P.r) * y * N) :
+  (2 + P.t * P.r) * (M - N) ≤ (2 + P.t * R₁) * y
+Frankl.Triangle.Price.signed.{u_1, u_2} (P : Frankl.Triangle.Price) {I : Type u_1} {J : Type u_2} [Fintype I]
+  [Fintype J] {w : I → ℝ} {d : I → I → ℝ} {y R₁ : ℝ} (F : Frankl.Triangle.Frame J d P.V) (hw : Frankl.SignalMean.Law w)
+  (hy : 0 ≤ y) (hd : ∀ (i j : I), 0 ≤ d i j) (hl : ∀ (i j : I), d i j < 2 * P.m)
+  (ht : ∀ (i j k : I), d i j ≤ d j k + d k i) (hmu : P.m ≤ Frankl.SignalMean.pair w d)
+  (hu : Frankl.SignalMean.pair w d ≤ R₁) (hr : P.r ≤ R₁) (tested : P.Tested d y) :
+  (2 + P.t * P.r) * ((Frankl.SignalMean.pair w fun i j => d i j ^ 2) - P.C * Frankl.SignalMean.pair w d) ≤
+    (2 + P.t * R₁) * y
+Frankl.Triangle.Price.extended.{u_1, u_2} (P : Frankl.Triangle.Price) {I : Type u_1} {J : Type u_2} [Fintype I]
+  [Fintype J] {w : I → ℝ} {d : I → I → ℝ} {R₁ B B' Γ a : ℝ} (F : Frankl.Triangle.Frame J d P.V)
+  (hw : Frankl.SignalMean.Law w) (hB : 0 < B) (hb : 0 < B') (hΓ : 0 ≤ Γ + a)
+  (hprice : B' * (2 + P.t * R₁) ≤ B * (2 + P.t * P.r)) (hd : ∀ (i j : I), 0 ≤ d i j) (hl : ∀ (i j : I), d i j < 2 * P.m)
+  (ht : ∀ (i j k : I), d i j ≤ d j k + d k i) (hmu : P.m ≤ Frankl.SignalMean.pair w d)
+  (hu : Frankl.SignalMean.pair w d ≤ R₁) (hr : P.r ≤ R₁) (tested : P.Tested d ((Γ + a) / B)) :
+  (B' * Frankl.SignalMean.pair w fun i j => d i j ^ 2) - Γ ≤ B' * P.C * Frankl.SignalMean.pair w d + a
+Frankl.Triangle.Diameter.small_side {C d e g U : ℝ} (he : 0 ≤ e) (hle : e ≤ C) (hg : 0 ≤ g) (hgd : g ≤ d) (hU : 0 ≤ U)
+  (hp : Frankl.Triangle.Diameter.f C d ≤ 2 * U) :
+  Frankl.Triangle.Diameter.f C e + Frankl.Triangle.Diameter.f C g ≤ 2 * U
+Frankl.Triangle.Diameter.long_sides {V C d e g k U : ℝ} (hV : 0 < V) (hc : 0 ≤ C) (hk : 0 ≤ k) (hd : U ≤ V * (d - C))
+  (h :
+    V * (k ^ 2 + Frankl.Triangle.Diameter.f C d + Frankl.Triangle.Diameter.f C e + Frankl.Triangle.Diameter.f C g) ≤
+      (2 * V + C + 2 * k) * U) :
+  Frankl.Triangle.Diameter.f C e + Frankl.Triangle.Diameter.f C g ≤ 2 * U
+Frankl.Triangle.Diameter.short_diameter.{u_1} {I : Type u_1} {V C U : ℝ} {d : I → I → ℝ} (hn : ∀ (i j : I), 0 ≤ d i j)
+  {D : ℝ} (s : Finset I) (w : I → ℝ) (hw : ∀ (i : I), 0 ≤ w i) (hb : ∀ (i j : I), i ∈ s → j ∈ s → d i j ≤ D)
+  (hV : 0 < V) (hU : 0 ≤ U) (hd : V * (D - C) ≤ U) (hm : Frankl.Distances.energy w d s ≤ V * (∑ i ∈ s, w i) ^ 2) :
+  2 * Frankl.Distances.energy w (fun i j => Frankl.Triangle.Diameter.f C (d i j)) s ≤ 2 * U * (∑ i ∈ s, w i) ^ 2
+Frankl.Triangle.Diameter.diameter_bound.{u_1} {I : Type u_1} [DecidableEq I] {V C U : ℝ} {d : I → I → ℝ}
+  (hs : ∀ (i j : I), d i j = d j i) (hz : ∀ (i : I), d i i = 0) (hn : ∀ (i j : I), 0 ≤ d i j) (hV : 0 < V) (hc : 0 ≤ C)
+  (hU : 0 ≤ U)
+  (mean : ∀ (s : Finset I) (w : I → ℝ), (∀ (i : I), 0 ≤ w i) → Frankl.Distances.energy w d s ≤ V * (∑ i ∈ s, w i) ^ 2)
+  (pairTest : ∀ (i j : I), Frankl.Triangle.Diameter.f C (d i j) ≤ 2 * U)
+  (tripleTest :
+    ∀ (i j k : I),
+      d i k ≤ d i j →
+        d j k ≤ d i j →
+          C < d i k →
+            C < d j k →
+              U < V * (d i j - C) → Frankl.Triangle.Diameter.f C (d i k) + Frankl.Triangle.Diameter.f C (d j k) ≤ 2 * U)
+  (s : Finset I) (w : I → ℝ) (hw : ∀ (i : I), 0 ≤ w i) :
+  2 * Frankl.Distances.energy w (fun i j => Frankl.Triangle.Diameter.f C (d i j)) s ≤ 2 * U * (∑ i ∈ s, w i) ^ 2
+Frankl.Triangle.Diameter.mean_energy.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype J] {V p : ℝ} {u : J → ℝ}
+  {X : J → I → ℝ} (h : Frankl.Distances.Columns u X p) (hV : p * (1 - p) ≤ V) (s : Finset I) (w : I → ℝ) :
+  Frankl.Distances.energy w (Frankl.Distances.dist u X) s ≤ V * (∑ i ∈ s, w i) ^ 2
+Frankl.Triangle.Diameter.valid.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype J] {p : ℝ} {u : J → ℝ} {X : J → I → ℝ}
+  (h : Frankl.Distances.Columns u X p) :
+  (∀ (i : I), Frankl.Distances.dist u X i i = 0) ∧
+    (∀ (i j : I), 0 ≤ Frankl.Distances.dist u X i j) ∧ ∀ (i j : I), Frankl.Distances.dist u X i j ≤ p
+Frankl.Triangle.Diameter.small_support.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J]
+  {V C B Γ a p : ℝ} {u : J → ℝ} {X : J → I → ℝ} (h : Frankl.Distances.Columns u X p) (hV : p * (1 - p) ≤ V) (hv : 0 < V)
+  (hc : 0 ≤ C) (hb : 0 < B) (ha : 0 ≤ Γ + a) {w : I → ℝ} (hw : Frankl.SignalMean.Law w)
+  (pairs : ∀ (i j : I), B * Frankl.Triangle.Diameter.f C (Frankl.Distances.dist u X i j) ≤ 2 * (Γ + a))
+  (triples :
+    ∀ (i j k : I),
+      C < Frankl.Distances.dist u X i j →
+        C < Frankl.Distances.dist u X i k →
+          C < Frankl.Distances.dist u X j k →
+            ∃ t,
+              0 ≤ t ∧
+                B * V *
+                    (t ^ 2 + Frankl.Triangle.Diameter.f C (Frankl.Distances.dist u X i j) +
+                        Frankl.Triangle.Diameter.f C (Frankl.Distances.dist u X i k) +
+                      Frankl.Triangle.Diameter.f C (Frankl.Distances.dist u X j k)) ≤
+                  (2 * V + C + 2 * t) * (Γ + a)) :
+  (B * Frankl.SignalMean.pair w fun i j => Frankl.Distances.dist u X i j ^ 2) - Γ ≤
+    B * C * Frankl.SignalMean.pair w (Frankl.Distances.dist u X) + a
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
@@ -2743,6 +3001,7 @@ replaying Frankl.MarkScore
 replaying Frankl.Hidden
 replaying Frankl.SignalGram
 replaying Frankl.Cone
+replaying Frankl.TriangleSort
 replaying Frankl.SignalCap
 replaying Frankl.CommonParabola
 replaying Frankl.CouplingVariation
@@ -2757,9 +3016,11 @@ replaying Frankl.BlockLift
 replaying Frankl.Finite
 replaying Frankl.CommonBlocks
 replaying Frankl.SignalTree
+replaying Frankl.TrianglePrice
 replaying Frankl.SectionCaps
 replaying Frankl.Clipped
 replaying Frankl.SignalChain
+replaying Frankl.TriangleSupport
 replaying Frankl.SignalFamily
 replaying Frankl.Cut
 replaying Frankl.Facets
@@ -2774,6 +3035,7 @@ replaying Frankl.Prefix
 replaying Frankl.SignalMean
 replaying Frankl.SignalRoot
 replaying Frankl.Projection
+replaying Frankl.TriangleAverage
 replaying Frankl.BlockTrace
 replaying Frankl.CouplingRate
 replaying Frankl.Delayed
@@ -2781,9 +3043,11 @@ replaying Frankl.CommonTree
 replaying Frankl.Wide
 replaying Frankl.CommonBinary
 replaying Frankl.CommonFamily
+replaying Frankl.TriangleCondition
 replaying Frankl.Stabilize
 replaying Frankl.CommonCount
 replaying Frankl.SignalSplit
+replaying Frankl.TriangleFrame
 replaying Frankl.Arrows
 replaying Frankl.Multiple
 replaying Frankl.Profile
@@ -2792,6 +3056,7 @@ replaying Frankl.PairCurve
 replaying Frankl.Credit
 replaying Frankl.Grouping
 replaying Frankl.Shortfall
+replaying Frankl.TriangleWedge
 replaying Frankl.Information
 replaying Frankl.Fibre
 replaying Frankl.Support
@@ -2803,19 +3068,24 @@ replaying Frankl.SignalRolle
 replaying Frankl.Allocation
 replaying Frankl.CommonMixture
 replaying Frankl.BlockKernel
+replaying Frankl.TriangleBits
 replaying Frankl.CommonThreshold
 replaying Frankl.SignalSharp
 replaying Frankl.Discount
 replaying Frankl.PairSign
 replaying Frankl.ExitRule
 replaying Frankl.Geometry
+replaying Frankl.TriangleOrder
+replaying Frankl.TriangleMean
 replaying Frankl.SignalDiagonal
 replaying Frankl.SignalKernel
 replaying Frankl.Flexible
 replaying Frankl.Majorant
 replaying Frankl.Faces
+replaying Frankl.TriangleSigned
 replaying Frankl.Atoms
 replaying Frankl.SignalFifth
 replaying Frankl.Branches
 replaying Frankl.Envelope
+replaying Frankl.TriangleDiameter
 replaying Frankl.CommonBudget

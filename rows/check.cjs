@@ -260,10 +260,11 @@ function sizeTerm(lam,E){
     return v-c0-up(t,1,2)-fee+(Math.floor(M/2)-16)*Math.min(0,down(c0-c2,1,M)-fee);
 }
 // Minimum over size and the endpoints of each multi-affine comparison.
-function price(E){
+function price(E,policy){
     let {p0,p1,h0,h1,w0,w1,mode,A,B,c,z,u,v,cost}=E;
     let rat=mode>=2?rates[mode-2]:null;
     if(rat){
+        if(policy)rat=policy.rate(E,rat);
         check(rat[0]<=p0&&p1<=rat[1]&&rat[2]*U===B);
         if(rat.length>7)check(rat[7]<=p0-w1&&p1-w0<=rat[8]);
     }
@@ -277,7 +278,10 @@ function price(E){
             if(mode===0)tri=-Math.max(0,up(B,up(p1*U,p-w)));
             else if(mode===1){
                 tri=Infinity;
-                for(let [d,g] of pairs(i))tri=Math.min(tri,g-up(B,up(d,p-w)));
+                for(let [d,g] of pairs(i)){
+                    let discount=policy?policy.discount(E,d):0;
+                    tri=Math.min(tri,g-up(B,up(d,p-w)-discount));
+                }
             }else{
                 let [a,b,,C,,l,r]=rat;
                 let val=((b-i)*l+(i-a)*r)*(S/100000000);
@@ -295,7 +299,7 @@ function price(E){
     return ans-allowance;
 }
 // Bound J, J minus the mark price, and the residual target for each box.
-function env(leaf,M,first=601){
+function env(leaf,M,first=601,policy=null){
     let [[p0,p1,h0,h1,w0,w1],[mode,coef]]=leaf;
     let [c,A,B,t,z,u,v,r,...beta]=coef.map(a=>exact(a*(S/100000000)));
     check(B>=0&&t>=0&&r>=0&&beta.length<=terms.length&&coef.length>=8);
@@ -348,7 +352,7 @@ function env(leaf,M,first=601){
         empty=Math.max(empty,down(S-eu(-y),Y[0])-up(peak,y));
     }
     let E={M,first,p0,p1,h0,h1,w0,w1,mode,c,A,B,t,z,u,v,r,Y,J,ycurve,cost,fee,pad,mj,mk,c0,c2,empty};
-    E.goal=exact(Math.max(-S,-price(E))*M-empty);
+    E.goal=exact(Math.max(-S,-price(E,policy))*M-empty);
     return E;
 }
 
@@ -789,5 +793,6 @@ function main(args,write){
     write("Verified incremental certificate for odd sizes 601 through 617");
 }
 
-module.exports={main};
+module.exports={main,S,U,check,exact,down,up,el,lu,arithmetic,cover,grid,env,
+                cells,fill,scalar,slope,ambiguity,pieces};
 if(require.main===module)main(process.argv.slice(2),console.log);

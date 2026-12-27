@@ -1294,3 +1294,124 @@ import Frankl
 #check Frankl.CommonTree.chain
 #check Frankl.CommonTree.induction_bound
 #check Frankl.CommonTree.bound
+
+#print axioms Frankl.Triangle.commute
+#print axioms Frankl.Triangle.tri_rot
+#print axioms Frankl.Triangle.tri_add
+#print axioms Frankl.Triangle.tri_cyc
+#print axioms Frankl.Triangle.tri_mono
+#print axioms Frankl.Triangle.tri_zero
+#print axioms Frankl.Triangle.tri_adjacent
+#print axioms Frankl.Triangle.tri_cross
+#print axioms Frankl.Triangle.symmetric
+#print axioms Frankl.Triangle.sum_of_squares
+#print axioms Frankl.Triangle.distance_mean
+#print axioms Frankl.Triangle.residual_prod
+#print axioms Frankl.Triangle.projected_nonneg
+#print axioms Frankl.Triangle.cauchy
+#print axioms Frankl.Triangle.square_avg
+#print axioms Frankl.Triangle.square_ends
+#print axioms Frankl.Triangle.mixed_avg
+#print axioms Frankl.Triangle.gap_pos
+#print axioms Frankl.Triangle.conditional
+#print axioms Frankl.Triangle.weighted_bits
+#print axioms Frankl.Triangle.Price.g_pos
+#print axioms Frankl.Triangle.Price.n_pos
+#print axioms Frankl.Triangle.Price.g_sub_n
+#print axioms Frankl.Triangle.Price.scale_pos
+#print axioms Frankl.Triangle.Price.U_anti
+#print axioms Frankl.Triangle.Price.h_mono
+#print axioms Frankl.Triangle.Price.weight_pos
+#print axioms Frankl.Triangle.Price.expand
+#print axioms Frankl.Triangle.Price.split_anti
+#print axioms Frankl.Triangle.Price.edge_anti
+#print axioms Frankl.Triangle.Price.hp
+#print axioms Frankl.Triangle.Price.zp
+#print axioms Frankl.Triangle.Price.wedge_symm
+#print axioms Frankl.Triangle.Price.wedge_zero
+#print axioms Frankl.Triangle.Price.wedge_full
+#print axioms Frankl.Triangle.Price.debit_mono
+#print axioms Frankl.Triangle.Price.beta_bounds
+#print axioms Frankl.Triangle.Price.near_wedge
+#print axioms Frankl.Triangle.Price.rotate
+#print axioms Frankl.Triangle.Price.reverse
+#print axioms Frankl.Triangle.Price.near_bound
+#print axioms Frankl.Triangle.Price.far_eq
+#print axioms Frankl.Triangle.Price.bound_sorted
+#print axioms Frankl.Triangle.Price.below
+#print axioms Frankl.Triangle.Price.sorted_test
+#print axioms Frankl.Triangle.Price.all_orders
+#print axioms Frankl.Triangle.Price.projected
+#print axioms Frankl.Triangle.Price.expand_mean
+#print axioms Frankl.Triangle.Price.averaged
+#print axioms Frankl.Triangle.Price.pair_difference
+#print axioms Frankl.Triangle.Price.quadratic
+#print axioms Frankl.Triangle.Price.signed
+#print axioms Frankl.Triangle.Price.extended
+#print axioms Frankl.Triangle.Diameter.small_side
+#print axioms Frankl.Triangle.Diameter.long_sides
+#print axioms Frankl.Triangle.Diameter.short_diameter
+#print axioms Frankl.Triangle.Diameter.diameter_bound
+#print axioms Frankl.Triangle.Diameter.mean_energy
+#print axioms Frankl.Triangle.Diameter.valid
+#print axioms Frankl.Triangle.Diameter.small_support
+#check Frankl.Triangle.commute
+#check Frankl.Triangle.tri_rot
+#check Frankl.Triangle.tri_add
+#check Frankl.Triangle.tri_cyc
+#check Frankl.Triangle.tri_mono
+#check Frankl.Triangle.tri_zero
+#check Frankl.Triangle.tri_adjacent
+#check Frankl.Triangle.tri_cross
+#check Frankl.Triangle.symmetric
+#check Frankl.Triangle.sum_of_squares
+#check Frankl.Triangle.distance_mean
+#check Frankl.Triangle.residual_prod
+#check Frankl.Triangle.projected_nonneg
+#check Frankl.Triangle.cauchy
+#check Frankl.Triangle.square_avg
+#check Frankl.Triangle.square_ends
+#check Frankl.Triangle.mixed_avg
+#check Frankl.Triangle.gap_pos
+#check Frankl.Triangle.conditional
+#check Frankl.Triangle.weighted_bits
+#check Frankl.Triangle.Price.g_pos
+#check Frankl.Triangle.Price.n_pos
+#check Frankl.Triangle.Price.g_sub_n
+#check Frankl.Triangle.Price.scale_pos
+#check Frankl.Triangle.Price.U_anti
+#check Frankl.Triangle.Price.h_mono
+#check Frankl.Triangle.Price.weight_pos
+#check Frankl.Triangle.Price.expand
+#check Frankl.Triangle.Price.split_anti
+#check Frankl.Triangle.Price.edge_anti
+#check Frankl.Triangle.Price.hp
+#check Frankl.Triangle.Price.zp
+#check Frankl.Triangle.Price.wedge_symm
+#check Frankl.Triangle.Price.wedge_zero
+#check Frankl.Triangle.Price.wedge_full
+#check Frankl.Triangle.Price.debit_mono
+#check Frankl.Triangle.Price.beta_bounds
+#check Frankl.Triangle.Price.near_wedge
+#check Frankl.Triangle.Price.rotate
+#check Frankl.Triangle.Price.reverse
+#check Frankl.Triangle.Price.near_bound
+#check Frankl.Triangle.Price.far_eq
+#check Frankl.Triangle.Price.bound_sorted
+#check Frankl.Triangle.Price.below
+#check Frankl.Triangle.Price.sorted_test
+#check Frankl.Triangle.Price.all_orders
+#check Frankl.Triangle.Price.projected
+#check Frankl.Triangle.Price.expand_mean
+#check Frankl.Triangle.Price.averaged
+#check Frankl.Triangle.Price.pair_difference
+#check Frankl.Triangle.Price.quadratic
+#check Frankl.Triangle.Price.signed
+#check Frankl.Triangle.Price.extended
+#check Frankl.Triangle.Diameter.small_side
+#check Frankl.Triangle.Diameter.long_sides
+#check Frankl.Triangle.Diameter.short_diameter
+#check Frankl.Triangle.Diameter.diameter_bound
+#check Frankl.Triangle.Diameter.mean_energy
+#check Frankl.Triangle.Diameter.valid
+#check Frankl.Triangle.Diameter.small_support

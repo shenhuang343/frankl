@@ -101,12 +101,26 @@ The [recorded output](check.txt) gives the theorem types, axiom reports and kern
 | [CommonCoarse](Frankl/CommonCoarse.lean) | Log-sum for coarser prefixes and the forecast of a union bit |
 | [CommonLoss](Frankl/CommonLoss.lean) | Entropy loss for a finite list of tests separating the supports of both laws |
 | [CommonCount](Frankl/CommonCount.lean) | The [explicit finite column count](../common/columns.md) with a frequency cap |
+| [TriangleMean](Frankl/TriangleMean.lean) | Three draws with replacement, cyclic averaging and adjacent products |
+| [TriangleFrame](Frankl/TriangleFrame.lean) | Gram representation with a constant coordinate and projected products |
+| [TriangleCondition](Frankl/TriangleCondition.lean) | Conditional Cauchy bound at fixed endpoints |
+| [TrianglePrice](Frankl/TrianglePrice.lean) | Splitting the signed expression into positive and negative parts |
+| [TriangleWedge](Frankl/TriangleWedge.lean) | Upper bounds on the Gram correction in both distance ranges |
+| [TriangleOrder](Frankl/TriangleOrder.lean) | Monotonicity up to a common trial value and the short-diameter case |
+| [TriangleSort](Frankl/TriangleSort.lean) | Reduction to ordered lengths including ties and repeated indices |
+| [TriangleAverage](Frankl/TriangleAverage.lean) | Average of the signed comparison under the original law |
+| [TriangleSigned](Frankl/TriangleSigned.lean) | Quadratic conclusion and extension of the mean-distance range |
+| [TriangleDiameter](Frankl/TriangleDiameter.lean) | Direct proof by simultaneous deletion at the endpoints of a diameter |
+| [TriangleSupport](Frankl/TriangleSupport.lean) | Small-support comparison for equifrequent binary columns |
+| [TriangleBits](Frankl/TriangleBits.lean) | Weighted comparison for equifrequent binary columns |
+
+The 60 statements in the Triangle modules verify the [two reductions](../rows/triples-zh.md) to inequalities on at most three columns. The Lean inputs are pointwise tests on distances and a budget. The interpretation in terms of a three-bit entropy gain, the interval computations and the rest of the size argument are outside this verification.
 
 The translation from a grouped sum to the variation of a function, the greedy order, the closing induction and the certificate computations are outside this formalization. In the earlier resampling results, the entropy arguments about conditioning on prefixes, the analytic lower estimates of Dumitru and Shao–Zhou, and the conversion of the numerical witnesses into theorems remain outside the formalization. The hidden-label resampling argument, the limiting order law, covariance arguments, analytic variance lemma and scalar enclosure code are also outside Lean. The earlier block rank arguments also use written proofs for entropy, spectral decomposition and limits. The four-point enumerations, history-dependent coupling constructions, product consistency and derivation of the aggregate budgets are outside Lean. The separate [signal proof](../signals/verification.md) includes the analytic estimates and the full finite induction from closure. The [threshold verification](../common/verification.md) describes the additional finite theorems and separates the asymptotic counting argument. The general conjecture remains open.
 
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 657 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. All 657 axiom reports list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `4323d1191ad6c50ed01e81c089f318da958ea53c05741214ba459c52dbcc3441`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 717 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. All 717 axiom reports list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `18368ab2c0ca8a5e3570a519dee1fa42de39b6819f446b08168d22ca46fbdf95`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 

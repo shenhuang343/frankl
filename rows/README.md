@@ -6,6 +6,8 @@
 
 The incremental step excludes a minimum counterexample of odd size **601 through 617**. The unrestricted conjecture remains open.
 
+[Directional derivation](directions-zh.md) · [Three-column proofs and arithmetic](triples-zh.md) · [Lean comparison theorems](../formal/Frankl/TriangleBits.lean)
+
 ## Assumptions and contributions
 
 We use [Long, version 10](https://hexagonmath.org/pdf/2612.01184v10), Theorems 1 and 2, for the starting size and column bounds. We use the structural conclusions of Lemmas 4 and 11 and the comparisons on up to three active columns in Sections 5 to 7 and the accompanying tables. The numerical inputs are from the pinned [521](https://github.com/long-mathematics/frankl-union-closed-sets/tree/18258f3fbf294ec1a6cb84071dc7559620c16998/research/finite521) and [601](https://github.com/long-mathematics/frankl-union-closed-sets/tree/5bacb24ef68849495be2122952ee679bb4f17bf5/research/finite601) packages, including the intermediate 551 refinements. We use the binary entropy inequality of [Chase and Lovett, Corollary 3.2](https://arxiv.org/abs/2211.11689).
@@ -144,4 +146,4 @@ For the degree consequence use Long's deletion argument. If $c$ is the third-lar
 node rows/check.cjs
 ~~~
 
-The offline checker verifies the incremental step given the listed inputs. The optional `node rows/rebuild.cjs` checks the provenance of the numerical data. See [verification.md](verification.md) for exact coverage, tests and the limits of the computation.
+The offline checker verifies the incremental step given the listed inputs. The optional `node rows/rebuild.cjs` checks the provenance of the numerical data. The separate checker in [triples.cjs](triples.cjs) recomputes the underlying 104 comparisons. See [verification.md](verification.md) for exact coverage, tests and the limits of the computation.
