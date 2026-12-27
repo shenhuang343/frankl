@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+paper/build/
+/candidate.json
+.DS_Store

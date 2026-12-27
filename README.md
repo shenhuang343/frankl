@@ -1,0 +1,63 @@
+# Frankl 猜想的两项部分结果
+
+**研究稿 · 2026 年 12 月 27 日 · OpenAI Codex**
+
+含中英文证明和可复核的数值证书。一般情形仍未解决。本文未经人工同行评审，不主张首证优先权。
+
+设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
+
+## 1. 密度达到 1/17 时，除分划代数外有严格多数
+
+[中文证明](density/proof-zh.md) · [English proof](density/README.md) · [证书](density/sections/)
+
+更精确的充分条件是
+
+$$
+\frac{|\mathcal F\cup\{\varnothing\}|}{2^n}\ \ge\
+\frac{3293}{56000},\qquad
+\frac{3293}{56000}<\frac1{17}.
+$$
+
+在该条件下，若 $p^*\le 1/2$，则 $\mathcal F$ 必由底集某个分划的所有块并集组成，每个元素的频率都等于 $1/2$。还给出了带单调权重的版本。证明改变了 [Long 第 2 版](https://hexagonmath.org/pdf/2612.08301v2) 在各坐标上的求和系数，改进了其中的 $3/50$ 门槛。
+
+例如，若 $n=16$ 且每个元素的频率都严格低于一半，添入空集后的大小若为奇数则至多为 **3,817**，若为偶数则至多为 **3,806**。
+
+## 2. 只用成员个数的频率下界
+
+[中文证明](finite/proof-zh.md) · [English proof](finite/README.md) · [证书](finite/witnesses.json)
+
+对 $N\ge2$，使用自然对数，有
+
+$$
+p^*\ \ge\ \min\left\{\frac12,\ \frac{701604297}{1735355000}
++\frac{40420}{347071\ln N}\right\}.
+$$
+
+证明从 [Dumitru 第 2 版](https://hexagonmath.org/pdf/2612.04815v2) 的两个熵不等式出发，在两个抽样实验中保留熵损失，用至多五个元素的联合分布估计它们。这给出约 $0.11646032/\ln N$ 的有限规模修正。关于其他渐近界及比较范围，见正文。
+
+## 核验方法 · Reproduction
+
+克隆仓库后在根目录运行。三个程序只需 Python 3.10 或更新版本的标准库，均可离线执行。
+
+```sh
+python3 -IBS density/verify.py
+python3 -IBS finite/verify.py
+python3 -IBS finite/check_integer.py
+```
+
+| 核验对象 | 已检查的范围 |
+|---|---|
+| 密度定理 | 10 张表、930 个叶节点、2,714 个六维生成元类列表、各分支的有理数运算 |
+| 有限规模下界 | 8 个区间中的 3,340 对向量，另用整数程序复核 6,464 个有序对和 611,000 对并集分解 |
+| 引用的计算 | [Long 检查器交叉核验](density/check_upstream.py)与 [Dumitru 完整复算日志](finite/dumitru-replay.txt) |
+
+程序核验的是有限计算部分。组合论和熵不等式的推导见证明，两份研究稿均引用了近期预印本的引理和命题。请按链接中的版本复核。
+
+## English guide
+
+These are two partial results on Frankl’s union-closed sets conjecture. Both are research drafts, without human peer review or a priority claim.
+
+- [Density and rigidity](density/README.md) proves a strict majority at augmented cube density at least $3293/56000$, with partition algebras as the only exception. It includes increasing positive weights.
+- [A finite-size frequency bound](finite/README.md) adds $40420/(347071\ln N)$ to Dumitru’s constant, capped at $1/2$. It uses up to five coordinates and a submodular score for the cross-unions.
+
+Run the three commands above with Python 3.10 or newer. They use only the standard library and require no network access. They verify the finite certificates. The analytic arguments and dependence on earlier work are explained in each note.
