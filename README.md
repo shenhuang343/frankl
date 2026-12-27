@@ -4,7 +4,7 @@
 
 含中英文证明和可复核的数值证书。一般情形仍未解决。本文未经人工同行评审。
 
-[900 行内的自由集](free/proof-zh.md) · [共用阈值与列数](common/columns-zh.md) · [混合模型](common/proof-zh.md) · [短标签与精确系数](signals/proof-zh.md) · [四列分组与频率](coupling/transfer-zh.md) · [极大列数与行数](blocks/proof-zh.md) · [全规模列数上界](columns/proof-zh.md) · [有限规模列数上界](dozen/proof-zh.md) · [有限规模频率下界](hidden/proof-zh.md) · [隐藏标签的熵估计](hidden/labels-zh.md) · [数值复核](hidden/verification.md)
+[619 行条件下界](rows/proof-zh.md) · [900 行内的自由集](free/proof-zh.md) · [共用阈值与列数](common/columns-zh.md) · [混合模型](common/proof-zh.md) · [短标签与精确系数](signals/proof-zh.md) · [四列分组与频率](coupling/transfer-zh.md) · [极大列数与行数](blocks/proof-zh.md) · [全规模列数上界](columns/proof-zh.md) · [有限规模列数上界](dozen/proof-zh.md) · [有限规模频率下界](hidden/proof-zh.md) · [隐藏标签的熵估计](hidden/labels-zh.md) · [数值复核](hidden/verification.md)
 
 **依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 657 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
@@ -105,7 +105,7 @@ $$
  \end{cases}
 $$
 
-例如，假想的 601 行反例只能有至多 49 个互异非零列。这个结论不依赖已有的反例行数下界，也没有使用 Dumitru 或 Shao–Zhou 的数值估计。证明采用 [Long 第 10 版](https://hexagonmath.org/pdf/2612.01184v10) 中按缺席权重抽样及比较前两列的思路，用四种权重函数和[边际频率的一致比较](formal/Frankl/PairCurve.lean)处理有限范围。
+例如，由这一估计单独可知，假想的 619 行反例至多有 51 个互异非零列。这个结论不依赖已有的反例行数下界，也没有使用 Dumitru 或 Shao–Zhou 的数值估计。证明采用 [Long 第 10 版](https://hexagonmath.org/pdf/2612.01184v10) 中按缺席权重抽样及比较前两列的思路，用四种权重函数和[边际频率的一致比较](formal/Frankl/PairCurve.lean)处理有限范围。
 
 ## 7. 对任意规模的反例给出显式列数上界
 
@@ -195,9 +195,17 @@ $$
 
 证明按逐步删点后的集合包含关系统计成对的行，又对列集以外部分相同的各组行分别计分。这是反例必须满足的结构限制，仍留下这些行数的可能性。
 
+## 13. 反例至少有 619 行的条件证明
+
+[中文证明](rows/proof-zh.md) · [English proof](rows/README.md) · [核验范围和外部输入](rows/verification.md) · [运行记录](rows/checked.txt)
+
+采用 [Long 第 10 版](https://hexagonmath.org/pdf/2612.01184v10) 的 601 行、16 列下界，方向引理和三列比较，以及 Chase–Lovett 的二元熵不等式，结合第 12 节的自由集定理，排除了最小反例有 601 至 617 行中的任一奇数行的可能。由此，严格反例至少有 **619 行**，并有至少三个互异非零列各出现至少 309 次。
+
+本次增量证明的 1,803 个区间都通过了整数检查。实际用到的 104 条基础比较已按系数核对到固定版本的记录。完整的上游证明仍为外部输入。本节未经人工同行评审，也未纳入本仓库的 Lean 核验。
+
 ## 核验方法 · Reproduction
 
-克隆仓库后在根目录运行。四列定理用 `bash coupling/verify.sh`，需要 C++20、GMP 与 Python。以下五十条 Python 命令只需 Python 3.10 或更新版本的标准库，均可离线执行。
+克隆仓库后在根目录运行。第 13 节用 `node rows/check.cjs`，需要 Node.js 18 或更新版本，可离线执行。四列定理用 `bash coupling/verify.sh`，需要 C++20、GMP 与 Python。以下五十条 Python 命令只需 Python 3.10 或更新版本的标准库，均可离线执行。
 
 ```sh
 python3 -IBS free/check.py
@@ -310,6 +318,7 @@ g++ -std=c++20 -O3 paired/exhaustive.cpp -o /tmp/paired-check
 
 These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [657 separately checked statements](formal/README.md) cover selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
 
+- [Conditional 619-member lower bound](rows/README.md) excludes the odd minimal sizes 601 through 617 given the stated inputs from Long v10 and Chase–Lovett. The [integer check](rows/check.cjs) covers the incremental argument. The [verification notes](rows/verification.md) distinguish the external inputs from the reproduced comparisons.
 - [Free sets through 900 rows](free/README.md) shows that in any strict counterexample of this size every choice of columns contains a subset of at least half its size containing no nonempty member. Every 18 columns contain a free ten. Through 770 rows every 16 contain a free nine. The proof includes its own local exclusions and [two rank computations](free/verification.md).
 - The [two-downset estimate](envelope/lines.md) proves the large-parameter bound and nine rational section bounds directly from finite intersection-closed families in Lean.
 - [Density and rigidity](envelope/README.md) proves a strict majority at augmented cube density at least $127947/3200000<1/25$, with partition algebras as the only exception. It includes increasing positive weights. The [1/17 note](density/README.md), [1/18 note](boundary/README.md), [1/19 note](layers/README.md), [1/20 note](joint/README.md), [1/21 note](flexible/README.md), [1/22 note](paired/README.md), [1/23 note](multiple/README.md) and [1/24 note](projection/README.md) give earlier stages of the argument. A [separate small-dimension proof](small/README.md) couples the later sections via a minimal nonempty row.

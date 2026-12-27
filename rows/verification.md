@@ -1,0 +1,112 @@
+# Parameters, directed bounds and scope
+
+**Research draft without independent human peer review.** [Theorem](README.md) · [Detailed proof in Chinese](proof-zh.md) · [Checker](check.cjs)
+
+## Reproduction
+
+With Node.js 18 or newer, from the repository root run
+
+~~~sh
+node rows/check.cjs
+~~~
+
+The full run uses local data only. Compare to [checked.txt](checked.txt). A short test and a range test are available.
+
+~~~sh
+node rows/check.cjs --test
+node rows/check.cjs 1200 1350
+~~~
+
+The endpoints of such a range are zero-based original indices, the right endpoint excluded. Both shortcuts omit the scalar subdivision. The short test includes the six original boxes requiring special treatment after changing index 1744 to pair mode, and that index itself. They give thirteen final boxes. The negative controls reject intersecting interiors, an invalid Gram extension, a mismatched quadratic coefficient and a comparison applied beyond its domain. They also try an excessive target and require failure.
+
+To compare the file of parameters to the pinned upstream data, use either command
+
+~~~sh
+node rows/rebuild.cjs
+node rows/rebuild.cjs /path/to/frankl-union-closed-sets
+~~~
+
+The first reads public files. The second uses `git show` on the two commits in an existing local clone. Both check 18 file digests from upstream manifests, reconstruct the numbers and compare the resulting file byte for byte. They do not run downloaded Python. For text checkouts with automatic CRLF conversion, keep `rows/inputs.json` in LF form for this byte comparison.
+
+## External inputs
+
+The [Long manuscript, version 10](https://hexagonmath.org/pdf/2612.01184v10) is used for the two starting bounds, the small-edge structure and the comparison of triples. The primary data come from Christopher Long's verification packages.
+
+* [finite521](https://github.com/long-mathematics/frankl-union-closed-sets/tree/18258f3fbf294ec1a6cb84071dc7559620c16998/research/finite521) supplies the initial partition, 47 tests, 164 base comparisons, their signed extensions and `tables.txt`.
+* [finite551](https://github.com/long-mathematics/frankl-union-closed-sets/tree/5bacb24ef68849495be2122952ee679bb4f17bf5/research/finite551) and [finite601](https://github.com/long-mathematics/frankl-union-closed-sets/tree/5bacb24ef68849495be2122952ee679bb4f17bf5/research/finite601) supply successively finer partitions and more comparisons. The partition sizes after dropping 49 infeasible boxes are 1090, 1153, 1302, 1795 and 1797. We reuse the numerical parameters from the last partition, including parameters designed for the fifteen-column case.
+
+The first 15 comparison rows use the small-support comparison, the next 89 the weighted one and the next 60 the signed Gram version. For a signed extension from endpoint $j_1$ to $v$, the new integer $b'$ obeys
+$$
+ b'(200000+t'v)\le b(200000+t'j_1).
+$$
+These extensions occupy indices 164 to 526. Then come four additions from `finite551/verify.py`, ten from `frontier`, nine from `dense` and two from `finite601`. [The reconstruction](rebuild.cjs) matches parent coefficients to entries of `tables.txt`, `run.txt` and the three `replay.txt` files. There are 104 referenced parents after removing duplicates, 83 of them in the first 164. Their indices appear at the end of [inputs.json](inputs.json). Row indices and modes differ by two. Bounds on $p$ and on $p-W$ for restricted rows are checked on the full closed box, also when moving a parameter vector to a new box.
+
+This file documents an **incremental certificate**. Comparing the coefficients to upstream output does not reprove the triple inequalities. The upstream arguments about the sizes through 600 and the fifteen-point case are inputs as well. The separate [free-set calculation](../free/verification.md) establishes the particular local property used in the suffix. No result from the density or mixture calculations in other directories is used. The Lean checks elsewhere in the repository do not cover this directory.
+
+## Partition and scaling
+
+`cover` verifies the volume and pairwise disjoint interiors of 1,797 original boxes together with 49 discarded boxes. All bounds are in thousandths of $p,h,W$, in that order. The enclosing product is $[0,500]\times[70,1000]\times[0,500]$. Volume equality gives coverage since finitely many closed boxes have a relatively open complement if they miss anything. Each discard contradicts $p^2\le W\le p$ strictly.
+
+The coefficients $(c,A,B,t,z,u,v,r_0,\beta_1,\ldots)$ are in units of $10^{-8}$. Missing trailing coefficients vanish. The plans in `check.cjs` make the following changes, with cuts shared by the two closed children. Each cut assigns a parameter vector to the lower part, then continues with the upper part.
+
+| Original index | Successive lower parts and their parameter indices | Final upper part |
+|---|---|---|
+| 368 | $h\le214$ uses 368, $W\le183$ uses 368, $p\le392$ uses 368, $p\le394$ uses 478 | 584 |
+| 1206 | $p\le389$ uses 1206, $W\le188$ uses 309 | 1206 |
+| 1744 | keep the coefficients, use mode 1 | whole box |
+
+The default suffix parameters are 100 score intervals, $\eta=1/10$ and $\theta=.018$. On indices 1137, 1301, 1305 and 1631 use $(200,1/8,.020)$. On the first part of index 1206 use $(400,1/7,.017)$. In each case the threshold is fixed before any choice of order. Use $\kappa=\min(.750,2t/r)$ rounded down when $r>0$.
+
+For pair mode the range of $p$ is contained in $[.330,.482]$. On $0\le D\le.230$ take zero pair gain. Above .230 interpolate the gain on a grid of step .001 up to .482, replacing $-x\log x$ in the input by its upper tangent at .020 for $x<.020$. This extends the bound to artificial corners with $D>p$. On the grid rectangle $q-D\ge .036$, each output cell is at least .001296 and the absolute magnitude of each pure second derivative of a cell is at most two. The positive part of either pure second derivative of the output entropy is at most $4\cdot2\cdot6$. The input reciprocal terms contribute at most $1.1(1/.036+2/.230+50)$, and differentiating the multiplier costs at most $2\phi\cdot4$. Their sum is less than 200. The tangent joins with matching first derivative. The two-variable chord allowance is therefore $2\cdot200(.001)^2/8=.00005$.
+
+For fixed $m$ the expression being bounded is concave in $h$ and affine in $W$ before taking the minimum over the indicated modes or distances. After accounting for the pair bound, the remaining $p$ quadratic has coefficient $-A-B-\phi(1.78)$. Subtract its positive part times the squared mesh width divided by four. The other products of $p,W,D$ are affine in each variable separately. Mode 0 takes $0\le D\le p_+$. Modes other than zero use a $p$ mesh of step .001. The size minimum is evaluated at all nine odd sizes for each corner. Rounding $\phi$ down in the multiplier uses positivity of $\log(mh)+1.78p+3.27W$, also at the artificial corners.
+
+For a power test the base cost uses $n=15$. Add the cost for one more column, using $h_+^2$, and charge 16 marked rows initially. Each additional column through $\lfloor617/2\rfloor$ gains at least $(c_0-c_2)/617$ and costs at most the same per-column power correction. Use the lesser of zero and this net gain for each of them. The program uses $c_0\ge c_2$ by construction. The empty-output allowance uses all nonnegative multiples of .05 through 6 as candidate supporting lines.
+
+## Interpolation in the row score
+
+For the envelope grid $N=4000$. Write $Y=e^P$ and let $E$ bound all its mesh values. Since $P''\ge-2B$, the global upper bound $E'=E\exp(B/(4N^2))$ suffices. Set $b_i$ to the nonnegative coefficients in the expansion of $2\sum_j\beta_j H_j$ in exponentials and powers, with slope or order $k_i$. Rounding these coefficients down gives an upper comparison function for $J$. Use $|F'|\le9$, $|F''|\le80$, and the nonnegative square in $Y''=Y(P''+(P')^2)$. The second derivative of this upper comparison function is bounded below by $-C$, where
+$$
+ C=2BE'+2|v|+18(|u|+2|v|)+80(|z|+|u|+|v|)
+   +\sum_i b_i(80+18k_i+k_i^2).
+$$
+The same lower curvature bound holds after subtracting a linear function. Add $C/(8N^2)$ to the two mesh maxima. For the local row credits one subtracts an upper estimate with the same padding, so the common padding cancels. Mark credits use the joint expression $J(1-w)-r_0w$ at the mesh points.
+
+Lower bounds on $Y$ are needed too. Here $P''\le \sum_j \beta_j b_j^2$, using the first tabulated parameter $b_j$ including the sign for powers. Multiply the minimum of the lower endpoint estimates on the fine mesh by $\exp(-\sum_j\beta_j b_j^2/(8N^2))$. The lower bound on $F$ uses the right endpoint. For one score interval and one weight interval, their sum ranges over two intervals, clipped at one. A marked upper endpoint always has score one. In particular `cells` never assumes monotonicity of $Y$.
+
+The homogeneous binary entropy and the norm drop are concave, homogeneous and nondecreasing on nonnegative inputs. For $a\ge b$ use $a$ times the lower chord at $b/a$ on a mesh of step .001. The norm uses exponent $T/(T-1)$, where $\eta=1/T$. Norm and entropy values at knots are rounded down. The discount is the lower arithmetic mean of the first $r$ powers of a lower bound on $2^{-1/T}$.
+
+## Scalar and suffix checks
+
+Let $a(x)=h_2(x)/x$. For $x\le .618$ all corrections $c-ka(x)$ are nonpositive. For $x\ge .9999$ put $L_0=-\log(1-x)\ge\log 10000>9.2$. Elementary bounds on $-\log x$ give
+$$
+ \frac{h_2(x^2)}{x h_2(x)}
+ \ge \frac{1+x}{x}\frac{L_0-\log 2+x^2}{L_0+1}
+ \ge 2(1-.695/10.2)>\phi+.240 .
+$$
+On the remaining interval `scalar` subdivides until either every correction is nonpositive or
+$$
+ a(h^2)\ge a(l)\left(\phi+\max_{c,k}(c-ka(h))\right)
+$$
+for the endpoints $l,h$. This is sufficient since $a$ is decreasing. In subsequent calculations `choice` can return any of the certified lines. Its comparison of products merely selects a line. The magnitude and direction of the inequality are evaluated separately with directed integer arithmetic.
+
+* Input entropy intervals for `high` have width .00025. Those in `witnessGain` have width .0005. At a left endpoint $x$ use $x$ as the factor for a positive coefficient, but the right endpoint for the entropy losses. `high` is valid on every interval.
+* `trial` uses at most seven slope updates. A trial that does not reach its proposed target still gives the lower bound returned. `lowest` keeps certified values while trying intermediate targets until the search interval is at most .002. For each selected position, its lower bound is the minimum over weight intervals. In `many` a cap on the trial value only limits how much can be certified at that position. The final comparison checks the sum.
+* On a cube boundary, slice by one coordinate to bound internal edges. For at least nine nonempty exterior patterns the first eight recursion steps count exactly the indicated number of patterns. At step nine the array also admits another part from an earlier entry of that same array, permitting all larger counts. The condition follows from the distinct exterior columns and closure. With $e=0$ use no projection. The remaining cases project off one direction with $e$ edges. The guaranteed omission counts in the full run are $7,3,2,2,1,1,0$ for $e=0,5,6,7,8,9,10$.
+* The upper bound on witness mass uses the left score endpoint and the lower bound on the reference uses the entire interval. Each dual line used for the divergence is valid on its own. Stopping early in this search only weakens the estimate. The minimum over scores of the contribution is a nondecreasing concave function of the coefficient of $F/h_+$. Interpolate lower chords at multiples of .01. At most five witnesses are needed without projection and three with projection.
+
+## Integer arithmetic
+
+One unit represents $10^{-11}$. Products and quotients that determine directed bounds use `BigInt`. Integer-valued array entries use the exact integer range of JavaScript numbers. The input entries for prices have absolute value at most $3\cdot10^{10}$ before scaling by $10^3$. All actual returned fixed-point quantities fit below $2^{53}$ in magnitude. The direct quotients by small integers in grid indexing, discounts and budgets have exact integer numerators with magnitude below $2^{53}$ and the floor or ceiling is unambiguous. In general the exact quotient of two such integers is either representable as an integer or at distance at least the reciprocal of the denominator from an integer. The error of correctly rounded division is strictly smaller than that distance. The chord index is also checked by multiplying back. Integer sums of the nonnegative curvature terms are checked for exact range. The few products in the search heuristic `choice` need no rounding guarantee.
+
+For exponentials `smallExp` uses the degree-five Taylor polynomial in units of $10^{-18}$ on $[0,1/1024]$. The tail is less than $3/(720\cdot1024^6)<10^{-18}$. Outward multiplication or division builds the table at multiples of $1/1024$ from $-26$ through $7$. One more residual factor gives the desired value. For arguments below $-26$ use zero and one final unit, with $e^{26}>10^{11}$ checked using $e^{6.5}$.
+
+For logs reduce to $[1,2)$ by exact powers of two. With $t=(x-1)/(x+1)\in[0,1/3]$, sum $2\sum_{j=1,3,\ldots,33} t^j/j$ downwards using Horner evaluation. The omitted tail is below one unit. Rounding $t$ down loses at most one unit in $t$, and computing $t^2$ loses at most two units including the first error. Each remaining Horner expression is bounded by $2/(1-1/9)=9/4$. The propagated error per step is at most $2+2(9/4)$ units plus one ninth of the next error. Even allowing for the final multiplication and 37 powers of two, adding 300 units suffices for the upper bound. The constant for $\log 2$ uses the same series with $t=1/3$ through degree 39, at $10^4$ times the working scale. The tail and the twenty roundings together cost less than 25 of these finer units. The two bounds on $\phi$ follow from the signs of $x^2-x-1$.
+
+## What was run
+
+Two arithmetic implementations used the same extracted parameters and suffix logic. The first used widened bounds on products and a degree-fourteen exponential on reduced arguments. The published integer version uses the separate table calculation above. They agreed on the classification and on the success of every case. The scalar subdivisions differ, with 233,320 terminal intervals in the first calculation and 233,302 in the published calculation. This comparison does not test for a shared mathematical error.
+
+The program reports a lower margin capped by the requested excess, $10^{-4}$ in units scaled by 617. The optimum may be larger. The output lines in [checked.txt](checked.txt) refer to the published checker. The mathematical proofs and the correspondence between proof and code still require independent review.
+
+The run here used the JavaScript engine V8, loading the CommonJS module with the JSON file as its input. The published output was reproduced by calling the module's full entry point on the files read back from GitHub. The reconstruction function was also run against the pinned public files. The optional Node.js download and local Git wrappers are supplied for reproduction. An attempted longer replay of Long's original Python packages stopped at an infrastructure disconnection. It is excluded from the completed checks above.

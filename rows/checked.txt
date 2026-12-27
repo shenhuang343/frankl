@@ -1,0 +1,18 @@
+Coverage, arithmetic and negative controls passed
+Unpaired omissions for 0,5,6,7,8,9,10 edges  7 3 2 2 1 1 0
+Passed [0, 150)
+Passed [150, 300)
+Passed [300, 450)
+Passed [450, 600)
+Passed [600, 750)
+Passed [750, 900)
+Passed [900, 1050)
+Passed [1050, 1200)
+Passed [1200, 1350)
+Passed [1350, 1500)
+Passed [1500, 1650)
+Passed [1650, 1797)
+1803 boxes, 579 direct, 1224 with suffix, 9792 cases
+Certified margin in scaled units  10000000 / 100000000000
+Scalar subintervals  233302
+Verified incremental certificate for odd sizes 601 through 617
