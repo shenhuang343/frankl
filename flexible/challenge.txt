@@ -1,0 +1,10 @@
+rejected twice: positive transfer with no drop on two direct-case groups
+rejected twice: one source without a direct group
+rejected twice: negative corrected drop with nonnegative ordinary drop
+rejected twice: source equals destination in size
+rejected twice: wrong terminal transfer
+rejected twice: one exit assignment above its available layers
+rejected twice: nonmonotone omission weight
+rejected twice: negative reserve
+rejected twice: valid local tests but excessive score
+PASS, both positive controls and nine negative controls

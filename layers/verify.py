@@ -151,7 +151,7 @@ def one_interval(a,b,h,d,H,tree,bonus=None):
     return Q(maxval,unit*SCALE),leaves
 
 
-def table(name,spec,root=ROOT/'sections',bonus=None):
+def table(name,spec,root=ROOT/'sections',bonus=None,needed=None):
     params,entries = json.loads((root/(name+'.json')).read_text(encoding='utf8'))
     check(tuple(map(Q,params))==tuple(map(Q,spec)))
     a,lo,end,inherited,cap = map(Q,spec)
@@ -167,6 +167,8 @@ def table(name,spec,root=ROOT/'sections',bonus=None):
         leaves += n
         lo = h
     check(lo==end)
+    if needed is not None:
+        check(worst<needed)
     print(name,len(entries),'intervals,',leaves,'leaves, upper',
           f'{ceildiv(worst.numerator*10**9,worst.denominator)}/1000000000')
     return leaves

@@ -39,12 +39,14 @@ def dist(z):
 
 
 def minor(z,d):
+    z = F(z)
     h = dist(2**d*z)
     return min(2*h,1-h)/2**d+sum(dist(2**i*z)/2**i for i in range(d))
 
 
 @cache
 def grid(d,low,high):
+    low,high = F(low),F(high)
     assert 2<=d<=12 and 0<=low<high<=F(1,3)
     knots = [F(i,6*2**d) for i in range(6*2**d+1) if i%6 in (0,2,3,4)]
     b = 1-low
@@ -52,7 +54,7 @@ def grid(d,low,high):
     x = [v for v in knots if v<high]+[high]
     y = [minor(v,d)-2*v for v in x]
     g = [max(0,2*v-F(1,2)) for v in x]
-    assert x[0]==0 and 0<=c<=1 and min(y)>=0
+    assert type(c) is F and x[0]==0 and 0<=c<=1 and min(y)>=0
     unit = lcm(*(s.denominator for s in x+y+g))
     return c,unit,tuple(tuple(int(s*unit) for s in row) for row in (x,y,g))
 
@@ -140,13 +142,13 @@ def leaf(a,c,H,tree,grid,xlo,xhi,extra=None):
     return last*x[-1]+F(suffix[0],unit)
 
 
-def replay(name,a,goal,where=HERE/'sections',bottom=F(0),end=F(1,3),bonus=None):
+def replay(name,a,goal,where=HERE/'sections',bottom=F(0),end=F(1,3),bonus=None,needed=None):
     data = (where/(name+'.json')).read_text()
     head,intervals = json.loads(data)
     assert tuple(map(F,head))==(a,bottom,end,0,goal)
     worst = None
     n = 0
-    low = bottom
+    low = F(bottom)
     for v,d,H,tree in intervals:
         top = F(v)
         assert type(d) is type(H) is int and 1<=H<N
@@ -177,11 +179,13 @@ def replay(name,a,goal,where=HERE/'sections',bottom=F(0),end=F(1,3),bonus=None):
             queue.extend(((u,left,r),(w,l,right)))
         low = top
     assert low==end and worst<goal
+    if needed is not None:
+        assert worst<needed
     print(name,'maximum rational leaf bound',worst)
     return n
 
 
-def small(d):
+def small(d,strict_first=False):
     n = 2**d
     p = [d*i-2*digits(i) for i in range(n+1)]
     l = lcm(*range(1,n+1))
@@ -210,6 +214,10 @@ def small(d):
             # Least sign sum of the required parity strictly above the cap.
             if d==6:
                 goal = F(-4*rows-(2 if rows!=3 else 0),3)
+                if strict_first:
+                    units = seq.count(1)
+                    if rows==1 or units>=3 or (units==2 and sum(i%2 for i in seq)==2):
+                        goal = F(-4*rows-4,3)
             else:
                 goal = min(2-F(4*rows,3),-F(rows,2))
             bad = (2*((goal-rows*d)//2+1)+rows*d)*l**3

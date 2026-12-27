@@ -220,6 +220,61 @@ Frankl.later_cylinder.{u_1} {α : Type u_1} [DecidableEq α] {P Q : Finset α} (
 Frankl.generator_free_iff.{u_1} {α : Type u_1} [DecidableEq α] {D E : Frankl.CubeFamily α} {I P X y : Finset α}
   {i j : α} (h : Frankl.Closed D) (down : ∀ Z ∈ D, P ⊆ Z → Z ⊆ X → Z ∈ E) (full : X ∈ D) (row : X ⊆ I) (p : P ⊆ X)
   (miss : i ∉ X) (hy : y ∈ Frankl.gens E X) (zero : j ∉ y) : j ∉ X ↔ y ∈ Frankl.cylinder I D P (insert i (insert j P)) j
+'Frankl.gen_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Fits.raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Fits.group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Fits.arrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Fits.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Fits.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.portion_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.sum_portion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.residual_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.tail_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LocalSep.inherit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LocalSep.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.empty_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.singleton_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LocalSep.even_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Frankl.Fits (k : ℕ) (R : ℕ → ℝ) (w : ℝ) : Prop
+number of parameters: 3
+fields:
+  Frankl.Fits.sign : ∀ (j : ℕ), 0 < j → j ≤ k → 0 ≤ R j
+  Frankl.Fits.alone : ∀ (j h : ℕ), 0 < j → j * (2 ^ h + 1) ≤ k → 2 * ↑h * w ≤ R j
+  Frankl.Fits.pair : ∀ (j h t : ℕ),
+      0 < j → j ≤ t → j + t ≤ k → j * 2 ^ h ≤ k → (↑k - ↑t) * (2 * ↑h * w) ≤ (↑k - ↑t) * R j + ↑t * R t
+constructor:
+  Frankl.Fits.mk {k : ℕ} {R : ℕ → ℝ} {w : ℝ} (sign : ∀ (j : ℕ), 0 < j → j ≤ k → 0 ≤ R j)
+    (alone : ∀ (j h : ℕ), 0 < j → j * (2 ^ h + 1) ≤ k → 2 * ↑h * w ≤ R j)
+    (pair :
+      ∀ (j h t : ℕ),
+        0 < j → j ≤ t → j + t ≤ k → j * 2 ^ h ≤ k → (↑k - ↑t) * (2 * ↑h * w) ≤ (↑k - ↑t) * R j + ↑t * R t) :
+    Frankl.Fits k R w
+def Frankl.corrected : ℕ → (ℕ → ℝ) → (ℕ → ℝ) → ℝ → ℕ → ℝ :=
+fun k R g b j => R j - g j + (b / ↑k - g k)
+def Frankl.portion : (ℕ → ℝ) → ℝ → ℕ → ℝ :=
+fun a x r => min x (a r) - min x (a (r + 1))
+def Frankl.LocalSep.{u_1} : {α : Type u_1} → Frankl.CubeFamily α → Prop :=
+fun {α} A => ∀ X ∈ A, ∀ i ∈ X, ∀ j ∈ X, (∀ Y ∈ A, i ∈ Y ↔ j ∈ Y) → i = j
+Frankl.Fits.arrows.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {Z : Finset α} {i : α} {R : ℕ → ℝ}
+  {w : ℝ} (p : Frankl.Fits (Frankl.gens A Z).card R w) (h : Frankl.Closed A) (hz : Z ∈ A) (hi : i ∈ Z) :
+  ∑ X ∈ Frankl.arrows A Z i, ↑(Frankl.gens A X).card * (2 * ↑(Frankl.extra i X Z).card * w) ≤
+    ∑ X ∈ Frankl.arrows A Z i, ↑(Frankl.gens A X).card * R (Frankl.gens A X).card
+Frankl.Fits.marked.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {Z : Finset α} {i : α} {R : ℕ → ℝ}
+  {w : ℝ} (h : Frankl.Closed A) (hz : Z ∈ A) (hi : i ∈ Z) {g : ℕ → ℝ} {b : ℝ}
+  (reserve : ↑(Frankl.gens A Z).card * g (Frankl.gens A Z).card ≤ b)
+  (p : Frankl.Fits (Frankl.gens A Z).card (Frankl.corrected (Frankl.gens A Z).card R g b) w) :
+  ∑ X ∈ Frankl.arrows A Z i, ↑(Frankl.gens A X).card * (2 * ↑(Frankl.extra i X Z).card * w) +
+        ∑ X ∈ Frankl.arrows A Z i, ↑(Frankl.gens A X).card * g (Frankl.gens A X).card +
+      ↑(Frankl.gens A Z).card * g (Frankl.gens A Z).card ≤
+    ∑ X ∈ Frankl.arrows A Z i, ↑(Frankl.gens A X).card * R (Frankl.gens A X).card + b
+Frankl.Fits.tail (k : ℕ) (hk : 0 < k) {b : ℝ} (hb : 0 ≤ b) : Frankl.Fits k (fun j => b * (1 / ↑j - 1 / ↑k)) (b / ↑k)
+Frankl.residual_identity {a : ℕ → ℝ} {x : ℝ} {j k : ℕ} (le : j ≤ k) (cap : x ≤ a j) :
+  ∑ r ∈ Finset.Ico j k, (a r - a (r + 1) + Frankl.portion a x r) = a j - a k + max (x - a k) 0
+Frankl.tail_budget {j k b A B g : ℝ} (hj : 0 < j) (budget : j * (A + B + g) ≤ 1 - b) :
+  b * (1 / j - 1 / k) ≤ 1 / j - 1 / k - (A - (1 - b) / k + B) - g
+Frankl.LocalSep.even_generators.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X : Finset α} {i : α}
+  (sep : Frankl.LocalSep A) (h : Frankl.Closed A) (atom : {i} ∈ A) (uniq : ∀ (j : α), {j} ∈ A → j = i) (row : X ∈ A)
+  (ne : X.Nonempty) (other : X ≠ {i}) : Even (Frankl.gens A X).card
 replaying Frankl
 replaying Frankl.Loss
 replaying Frankl.Finite
@@ -237,4 +292,6 @@ replaying Frankl.Fibre
 replaying Frankl.Support
 replaying Frankl.Allocation
 replaying Frankl.Geometry
+replaying Frankl.Flexible
 replaying Frankl.Faces
+replaying Frankl.Atoms

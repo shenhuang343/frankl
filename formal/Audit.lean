@@ -121,3 +121,29 @@ import Frankl
 #print Frankl.cylinder
 #check Frankl.later_cylinder
 #check Frankl.generator_free_iff
+
+#print axioms Frankl.gen_mono
+#print axioms Frankl.Fits.raise
+#print axioms Frankl.Fits.group
+#print axioms Frankl.Fits.arrows
+#print axioms Frankl.Fits.marked
+#print axioms Frankl.Fits.tail
+#print axioms Frankl.portion_bounds
+#print axioms Frankl.sum_portion
+#print axioms Frankl.residual_identity
+#print axioms Frankl.tail_budget
+#print axioms Frankl.LocalSep.inherit
+#print axioms Frankl.LocalSep.singleton
+#print axioms Frankl.empty_class
+#print axioms Frankl.singleton_class
+#print axioms Frankl.LocalSep.even_generators
+#print Frankl.Fits
+#print Frankl.corrected
+#print Frankl.portion
+#print Frankl.LocalSep
+#check Frankl.Fits.arrows
+#check Frankl.Fits.marked
+#check Frankl.Fits.tail
+#check Frankl.residual_identity
+#check Frankl.tail_budget
+#check Frankl.LocalSep.even_generators

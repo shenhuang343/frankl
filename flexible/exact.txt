@@ -1,0 +1,18 @@
+B 399 leaves, maximum 1381179172461893/33696000000000000
+P 454 leaves, maximum 19203392936563/777600000000000
+V 615 leaves, maximum 6191991138863/259200000000000
+Q maximum rational leaf bound 188144391100891/21381119978618880
+U maximum rational leaf bound 558250631762987/48545280000000000
+F0 maximum rational leaf bound 81/400
+Q1 maximum rational leaf bound 151355490791237796853/21318445209600000000000
+U1 maximum rational leaf bound 208674984602675413/21293962126557120000
+F1 maximum rational leaf bound 389/1760
+Q2 maximum rational leaf bound 76915172065024037/12819824627180175360
+U2 maximum rational leaf bound 46592655776319234401/5547315271680000000000
+F2 maximum rational leaf bound 199/800
+Q3 maximum rational leaf bound 7366476901349991433/1377003993758996004864
+U3 maximum rational leaf bound 50763568672651816463/6907084800000000000000
+F maximum rational leaf bound 25/96
+6 dimensions, 2714 reverse lists checked
+7 dimensions, 259891 reverse lists checked
+PASS, 3746 leaves, four cases, all finite sums, density and parity

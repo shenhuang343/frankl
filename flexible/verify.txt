@@ -1,0 +1,24 @@
+P 12 intervals, 454 leaves, upper 246957214/10000000000
+V 16 intervals, 615 leaves, upper 238888548/10000000000
+B 15 intervals, 399 leaves, upper 409894104/10000000000
+Q 12 intervals, 108 leaves, upper 8799558/1000000000
+U 12 intervals, 191 leaves, upper 11499587/1000000000
+F0 2 intervals, 2 leaves, upper 202500001/1000000000
+case 0 27/100 cost 513833/9600000
+Q1 11 intervals, 301 leaves, upper 7099744/1000000000
+U1 10 intervals, 268 leaves, upper 9799726/1000000000
+F1 2 intervals, 3 leaves, upper 221022728/1000000000
+case 27/100 3/10 cost 51329/960000
+Q2 15 intervals, 290 leaves, upper 5999706/1000000000
+U2 12 intervals, 366 leaves, upper 8399137/1000000000
+F2 1 intervals, 2 leaves, upper 248750000/1000000000
+case 3/10 8/25 cost 32087/600000
+Q3 14 intervals, 324 leaves, upper 5349641/1000000000
+U3 12 intervals, 420 leaves, upper 7349493/1000000000
+F 2 intervals, 3 leaves, upper 260416667/1000000000
+case 8/25 1/3 cost 257029/4800000
+6 dimensions, 2714 lists checked
+7 dimensions, 259891 lists checked
+16 points, parity 1 at most 3083 rows including the empty set
+16 points, parity 0 at most 3070 rows including the empty set
+PASS, 1468 new leaves, 2278 reused leaves, threshold 257029/5400000 < 1/21

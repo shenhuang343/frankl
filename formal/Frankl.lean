@@ -8,3 +8,5 @@ public import Frankl.Allocation
 public import Frankl.Fibre
 public import Frankl.Credit
 public import Frankl.Prefix
+public import Frankl.Flexible
+public import Frankl.Atoms

@@ -3,7 +3,7 @@ two-cutoff inequality in exact integer arithmetic."""
 from math import lcm
 
 
-def test_dimension(d):
+def test_dimension(d,strict_first=False):
     n = 2**d
     top = (n-1)//3
     s = lcm(*range(1,n+1))
@@ -49,7 +49,12 @@ def test_dimension(d):
             if d==6:
                 # If the three-row score is zero, two columns agree by
                 # intersection, as proved in the note.
-                if 3*val+4*t<=(-2 if t!=3 else 0):
+                # For an ideal of the first section with distinct global
+                # columns, nonempty active columns are distinct. A unique
+                # singleton atom pairs all generators of the other rows.
+                strong = (strict_first and (t==1 or sizes[1]==1)
+                          and (sizes.count(1)!=2 or all(v%2==0 for v in sizes[2:])))
+                if 3*val+4*t<=(-4 if strong else -2 if t!=3 else 0):
                     break
             elif 3*val+4*t<=6 and 2*val+t<=0:
                 break
