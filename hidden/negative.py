@@ -18,7 +18,19 @@ def reject(tag, check):
     raise RuntimeError("bad certificate accepted")
 
 
+def tail_regression():
+    # The original handwritten tail used denominator alpha even when
+    # P - alpha = -1/(2L). Use D0 >= 0 to bound the true product below.
+    alpha = F(701604297, 1735355000)
+    old = -1/(2*alpha)+F(".00002")
+    correct = max(-1/(2*alpha), -1/(2*(1-alpha)))
+    if correct-old <= F(".39"):
+        raise ValueError("failed to recover the signed denominator error")
+    print("PASS incorrect single denominator fails by more than 0.39")
+
+
 if __name__ == "__main__":
+    tail_regression()
     tree = source.read_text("ascii").splitlines()
     idx = next(i for i, r in enumerate(tree) if r[0].isdigit())
     reject("premature end", lambda: replay(iter(tree[:idx])))

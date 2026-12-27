@@ -84,6 +84,8 @@ $$
  p^*>\frac{701604297}{1735355000}+\frac{.26}{L}\ln(.6L+.4).
 $$
 
+[更正说明](hidden/calculation-zh.md#4-无界区间)记录了早期稿对 $P<\alpha$ 的乘数估计方向有误。现已分情形证明并[复算](hidden/checked.txt)，定理陈述不变。
+
 例如，1,000 个成员中至少 462 个含有同一个元素，100 万个成员中至少 444,990 个含有同一个元素。对 $N\ge42$，这个显式下界高于第 2 节的公式。它没有提高已报告的通用常数。
 
 证明先抽取一个元素，再从不含它的成员中均匀抽取一行。重新抽样时隐藏首次选择的元素。为此需要在 Dumitru 和 Shao–Zhou 的证明中重新检查配对、移位和报告时的条件分布。另用[三列距离估计](formal/Frankl/Distances.lean)控制并集的二阶矩，用[指数函数的多项式上界](formal/Frankl/Majorant.lean)估计两个输出分布的熵损失。
@@ -207,7 +209,7 @@ These research drafts give partial results on Frankl’s union-closed sets conje
 - [A finite-size frequency bound](finite/README.md) adds $40420/(347071\ln N)$ to Dumitru’s constant, capped at $1/2$. It uses up to five coordinates and a submodular score for the cross-unions.
 - [Near collisions and the size-to-column ratio](collision/README.md) gives a baseline near $6.224668907$ with a limiting correction coefficient above $22.2925$ in any growing sequence of strict counterexamples. The argument uses a [label extension](collision/labels.md), [unmarked returns](collision/returns.md) and a [clipped entropy inequality](collision/clipped.md). There is no explicit size cutoff.
 - [Intrinsic rates and partial deletion](intrinsic/README.md) gives a conditional asymptotic rate at the unknown infimum $c<1/2$, a fractional Hamming bound and a stronger count for some strict counterexamples. It includes a [sharp variance correction](intrinsic/variance.md) for two or three independent factors in the specified ranges. The proof does not invoke Dumitru's numerical inequalities.
-- [An explicit bound from one hidden omission](hidden/README.md) gives $p^*>\alpha+.26\ln(.6L+.4)/L$ for $L=\ln N$ and $\alpha=701604297/1735355000$. It uses a [hidden-label entropy comparison](hidden/labels.md), a sharp three-column estimate and [seven checked trees](hidden/verification.md).
+- [An explicit bound from one hidden omission](hidden/README.md) gives $p^*>\alpha+.26\ln(.6L+.4)/L$ for $L=\ln N$ and $\alpha=701604297/1735355000$. It uses a [hidden-label entropy comparison](hidden/labels.md), a sharp three-column estimate and [seven checked trees](hidden/verification.md). The [tail proof](hidden/calculation.md#4-unbounded-interval) corrects an earlier sign error below the baseline without changing the bound.
 - [Finite bounds on the number of columns](dozen/README.md) proves $m>1+R D_0$ for a strict counterexample with $m$ rows, where $D_0$ dominates the distinct nonzero column count. The coefficients are 12 through 4,096 rows, 11 through 10,000 and 10 through 32,768. The [pair comparison](dozen/pair.md) is verified in Lean. The proof uses no previous size bound or numerical input from Dumitru or Shao–Zhou.
 
 Run the forty Python commands above with Python 3.10 or newer. They use only the standard library and require no network access. They verify the finite certificates. Additional C++20 checks cover the eight-bit first-section lists and all nonempty intersection-closed families through dimension five. The analytic arguments and dependence on earlier work are explained in each note.

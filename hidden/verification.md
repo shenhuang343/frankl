@@ -26,9 +26,9 @@ The seven roots are explicit in [the calculation](calculation.md). Each tree is 
 * [cover.cpp](cover.cpp) searches for the parameters and checks each leaf using outward fixed-point arithmetic with denominator $10^{10}$. After reduction to $1\le r\le2$ it uses $2\operatorname{atanh}((r-1)/(r+1))$ through degree 31. The tail is at most $2(1/3)^{33}/(33(1-1/9))<10^{-10}$. Heuristic choices can depend on the floating-point library. A different valid tree may be checked by passing its path to `replay.py`.
 * [replay.py](replay.py) reads the stored tree and repeats the bounds with arbitrary-precision integers and rational numbers. For $\ln r$ it uses the series for $-\ln(1-y)$ at $y=1-1/r\in[0,1/2]$ through degree 100, rounding outward in units of $2^{-100}$ and allowing one extra unit for the tail. Acceptance includes the hypotheses of the two exponential tests, the two choices of entropy multiplier at all four corners, and exact exhaustion of the forest.
 * [edges.py](edges.py) uses rational bounds from the odd series through degree 41. It checks the small integers, the constants for pruning and variance, the numerical endpoints for the unbounded interval, and the displayed comparisons. The monotonicity and tangent arguments are given in the proof.
-* [negative.py](negative.py) exercises nine rejection paths by damaging the tree or proposing invalid test parameters.
+* [negative.py](negative.py) exercises nine rejection paths by damaging the tree or proposing invalid test parameters. It also reproduces a failure of the original handwritten tail bound for $P<\alpha$. The [corrected argument](calculation.md#4-unbounded-interval) treats that sign separately.
 
-There are **2,239 leaves**, including 23 pruned leaves. The rational replay gives a lower bound $0.000002375565$ on the positive gap over the unpruned leaves. The independent endpoint checks give a normalized margin above $.024$ in the analytic tail.
+There are **2,239 leaves**, including 23 pruned leaves. The rational replay gives a lower bound $0.000002375565$ on the positive gap over the unpruned leaves. The independent endpoint checks give a normalized margin above $3.53$ below $\alpha$ and $.024$ at or above $\alpha$ in the analytic tail.
 
 ## Scope
 

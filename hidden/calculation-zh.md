@@ -87,21 +87,31 @@ $$
  H_j\le 1+\frac{a_j+.004}{.595b^2}\le H_j^*,\qquad (H_0^*,H_1^*)=(2.87,1.50).
 $$
 
-两种检验都有 $b c_jH_j^*<3$，所以方差条件成立。写 $u=.40428/b$，用 $G_j\ge u\lambda/(1+j)$ 及
+两种检验都有 $b c_jH_j^*<3$，所以方差条件成立。写 $u=.40428/b$，有 $G_j\ge u\lambda/(1+j)$。对乘数 $\Gamma$，先按 $P$ 与 $\alpha$ 的大小分情形。
+
+**若 $P<\alpha$**，定义 $\Gamma$ 的两个数均为负。因 $0\le D_0\le .65<L$，有 $\Gamma(L-D_0)\le0$。两项检验都满足 $\lambda>7$，故 (9) 左边减右边再除以 $K$ 严格大于
 
 $$
- \Gamma(L-D_0)\le (D(L)-s)/\alpha+.00002,\qquad
+ 7u+\frac{.1401\ln .595-B\ln 2.87-\ln 1.50}{K}>3.53 .
+$$
+
+**若 $P\ge\alpha$**，取最大值的那一项分母为 $\alpha$，从而
+
+$$
+ \Gamma(L-D_0)\le (P-\alpha)L/\alpha=(D(L)-s)/\alpha,\qquad
  D(L)\le .26(J+\ln(.60001)).
 $$
 
-第一项误差界用到 $D(L)-s\ge-1$ 和 $D_0<.65$。用 $s=\alpha u-\epsilon$ 处的切线给出 $s/\alpha-u\ln(s+\epsilon)$ 的最小值。将 (9) 左边减右边再除以 $K$，下界为
+用 $s=\alpha u-\epsilon$ 处的切线给出 $s/\alpha-u\ln(s+\epsilon)$ 的最小值。将 (9) 左边减右边再除以 $K$，下界为
 
 $$
  \begin{aligned}
  &(u-.26/\alpha)\,11.5 +u(1-\ln(\alpha u))-\epsilon/\alpha\\
  &+\frac{u(B\ln .425+\tfrac12\ln .111)-B\ln 2.87-\ln 1.50+.1401\ln .595}{K}
- -\frac{.26\ln(.60001)}{\alpha}-.00002 > .024 .
+ -\frac{.26\ln(.60001)}{\alpha} > .024 .
  \end{aligned}
 $$
 
 这里 $u>.26/\alpha$。所有端点对数比较都在 [edges.py](edges.py) 中用有理数检查。无界区间由此全部排除。
+
+**对 [e5c8fba 版](https://github.com/shenhuang343/frankl/blob/e5c8fba/hidden/calculation-zh.md)的更正。** 原文在两个分支都用 $(D(L)-s)/\alpha+.00002$ 作上界。取 $P=\alpha-1/(2L)$，乘积实际至少为 $-1/(2(1-\alpha))$，超出旧上界超过 $.39$。[反向测试](negative.py)复现了这个错误。有限区间原本就同时检查两个分母，证书与频率界的陈述均未变。

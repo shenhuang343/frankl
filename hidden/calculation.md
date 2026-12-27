@@ -88,21 +88,31 @@ $$
  H_j\le 1+\frac{a_j+.004}{.595b^2}\le H_j^*,\qquad (H_0^*,H_1^*)=(2.87,1.50).
 $$
 
-Here $b c_jH_j^*<3$ for both tests, giving the variance condition. Write $u=.40428/b$. We can use $G_j\ge u\lambda/(1+j)$ and
+Here $b c_jH_j^*<3$ for both tests, giving the variance condition. Write $u=.40428/b$. We have $G_j\ge u\lambda/(1+j)$. Split at $P=\alpha$ before using the multiplier $\Gamma$.
+
+**If $P<\alpha$**, both entries in the maximum defining $\Gamma$ are negative. Since $0\le D_0\le .65<L$, we have $\Gamma(L-D_0)\le0$. Using $\lambda>7$ for both scores, the left side of (9) minus the right side, divided by $K$, is greater than
 
 $$
- \Gamma(L-D_0)\le (D(L)-s)/\alpha+.00002,\qquad
+ 7u+\frac{.1401\ln .595-B\ln 2.87-\ln 1.50}{K}>3.53 .
+$$
+
+**If $P\ge\alpha$**, the maximum is attained with denominator $\alpha$, so
+
+$$
+ \Gamma(L-D_0)\le (P-\alpha)L/\alpha=(D(L)-s)/\alpha,\qquad
  D(L)\le .26(J+\ln(.60001)).
 $$
 
-The first error bound uses $D(L)-s\ge-1$ and $D_0<.65$. Minimize $s/\alpha-u\ln(s+\epsilon)$ using its tangent at $s=\alpha u-\epsilon$. The left side of (9) minus the right side, divided by $K$, is at least
+Minimize $s/\alpha-u\ln(s+\epsilon)$ using its tangent at $s=\alpha u-\epsilon$. The left side of (9) minus the right side, divided by $K$, is at least
 
 $$
  \begin{aligned}
  &(u-.26/\alpha)\,11.5 +u(1-\ln(\alpha u))-\epsilon/\alpha\\
  &+\frac{u(B\ln .425+\tfrac12\ln .111)-B\ln 2.87-\ln 1.50+.1401\ln .595}{K}
- -\frac{.26\ln(.60001)}{\alpha}-.00002 > .024 .
+ -\frac{.26\ln(.60001)}{\alpha} > .024 .
  \end{aligned}
 $$
 
 Here $u>.26/\alpha$. All endpoint log comparisons are rationally checked in [edges.py](edges.py). This excludes the entire tail.
+
+**Correction to [e5c8fba](https://github.com/shenhuang343/frankl/blob/e5c8fba/hidden/calculation.md).** The previous text used $(D(L)-s)/\alpha+.00002$ as an upper bound in both cases. For $P=\alpha-1/(2L)$ the correct product is at least $-1/(2(1-\alpha))$, exceeding the old upper bound by more than $.39$. The check in [negative.py](negative.py) reproduces that failure. The finite tree already tests both denominators. Its certificate and the stated frequency bound are unchanged.

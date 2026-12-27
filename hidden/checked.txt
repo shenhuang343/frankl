@@ -17,7 +17,8 @@ L from 37000/10000, 2147 leaves
 PASS 2239 leaves, positive margin >= 2375565 e-12
 PASS small cardinalities and frequency caps
 PASS entropy constants and pruning
-PASS unbounded interval, normalized margin > 0.024
+PASS P below alpha, normalized margin > 3.53
+PASS P at or above alpha, normalized margin > 0.024
 m = 100, bound > 0.4693148734
 m = 601, bound > 0.4629903453
 m = 1000, bound > 0.4612835537
@@ -25,6 +26,7 @@ m = 1000000, bound > 0.4449895105
 m = 1000000000000, bound > 0.4309480368
 m = 10^100, bound > 0.4098683744
 m = 10^4200, bound > 0.4045331434
+PASS incorrect single denominator fails by more than 0.39
 Rejected premature end incomplete tree
 Rejected invalid pruning unproved pruning
 Rejected zero exponential test parameter

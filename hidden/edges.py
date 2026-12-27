@@ -120,13 +120,15 @@ def tail():
     test(5*(t*hi+1)*(hi+5)/L < F(".004"), "normalizers")
     for r, M in [(A, R), (E, S)]:
         test(1+(r+F(".004"))/(b*b*v) <= M and b*M <= 3, "cost cap")
-    test(F(".65")/(alpha*L) < F(".00002"), "signed correction")
+    negative = 7*z + (F(".1401")*ln(v)[0] - B*ln(R)[1] - ln(S)[1])/K
+    test(L > F(".65") and negative > F("3.53"), "P below alpha")
+    print("PASS P below alpha, normalized margin > 3.53")
     test(F(".6")+F(".4")/L < F(".60001") and z > t/alpha, "tail slope")
     lower = (z-t/alpha)*F("11.5") + z*(1-ln(alpha*z)[1]) - eps/alpha
     lower += (z*(B*ln(A)[0]+ln(E)[0]/2) - B*ln(R)[1]-ln(S)[1]
-              + F(".1401")*ln(v)[0])/K - t*ln(F(".60001"))[1]/alpha - F(".00002")
+              + F(".1401")*ln(v)[0])/K - t*ln(F(".60001"))[1]/alpha
     test(lower > F(".024"), "tail tangent")
-    print("PASS unbounded interval, normalized margin > 0.024")
+    print("PASS P at or above alpha, normalized margin > 0.024")
 
 
 def examples():
