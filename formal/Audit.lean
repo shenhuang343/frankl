@@ -98,3 +98,26 @@ import Frankl
 #check Frankl.IsIdeal.layer
 #check Frankl.crossed_layers
 #check Frankl.lateDrop_formula
+
+#print axioms Frankl.packed_join
+#print axioms Frankl.IsIdeal.total_size
+#print axioms Frankl.IsIdeal.designated
+#print axioms Frankl.gen_holes
+#print axioms Frankl.designated_omissions
+#print axioms Frankl.credit_formula
+#print axioms Frankl.credit_exit
+#print axioms Frankl.aggregate_floor
+#print axioms Frankl.group_credit
+#print axioms Frankl.arrow_weight
+#print axioms Frankl.arrows_credit
+#print Frankl.packed
+#print Frankl.credit
+#check Frankl.designated_omissions
+#check Frankl.aggregate_floor
+#check Frankl.arrows_credit
+#print axioms Frankl.cylinder_size
+#print axioms Frankl.later_cylinder
+#print axioms Frankl.generator_free_iff
+#print Frankl.cylinder
+#check Frankl.later_cylinder
+#check Frankl.generator_free_iff

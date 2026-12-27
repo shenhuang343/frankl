@@ -184,17 +184,56 @@ Frankl.crossed_layers (b : ℝ) {l k : ℕ} (lk : l ≤ k) (bl : b ≤ 1 / ↑l)
 Frankl.lateDrop_formula {j k l : ℝ} (hj : 0 < j) (hk : 0 < k) (hl : 0 < l) :
   j * (max (1 / j - 1 / l) 0 - max (1 / k - 1 / l) 0 - max (min (1 / l) (max (1 / j - 1 / l) 0) - 1 / k) 0) =
     Frankl.lateDrop (j / k) (k / l)
+'Frankl.packed_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.IsIdeal.total_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.IsIdeal.designated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.gen_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.designated_omissions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.credit_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.credit_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.aggregate_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.group_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.arrow_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.arrows_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Frankl.packed : ℕ → ℕ → ℕ :=
+fun r j => j / 2 ^ r * Frankl.F (2 ^ r) + Frankl.F (j % 2 ^ r)
+def Frankl.credit : ℝ → ℝ → ℝ :=
+fun u r => max (1 - 2 * r * u) 0
+Frankl.designated_omissions.{u_1} {α : Type u_1} [DecidableEq α] (A : Frankl.CubeFamily α) (X B : Finset α) :
+  ∑ y ∈ Frankl.gens A X, (B ∩ (X \ y)).card ≤ Frankl.packed B.card (Frankl.gens A X).card
+Frankl.aggregate_floor.{u_1} {ι : Type u_1} {T : Finset ι} {u w : ι → ℝ} (hn : ∀ x ∈ T, 0 ≤ u x) (ht : ∑ x ∈ T, u x ≤ 1)
+  (hw : ∀ x ∈ T, 0 ≤ w x) (weight : ∑ x ∈ T, w x ≤ ↑T.card / 2 + 3 / 2) (many : 6 ≤ T.card) {r : ℝ} (hi : r ≤ 2) :
+  ∑ x ∈ T, w x * Frankl.lateTau r + (↑T.card - 5) / 2 ≤ ∑ x ∈ T, Frankl.lateDrop (u x) r
+Frankl.arrows_credit.{u_2} {α : Type u_2} [DecidableEq α] {A : Frankl.CubeFamily α} {Z : Finset α} {i : α}
+  (h : Frankl.Closed A) (hz : Z ∈ A) (hi : i ∈ Z) {r γ : ℝ} (hr : 0 ≤ r) (g0 : 0 ≤ γ) (g1 : γ ≤ 1 / 2) :
+  ∑ X ∈ Frankl.arrows A Z i, 2 * ↑(Frankl.extra i X Z).card * Frankl.sizeRatio A Z X * Frankl.lateTau r +
+      γ * (Frankl.credit 1 r + ∑ X ∈ Frankl.arrows A Z i, Frankl.credit (Frankl.sizeRatio A Z X) r) ≤
+    ∑ X ∈ Frankl.arrows A Z i, Frankl.lateDrop (Frankl.sizeRatio A Z X) r + 6 * γ
+'Frankl.cylinder_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.later_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.generator_free_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Frankl.cylinder.{u_1} : {α : Type u_1} →
+  [DecidableEq α] → Finset α → Frankl.CubeFamily α → Finset α → Finset α → α → Finset (Finset α) :=
+fun {α} [DecidableEq α] I D P U j => {y ∈ I.powerset | ∃ Z ∈ D, P ⊆ Z ∧ j ∉ Z ∧ y ⊆ Z ∪ U}
+Frankl.later_cylinder.{u_1} {α : Type u_1} [DecidableEq α] {P Q : Finset α} (I : Finset α) (D : Frankl.CubeFamily α)
+  (i j : α) (p : P ⊆ Q) : Frankl.cylinder I D Q (insert j Q) j ⊆ Frankl.cylinder I D P (insert i (insert j P)) j
+Frankl.generator_free_iff.{u_1} {α : Type u_1} [DecidableEq α] {D E : Frankl.CubeFamily α} {I P X y : Finset α}
+  {i j : α} (h : Frankl.Closed D) (down : ∀ Z ∈ D, P ⊆ Z → Z ⊆ X → Z ∈ E) (full : X ∈ D) (row : X ⊆ I) (p : P ⊆ X)
+  (miss : i ∉ X) (hy : y ∈ Frankl.gens E X) (zero : j ∉ y) : j ∉ X ↔ y ∈ Frankl.cylinder I D P (insert i (insert j P)) j
 replaying Frankl
 replaying Frankl.Loss
 replaying Frankl.Finite
 replaying Frankl.Cut
 replaying Frankl.Transfer
+replaying Frankl.Prefix
 replaying Frankl.Delayed
 replaying Frankl.Arrows
 replaying Frankl.Profile
 replaying Frankl.Reserve
+replaying Frankl.Credit
 replaying Frankl.Shortfall
 replaying Frankl.Information
+replaying Frankl.Fibre
 replaying Frankl.Support
 replaying Frankl.Allocation
 replaying Frankl.Geometry

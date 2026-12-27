@@ -113,7 +113,7 @@ $$
 
 Here and below products involving $O$ outside $K$ are zero. Each missing coordinate counts one edge internal to the class, so at size $j$ the middle term contributes at most $x_j r_j/j$.
 
-Take $b\le\kappa_s$, $b\ge0$ and $0\le c\le1$ with $\phi(z)\ge cz$ at all dyadic $z\le1-b$. A lower bound on the next shadow may also be used for $b$, as proved in [the audit, `4](../audit/density-zh.md). For integers $1\le\ell\le q<2\ell$ let
+Take $b\le\kappa_s$, $b\ge0$ and $0\le c\le1$ with $\phi(z)\ge cz$ at all dyadic $z\le1-b$. A lower bound on the next shadow may also be used for $b$, as proved in [the audit, section 4](../audit/density-zh.md). For integers $1\le\ell\le q<2\ell$ let
 
 $$
  u=(v-1/\ell)_+,\quad
@@ -185,7 +185,7 @@ $$
  \psi_0(z)=\min(2x,1-x),\qquad \psi_{t+1}(z)=x+\psi_t(2x)/2.
 $$
 
-These minorize $\phi$ by the elementary recurrences and bounds in [the audit, `1](../audit/density-zh.md). At depth $t$ the knots lie among $(i+u)/2^t$, $0\le i<2^t$ and $u\in\{0,1/3,1/2,2/3,1\}$. Use the smaller of $1$ and the minimum of $\psi_t(z)/z$ on $(0,1-b]$ for $c$. The knots and right endpoint suffice. The checkers require
+These minorize $\phi$ by the elementary recurrences and bounds in [the audit, section 1](../audit/density-zh.md). At depth $t$ the knots lie among $(i+u)/2^t$, $0\le i<2^t$ and $u\in\{0,1/3,1/2,2/3,1\}$. Use the smaller of $1$ and the minimum of $\psi_t(z)/z$ on $(0,1-b]$ for $c$. The knots and right endpoint suffice. The checkers require
 
 $$
  R(z)=\psi_t(z)-2z-G_m(z)\ge0\qquad (0\le z\le h)
@@ -255,9 +255,9 @@ $$
  0\le\sum_{i\in S}t_i\le -2\sum_{i\in S,\,j\in A}B_{ij}(0).
 $$
 
-Here $B_{ij}(0)$ counts entrances forcing $j$ along direction $i$, weighted by the upper generator mass $W(x(y))/J(y)$. This follows from (A3)–(A4) of [the audit, ``3–4](../audit/density-zh.md), since the stopping rule permits $c=1$ on each fixed-prefix face for the remaining columns. All remaining signs and all cross terms vanish.
+Here $B_{ij}(0)$ counts entrances forcing $j$ along direction $i$, weighted by the upper generator mass $W(x(y))/J(y)$. This follows from (A3)–(A4) of [the audit, sections 3–4](../audit/density-zh.md), since the stopping rule permits $c=1$ on each fixed-prefix face for the remaining columns. All remaining signs and all cross terms vanish.
 
-If $I$ is missing, adding it with sufficiently small positive weight makes every sign positive, so the order must be complete. This is impossible for $n\ge7$ by `5. In dimensions at most six, a row missing only one or two points precludes strict positivity by intersection with it, pairing 1 with 0 or 11 with 00. Without such rows every nonempty proper row has size at most $n-3\le n/2$, and the empty row offsets the top row in the sum of signs. Thus $I$ is present.
+If $I$ is missing, adding it with sufficiently small positive weight makes every sign positive, so the order must be complete. This is impossible for $n\ge7$ by section 5. In dimensions at most six, a row missing only one or two points precludes strict positivity by intersection with it, pairing 1 with 0 or 11 with 00. Without such rows every nonempty proper row has size at most $n-3\le n/2$, and the empty row offsets the top row in the sum of signs. Thus $I$ is present.
 
 Identify any two identical columns. The density doubles, inclusion is reflected and signs stay nonnegative, so induction lifts by placing the columns in the same block. Assume henceforth distinct columns. A row missing exactly $i$ forces the two $i$-faces and their weights to coincide by the pairing just given and $t_i\ge0$. Project away $i$ and use induction.
 
@@ -265,7 +265,7 @@ For a row missing exactly $i,j$, the sum $t_i+t_j$ forces faces 11 and 00 to coi
 
 For $n\ge7$ the order has stopped. All generator masses are positive because $I$ is present. If $A$ is nonempty, vanishing cross terms mean that adding a bit of $S$ cannot force a new bit of $A$ in the closure. Consequently every trace $a$ on $A$ occurs with all of $S$ present. Intersecting with $a\cup S$ shows the fibres of tails are nested in reverse order of traces. Average their weights over $S$, using zero for missing rows, normalize at the empty trace, and apply induction as before. The full trace cube gives a row missing one point.
 
-If $A$ is empty, equality holds throughout the entrance estimates for every column $j$. The increasing complement of $K_j^\varnothing$ in its face is nonempty because no row misses just $j$. The generator mass is positive there, so the equality clause of (A2) gives boundary equal to measure for this complement. Since $\phi(z)\ge z$ up to $2/3$ and $\phi(z)>z$ for $0<z<1/2$, the downset $K_j^\varnothing$ has minimum boundary and measure at most $1/2$. By (1) with $m=1$ it has no interior vertex. It must miss a coordinate $i$, since otherwise the empty set and all its neighbours belong to it. Every row containing $i$ then contains $j$. Both weighted frequencies are exactly half, forcing equal columns. This completes the induction. The only density-dependent input was the complete-order exclusion in `5 and its preservation under the projections.
+If $A$ is empty, equality holds throughout the entrance estimates for every column $j$. The increasing complement of $K_j^\varnothing$ in its face is nonempty because no row misses just $j$. The generator mass is positive there, so the equality clause of (A2) gives boundary equal to measure for this complement. Since $\phi(z)\ge z$ up to $2/3$ and $\phi(z)>z$ for $0<z<1/2$, the downset $K_j^\varnothing$ has minimum boundary and measure at most $1/2$. By (1) with $m=1$ it has no interior vertex. It must miss a coordinate $i$, since otherwise the empty set and all its neighbours belong to it. Every row containing $i$ then contains $j$. Both weighted frequencies are exactly half, forcing equal columns. This completes the induction. The only density-dependent input was the complete-order exclusion in section 5 and its preservation under the projections.
 
 In the unweighted case, adjoining a missing empty set would make all complemented signs strictly positive if originally there were no strict majority. The weighted conclusion only permits zero signs. This proves the stated exception as well.
 

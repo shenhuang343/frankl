@@ -45,7 +45,7 @@ $$
  S(a)=a\sum_j x_j/j+2\mathbb E_\mu[v|O|]-\partial v. \tag{1}
 $$
 
-At size $j$, the middle contribution is at most $x_jR_j/j$ since each omission gives one internal edge and a class of size $j$ has at most $f(j)$ internal edges. See [the audit, ``1–5](../audit/density-zh.md) and [the preceding note, `2](../boundary/README.md) for these elementary identities and the entrance estimate used below.
+At size $j$, the middle contribution is at most $x_jR_j/j$ since each omission gives one internal edge and a class of size $j$ has at most $f(j)$ internal edges. See [the audit, sections 1–5](../audit/density-zh.md) and [the preceding note, section 2](../boundary/README.md) for these elementary identities and the entrance estimate used below.
 
 ## 2. Assigning charges to layers
 
@@ -68,7 +68,7 @@ $$
  (b_j-1/k)_+,\qquad 1/\infty=0. \tag{3}
 $$
 
-Indeed $b_j>0$ implies $j<\ell$ and the crossed layers are $\ell\le r<k$, empty if $k\le\ell$. Formula (3) follows by telescoping. It never exceeds the drop, as also checked in `3.
+Indeed $b_j>0$ implies $j<\ell$ and the crossed layers are $\ell\le r<k$, empty if $k\le\ell$. Formula (3) follows by telescoping. It never exceeds the drop, as also checked in section 3.
 
 The sum reserved on layer $r$ is $2^{-d}\sum_{y\in H_r}a_{J(y),r}e_{H_r}(y)$. Add this to $p_r\partial H_r$ in (2). For each $y$ use $a_{jr}e+p_r(m_r-e)_+\ge m_r a_{jr}$. Thus we may keep $p_r(\phi(z_r)-G_{m_r}(z_r))$ and also deduct $m_r a_{jr}$ per generator, with the usual normalization. All infinite sums here have a constant set and order in the final tail and can be grouped there. The [Lean statements](../formal/Frankl/Allocation.lean) include this layer estimate, the coefficient bounds and (3).
 
@@ -98,7 +98,7 @@ $$
 
 This function is nonnegative and nonincreasing. It agrees with the earlier factor $\min(1,(2-R)_+)$ outside $(1,3/2)$.
 
-The following counts are proved in [the audit, `3](../audit/density-zh.md). The sum of the source ratios $u$ is at most one. In each group $2^h u\le1$ by freely adding the $h$ extra coordinates. If $Z\setminus\{i\}$ is absent, adding all the extra coordinates without $i$ gives another $j$ generators of $Z$, so $(2^h+1)u\le1$. Otherwise a direct group with $h=0$ is present.
+The following counts are proved in [the audit, section 3](../audit/density-zh.md). The sum of the source ratios $u$ is at most one. In each group $2^h u\le1$ by freely adding the $h$ extra coordinates. If $Z\setminus\{i\}$ is absent, adding all the extra coordinates without $i$ gives another $j$ generators of $Z$, so $(2^h+1)u\le1$. Otherwise a direct group with $h=0$ is present.
 
 For $R\le1$ we have $D=1-u$ and $\sigma=1$, as in the original transfer. For $R\ge1$ the formula implies
 
@@ -158,7 +158,7 @@ Each of the following caps holds throughout $0\le\kappa_s\le1/3$ and requires no
 | [B](sections/B.json) | $7/4$ | 0.0455 | 13 | 353 |
 | [F](sections/F.json) | $11/4$ | 0.261 | 2 | 3 |
 
-The finite reduction follows [the preceding note, `4](../boundary/README.md). For a shadow interval $[b,h]$, use the minorant $\psi_0(z)=\min(2x,1-x)$, $\psi_{d+1}(z)=x+\psi_d(2x)/2$, $x=\min(z,1-z)$. The recursion depth here is independent of cube dimension. Use $c=\min(1,\inf_{0<z\le1-b}\psi_d(z)/z)$. The knots and the right endpoint suffice. Every ideal of such a section has $z_j\le h$, even if its own shadow density is less than $b$.
+The finite reduction follows [the preceding note, section 4](../boundary/README.md). For a shadow interval $[b,h]$, use the minorant $\psi_0(z)=\min(2x,1-x)$, $\psi_{d+1}(z)=x+\psi_d(2x)/2$, $x=\min(z,1-z)$. The recursion depth here is independent of cube dimension. Use $c=\min(1,\inf_{0<z\le1-b}\psi_d(z)/z)$. The knots and the right endpoint suffice. Every ideal of such a section has $z_j\le h$, even if its own shadow density is less than $b$.
 
 In one leaf, average (6) over cuts with given positive integer weights normalized to sum to one. Let $A_j$ be the averaged first-line coefficient and define
 
@@ -227,7 +227,7 @@ This is the earlier estimate telescoped with no discarded terms. Here $k/2^d\le\
 
 In the **first** section on six tail bits the three-row exception is impossible for distinct columns of $\mathcal D$. A zero score requires rows $\varnothing,X,Y$ with $|X|+|Y|=7$. They cannot be disjoint. Intersection closure forces comparability and the shadow size at most 21 forces sizes three and four. If $X$ is the triple, its intersection with any row of the entire family lies in the ideal, since the intersection omits bit 1 and has weight at least $W(X)$. It must be $\varnothing$ or $X$. The three columns coincide. If the score is negative, its parity already gives the asserted bound. Every weight level in the first section is nonempty, since the original empty row has weight one.
 
-For seven and eight points use $T'=(7/6)\alpha+(5/6)t_2+\sum_{i=3}^n t_i$ as in [the preceding note, `5](../boundary/README.md). At seven points, sections 2 through 4 contribute at most zero and section 5 at most one. At eight points, section 2 is nonpositive by the six-bit bound at the larger parameter $4/3$, sections 3 and 4 contribute at most zero, and sections 5 and 6 at most two each. The zero bounds for dimensions five, four and three follow because a shadow of size at most $10,5,2$ respectively has at most one triple, pair, singleton respectively and no larger row. The empty tail offsets its possible positive score. Therefore
+For seven and eight points use $T'=(7/6)\alpha+(5/6)t_2+\sum_{i=3}^n t_i$ as in [the preceding note, section 5](../boundary/README.md). At seven points, sections 2 through 4 contribute at most zero and section 5 at most one. At eight points, section 2 is nonpositive by the six-bit bound at the larger parameter $4/3$, sections 3 and 4 contribute at most zero, and sections 5 and 6 at most two each. The zero bounds for dimensions five, four and three follow because a shadow of size at most $10,5,2$ respectively has at most one triple, pair, singleton respectively and no larger row. The empty tail offsets its possible positive score. Therefore
 
 $$
  2^7 T'\le7+1-2/3<2^7(7/6)\rho,\qquad
@@ -238,7 +238,7 @@ At nine points the second section has seven tail bits, and its score at $1/2$ is
 
 ## 7. Rigidity and an implication for sixteen points
 
-Use the full induction in [the preceding note, `6](../boundary/README.md), merging duplicate columns **before** testing for the top row. Such a projection doubles density, reflects inclusion and preserves nonnegative signs. Adding a missing top with sufficiently small positive weight preserves distinct columns and makes all signs positive, so the order must be complete. The distinct-column exclusion just proved is therefore sufficient. All later uses of a complete-order exclusion in the induction also have distinct columns. The cases of a row missing one or two coordinates, a nonempty stopped suffix, and dimensions at most six use only that density is preserved or increased on normalized projections. This proves the weighted result. Adjoining a missing empty set in the unweighted version would make all complemented signs strictly positive if no point originally had a strict majority. That excludes the exception and proves the unweighted version.
+Use the full induction in [the preceding note, section 6](../boundary/README.md), merging duplicate columns **before** testing for the top row. Such a projection doubles density, reflects inclusion and preserves nonnegative signs. Adding a missing top with sufficiently small positive weight preserves distinct columns and makes all signs positive, so the order must be complete. The distinct-column exclusion just proved is therefore sufficient. All later uses of a complete-order exclusion in the induction also have distinct columns. The cases of a row missing one or two coordinates, a nonempty stopped suffix, and dimensions at most six use only that density is preserved or increased on normalized projections. This proves the weighted result. Adjoining a missing empty set in the unweighted version would make all complemented signs strictly positive if no point originally had a strict majority. That excludes the exception and proves the unweighted version.
 
 In a strict counterexample, put $N=|\mathcal F\cup\{\varnothing\}|$ and let $\epsilon=1$ for odd $N$, $2$ for even $N$. Then $2^n t_i\ge\epsilon$ and the order is complete. For $n\ge10$, (8) applies even with duplicate columns, giving
 

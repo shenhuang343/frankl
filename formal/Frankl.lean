@@ -5,3 +5,6 @@ public import Frankl.Transfer
 public import Frankl.Support
 public import Frankl.Reserve
 public import Frankl.Allocation
+public import Frankl.Fibre
+public import Frankl.Credit
+public import Frankl.Prefix

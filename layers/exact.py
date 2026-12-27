@@ -74,8 +74,27 @@ def parts(ell,t,j):
     return weight,b+extra+F(2,max(ell,j))
 
 
-def leaf(a,c,H,tree,grid,xlo,xhi):
+@cache
+def directional_rate(c,extra):
+    if extra is None:
+        return [c*x for x in R]
+    v,c_upper,_ = extra
+    assert c<=c_upper<=1 and v>=0
+    # Full binary cycles in each v-dimensional fibre, followed by one
+    # shorter fibre. Recompute its edge count by periods.
+    cycle = 1<<v
+    top = digits(cycle)
+    rate = [0]
+    for j in range(1,N+1):
+        whole,rest = divmod(j,cycle)
+        first = 2*F(whole*top+digits(rest),j)
+        rate.append(c_upper*R[j]-(c_upper-c)*first)
+    return rate
+
+
+def leaf(a,c,H,tree,grid,xlo,xhi,extra=None):
     x,y,g = grid
+    rate = directional_rate(c,extra)
     assert tree[0]==0 and len(tree)%3==1 and len(tree)>1
     assert all(type(t) is int and t>=0 for t in tree)
     entries = [tree[i:i+3] for i in range(1,len(tree),3)]
@@ -92,7 +111,9 @@ def leaf(a,c,H,tree,grid,xlo,xhi):
         val = F(0)
         for ell,t,w in entries:
             tau,deduction = parts(ell,t,j)
-            val += w*((a+(1-c*tau)*R[j])/j-deduction)
+            if extra and extra[2]:
+                deduction += max(F(0),F(1,j)-F(2,ell))/8
+            val += w*((a+R[j]-tau*rate[j])/j-deduction)
         fees.append(val/total)
         if j<=H:
             den = total*j*(j+1)
@@ -119,23 +140,30 @@ def leaf(a,c,H,tree,grid,xlo,xhi):
     return last*x[-1]+F(suffix[0],unit)
 
 
-def replay(name,a,goal):
-    data = (HERE/'sections'/(name+'.json')).read_text()
+def replay(name,a,goal,where=HERE/'sections',bottom=F(0),end=F(1,3),bonus=None):
+    data = (where/(name+'.json')).read_text()
     head,intervals = json.loads(data)
-    assert tuple(map(F,head))==(a,0,F(1,3),0,goal)
+    assert tuple(map(F,head))==(a,bottom,end,0,goal)
     worst = None
     n = 0
-    low = F(0)
+    low = bottom
     for v,d,H,tree in intervals:
         top = F(v)
         assert type(d) is type(H) is int and 1<=H<N
         c,scale,pts = grid(d,low,top)
+        extra = None
+        if bonus is not None:
+            v,floor,tilt = bonus
+            # The upper entrance constant is computed independently of
+            # the grid of the score's own interval.
+            c2 = grid(d,max(low,floor),F(1,3))[0] if max(low,floor)<F(1,3) else F(1)
+            extra = (v,c2,tilt)
         queue = [(tree,[0]*H,[len(pts[0])-1]*H)]
         while queue:
             node,left,right = queue.pop()
             if node[0]==0:
                 n += 1
-                val = leaf(a,c,H,node,pts,left,right)
+                val = leaf(a,c,H,node,pts,left,right,extra)
                 if val is not None:
                     val /= scale
                     worst = val if worst is None else max(val,worst)
@@ -148,7 +176,7 @@ def replay(name,a,goal):
             r[j-1] = min(r[j-1],k)
             queue.extend(((u,left,r),(w,l,right)))
         low = top
-    assert low==F(1,3) and worst<goal
+    assert low==end and worst<goal
     print(name,'maximum rational leaf bound',worst)
     return n
 

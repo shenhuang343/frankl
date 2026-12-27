@@ -31,7 +31,7 @@ template<class F> void scan(Mask xs,F f) {
 
 int f[33];
 Mask up[32],down[32],axes[5];
-Int visits,faces,cuts,charged,comparisons,nonzero;
+Int visits,faces,cuts,charged,comparisons,nonzero,subsets,credits;
 int iso(int d,int j) {return d*j-2*f[j];}
 
 void test(int d,Mask rows,Mask H) {
@@ -49,13 +49,28 @@ void test(int d,Mask rows,Mask H) {
     scan(rows,[&](int w){sign+=2*popcount(unsigned(w))-d;});
 
     // Construct the actual entrance events on the d-1 dimensional faces.
-    Int c=S;
+    Int rates[5]{};
+    for (int b=0;b<n;++b) {
+        int omitted[32]{};
+        scan(H,[&](int y){omitted[cls[y]]+=popcount(unsigned((cls[y]^y)&b));});
+        int mask=(1<<popcount(unsigned(b)))-1;
+        scan(rows,[&](int w) {
+            ++subsets;
+            int total=0;
+            for (int m=0;m<count[w];++m) total+=popcount(unsigned(m&mask));
+            check(omitted[w]<=total);
+        });
+    }
     for (int i=0;i<d;++i) {
         Mask omit=0;
         scan(rows & ~axes[i],[&](int w){omit |= down[w];});
         int x=n/2-popcount(omit);
-        for (int u=1;u<=x;++u) c=min(c,(S/u)*iso(d-1,u));
+        rates[i]=S;
+        for (int u=1;u<=x;++u) rates[i]=min(rates[i],(S/u)*iso(d-1,u));
     }
+    Int sorted[5]{};
+    std::copy(rates,rates+d,sorted);
+    for (int i=1;i<d;++i) for (int j=i;j>0 && sorted[j]<sorted[j-1];--j) std::swap(sorted[j],sorted[j-1]);
     int z[12]{},bd[12]{},exits[12][32]{},shortfall[12][3]{};
     for (int r=1;r<=k+1;++r) {
         scan(H,[&](int y) {
@@ -86,14 +101,24 @@ void test(int d,Mask rows,Mask H) {
             }
             check(budget==b[j]);
         }
-        Int freeCost=0,loss=0,available=0;
+        Int freeCost=0,loss=0,available=0,credit=0;
+        scan(H,[&](int y) {
+            int j=label[y];
+            check(u[j]-b[j]==max(Int(0),v[j]-2*(S/ell)));
+            credit+=u[j]-b[j];
+        });
         Wide need=0,rem=0;
         for (int i=0;i<d;++i) {
-            Int kept[32]{},forced[32]{};
+            Int kept[32]{},forced[32]{},required[32]{};
+            Int local=0,outside=0;
+            scan(rows & axes[i],[&](int w){
+                int j=count[w];
+                required[w]=j*(u[j]-b[j])*S;
+            });
             scan(H & ~axes[i],[&](int y){
                 int x=cls[y],j=label[y],a=y+(1<<i),t=label[a];
                 if (t) check(t>=j);
-                if ((x>>i)&1) need+=Wide(2)*c*v[j]*tau[j];
+                if ((x>>i)&1) need+=Wide(2)*rates[i]*v[j]*tau[j];
                 Int used=0;
                 for (int l=ell;l<=k+1;++l)
                     if (j<=l && (!t || t>l)) used+=alloc[j][l];
@@ -103,7 +128,14 @@ void test(int d,Mask rows,Mask H) {
                 available+=spare;
                 freeCost+=used;
                 if (used && t) ++charged;
-                if (!t || cls[a]==x) return;
+                if (!t) {
+                    check(!((x>>i)&1) && spare==u[j]-b[j]);
+                    outside+=spare*S;
+                    return;
+                }
+                if (cls[a]==x) return;
+                check(!((x>>i)&1));
+                required[cls[a]]+=(u[j]-b[j])*S;
                 int w=cls[a];
                 int extra=popcount(unsigned(w & ~(x|(1<<i))));
                 kept[w]+=spare*S;
@@ -111,11 +143,19 @@ void test(int d,Mask rows,Mask H) {
             });
             scan(rows & axes[i],[&](int w){
                 check(kept[w]>=forced[w]);
+                check(8*(kept[w]-forced[w])+6*S*S>=required[w]);
+                local+=required[w];
                 ++comparisons;
                 if (forced[w]) ++nonzero;
             });
+            check(local+outside==credit*S);
+            ++credits;
         }
         check(Wide(available)*S*S>=need);
+        for (int i=0;i<d;++i) {
+            int mass=popcount(rows&axes[i]);
+            check(8*(Wide(available)*S*S-need)+6*mass*cube>=Wide(credit)*S*S);
+        }
         Wide omissions=0;
         scan(H,[&](int y){
             int j=label[y],o=popcount(unsigned(cls[y]^y));
@@ -123,7 +163,11 @@ void test(int d,Mask rows,Mask H) {
         });
         scan(rows,[&](int x) {
             int j=count[x];
-            rem+=Wide(2*f[j])*v[j]*(S*S-c*tau[j]);
+            // In increasing order of the entrance coefficients each
+            // initial segment uses the designated-coordinate bound.
+            for (int m=0;m<j;++m)
+                for (int i=0;i<d;++i) if (m>>i&1)
+                    rem+=Wide(2)*v[j]*(S*S-sorted[i]*tau[j]);
         });
         check(omissions<=need+rem);
         for (int r=ell;r<=k+1;++r) loss+=(S/r-(r<=k?S/(r+1):0))*bd[r];
@@ -169,7 +213,7 @@ int main() {
     const int expected[]={0,0,1,7,110,9062};
     std::vector<Mask> layer={0,1};
     for (int d=1;d<=5;++d) {
-        visits=faces=cuts=charged=comparisons=nonzero=0;
+        visits=faces=cuts=charged=comparisons=nonzero=subsets=credits=0;
         std::vector<Mask> next;
         for (Mask a:layer) for (Mask b:layer) if (!(b&~a)) {
             Mask H=a|(b<<(1<<(d-1)));
@@ -193,7 +237,8 @@ int main() {
         std::cout << d << " bits, " << faces << " shadows, " << visits
                   << " families, " << cuts << " cut pairs, " << charged
                   << " reserved internal edges, " << comparisons << " destinations, "
-                  << nonzero << " with positive transfer\n";
+                  << nonzero << " with positive transfer, " << subsets << " designated subsets, "
+                  << credits << " directional credit totals\n";
     }
     std::cout << "PASS\n";
 }

@@ -1,6 +1,6 @@
-1 bits, 0 shadows, 0 families, 0 cut pairs, 0 reserved internal edges, 0 destinations, 0 with positive transfer
-2 bits, 1 shadows, 1 families, 5 cut pairs, 0 reserved internal edges, 0 destinations, 0 with positive transfer
-3 bits, 4 shadows, 7 families, 59 cut pairs, 0 reserved internal edges, 18 destinations, 0 with positive transfer
-4 bits, 34 shadows, 110 families, 2404 cut pairs, 36 reserved internal edges, 1908 destinations, 336 with positive transfer
-5 bits, 907 shadows, 9062 families, 601180 cut pairs, 24180 reserved internal edges, 837125 destinations, 171400 with positive transfer
+1 bits, 0 shadows, 0 families, 0 cut pairs, 0 reserved internal edges, 0 destinations, 0 with positive transfer, 0 designated subsets, 0 directional credit totals
+2 bits, 1 shadows, 1 families, 5 cut pairs, 0 reserved internal edges, 0 destinations, 0 with positive transfer, 4 designated subsets, 4 directional credit totals
+3 bits, 4 shadows, 7 families, 59 cut pairs, 0 reserved internal edges, 18 destinations, 0 with positive transfer, 80 designated subsets, 60 directional credit totals
+4 bits, 34 shadows, 110 families, 2404 cut pairs, 36 reserved internal edges, 1908 destinations, 336 with positive transfer, 5536 designated subsets, 2296 directional credit totals
+5 bits, 907 shadows, 9062 families, 601180 cut pairs, 24180 reserved internal edges, 837125 destinations, 171400 with positive transfer, 1895584 designated subsets, 454995 directional credit totals
 PASS

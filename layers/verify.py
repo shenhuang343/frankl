@@ -41,7 +41,17 @@ def uncut(a):
     return values
 
 
-def coefficients(a,c,H,node,positive):
+@cache
+def first_bits(free):
+    """Total ones among the lowest 'free' coordinates of a binary segment."""
+    vals = [0]
+    mask = (1<<free)-1
+    for j in range(LIMIT):
+        vals.append(vals[-1]+(j&mask).bit_count())
+    return vals
+
+
+def coefficients(a,c,H,node,positive,late=None,free=0,tilt=False):
     check(node[0]==0 and len(node)>=4 and len(node)%3==1)
     check(all(type(v) is int and v>=0 for v in node))
     cuts = list(zip(node[1::3],node[2::3],node[3::3]))
@@ -49,12 +59,18 @@ def coefficients(a,c,H,node,positive):
               ((t==0 and positive) or (e<=t and (t<=H+1 or t==e)))
               for e,t,w in cuts))
     total = sum(w for e,t,w in cuts)
-    mult = 4*lcm(*(v for e,t,w in cuts for v in (e,t or 1)))
+    mult = 8*lcm(*(v for e,t,w in cuts for v in (e,t or 1)))
     denom = total*mult
-    # The factor 4 keeps all breakpoints of the transfer exact.
+    # Factor 4 for the transfer, another 2 for a possible 1/8 correction.
     coeff = [(w*(mult//(4*e)),e,w*(mult//t) if t else 0) for e,t,w in cuts]
     last = max(H,2*max(e for e,t,w in cuts)-1)
     cap = uncut(a)[last+1]
+    if late is None:
+        late = c
+    check(0<=c<=late<=1 and type(free) is int and 0<=free<=16)
+    cd = lcm(c.denominator,late.denominator)
+    low,high = int(cd*c),int(cd*late)
+    bits = first_bits(free)
     rewards = [0]
     for j in range(1,last+1):
         paid = cost = 0
@@ -63,11 +79,14 @@ def coefficients(a,c,H,node,positive):
                 paid += v*min(4*e,8*e-4*j,5*e-2*j+max(0,4*e-3*j))
             b = 4*v*max(0,min(j,e-j))
             cost += 8*v*min(e,j) + b + max(0,b-u*j)
+            if tilt:
+                check(v%2==0)
+                cost += (v//2)*max(0,e-2*j)
         # paid/denom is the average tau. cost/denom is j times all
         # the averaged linear deductions.
         an,ad = a.numerator,a.denominator
-        cn,cd = c.numerator,c.denominator
-        score = (an*cd*denom*j + 2*EDGES[j]*ad*(cd*denom-cn*paid)
+        cn = low*bits[j]+high*(EDGES[j]-bits[j])
+        score = (an*cd*denom*j + 2*ad*(EDGES[j]*cd*denom-cn*paid)
                  - cost*ad*cd*j)
         value = ceildiv(score*SCALE,ad*cd*denom*j*j)
         if j<=H:
@@ -86,10 +105,15 @@ def coefficients(a,c,H,node,positive):
     return rewards,charges,plus
 
 
-def one_interval(a,b,h,d,H,tree):
+def one_interval(a,b,h,d,H,tree,bonus=None):
     check(type(d) is type(H) is int and 2<=d<=12 and 1<=H<LIMIT)
     unit,x,gap,c = mesh(d,h,b)
     check(unit%4==0 and min(gap)>=0)
+    params = ()
+    if bonus is not None:
+        free,floor,tilt = bonus
+        late = mesh(d,h,max(b,floor))[-1]
+        params = (late,free,tilt)
     g = [2*max(0,z-unit//4) for z in x]
     good = all(r>=s for r,s in zip(gap,g))
     leaves = 0
@@ -104,7 +128,7 @@ def one_interval(a,b,h,d,H,tree):
             stack.append((right,lo[:j-1]+[max(y,k) for y in lo[j-1:]],hi))
             continue
         leaves += 1
-        rew,minus,plus = coefficients(a,c,H,node,good)
+        rew,minus,plus = coefficients(a,c,H,node,good,*params)
         best = [0]*len(x)
         for j in range(1,H+1):
             gapj = rew[j]-rew[j+1]
@@ -127,7 +151,7 @@ def one_interval(a,b,h,d,H,tree):
     return Q(maxval,unit*SCALE),leaves
 
 
-def table(name,spec,root=ROOT/'sections'):
+def table(name,spec,root=ROOT/'sections',bonus=None):
     params,entries = json.loads((root/(name+'.json')).read_text(encoding='utf8'))
     check(tuple(map(Q,params))==tuple(map(Q,spec)))
     a,lo,end,inherited,cap = map(Q,spec)
@@ -137,7 +161,7 @@ def table(name,spec,root=ROOT/'sections'):
     for h,d,H,tree in entries:
         h = Q(h)
         check(lo<h<=end)
-        val,n = one_interval(a,max(lo,inherited),h,d,H,tree)
+        val,n = one_interval(a,max(lo,inherited),h,d,H,tree,bonus)
         check(val<cap,f'{name} in [{lo},{h}], {val} >= {cap}')
         worst = max(worst,val)
         leaves += n
