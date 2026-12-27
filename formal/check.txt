@@ -1484,13 +1484,83 @@ Frankl.BlockLift.aggregate.{u_1} {I : Type u_1} [Fintype I] (x n : I → ℝ) {c
   (bound : ∀ (i : I), x i ≤ c * n i) (budget : ∑ i, n i ^ 2 ≤ V) : ∑ i, x i ≤ c * √(↑(Fintype.card I) * V)
 Frankl.BlockLift.square_budget {e U H L v k r : ℝ} (hL : 0 < L) (hu : 0 ≤ U) (he : 0 ≤ e) (hl : L ≤ e + U)
   (cap : U ^ 2 ≤ (r - k) * (L * v * k + H)) (vk : 0 ≤ v) : L ^ 2 ≤ 2 * L * e + L * v * r ^ 2 / 4 + (r - k) * H
+'Frankl.CouplingCost.divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CouplingCost.remove_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CouplingCost.add_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CouplingCost.output_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CouplingCost.weighted_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CouplingCost.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CouplingRate.error_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CouplingRate.same_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CouplingRate.charge_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CouplingRate.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CouplingRate.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CouplingGain.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CouplingGain.add_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CouplingGain.both_arms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CouplingGain.mass_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CouplingGain.different_histories' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CouplingVariation.rational_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CouplingVariation.pinsker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CouplingVariation.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.CouplingCost.divergence {p q : ℝ} (hp : 0 < p) (hq : 0 ≤ q) :
+  (p - q) ^ 2 / max p q ≤ 2 * (q * Real.log (q / p) - q + p)
+Frankl.CouplingCost.remove_mass {p r : ℝ} (hp : 0 < p) (_hr : 0 ≤ r) (h : r ≤ p) :
+  -p * Real.log p + (p - r) * Real.log (p - r) ≤ -r * Real.log p - r + r ^ 2 / p
+Frankl.CouplingCost.add_mass {p s : ℝ} (hp : 0 ≤ p) (hs : 0 ≤ s) (h : p + s ≤ 1) :
+  -p * Real.log p + (p + s) * Real.log (p + s) ≤ s
+Frankl.CouplingCost.output_score {p c f : ℝ} (hp : 0 < p) (hc : 0 < c) (hf : 0 ≤ f)
+  (eq : f * Real.log 2 = Real.log (c / p)) : p * (f - 3) ^ 2 ≤ 9 * p + 17 / 250 * c
+Frankl.CouplingCost.weighted_square.{u_1} {I : Type u_1} [Fintype I] (x y w : I → ℝ) (hw : ∀ (i : I), 0 < w i) :
+  (∑ i, x i * y i) ^ 2 ≤ (∑ i, x i ^ 2 / w i) * ∑ i, w i * y i ^ 2
+Frankl.CouplingCost.correction.{u_1} {I : Type u_1} [Fintype I] (p q g : I → ℝ) (hp : ∀ (i : I), 0 < p i)
+  (hq : ∀ (i : I), 0 ≤ q i) (mass : ∑ i, p i = ∑ i, q i) (added : ∀ (i : I), p i < q i → g i = 0) :
+  (∑ i, (p i - q i) * g i) ^ 2 ≤
+    (2 * ∑ i, q i * Real.log (q i / p i)) * (∑ i, p i * (g i - 3) ^ 2 + 9 * ∑ i, max (q i - p i) 0)
+Frankl.CouplingRate.error_budget {L T D v e : ℝ} (hl : 0 < L) (ht : 0 ≤ T) (hd : 0 ≤ D) (hd' : D ≤ L / 2048)
+  (ht' : T ≤ L + D) (tv : v ^ 2 ≤ Real.log 2 * D * T)
+  (cost : e ^ 2 ≤ 8 * Real.log 2 * D * ((9 + 81 * (17 / 250)) * T + 9 * v)) : e ≤ 91 / 10 * √(D * L)
+Frankl.CouplingRate.same_label {L H D D₀ R : ℝ} (hd : D₀ ≤ D)
+  (joint : (H + D₀) * Real.log 2 + 0.71 * R - 15 * (2 * Real.log 2 * D₀) ≤ L * Real.log 2) :
+  0.71 * R ≤ Real.log 2 * (L - H + 29 * D)
+Frankl.CouplingRate.charge_budget {L T A D R η e : ℝ} (ha : 0 ≤ A) (hd : 0 ≤ D) (hl : 0 ≤ η) (hu : η ≤ 1 / 8)
+  (size : T = L - A + D) (part : 0.71 * R ≤ Real.log 2 * (A + 29 * D))
+  (union : (1 + 2 * η) * T ≤ L + 16 / 5 * R + e + 8 * D) : 2 * η * L ≤ 98 * (A + D) + e
+Frankl.CouplingRate.eliminate {L A D η e : ℝ} (hL : 0 < L) (ha : 0 ≤ A) (hd : 0 ≤ D) (hp : 0 < η) (hu : η ≤ 1 / 8)
+  (small : A + D ≤ η ^ 2 * L / 32) (err : e ≤ 91 / 10 * √(D * L)) (price : 2 * η * L ≤ 98 * (A + D) + e) : False
+Frankl.CouplingRate.obstruction {L T A D R η v e : ℝ} (hL : 0 < L) (ht : 0 ≤ T) (ha : 0 ≤ A) (hd : 0 ≤ D) (hp : 0 < η)
+  (hu : η ≤ 1 / 8) (size : T = L - A + D) (part : 0.71 * R ≤ Real.log 2 * (A + 29 * D))
+  (tv : v ^ 2 ≤ Real.log 2 * D * T) (cost : e ^ 2 ≤ 8 * Real.log 2 * D * ((9 + 81 * (17 / 250)) * T + 9 * v))
+  (union : (1 + 2 * η) * T ≤ L + 16 / 5 * R + e + 8 * D) : η ^ 2 * L / 32 < A + D
+Frankl.CouplingGain.split {p : ℝ} (hp : 0 < p) :
+  2 * p * Real.log p - 3 * (2 * p / 3) * Real.log (2 * p / 3) = 2 * p * Real.log (3 / 2)
+Frankl.CouplingGain.add_any {n p s : ℝ} (hn : 0 < n) (hp : 0 ≤ p) (cap : p ≤ 1 / n) (hs : 0 ≤ s) :
+  -p * Real.log p + (p + s) * Real.log (p + s) ≤ (1 - Real.log n) * s + n * s ^ 2 / 2
+Frankl.CouplingGain.both_arms {r s d e : ℝ} (a : 2 * r ^ 2 ≤ d) (b : 2 * s ^ 2 ≤ e) : (r + s) ^ 2 ≤ d + e
+Frankl.CouplingGain.mass_shift {x y : ℝ} (a : 0 ≤ x) (b : 0 ≤ y) (_u : x ≤ 1) (v : y ≤ 1) :
+  (1 - (1 - x) * (1 - y)) ^ 2 ≤ 2 * (x ^ 2 + y ^ 2)
+Frankl.CouplingGain.different_histories {n t d r loss : ℝ} (hn : n ≤ 15) (ht : 0 ≤ t) (hd : 0 ≤ d) (hr : 0 ≤ r)
+  (early : r ^ 2 ≤ 8 * t * d) (budget : loss ≤ Real.log (3 / 2) * r + 4 * d + n * d / 2) :
+  0.71 * t - 15 * d ≤ 2 * t * Real.log (3 / 2) - loss
+Frankl.CouplingVariation.rational_bound {p q : ℝ} (hp : 0 < p) (hq : 0 ≤ q) :
+  3 * ((p - q) ^ 2 / (q + 2 * p)) ≤ 2 * (q * Real.log (q / p) - q + p)
+Frankl.CouplingVariation.pinsker.{u_1} {I : Type u_1} [Fintype I] (p q : I → ℝ) (hp : ∀ (i : I), 0 < p i)
+  (hq : ∀ (i : I), 0 ≤ q i) (p1 : ∑ i, p i = 1) (q1 : ∑ i, q i = 1) :
+  2 * (∑ i, max (q i - p i) 0) ^ 2 ≤ ∑ i, q i * Real.log (q i / p i)
+Frankl.CouplingVariation.center.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J] (w f : I → J → ℝ)
+  (p g : I → ℝ) (hw : ∀ (i : I) (j : J), 0 ≤ w i j) (mass : ∀ (i : I), ∑ j, w i j = p i)
+  (choice : ∀ (i : I), g i = 0 ∨ p i * g i = ∑ j, w i j * f i j) :
+  ∑ i, p i * (g i - 3) ^ 2 ≤ ∑ i, ∑ j, w i j * (9 + max (f i j * (f i j - 6)) 0)
 replaying Frankl
+replaying Frankl.CouplingCost
 replaying Frankl.First
 replaying Frankl.Slice
+replaying Frankl.CouplingGain
 replaying Frankl.Loss
 replaying Frankl.MarkScore
 replaying Frankl.Hidden
 replaying Frankl.Cone
+replaying Frankl.CouplingVariation
 replaying Frankl.Dozen
 replaying Frankl.Moments
 replaying Frankl.Tent
@@ -1508,6 +1578,7 @@ replaying Frankl.Intrinsic
 replaying Frankl.Prefix
 replaying Frankl.Projection
 replaying Frankl.BlockTrace
+replaying Frankl.CouplingRate
 replaying Frankl.Delayed
 replaying Frankl.Wide
 replaying Frankl.Stabilize

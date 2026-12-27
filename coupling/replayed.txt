@@ -1,0 +1,2 @@
+families 4959 orbits 367 sorted orders 14664 retained 14448
+pairs 911296 order pairs covered 11533512 tight 32610

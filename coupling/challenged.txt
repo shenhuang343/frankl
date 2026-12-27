@@ -1,0 +1,5 @@
+packing counts 4959 18876 41700 product tests 990
+unequal-history shortcut and zero allowance rejected
+nonuniform example passed with omission counts 31 40 60 62
+18-token tables 3139 all fail, 36-token histogram 5 6 7 7 11
+corruptions rejected 7

@@ -741,3 +741,42 @@ import Frankl
 #check Frankl.BlockLift.lift_loss
 #check Frankl.BlockLift.aggregate
 #check Frankl.BlockLift.square_budget
+
+#print axioms Frankl.CouplingCost.divergence
+#print axioms Frankl.CouplingCost.remove_mass
+#print axioms Frankl.CouplingCost.add_mass
+#print axioms Frankl.CouplingCost.output_score
+#print axioms Frankl.CouplingCost.weighted_square
+#print axioms Frankl.CouplingCost.correction
+#print axioms Frankl.CouplingRate.error_budget
+#print axioms Frankl.CouplingRate.same_label
+#print axioms Frankl.CouplingRate.charge_budget
+#print axioms Frankl.CouplingRate.eliminate
+#print axioms Frankl.CouplingRate.obstruction
+#print axioms Frankl.CouplingGain.split
+#print axioms Frankl.CouplingGain.add_any
+#print axioms Frankl.CouplingGain.both_arms
+#print axioms Frankl.CouplingGain.mass_shift
+#print axioms Frankl.CouplingGain.different_histories
+#print axioms Frankl.CouplingVariation.rational_bound
+#print axioms Frankl.CouplingVariation.pinsker
+#print axioms Frankl.CouplingVariation.center
+#check Frankl.CouplingCost.divergence
+#check Frankl.CouplingCost.remove_mass
+#check Frankl.CouplingCost.add_mass
+#check Frankl.CouplingCost.output_score
+#check Frankl.CouplingCost.weighted_square
+#check Frankl.CouplingCost.correction
+#check Frankl.CouplingRate.error_budget
+#check Frankl.CouplingRate.same_label
+#check Frankl.CouplingRate.charge_budget
+#check Frankl.CouplingRate.eliminate
+#check Frankl.CouplingRate.obstruction
+#check Frankl.CouplingGain.split
+#check Frankl.CouplingGain.add_any
+#check Frankl.CouplingGain.both_arms
+#check Frankl.CouplingGain.mass_shift
+#check Frankl.CouplingGain.different_histories
+#check Frankl.CouplingVariation.rational_bound
+#check Frankl.CouplingVariation.pinsker
+#check Frankl.CouplingVariation.center
