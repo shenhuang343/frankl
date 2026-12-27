@@ -1,0 +1,34 @@
+# Calculation and scope
+
+Research draft without independent human peer review. [Proof](README.md) · [中文](proof-zh.md)
+
+Run these commands in the repository root with Python 3.10 or later. They use only the standard library and the files in this directory.
+
+```sh
+set -eo pipefail
+python3 -IBS free/check.py | diff -u free/checked.txt -
+python3 -IBS free/recount.py | diff -u free/recounted.txt -
+python3 -IBS free/tests.py | diff -u free/tests.txt -
+```
+
+## Small exclusions
+
+[local.py](local.py) tests the orbit lists by permuting all five labels. In the recursion for a negative mask $X$, add all unions of $X$ with any subcollection of the required rows. Include $X$ itself. Also add all $X\cup Y$ for old rows $Y$. This suffices because the old family is stable under the required unions. Branches may skip a mask already in the family. For any chosen initial collection of negative masks, following them in order with these skips still generates its closure. All-negative and all-positive statements here concern the sign of the row weight.
+
+[stars.py](stars.py) uses a Boolean variable $x_A$ per mask. The upper bounds used in a leaf are
+
+$$
+ x_A+x_B-x_{A\cup B}\le1,\qquad x_A-x_{A\cup S}\le0
+$$
+
+for unordered incomparable pairs and required sets $S$, respectively. Trivial inequalities are omitted. A branch node is a list of a mask and its two children, absence first. If $x_R=1$, or $R$ is required, $x_A\le x_{A\cup R}$ holds. Propagate this both forward from present rows and backward from absent rows. In particular a required set need not itself occur in the layer. A leaf contains a list of index and multiplier pairs. The objective is multiplied by $10^6$ and each multiplier times the left side minus the right side is added. Taking each unfixed variable independently in $[0,1]$ gives a lower bound. A result strictly above $-10^6$ excludes a negative integer score. The two trees have 63 bounded leaves in total.
+
+## Nested pairs
+
+[system.py](system.py) generates the inequalities in proof order within each node, with both orientations for an equality. In each `weights/n-in.json` and `weights/n-out.json` a pair $[i,w]$ gives the zero-based position of a row and its nonnegative integer multiplier. A row means its left side minus its right side, with upper bound zero. Multiply the integer objective by $10^{10}$, add the weighted rows and combine coefficients. The key `()` denotes the constant one. Bound the result below by the constant term plus the sum of all negative variable coefficients. Each variable is a probability. Thus the total divided by $10^{10}$ is a lower bound on the objective. Round up only for the integer internal objective. The external checks give nonnegative combined coefficients.
+
+For instance the internal 16-point objective is at least $38409134398170/10^{10}$ and hence at least $3841$. The empty member costs at most three. The full 16-set is forced by the preceding 15-point conclusion if the hitting number is at least eight. Consequently $3838+3m\le16\lfloor(m-1)/2\rfloor$ would be necessary. This fails for all $m\le770$ and is closest at 769.
+
+The [recount](recount.py) uses the same saved multipliers and the same mathematical reductions. It builds separate linear forms in expected pair counts. A nested event of ranks $a,b$ on $s$ points now has upper bound $\binom sb\binom ba$. The deletion step retains fraction $(s-b)/s$. A single count of rank $b$ in a full child equals the count of parent pairs of ranks $b,s-1$ divided by $s$. For the extension terms the count of pairs at ranks $a,a+i$ already includes all choices of the extra $i$ positions. Each line used for singleton extensions is retested against every integer singleton count. External checks count the ways to choose the original and additional positions producing each extension. All divisions use rational arithmetic. The [outputs](recounted.txt) agree exactly before any ceiling is taken.
+
+The [controls](tests.py) test 202 stable layers made from upper levels of Boolean lattices, with optional extra points at the top. They test four mutations of the local star certificates and twenty controls for the nested-pair bounds. The tests do not require an actual counterexample. The rank recount shares the multipliers, does not check the star trees, and does not replace the proof that the inequalities follow from the family assumptions. There is no Lean verification of this entire calculation. No solver is needed to verify the certificate.

@@ -4,7 +4,7 @@
 
 含中英文证明和可复核的数值证书。一般情形仍未解决。本文未经人工同行评审。
 
-[共用阈值与列数](common/columns-zh.md) · [混合模型](common/proof-zh.md) · [短标签与精确系数](signals/proof-zh.md) · [四列分组与频率](coupling/transfer-zh.md) · [极大列数与行数](blocks/proof-zh.md) · [全规模列数上界](columns/proof-zh.md) · [有限规模列数上界](dozen/proof-zh.md) · [有限规模频率下界](hidden/proof-zh.md) · [隐藏标签的熵估计](hidden/labels-zh.md) · [数值复核](hidden/verification.md)
+[900 行内的自由集](free/proof-zh.md) · [共用阈值与列数](common/columns-zh.md) · [混合模型](common/proof-zh.md) · [短标签与精确系数](signals/proof-zh.md) · [四列分组与频率](coupling/transfer-zh.md) · [极大列数与行数](blocks/proof-zh.md) · [全规模列数上界](columns/proof-zh.md) · [有限规模列数上界](dozen/proof-zh.md) · [有限规模频率下界](hidden/proof-zh.md) · [隐藏标签的熵估计](hidden/labels-zh.md) · [数值复核](hidden/verification.md)
 
 **依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 657 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
@@ -187,11 +187,22 @@ $$
 
 [有限定理](formal/Frankl/CommonCount.lean)还保留了最大频率与一半之差。若 $L/b^2$ 趋于正数，至少需要三次方量级的列数。[更强的渐近系数](common/columns-zh.md#3-渐近推论)另外用了第 8 节的书面论证。
 
+## 12. 900 行内任意一组选列中至少一半可以自由保留
+
+[中文证明](free/proof-zh.md) · [English proof](free/README.md) · [整数检查](free/checked.txt) · [按实际对数复算](free/recounted.txt)
+
+若严格反例有 $m\le900$ 行，任取有限列集 $V$，其中都存在至少 $\lceil |V|/2\rceil$ 列，使得没有非空行完全包含在这些列中。每 18 列中可取 10 列，若 $m\le770$，每 16 列中可取 9 列。
+
+证明按逐步删点后的集合包含关系统计成对的行，又对列集以外部分相同的各组行分别计分。这是反例必须满足的结构限制，仍留下这些行数的可能性。
+
 ## 核验方法 · Reproduction
 
-克隆仓库后在根目录运行。四列定理用 `bash coupling/verify.sh`，需要 C++20、GMP 与 Python。以下四十七条 Python 命令只需 Python 3.10 或更新版本的标准库，均可离线执行。
+克隆仓库后在根目录运行。四列定理用 `bash coupling/verify.sh`，需要 C++20、GMP 与 Python。以下五十条 Python 命令只需 Python 3.10 或更新版本的标准库，均可离线执行。
 
 ```sh
+python3 -IBS free/check.py
+python3 -IBS free/recount.py
+python3 -IBS free/tests.py
 python3 -IBS common/check.py
 python3 -IBS signals/check.py
 python3 -IBS blocks/count.py
@@ -299,6 +310,7 @@ g++ -std=c++20 -O3 paired/exhaustive.cpp -o /tmp/paired-check
 
 These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [657 separately checked statements](formal/README.md) cover selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
 
+- [Free sets through 900 rows](free/README.md) shows that in any strict counterexample of this size every choice of columns contains a subset of at least half its size containing no nonempty member. Every 18 columns contain a free ten. Through 770 rows every 16 contain a free nine. The proof includes its own local exclusions and [two rank computations](free/verification.md).
 - The [two-downset estimate](envelope/lines.md) proves the large-parameter bound and nine rational section bounds directly from finite intersection-closed families in Lean.
 - [Density and rigidity](envelope/README.md) proves a strict majority at augmented cube density at least $127947/3200000<1/25$, with partition algebras as the only exception. It includes increasing positive weights. The [1/17 note](density/README.md), [1/18 note](boundary/README.md), [1/19 note](layers/README.md), [1/20 note](joint/README.md), [1/21 note](flexible/README.md), [1/22 note](paired/README.md), [1/23 note](multiple/README.md) and [1/24 note](projection/README.md) give earlier stages of the argument. A [separate small-dimension proof](small/README.md) couples the later sections via a minimal nonempty row.
 - [A finite-size frequency bound](finite/README.md) adds $40420/(347071\ln N)$ to Dumitru’s constant, capped at $1/2$. It uses up to five coordinates and a submodular score for the cross-unions.

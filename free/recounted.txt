@@ -1,0 +1,6 @@
+11 expected counts reproduce 62439411764114
+13 expected counts reproduce 1627880298793637
+15 expected counts reproduce 80902848503859
+16 expected counts reproduce 38409134398170
+18 expected counts reproduce 93256397994879
+All rank checks passed

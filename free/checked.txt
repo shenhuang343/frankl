@@ -1,0 +1,19 @@
+Five points, labelled minimal lists and triple lists 111 120
+Closures of negative rows 25250 4026 4026 674 25250 674 25250 674 13570 7338 25250
+Eight points, surplus coefficient 24/5
+Star on 6, nodes, bounded leaves, multipliers 21 11 491
+Star on 7, nodes, bounded leaves, multipliers 103 52 2384
+11 internal, rows, prices, scaled bound 843 56 62439411764114
+11 external, rows, prices, scaled bound 147 10 0
+11 total surplus numerator, denominator, sizes, least contradiction 6195 10 900 856
+13 internal, rows, prices, scaled bound 3626 229 1627880298793637
+13 external, rows, prices, scaled bound 116 11 0
+13 total surplus numerator, denominator, sizes, least contradiction 162320 100 900 251
+15 internal, rows, prices, scaled bound 14448 486 80902848503859
+15 total surplus numerator, denominator, sizes, least contradiction 8076 1 900 1341
+16 internal, rows, prices, scaled bound 34059 1314 38409134398170
+16 external, rows, prices, scaled bound 142 12 0
+16 total surplus numerator, denominator, sizes, least contradiction 3838 1 770 1
+18 internal, rows, prices, scaled bound 42665 1384 93256397994879
+18 total surplus numerator, denominator, sizes, least contradiction 9308 1 900 1226
+Passed
