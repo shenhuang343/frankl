@@ -18,6 +18,8 @@ The [recorded output](check.txt) gives the theorem types, axiom reports and kern
 | [Loss](Frankl/Loss.lean) | The arithmetic needed when a set is split along a coordinate |
 | [Faces](Frankl/Faces.lean) | The two faces of an actual downset, outgoing edges and the two shortfall counts |
 | [Geometry](Frankl/Geometry.lean) | The edge bound including interior points, and a missing coordinate at equality |
+| [Shortfall](Frankl/Shortfall.lean) | The arbitrary-order refinement of cube isoperimetry from [Lemma 1](../boundary/README.md), including orders exceeding the dimension |
+| [Reserve](Frankl/Reserve.lean) | The disjoint partition of edges and the deduction for a finite family of nested levels with explicit pointwise caps. Covers the accounting in (6) with even a separate order allowed per level |
 | [Cut](Frankl/Cut.lean) | The incoming-edge bound on arbitrary subsets of a rising support, from size-wise tests |
 | [Arrows](Frankl/Arrows.lean) | Existence and uniqueness of the closure, and injections between generator classes |
 | [Transfer](Frankl/Transfer.lean) | The grouped payment at one destination, for all real truncation parameters |
@@ -29,7 +31,7 @@ The real-weight level-set argument, the translation from a grouped sum to the va
 
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 39 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. All 39 axiom reports list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `a33f8f178e7298ceba27b74c9afea4c5f404c3e8a3aec70e301d1e0fbb3f83a8`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 45 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. All 45 axiom reports list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `d6cfedb1140ef91a6d0b7c01a4a08b8fb518c2cb7bcac11a19dec9476bee58d0`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 

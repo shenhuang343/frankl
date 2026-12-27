@@ -64,3 +64,18 @@ import Frankl
 #check Frankl.Finite.four_unions_weighted
 #check Frankl.Finite.conclusion
 #check Frankl.Finite.minimal_count
+
+#print axioms Frankl.exitLoss_split
+#print axioms Frankl.IsIdeal.exit_profile
+#print axioms Frankl.IsIdeal.exit_profile_all
+#print axioms Frankl.IsIdeal.disjoint_drop
+#print axioms Frankl.IsIdeal.adjusted_bound
+#print axioms Frankl.IsIdeal.reserve
+#print Frankl.exitLoss
+#print Frankl.adjusted
+#print Frankl.insideDrop
+#print Frankl.totalDrop
+#check Frankl.IsIdeal.exit_profile
+#check Frankl.IsIdeal.exit_profile_all
+#check Frankl.IsIdeal.disjoint_drop
+#check Frankl.IsIdeal.reserve

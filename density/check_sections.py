@@ -113,10 +113,9 @@ def averaged(a, c, H, leaf):
     return upper, charges
 
 
-def leaf_bound(a, c, grid, defect, H, low, high, leaf):
+def maximize(grid, defect, H, low, high, amps, charges):
     # A dynamic program for the maximum over the ordered knots. For each
     # endpoint s, best[s] is the maximum for a last value <= grid[s].
-    amps, charges = averaged(a, c, H, leaf)
     best = [0]*len(grid)
     for j in range(1, H+1):
         gain = amps[j]-amps[j+1]
@@ -139,16 +138,15 @@ def leaf_bound(a, c, grid, defect, H, low, high, leaf):
     return grid[-1]*amps[-1] + best[-1]
 
 
-def one_range(a, b, hi, depth, H, tree):
+def walk(unit, grid, defect, H, tree, coefficients):
     check(type(H) is int and 1 <= H < LIMIT)
-    unit, grid, defect, c = mesh(depth, hi, b)
     stack = [(tree, [0]*H, [len(grid)-1]*H)]
     worst = None
     leaves = 0
     while stack:
         t, lo, up = stack.pop()
         if t[0] == 0:
-            bound = leaf_bound(a, c, grid, defect, H, lo, up, t)
+            bound = maximize(grid, defect, H, lo, up, *coefficients(t))
             leaves += 1
             worst = bound if worst is None else max(worst, bound)
         else:
@@ -159,6 +157,11 @@ def one_range(a, b, hi, depth, H, tree):
             stack.append((left, lo, [min(x, s) for x in up[:i]] + up[i:]))
             stack.append((right, lo[:i-1] + [max(x, s) for x in lo[i-1:]], up))
     return Q(worst, SCALE*unit), leaves
+
+
+def one_range(a, b, hi, depth, H, tree):
+    unit, grid, defect, c = mesh(depth, hi, b)
+    return walk(unit, grid, defect, H, tree, lambda t: averaged(a, c, H, t))
 
 
 def table(rows, params, verbose=False):

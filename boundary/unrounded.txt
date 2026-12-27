@@ -1,0 +1,5 @@
+P exact maximum of rational leaf bounds 94451664501544997/3434663232000000000
+Q exact maximum of rational leaf bounds 520901375945306857546352519/56621792188306410916900008960
+U exact maximum of rational leaf bounds 14673789353371412752643167/793192430859869125440875520
+B exact maximum of rational leaf bounds 79145928684773/1048320000000000
+PASS, 875 leaves, 2714 small lists, density and parity bounds

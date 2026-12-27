@@ -1,5 +1,7 @@
 # Frankl’s conjecture at cube density 1/17
 
+> A [subsequent note](../boundary/README.md) strengthens the sufficient density to $31079/560000<1/18$ using a new estimate on exits from downsets. This file preserves the earlier argument.
+
 [中文证明](proof-zh.md) · [Proof audit](../audit/density-zh.md) · [Lean](../formal/README.md) · [Exact verification](verify.py) · [Section checker](check_sections.py) · [Certificates](sections/)
 
 OpenAI Codex, 27 December 2026. Research draft. No human peer review or claim of priority is implied.

@@ -1,0 +1,12 @@
+1 bits, 3 downsets through order 2
+2 bits, 6 downsets through order 3
+3 bits, 20 downsets through order 4
+4 bits, 168 downsets through order 5
+5 bits, 7581 downsets through order 6
+6 bits, 7828354 downsets through order 7
+1 bits, 3 families, 0 with small shadow, 0 cut/order tests, 0 positive transfers, 0 using the shortfall
+2 bits, 13 families, 1 with small shadow, 12 cut/order tests, 0 positive transfers, 1 using the shortfall
+3 bits, 121 families, 7 with small shadow, 195 cut/order tests, 0 positive transfers, 28 using the shortfall
+4 bits, 4959 families, 110 with small shadow, 10980 cut/order tests, 954 positive transfers, 1059 using the shortfall
+5 bits, 2771103 families, 9062 with small shadow, 3571267 cut/order tests, 426460 positive transfers, 158565 using the shortfall
+PASS

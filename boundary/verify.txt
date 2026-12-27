@@ -1,0 +1,9 @@
+   P  ranges= 13  leaves=  478  upper=27499542/1000000000
+   Q  ranges=  8  leaves=   47  upper=9199663/1000000000
+   U  ranges=  8  leaves=  203  upper=18499659/1000000000
+   B  ranges=  9  leaves=  147  upper=75497872/1000000000
+Six-dimensional first section, all 2714 lists give score at most zero
+16 points, parity 1 at most 3601 rows including the empty set
+16 points, parity 0 at most 3588 rows including the empty set
+Density coefficient 31079/560000 < 1/18
+PASS, 4 tables, 875 leaves

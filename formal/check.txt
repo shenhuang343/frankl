@@ -118,6 +118,43 @@ Frankl.Finite.minimal_count.{u_1} {α : Type u_1} [DecidableEq α] {A : Finset (
         (∀ X ∈ F, ∀ Y ∈ F, X ∪ Y ∈ F) →
           ∃ i, (Frankl.Finite.col A x).card * F.card ≤ A.card * (Frankl.Finite.col F i).card) :
   Fintype.card α ≤ 1 + (Frankl.Finite.col A x).card ^ 2 / A.card ∧ A.card + Fintype.card α ≤ 2 ^ Fintype.card α
+'Frankl.exitLoss_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.IsIdeal.exit_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.IsIdeal.exit_profile_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.IsIdeal.disjoint_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.IsIdeal.adjusted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.IsIdeal.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Frankl.exitLoss : ℕ → ℕ → ℕ → ℕ :=
+fun x x_1 x_2 => Nat.brecOn (motive := fun x => ℕ → ℕ → ℕ) x Frankl.exitLoss._f x_1 x_2
+def Frankl.adjusted.{u_1} : {α : Type u_1} → Finset α → Frankl.CubeFamily α → ℕ → ℝ :=
+fun {α} s K m =>
+  ↑s.card * ↑(Finset.card K) - 2 * ↑(Frankl.F (Finset.card K)) -
+      ↑(Frankl.exitLoss (min m s.card) (2 ^ (s.card + 1 - min m s.card)) (Finset.card K)) -
+    ↑(m - s.card) * ↑(Finset.card K)
+def Frankl.insideDrop.{u_1} : {α : Type u_1} → [DecidableEq α] → Finset α → Frankl.CubeFamily α → (Finset α → ℝ) → ℝ :=
+fun {α} [DecidableEq α] s H u => ∑ x ∈ H, ∑ i ∈ s with insert i x ∈ H, (u x - u (insert i x))
+def Frankl.totalDrop.{u_1} : {α : Type u_1} → [DecidableEq α] → Finset α → (Finset α → ℝ) → ℝ :=
+fun {α} [DecidableEq α] s u => ∑ x ∈ s.powerset, ∑ i ∈ s, (u x - u (insert i x))
+Frankl.IsIdeal.exit_profile.{u_1} {α : Type u_1} [DecidableEq α] {s : Finset α} {A : Frankl.CubeFamily α}
+  (h : Frankl.IsIdeal s A) (m : ℕ) (hm : m ≤ s.card + 1) :
+  s.card * Finset.card A + Frankl.shortfall m s A ≤
+    Frankl.boundary s A + 2 * Frankl.F (Finset.card A) + Frankl.exitLoss m (2 ^ (s.card + 1 - m)) (Finset.card A)
+Frankl.IsIdeal.exit_profile_all.{u_1} {α : Type u_1} [DecidableEq α] {s : Finset α} {A : Frankl.CubeFamily α}
+  (h : Frankl.IsIdeal s A) (m : ℕ) :
+  s.card * Finset.card A + Frankl.shortfall m s A ≤
+    Frankl.boundary s A + 2 * Frankl.F (Finset.card A) +
+        Frankl.exitLoss (min m s.card) (2 ^ (s.card + 1 - min m s.card)) (Finset.card A) +
+      (m - s.card) * Finset.card A
+Frankl.IsIdeal.disjoint_drop.{u_1} {α : Type u_1} [DecidableEq α] {s : Finset α} {H : Frankl.CubeFamily α}
+  (h : Frankl.IsIdeal s H) {u : Finset α → ℝ} (out : ∀ y ∉ H, u y = 0) :
+  Frankl.totalDrop s u = Frankl.insideDrop s H u + ∑ x ∈ H, u x * ↑(Frankl.exits s H x)
+Frankl.IsIdeal.reserve.{u_1, u_2} {α : Type u_1} [DecidableEq α] {s : Finset α} {H : Frankl.CubeFamily α}
+  (h : Frankl.IsIdeal s H) {u : Finset α → ℝ} (out : ∀ x ∉ H, u x = 0) {ι : Type u_2} (T : Finset ι)
+  (L : ι → Frankl.CubeFamily α) (p : ι → ℝ) (m : ι → ℕ) (a : ι → Finset α → ℝ) (down : ∀ r ∈ T, Frankl.IsIdeal s (L r))
+  (pos : ∀ r ∈ T, 0 ≤ p r) (one : ∀ r ∈ T, ∀ x ∈ H, 0 ≤ a r x ∧ a r x ≤ p r)
+  (sub : ∀ r ∈ T, H ⊆ L r ∨ ∀ x ∈ H, a r x = 0) (budget : ∀ x ∈ H, ∑ r ∈ T, a r x ≤ u x) :
+  Frankl.insideDrop s H u + ∑ x ∈ H, ∑ r ∈ T, a r x * ↑(m r) + ∑ r ∈ T, p r * Frankl.adjusted s (L r) (m r) ≤
+    Frankl.totalDrop s u + ∑ r ∈ T, p r * ↑(Frankl.boundary s (L r))
 replaying Frankl
 replaying Frankl.Loss
 replaying Frankl.Finite
@@ -125,6 +162,8 @@ replaying Frankl.Cut
 replaying Frankl.Transfer
 replaying Frankl.Arrows
 replaying Frankl.Profile
+replaying Frankl.Reserve
+replaying Frankl.Shortfall
 replaying Frankl.Information
 replaying Frankl.Support
 replaying Frankl.Geometry
