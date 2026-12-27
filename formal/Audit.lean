@@ -381,3 +381,76 @@ import Frankl
 #check Frankl.Intrinsic.pair_clip
 #check Frankl.Intrinsic.full_improvement
 #check Frankl.Intrinsic.polynomial_mono
+
+#print axioms Frankl.Distances.diameter_step
+#print axioms Frankl.Distances.small_coefficient
+#print axioms Frankl.Distances.erase_energy
+#print axioms Frankl.Distances.pair_transfer
+#print axioms Frankl.Distances.pair_drop
+#print axioms Frankl.Distances.distance_bound
+#print axioms Frankl.Distances.dist_symm
+#print axioms Frankl.Distances.dist_triangle
+#print axioms Frankl.Distances.dist_perimeter
+#print axioms Frankl.Distances.dist_moment
+#print axioms Frankl.Distances.column_bound
+#print axioms Frankl.Distances.adjoint_square
+#print axioms Frankl.Distances.iid_mult
+#print axioms Frankl.Distances.hit_kernel
+#print axioms Frankl.Distances.union_variance
+#print axioms Frankl.Majorant.decreasing
+#print axioms Frankl.Majorant.factor_floor
+#print axioms Frankl.Majorant.slope
+#print axioms Frankl.Majorant.split
+#print axioms Frankl.Majorant.left_factor
+#print axioms Frankl.Majorant.one_left
+#print axioms Frankl.Majorant.one_right
+#print axioms Frankl.Majorant.after_one
+#print axioms Frankl.Majorant.before_zero
+#print axioms Frankl.Majorant.comparison
+#print axioms Frankl.Majorant.increasing
+#print axioms Frankl.Majorant.clipped_exponential
+#print axioms Frankl.Hidden.hidden_comparison
+#print axioms Frankl.Hidden.empty_switch
+#print axioms Frankl.Hidden.top_switch
+#print axioms Frankl.Hidden.switch_coeff
+#print axioms Frankl.Hidden.input_cost
+#print axioms Frankl.Hidden.cubic_expectation
+#print axioms Frankl.Hidden.scaled_expectation
+#print axioms Frankl.Hidden.moment_cancellation
+#print axioms Frankl.Hidden.posterior_variance
+#check Frankl.Distances.diameter_step
+#check Frankl.Distances.small_coefficient
+#check Frankl.Distances.erase_energy
+#check Frankl.Distances.pair_transfer
+#check Frankl.Distances.pair_drop
+#check Frankl.Distances.distance_bound
+#check Frankl.Distances.dist_symm
+#check Frankl.Distances.dist_triangle
+#check Frankl.Distances.dist_perimeter
+#check Frankl.Distances.dist_moment
+#check Frankl.Distances.column_bound
+#check Frankl.Distances.adjoint_square
+#check Frankl.Distances.iid_mult
+#check Frankl.Distances.hit_kernel
+#check Frankl.Distances.union_variance
+#check Frankl.Majorant.decreasing
+#check Frankl.Majorant.factor_floor
+#check Frankl.Majorant.slope
+#check Frankl.Majorant.split
+#check Frankl.Majorant.left_factor
+#check Frankl.Majorant.one_left
+#check Frankl.Majorant.one_right
+#check Frankl.Majorant.after_one
+#check Frankl.Majorant.before_zero
+#check Frankl.Majorant.comparison
+#check Frankl.Majorant.increasing
+#check Frankl.Majorant.clipped_exponential
+#check Frankl.Hidden.hidden_comparison
+#check Frankl.Hidden.empty_switch
+#check Frankl.Hidden.top_switch
+#check Frankl.Hidden.switch_coeff
+#check Frankl.Hidden.input_cost
+#check Frankl.Hidden.cubic_expectation
+#check Frankl.Hidden.scaled_expectation
+#check Frankl.Hidden.moment_cancellation
+#check Frankl.Hidden.posterior_variance

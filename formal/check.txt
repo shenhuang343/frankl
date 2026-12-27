@@ -784,10 +784,187 @@ Frankl.Intrinsic.full_improvement (c : ℝ) :
   796 / 100000 < 518 / 1000 + 27 / 100 * (c - 2 / 5) + 7 * (c - 2 / 5) ^ 2 - (4 / 5 * c + 9 / 50)
 Frankl.Intrinsic.polynomial_mono {a b : ℝ} (ha : 38196 / 100000 ≤ a) (hab : a ≤ b) :
   518 / 1000 + 27 / 100 * (a - 2 / 5) + 7 * (a - 2 / 5) ^ 2 ≤ 518 / 1000 + 27 / 100 * (b - 2 / 5) + 7 * (b - 2 / 5) ^ 2
+'Frankl.Distances.diameter_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Distances.small_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Distances.erase_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Distances.pair_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Distances.pair_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Distances.distance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Distances.dist_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Distances.dist_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Distances.dist_perimeter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Distances.dist_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Distances.column_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Distances.adjoint_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Distances.iid_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Distances.hit_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Distances.union_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Majorant.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Majorant.factor_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Majorant.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Majorant.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Majorant.left_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Majorant.one_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Majorant.one_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Majorant.after_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Majorant.before_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Majorant.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Majorant.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Majorant.clipped_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Hidden.hidden_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Hidden.empty_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Hidden.top_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Hidden.switch_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Hidden.input_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Hidden.cubic_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Hidden.scaled_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Hidden.moment_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Hidden.posterior_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Distances.diameter_step {p d e f : ℝ} (hd : d ≤ p) (hm : 3 * (1 - p) / 5 ≤ d) (he : e ≤ d) (hf : f ≤ d)
+  (ht : d ≤ e + f) (hs : d + e + f ≤ 1) : Frankl.Distances.phi p e + Frankl.Distances.phi p f ≤ p * (3 * p - 1)
+Frankl.Distances.small_coefficient {p : ℝ} (hp : 2 / 5 ≤ p) :
+  0 ≤ 3 * (1 - p) / 5 - (1 - 2 * p) ∧ 2 * (3 * (1 - p) / 5 - (1 - 2 * p)) * (p * (1 - p)) ≤ p * (3 * p - 1)
+Frankl.Distances.erase_energy.{u_1} {ι : Type u_1} [DecidableEq ι] (w : ι → ℝ) (d : ι → ι → ℝ) (s : Finset ι) {i : ι}
+  (hi : i ∈ s) (hz : w i = 0) : Frankl.Distances.energy w d s = Frankl.Distances.energy w d (s.erase i)
+Frankl.Distances.pair_transfer.{u_1} {ι : Type u_1} [DecidableEq ι] (s : Finset ι) {i j : ι} (hi : i ∈ s) (hj : j ∈ s)
+  {w v : ι → ℝ} {t : ℝ} (hm : ∀ (k : ι), w k = (v k + if i = k then t else 0) + if j = k then t else 0) (d : ι → ι → ℝ)
+  (hs : ∀ (k l : ι), d k l = d l k) :
+  Frankl.Distances.energy w d s =
+    Frankl.Distances.energy v d s +
+      t *
+        (Frankl.Distances.row w d s i + Frankl.Distances.row w d s j +
+          (Frankl.Distances.row v d s i + Frankl.Distances.row v d s j))
+Frankl.Distances.pair_drop.{u_1} {ι : Type u_1} [DecidableEq ι] (s : Finset ι) {i j : ι} (hi : i ∈ s) (hj : j ∈ s)
+  (hne : i ≠ j) (w : ι → ℝ) (hw : ∀ (k : ι), 0 ≤ w k) (hw' : w i ≤ w j) (d : ι → ι → ℝ)
+  (hs : ∀ (k l : ι), d k l = d l k) {B : ℝ} (hp : ∀ k ∈ s, d i k + d j k ≤ B)
+  (h :
+    ∀ (v : ι → ℝ),
+      (∀ (k : ι), 0 ≤ v k) → 2 * Frankl.Distances.energy v d (s.erase i) ≤ B * (∑ k ∈ s.erase i, v k) ^ 2) :
+  2 * Frankl.Distances.energy w d s ≤ B * (∑ k ∈ s, w k) ^ 2
+Frankl.Distances.distance_bound.{u_1} {ι : Type u_1} [DecidableEq ι] {p : ℝ} (hp : 2 / 5 ≤ p) (hp' : p < 1)
+  (d : ι → ι → ℝ) (hs : ∀ (i j : ι), d i j = d j i) (hd : ∀ (i : ι), d i i = 0) (hn : ∀ (i j : ι), 0 ≤ d i j)
+  (hc : ∀ (i j : ι), d i j ≤ p) (ht : ∀ (i j k : ι), d i j ≤ d i k + d j k)
+  (hu : ∀ (i j k : ι), d i j + d i k + d j k ≤ 1)
+  (mean :
+    ∀ (s : Finset ι) (w : ι → ℝ),
+      (∀ (k : ι), 0 ≤ w k) → Frankl.Distances.energy w d s ≤ p * (1 - p) * (∑ j ∈ s, w j) ^ 2)
+  (s : Finset ι) (w : ι → ℝ) (hw : ∀ (i : ι), 0 ≤ w i) :
+  2 * Frankl.Distances.energy w (fun i j => Frankl.Distances.phi p (d i j)) s ≤ p * (3 * p - 1) * (∑ j ∈ s, w j) ^ 2
+Frankl.Distances.dist_symm.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype Ω] {μ : Ω → ℝ} {X : Ω → ι → ℝ} {p : ℝ}
+  (h : Frankl.Distances.Columns μ X p) (i j : ι) : Frankl.Distances.dist μ X i j = Frankl.Distances.dist μ X j i
+Frankl.Distances.dist_triangle.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype Ω] {μ : Ω → ℝ} {X : Ω → ι → ℝ} {p : ℝ}
+  (h : Frankl.Distances.Columns μ X p) (i j k : ι) :
+  Frankl.Distances.dist μ X i j ≤ Frankl.Distances.dist μ X i k + Frankl.Distances.dist μ X j k
+Frankl.Distances.dist_perimeter.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype Ω] {μ : Ω → ℝ} {X : Ω → ι → ℝ} {p : ℝ}
+  (h : Frankl.Distances.Columns μ X p) (i j k : ι) :
+  Frankl.Distances.dist μ X i j + Frankl.Distances.dist μ X i k + Frankl.Distances.dist μ X j k ≤ 1
+Frankl.Distances.dist_moment.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype Ω] {μ : Ω → ℝ} {X : Ω → ι → ℝ} {p : ℝ}
+  (h : Frankl.Distances.Columns μ X p) (s : Finset ι) (w : ι → ℝ) :
+  Frankl.Distances.energy w (Frankl.Distances.dist μ X) s =
+    p * (1 - p) * (∑ i ∈ s, w i) ^ 2 - ∑ a, μ a * (∑ i ∈ s, w i * X a i - p * ∑ i ∈ s, w i) ^ 2
+Frankl.Distances.column_bound.{u_1, u_2} {ι : Type u_1} [DecidableEq ι] {Ω : Type u_2} [Fintype Ω] {μ : Ω → ℝ}
+  {X : Ω → ι → ℝ} {p : ℝ} (h : Frankl.Distances.Columns μ X p) (hp : 2 / 5 ≤ p) (hu : p < 1) (s : Finset ι) (w : ι → ℝ)
+  (hw : ∀ (i : ι), 0 ≤ w i) :
+  2 * Frankl.Distances.energy w (fun i j => Frankl.Distances.phi p (Frankl.Distances.dist μ X i j)) s ≤
+    p * (3 * p - 1) * (∑ i ∈ s, w i) ^ 2
+Frankl.Distances.adjoint_square.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype Ω] (s : Finset ι) (w : ι → ℝ)
+  (Y : Ω → ι → ℝ) (μ : Ω → ℝ) :
+  ∑ a, μ a * (∑ i ∈ s, w i * Y a i) ^ 2 = Frankl.Distances.energy w (fun i j => ∑ a, μ a * (Y a i * Y a j)) s
+Frankl.Distances.iid_mult.{u_2} {Ω : Type u_2} [Fintype Ω] (μ Y : Ω → ℝ) :
+  ∑ z, μ z.1 * μ z.2 * (Y z.1 * Y z.2) = (∑ a, μ a * Y a) ^ 2
+Frankl.Distances.hit_kernel.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype Ω] {μ : Ω → ℝ} {X : Ω → ι → ℝ} {p : ℝ}
+  (h : Frankl.Distances.Columns μ X p) (i j : ι) :
+  ∑ z, μ z.1 * μ z.2 * (Frankl.Distances.hit p X z i * Frankl.Distances.hit p X z j) =
+    Frankl.Distances.phi p (Frankl.Distances.dist μ X i j) - Frankl.Distances.dist μ X i j + 2 * p * (1 - p) ^ 2
+Frankl.Distances.union_variance.{u_1, u_2} {ι : Type u_1} [DecidableEq ι] {Ω : Type u_2} [Fintype Ω] {μ : Ω → ℝ}
+  {X : Ω → ι → ℝ} {p : ℝ} (h : Frankl.Distances.Columns μ X p) (hp : 2 / 5 ≤ p) (hu : p < 1) (s : Finset ι) (w : ι → ℝ)
+  (hw : ∀ (i : ι), 0 ≤ w i) (hw1 : ∑ i ∈ s, w i = 1) :
+  ∑ z, μ z.1 * μ z.2 * (∑ i ∈ s, w i * Frankl.Distances.hit p X z i) ^ 2 ≤
+    p * (4 * p ^ 2 - 3 * p + 1) / 2 + ∑ a, μ a * (∑ i ∈ s, w i * X a i - p) ^ 2
+Frankl.Majorant.decreasing {u v r t x y : ℝ} (hu : 0 ≤ u) (hr : 0 ≤ r) (ht : t ≤ 0) (hp : 0 < x * y) (h : x < y)
+  (h' : y < 1 ∨ t = 0) : Frankl.Majorant.ratio u v r t y ≤ Frankl.Majorant.ratio u v r t x
+Frankl.Majorant.factor_floor {a b u v r t : ℝ} {F G : ℝ → ℝ} (hu : 0 ≤ u) (hr : 0 ≤ r) (ht : t ≤ 0)
+  (hd : ∀ (x : ℝ), HasDerivAt F (G x) x)
+  (hf : ∀ (x : ℝ), x ≠ 0 → x ≠ 1 → x < 1 → ∃ z > 0, G x = z * Frankl.Majorant.ratio u v r t x) (ha : 1 ≤ F a)
+  (hb : 1 ≤ F b) (h : b ≤ 0 ∨ 0 ≤ a ∧ b ≤ 1) {x : ℝ} (hl : a ≤ x) (hh : x ≤ b) : 1 ≤ F x
+Frankl.Majorant.slope (a b e k x : ℝ) : HasDerivAt (Frankl.Majorant.F a b e k) (Frankl.Majorant.G a b e k x) x
+Frankl.Majorant.split (a b e k : ℝ) {x : ℝ} (hx : x ≠ 0) (h : x ≠ 1) :
+  Frankl.Majorant.G a b e k x =
+    x ^ 2 * (1 - x) * Real.exp (-Frankl.Majorant.g a k x) *
+      Frankl.Majorant.ratio (Frankl.Majorant.U a b k) (Frankl.Majorant.V a b e k) (2 * e * k)
+        (Frankl.Majorant.T a b e k) x
+Frankl.Majorant.left_factor (a b e k x : ℝ) (hx : x ≠ 0) (h : x ≠ 1) (hn : x < 1) :
+  ∃ z > 0,
+    Frankl.Majorant.G a b e k x =
+      z *
+        Frankl.Majorant.ratio (Frankl.Majorant.U a b k) (Frankl.Majorant.V a b e k) (2 * e * k)
+          (Frankl.Majorant.T a b e k) x
+Frankl.Majorant.one_left (a b e k : ℝ) : Frankl.Majorant.F a b e k 0 = 1
+Frankl.Majorant.one_right {a b e k : ℝ} (h : 1 + a + b + e = Real.exp (a - k)) : Frankl.Majorant.F a b e k 1 = 1
+Frankl.Majorant.after_one {a b e k : ℝ} (hu : 0 ≤ Frankl.Majorant.U a b k) (hr : 0 ≤ 2 * e * k)
+  (ht : Frankl.Majorant.T a b e k = 0) (h1 : Frankl.Majorant.F a b e k 1 = 1) {x : ℝ} (hx : 1 < x) :
+  1 ≤ Frankl.Majorant.F a b e k x
+Frankl.Majorant.before_zero {a b e k : ℝ} (hu : 0 ≤ Frankl.Majorant.U a b k) (hk : 0 ≤ k) (hb : 0 ≤ b)
+  (ht : Frankl.Majorant.T a b e k ≤ 0) (he : e = 0) {x : ℝ} (hx : x < 0) : 1 ≤ Frankl.Majorant.F a b e k x
+Frankl.Majorant.comparison {a b e k R₀ x : ℝ} (hb : 0 ≤ b) (he : 0 ≤ e) (hk : 0 ≤ k) (hu : 0 ≤ Frankl.Majorant.U a b k)
+  (ht : Frankl.Majorant.T a b e k ≤ 0) (h : 1 + a + b + e = Real.exp (a - k))
+  (hend : e = 0 ∨ 1 ≤ Frankl.Majorant.F a b e k R₀) (hx : R₀ ≤ x) (hh : x ≤ 1 ∨ Frankl.Majorant.T a b e k = 0) :
+  Real.exp (Frankl.Majorant.g a k x) ≤ Frankl.Majorant.R a b e x
+Frankl.Majorant.increasing {a b e x y : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (he : 0 ≤ e) (hy : 0 ≤ y) (h : y ≤ x) :
+  Frankl.Majorant.R a b e y ≤ Frankl.Majorant.R a b e x
+Frankl.Majorant.clipped_exponential {L A k e r x cap : ℝ} (hA : A = Real.exp L) (hk : 0 ≤ k) (hl : k ≤ L) (he : 0 ≤ e)
+  (hr : 1 ≤ r) (hx : -r ≤ x) (hc : 1 ≤ cap) (hb : 0 ≤ A - 1 - L - k - e) (hu : (L + k) ^ 2 ≤ 2 * (A - 1 - L - e))
+  (ht : e + (A - 1) * k ≤ (A + 1) * L - 2 * (A - 1))
+  (hend : e = 0 ∨ 1 / A ≤ Frankl.Majorant.R (L + k) (A - 1 - L - k - e) e (-r))
+  (hh : x ≤ 1 ∨ e + (A - 1) * k = (A + 1) * L - 2 * (A - 1)) :
+  Real.exp (Frankl.Majorant.g (L + k) k (min x cap)) ≤ Frankl.Majorant.R (L + k) (A - 1 - L - k - e) e x
+Frankl.Hidden.hidden_comparison {H T D M Z Z' HZ Δ H' C U I aux core tail : ℝ} (section_loss : H' = H - I - M)
+  (shift_condition : M ≤ D) (union_condition : Z' ≤ Z) (chain : HZ = Z + 2 * D - Δ)
+  (payment : U ≤ Frankl.Hidden.co * (H - T) - (1 + Frankl.Hidden.co) * H' + Z')
+  (core_lower : Frankl.Finite.rho * (H - T) ≤ core + Frankl.Hidden.gamma * U)
+  (tail_lower :
+    Frankl.Finite.rho * T + Frankl.Hidden.gamma * (Δ - (1 - Frankl.Hidden.co) * D - Frankl.Hidden.co * T) ≤ tail)
+  (upper : core + tail ≤ C - H + (Frankl.Finite.b - Frankl.Hidden.gamma) * (HZ - H) - aux) (slack : 0 ≤ aux) :
+  Frankl.Finite.rho * H ≤ C - H + Frankl.Finite.b * (HZ - H) + Frankl.Hidden.zeta * I
+Frankl.Hidden.empty_switch {H U V I t P : ℝ} (ht : 0 < t) (eq : t * P = Frankl.Finite.base)
+  (score :
+    Frankl.Finite.rho * (t * H) ≤
+      3 / 2 * t * (1 - t) * H + t ^ 2 * V - t * H + Frankl.Finite.b * (2 * t * (1 - t) * H + t ^ 2 * U - t * H) +
+        Frankl.Hidden.zeta * (t * I)) :
+  Frankl.Finite.b * (H - U) + (H - V) ≤
+    Frankl.Finite.K * ((P - Frankl.Collision.α) / Frankl.Collision.α) * H + Frankl.Hidden.zeta / t * I
+Frankl.Hidden.top_switch {H U V I r L : ℝ} (hr : 0 < r)
+  (score :
+    Frankl.Finite.rho * (r * H) ≤
+      r * (1 - r) / 2 * L + r ^ 2 * V - r * H + Frankl.Finite.b * (r ^ 2 * U - r * H) + Frankl.Hidden.zeta * (r * I)) :
+  Frankl.Finite.b * (H - U) + (H - V) ≤
+    (Frankl.Finite.K - (Frankl.Finite.K + Frankl.Finite.rho) / r) * H + Frankl.Hidden.zeta / r * I +
+      (1 - r) / (2 * r) * (L - H)
+Frankl.Hidden.switch_coeff {P r : ℝ} (hr : 0 < r) (hp : P ≤ 1) (eq : r * (1 - P) = 1 - Frankl.Finite.base) :
+  Frankl.Finite.K - (Frankl.Finite.K + Frankl.Finite.rho) / r ≤
+      Frankl.Finite.K * ((P - Frankl.Collision.α) / (1 - Frankl.Collision.α)) ∧
+    (1 - r) / (2 * r) = (Frankl.Finite.base - P) / (2 * (1 - Frankl.Finite.base))
+Frankl.Hidden.input_cost {D₀ D v L E I F G g z w : ℝ} (hd : D ≤ D₀ - 3 / 10 * v) (hI : I ≤ E - D) (hz : 0 ≤ z)
+  (hw : 0 ≤ w) (hv : 0 ≤ v) (coeff : 42 / 100 ≤ (1 + Frankl.Finite.b - Frankl.Finite.K * g - z) * (3 / 10))
+  (ent : Frankl.Finite.b * (F - D) + (G - D) ≤ Frankl.Finite.K * g * (L - D) + z * I + w * D) :
+  Frankl.Finite.b * F + G + 42 / 100 * v ≤
+    Frankl.Finite.K * g * (L - D₀) + (1 + Frankl.Finite.b) * D₀ + z * (E - D₀) + w * D₀
+Frankl.Hidden.cubic_expectation {A k m e r t z₁ z₂ z₃ : ℝ} (mom1 : z₁ = r) (mom2 : z₂ = r)
+  (mom3 : z₂ - z₃ = (1 - r) * t) : 1 + (A + k) * z₁ + (m - A - k - e) * z₂ + e * z₃ = 1 + r * m - e * (1 - r) * t
+Frankl.Hidden.scaled_expectation {A k m e r t z₁ z₂ z₃ y : ℝ} (hy : 0 < y) (mom1 : z₁ = r) (mom2 : z₂ = r)
+  (mom3 : z₂ - z₃ = (1 - r) * t) :
+  1 + (A + k) * z₁ / y + (m - A - k - e) * z₂ / y ^ 2 + e * z₃ / y ^ 3 =
+    1 + r * (m - (1 - y) * (A + k) + (1 / y - 1) * e) / y ^ 2 - e * (1 - r) * t / y ^ 3
+Frankl.Hidden.moment_cancellation {c k e H b : ℝ} (hb : 0 < b) (hH : 0 < H) (he : b * c * k * H ≤ e) :
+  k * c / b ^ 2 ≤ e / (b ^ 3 * H)
+Frankl.Hidden.posterior_variance {p v s d u : ℝ} (hp : p < 1) (hv : v = 1 - p) (mean : d = p * v - s)
+  (upper : 2 * (u - (1 - 2 * p) * d) ≤ p * (3 * p - 1)) :
+  (2 * v * s + u) / v ^ 2 ≤ p * ((4 * p ^ 2 - 3 * p + 1) / (2 * v ^ 2)) + s / v ^ 2
 replaying Frankl
 replaying Frankl.First
 replaying Frankl.Slice
 replaying Frankl.Loss
+replaying Frankl.Hidden
 replaying Frankl.Cone
 replaying Frankl.Tent
 replaying Frankl.Finite
@@ -814,10 +991,12 @@ replaying Frankl.Fibre
 replaying Frankl.Support
 replaying Frankl.Collision
 replaying Frankl.Pairing
+replaying Frankl.Distances
 replaying Frankl.Allocation
 replaying Frankl.ExitRule
 replaying Frankl.Geometry
 replaying Frankl.Flexible
+replaying Frankl.Majorant
 replaying Frankl.Faces
 replaying Frankl.Atoms
 replaying Frankl.Envelope

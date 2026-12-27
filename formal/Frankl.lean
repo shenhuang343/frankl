@@ -21,3 +21,6 @@ public import Frankl.SectionCaps
 public import Frankl.Stabilize
 public import Frankl.Clipped
 public import Frankl.Intrinsic
+public import Frankl.Distances
+public import Frankl.Majorant
+public import Frankl.Hidden

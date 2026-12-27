@@ -1,0 +1,37 @@
+31700: 11 leaves, 1 out, 0 contacts, depth 6
+32500: 13 leaves, 2 out, 0 contacts, depth 6
+33300: 14 leaves, 2 out, 0 contacts, depth 7
+34000: 15 leaves, 2 out, 0 contacts, depth 7
+34600: 17 leaves, 2 out, 0 contacts, depth 7
+35263: 22 leaves, 2 out, 0 contacts, depth 8
+37000: 2147 leaves, 12 out, 3907 contacts, depth 28
+PASS
+15c118d0610ecfd9c2a6ef0b67ec1cd71a5fabb97b8e2c1c03ea18580afc8350  tree.txt
+L from 31700/10000, 11 leaves
+L from 32500/10000, 13 leaves
+L from 33300/10000, 14 leaves
+L from 34000/10000, 15 leaves
+L from 34600/10000, 17 leaves
+L from 35263/10000, 22 leaves
+L from 37000/10000, 2147 leaves
+PASS 2239 leaves, positive margin >= 2375565 e-12
+PASS small cardinalities and frequency caps
+PASS entropy constants and pruning
+PASS unbounded interval, normalized margin > 0.024
+m = 100, bound > 0.4693148734
+m = 601, bound > 0.4629903453
+m = 1000, bound > 0.4612835537
+m = 1000000, bound > 0.4449895105
+m = 1000000000000, bound > 0.4309480368
+m = 10^100, bound > 0.4098683744
+m = 10^4200, bound > 0.4045331434
+Rejected premature end incomplete tree
+Rejected invalid pruning unproved pruning
+Rejected zero exponential test parameter
+Rejected two legal constant tests insufficient entropy gap
+Rejected reversed split variance budget
+Rejected incorrect derivative right derivative
+Rejected unpaid variance variance from input divergence
+Rejected scaled without cubic scaled contact
+Rejected insufficient cubic variance budget
+PASS

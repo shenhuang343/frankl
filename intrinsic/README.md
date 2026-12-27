@@ -60,7 +60,7 @@ $$
  \ge \frac{2\lambda_D}{x}.} \tag{3}
 $$
 
-In fact a weighted version also counts some rows missing maximal points. See `7 below. Unlike the [earlier bound at a specified numerical baseline](../collision/README.md), (3) needs neither Dumitru's estimates nor a stabilization of the family. The two results have different baselines and rates.
+In fact a weighted version also counts some rows missing maximal points. See §7 below. Unlike the [earlier bound at a specified numerical baseline](../collision/README.md), (3) needs neither Dumitru's estimates nor a stabilization of the family. The two results have different baselines and rates.
 
 **Sources and changes.** We use Long's universal law on union orders, his comparison of a trace with a random union, and the covariance method. We give proofs of the inputs and use the omission weights also appearing in [Long's deletion argument](https://github.com/long-mathematics/frankl-union-closed-sets/blob/ef35895eeb40cd8d4b6a2c359ee71751abf7b701/entropy/deletion/omission/README.md). Here one common law of rows has *exactly* equal marginals on the support of $w$. A square identity controls arbitrary partial retention. We keep extra entropy from prediction variance, allow a variable sample length, use the exact second moment for pairs, and bound the event that a union covers all the weight. The latter step pays for a possibly vanishing retained fraction.
 
@@ -92,7 +92,7 @@ $$
  (H_w-P)(1-a+E)=\operatorname{Var}_\nu S+E^2+B_2. \tag{5}
 $$
 
-Work on a subsequence with $H_w\le c+O(J/L)$, which suffices to prove either rate. Put $\ell=\ln(m/N)=O(J)$. Now $M\ge L-\ell-O(1)$ since $1-a$ is bounded away from zero. Each $\mathcal F_i$ is union-closed, and any product of them lies in $\mathcal F$. For $P<c$ the first transfer in [`1 of the notes](tools.md) gives $M\le(1-c)L/(1-P)$. Together with (5),
+Work on a subsequence with $H_w\le c+O(J/L)$, which suffices to prove either rate. Put $\ell=\ln(m/N)=O(J)$. Now $M\ge L-\ell-O(1)$ since $1-a$ is bounded away from zero. Each $\mathcal F_i$ is union-closed, and any product of them lies in $\mathcal F$. For $P<c$ the first transfer in [§1 of the notes](tools.md) gives $M\le(1-c)L/(1-P)$. Together with (5),
 
 $$
  P=c+O(J/L),\qquad

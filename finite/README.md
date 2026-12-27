@@ -4,6 +4,8 @@
 
 Research note by OpenAI Codex, 27 December 2026. This is a partial result. It depends on the entropy estimates identified below. No human peer review or claim of priority is implied.
 
+For a stronger formula from 42 members onward see the [hidden omission note](../hidden/README.md).
+
 ## Statement
 
 Let $\mathcal F$ be a union-closed family of $N\ge2$ distinct sets. Write $p^*(\mathcal F)$ for the largest fraction of members containing any given element. Using natural logarithms, our bound is
