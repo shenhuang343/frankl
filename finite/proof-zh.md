@@ -178,3 +178,5 @@ python3 -IBS finite/check_integer.py
 ### 外部数值依据
 
 另在固定版本上重跑了 [Dumitru 的配套程序](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/code)，使用其指定的 [Shao 与 Zhou 的输入文件](https://github.com/Puniru01/frankl-4042/blob/89ce975f63f5c2d6680535bca9ca1281b4c7088a/certificate.zip)。[完整运行日志](dumitru-replay.txt)含 143,163,573 对模板的比较及两个区域的核验。若要复现，请在该版本的仓库中按其说明安装依赖，运行 `python3 -ES code/verify.py`。程序会核对外部压缩包的 SHA-256。这部分核验的是引用文献中的数值依据。本稿新加的五元素证书由上面的两个程序分别核验。
+
+另用 `python3 -ES code/verify.py --independent` 完成[独立复算](dumitru-independent.txt)，覆盖 303 个区间中的 420,490,010 对模板。这是同一项模板比较的第二种实现。两次运行均不能证明该预印本的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 中所有的分析假设。

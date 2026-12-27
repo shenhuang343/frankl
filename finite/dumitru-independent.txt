@@ -1,0 +1,6 @@
+PASS  SHA-256 for 418 local files
+Verified Shao–Zhou SHA-256 d63b7a6ecab39c20d0a2e7b691bac3b1b0ffc04c6edf47bb51590fe44dc2116c
+Running independent.py
+PASS  shifted templates SHA-256 2432e3ddc10ef112d659fc137d542c382a36bd48bf531df576ea5e4f66288e6e
+PASS  independent C comparison in 303 strips, 420490010 pairs
+PASS independent.py 1325 seconds
