@@ -1,0 +1,14 @@
+Families per dimension {2: 1, 3: 7, 4: 110, 5: 9062}
+marks 0 grid 0 orders 2 sharp 0 profiles 145 distinct truncations 144 distinct scores 188
+marks 0 grid 32 orders 2 sharp 1 profiles 6 distinct truncations 6 distinct scores 188
+marks 0 grid 64 orders 2 sharp 1 profiles 252 distinct truncations 250 distinct scores 188
+marks 0 grid 128 orders 2 sharp 1 profiles 7 distinct truncations 7 distinct scores 188
+marks 0 grid 128 orders 3 sharp 0 profiles 117 distinct truncations 117 distinct scores 188
+marks 0 grid 128 orders 3 sharp 1 profiles 805 distinct truncations 776 distinct scores 188
+marks 0 grid 256 orders 3 sharp 1 profiles 288 distinct truncations 259 distinct scores 188
+marks 2 grid 0 orders 2 sharp 0 profiles 194 distinct truncations 194 distinct scores 939
+marks 2 grid 64 orders 2 sharp 1 profiles 154 distinct truncations 154 distinct scores 939
+marks 2 grid 128 orders 3 sharp 0 profiles 259 distinct truncations 259 distinct scores 939
+marks 2 grid 128 orders 3 sharp 1 profiles 1064 distinct truncations 1061 distinct scores 939
+marks 2 grid 256 orders 3 sharp 1 profiles 1653 distinct truncations 1652 distinct scores 939
+PASS, 4944 profiles, 318359448 cases before grouping

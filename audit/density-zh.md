@@ -207,9 +207,9 @@ $$
 |---|---|
 | 式 (A1) 与二进制递推 | [Profile.lean](../formal/Frankl/Profile.lean) 中的 `F_join`、`F_pow_add`、`F_complement` |
 | 下集的边界、内部点与缺坐标 | [Faces.lean](../formal/Frankl/Faces.lean) 和 [Geometry.lean](../formal/Frankl/Geometry.lean) 直接处理有限集合 |
-| 式 (A2) | [Cut.lean](../formal/Frankl/Cut.lean) 的 `cut_bound` 给出有理数系数下的集合版本，假设相应整数基数的边界比较。代码对未处理的方向数归纳，同时处理两份副本。上水平集积分及其等号解释见第 2 节 |
+| 式 (A2) | [Cut.lean](../formal/Frankl/Cut.lean) 的 `cut_bound` 给出有理数系数下的集合版本，假设相应整数基数的边界比较。代码对未处理的方向数归纳，同时处理两份副本。[Slice.lean](../formal/Frankl/Slice.lean) 的 `weighted_cut` 和 `weighted_cut_eq` 给出实权重版本和满支撑时的等号条件，仍假设相应整数基数的边界比较 |
 | 式 (A3) | [Arrows.lean](../formal/Frankl/Arrows.lean) 证明生成元的单射及计数，[Transfer.lean](../formal/Frankl/Transfer.lean) 的 `arrows_pay` 证明每个终点的总和不等式。边与箭头的权重换算见第 3 节 |
-| 式 (A4)、权重、截面、停止和归纳 | 第 4–6 节及主稿中的书面推导。尚未把这些步骤连为一个 Lean 定理 |
+| 式 (A4)、权重、截面、停止和归纳 | [Slice.lean](../formal/Frankl/Slice.lean) 的 `incoming_weight` 检查正变差与进入边的对应，`integrate_levels` 检查从单位权水平集还原实权重。其余见第 4–6 节及主稿。尚未把这些步骤连为一个 Lean 定理 |
 | 十张得分表、六维小情形和最终算术 | [原稿程序](../density/verify.py) 用整数和有理数核验。另用 [Long 的原程序](../density/check_upstream.py) 复核 930 个叶节点 |
 
 另写了一个不读任何证书的 [C++ 程序](exhaustive.cpp)。它按行号递增生成交封闭族，加入一行时，和每个旧行的交都不能大于旧行，故该交必须已在前缀中。它独立计算闭包、类大小、偏差恒等式、按终点合计的截断转移、排序中的零面事件以及小维数的等号情形。对截断，只需检查 $\ell\le k$，超过目的类大小时两项对照与 $\lambda=0$ 一致。等号检查只施于含空集的交封闭族。下集部分单独用两个嵌套的平行面递归列举。

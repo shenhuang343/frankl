@@ -59,9 +59,11 @@ def coefficients(a,c,H,node,positive,late=None,free=0,tilt=False):
               ((t==0 and positive) or (e<=t and (t<=H+1 or t==e)))
               for e,t,w in cuts))
     total = sum(w for e,t,w in cuts)
-    mult = 8*lcm(*(v for e,t,w in cuts for v in (e,t or 1)))
+    gamma = Q(1,8) if tilt is True else Q(tilt)
+    check(0<=gamma<=Q(1,2))
+    mult = lcm(4,gamma.denominator)*lcm(*(v for e,t,w in cuts for v in (e,t or 1)))
     denom = total*mult
-    # Factor 4 for the transfer, another 2 for a possible 1/8 correction.
+    # Both the transfer and the marked correction are integral in this unit.
     coeff = [(w*(mult//(4*e)),e,w*(mult//t) if t else 0) for e,t,w in cuts]
     last = max(H,2*max(e for e,t,w in cuts)-1)
     cap = uncut(a)[last+1]
@@ -79,9 +81,9 @@ def coefficients(a,c,H,node,positive,late=None,free=0,tilt=False):
                 paid += v*min(4*e,8*e-4*j,5*e-2*j+max(0,4*e-3*j))
             b = 4*v*max(0,min(j,e-j))
             cost += 8*v*min(e,j) + b + max(0,b-u*j)
-            if tilt:
-                check(v%2==0)
-                cost += (v//2)*max(0,e-2*j)
+            if gamma:
+                check((4*v)%gamma.denominator==0)
+                cost += (4*v//gamma.denominator)*gamma.numerator*max(0,e-2*j)
         # paid/denom is the average tau. cost/denom is j times all
         # the averaged linear deductions.
         an,ad = a.numerator,a.denominator

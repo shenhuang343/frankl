@@ -1,0 +1,25 @@
+accepted 2 direct equality with two one-step units
+accepted 2 non-direct equality with two one-step units
+accepted 2 a signed residual on the direct source
+rejected 2 uncovered direct source at equal sizes
+rejected 2 signed residual is too low
+rejected 2 insufficient non-direct compensation
+rejected 2 insufficient compensation for a two-coordinate loss
+32 intervals, 1024 base triangles and 3072 higher-order triangles checked
+accepted 2 first full certificate leaf
+rejected 2 terminal transfer
+rejected 2 reservation exceeds entire budget
+rejected 2 negative credit
+rejected 2 excess credit
+rejected 2 Harris part beyond transfer
+rejected 2 terminal Harris amount
+accepted 2 local conditions alone
+rejected 2 excessive score with valid local conditions
+rejected 2 nonmonotone Harris part
+rejected 2 nonmonotone complementary part
+rejected 2 one added exit unit on the 64-interval grid
+rejected 2 one added third-order exit unit
+accepted 1 fifth shadow supplies a floor from direction six onwards
+rejected 1 missing onset of a shadow floor
+rejected 1 fourth-section estimate used out of range
+PASS, 6 valid cases and 17 negative controls

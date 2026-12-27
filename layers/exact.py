@@ -114,7 +114,9 @@ def leaf(a,c,H,tree,grid,xlo,xhi,extra=None):
         for ell,t,w in entries:
             tau,deduction = parts(ell,t,j)
             if extra and extra[2]:
-                deduction += max(F(0),F(1,j)-F(2,ell))/8
+                mark = F(1,8) if extra[2] is True else F(extra[2])
+                assert 0<=mark<=F(1,2)
+                deduction += mark*max(F(0),F(1,j)-F(2,ell))
             val += w*((a+R[j]-tau*rate[j])/j-deduction)
         fees.append(val/total)
         if j<=H:

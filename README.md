@@ -4,27 +4,27 @@
 
 含中英文证明和可复核的数值证书。一般情形仍未解决。本文未经人工同行评审，不主张首证优先权。
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 112 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 121 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
-## 1. 密度达到 1/22 时，除分划代数外有严格多数
+## 1. 密度达到 1/23 时，除分划代数外有严格多数
 
-[中文证明](paired/proof-zh.md) · [English proof](paired/README.md) · [证书](paired/tables/)
+[中文证明](multiple/proof-zh.md) · [English proof](multiple/README.md) · [证书](multiple/tables/)
 
 更精确的充分条件是
 
 $$
 \frac{|\mathcal F\cup\{\varnothing\}|}{2^n}\ \ge\
-\frac{54539}{1200000},\qquad
-\frac{54539}{1200000}<\frac1{22}.
+\frac{417029}{9600000},\qquad
+\frac{417029}{9600000}<\frac1{23}.
 $$
 
-在该条件下，若 $p^*\le 1/2$，则 $\mathcal F$ 必由底集某个分划的所有块并集组成，每个元素的频率都等于 $1/2$。还给出了带单调权重的版本。[Long 第 2 版](https://hexagonmath.org/pdf/2612.08301v2) 的密度门槛为 $3/50$。[第一稿](density/proof-zh.md)改变了偏差求和系数，降至 $3293/56000<1/17$。[第二稿](boundary/proof-zh.md)用任意阶下集边界不等式降至 $31079/560000<1/18$。[第三稿](layers/proof-zh.md)按实际跨过的层扣减，降至 $3497/67500<1/19$。[第四稿](joint/proof-zh.md)用第五个下影约束前三个截面，降至 $26917/540000<1/20$。[第五稿](flexible/proof-zh.md)逐层分配边界系数，降至 $257029/5400000<1/21$。本稿将同一方向的生成元配对，证明了[来源之间的限制](formal/Frankl/Grouping.lean)，并用 Harris–Kleitman 不等式控制各层累计遗漏次数。
+在该条件下，若 $p^*\le 1/2$，则 $\mathcal F$ 必由底集某个分划的所有块并集组成，每个元素的频率都等于 $1/2$。还给出了带单调权重的版本。[Long 第 2 版](https://hexagonmath.org/pdf/2612.08301v2) 的密度门槛为 $3/50$。[第一稿](density/proof-zh.md)改变了偏差求和系数，降至 $3293/56000<1/17$。[第二稿](boundary/proof-zh.md)用任意阶下集边界不等式降至 $31079/560000<1/18$。[第三稿](layers/proof-zh.md)按实际跨过的层扣减，降至 $3497/67500<1/19$。[第四稿](joint/proof-zh.md)用第五个下影约束前三个截面，降至 $26917/540000<1/20$。[第五稿](flexible/proof-zh.md)逐层分配边界系数，降至 $257029/5400000<1/21$。[第六稿](paired/proof-zh.md)降至 $54539/1200000<1/22$，将同一方向的生成元配对，证明了[来源之间的限制](formal/Frankl/Grouping.lean)，并用 Harris–Kleitman 不等式控制各层累计遗漏次数。本稿同时标记第二、三列，计算第五到第七下影对前面截面的约束。[实权重的上水平集求和](formal/Frankl/Slice.lean)和[多列扣减](formal/Frankl/Multiple.lean)也已形式化。
 
 [小维数补充证明](small/proof-zh.md)给出七至九维完整排序下的更强估计，利用了最小非空行对后续截面的限制。
 
-例如，若 $n=16$ 且每个元素的频率都严格低于一半，添入空集后的大小若为奇数则至多为 **2,939**，若为偶数则至多为 **2,924**。
+例如，若 $n=16$ 且每个元素的频率都严格低于一半，添入空集后的大小若为奇数则至多为 **2,807**，若为偶数则至多为 **2,794**。
 
 ## 2. 只用成员个数的频率下界
 
@@ -41,9 +41,13 @@ $$
 
 ## 核验方法 · Reproduction
 
-克隆仓库后在根目录运行。以下十九个程序只需 Python 3.10 或更新版本的标准库，均可离线执行。
+克隆仓库后在根目录运行。以下二十三个程序只需 Python 3.10 或更新版本的标准库，均可离线执行。
 
 ```sh
+python3 -IBS multiple/verify.py
+python3 -IBS multiple/exact.py
+python3 -IBS multiple/challenge.py
+python3 -IBS multiple/cubes.py
 python3 -IBS small/verify.py
 python3 -IBS small/tails.py
 python3 -IBS paired/verify.py
@@ -76,7 +80,8 @@ g++ -std=c++20 -O3 paired/exhaustive.cpp -o /tmp/paired-check
 
 | 核验对象 | 已检查的范围 |
 |---|---|
-| 密度定理 | [正向](paired/verify.txt)和[反向](paired/exact.txt)核验 4,283 个叶节点、262,605 个小维数列表。[故障测试](paired/challenge.txt)和[直接计数](paired/cubes.txt)检查了实现与公式 |
+| 密度定理 | [正向](multiple/verify.txt)和[反向](multiple/exact.txt)核验 8,490 个叶节点、262,605 个小维数列表。另有[故障测试](multiple/challenge.txt)和[逐族计数](multiple/cubes.txt) |
+| 1/22 稿 | [正向](paired/verify.txt)和[反向](paired/exact.txt)核验 4,283 个叶节点、262,605 个小维数列表。[故障测试](paired/challenge.txt)和[直接计数](paired/cubes.txt)检查了实现与公式 |
 | 九个点 | 两种程序核对 [161,994,113 个列表](small/verify.txt)，另有[最后四个截面的枚举](small/tails.txt) |
 | 1/21 稿 | 3,746 个叶节点及 262,605 个小维数列表经[正向](flexible/verify.txt)和[反向](flexible/exact.txt)核验，另有[故障测试](flexible/challenge.txt)和[逐族计数](flexible/cubes.txt) |
 | 1/20 稿 | 17 张表、5,151 个叶节点、262,605 个小维数列表，见[正向](joint/verify.txt)与[反向](joint/exact.txt)记录。另有[指定坐标与逐行扣减测试](layers/edges.txt) |
@@ -91,9 +96,9 @@ g++ -std=c++20 -O3 paired/exhaustive.cpp -o /tmp/paired-check
 
 ## English guide
 
-These are two partial results on Frankl’s union-closed sets conjecture. Both are research drafts, without human peer review or a priority claim. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [112 separately checked statements](formal/README.md) cover selected lemmas. The complete proofs still include written arguments.
+These are two partial results on Frankl’s union-closed sets conjecture. Both are research drafts, without human peer review or a priority claim. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [121 separately checked statements](formal/README.md) cover selected lemmas. The complete proofs still include written arguments.
 
-- [Density and rigidity](paired/README.md) proves a strict majority at augmented cube density at least $54539/1200000<1/22$, with partition algebras as the only exception. It includes increasing positive weights. The [1/17 note](density/README.md), [1/18 note](boundary/README.md), [1/19 note](layers/README.md), [1/20 note](joint/README.md) and [1/21 note](flexible/README.md) give earlier stages of the argument. A [separate small-dimension proof](small/README.md) couples the later sections via a minimal nonempty row.
+- [Density and rigidity](multiple/README.md) proves a strict majority at augmented cube density at least $417029/9600000<1/23$, with partition algebras as the only exception. It includes increasing positive weights. The [1/17 note](density/README.md), [1/18 note](boundary/README.md), [1/19 note](layers/README.md), [1/20 note](joint/README.md), [1/21 note](flexible/README.md) and [1/22 note](paired/README.md) give earlier stages of the argument. A [separate small-dimension proof](small/README.md) couples the later sections via a minimal nonempty row.
 - [A finite-size frequency bound](finite/README.md) adds $40420/(347071\ln N)$ to Dumitru’s constant, capped at $1/2$. It uses up to five coordinates and a submodular score for the cross-unions.
 
-Run the nineteen Python commands above with Python 3.10 or newer. They use only the standard library and require no network access. They verify the finite certificates. Additional C++20 checks cover the eight-bit first-section lists and all nonempty intersection-closed families through dimension five. The analytic arguments and dependence on earlier work are explained in each note.
+Run the twenty-three Python commands above with Python 3.10 or newer. They use only the standard library and require no network access. They verify the finite certificates. Additional C++20 checks cover the eight-bit first-section lists and all nonempty intersection-closed families through dimension five. The analytic arguments and dependence on earlier work are explained in each note.

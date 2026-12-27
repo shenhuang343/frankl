@@ -1,0 +1,63 @@
+exit comparison 32 0 658 tests
+exit comparison 32 1 714 tests
+exit comparison 32 2 712 tests
+exit comparison 32 3 718 tests
+exit comparison 64 0 2338 tests
+exit comparison 64 1 2450 tests
+exit comparison 64 2 2430 tests
+exit comparison 64 3 2411 tests
+exit comparison 128 0 8770 tests
+exit comparison 128 1 8992 tests
+exit comparison 128 2 8961 tests
+exit comparison 128 3 8923 tests
+exit comparison 256 0 33922 tests
+exit comparison 256 1 34393 tests
+exit comparison 256 2 34340 tests
+exit comparison 256 3 34232 tests
+H 5 intervals, 1425 leaves, upper 196756111/10000000000
+B 13 intervals, 362 leaves, upper 196618166/10000000000
+E 12 intervals, 367 leaves, upper 203629877/10000000000
+K 12 intervals, 456 leaves, upper 224947773/10000000000
+M 13 intervals, 407 leaves, upper 241438200/10000000000
+L 10 intervals, 307 leaves, upper 257724223/10000000000
+U7 15 intervals, 273 leaves, upper 135041443/10000000000
+Z 16 intervals, 317 leaves, upper 138450439/10000000000
+Sa 13 intervals, 288 leaves, upper 191942895/10000000000
+R7 14 intervals, 516 leaves, upper 197448213/10000000000
+R 12 intervals, 194 leaves, upper 242880855/10000000000
+T 1 intervals, 3 leaves, upper 1510441042/10000000000
+T3 1 intervals, 3 leaves, upper 1396118102/10000000000
+T2 2 intervals, 8 leaves, upper 1169293627/10000000000
+T0 5 intervals, 12 leaves, upper 987755452/10000000000
+X6 3 intervals, 3 leaves, upper 3894554928/10000000000
+X60 2 intervals, 2 leaves, upper 3522940302/10000000000
+X7 1 intervals, 1 leaves, upper 6100024188/10000000000
+Xa 26 intervals, 531 leaves, upper 5949496/1000000000
+Xb 30 intervals, 543 leaves, upper 6529492/1000000000
+Xd 12 intervals, 288 leaves, upper 7749725/1000000000
+Xm 12 intervals, 177 leaves, upper 9049382/1000000000
+Xl 15 intervals, 198 leaves, upper 9349185/1000000000
+Ya 11 intervals, 506 leaves, upper 11599754/1000000000
+Yb 11 intervals, 390 leaves, upper 12799654/1000000000
+Yd 12 intervals, 913 leaves, upper 13359647/1000000000
+6 dimensions, 2714 lists checked
+7 dimensions, 259891 lists checked
+L Xl Z R T0 X60 X7 sum 51881/1200000 ten 167/4 sixteen 22485/8
+H Xl Z R T0 X60 X7 sum 48221/1200000 ten 309/8 sixteen 20885/8
+M Xm U7 R7 T0 X60 sum 69491/1600000 ten 163/4 sixteen 11291/4
+H Xm U7 R7 T0 X60 sum 13183/320000 ten 77/2 sixteen 10705/4
+K Xl Z R7 T0 X6 sum 55431/1280000 ten 321/8 sixteen 11255/4
+H Xl Z R7 T0 X6 sum 268131/6400000 ten 309/8 sixteen 10885/4
+E Xl Z R7 T0 sum 207913/4800000 ten 323/8 sixteen 22511/8
+H Xl Z R7 T0 sum 206257/4800000 ten 40 sixteen 11165/4
+K Xd Yd R7 T2 X6 sum 277843/6400000 ten 321/8 sixteen 11283/4
+H Xd Yd R7 T2 X6 sum 268819/6400000 ten 309/8 sixteen 10913/4
+E Xd Yd R7 T2 sum 208429/4800000 ten 323/8 sixteen 22567/8
+H Xd Yd R7 T2 sum 206773/4800000 ten 40 sixteen 11193/4
+B Xb Yb R7 T3 sum 416741/9600000 ten 81/2 sixteen 11283/4
+H Xb Yb R7 T3 sum 416741/9600000 ten 81/2 sixteen 11283/4
+B Xa Ya Sa T sum 417029/9600000 ten 163/4 sixteen 5645/2
+H Xa Ya Sa T sum 417029/9600000 ten 163/4 sixteen 5645/2
+sixteen, parity 1 at most 2807 including empty
+sixteen, parity 0 at most 2794 including empty
+PASS, 4944 profiles, 3546 auxiliary leaves, threshold 417029/9600000 < 1/23

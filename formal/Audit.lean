@@ -192,3 +192,22 @@ import Frankl
 #check Frankl.AboveAtom.no_section
 #check Frankl.AboveAtom.no_empty_tail
 #check Frankl.AboveAtom.no_singleton_tail
+
+#print axioms Frankl.step_widths
+#print axioms Frankl.integrate_levels
+#print axioms Frankl.positive_steps
+#print axioms Frankl.weighted_cut
+#print axioms Frankl.weighted_cut_eq
+#print axioms Frankl.incoming_weight
+#print axioms Frankl.charge_partition
+#print axioms Frankl.Marked.one
+#print axioms Frankl.Marked.many
+#check Frankl.step_widths
+#check Frankl.integrate_levels
+#check Frankl.positive_steps
+#check Frankl.weighted_cut
+#check Frankl.weighted_cut_eq
+#check Frankl.incoming_weight
+#check Frankl.charge_partition
+#check Frankl.Marked.one
+#check Frankl.Marked.many

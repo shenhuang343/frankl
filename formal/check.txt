@@ -396,8 +396,58 @@ Frankl.AboveAtom.no_empty_tail.{u_1} {α : Type u_1} [DecidableEq α] {D : Frank
 Frankl.AboveAtom.no_singleton_tail.{u_1} {α : Type u_1} [DecidableEq α] {D : Frankl.CubeFamily α} {P Q X : Finset α}
   {i j : α} (h : Frankl.Closed D) (a : Frankl.AboveAtom D P X) (hi : i ∈ X \ P) (hj : j ∈ X \ P) (pq : P ⊆ Q)
   (diff : j ≠ i) (miss : j ∉ Q) : insert i Q ∉ D
+'Frankl.step_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.integrate_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.positive_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.weighted_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.weighted_cut_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.incoming_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.charge_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Marked.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Marked.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.step_widths (B : Finset ℝ) (h : ∀ z ∈ B, 0 ≤ z) :
+  ∃ u, (∀ r ∈ B, 0 ≤ u r) ∧ (∀ z ∈ B, (∑ r ∈ B, if r ≤ z then u r else 0) = z) ∧ ∑ r ∈ B, u r ∈ insert 0 B
+Frankl.integrate_levels.{u_1} {β : Type u_1} (A : Finset β) (w f : β → ℝ) {b M : ℝ} (lo : ∀ x ∈ A, 0 ≤ w x)
+  (hi : ∀ x ∈ A, w x ≤ M) (hm : 0 ≤ M) (hb : 0 ≤ b) (level : ∀ (t : ℝ), 0 < t → t ≤ M → ∑ x ∈ A with t ≤ w x, f x ≤ b) :
+  ∑ x ∈ A, w x * f x ≤ M * b
+Frankl.positive_steps.{u_1} {β : Type u_1} (A : Finset β) (w : β → ℝ) (lo : ∀ x ∈ A, 0 ≤ w x) :
+  ∃ B u,
+    (∀ r ∈ B, 0 < r ∧ 0 ≤ u r) ∧
+      (∀ x ∈ A, (∑ r ∈ B, if r ≤ w x then u r else 0) = w x) ∧
+        ∀ x ∈ A, ∀ y ∈ A, (∑ r ∈ B, if ¬r ≤ w x ∧ r ≤ w y then u r else 0) = max (w y - w x) 0
+Frankl.weighted_cut.{u_1} {α : Type u_1} [DecidableEq α] {s : Finset α} {B : Frankl.CubeFamily α} {a b : ℕ}
+  (hs : B ⊆ s.powerset) (hr : Frankl.Rising s B)
+  (test : ∀ k ≤ Finset.card B, a * k + b * (2 * Frankl.F (2 ^ s.card - k)) ≤ b * (s.card * (2 ^ s.card - k)))
+  (w : Finset α → ℝ) (lo : ∀ x ∈ s.powerset, 0 ≤ w x) (supp : ∀ x ∈ s.powerset, 0 < w x → x ∈ B) :
+  ↑a * ∑ x ∈ s.powerset, w x ≤ ↑b * ∑ x ∈ s.powerset, ∑ i ∈ s, max (w (insert i x) - w x) 0
+Frankl.weighted_cut_eq.{u_1} {α : Type u_1} [DecidableEq α] {s : Finset α} {B : Frankl.CubeFamily α} {a b : ℕ}
+  (hs : B ⊆ s.powerset) (hr : Frankl.Rising s B)
+  (test : ∀ k ≤ Finset.card B, a * k + b * (2 * Frankl.F (2 ^ s.card - k)) ≤ b * (s.card * (2 ^ s.card - k)))
+  (w : Finset α → ℝ) (lo : ∀ x ∈ s.powerset, 0 ≤ w x) (supp : ∀ x ∈ s.powerset, 0 < w x ↔ x ∈ B)
+  (ne : Finset.Nonempty B)
+  (eq : ↑a * ∑ x ∈ s.powerset, w x = ↑b * ∑ x ∈ s.powerset, ∑ i ∈ s, max (w (insert i x) - w x) 0) :
+  a * Finset.card B = b * Frankl.incoming s B
+Frankl.incoming_weight.{u_1} {α : Type u_1} [DecidableEq α] {s : Finset α} (w : Finset α → ℝ)
+  (lo : ∀ x ∈ s.powerset, 0 ≤ w x) (dec : ∀ x ∈ s.powerset, ∀ i ∈ s, w (insert i x) ≤ w x) (B : Frankl.CubeFamily α) :
+  ∑ x ∈ s.powerset, ∑ i ∈ s, max ((if insert i x ∈ B then w (insert i x) else 0) - if x ∈ B then w x else 0) 0 =
+    ∑ x ∈ s.powerset, ∑ i ∈ s, ↑(Frankl.enter B x i) * w (insert i x)
+Frankl.charge_partition.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} (h : Frankl.Closed A) (i : α)
+  (f : Finset α → ℝ) :
+  ∑ Z ∈ Frankl.containing A i, ∑ X ∈ Frankl.arrows A Z i, f X + ∑ Z ∈ Frankl.containing A i, f Z +
+      ∑ X ∈ Frankl.escaping A i, f X =
+    ∑ X ∈ A, f X
+Frankl.Marked.one.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {L : ℕ → ℕ → ℝ} {T g exit : ℕ → ℝ}
+  {b : ℝ} (m : Frankl.Marked L T g exit b) (h : Frankl.Closed A) (i : α) {d : ℝ} (hd : 0 ≤ d) (small : d ≤ b / 2) :
+  Frankl.transferCost A T i + ∑ X ∈ A, Frankl.charge A g X + Frankl.uplift A T d i ≤
+    Frankl.spent A L exit i + ↑(Frankl.containing A i).card * b
+Frankl.Marked.many.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {L : ℕ → ℕ → ℝ} {T g exit : ℕ → ℝ}
+  {b : ℝ} (m : Frankl.Marked L T g exit b) (h : Frankl.Closed A) (D : Finset α) (d : α → ℝ) (hd : ∀ i ∈ D, 0 ≤ d i)
+  (small : ∀ i ∈ D, d i ≤ b / 2) :
+  ∑ i ∈ D, Frankl.transferCost A T i + ↑D.card * ∑ X ∈ A, Frankl.charge A g X + ∑ i ∈ D, Frankl.uplift A T (d i) i ≤
+    ∑ i ∈ D, Frankl.spent A L exit i + ∑ i ∈ D, ↑(Frankl.containing A i).card * b
 replaying Frankl
 replaying Frankl.First
+replaying Frankl.Slice
 replaying Frankl.Loss
 replaying Frankl.Cone
 replaying Frankl.Finite
@@ -408,6 +458,7 @@ replaying Frankl.Transfer
 replaying Frankl.Prefix
 replaying Frankl.Delayed
 replaying Frankl.Arrows
+replaying Frankl.Multiple
 replaying Frankl.Profile
 replaying Frankl.Reserve
 replaying Frankl.Credit
