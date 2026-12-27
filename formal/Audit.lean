@@ -1531,3 +1531,72 @@ import Frankl
 #check Frankl.SmallColumns.four_tables
 #check Frankl.SmallColumns.dyadic_caps
 #check Frankl.SmallColumns.two_downsets
+
+#print axioms Frankl.WeightedBit.product
+#print axioms Frankl.WeightedBit.factored
+#print axioms Frankl.WeightedBit.mean
+#print axioms Frankl.WeightedBit.cap_nonneg
+#print axioms Frankl.WeightedBit.price_eq
+#print axioms Frankl.WeightedBit.price_nonneg
+#print axioms Frankl.WeightedBit.atom_nonneg
+#print axioms Frankl.WeightedBit.revise
+#print axioms Frankl.WeightedBit.estimate
+#print axioms Frankl.WeightedBit.balance
+#print axioms Frankl.WeightedBit.retain
+#print axioms Frankl.WeightedBit.crossbound
+#print axioms Frankl.WeightedBit.cap_add
+#print axioms Frankl.WeightedBit.edge_cap
+#print axioms Frankl.PrefixReserve.unadjusted
+#print axioms Frankl.PrefixReserve.corrected
+#print axioms Frankl.PrefixReserve.constant_lower
+#print axioms Frankl.PrefixReserve.tangent
+#print axioms Frankl.PrefixReserve.cover
+#print axioms Frankl.PrefixReserve.join
+#print axioms Frankl.PrefixReserve.shorter
+#print axioms Frankl.PrefixReserve.middle
+#print axioms Frankl.PrefixReserve.segment
+#print axioms Frankl.PrefixReserve.average_cap
+#print axioms Frankl.BasePattern.missing
+#print axioms Frankl.BasePattern.both
+#print axioms Frankl.BasePattern.join
+#print axioms Frankl.BasePattern.recover
+#print axioms Frankl.BasePattern.shadows
+#print axioms Frankl.BasePattern.injective
+#print axioms Frankl.BasePattern.exact_count
+#print axioms Frankl.BasePattern.bound
+#print axioms Frankl.BasePattern.rank
+#print axioms Frankl.BasePattern.five
+#check Frankl.WeightedBit.product
+#check Frankl.WeightedBit.factored
+#check Frankl.WeightedBit.mean
+#check Frankl.WeightedBit.cap_nonneg
+#check Frankl.WeightedBit.price_eq
+#check Frankl.WeightedBit.price_nonneg
+#check Frankl.WeightedBit.atom_nonneg
+#check Frankl.WeightedBit.revise
+#check Frankl.WeightedBit.estimate
+#check Frankl.WeightedBit.balance
+#check Frankl.WeightedBit.retain
+#check Frankl.WeightedBit.crossbound
+#check Frankl.WeightedBit.cap_add
+#check Frankl.WeightedBit.edge_cap
+#check Frankl.PrefixReserve.unadjusted
+#check Frankl.PrefixReserve.corrected
+#check Frankl.PrefixReserve.constant_lower
+#check Frankl.PrefixReserve.tangent
+#check Frankl.PrefixReserve.cover
+#check Frankl.PrefixReserve.join
+#check Frankl.PrefixReserve.shorter
+#check Frankl.PrefixReserve.middle
+#check Frankl.PrefixReserve.segment
+#check Frankl.PrefixReserve.average_cap
+#check Frankl.BasePattern.missing
+#check Frankl.BasePattern.both
+#check Frankl.BasePattern.join
+#check Frankl.BasePattern.recover
+#check Frankl.BasePattern.shadows
+#check Frankl.BasePattern.injective
+#check Frankl.BasePattern.exact_count
+#check Frankl.BasePattern.bound
+#check Frankl.BasePattern.rank
+#check Frankl.BasePattern.five

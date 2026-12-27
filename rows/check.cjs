@@ -809,6 +809,6 @@ function main(args,write){
     write("Verified incremental certificate for odd sizes 601 through 617");
 }
 
-module.exports={main,S,U,check,exact,down,up,el,lu,arithmetic,cover,grid,env,
+module.exports={main,S,U,check,exact,down,up,el,lu,ll,binaryL,arithmetic,cover,grid,env,
                 cells,fill,scalar,slope,ambiguity,pieces};
 if(require.main===module)main(process.argv.slice(2),console.log);

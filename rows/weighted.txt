@@ -1,0 +1,27 @@
+Coverage, arithmetic and negative controls passed
+Weighted loss subintervals  30689
+Comparison 12  reserve 1500  nodes 40736
+Comparison 13  reserve 1500  nodes 47185
+Comparison 57  reserve 1700  nodes 44204
+Comparison 89  reserve 1700  nodes 229363
+Comparison 131  reserve 1700  nodes 239033
+Comparison 156  reserve 1700  nodes 606216
+Comparison 160  reserve 1700  nodes 140485
+Comparison 161  reserve 1700  nodes 135810
+Comparison 530  reserve 1700  nodes 136032
+Comparison 535  reserve 1700  nodes 60813
+Comparison 536  reserve 1700  nodes 140877
+Comparison 540  reserve 1700  nodes 138746
+Comparison 542  reserve 1700  nodes 204738
+Comparison 544  reserve 1700  nodes 69692
+Comparison 545  reserve 1700  nodes 115046
+Checked 15 comparisons on 2348976 nodes
+Boxes 1801, direct 564, suffix 1237, low-count cases 9896
+Reserve 0  boxes 17
+Reserve 930  boxes 929
+Reserve 1500  boxes 29
+Reserve 1700  boxes 262
+Methods in order  9669 156 70 0 1
+Final method needed on  941
+Least certified excess in units scaled by 651  10000000 / 100000000000
+Verified incremental certificate for odd sizes 641 through 651

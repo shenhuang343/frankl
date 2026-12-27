@@ -1,0 +1,6 @@
+support hitting constraints weights scaled-nonempty rows-including-empty
+11 6 843 61 2900978260444 292
+12 6 2353 98 1845584238361 186
+13 6 5260 112 1240666665323 126
+14 7 8991 244 3622695993745 364
+Both calculations agree

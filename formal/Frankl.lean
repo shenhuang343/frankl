@@ -35,3 +35,5 @@ public import Frankl.CommonCount
 public import Frankl.TriangleBits
 public import Frankl.GoldenPair
 public import Frankl.SmallColumns
+public import Frankl.PrefixReserve
+public import Frankl.BasePattern

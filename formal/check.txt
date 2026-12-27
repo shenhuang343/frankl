@@ -3212,6 +3212,134 @@ Frankl.SmallColumns.dyadic_caps (n : Fin 14) :
   127947 * 2 ^ ↑n ≤ 3200000 * (1 + 12 * ↑n) ∨ 12 ≤ ↑n ∧ 127947 * 2 ^ ↑n ≤ 3200000 * 328
 Frankl.SmallColumns.two_downsets {m n : ℕ} (hg : n ≤ 13) (ho : m % 2 = 1) (hd : 3200000 * m < 127947 * 2 ^ n)
   (hl : m ≤ 4096 → 1 + 12 * n < m) : 12 ≤ n ∧ 147 ≤ m ∧ m ≤ 327
+'Frankl.WeightedBit.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeightedBit.factored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeightedBit.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeightedBit.cap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeightedBit.price_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeightedBit.price_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeightedBit.atom_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeightedBit.revise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeightedBit.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeightedBit.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeightedBit.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeightedBit.crossbound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeightedBit.cap_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeightedBit.edge_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PrefixReserve.unadjusted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PrefixReserve.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PrefixReserve.constant_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PrefixReserve.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PrefixReserve.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PrefixReserve.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PrefixReserve.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PrefixReserve.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PrefixReserve.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PrefixReserve.average_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BasePattern.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BasePattern.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BasePattern.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BasePattern.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BasePattern.shadows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BasePattern.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BasePattern.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BasePattern.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BasePattern.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BasePattern.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.WeightedBit.product {u v a b c d : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
+  (hd : 0 ≤ d) (h : u ≤ a * b) (k : v ≤ c * d) : 2 * √u * √v ≤ a * d + b * c
+Frankl.WeightedBit.factored {x y a b c d : ℝ} (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) (ha : 0 ≤ a) (hb : 0 ≤ b)
+  (hc : 0 ≤ c) (hd : 0 ≤ d) (h : Frankl.SignalGram.deficit x x ≤ a * b) (k : Frankl.SignalGram.deficit y y ≤ c * d) :
+  2 * Frankl.SignalGram.deficit x y ≤ a * d + b * c
+Frankl.WeightedBit.mean.{u_1} {I : Type u_1} [Fintype I] {w x : I → ℝ} (hw : Frankl.SignalMean.Law w)
+  (hx : ∀ (i : I), x i ∈ Set.Icc 0 1) {a b : I → ℝ} (ha : ∀ (i : I), 0 ≤ a i) (hb : ∀ (i : I), 0 ≤ b i)
+  (h : ∀ (i : I), Frankl.SignalGram.deficit (x i) (x i) ≤ a i * b i) :
+  2 * Frankl.SignalMean.E w x * Frankl.SignalMean.E w (Frankl.SignalMean.bitH x) ≤
+    Frankl.SignalMean.pair w (Frankl.SignalMean.iidH x) + Frankl.SignalMean.E w a * Frankl.SignalMean.E w b
+Frankl.WeightedBit.cap_nonneg {g x : ℝ} (hg : 0 ≤ g) (hx : x ∈ Set.Icc 0 1) : 0 ≤ Frankl.WeightedBit.cap g x
+Frankl.WeightedBit.price_eq (A D g x : ℝ) :
+  Frankl.WeightedBit.price A D g x = D * Real.binEntropy x + (A - D) * max 0 (Real.binEntropy x - g * (1 - x))
+Frankl.WeightedBit.price_nonneg {A D g x : ℝ} (hd : 0 ≤ D) (ha : D ≤ A) (hx : x ∈ Set.Icc 0 1) :
+  0 ≤ Frankl.WeightedBit.price A D g x
+Frankl.WeightedBit.atom_nonneg {x : ℝ} (h : 0 ≤ x) : 0 ≤ Frankl.WeightedBit.atom x
+Frankl.WeightedBit.revise {x t A D g : ℝ}
+  (h : Frankl.SignalGram.deficit x x ≤ (x + t * Real.binEntropy x) * Frankl.WeightedBit.price A D g x) :
+  Frankl.SignalGram.deficit x x ≤ (Frankl.WeightedBit.atom x + t * Real.binEntropy x) * Frankl.WeightedBit.price A D g x
+Frankl.WeightedBit.estimate.{u_1} {I : Type u_1} [Fintype I] {w x : I → ℝ} {A D g t U : ℝ}
+  (hw : Frankl.SignalMean.Law w) (hx : ∀ (i : I), x i ∈ Set.Icc 0 1) (ht : 0 ≤ t) (hd : 0 ≤ D) (ha : D ≤ A)
+  (h :
+    ∀ y ∈ Set.Icc 0 1, Frankl.SignalGram.deficit y y ≤ (y + t * Real.binEntropy y) * Frankl.WeightedBit.price A D g y)
+  (hu :
+    (Frankl.SignalMean.E w fun i => Frankl.WeightedBit.atom (x i)) +
+        t * Frankl.SignalMean.E w (Frankl.SignalMean.bitH x) ≤
+      U) :
+  2 * Frankl.SignalMean.E w x * Frankl.SignalMean.E w (Frankl.SignalMean.bitH x) ≤
+    Frankl.SignalMean.pair w (Frankl.SignalMean.iidH x) +
+      U *
+        (A * Frankl.SignalMean.E w (Frankl.SignalMean.bitH x) -
+          (A - D) * Frankl.SignalMean.E w fun i => Frankl.WeightedBit.cap g (x i))
+Frankl.WeightedBit.balance {q b k z R U A D l η : ℝ} (he : η ≤ 1) (hk : k ≤ b) (hu : A * U ≤ R)
+  (hr : (1 - η) * R ≤ (1 - η) * 2 * q - l) (h : 2 * q * b ≤ z + U * (A * b - (A - D) * k)) (hb : 0 ≤ b) :
+  (1 - η) * (R - D * U) * k + η * z ≤ z - l * b
+Frankl.WeightedBit.retain.{u_1} {I : Type u_1} [Fintype I] {w x : I → ℝ} {A D g t U R l η z : ℝ}
+  (hw : Frankl.SignalMean.Law w) (hx : ∀ (i : I), x i ∈ Set.Icc 0 1) (ht : 0 ≤ t) (hd : 0 ≤ D) (ha : D ≤ A)
+  (h :
+    ∀ y ∈ Set.Icc 0 1, Frankl.SignalGram.deficit y y ≤ (y + t * Real.binEntropy y) * Frankl.WeightedBit.price A D g y)
+  (hu :
+    (Frankl.SignalMean.E w fun i => Frankl.WeightedBit.atom (x i)) +
+        t * Frankl.SignalMean.E w (Frankl.SignalMean.bitH x) ≤
+      U)
+  (he : η ≤ 1) (hr : A * U ≤ R) (hq : (1 - η) * R ≤ (1 - η) * 2 * Frankl.SignalMean.E w x - l)
+  (hz : Frankl.SignalMean.pair w (Frankl.SignalMean.iidH x) ≤ z) :
+  ((1 - η) * (R - D * U) * Frankl.SignalMean.E w fun i => Frankl.WeightedBit.cap g (x i)) + η * z ≤
+    z - l * Frankl.SignalMean.E w (Frankl.SignalMean.bitH x)
+Frankl.WeightedBit.crossbound {a b c d : ℝ} : min a b + min c d ≤ min (a + c) (b + d)
+Frankl.WeightedBit.cap_add {a b v z k g : ℝ} (h : a + b ≤ k) : min a (g * v) + min b (g * z) ≤ min k (g * (v + z))
+Frankl.WeightedBit.edge_cap {a b v z k g : ℝ} (h : a + b ≤ k) (ha : a ≤ g * v) : a + min b (g * z) ≤ min k (g * (v + z))
+Frankl.PrefixReserve.unadjusted {d t x g : ℝ} : g - Frankl.PrefixReserve.penalty d t x ≤ g
+Frankl.PrefixReserve.corrected {d t x g : ℝ} : g - Frankl.PrefixReserve.penalty d t x ≤ g + d * (x - t)
+Frankl.PrefixReserve.constant_lower {d t x z l : ℝ} (hd : 0 ≤ d) (ht : 0 ≤ t) (htx : 0 ≤ x) :
+  z - l * x - d * t ≤ z - l * x - Frankl.PrefixReserve.penalty d t x
+Frankl.PrefixReserve.tangent {d t h x u v z l : ℝ} (hd : 0 ≤ d) (hl : d ≤ l) (hx : x ≤ h + u) (hv : v ≤ u) :
+  z - l * (h + u) - Frankl.PrefixReserve.penalty d t (h + v) ≤ z - l * x - Frankl.PrefixReserve.penalty d t x
+Frankl.PrefixReserve.cover {a M d t x : ℝ} (hm : 0 ≤ M) (ha : 0 ≤ a) (hd : a ≤ M * d) :
+  a * (t - x) ≤ M * Frankl.PrefixReserve.penalty d t x
+Frankl.PrefixReserve.join {a M d t x H f s g : ℝ} (hm : 0 ≤ M) (ha : 0 ≤ a) (hd : a ≤ M * d)
+  (hs : f - a * (H - x) ≤ s) : M * (g - Frankl.PrefixReserve.penalty d t x) + f - a * (H - t) ≤ M * g + s
+Frankl.PrefixReserve.shorter {a f t x h n j : ℝ} (ha : 0 ≤ a) (hx : h ≤ x) (hc : a * (t - h) ≤ j * f) :
+  n * f + a * t ≤ (n + j) * f + a * x
+Frankl.PrefixReserve.middle {a x c j k u v : ℝ} (hx : u ≤ x) (hy : x ≤ v) (ha : 0 ≤ a) (h : c * x + j ≤ k) :
+  min (c * u) (c * v) + j + a * u ≤ k + a * x
+Frankl.PrefixReserve.segment {x y w l r t A B n m : ℝ} (h : x + y = 1) (hw : w ≤ x) (hp : r ≤ l) (ha : m ≤ A + r * x)
+  (hb : n * t ≤ B + l * y) : m + n * t - l + (l - r) * w ≤ A + B
+Frankl.PrefixReserve.average_cap {x s t n m : ℝ} (hm : 0 < m) (h : m * x ≤ n * (x + s)) (hu : x + s ≤ t) (hn : 0 ≤ n) :
+  x ≤ n * t / m
+Frankl.BasePattern.missing.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {i : α} {X : Finset α} :
+  X ∈ Frankl.BasePattern.without F i ↔ X ∈ F ∧ i ∉ X
+Frankl.BasePattern.both.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {i : α} {A : Finset α} :
+  A ∈ Frankl.BasePattern.bases F i ↔ (A ∈ F ∧ i ∉ A) ∧ insert i A ∈ F
+Frankl.BasePattern.join.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {i : α} {A X : Finset α}
+  (hc : ∀ A ∈ F, ∀ D ∈ F, A ∪ D ∈ F) (ha : A ∈ Frankl.BasePattern.bases F i) (hx : X ∈ Frankl.BasePattern.without F i) :
+  X ∪ A ∈ Frankl.BasePattern.above F i A
+Frankl.BasePattern.recover.{u_1} {α : Type u_1} [DecidableEq α] (X A : Finset α) : (X ∪ A) \ A = X \ A
+Frankl.BasePattern.shadows.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {i : α} {A : Finset α}
+  (hc : ∀ A ∈ F, ∀ D ∈ F, A ∪ D ∈ F) (ha : A ∈ Frankl.BasePattern.bases F i) :
+  Finset.image (fun X => X \ A) (Frankl.BasePattern.without F i) =
+    Finset.image (fun X => X \ A) (Frankl.BasePattern.above F i A)
+Frankl.BasePattern.injective.{u_1} {α : Type u_1} [DecidableEq α] {A B X : Finset α} (ha : A ⊆ X) (hb : A ⊆ B)
+  (he : X \ A = B \ A) : X = B
+Frankl.BasePattern.exact_count.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {i : α} {A : Finset α}
+  (hc : ∀ A ∈ F, ∀ D ∈ F, A ∪ D ∈ F) (ha : A ∈ Frankl.BasePattern.bases F i) :
+  (Finset.image (fun X => X \ A) (Frankl.BasePattern.without F i)).card = (Frankl.BasePattern.above F i A).card
+Frankl.BasePattern.bound.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {i : α} {A : Finset α}
+  (hc : ∀ A ∈ F, ∀ D ∈ F, A ∪ D ∈ F) (ha : A ∈ Frankl.BasePattern.bases F i) :
+  (Frankl.BasePattern.without F i).card ≤ 2 ^ A.card * (Frankl.BasePattern.above F i A).card
+Frankl.BasePattern.rank.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {i : α} {A : Finset α} {k t : ℕ}
+  (hc : ∀ A ∈ F, ∀ D ∈ F, A ∪ D ∈ F) (ha : A ∈ Frankl.BasePattern.bases F i)
+  (hk : (Frankl.BasePattern.above F i A).card ≤ k) (ht : 2 ^ t * k < (Frankl.BasePattern.without F i).card) : t < A.card
+Frankl.BasePattern.five.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {i : α} {A : Finset α}
+  (hc : ∀ A ∈ F, ∀ D ∈ F, A ∪ D ∈ F) (ha : A ∈ Frankl.BasePattern.bases F i)
+  (he : (Frankl.BasePattern.bases F i).card ≤ 5) (hm : 321 ≤ (Frankl.BasePattern.without F i).card) : 6 < A.card
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
@@ -3279,6 +3407,7 @@ replaying Frankl.TriangleFrame
 replaying Frankl.Arrows
 replaying Frankl.Multiple
 replaying Frankl.SmallColumns
+replaying Frankl.WeightedBit
 replaying Frankl.Profile
 replaying Frankl.Reserve
 replaying Frankl.PairCurve
@@ -3291,6 +3420,7 @@ replaying Frankl.Information
 replaying Frankl.Fibre
 replaying Frankl.Support
 replaying Frankl.Collision
+replaying Frankl.BasePattern
 replaying Frankl.Tilt
 replaying Frankl.Pairing
 replaying Frankl.Distances
@@ -3317,5 +3447,6 @@ replaying Frankl.Atoms
 replaying Frankl.SignalFifth
 replaying Frankl.Branches
 replaying Frankl.Envelope
+replaying Frankl.PrefixReserve
 replaying Frankl.TriangleDiameter
 replaying Frankl.CommonBudget

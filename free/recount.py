@@ -30,8 +30,8 @@ def payments(n, side):
     return dict(seq)
 
 
-def recount(n, d, num, den, use_extensions):
-    bills = payments(n, "in")
+def recount(n, d, num, den, use_extensions, side="in"):
+    bills = payments(n, side)
     balance = defaultdict(F)
     index = 0
 

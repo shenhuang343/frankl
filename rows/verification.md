@@ -159,3 +159,21 @@ $$
 This second evaluation and the signed BigInt divisions agreed on the target, chosen mesh and smallest certified excess for every box. They share the mathematical derivation and most of the program. The interval comparison does not rule out a common mistake.
 
 The high-entropy history calculation and the discount for parallel edges are justified in the [written proof](advance-zh.md). This step uses no boundary or unpaired-omission estimates from Section 6 of the first stage. The complete 641-member result remains conditional on the stated starting inputs and has not undergone independent human peer review.
+
+## Extension to 653
+
+The [weighted argument](weighted.md) uses the preceding checks and the new [comparison records](weighted-exact.txt). From the root of the repository run
+
+~~~sh
+node rows/weighted.cjs --exact | diff -u rows/weighted-exact.txt -
+node rows/weighted.cjs --split | diff -u rows/weighted.txt -
+node rows/weighted.cjs --test --split
+~~~
+
+The first command uses signed BigInt division in both the triple and row calculations. The second uses the outward bounds for triples described above and the split products for rows. The short test only checks selected boxes and the controls. Neither implementation requires a numerical optimizer.
+
+The first two commands check 15 modified comparisons. Directed arithmetic can stop subdivision at different depths. The [first record](weighted-exact.txt) has 2,348,912 visited nodes, the [second](weighted.txt) has 2,348,976. They give matching counts for the 30,689 scalar intervals, 564 direct exclusions and 1,237 remaining boxes. The latter need 9,896 checks of the number of low positions. The five methods in Section 6 were sufficient in turn for 9,669, 156, 70, 0 and 1 of these. Only index 941 needed the last method. The least certified excess after scaling by 651 is $10^{-4}$, also the target cap.
+
+The controls include rejection of inadequate constants in the capped entropy inequality, an invalid partition of the total weight, and a test that an increased target cannot be paid. The [formalized parts](../formal/README.md) include finite distributions under the pointwise diagonal bound, algebra for the prefix and a separate count of traces outside a base. The written prefix selection, complete-edge accounting, interval arithmetic and derivation from the starting assumptions require independent review. The two checks share their mathematical argument and most of the code.
+
+The [additional trace counts](../free/trace.md) are separate from the 653-member test. They use two evaluations with different choices of variables and common multiplier lists.

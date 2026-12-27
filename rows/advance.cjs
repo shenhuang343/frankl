@@ -93,16 +93,17 @@ function constantTail(j,G,base){
  linesTail.set(key,worst);
  return worst;
 }
-function tails(C,th,base=null){
+function tails(C,th,base=null,credit=0){
+ check(Number.isInteger(credit)&&credit>=0&&credit<=3000);
  let {M,d0,Q,E}=C,G=E.h1*U;
  if(!base)base=Q<585*U?basisB:basis;
- let key=[M,d0,Q,G,th,base===basis].join(",");
+ let key=[M,d0,Q,G,th,base===basis,credit].join(",");
  if(memoTail.has(key))return memoTail.get(key);
  const step=U/4,cut=450*U;
  let charges=[];
  let mid=Infinity;
  for(let x=th*U;x<694*U;x+=step){
-    let v=M*down(x,slope(Q,d0,x+step));
+    let v=M*down(x,slope(Q,d0,x+step))+down(credit*U,x);
     if(x<cut)mid=Math.min(mid,v);else charges.push([x,v]);
  }
  let low=[],hi=high(Q,d0,th*U,M);
@@ -266,7 +267,7 @@ function ledger(i,l){
         let v=suffix(E,G);
         if(v.every(a=>a>0))return {E,v,G};
     }
-    throw Error("Insufficient bound in box "+i+" ["+b+"]");
+    throw Error("Insufficient bound in box "+i+" ["+l[0]+"]");
 }
 function controls(){
     function reject(f){
@@ -321,5 +322,5 @@ function main(args,write){
     write("Scalar subintervals  "+n);
     write("Verified incremental certificate for odd sizes "+first+" through "+M);
 }
-module.exports={main,ledger,suffix,policy,adjust,tails,checkChanges,assign,cuts};
-if(require.main===module)main(process.argv.slice(2).filter(a=>a!=="--exact"),console.log);
+module.exports={main,ledger,suffix,policy,adjust,tails,checkChanges,assign,cuts,transfer,separate,requireOrder};
+if(require.main===module)main(process.argv.slice(2).filter(a=>a!=="--exact"&&a!=="--split"),console.log);

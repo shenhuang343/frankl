@@ -111,6 +111,11 @@ function affine(P,m,r){
     let l=uf(PHI,q);
     let Z=P.base+df(P.slope,p-P.L)-uf(l,H)
           -uf(uf(PHI,r[0]),cost(A,r))-24;
+    // See weighted.md for the optional entropy adjustment on triples.
+    if(P.reserve){
+        const loss=P.reserve*U-H+cost(A,r);
+        Z-=max(0,uf(1320*(S/1000000),loss));
+    }
     for(let j=0;j<5;j++)A[j]=df(-l,A[j]);
     A[0]+=df(PHI,H)+P.slope;
     const v=[a,q-d,q-e,q-f,q],slo=[],shi=[],rad=[],W=[0,0,0,0,0];
@@ -274,8 +279,10 @@ function selectSlope(a,b,z,r){
     if(z<=-r)return a;
     return exact(a+Math.round((b-a)*(z+r)/(2*r)));
 }
-function compare(data,id,cap=5000000,forceGram=false){
+function compare(data,id,cap=5000000,forceGram=false,reserve=0){
     const P=parameters(data,id,forceGram);
+    test(Number.isInteger(reserve)&&0<=reserve&&reserve<=2000);
+    P.reserve=reserve;
     let smallest=P.small?checkPairs(P):null;
     const {L,H,C}=P,c=P.small?C:0;
     let seen=0,pruned=0,coarse=0,deep=0,best=Infinity,depth=0;

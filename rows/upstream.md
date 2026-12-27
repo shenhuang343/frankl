@@ -61,3 +61,48 @@ We checked the triple classification, four companion packages, eleven structural
 The last 17 sizes were exactly 601, 603, …, 633. The second, strengthened final certificate also excluded all 17. The upper bounds in these last certificates are conditional on the tested interval. In particular they cannot serve as absolute upper bounds on smaller sizes.
 
 The fifteen-point calculation still uses the fourteen-point base and the structural and local completeness inputs identified upstream. Reproducing the programs does not independently justify every mathematical inequality that the programs test. The full family-to-constraint translation remains outside the formalization.
+
+## Independent run of the earlier numerical chain
+
+The separate [range proof](range.md) obtains 601 before invoking the fifteen-point calculation. As a cross-check we also executed the programs on the original numerical route, with all eleven manifests matched against Long's [commit 5bacb24](https://github.com/long-mathematics/frankl-union-closed-sets/tree/5bacb24ef68849495be2122952ee679bb4f17bf5/research). This compares two calculations that share several mathematical inputs.
+
+We verified the manifests, ran the computations in batches and matched the assembled output of each stage with its pinned transcript, including the 86 parent comparisons. The 521 calculation passed on 1,090 nonempty boxes, 63 of them tested over six size intervals. Its separate audit includes 1,500 diagnostic examples. The 551 calculation passed on 1,153 boxes. The four frontier computations and the seven refinements below also matched. In the final 601 check, 143 of 1,797 boxes used the last alternative covering fifteen columns and odd sizes from 591 to 599. We also reproduced the interior counting certificate used for that alternative.
+
+The following commands run the upstream programs. In a checkout of the stated revision, start in its `research` directory and keep assertions enabled. Each of the worker settings may be increased.
+
+~~~bash
+set -eo pipefail
+for dir in finite521 finite551 finite551/{frontier,six,seventeen,sixteen,sixedges,boundary,dense,multiple} finite601
+do
+    (cd "$dir" && sha256sum --quiet -c SHA256SUMS)
+done
+(
+    cd finite521
+    python3 -IB tables.py 1 | diff -u tables.txt -
+    python3 -IB replay.py 1 | diff -u replay.txt -
+    python3 -IB audit.py | diff -u audit.txt -
+)
+(cd finite551 && python3 -IB verify.py ../finite521 1 | diff -u run.txt -)
+(
+    cd finite551/frontier
+    for n in 15 16 17 18
+    do
+        python3 -IB frontier.py .. 1 "$n"
+    done | diff -u replay.txt -
+)
+for dir in six seventeen sixteen
+do
+    (cd "finite551/$dir" && python3 -IB "$dir.py" ../frontier 1 | diff -u replay.txt -)
+done
+for dir in sixedges boundary dense multiple
+do
+    (cd "finite551/$dir" && python3 -IB run.py ../frontier 1 | diff -u replay.txt -)
+done
+(
+    cd finite601
+    python3 -IB interior.py | diff -u interior.txt -
+    python3 -IB run.py ../finite551/frontier 1 | diff -u replay.txt -
+)
+~~~
+
+Matching the transcripts establishes reproducibility on the tested files. The proofs that these constraints apply to every family, the local inputs and the original code still require independent mathematical scrutiny. The [separate comparison checker](triples.cjs) tests the inequalities used in our own size calculations.
