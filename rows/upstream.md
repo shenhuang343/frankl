@@ -4,6 +4,8 @@
 
 The [size calculation](range.cjs) has two external ground-size inputs. The first is the theorem through fourteen points. The second is the exclusion on fifteen points **given** the size lower bound of 601. The numerical lower bound itself can be proved separately here before the second input is used.
 
+The [alternative proof through thirteen points](small.md) now supplies that part of the first input without the earlier case trees or the twelve-point theorem. The diagnostics below describe the historical route. They remain useful for checking the archived package.
+
 ## Through fourteen points
 
 We used the [archived ground-size package](https://github.com/long-mathematics/frankl-union-closed-sets/tree/18258f3fbf294ec1a6cb84071dc7559620c16998/entropy/finite/universal-frontier/universal151/certificates) from Long's repository. The SHA-256 of `frankl14-certificate-replay.tar.gz` is `180ea0e168bc15bfe73564826ae21d3e033d2a993517dfab88678b2c40831ef7`. The two ZIP files in that package are pinned to [Asaka-Astronage's revision](https://github.com/Asaka-Astronage/frankl-union-closed/tree/f6c5304624a72fa9197aeb635c99405a8d496ed9).

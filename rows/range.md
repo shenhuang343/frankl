@@ -13,6 +13,8 @@ We retain the following two external inputs from the [small-ground proofs](upstr
 1. The theorem on at most fourteen points, including its earlier inputs. This forces every strict counterexample to have at least fifteen distinct nonzero columns.
 2. The [fifteen-point exclusion](https://github.com/long-mathematics/frankl-union-closed-sets/tree/7ceeb46451867e7c180c6c7b59b35041cdd374cb/research/fifteen), conditional on the 601-member lower bound, the fourteen-point theorem and the stated local inputs. Its [dependency note](https://github.com/long-mathematics/frankl-union-closed-sets/blob/7ceeb46451867e7c180c6c7b59b35041cdd374cb/research/fifteen/reductions/README.md) explains that the 601-member bound also supplies all smaller size lower bounds used there.
 
+For the first input one can replace the whole argument through thirteen points by the [density and size proof](small.md). The fourteen-point case analysis and its local inputs still require review.
+
 Take a strict counterexample of minimum size $m$, breaking ties by the smallest ground size $n$. By the [first reduction](README.md#1-reduction-to-a-residual-gain) we can keep the empty row, all columns are distinct, $m$ is odd and $m\ge2n+1$. Use the [directional proof](directions-zh.md) for a global minimum. We do not need a minimum restricted to families with a large ground to have these properties.
 
 | Stage | Columns | Odd sizes | Free positions | Direct | Suffix | Cases by low count |

@@ -1,0 +1,19 @@
+Candidate pairs with the two-downset bound  94
+Cover, arithmetic and negative controls passed
+Revised comparison 13 passed on 47185 nodes
+Revised comparison 14 passed on 44587 nodes
+Revised comparison 12 passed on 40734 nodes
+Revised comparison 88 passed on 250263 nodes
+Revised comparison 89 passed on 224639 nodes
+Revised comparison 163 passed on 175635 nodes
+All revised comparisons passed on 783043 nodes
+Stage 0   12 to 13 columns   147 to 327 odd rows   free 5
+Boxes 1801, direct 1771, suffix 30, low-count cases 180
+Refined boxes 0
+Least certified excess scaled by 327   10000000 / 100000000000
+Stage 1   12 to 13 columns   147 to 465 odd rows   free 5
+Boxes 1801, direct 953, suffix 848, low-count cases 5088
+Refined boxes 0
+Least certified excess scaled by 465   10000000 / 100000000000
+Scalar subintervals  233302
+Small ground-set calculation passed

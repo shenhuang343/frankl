@@ -34,3 +34,4 @@ public import Frankl.CommonMixture
 public import Frankl.CommonCount
 public import Frankl.TriangleBits
 public import Frankl.GoldenPair
+public import Frankl.SmallColumns

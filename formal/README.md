@@ -114,6 +114,8 @@ The [recorded output](check.txt) gives the theorem types, axiom reports and kern
 | [TriangleSupport](Frankl/TriangleSupport.lean) | Small-support comparison for equifrequent binary columns |
 | [TriangleBits](Frankl/TriangleBits.lean) | Weighted comparison for equifrequent binary columns |
 
+The 21 additional statements on [small dimensions](../rows/small.md) include [RowPower](Frankl/RowPower.lean), a proof of the power test for binary missing indicators. It centers the vectors, retains two terms of the Gram expansion and uses the projection of dimension one less than the column count. [SmallColumns](Frankl/SmallColumns.lean) verifies the two size reductions given their arithmetic hypotheses. The bounds on sections, the column estimate and the row exclusions are separate inputs.
+
 The 36 [binary entropy statements](../rows/golden.md) include the seven-derivative interpolation argument in [SevenRolle](Frankl/SevenRolle.lean), the sign in [GoldenCurve](Frankl/GoldenCurve.lean), the log and coefficient bounds in [GoldenLogs](Frankl/GoldenLogs.lean) and [GoldenRemainder](Frankl/GoldenRemainder.lean), and the two-variable inequality, supremum enclosure, equality cases and averaged version in [GoldenPair](Frankl/GoldenPair.lean).
 
 The 60 statements in the Triangle modules verify the [two reductions](../rows/triples-zh.md) to inequalities on at most three columns. The Lean inputs are pointwise tests on distances and a budget. The interpretation in terms of a three-bit entropy gain, the interval computations and the rest of the size argument are outside this verification.
@@ -122,7 +124,7 @@ The translation from a grouped sum to the variation of a function, the greedy or
 
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 753 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. All 753 axiom reports list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `4249381b9ab6ac0395a87345aacea03ed4563afbfca2ad5a57fe86e05a6f6a51`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 774 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The report for `Frankl.SmallColumns.dyadic_caps` lists only `propext`. The other 773 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `96cf411d94d2149142f7185c034771907a76cb1ccbbc11310e4cc27350936d69`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 

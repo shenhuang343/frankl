@@ -1488,3 +1488,46 @@ import Frankl
 #check Frankl.Golden.equality
 #check Frankl.Golden.best_interval
 #check Frankl.Golden.average
+
+#print axioms Frankl.RowPower.quad_nonneg
+#print axioms Frankl.RowPower.quad_two
+#print axioms Frankl.RowPower.proj_mul
+#print axioms Frankl.RowPower.proj_size
+#print axioms Frankl.RowPower.proj_inner
+#print axioms Frankl.RowPower.square_price
+#print axioms Frankl.RowPower.equal_zero
+#print axioms Frankl.RowPower.expand
+#print axioms Frankl.RowPower.retain_two
+#print axioms Frankl.RowPower.tangent
+#print axioms Frankl.RowPower.centered_orthogonal
+#print axioms Frankl.RowPower.centered_dot
+#print axioms Frankl.RowPower.centered_norm
+#print axioms Frankl.RowPower.bits
+#print axioms Frankl.RowPower.weights
+#print axioms Frankl.RowPower.weaken_cost
+#print axioms Frankl.RowPower.charge_increment
+#print axioms Frankl.SmallColumns.small_caps
+#print axioms Frankl.SmallColumns.four_tables
+#print axioms Frankl.SmallColumns.dyadic_caps
+#print axioms Frankl.SmallColumns.two_downsets
+#check Frankl.RowPower.quad_nonneg
+#check Frankl.RowPower.quad_two
+#check Frankl.RowPower.proj_mul
+#check Frankl.RowPower.proj_size
+#check Frankl.RowPower.proj_inner
+#check Frankl.RowPower.square_price
+#check Frankl.RowPower.equal_zero
+#check Frankl.RowPower.expand
+#check Frankl.RowPower.retain_two
+#check Frankl.RowPower.tangent
+#check Frankl.RowPower.centered_orthogonal
+#check Frankl.RowPower.centered_dot
+#check Frankl.RowPower.centered_norm
+#check Frankl.RowPower.bits
+#check Frankl.RowPower.weights
+#check Frankl.RowPower.weaken_cost
+#check Frankl.RowPower.charge_increment
+#check Frankl.SmallColumns.small_caps
+#check Frankl.SmallColumns.four_tables
+#check Frankl.SmallColumns.dyadic_caps
+#check Frankl.SmallColumns.two_downsets

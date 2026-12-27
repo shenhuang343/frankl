@@ -32,8 +32,8 @@ function controls(){
     reject(()=>suffix(env(d,599,31,policy,15,15),100,undefined,7));
     reject(()=>suffix(env(d,599,31,policy,15,15),100,undefined,5.5));
 }
-function pass(stage,write,ids=null,record=null){
-    let [n,b,first,M,k]=stages[stage];
+function pass(stage,write,ids=null,record=null,plan=stages){
+    let [n,b,first,M,k]=plan[stage];
     let count=0,active=0,least=Infinity,refined=[];
     for(let i of ids||data.leaves.keys())for(let [j,x] of pieces(i,cuts).entries()){
         let E=env(assign(i,x),M,first,policy,n,b);

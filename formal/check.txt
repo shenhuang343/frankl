@@ -3118,6 +3118,100 @@ Frankl.Golden.average.{u_1} {I : Type u_1} [Fintype I] {w x : I → ℝ} (hw : F
         Frankl.Golden.coeff * Frankl.SignalMean.E w x * Frankl.SignalMean.E w fun i => Frankl.Golden.correction (x i)) +
       (Frankl.SignalMean.E w x * Frankl.Golden.moment w x 3 - Frankl.Golden.moment w x 2 ^ 2) / 2 ≤
     Frankl.SignalMean.pair w fun i j => Real.binEntropy (x i * x j)
+'Frankl.RowPower.quad_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RowPower.quad_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RowPower.proj_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RowPower.proj_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RowPower.proj_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RowPower.square_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RowPower.equal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RowPower.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RowPower.retain_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RowPower.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RowPower.centered_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RowPower.centered_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RowPower.centered_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RowPower.bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RowPower.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RowPower.weaken_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RowPower.charge_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallColumns.small_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallColumns.four_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallColumns.dyadic_caps' depends on axioms: [propext]
+'Frankl.SmallColumns.two_downsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.RowPower.quad_nonneg.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype ι] [Fintype Ω] (b : Ω → ℝ) (Y : Ω → ι → ℝ)
+  (k : ℕ) : 0 ≤ Frankl.RowPower.quad b Y k
+Frankl.RowPower.quad_two.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype ι] [Fintype Ω] (b : Ω → ℝ) (Y : Ω → ι → ℝ) :
+  Frankl.RowPower.quad b Y 2 = ∑ i, ∑ j, Frankl.RowPower.moment b Y i j ^ 2
+Frankl.RowPower.proj_mul.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (u z : ι → ℝ) (i : ι) :
+  ∑ j, Frankl.RowPower.proj u i j * z j = z i - u i * Frankl.RowPower.innerSum u z
+Frankl.RowPower.proj_size.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (u : ι → ℝ)
+  (hu : Frankl.RowPower.innerSum u u = 1) : ∑ i, ∑ j, Frankl.RowPower.proj u i j ^ 2 = ↑(Fintype.card ι) - 1
+Frankl.RowPower.proj_inner.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype ι] [Fintype Ω] [DecidableEq ι] (u : ι → ℝ)
+  (b : Ω → ℝ) (Y : Ω → ι → ℝ) (hy : ∀ (x : Ω), Frankl.RowPower.innerSum u (Y x) = 0) :
+  ∑ i, ∑ j, Frankl.RowPower.proj u i j * Frankl.RowPower.moment b Y i j =
+    ∑ x, b x * Frankl.RowPower.innerSum (Y x) (Y x)
+Frankl.RowPower.square_price.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype ι] [Fintype Ω] [DecidableEq ι]
+  (u : ι → ℝ) (hu : Frankl.RowPower.innerSum u u = 1) (b : Ω → ℝ) (Y : Ω → ι → ℝ)
+  (hy : ∀ (x : Ω), Frankl.RowPower.innerSum u (Y x) = 0) (a : ℝ) :
+  2 * a * ∑ x, b x * Frankl.RowPower.innerSum (Y x) (Y x) - (↑(Fintype.card ι) - 1) * a ^ 2 ≤ Frankl.RowPower.quad b Y 2
+Frankl.RowPower.equal_zero.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype ι] [Fintype Ω] (b : Ω → ℝ)
+  (Y : Ω → ι → ℝ) : Frankl.RowPower.quad b Y 0 = (∑ x, b x) ^ 2
+Frankl.RowPower.expand.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype ι] [Fintype Ω] (b f : Ω → ℝ) (Y : Ω → ι → ℝ)
+  (k : ℕ) :
+  ∑ a, b a.1 * b a.2 * (Frankl.RowPower.innerSum (Y a.1) (Y a.2) + f a.1 * f a.2) ^ k =
+    ∑ j ∈ Finset.range (k + 1), Frankl.RowPower.quad (Frankl.RowPower.coeff b f k j) Y j * ↑(k.choose j)
+Frankl.RowPower.retain_two.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype ι] [Fintype Ω] (b f : Ω → ℝ)
+  (Y : Ω → ι → ℝ) {k : ℕ} (hk : 2 ≤ k) :
+  (∑ x, b x * f x ^ k) ^ 2 + Frankl.RowPower.quad (Frankl.RowPower.coeff b f k 2) Y 2 * ↑(k.choose 2) ≤
+    ∑ a, b a.1 * b a.2 * (Frankl.RowPower.innerSum (Y a.1) (Y a.2) + f a.1 * f a.2) ^ k
+Frankl.RowPower.tangent.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype ι] [Fintype Ω] [DecidableEq ι] (u : ι → ℝ)
+  (hu : Frankl.RowPower.innerSum u u = 1) (b f : Ω → ℝ) (Y : Ω → ι → ℝ)
+  (hy : ∀ (x : Ω), Frankl.RowPower.innerSum u (Y x) = 0) {k : ℕ} (hk : 2 ≤ k) (c a : ℝ) :
+  2 * c * ∑ x, b x * f x ^ k - c ^ 2 +
+      (2 * a * ∑ x, b x * f x ^ (k - 2) * Frankl.RowPower.innerSum (Y x) (Y x) - (↑(Fintype.card ι) - 1) * a ^ 2) *
+        ↑(k.choose 2) ≤
+    ∑ z, b z.1 * b z.2 * (Frankl.RowPower.innerSum (Y z.1) (Y z.2) + f z.1 * f z.2) ^ k
+Frankl.RowPower.centered_orthogonal.{u_1} {ι : Type u_1} [Fintype ι] (u y : ι → ℝ)
+  (hu : Frankl.RowPower.innerSum u u = 1) :
+  Frankl.RowPower.innerSum u (Frankl.RowPower.centered u y (Frankl.RowPower.score u y)) = 0
+Frankl.RowPower.centered_dot.{u_1} {ι : Type u_1} [Fintype ι] (u y z : ι → ℝ) (hu : Frankl.RowPower.innerSum u u = 1) :
+  Frankl.RowPower.innerSum (Frankl.RowPower.centered u y (Frankl.RowPower.score u y))
+        (Frankl.RowPower.centered u z (Frankl.RowPower.score u z)) +
+      Frankl.RowPower.score u y * Frankl.RowPower.score u z =
+    Frankl.RowPower.score u fun i => y i * z i
+Frankl.RowPower.centered_norm.{u_1} {ι : Type u_1} [Fintype ι] (u y : ι → ℝ) (hu : Frankl.RowPower.innerSum u u = 1)
+  (hy : ∀ (i : ι), y i * y i = y i) :
+  Frankl.RowPower.innerSum (Frankl.RowPower.centered u y (Frankl.RowPower.score u y))
+      (Frankl.RowPower.centered u y (Frankl.RowPower.score u y)) =
+    (1 - Frankl.RowPower.score u y) * Frankl.RowPower.score u y
+Frankl.RowPower.bits.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype ι] [Fintype Ω] [DecidableEq ι] (u : ι → ℝ)
+  (hu : Frankl.RowPower.innerSum u u = 1) (b : Ω → ℝ) (Y : Ω → ι → ℝ) (hy : ∀ (x : Ω) (i : ι), Y x i * Y x i = Y x i)
+  {k : ℕ} (hk : 2 ≤ k) (c a : ℝ) :
+  2 * c * ∑ x, b x * Frankl.RowPower.score u (Y x) ^ k - c ^ 2 +
+      (2 * a * ∑ x, b x * ((1 - Frankl.RowPower.score u (Y x)) * Frankl.RowPower.score u (Y x) ^ (k - 1)) -
+          (↑(Fintype.card ι) - 1) * a ^ 2) *
+        ↑(k.choose 2) ≤
+    ∑ z, b z.1 * b z.2 * (Frankl.RowPower.score u fun i => Y z.1 i * Y z.2 i) ^ k
+Frankl.RowPower.weights.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [Fintype ι] [Fintype Ω] [DecidableEq ι] (w : ι → ℝ)
+  (hw : ∀ (i : ι), 0 ≤ w i) (hw' : ∑ i, w i = 1) (b : Ω → ℝ) (Y : Ω → ι → ℝ)
+  (hy : ∀ (x : Ω) (i : ι), Y x i * Y x i = Y x i) {k : ℕ} (hk : 2 ≤ k) (c a : ℝ) :
+  2 * c * ∑ x, b x * (∑ i, w i * Y x i) ^ k - c ^ 2 +
+      (2 * a * ∑ x, b x * ((1 - ∑ i, w i * Y x i) * (∑ i, w i * Y x i) ^ (k - 1)) - (↑(Fintype.card ι) - 1) * a ^ 2) *
+        ↑(k.choose 2) ≤
+    ∑ z, b z.1 * b z.2 * (∑ i, w i * (Y z.1 i * Y z.2 i)) ^ k
+Frankl.RowPower.weaken_cost {n N : ℕ} (hn : n ≤ N) (a t : ℝ) : t - (↑N - 1) * a ^ 2 ≤ t - (↑n - 1) * a ^ 2
+Frankl.RowPower.charge_increment {n a b : ℕ} (ha : a ≤ n) (hb : n ≤ b) {d f : ℝ} (hf : 0 ≤ f) :
+  (↑b - ↑a) * min 0 (d - f) ≤ (↑n - ↑a) * d - (max (↑n - 15) 0 - max (↑a - 15) 0) * f
+Frankl.SmallColumns.small_caps (n : Fin 14) :
+  (↑n < 7 → 2 ^ ↑n ≤ 1 + 12 * ↑n) ∧
+    (7 ≤ ↑n → Frankl.SmallColumns.cap ↑n ≤ 70000 * (1 + 12 * ↑n) ∨ 12 ≤ ↑n ∧ Frankl.SmallColumns.cap ↑n < 70000 * 467)
+Frankl.SmallColumns.four_tables {m n : ℕ} (hg : n ≤ 13) (ho : m % 2 = 1) (hc : m ≤ 2 ^ n)
+  (hd : 7 ≤ n → 70000 * m ≤ Frankl.SmallColumns.cap n) (hl : m ≤ 4096 → 1 + 12 * n < m) : 12 ≤ n ∧ 147 ≤ m ∧ m ≤ 465
+Frankl.SmallColumns.dyadic_caps (n : Fin 14) :
+  127947 * 2 ^ ↑n ≤ 3200000 * (1 + 12 * ↑n) ∨ 12 ≤ ↑n ∧ 127947 * 2 ^ ↑n ≤ 3200000 * 328
+Frankl.SmallColumns.two_downsets {m n : ℕ} (hg : n ≤ 13) (ho : m % 2 = 1) (hd : 3200000 * m < 127947 * 2 ^ n)
+  (hl : m ≤ 4096 → 1 + 12 * n < m) : 12 ≤ n ∧ 147 ≤ m ∧ m ≤ 327
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
@@ -3140,6 +3234,7 @@ replaying Frankl.Moments
 replaying Frankl.Tent
 replaying Frankl.CommonLoss
 replaying Frankl.SevenRolle
+replaying Frankl.RowPower
 replaying Frankl.Window
 replaying Frankl.SignalHistory
 replaying Frankl.BlockLift
@@ -3183,6 +3278,7 @@ replaying Frankl.SignalSplit
 replaying Frankl.TriangleFrame
 replaying Frankl.Arrows
 replaying Frankl.Multiple
+replaying Frankl.SmallColumns
 replaying Frankl.Profile
 replaying Frankl.Reserve
 replaying Frankl.PairCurve

@@ -1,0 +1,19 @@
+    P  ranges= 12 leaves=  321  upper=33499430/1000000000
+    Q  ranges=  8 leaves=  185  upper=9998966/1000000000
+    U  ranges=  9 leaves=  121  upper=23694524/1000000000
+    B  ranges=  9 leaves=   65  upper=88924596/1000000000
+Density leaves 692
+1 upper 2 odd upper 1 remaining 0
+2 upper 4 odd upper 3 remaining 0
+3 upper 8 odd upper 7 remaining 0
+4 upper 16 odd upper 15 remaining 0
+5 upper 32 odd upper 31 remaining 0
+6 upper 64 odd upper 63 remaining 0
+7 upper 21457/4375 odd upper 3 remaining 0
+8 upper 6577/625 odd upper 9 remaining 0
+9 upper 102703/4375 odd upper 23 remaining 0
+10 upper 31933/625 odd upper 51 remaining 0
+11 upper 476437/4375 odd upper 107 remaining 0
+12 upper 993499/4375 odd upper 227 remaining 41
+13 upper 2042623/4375 odd upper 465 remaining 154
+Candidate pairs 195
