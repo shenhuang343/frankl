@@ -127,3 +127,33 @@ The first two check all the two- and three-column regions. A list of zero-based 
 The last two commands use 9,984 diagnostic samples per run. They build the output directly from all 64 joins of three-bit patterns, check the given marginals and compare the affine lower estimate to a floating-point evaluation. Each also checks rejection of a small invalid pair price, a bad conditional range, a bad Gram cutoff, an invalid upper mean and an insufficient node budget. Diagnostics do not certify an interval by sampling.
 
 The proof of the small-support comparison here uses deletion at diameter endpoints. In Lean see [TriangleSupport](../formal/Frankl/TriangleSupport.lean) and [TriangleDiameter](../formal/Frankl/TriangleDiameter.lean). The weighted comparison starts at [TriangleBits](../formal/Frankl/TriangleBits.lean) and includes a Gram representation, conditional Cauchy bound, both signs of the split, ordering with ties, averaging and extension of the mean interval. These proofs take the pointwise inequalities as hypotheses. Neither the interval calculations nor the complete row bound are formalized. We retain the two starting theorems from Long v10 as external inputs.
+
+## Extension to 641
+
+For the [second stage](advance.md), keep the first stage's inputs and run
+
+~~~sh
+node rows/advance.cjs --exact
+~~~
+
+Compare with [advanced.txt](advanced.txt). This tests the original cover, basic arithmetic, additional negative controls, all six revised comparisons, 1,801 boxes and the scalar subdivision. A revised comparison is used only where both endpoints of the mean range qualify. The comparison checker uses BigInt for scaled products with `--exact`. Without the flag it uses the default mode described above. Both versions check the same six inequalities on 783,043 nodes in total. The box and scalar calculations always use the integer code in [check.cjs](check.cjs).
+
+Short tests and ranges can be run separately.
+
+~~~sh
+node rows/advance.cjs --test
+node rows/advance.cjs --comparisons --exact
+node rows/advance.cjs 680 750
+~~~
+
+The first command exercises 15 final boxes. The controls include an increasing pair of thresholds, a wrong row number, a comparison failing the mean-range test and an excessive target. The second command runs only the six additional comparison tests. Range indices have the same interpretation as for the first stage. None of these three commands performs a full check.
+
+For each original index, the new checker uses a single region, except index 368 which gives five. The finer mesh doubles the number of intervals for both the column weight and the base score, from 100 to 200. It was needed on 18 indices. Direct exclusions account for 579 boxes. Each of the other 1,222 was tested with 0 through 7 low-entropy bits. This gives 9,776 tests, in addition to the scalar verification on 233,302 subintervals. The smallest certified excess is $10^{-4}$ after multiplication by 639. The search deliberately stops at this cap when possible.
+
+During development a second evaluation split each frequent product with denominator $10^{11}$ into integer parts at $10^5$ and $10^6$, using BigInt elsewhere. Write $a=10^5h+u,\ b=10^6i+v$ with nonnegative remainders. For $hv=10^6p+c,\ iu=10^5q+d$ with nonnegative remainders the floor of $ab/10^{11}$ is
+$$
+ hi+p+q+\left\lfloor (10^5c+10^6d+uv)/10^{11}\right\rfloor .
+$$
+This second evaluation and the signed BigInt divisions agreed on the target, chosen mesh and smallest certified excess for every box. They share the mathematical derivation and most of the program. The interval comparison does not rule out a common mistake.
+
+The high-entropy history calculation and the discount for parallel edges are justified in the [written proof](advance-zh.md). This step uses no boundary or unpaired-omission estimates from Section 6 of the first stage. The complete 641-member result remains conditional on the stated starting inputs and has not undergone independent human peer review.

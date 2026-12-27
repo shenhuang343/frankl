@@ -1,5 +1,7 @@
 # A conditional 619-member lower bound
 
+[Next stage extending the bound to 641](advance.md) · [中文增量证明](advance-zh.md) · [Certificate output](advanced.txt)
+
 **AI research draft without independent human peer review.** [Full proof in Chinese](proof-zh.md) · [Verification details](verification.md) · [Checker](check.cjs) · [Run output](checked.txt)
 
 **Statement.** Assume the external results specified below. Let $\mathcal F$ be a finite union-closed family of distinct finite sets with nonempty union. If every element occurs in strictly fewer than half the members, then $|\mathcal F|\ge619$. Also the third-largest degree among its distinct nonzero incidence columns is at least 309.

@@ -1,0 +1,13 @@
+Coverage, arithmetic and negative controls passed
+Revised comparison 13 passed on 47185 nodes
+Revised comparison 14 passed on 44587 nodes
+Revised comparison 12 passed on 40734 nodes
+Revised comparison 88 passed on 250263 nodes
+Revised comparison 89 passed on 224639 nodes
+Revised comparison 163 passed on 175635 nodes
+All revised comparisons passed on 783043 nodes
+Boxes 1801, direct 579, suffix 1222, low-count cases 9776
+Finer mesh on 687 688 691 692 726 727 730 731 736 746 747 922 925 926 933 934 941 942
+Least certified excess in units scaled by 639  10000000 / 100000000000
+Scalar subintervals  233302
+Verified incremental certificate for odd sizes 619 through 639
