@@ -1,0 +1,6 @@
+certified prefix 0.23422948006640440
+certified prefix 0.38288525996679779
+certified prefix 1.6204441980209347
+certified prefix 0.42024650111937058
+positive coefficients, minimum, maximum 374 184 49015103524963320
+negative control rejected the zero coefficient

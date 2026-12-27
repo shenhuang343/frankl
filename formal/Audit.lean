@@ -780,3 +780,264 @@ import Frankl
 #check Frankl.CouplingVariation.rational_bound
 #check Frankl.CouplingVariation.pinsker
 #check Frankl.CouplingVariation.center
+
+#print axioms Frankl.SignalGram.weight_sum
+#print axioms Frankl.SignalGram.series
+#print axioms Frankl.SignalGram.defect_j
+#print axioms Frankl.SignalGram.gram
+#print axioms Frankl.SignalGram.quadratic
+#print axioms Frankl.SignalGram.diagonal
+#print axioms Frankl.SignalGram.comparison
+#print axioms Frankl.SignalSign.polynomial_identity
+#print axioms Frankl.SignalSign.scaled_pos
+#print axioms Frankl.SignalFifth.g_interior
+#print axioms Frankl.SignalFifth.core_scale
+#print axioms Frankl.SignalFifth.clear_outer
+#print axioms Frankl.SignalFifth.pullback
+#print axioms Frankl.SignalFifth.inner_neg
+#print axioms Frankl.SignalFifth.fifth_neg
+#print axioms Frankl.SignalRolle.hermite
+#print axioms Frankl.SignalChain.diagonal_formula
+#print axioms Frankl.SignalChain.first_step
+#print axioms Frankl.SignalChain.next_steps
+#print axioms Frankl.SignalChain.g_steps
+#print axioms Frankl.SignalChain.entropy_steps
+#print axioms Frankl.SignalChain.chain
+#print axioms Frankl.SignalChain.first_cont
+#print axioms Frankl.SignalDiagonal.cont
+#print axioms Frankl.SignalDiagonal.cont_slope
+#print axioms Frankl.SignalDiagonal.origin
+#print axioms Frankl.SignalDiagonal.strict
+#print axioms Frankl.SignalDiagonal.estimate
+#print axioms Frankl.SignalDiagonal.peak
+#print axioms Frankl.SignalRoot.bracket
+#print axioms Frankl.SignalRoot.interior
+#print axioms Frankl.SignalRoot.stationary
+#print axioms Frankl.SignalRoot.parameter_k
+#print axioms Frankl.SignalRoot.parameter_d
+#print axioms Frankl.SignalRoot.exist
+#print axioms Frankl.SignalRoot.Parameters.min_d
+#print axioms Frankl.SignalRoot.Parameters.majorant
+#print axioms Frankl.SignalRoot.Parameters.unique
+#print axioms Frankl.SignalRoot.Parameters.digits
+#print axioms Frankl.SignalLog.derivatives
+#print axioms Frankl.SignalLog.cubic
+#print axioms Frankl.SignalLog.numerator
+#print axioms Frankl.SignalLog.log_negative
+#print axioms Frankl.SignalLog.strengthened
+#print axioms Frankl.SignalLog.mixed
+#print axioms Frankl.SignalKernel.swap
+#print axioms Frankl.SignalKernel.on_diagonal
+#print axioms Frankl.SignalKernel.derivative
+#print axioms Frankl.SignalKernel.cross_derivative
+#print axioms Frankl.SignalKernel.range
+#print axioms Frankl.SignalKernel.range_open
+#print axioms Frankl.SignalKernel.factor_lower
+#print axioms Frankl.SignalKernel.positive
+#print axioms Frankl.SignalKernel.ratio
+#print axioms Frankl.SignalKernel.decreasing
+#print axioms Frankl.SignalKernel.log_ineq
+#print axioms Frankl.SignalKernel.product_strict
+#print axioms Frankl.SignalKernel.nonneg
+#print axioms Frankl.SignalKernel.product
+#print axioms Frankl.SignalSharp.independent
+#print axioms Frankl.SignalSharp.shared
+#print axioms Frankl.SignalSharp.two_sided
+#print axioms Frankl.SignalSharp.marked
+#print axioms Frankl.SignalSharp.valid_coin
+#print axioms Frankl.SignalSharp.sign_mean
+#print axioms Frankl.SignalSharp.optimal
+#print axioms Frankl.SignalMean.mono
+#print axioms Frankl.SignalMean.nonneg
+#print axioms Frankl.SignalMean.add
+#print axioms Frankl.SignalMean.sub
+#print axioms Frankl.SignalMean.mul
+#print axioms Frankl.SignalMean.right
+#print axioms Frankl.SignalMean.const
+#print axioms Frankl.SignalMean.pair_mul
+#print axioms Frankl.SignalMean.pair_add
+#print axioms Frankl.SignalMean.pair_const
+#print axioms Frankl.SignalMean.pair_mono
+#print axioms Frankl.SignalMean.pair_nonneg
+#print axioms Frankl.SignalMean.marg
+#print axioms Frankl.SignalMean.square
+#print axioms Frankl.SignalMean.independent_mean
+#print axioms Frankl.SignalMean.shared_mean
+#print axioms Frankl.SignalMean.mixture
+#print axioms Frankl.SignalMean.threshold
+#print axioms Frankl.SignalSplit.formula
+#print axioms Frankl.SignalSplit.law
+#print axioms Frankl.SignalSplit.witness
+#print axioms Frankl.SignalSplit.entropy_injective
+#print axioms Frankl.SignalSplit.split_mass
+#print axioms Frankl.SignalSplit.interval
+#print axioms Frankl.SignalSplit.refine_eq
+#print axioms Frankl.SignalSplit.flagged
+#print axioms Frankl.SignalSplit.child_mean
+#print axioms Frankl.SignalSplit.keep
+#print axioms Frankl.SignalSplit.child_law
+#print axioms Frankl.SignalSplit.mean
+#print axioms Frankl.SignalSplit.log_expand
+#print axioms Frankl.SignalSplit.chain
+#print axioms Frankl.SignalCap.size_nonneg
+#print axioms Frankl.SignalCap.children
+#print axioms Frankl.SignalCap.split_log
+#print axioms Frankl.SignalCap.pair_child
+#print axioms Frankl.SignalCap.pair_average
+#print axioms Frankl.SignalCap.pair_restrict
+#print axioms Frankl.SignalCap.step
+#print axioms Frankl.SignalCap.supporting
+#print axioms Frankl.SignalCap.drop
+#print axioms Frankl.SignalCap.independent_drop
+#print axioms Frankl.SignalHistory.extend_mean
+#print axioms Frankl.SignalHistory.update_mean
+#print axioms Frankl.SignalHistory.Data.support
+#print axioms Frankl.SignalHistory.Data.refine
+#print axioms Frankl.SignalHistory.labels
+#print axioms Frankl.SignalHistory.domain
+#print axioms Frankl.SignalHistory.shared_drop
+#print axioms Frankl.SignalTree.induction_bound
+#print axioms Frankl.SignalTree.bound
+#print axioms Frankl.SignalFamily.sure
+#print axioms Frankl.SignalFamily.mass
+#print axioms Frankl.SignalFamily.omission
+#print axioms Frankl.SignalFamily.read_row
+#print axioms Frankl.SignalFamily.family
+#print axioms Frankl.SignalFamily.uniform_law
+#print axioms Frankl.SignalFamily.uniform_H
+#print axioms Frankl.SignalFamily.uniform_degree
+#print axioms Frankl.SignalFamily.uniform_bias
+#print axioms Frankl.SignalFamily.unlabelled
+#print axioms Frankl.SignalFamily.half
+#print axioms Frankl.SignalFamily.frequency
+#print axioms Frankl.SignalFamily.label_frequency
+#check Frankl.SignalGram.weight_sum
+#check Frankl.SignalGram.series
+#check Frankl.SignalGram.defect_j
+#check Frankl.SignalGram.gram
+#check Frankl.SignalGram.quadratic
+#check Frankl.SignalGram.diagonal
+#check Frankl.SignalGram.comparison
+#check Frankl.SignalSign.polynomial_identity
+#check Frankl.SignalSign.scaled_pos
+#check Frankl.SignalFifth.g_interior
+#check Frankl.SignalFifth.core_scale
+#check Frankl.SignalFifth.clear_outer
+#check Frankl.SignalFifth.pullback
+#check Frankl.SignalFifth.inner_neg
+#check Frankl.SignalFifth.fifth_neg
+#check Frankl.SignalRolle.hermite
+#check Frankl.SignalChain.diagonal_formula
+#check Frankl.SignalChain.first_step
+#check Frankl.SignalChain.next_steps
+#check Frankl.SignalChain.g_steps
+#check Frankl.SignalChain.entropy_steps
+#check Frankl.SignalChain.chain
+#check Frankl.SignalChain.first_cont
+#check Frankl.SignalDiagonal.cont
+#check Frankl.SignalDiagonal.cont_slope
+#check Frankl.SignalDiagonal.origin
+#check Frankl.SignalDiagonal.strict
+#check Frankl.SignalDiagonal.estimate
+#check Frankl.SignalDiagonal.peak
+#check Frankl.SignalRoot.bracket
+#check Frankl.SignalRoot.interior
+#check Frankl.SignalRoot.stationary
+#check Frankl.SignalRoot.parameter_k
+#check Frankl.SignalRoot.parameter_d
+#check Frankl.SignalRoot.exist
+#check Frankl.SignalRoot.Parameters.min_d
+#check Frankl.SignalRoot.Parameters.majorant
+#check Frankl.SignalRoot.Parameters.unique
+#check Frankl.SignalRoot.Parameters.digits
+#check Frankl.SignalLog.derivatives
+#check Frankl.SignalLog.cubic
+#check Frankl.SignalLog.numerator
+#check Frankl.SignalLog.log_negative
+#check Frankl.SignalLog.strengthened
+#check Frankl.SignalLog.mixed
+#check Frankl.SignalKernel.swap
+#check Frankl.SignalKernel.on_diagonal
+#check Frankl.SignalKernel.derivative
+#check Frankl.SignalKernel.cross_derivative
+#check Frankl.SignalKernel.range
+#check Frankl.SignalKernel.range_open
+#check Frankl.SignalKernel.factor_lower
+#check Frankl.SignalKernel.positive
+#check Frankl.SignalKernel.ratio
+#check Frankl.SignalKernel.decreasing
+#check Frankl.SignalKernel.log_ineq
+#check Frankl.SignalKernel.product_strict
+#check Frankl.SignalKernel.nonneg
+#check Frankl.SignalKernel.product
+#check Frankl.SignalSharp.independent
+#check Frankl.SignalSharp.shared
+#check Frankl.SignalSharp.two_sided
+#check Frankl.SignalSharp.marked
+#check Frankl.SignalSharp.valid_coin
+#check Frankl.SignalSharp.sign_mean
+#check Frankl.SignalSharp.optimal
+#check Frankl.SignalMean.mono
+#check Frankl.SignalMean.nonneg
+#check Frankl.SignalMean.add
+#check Frankl.SignalMean.sub
+#check Frankl.SignalMean.mul
+#check Frankl.SignalMean.right
+#check Frankl.SignalMean.const
+#check Frankl.SignalMean.pair_mul
+#check Frankl.SignalMean.pair_add
+#check Frankl.SignalMean.pair_const
+#check Frankl.SignalMean.pair_mono
+#check Frankl.SignalMean.pair_nonneg
+#check Frankl.SignalMean.marg
+#check Frankl.SignalMean.square
+#check Frankl.SignalMean.independent_mean
+#check Frankl.SignalMean.shared_mean
+#check Frankl.SignalMean.mixture
+#check Frankl.SignalMean.threshold
+#check Frankl.SignalSplit.formula
+#check Frankl.SignalSplit.law
+#check Frankl.SignalSplit.witness
+#check Frankl.SignalSplit.entropy_injective
+#check Frankl.SignalSplit.split_mass
+#check Frankl.SignalSplit.interval
+#check Frankl.SignalSplit.refine_eq
+#check Frankl.SignalSplit.flagged
+#check Frankl.SignalSplit.child_mean
+#check Frankl.SignalSplit.keep
+#check Frankl.SignalSplit.child_law
+#check Frankl.SignalSplit.mean
+#check Frankl.SignalSplit.log_expand
+#check Frankl.SignalSplit.chain
+#check Frankl.SignalCap.size_nonneg
+#check Frankl.SignalCap.children
+#check Frankl.SignalCap.split_log
+#check Frankl.SignalCap.pair_child
+#check Frankl.SignalCap.pair_average
+#check Frankl.SignalCap.pair_restrict
+#check Frankl.SignalCap.step
+#check Frankl.SignalCap.supporting
+#check Frankl.SignalCap.drop
+#check Frankl.SignalCap.independent_drop
+#check Frankl.SignalHistory.extend_mean
+#check Frankl.SignalHistory.update_mean
+#check Frankl.SignalHistory.Data.support
+#check Frankl.SignalHistory.Data.refine
+#check Frankl.SignalHistory.labels
+#check Frankl.SignalHistory.domain
+#check Frankl.SignalHistory.shared_drop
+#check Frankl.SignalTree.induction_bound
+#check Frankl.SignalTree.bound
+#check Frankl.SignalFamily.sure
+#check Frankl.SignalFamily.mass
+#check Frankl.SignalFamily.omission
+#check Frankl.SignalFamily.read_row
+#check Frankl.SignalFamily.family
+#check Frankl.SignalFamily.uniform_law
+#check Frankl.SignalFamily.uniform_H
+#check Frankl.SignalFamily.uniform_degree
+#check Frankl.SignalFamily.uniform_bias
+#check Frankl.SignalFamily.unlabelled
+#check Frankl.SignalFamily.half
+#check Frankl.SignalFamily.frequency
+#check Frankl.SignalFamily.label_frequency

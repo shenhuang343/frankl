@@ -29,3 +29,4 @@ public import Frankl.Discount
 public import Frankl.BlockKernel
 public import Frankl.BlockLift
 public import Frankl.CouplingRate
+public import Frankl.SignalFamily

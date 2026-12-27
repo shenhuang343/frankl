@@ -71,12 +71,28 @@ The [recorded output](check.txt) gives the theorem types, axiom reports and kern
 | [CouplingVariation](Frankl/CouplingVariation.lean) | A rational divergence inequality, finite Pinsker, and centering under a conditional mixture |
 | [CouplingGain](Frankl/CouplingGain.lean) | Entropy gain of a new output, including the unequal-history cost calculation with the stated inputs |
 | [CouplingRate](Frankl/CouplingRate.lean) | Same-label accounting and the [four-point product obstruction](../coupling/transfer.md) given the aggregate information budgets |
+| [SignalGram](Frankl/SignalGram.lean) | The logarithmic series and a Gram representation of the independent entropy defect |
+| [SignalSign](Frankl/SignalSign.lean) | A 310-coefficient polynomial identity and positivity in the required quadrant |
+| [SignalFifth](Frankl/SignalFifth.lean) | Pullback from the polynomial to the strict fifth-derivative sign |
+| [SignalRolle](Frankl/SignalRolle.lean) | Hermite comparison by repeated Rolle, with no derivative required at the right endpoint |
+| [SignalChain](Frankl/SignalChain.lean) | Five derivatives of both functions and continuity of the first derivative at zero |
+| [SignalDiagonal](Frankl/SignalDiagonal.lean) | Global diagonal comparison and strict inequality off the stationary point in the interior |
+| [SignalRoot](Frankl/SignalRoot.lean) | Existence and enclosures of the sharp parameters, including the stated decimal bounds |
+| [SignalLog](Frankl/SignalLog.lean) | Two inequalities for log binary entropy and the sign needed for the mixed derivative |
+| [SignalKernel](Frankl/SignalKernel.lean) | Product lower bound for the sign kernel on the entire closed square |
+| [SignalSharp](Frankl/SignalSharp.lean) | Both pointwise estimates, legal probabilities, averaging the signs and the endpoint obstruction |
+| [SignalMean](Frankl/SignalMean.lean) | Independent and conditional product measures, marked omissions and the variance term |
+| [SignalSplit](Frankl/SignalSplit.lean) | Finite partition refinement, single-row marginals and the entropy chain rule |
+| [SignalCap](Frankl/SignalCap.lean) | Union support witnesses and expected log cardinality after a split |
+| [SignalHistory](Frankl/SignalHistory.lean) | Updating the common signs, preserving marginals and charging the dependent union |
+| [SignalTree](Frankl/SignalTree.lean) | Joint induction over all remaining coordinates for arbitrary finite input and output laws |
+| [SignalFamily](Frankl/SignalFamily.lean) | The [frequency theorem](../signals/README.md) from actual finite union-closed families, including a conditional bound for labelled rows and a numerical unconditional consequence |
 
-The translation from a grouped sum to the variation of a function, the greedy order, the closing induction and the certificate computations are outside this formalization. The entropy arguments about conditioning on prefixes, the analytic lower estimates of Dumitru and Shao–Zhou, and the conversion of all numerical witnesses into theorems remain outside the formalization. The hidden-label resampling argument, the limiting order law, covariance arguments, analytic variance lemma and scalar enclosure code are also outside Lean. The block arguments also use written proofs for entropy, spectral decomposition and limits. The four-point enumerations, history-dependent coupling constructions, product consistency and derivation of the aggregate budgets are outside Lean. There is no end-to-end Lean theorem about Frankl’s conjecture here.
+The translation from a grouped sum to the variation of a function, the greedy order, the closing induction and the certificate computations are outside this formalization. In the earlier resampling results, the entropy arguments about conditioning on prefixes, the analytic lower estimates of Dumitru and Shao–Zhou, and the conversion of the numerical witnesses into theorems remain outside the formalization. The hidden-label resampling argument, the limiting order law, covariance arguments, analytic variance lemma and scalar enclosure code are also outside Lean. The block arguments also use written proofs for entropy, spectral decomposition and limits. The four-point enumerations, history-dependent coupling constructions, product consistency and derivation of the aggregate budgets are outside Lean. The separate [signal proof](../signals/verification.md) includes the analytic estimates and the full finite induction from closure. It does not prove Frankl’s conjecture.
 
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 401 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. All 401 axiom reports list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `42143aa8acaecf5a2bf5cb2b5d464642dc3c4573b290030ef462a340a9045bde`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 531 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. All 531 axiom reports list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `f9bf4098897d0322282d81171f4746612198ac0973191e7e34f15f9acc2d9c7d`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 

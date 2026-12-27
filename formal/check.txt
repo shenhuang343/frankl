@@ -1551,7 +1551,570 @@ Frankl.CouplingVariation.center.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintyp
   (p g : I → ℝ) (hw : ∀ (i : I) (j : J), 0 ≤ w i j) (mass : ∀ (i : I), ∑ j, w i j = p i)
   (choice : ∀ (i : I), g i = 0 ∨ p i * g i = ∑ j, w i j * f i j) :
   ∑ i, p i * (g i - 3) ^ 2 ≤ ∑ i, ∑ j, w i j * (9 + max (f i j * (f i j - 6)) 0)
+'Frankl.SignalGram.weight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalGram.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalGram.defect_j' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalGram.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalGram.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalGram.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalGram.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalSign.polynomial_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalSign.scaled_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalFifth.g_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalFifth.core_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalFifth.clear_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalFifth.pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalFifth.inner_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalFifth.fifth_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalRolle.hermite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalChain.diagonal_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalChain.first_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalChain.next_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalChain.g_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalChain.entropy_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalChain.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalChain.first_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalDiagonal.cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalDiagonal.cont_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalDiagonal.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalDiagonal.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalDiagonal.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalDiagonal.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalRoot.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalRoot.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalRoot.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalRoot.parameter_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalRoot.parameter_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalRoot.exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalRoot.Parameters.min_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalRoot.Parameters.majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalRoot.Parameters.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalRoot.Parameters.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalLog.derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalLog.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalLog.numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalLog.log_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalLog.strengthened' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalLog.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalKernel.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalKernel.on_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalKernel.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalKernel.cross_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalKernel.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalKernel.range_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalKernel.factor_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalKernel.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalKernel.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalKernel.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalKernel.log_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalKernel.product_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalKernel.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalKernel.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalSharp.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalSharp.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalSharp.two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalSharp.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalSharp.valid_coin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalSharp.sign_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalSharp.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalMean.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalMean.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalMean.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalMean.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalMean.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalMean.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalMean.const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalMean.pair_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalMean.pair_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalMean.pair_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalMean.pair_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalMean.pair_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalMean.marg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalMean.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalMean.independent_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalMean.shared_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalMean.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalMean.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalSplit.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalSplit.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalSplit.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalSplit.entropy_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalSplit.split_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalSplit.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalSplit.refine_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalSplit.flagged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalSplit.child_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalSplit.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalSplit.child_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalSplit.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalSplit.log_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalSplit.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalCap.size_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalCap.children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalCap.split_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalCap.pair_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalCap.pair_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalCap.pair_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalCap.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalCap.supporting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalCap.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalCap.independent_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalHistory.extend_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalHistory.update_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalHistory.Data.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalHistory.Data.refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalHistory.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalHistory.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalHistory.shared_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalTree.induction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalTree.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalFamily.sure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalFamily.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalFamily.omission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalFamily.read_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalFamily.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalFamily.uniform_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalFamily.uniform_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalFamily.uniform_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalFamily.uniform_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalFamily.unlabelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalFamily.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalFamily.frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignalFamily.label_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.SignalGram.weight_sum : HasSum Frankl.SignalGram.weight 1
+Frankl.SignalGram.series {x : ℝ} (hx : x ∈ Set.Icc 0 1) :
+  HasSum (fun n => Frankl.SignalGram.weight n * x ^ (n + 2)) (Frankl.SignalGram.J x)
+Frankl.SignalGram.defect_j (x y : ℝ) :
+  Frankl.SignalGram.deficit x y =
+    x * y - x * Frankl.SignalGram.J y - y * Frankl.SignalGram.J x + Frankl.SignalGram.J (x * y)
+Frankl.SignalGram.gram {x y : ℝ} (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) :
+  HasSum (fun n => Frankl.SignalGram.weight n * ((x - x ^ (n + 2)) * (y - y ^ (n + 2)))) (Frankl.SignalGram.deficit x y)
+Frankl.SignalGram.quadratic {x y : ℝ} (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) (u v : ℝ) :
+  0 ≤
+    u ^ 2 * Frankl.SignalGram.deficit x x - 2 * u * v * Frankl.SignalGram.deficit x y +
+      v ^ 2 * Frankl.SignalGram.deficit y y
+Frankl.SignalGram.diagonal {x : ℝ} (hx : x ∈ Set.Icc 0 1) : 0 ≤ Frankl.SignalGram.deficit x x
+Frankl.SignalGram.comparison {x y : ℝ} (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) :
+  Frankl.SignalGram.deficit x y ≤ √(Frankl.SignalGram.deficit x x) * √(Frankl.SignalGram.deficit y y)
+Frankl.SignalSign.polynomial_identity (a b : ℝ) : Frankl.SignalSign.scaled a b = Frankl.SignalSign.expansion a b
+Frankl.SignalSign.scaled_pos {a b : ℝ} (ha : 0 < a) (hb : 0 ≤ b) : 0 < Frankl.SignalSign.scaled a b
+Frankl.SignalFifth.g_interior {k x : ℝ} (hk : k ∈ Set.Ico 0 (1 / 2)) (hx : x ∈ Set.Ioo 0 1) :
+  Frankl.SignalFifth.g k x ∈ Set.Ioo 0 1
+Frankl.SignalFifth.core_scale (g y p q r s w v : ℝ) :
+  Frankl.SignalSign.core (w ^ 4 * v * g) (w ^ 4 * v * y) (w ^ 3 * v * p) (w ^ 2 * v * q) (w * v * r) (v * s) =
+    w ^ 31 * v ^ 9 * Frankl.SignalSign.core g y p q r s
+Frankl.SignalFifth.clear_outer {g y : ℝ} (hg : 0 < g) (hy : 0 < y) (p q r s : ℝ) :
+  (g * y) ^ 4 * Frankl.SignalFifth.outer g y p q r s = -Frankl.SignalSign.core g y p q r s
+Frankl.SignalFifth.pullback {a b w v x k : ℝ} (hw : w = 1 + a) (hv : v = 1 + 2 * b) (ha : w * x = a) (hb : v * k = b) :
+  Frankl.SignalSign.scaled a b =
+    w ^ 35 * v ^ 9 *
+      (23 *
+            Frankl.SignalSign.core (Frankl.SignalFifth.g k x) (1 - Frankl.SignalFifth.g k x) (Frankl.SignalFifth.p k x)
+              (Frankl.SignalFifth.q k x) (Frankl.SignalFifth.r k x) (Frankl.SignalFifth.s k) *
+          (1 + x) ^ 4 -
+        100 * (12 + 4 * (1 + x) + 4 * (1 + x) ^ 4 * w ^ 3) *
+          (Frankl.SignalFifth.g k x * (1 - Frankl.SignalFifth.g k x)) ^ 4)
+Frankl.SignalFifth.inner_neg {x : ℝ} (hx : x ∈ Set.Ioo 0 1) : Frankl.SignalFifth.inner x < 0
+Frankl.SignalFifth.fifth_neg {x k d : ℝ} (hx : x ∈ Set.Ioo 0 1) (hk : k ∈ Set.Ico 0 (1 / 2)) (hd : 23 / 100 ≤ d) :
+  Frankl.SignalFifth.fifth k d x < 0
+Frankl.SignalRolle.hermite {f f₁ f₂ f₃ f₄ f₅ : ℝ → ℝ} {x t : ℝ} (h : Frankl.SignalRolle.Step f f₁)
+  (h₁ : Frankl.SignalRolle.Step f₁ f₂) (h₂ : Frankl.SignalRolle.Step f₂ f₃) (h₃ : Frankl.SignalRolle.Step f₃ f₄)
+  (h₄ : Frankl.SignalRolle.Step f₄ f₅) (c : ContinuousOn f (Set.Icc 0 1)) (c₁ : ContinuousOn f₁ (Set.Ico 0 1))
+  (l : f 0 = 0) (r : f 1 = 0) (left : f₁ 0 = 0) (ht : t ∈ Set.Ioo 0 1) (m : f t = 0) (mid : f₁ t = 0)
+  (neg : ∀ z ∈ Set.Ioo 0 1, f₅ z < 0) (hx : x ∈ Set.Ioo 0 1) (hxt : x ≠ t) : 0 < f x
+Frankl.SignalChain.diagonal_formula {x : ℝ} (hx : x ∈ Set.Ioo 0 1) :
+  Frankl.SignalChain.diagonal x = (1 - x) * ((1 + x) * Real.log (1 + x) + (1 - x) * Real.log (1 - x))
+Frankl.SignalChain.first_step : Frankl.SignalRolle.Step Frankl.SignalChain.diagonal Frankl.SignalChain.d₁
+Frankl.SignalChain.next_steps :
+  Frankl.SignalRolle.Step Frankl.SignalChain.d₁ Frankl.SignalChain.d₂ ∧
+    Frankl.SignalRolle.Step Frankl.SignalChain.d₂ Frankl.SignalChain.d₃ ∧
+      Frankl.SignalRolle.Step Frankl.SignalChain.d₃ Frankl.SignalChain.d₄ ∧
+        Frankl.SignalRolle.Step Frankl.SignalChain.d₄ Frankl.SignalFifth.inner
+Frankl.SignalChain.g_steps (k : ℝ) :
+  Frankl.SignalRolle.Step (Frankl.SignalFifth.g k) (Frankl.SignalFifth.p k) ∧
+    Frankl.SignalRolle.Step (Frankl.SignalFifth.p k) (Frankl.SignalFifth.q k) ∧
+      Frankl.SignalRolle.Step (Frankl.SignalFifth.q k) (Frankl.SignalFifth.r k) ∧
+        Frankl.SignalRolle.Step (Frankl.SignalFifth.r k) fun x => Frankl.SignalFifth.s k
+Frankl.SignalChain.entropy_steps :
+  Frankl.SignalRolle.Step Real.binEntropy Frankl.SignalChain.b₁ ∧
+    Frankl.SignalRolle.Step Frankl.SignalChain.b₁ Frankl.SignalChain.b₂ ∧
+      Frankl.SignalRolle.Step Frankl.SignalChain.b₂ Frankl.SignalChain.b₃ ∧
+        Frankl.SignalRolle.Step Frankl.SignalChain.b₃ Frankl.SignalChain.b₄ ∧
+          Frankl.SignalRolle.Step Frankl.SignalChain.b₄ Frankl.SignalChain.b₅
+Frankl.SignalChain.chain {k : ℝ} (hk : k ∈ Set.Ico 0 (1 / 2)) :
+  Frankl.SignalRolle.Step (Frankl.SignalChain.H k) (Frankl.SignalChain.h₁ k) ∧
+    Frankl.SignalRolle.Step (Frankl.SignalChain.h₁ k) (Frankl.SignalChain.h₂ k) ∧
+      Frankl.SignalRolle.Step (Frankl.SignalChain.h₂ k) (Frankl.SignalChain.h₃ k) ∧
+        Frankl.SignalRolle.Step (Frankl.SignalChain.h₃ k) (Frankl.SignalChain.h₄ k) ∧
+          Frankl.SignalRolle.Step (Frankl.SignalChain.h₄ k) fun x =>
+            Frankl.SignalFifth.outer (Frankl.SignalFifth.g k x) (1 - Frankl.SignalFifth.g k x)
+              (Frankl.SignalFifth.p k x) (Frankl.SignalFifth.q k x) (Frankl.SignalFifth.r k x) (Frankl.SignalFifth.s k)
+Frankl.SignalChain.first_cont {k : ℝ} (hk : k ∈ Set.Ico 0 (1 / 2)) :
+  ContinuousOn (Frankl.SignalChain.h₁ k) (Set.Ico 0 1)
+Frankl.SignalDiagonal.cont (k d : ℝ) : Continuous (Frankl.SignalDiagonal.gap k d)
+Frankl.SignalDiagonal.cont_slope {k : ℝ} (hk : k ∈ Set.Ico 0 (1 / 2)) (d : ℝ) :
+  ContinuousOn (Frankl.SignalDiagonal.slope k d) (Set.Ico 0 1)
+Frankl.SignalDiagonal.origin (k d : ℝ) :
+  Frankl.SignalDiagonal.gap k d 0 = 0 ∧ Frankl.SignalDiagonal.gap k d 1 = 0 ∧ Frankl.SignalDiagonal.slope k d 0 = 0
+Frankl.SignalDiagonal.strict {t k d x : ℝ} (ht : t ∈ Set.Ioo 0 1) (hk : k ∈ Set.Ico 0 (1 / 2)) (hd : 23 / 100 ≤ d)
+  (hg : Frankl.SignalFifth.g k t = 1 / 2) (hm : Frankl.SignalGram.deficit t t = d * Real.log 2)
+  (hs : Frankl.SignalChain.d₁ t = 0) (hx : x ∈ Set.Ioo 0 1) (hxt : x ≠ t) :
+  Frankl.SignalGram.deficit x x < d * Real.binEntropy (Frankl.SignalFifth.g k x)
+Frankl.SignalDiagonal.estimate {t k d x : ℝ} (ht : t ∈ Set.Ioo 0 1) (hk : k ∈ Set.Ico 0 (1 / 2)) (hd : 23 / 100 ≤ d)
+  (hg : Frankl.SignalFifth.g k t = 1 / 2) (hm : Frankl.SignalGram.deficit t t = d * Real.log 2)
+  (hs : Frankl.SignalChain.d₁ t = 0) (hx : x ∈ Set.Icc 0 1) :
+  Frankl.SignalGram.deficit x x ≤ d * Real.binEntropy (Frankl.SignalFifth.g k x)
+Frankl.SignalDiagonal.peak {t k d x : ℝ} (ht : t ∈ Set.Ioo 0 1) (hk : k ∈ Set.Ico 0 (1 / 2)) (hd : 23 / 100 ≤ d)
+  (hg : Frankl.SignalFifth.g k t = 1 / 2) (hm : Frankl.SignalGram.deficit t t = d * Real.log 2)
+  (hs : Frankl.SignalChain.d₁ t = 0) (hx : x ∈ Set.Icc 0 1) (hxt : x ≠ t) :
+  Frankl.SignalGram.deficit x x < Frankl.SignalGram.deficit t t
+Frankl.SignalRoot.bracket :
+  0 < Frankl.SignalChain.d₁ Frankl.SignalRoot.lo ∧
+    Frankl.SignalChain.d₁ Frankl.SignalRoot.hi < 0 ∧
+      0.525265508241942979599 ≤ Real.log (1 + Frankl.SignalRoot.lo) ∧
+        Real.log (1 + Frankl.SignalRoot.hi) ≤ 0.525265508241942980193
+Frankl.SignalRoot.interior {t : ℝ} (ht : t ∈ Set.Icc Frankl.SignalRoot.lo Frankl.SignalRoot.hi) : t ∈ Set.Ioo 0 1
+Frankl.SignalRoot.stationary : ∃ t ∈ Set.Icc Frankl.SignalRoot.lo Frankl.SignalRoot.hi, Frankl.SignalChain.d₁ t = 0
+Frankl.SignalRoot.parameter_k {t : ℝ} (ht : t ∈ Set.Icc Frankl.SignalRoot.lo Frankl.SignalRoot.hi) :
+  ∃ k ∈ Set.Ico 0 (1 / 2), Frankl.SignalFifth.g k t = 1 / 2
+Frankl.SignalRoot.parameter_d {t : ℝ} (ht : t ∈ Set.Icc Frankl.SignalRoot.lo Frankl.SignalRoot.hi)
+  (hs : Frankl.SignalChain.d₁ t = 0) :
+  ∃ d ∈ Set.Icc 0.234229480066404406 0.234229480066404408, Frankl.SignalGram.deficit t t = d * Real.log 2
+Frankl.SignalRoot.exist : ∃ t k d, Frankl.SignalRoot.Parameters t k d
+Frankl.SignalRoot.Parameters.min_d {t k d : ℝ} (p : Frankl.SignalRoot.Parameters t k d) : 23 / 100 ≤ d
+Frankl.SignalRoot.Parameters.majorant {t k d : ℝ} (p : Frankl.SignalRoot.Parameters t k d) {x : ℝ}
+  (hx : x ∈ Set.Icc 0 1) : Frankl.SignalGram.deficit x x ≤ d * Real.binEntropy (Frankl.SignalFifth.g k x)
+Frankl.SignalRoot.Parameters.unique {t k d : ℝ} (p : Frankl.SignalRoot.Parameters t k d) {x : ℝ} (hx : x ∈ Set.Icc 0 1)
+  (hxt : x ≠ t) : Frankl.SignalGram.deficit x x < Frankl.SignalGram.deficit t t
+Frankl.SignalRoot.Parameters.digits {t k d : ℝ} (p : Frankl.SignalRoot.Parameters t k d) :
+  (1 - d) / 2 ∈ Set.Ioo 0.38288525996679779 0.38288525996679780 ∧
+    2 / (1 + d) ∈ Set.Ioo 1.62044419802093477 1.62044419802093479 ∧
+      1 / (4 - 2 / (1 + d)) ∈ Set.Ioo 0.42024650111937058 0.42024650111937059
+Frankl.SignalLog.derivatives {x : ℝ} (hx : x ∈ Set.Ioo 0 1) :
+  HasDerivAt Frankl.SignalLog.L (Frankl.SignalLog.A x) x ∧ HasDerivAt Frankl.SignalLog.A (Frankl.SignalLog.B x) x
+Frankl.SignalLog.cubic {t : ℝ} (ht : 0 ≤ t) : t * (t + 1) < Real.exp t + 1
+Frankl.SignalLog.numerator {x : ℝ} (hx : x ∈ Set.Ioo 0 1) :
+  0 < Real.binEntropy x * (1 - Frankl.SignalChain.b₁ x) + x * (1 - x) * Frankl.SignalChain.b₁ x ^ 2
+Frankl.SignalLog.log_negative {x : ℝ} (hx : x ∈ Set.Ioo 0 1) : Frankl.SignalLog.B x < 0
+Frankl.SignalLog.strengthened {x : ℝ} (hx : x ∈ Set.Ioo 0 1) :
+  Frankl.SignalLog.B x + Frankl.SignalLog.A x / (x * (1 - x)) < 0
+Frankl.SignalLog.mixed {x p q r : ℝ} (hx : x ∈ Set.Ioo 0 1) (hp : 0 < p) (hq : 0 < q) (hr : 0 ≤ r)
+  (ratio : x * (1 - x) * r ≤ p * q) : Frankl.SignalLog.B x * p * q + Frankl.SignalLog.A x * r < 0
+Frankl.SignalKernel.swap (k x y : ℝ) : Frankl.SignalKernel.R k x y = Frankl.SignalKernel.R k y x
+Frankl.SignalKernel.on_diagonal (k x : ℝ) : Frankl.SignalKernel.R k x x = Frankl.SignalFifth.g k x
+Frankl.SignalKernel.derivative (k x y : ℝ) :
+  HasDerivAt (fun z => Frankl.SignalKernel.R k z y) (Frankl.SignalKernel.slope k x y) x
+Frankl.SignalKernel.cross_derivative (k x y : ℝ) :
+  HasDerivAt (fun z => Frankl.SignalKernel.slope k y z) (Frankl.SignalKernel.cross k x y) x
+Frankl.SignalKernel.range {x y k : ℝ} (hk : k ∈ Set.Icc 0 (1 / 2)) (hx : x ∈ Set.Ioo 0 1) (hy : y ∈ Set.Ioo 0 1) :
+  x * y ≤ Frankl.SignalKernel.R k x y ∧ Frankl.SignalKernel.R k x y < y
+Frankl.SignalKernel.range_open {x y k : ℝ} (hk : k ∈ Set.Icc 0 (1 / 2)) (hx : x ∈ Set.Ioo 0 1) (hy : y ∈ Set.Ioo 0 1) :
+  Frankl.SignalKernel.R k x y ∈ Set.Ioo 0 1
+Frankl.SignalKernel.factor_lower {x y k : ℝ} (hk : k ∈ Set.Icc 0 (1 / 2)) (hx : x ∈ Set.Ioo 0 1)
+  (hy : y ∈ Set.Ioo 0 1) : 0 < 1 - k * x * (1 - y) ∧ 1 - k * x * (1 - y) ≤ Frankl.SignalKernel.factor k x y
+Frankl.SignalKernel.positive {x y k : ℝ} (hk : k ∈ Set.Icc 0 (1 / 2)) (hx : x ∈ Set.Ioo 0 1) (hy : y ∈ Set.Ioo 0 1) :
+  0 < Frankl.SignalKernel.slope k x y
+Frankl.SignalKernel.ratio {x y k : ℝ} (hk : k ∈ Set.Icc 0 (1 / 2)) (hx : x ∈ Set.Ioo 0 1) (hy : y ∈ Set.Ioo 0 1) :
+  0 ≤ Frankl.SignalKernel.cross k x y ∧
+    Frankl.SignalKernel.R k x y * (1 - Frankl.SignalKernel.R k x y) * Frankl.SignalKernel.cross k x y ≤
+      Frankl.SignalKernel.slope k x y * Frankl.SignalKernel.slope k y x
+Frankl.SignalKernel.decreasing {y k : ℝ} (hk : k ∈ Set.Icc 0 (1 / 2)) (hy : y ∈ Set.Ioo 0 1) :
+  StrictAntiOn (Frankl.SignalKernel.derivative_y k y) (Set.Ioo 0 1)
+Frankl.SignalKernel.log_ineq {x y k : ℝ} (hk : k ∈ Set.Icc 0 (1 / 2)) (hx : x ∈ Set.Ioo 0 1) (hy : y ∈ Set.Ioo 0 1)
+  (lt : x < y) :
+  Frankl.SignalLog.L (Frankl.SignalFifth.g k x) + Frankl.SignalLog.L (Frankl.SignalFifth.g k y) <
+    2 * Frankl.SignalLog.L (Frankl.SignalKernel.R k x y)
+Frankl.SignalKernel.product_strict {x y k : ℝ} (hk : k ∈ Set.Icc 0 (1 / 2)) (hx : x ∈ Set.Ioo 0 1)
+  (hy : y ∈ Set.Ioo 0 1) (lt : x < y) :
+  Real.binEntropy (Frankl.SignalFifth.g k x) * Real.binEntropy (Frankl.SignalFifth.g k y) <
+    Real.binEntropy (Frankl.SignalKernel.R k x y) ^ 2
+Frankl.SignalKernel.nonneg {x y k : ℝ} (hk : k ∈ Set.Icc 0 (1 / 2)) (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) :
+  0 ≤ Real.binEntropy (Frankl.SignalKernel.R k x y)
+Frankl.SignalKernel.product {x y k : ℝ} (hk : k ∈ Set.Icc 0 (1 / 2)) (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) :
+  √(Real.binEntropy (Frankl.SignalFifth.g k x)) * √(Real.binEntropy (Frankl.SignalFifth.g k y)) ≤
+    Real.binEntropy (Frankl.SignalKernel.R k x y)
+Frankl.SignalSharp.independent {x y : ℝ} (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) :
+  x * Real.binEntropy y + y * Real.binEntropy x ≤
+    Real.binEntropy (x * y) + Frankl.SignalSharp.psi x * Frankl.SignalSharp.psi y
+Frankl.SignalSharp.shared {t k d x y : ℝ} (p : Frankl.SignalRoot.Parameters t k d) (hx : x ∈ Set.Icc 0 1)
+  (hy : y ∈ Set.Icc 0 1) :
+  Frankl.SignalSharp.psi x * Frankl.SignalSharp.psi y ≤ d * Real.binEntropy (Frankl.SignalKernel.R k x y)
+Frankl.SignalSharp.two_sided {t k d x y : ℝ} (p : Frankl.SignalRoot.Parameters t k d) (hx : x ∈ Set.Icc 0 1)
+  (hy : y ∈ Set.Icc 0 1) :
+  Frankl.SignalGram.deficit x y ≤ Frankl.SignalSharp.psi x * Frankl.SignalSharp.psi y ∧
+    Frankl.SignalSharp.psi x * Frankl.SignalSharp.psi y ≤ d * Real.binEntropy (Frankl.SignalKernel.R k x y)
+Frankl.SignalSharp.marked {t k d x y : ℝ} (p : Frankl.SignalRoot.Parameters t k d) (hx : x ∈ Set.Icc 0 1)
+  (hy : y ∈ Set.Icc 0 1) {a b : ℝ} (ha : a = 0 ∨ a = 1 ∧ x = 1) (hb : b = 0 ∨ b = 1 ∧ y = 1) :
+  Frankl.SignalSharp.psi x * Frankl.SignalSharp.psi y + d * (a * Real.binEntropy y + b * Real.binEntropy x) ≤
+    d * Real.binEntropy (Frankl.SignalKernel.R k x y)
+Frankl.SignalSharp.valid_coin {t k d x : ℝ} (p : Frankl.SignalRoot.Parameters t k d) (hx : x ∈ Set.Icc 0 1) :
+  x - √k * x * (1 - x) ∈ Set.Icc 0 1 ∧ x + √k * x * (1 - x) ∈ Set.Icc 0 1
+Frankl.SignalSharp.sign_mean {k : ℝ} (hk : 0 ≤ k) (x y : ℝ) :
+  ((x - √k * x * (1 - x)) * (y - √k * y * (1 - y)) + (x + √k * x * (1 - x)) * (y + √k * y * (1 - y))) / 2 =
+    Frankl.SignalKernel.R k x y
+Frankl.SignalSharp.optimal {t k d : ℝ} (p : Frankl.SignalRoot.Parameters t k d) (u : ℝ → ℝ) {a c : ℝ} (ha' : a ≤ 1)
+  (cap : ∀ z ∈ Set.Icc 0 1, u z ^ 2 ≤ Real.log 2) (zero : u 1 = 0)
+  (bridge :
+    ∀ x ∈ Set.Icc 0 1,
+      ∀ y ∈ Set.Icc 0 1,
+        c / 2 * (x * Real.binEntropy y + y * Real.binEntropy x) ≤ a * Real.binEntropy (x * y) + (1 - a) * (u x * u y)) :
+  c ≤ 2 / (1 + d)
+Frankl.SignalMean.mono.{u_1} {I : Type u_1} [Fintype I] {w : I → ℝ} (hw : Frankl.SignalMean.Law w) {f g : I → ℝ}
+  (h : ∀ (i : I), f i ≤ g i) : Frankl.SignalMean.E w f ≤ Frankl.SignalMean.E w g
+Frankl.SignalMean.nonneg.{u_1} {I : Type u_1} [Fintype I] {w : I → ℝ} (hw : Frankl.SignalMean.Law w) {f : I → ℝ}
+  (h : ∀ (i : I), 0 ≤ f i) : 0 ≤ Frankl.SignalMean.E w f
+Frankl.SignalMean.add.{u_1} {I : Type u_1} [Fintype I] (w f g : I → ℝ) :
+  (Frankl.SignalMean.E w fun i => f i + g i) = Frankl.SignalMean.E w f + Frankl.SignalMean.E w g
+Frankl.SignalMean.sub.{u_1} {I : Type u_1} [Fintype I] (w f g : I → ℝ) :
+  (Frankl.SignalMean.E w fun i => f i - g i) = Frankl.SignalMean.E w f - Frankl.SignalMean.E w g
+Frankl.SignalMean.mul.{u_1} {I : Type u_1} [Fintype I] (w f : I → ℝ) (a : ℝ) :
+  (Frankl.SignalMean.E w fun i => a * f i) = a * Frankl.SignalMean.E w f
+Frankl.SignalMean.right.{u_1} {I : Type u_1} [Fintype I] (w f : I → ℝ) (a : ℝ) :
+  (Frankl.SignalMean.E w fun i => f i * a) = Frankl.SignalMean.E w f * a
+Frankl.SignalMean.const.{u_1} {I : Type u_1} [Fintype I] {w : I → ℝ} (hw : Frankl.SignalMean.Law w) (a : ℝ) :
+  (Frankl.SignalMean.E w fun x => a) = a
+Frankl.SignalMean.pair_mul.{u_1} {I : Type u_1} [Fintype I] (w f g : I → ℝ) :
+  (Frankl.SignalMean.pair w fun i j => f i * g j) = Frankl.SignalMean.E w f * Frankl.SignalMean.E w g
+Frankl.SignalMean.pair_add.{u_1} {I : Type u_1} [Fintype I] (w : I → ℝ) (f g : I → I → ℝ) :
+  (Frankl.SignalMean.pair w fun i j => f i j + g i j) = Frankl.SignalMean.pair w f + Frankl.SignalMean.pair w g
+Frankl.SignalMean.pair_const.{u_1} {I : Type u_1} [Fintype I] (w : I → ℝ) (f : I → I → ℝ) (a : ℝ) :
+  (Frankl.SignalMean.pair w fun i j => a * f i j) = a * Frankl.SignalMean.pair w f
+Frankl.SignalMean.pair_mono.{u_1} {I : Type u_1} [Fintype I] {w : I → ℝ} (hw : Frankl.SignalMean.Law w)
+  {f g : I → I → ℝ} (h : ∀ (i j : I), f i j ≤ g i j) : Frankl.SignalMean.pair w f ≤ Frankl.SignalMean.pair w g
+Frankl.SignalMean.pair_nonneg.{u_1} {I : Type u_1} [Fintype I] {w : I → ℝ} (hw : Frankl.SignalMean.Law w)
+  {f : I → I → ℝ} (h : ∀ (i j : I), 0 ≤ f i j) : 0 ≤ Frankl.SignalMean.pair w f
+Frankl.SignalMean.marg.{u_1, u_2} {I : Type u_1} {S : Type u_2} [Fintype I] [Fintype S] {w : I → ℝ} {v : S → ℝ}
+  {u : S → I → ℝ} (m : ∀ (i : I), (Frankl.SignalMean.E v fun s => u s i) = w i) (f : I → ℝ) :
+  (Frankl.SignalMean.E v fun s => Frankl.SignalMean.E (u s) f) = Frankl.SignalMean.E w f
+Frankl.SignalMean.square.{u_1} {I : Type u_1} [Fintype I] {w : I → ℝ} (hw : Frankl.SignalMean.Law w) (f : I → ℝ) :
+  (Frankl.SignalMean.E w fun i => f i ^ 2) =
+    Frankl.SignalMean.E w f ^ 2 + Frankl.SignalMean.E w fun i => (f i - Frankl.SignalMean.E w f) ^ 2
+Frankl.SignalMean.independent_mean.{u_1} {I : Type u_1} [Fintype I] {w : I → ℝ} (hw : Frankl.SignalMean.Law w)
+  {x : I → ℝ} (hx : ∀ (i : I), x i ∈ Set.Icc 0 1) :
+  2 * Frankl.SignalMean.E w x * Frankl.SignalMean.E w (Frankl.SignalMean.bitH x) ≤
+    Frankl.SignalMean.pair w (Frankl.SignalMean.iidH x) + Frankl.SignalMean.E w (Frankl.SignalMean.profile x) ^ 2
+Frankl.SignalMean.shared_mean.{u_1} {I : Type u_1} [Fintype I] {w : I → ℝ} {t k d : ℝ}
+  (p : Frankl.SignalRoot.Parameters t k d) (hw : Frankl.SignalMean.Law w) {x a : I → ℝ}
+  (hx : ∀ (i : I), x i ∈ Set.Icc 0 1) (ha : ∀ (i : I), a i = 0 ∨ a i = 1 ∧ x i = 1) :
+  Frankl.SignalMean.E w (Frankl.SignalMean.profile x) ^ 2 +
+      2 * d * Frankl.SignalMean.E w a * Frankl.SignalMean.E w (Frankl.SignalMean.bitH x) ≤
+    d * Frankl.SignalMean.pair w (Frankl.SignalMean.depH k x)
+Frankl.SignalMean.mixture.{u_1, u_2} {I : Type u_1} {S : Type u_2} [Fintype I] [Fintype S] {w : I → ℝ} {t k d : ℝ}
+  (p : Frankl.SignalRoot.Parameters t k d) {v : S → ℝ} {u : S → I → ℝ} (hw : Frankl.SignalMean.Law w)
+  (hv : Frankl.SignalMean.Law v) (hu : ∀ (s : S), Frankl.SignalMean.Law (u s))
+  (m : ∀ (i : I), (Frankl.SignalMean.E v fun s => u s i) = w i) {x a : I → ℝ} (hx : ∀ (i : I), x i ∈ Set.Icc 0 1)
+  (ha : ∀ (i : I), a i = 0 ∨ a i = 1 ∧ x i = 1) :
+  (2 * Frankl.SignalMean.E w x * Frankl.SignalMean.E w (Frankl.SignalMean.bitH x) +
+        2 * d *
+          Frankl.SignalMean.E v fun s =>
+            Frankl.SignalMean.E (u s) a * Frankl.SignalMean.E (u s) (Frankl.SignalMean.bitH x)) +
+      Frankl.SignalMean.variation v u x ≤
+    Frankl.SignalMean.pair w (Frankl.SignalMean.iidH x) +
+      d * Frankl.SignalMean.E v fun s => Frankl.SignalMean.pair (u s) (Frankl.SignalMean.depH k x)
+Frankl.SignalMean.threshold.{u_1, u_2} {I : Type u_1} {S : Type u_2} [Fintype I] [Fintype S] {w : I → ℝ} {t k d q δ : ℝ}
+  (p : Frankl.SignalRoot.Parameters t k d) {v : S → ℝ} {u : S → I → ℝ} (hw : Frankl.SignalMean.Law w)
+  (hv : Frankl.SignalMean.Law v) (hu : ∀ (s : S), Frankl.SignalMean.Law (u s))
+  (m : ∀ (i : I), (Frankl.SignalMean.E v fun s => u s i) = w i) {x a : I → ℝ} (hx : ∀ (i : I), x i ∈ Set.Icc 0 1)
+  (ha : ∀ (i : I), a i = 0 ∨ a i = 1 ∧ x i = 1) (mean : q ≤ Frankl.SignalMean.E w x)
+  (mark : ∀ (s : S), δ ≤ Frankl.SignalMean.E (u s) a) :
+  (2 * q + 2 * d * δ) * Frankl.SignalMean.E w (Frankl.SignalMean.bitH x) ≤
+    Frankl.SignalMean.pair w (Frankl.SignalMean.iidH x) +
+      d * Frankl.SignalMean.E v fun s => Frankl.SignalMean.pair (u s) (Frankl.SignalMean.depH k x)
+Frankl.SignalSplit.formula.{u_1, u_2} {A : Type u_1} {I : Type u_2} [Fintype A] [Fintype I] (μ : A → ℝ) (f : A → I)
+  (g : I → ℝ) : Frankl.SignalMean.E (Frankl.SignalSplit.push μ f) g = Frankl.SignalMean.E μ fun a => g (f a)
+Frankl.SignalSplit.law.{u_1, u_2} {A : Type u_1} {I : Type u_2} [Fintype A] [Fintype I] {μ : A → ℝ}
+  (p : Frankl.SignalMean.Law μ) (f : A → I) : Frankl.SignalMean.Law (Frankl.SignalSplit.push μ f)
+Frankl.SignalSplit.witness.{u_1, u_2} {A : Type u_1} {I : Type u_2} [Fintype A] {μ : A → ℝ} {f : A → I} {i : I}
+  (h : 0 < Frankl.SignalSplit.push μ f i) : ∃ a, f a = i ∧ 0 < μ a
+Frankl.SignalSplit.entropy_injective.{u_1, u_2} {A : Type u_1} {I : Type u_2} [Fintype A] [Fintype I] {f : A → I}
+  (μ : A → ℝ) (inj : Function.Injective f) :
+  Frankl.Information.entropy (Frankl.SignalSplit.push μ f) = Frankl.Information.entropy μ
+Frankl.SignalSplit.split_mass.{u_1, u_2} {A : Type u_1} {I : Type u_2} [Fintype A] (μ : A → ℝ) (f : A → I)
+  (b : A → Bool) (i : I) :
+  Frankl.SignalSplit.push μ (Frankl.SignalSplit.refineBy f b) (i, true) +
+      Frankl.SignalSplit.push μ (Frankl.SignalSplit.refineBy f b) (i, false) =
+    Frankl.SignalSplit.push μ f i
+Frankl.SignalSplit.interval.{u_1, u_2} {A : Type u_1} {I : Type u_2} [Fintype A] [Fintype I] {μ : A → ℝ}
+  (p : Frankl.SignalMean.Law μ) (f : A → I) (b : A → Bool) (i : I) : Frankl.SignalSplit.forecast μ f b i ∈ Set.Icc 0 1
+Frankl.SignalSplit.refine_eq.{u_1, u_2} {A : Type u_1} {I : Type u_2} [Fintype A] [Fintype I] {μ : A → ℝ}
+  (p : Frankl.SignalMean.Law μ) (f : A → I) (b : A → Bool) :
+  Frankl.SignalSplit.child (Frankl.SignalSplit.push μ f) (Frankl.SignalSplit.forecast μ f b) =
+    Frankl.SignalSplit.push μ (Frankl.SignalSplit.refineBy f b)
+Frankl.SignalSplit.flagged.{u_1, u_2} {A : Type u_1} {I : Type u_2} [Fintype A] [Fintype I] {μ : A → ℝ} {f : A → I}
+  {b : A → Bool} {i : I} (p : Frankl.SignalMean.Law μ) (h : ∀ (a : A), f a = i → 0 < μ a → b a = true) :
+  Frankl.SignalSplit.forecast μ f b i = 1
+Frankl.SignalSplit.child_mean.{u_2} {I : Type u_2} [Fintype I] (w x : I → ℝ) (g : I × Bool → ℝ) :
+  Frankl.SignalMean.E (Frankl.SignalSplit.child w x) g =
+    Frankl.SignalMean.E w fun i => x i * g (i, true) + (1 - x i) * g (i, false)
+Frankl.SignalSplit.keep.{u_2} {I : Type u_2} [Fintype I] (w x g : I → ℝ) :
+  (Frankl.SignalMean.E (Frankl.SignalSplit.child w x) fun i => g i.1) = Frankl.SignalMean.E w g
+Frankl.SignalSplit.child_law.{u_2} {I : Type u_2} [Fintype I] {w x : I → ℝ} (p : Frankl.SignalMean.Law w)
+  (hx : ∀ (i : I), x i ∈ Set.Icc 0 1) : Frankl.SignalMean.Law (Frankl.SignalSplit.child w x)
+Frankl.SignalSplit.mean.{u_1, u_2} {A : Type u_1} {I : Type u_2} [Fintype A] [Fintype I] {μ : A → ℝ}
+  (p : Frankl.SignalMean.Law μ) (f : A → I) (b : A → Bool) :
+  Frankl.SignalMean.E (Frankl.SignalSplit.push μ f) (Frankl.SignalSplit.forecast μ f b) =
+    Frankl.SignalMean.E μ fun a => Frankl.SignalSplit.miss (b a)
+Frankl.SignalSplit.log_expand (x y : ℝ) : x * y * Real.log (x * y) = x * y * Real.log x + x * y * Real.log y
+Frankl.SignalSplit.chain.{u_2} {I : Type u_2} [Fintype I] (w x : I → ℝ) :
+  Frankl.Information.entropy (Frankl.SignalSplit.child w x) =
+    Frankl.Information.entropy w + Frankl.SignalMean.E w (Frankl.SignalMean.bitH x)
+Frankl.SignalCap.size_nonneg.{u_1} {Ω : Type u_1} (s : Finset Ω) : 0 ≤ Frankl.SignalCap.size s
+Frankl.SignalCap.children.{u_1} {Ω : Type u_1} (s : Finset Ω) (c : Ω → Bool) :
+  (Frankl.SignalCap.slice s c true).card + (Frankl.SignalCap.slice s c false).card = s.card
+Frankl.SignalCap.split_log.{u_1} {Ω : Type u_1} {s : Finset Ω} {c : Ω → Bool} {z : ℝ} (hz : z ∈ Set.Icc 0 1)
+  (u : 0 < z → (Frankl.SignalCap.slice s c true).Nonempty) (v : z < 1 → (Frankl.SignalCap.slice s c false).Nonempty) :
+  Frankl.SignalCap.mix z (Frankl.SignalCap.size (Frankl.SignalCap.slice s c true))
+        (Frankl.SignalCap.size (Frankl.SignalCap.slice s c false)) +
+      Real.binEntropy z ≤
+    Frankl.SignalCap.size s
+Frankl.SignalCap.pair_child.{u_1, u_3} {Ω : Type u_1} {I : Type u_3} [Fintype I] (F : I → I → Finset Ω) (c : Ω → Bool)
+  (w x : I → ℝ) :
+  Frankl.SignalMean.pair (Frankl.SignalSplit.child w x) (Frankl.SignalCap.cap (Frankl.SignalCap.next F c)) =
+    Frankl.SignalMean.pair w (Frankl.SignalCap.lower F c fun i j => x i * x j)
+Frankl.SignalCap.pair_average.{u_1, u_3} {Ω : Type u_1} {I : Type u_3} [Fintype I] (F : I → I → Finset Ω) (c : Ω → Bool)
+  (w x y : I → ℝ) (z : I → I → ℝ) (hz : ∀ (i j : I), (x i * x j + y i * y j) / 2 = z i j) :
+  (Frankl.SignalMean.pair (Frankl.SignalSplit.child w x) (Frankl.SignalCap.cap (Frankl.SignalCap.next F c)) +
+        Frankl.SignalMean.pair (Frankl.SignalSplit.child w y) (Frankl.SignalCap.cap (Frankl.SignalCap.next F c))) /
+      2 =
+    Frankl.SignalMean.pair w (Frankl.SignalCap.lower F c z)
+Frankl.SignalCap.pair_restrict.{u_3} {I : Type u_3} [Fintype I] {w : I → ℝ} (hw : Frankl.SignalMean.Law w)
+  {g h : I → I → ℝ} (k : ∀ (i j : I), 0 < w i → 0 < w j → g i j ≤ h i j) :
+  Frankl.SignalMean.pair w g ≤ Frankl.SignalMean.pair w h
+Frankl.SignalCap.step.{u_1, u_2, u_3} {Ω : Type u_1} {A : Type u_2} {I : Type u_3} {μ : A → ℝ} {f : A → I}
+  {J : A → A → Ω} {F : I → I → Finset Ω} {b : A → Bool} {c : Ω → Bool} (h : Frankl.SignalCap.Contains μ f J F)
+  (g : Frankl.SignalCap.Compatible J b c) :
+  Frankl.SignalCap.Contains μ (Frankl.SignalSplit.refineBy f b) J (Frankl.SignalCap.next F c)
+Frankl.SignalCap.supporting.{u_1, u_2, u_3} {Ω : Type u_1} {A : Type u_2} {I : Type u_3} [Fintype I] [Fintype A]
+  {μ : A → ℝ} {f : A → I} {J : A → A → Ω} {F : I → I → Finset Ω} {b : A → Bool} {c : Ω → Bool}
+  (p : Frankl.SignalMean.Law μ) (h : Frankl.SignalCap.Contains μ f J F) (g : Frankl.SignalCap.Compatible J b c)
+  {i j : I} (hi : 0 < Frankl.SignalSplit.push μ f i) (hj : 0 < Frankl.SignalSplit.push μ f j) {r s : Bool}
+  (u : 0 < if r = true then Frankl.SignalSplit.forecast μ f b i else 1 - Frankl.SignalSplit.forecast μ f b i)
+  (v : 0 < if s = true then Frankl.SignalSplit.forecast μ f b j else 1 - Frankl.SignalSplit.forecast μ f b j) :
+  (Frankl.SignalCap.slice (F i j) c (r && s)).Nonempty
+Frankl.SignalCap.drop.{u_1, u_2, u_3} {Ω : Type u_1} {A : Type u_2} {I : Type u_3} [Fintype I] [Fintype A] {μ : A → ℝ}
+  {f : A → I} {J : A → A → Ω} {F : I → I → Finset Ω} {b : A → Bool} {c : Ω → Bool} (p : Frankl.SignalMean.Law μ)
+  (h : Frankl.SignalCap.Contains μ f J F) (g : Frankl.SignalCap.Compatible J b c) {w : I → ℝ}
+  (hw : Frankl.SignalMean.Law w) (supp : ∀ (i : I), 0 < w i → 0 < Frankl.SignalSplit.push μ f i) {z : I → I → ℝ}
+  (hz :
+    ∀ (i j : I),
+      Frankl.SignalSplit.forecast μ f b i * Frankl.SignalSplit.forecast μ f b j ≤ z i j ∧
+        z i j ≤ Frankl.SignalSplit.forecast μ f b i ∧ z i j ≤ Frankl.SignalSplit.forecast μ f b j) :
+  (Frankl.SignalMean.pair w (Frankl.SignalCap.lower F c z) +
+      Frankl.SignalMean.pair w fun i j => Real.binEntropy (z i j)) ≤
+    Frankl.SignalMean.pair w (Frankl.SignalCap.cap F)
+Frankl.SignalCap.independent_drop.{u_1, u_2, u_3} {Ω : Type u_1} {A : Type u_2} {I : Type u_3} [Fintype I] [Fintype A]
+  {μ : A → ℝ} {f : A → I} {J : A → A → Ω} {F : I → I → Finset Ω} {b : A → Bool} {c : Ω → Bool}
+  (p : Frankl.SignalMean.Law μ) (h : Frankl.SignalCap.Contains μ f J F) (g : Frankl.SignalCap.Compatible J b c) :
+  Frankl.SignalMean.pair (Frankl.SignalSplit.push μ (Frankl.SignalSplit.refineBy f b))
+        (Frankl.SignalCap.cap (Frankl.SignalCap.next F c)) +
+      Frankl.SignalMean.pair (Frankl.SignalSplit.push μ f)
+        (Frankl.SignalMean.iidH (Frankl.SignalSplit.forecast μ f b)) ≤
+    Frankl.SignalMean.pair (Frankl.SignalSplit.push μ f) (Frankl.SignalCap.cap F)
+Frankl.SignalHistory.extend_mean {S : Type} [Fintype S] (v : S → ℝ) (g : S × Bool → ℝ) :
+  Frankl.SignalMean.E (Frankl.SignalHistory.extend v) g =
+    Frankl.SignalMean.E v fun s => (g (s, true) + g (s, false)) / 2
+Frankl.SignalHistory.update_mean {I S : Type} [Fintype S] {w : I → ℝ} {v : S → ℝ} {u : S → I → ℝ}
+  (m : ∀ (i : I), (Frankl.SignalMean.E v fun s => u s i) = w i) (k : ℝ) (x : I → ℝ) (j : I × Bool) :
+  (Frankl.SignalMean.E (Frankl.SignalHistory.extend v) fun s => Frankl.SignalHistory.update k x u s j) =
+    Frankl.SignalSplit.child w x j
+Frankl.SignalHistory.Data.support {I S : Type} [Fintype I] [Fintype S] {w : I → ℝ} {v : S → ℝ} {u : S → I → ℝ}
+  (a : Frankl.SignalHistory.Data w v u) (s : S) (i : I) (h : 0 < u s i) : 0 < w i
+Frankl.SignalHistory.Data.refine {I S : Type} [Fintype I] [Fintype S] {w x : I → ℝ} {v : S → ℝ} {u : S → I → ℝ}
+  {k t d : ℝ} (a : Frankl.SignalHistory.Data w v u) (p : Frankl.SignalRoot.Parameters t k d)
+  (hx : ∀ (i : I), x i ∈ Set.Icc 0 1) :
+  Frankl.SignalHistory.Data (Frankl.SignalSplit.child w x) (Frankl.SignalHistory.extend v)
+    (Frankl.SignalHistory.update k x u)
+Frankl.SignalHistory.labels {I S : Type} [Fintype I] {x : I → ℝ} {u : S → I → ℝ} {k : ℝ} {B : Type} (l : I → B)
+  (f : B → ℝ) (s : S × Bool) :
+  (Frankl.SignalMean.E (Frankl.SignalHistory.update k x u s) fun i => f (l i.1)) =
+    Frankl.SignalMean.E (u s.1) fun i => f (l i)
+Frankl.SignalHistory.domain {k t d : ℝ} (p : Frankl.SignalRoot.Parameters t k d) {a b : ℝ} (ha : a ∈ Set.Icc 0 1)
+  (hb : b ∈ Set.Icc 0 1) :
+  a * b ≤ Frankl.SignalKernel.R k a b ∧ Frankl.SignalKernel.R k a b ≤ a ∧ Frankl.SignalKernel.R k a b ≤ b
+Frankl.SignalHistory.shared_drop {I S : Type} [Fintype I] [Fintype S] {v : S → ℝ} {u : S → I → ℝ} {k t d : ℝ}
+  {A Ω : Type} [Fintype A] {μ : A → ℝ} {f : A → I} {J : A → A → Ω} {F : I → I → Finset Ω} {b : A → Bool} {c : Ω → Bool}
+  (p : Frankl.SignalRoot.Parameters t k d) (P : Frankl.SignalMean.Law μ)
+  (a : Frankl.SignalHistory.Data (Frankl.SignalSplit.push μ f) v u) (h : Frankl.SignalCap.Contains μ f J F)
+  (g : Frankl.SignalCap.Compatible J b c) :
+  (Frankl.SignalHistory.value (Frankl.SignalHistory.extend v)
+        (Frankl.SignalHistory.update k (Frankl.SignalSplit.forecast μ f b) u) (Frankl.SignalCap.next F c) +
+      Frankl.SignalMean.E v fun s =>
+        Frankl.SignalMean.pair (u s) (Frankl.SignalMean.depH k (Frankl.SignalSplit.forecast μ f b))) ≤
+    Frankl.SignalHistory.value v u F
+Frankl.SignalTree.induction_bound {A B Ω C : Type} [Fintype A] {μ : A → ℝ} {J : A → A → Ω} {label : A → B}
+  {b : C → A → Bool} {c : C → Ω → Bool} {t k d q δ : ℝ} {M : C → B → ℝ} (p : Frankl.SignalRoot.Parameters t k d)
+  (P : Frankl.SignalMean.Law μ) (g : Frankl.SignalTree.Tests μ J label b c M q δ) (cs : List C) {I S : Type} [Fintype I]
+  [Fintype S] {f : A → I} {F : I → I → Finset Ω} {u : S → I → ℝ} {v : S → ℝ}
+  (a : Frankl.SignalHistory.Data (Frankl.SignalSplit.push μ f) v u) (h : Frankl.SignalCap.Contains μ f J F) (l : I → B)
+  (lab : ∀ (r : A), l (f r) = label r)
+  (pres :
+    ∀ (s : S) (y : B → ℝ), (Frankl.SignalMean.E (u s) fun i => y (l i)) = Frankl.SignalMean.E μ fun r => y (label r))
+  (inj : ∀ (r s : A), f r = f s → (∀ i ∈ cs, b i r = b i s) → r = s) :
+  (2 * q + 2 * d * δ) * (Frankl.Information.entropy μ - Frankl.Information.entropy (Frankl.SignalSplit.push μ f)) ≤
+    Frankl.SignalMean.pair (Frankl.SignalSplit.push μ f) (Frankl.SignalCap.cap F) + d * Frankl.SignalHistory.value v u F
+Frankl.SignalTree.bound {A B Ω C : Type} [Fintype A] {μ : A → ℝ} {J : A → A → Ω} {label : A → B} {b : C → A → Bool}
+  {c : C → Ω → Bool} {t k d q δ : ℝ} {M : C → B → ℝ} [Fintype Ω] [Fintype B] [Fintype C]
+  (p : Frankl.SignalRoot.Parameters t k d) (P : Frankl.SignalMean.Law μ)
+  (g : Frankl.SignalTree.Tests μ J label b c M q δ)
+  (inj : ∀ (r s : A), label r = label s → (∀ (i : C), b i r = b i s) → r = s) :
+  (2 * q + 2 * d * δ) * (Frankl.Information.entropy μ - Frankl.Information.entropy (Frankl.SignalSplit.push μ label)) ≤
+    (1 + d) * Real.log ↑(Fintype.card Ω)
+Frankl.SignalFamily.sure {A B C : Type} [Fintype A] [DecidableEq C] {μ : A → ℝ} {X : A → Finset C} {L : A → B}
+  (p : Frankl.SignalMean.Law μ) (i : C) (a : A) (pa : 0 < μ a) (e : Frankl.SignalFamily.mark μ X L i (L a) = 1) :
+  Frankl.SignalFamily.bit X i a = true
+Frankl.SignalFamily.mass {A B C : Type} [Fintype A] [Fintype B] [DecidableEq C] {μ : A → ℝ} {X : A → Finset C}
+  {L : A → B} {β P : ℝ} (h : Frankl.SignalFamily.Biased μ X L β) (hp : 0 < β) (i : C)
+  (f : Frankl.SignalFamily.freq μ X i ≤ P) (p : Frankl.SignalMean.Law μ) :
+  1 - P / β ≤ Frankl.SignalMean.E μ fun a => Frankl.SignalFamily.mark μ X L i (L a)
+Frankl.SignalFamily.omission {A C : Type} [Fintype A] [DecidableEq C] {μ : A → ℝ} {X : A → Finset C} {P : ℝ}
+  (p : Frankl.SignalMean.Law μ) (i : C) (f : Frankl.SignalFamily.freq μ X i ≤ P) :
+  1 - P ≤ Frankl.SignalMean.E μ fun a => Frankl.SignalSplit.miss (Frankl.SignalFamily.bit X i a)
+Frankl.SignalFamily.read_row {A C : Type} [DecidableEq C] {X : A → Finset C} {a r : A}
+  (h : ∀ (i : C), Frankl.SignalFamily.bit X i a = Frankl.SignalFamily.bit X i r) : X a = X r
+Frankl.SignalFamily.family {A B C : Type} [Fintype A] [Fintype B] [Fintype C] [DecidableEq C] {μ : A → ℝ}
+  {X : A → Finset C} {L : A → B} {β P t k d : ℝ} {F : Finset (Finset C)} (param : Frankl.SignalRoot.Parameters t k d)
+  (closed : Frankl.SignalFamily.Closed F) (p : Frankl.SignalMean.Law μ) (rows : ∀ (a : A), X a ∈ F)
+  (separate : ∀ (a r : A), L a = L r → X a = X r → a = r) (cap : ∀ (i : C), Frankl.SignalFamily.freq μ X i ≤ P)
+  (hp : 0 < β) (h : Frankl.SignalFamily.Biased μ X L β) :
+  (2 * (1 - P) + 2 * d * (1 - P / β)) *
+      (Frankl.Information.entropy μ - Frankl.Information.entropy (Frankl.SignalSplit.push μ L)) ≤
+    (1 + d) * Real.log ↑F.card
+Frankl.SignalFamily.uniform_law {C : Type} {F : Finset (Finset C)} (h : 0 < F.card) :
+  Frankl.SignalMean.Law (Frankl.SignalFamily.uniform F)
+Frankl.SignalFamily.uniform_H {C : Type} {F : Finset (Finset C)} (h : 0 < F.card) :
+  Frankl.Information.entropy (Frankl.SignalFamily.uniform F) = Real.log ↑F.card
+Frankl.SignalFamily.uniform_degree {C : Type} [DecidableEq C] (F : Finset (Finset C)) (i : C) :
+  Frankl.SignalFamily.freq (Frankl.SignalFamily.uniform F) (fun r => ↑r) i = ↑(Frankl.SignalFamily.degree F i) / ↑F.card
+Frankl.SignalFamily.uniform_bias {B C : Type} [Fintype B] [Fintype C] [DecidableEq C] {β P t k d : ℝ}
+  {F : Finset (Finset C)} (param : Frankl.SignalRoot.Parameters t k d) (closed : Frankl.SignalFamily.Closed F)
+  (hF : 0 < F.card) (L : ↥F → B) (cap : ∀ (i : C), ↑(Frankl.SignalFamily.degree F i) / ↑F.card ≤ P) (hp : 0 < β)
+  (h : Frankl.SignalFamily.Biased (Frankl.SignalFamily.uniform F) (fun r => ↑r) L β) :
+  (2 * (1 - P) + 2 * d * (1 - P / β)) *
+      (Real.log ↑F.card - Frankl.Information.entropy (Frankl.SignalSplit.push (Frankl.SignalFamily.uniform F) L)) ≤
+    (1 + d) * Real.log ↑F.card
+Frankl.SignalFamily.unlabelled {C : Type} [Fintype C] [DecidableEq C] {P t k d : ℝ} {F : Finset (Finset C)}
+  (param : Frankl.SignalRoot.Parameters t k d) (closed : Frankl.SignalFamily.Closed F) (hF : 1 < F.card)
+  (cap : ∀ (i : C), ↑(Frankl.SignalFamily.degree F i) / ↑F.card ≤ P) : (1 - d) / 2 ≤ P
+Frankl.SignalFamily.half {B C : Type} [Fintype B] [Fintype C] [DecidableEq C] {P t k d : ℝ} {F : Finset (Finset C)}
+  (param : Frankl.SignalRoot.Parameters t k d) (closed : Frankl.SignalFamily.Closed F) (hF : 0 < F.card) (L : ↥F → B)
+  (cap : ∀ (i : C), ↑(Frankl.SignalFamily.degree F i) / ↑F.card ≤ P)
+  (h : Frankl.SignalFamily.Biased (Frankl.SignalFamily.uniform F) (fun r => ↑r) L (1 / 2)) :
+  (2 - (4 - 2 / (1 + d)) * P) *
+      (Real.log ↑F.card - Frankl.Information.entropy (Frankl.SignalSplit.push (Frankl.SignalFamily.uniform F) L)) ≤
+    Real.log ↑F.card
+Frankl.SignalFamily.frequency {C : Type} [Fintype C] [DecidableEq C] {F : Finset (Finset C)} [Nonempty C]
+  (closed : Frankl.SignalFamily.Closed F) (hF : 1 < F.card) :
+  ∃ i, 0.38288525996679779 < ↑(Frankl.SignalFamily.degree F i) / ↑F.card
+Frankl.SignalFamily.label_frequency {B C : Type} [Fintype B] [Fintype C] [DecidableEq C] {F : Finset (Finset C)}
+  [Nonempty C] (closed : Frankl.SignalFamily.Closed F) (hF : 1 < F.card) (L : ↥F → B)
+  (h : Frankl.SignalFamily.Biased (Frankl.SignalFamily.uniform F) (fun r => ↑r) L (1 / 2)) :
+  ∃ i,
+    0.42024650111937058 *
+        (Real.log ↑F.card -
+          2 * Frankl.Information.entropy (Frankl.SignalSplit.push (Frankl.SignalFamily.uniform F) L)) ≤
+      ↑(Frankl.SignalFamily.degree F i) / ↑F.card * Real.log ↑F.card
 replaying Frankl
+replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
 replaying Frankl.First
 replaying Frankl.Slice
@@ -1559,29 +2122,39 @@ replaying Frankl.CouplingGain
 replaying Frankl.Loss
 replaying Frankl.MarkScore
 replaying Frankl.Hidden
+replaying Frankl.SignalGram
 replaying Frankl.Cone
+replaying Frankl.SignalCap
 replaying Frankl.CouplingVariation
 replaying Frankl.Dozen
 replaying Frankl.Moments
 replaying Frankl.Tent
 replaying Frankl.Window
+replaying Frankl.SignalHistory
 replaying Frankl.BlockLift
 replaying Frankl.Finite
+replaying Frankl.SignalTree
 replaying Frankl.SectionCaps
 replaying Frankl.Clipped
+replaying Frankl.SignalChain
+replaying Frankl.SignalFamily
 replaying Frankl.Cut
 replaying Frankl.Facets
 replaying Frankl.BlockRate
+replaying Frankl.SignalLog
 replaying Frankl.Harris
 replaying Frankl.Transfer
 replaying Frankl.Intrinsic
 replaying Frankl.Prefix
+replaying Frankl.SignalMean
+replaying Frankl.SignalRoot
 replaying Frankl.Projection
 replaying Frankl.BlockTrace
 replaying Frankl.CouplingRate
 replaying Frankl.Delayed
 replaying Frankl.Wide
 replaying Frankl.Stabilize
+replaying Frankl.SignalSplit
 replaying Frankl.Arrows
 replaying Frankl.Multiple
 replaying Frankl.Profile
@@ -1597,15 +2170,20 @@ replaying Frankl.Collision
 replaying Frankl.Tilt
 replaying Frankl.Pairing
 replaying Frankl.Distances
+replaying Frankl.SignalRolle
 replaying Frankl.Allocation
 replaying Frankl.BlockKernel
+replaying Frankl.SignalSharp
 replaying Frankl.Discount
 replaying Frankl.PairSign
 replaying Frankl.ExitRule
 replaying Frankl.Geometry
+replaying Frankl.SignalDiagonal
+replaying Frankl.SignalKernel
 replaying Frankl.Flexible
 replaying Frankl.Majorant
 replaying Frankl.Faces
 replaying Frankl.Atoms
+replaying Frankl.SignalFifth
 replaying Frankl.Branches
 replaying Frankl.Envelope
