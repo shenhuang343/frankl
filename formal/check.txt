@@ -486,12 +486,101 @@ Frankl.projected_singletons.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl
   (l : ∀ i ∈ V, Frankl.IsIdeal I (L i)) (m : ∀ i ∈ V, k ≤ Finset.card (L i)) :
   (Frankl.shadowPoints A).card * (2 ^ V.card * (Frankl.level B 1).card) * k ^ V.card ≤
     2 ^ I.card * ((2 ^ I.card) ^ V.card * (Frankl.level A 1).card)
+'Frankl.full_edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.F_edge_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.F_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.IsIdeal.line_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.gen_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.gen_subset_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.capped_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.gen_omissions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.cap_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.capped_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.score_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LineBound.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Closed.large_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.section_D63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.section_D72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.section_D73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.section_D82' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.section_D83' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.section_D6B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.section_D7B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.section_D7C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.section_D7D' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.full_edge_count (d : ℕ) : 2 * Frankl.F (2 ^ d) = d * 2 ^ d
+Frankl.F_edge_lines (d x y : ℕ) (size : x + y = 2 ^ d) :
+  ∃ e, d * x = 2 * Frankl.F x + e ∧ d * y = 2 * Frankl.F y + e ∧ Frankl.EdgeLines x y e ∧ Frankl.EdgeLines y x e
+Frankl.F_quarter (j : ℕ) : 4 * Frankl.F j ≤ j * j
+Frankl.IsIdeal.line_bound.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {I : Finset α} {a h m : ℝ}
+  (ideal : Frankl.IsIdeal I A) (test : Frankl.LineBound a h m) (small : ↑(Finset.card A) ≤ h * 2 ^ I.card) :
+  ∑ x ∈ A, Frankl.rankScore I.card a x ≤ m * 2 ^ I.card
+Frankl.gen_disjoint.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} (sub : B ⊆ A) :
+  (↑B).PairwiseDisjoint (Frankl.gens A)
+Frankl.gen_subset_shadow.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} (sub : B ⊆ A) :
+  Finset.biUnion B (Frankl.gens A) ⊆ Frankl.shadowPoints A
+Frankl.capped_ideal.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {I : Finset α} (h : Frankl.Closed A)
+  (box : ∀ X ∈ A, X ⊆ I) (t : ℝ) : Frankl.IsIdeal I ({X ∈ A | t ≤ Frankl.cappedGen A X}.biUnion (Frankl.gens A))
+Frankl.gen_omissions.{u_1} {α : Type u_1} [DecidableEq α] (A : Frankl.CubeFamily α) (X : Finset α) :
+  4 * ∑ y ∈ Frankl.gens A X, (X \ y).card ≤ (Frankl.gens A X).card * (Frankl.gens A X).card
+Frankl.cap_one.{u_1} {α : Type u_1} [DecidableEq α] (A : Frankl.CubeFamily α) (X : Finset α) (d : ℕ) (a : ℝ) :
+  Frankl.rankScore d a X ≤
+    (↑(Frankl.gens A X).card / 2 +
+        if (Frankl.gens A X).card ≤ 1 then (∑ y ∈ Frankl.gens A X, Frankl.rankScore d (a - 1) y) / 2 else 0) +
+      Frankl.cappedGen A X * ∑ y ∈ Frankl.gens A X, Frankl.rankScore d a y
+Frankl.capped_sum.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {I : Finset α} {a h m : ℝ}
+  (closed : Frankl.Closed A) (box : ∀ X ∈ A, X ⊆ I) (test : Frankl.LineBound a h m)
+  (small : ↑(Frankl.shadowPoints A).card ≤ h * 2 ^ I.card) :
+  ∑ X ∈ A, Frankl.cappedGen A X * ∑ y ∈ Frankl.gens A X, Frankl.rankScore I.card a y ≤ 1 / 2 * (m * 2 ^ I.card)
+Frankl.score_envelope.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {I : Finset α} {a h b m v : ℝ}
+  (closed : Frankl.Closed A) (box : ∀ X ∈ A, X ⊆ I) (test : Frankl.LineBound a h m)
+  (first : Frankl.LineBound (a - 1) b v) (small : ↑(Frankl.shadowPoints A).card ≤ h * 2 ^ I.card)
+  (few : ↑(Frankl.level A 1).card ≤ b * 2 ^ I.card) :
+  ∑ X ∈ A, Frankl.rankScore I.card a X ≤ (h + m + v) / 2 * 2 ^ I.card
+Frankl.LineBound.baseline {a h : ℝ} (ha : 2 ≤ a) (hh : 0 ≤ h) (third : h ≤ 1 / 3) : Frankl.LineBound a h ((a - 2) * h)
+Frankl.Closed.large_parameter.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {I : Finset α} {a h b : ℝ}
+  (closed : Frankl.Closed A) (box : ∀ X ∈ A, X ⊆ I) (ha : 3 ≤ a) (hh : h ≤ 1 / 3) (hb : b ≤ 1 / 3)
+  (small : ↑(Frankl.shadowPoints A).card ≤ h * 2 ^ I.card) (few : ↑(Frankl.level A 1).card ≤ b * 2 ^ I.card) :
+  ∑ X ∈ A, Frankl.rankScore I.card a X ≤ ((a - 1) * h + (a - 3) * b) / 2 * 2 ^ I.card
+Frankl.section_D63.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {I : Finset α}
+  (closed : Frankl.Closed A) (box : ∀ X ∈ A, X ⊆ I) (small : ↑(Frankl.shadowPoints A).card ≤ 3 / 10 * 2 ^ I.card) :
+  ∑ X ∈ A, Frankl.rankScore I.card (27 / 8) X ≤ 371 / 960 * 2 ^ I.card
+Frankl.section_D72.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {I : Finset α}
+  (closed : Frankl.Closed A) (box : ∀ X ∈ A, X ⊆ I) (small : ↑(Frankl.shadowPoints A).card ≤ 27 / 100 * 2 ^ I.card) :
+  ∑ X ∈ A, Frankl.rankScore I.card (35 / 8) X ≤ 243 / 400 * 2 ^ I.card
+Frankl.section_D73.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {I : Finset α}
+  (closed : Frankl.Closed A) (box : ∀ X ∈ A, X ⊆ I) (small : ↑(Frankl.shadowPoints A).card ≤ 3 / 10 * 2 ^ I.card) :
+  ∑ X ∈ A, Frankl.rankScore I.card (35 / 8) X ≤ 163 / 240 * 2 ^ I.card
+Frankl.section_D82.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {I : Finset α}
+  (closed : Frankl.Closed A) (box : ∀ X ∈ A, X ⊆ I) (small : ↑(Frankl.shadowPoints A).card ≤ 27 / 100 * 2 ^ I.card) :
+  ∑ X ∈ A, Frankl.rankScore I.card (43 / 8) X ≤ 697 / 800 * 2 ^ I.card
+Frankl.section_D83.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {I : Finset α}
+  (closed : Frankl.Closed A) (box : ∀ X ∈ A, X ⊆ I) (small : ↑(Frankl.shadowPoints A).card ≤ 3 / 10 * 2 ^ I.card) :
+  ∑ X ∈ A, Frankl.rankScore I.card (43 / 8) X ≤ 47 / 48 * 2 ^ I.card
+Frankl.section_D6B.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {I : Finset α}
+  (closed : Frankl.Closed A) (box : ∀ X ∈ A, X ⊆ I) (small : ↑(Frankl.shadowPoints A).card ≤ 1 / 3 * 2 ^ I.card)
+  (few : ↑(Frankl.level A 1).card ≤ 3 / 10 * 2 ^ I.card) :
+  ∑ X ∈ A, Frankl.rankScore I.card (27 / 8) X ≤ 85 / 192 * 2 ^ I.card
+Frankl.section_D7B.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {I : Finset α}
+  (closed : Frankl.Closed A) (box : ∀ X ∈ A, X ⊆ I) (small : ↑(Frankl.shadowPoints A).card ≤ 1 / 3 * 2 ^ I.card)
+  (few : ↑(Frankl.level A 1).card ≤ 1 / 4 * 2 ^ I.card) :
+  ∑ X ∈ A, Frankl.rankScore I.card (35 / 8) X ≤ 47 / 64 * 2 ^ I.card
+Frankl.section_D7C.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {I : Finset α}
+  (closed : Frankl.Closed A) (box : ∀ X ∈ A, X ⊆ I) (small : ↑(Frankl.shadowPoints A).card ≤ 3 / 10 * 2 ^ I.card)
+  (few : ↑(Frankl.level A 1).card ≤ 1 / 4 * 2 ^ I.card) :
+  ∑ X ∈ A, Frankl.rankScore I.card (35 / 8) X ≤ 127 / 192 * 2 ^ I.card
+Frankl.section_D7D.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {I : Finset α}
+  (closed : Frankl.Closed A) (box : ∀ X ∈ A, X ⊆ I) (small : ↑(Frankl.shadowPoints A).card ≤ 1 / 3 * 2 ^ I.card)
+  (few : ↑(Frankl.level A 1).card ≤ 3 / 10 * 2 ^ I.card) :
+  ∑ X ∈ A, Frankl.rankScore I.card (35 / 8) X ≤ 361 / 480 * 2 ^ I.card
 replaying Frankl
 replaying Frankl.First
 replaying Frankl.Slice
 replaying Frankl.Loss
 replaying Frankl.Cone
+replaying Frankl.Tent
 replaying Frankl.Finite
+replaying Frankl.SectionCaps
 replaying Frankl.Cut
 replaying Frankl.Facets
 replaying Frankl.Harris
@@ -516,3 +605,4 @@ replaying Frankl.Geometry
 replaying Frankl.Flexible
 replaying Frankl.Faces
 replaying Frankl.Atoms
+replaying Frankl.Envelope

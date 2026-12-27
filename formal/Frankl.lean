@@ -17,3 +17,4 @@ public import Frankl.Cone
 public import Frankl.Slice
 public import Frankl.Multiple
 public import Frankl.Projection
+public import Frankl.SectionCaps

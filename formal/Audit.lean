@@ -230,3 +230,48 @@ import Frankl
 #check Frankl.fixed_generators
 #check Frankl.withinAll_size
 #check Frankl.projected_singletons
+
+#print axioms Frankl.full_edge_count
+#print axioms Frankl.F_edge_lines
+#print axioms Frankl.F_quarter
+#print axioms Frankl.IsIdeal.line_bound
+#print axioms Frankl.gen_disjoint
+#print axioms Frankl.gen_subset_shadow
+#print axioms Frankl.capped_ideal
+#print axioms Frankl.gen_omissions
+#print axioms Frankl.cap_one
+#print axioms Frankl.capped_sum
+#print axioms Frankl.score_envelope
+#print axioms Frankl.LineBound.baseline
+#print axioms Frankl.Closed.large_parameter
+#print axioms Frankl.section_D63
+#print axioms Frankl.section_D72
+#print axioms Frankl.section_D73
+#print axioms Frankl.section_D82
+#print axioms Frankl.section_D83
+#print axioms Frankl.section_D6B
+#print axioms Frankl.section_D7B
+#print axioms Frankl.section_D7C
+#print axioms Frankl.section_D7D
+#check Frankl.full_edge_count
+#check Frankl.F_edge_lines
+#check Frankl.F_quarter
+#check Frankl.IsIdeal.line_bound
+#check Frankl.gen_disjoint
+#check Frankl.gen_subset_shadow
+#check Frankl.capped_ideal
+#check Frankl.gen_omissions
+#check Frankl.cap_one
+#check Frankl.capped_sum
+#check Frankl.score_envelope
+#check Frankl.LineBound.baseline
+#check Frankl.Closed.large_parameter
+#check Frankl.section_D63
+#check Frankl.section_D72
+#check Frankl.section_D73
+#check Frankl.section_D82
+#check Frankl.section_D83
+#check Frankl.section_D6B
+#check Frankl.section_D7B
+#check Frankl.section_D7C
+#check Frankl.section_D7D
