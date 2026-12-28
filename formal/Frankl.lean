@@ -57,3 +57,6 @@ public import Frankl.TraceMasks
 public import Frankl.UpperRanks
 public import Frankl.RankBoundary
 public import Frankl.FibreBudget
+public import Frankl.DoubleProjection
+public import Frankl.SingletonLift
+public import Frankl.DoubleBudget

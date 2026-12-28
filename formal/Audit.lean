@@ -2344,3 +2344,96 @@ import Frankl
 #check Frankl.FibreBudget.charge_count
 #check Frankl.FibreBudget.total
 #check Frankl.FibreBudget.impossible
+
+#print axioms Frankl.DoubleProjection.square_comm
+#print axioms Frankl.DoubleProjection.projection_comm
+#print axioms Frankl.DoubleProjection.project_bases
+#print axioms Frankl.DoubleProjection.edge_bounds
+#print axioms Frankl.DoubleProjection.collisions
+#print axioms Frankl.DoubleProjection.at_least_half
+#print axioms Frankl.DoubleProjection.four_squares
+#print axioms Frankl.DoubleProjection.size
+#print axioms Frankl.DoubleProjection.degree_identity
+#print axioms Frankl.DoubleProjection.second_capacity
+#print axioms Frankl.DoubleProjection.seventeen
+#print axioms Frankl.DoubleProjection.eleven
+#print axioms Frankl.DoubleProjection.outside_gap
+#print axioms Frankl.DoubleProjection.first_order_bound
+#print axioms Frankl.DoubleProjection.joint_price
+#print axioms Frankl.DoubleProjection.lifted
+#print axioms Frankl.DoubleProjection.absent
+#print axioms Frankl.DoubleProjection.lift_edge
+#print axioms Frankl.SingletonLift.image_eq
+#print axioms Frankl.SingletonLift.cost
+#print axioms Frankl.SingletonLift.inside
+#print axioms Frankl.SingletonLift.force_up
+#print axioms Frankl.SingletonLift.singleton_active
+#print axioms Frankl.SingletonLift.through
+#print axioms Frankl.SingletonLift.split
+#print axioms Frankl.SingletonLift.half
+#print axioms Frankl.SingletonLift.add
+#print axioms Frankl.SingletonLift.three_quarters
+#print axioms Frankl.SingletonLift.unique_singleton
+#print axioms Frankl.SingletonLift.small_exception
+#print axioms Frankl.SingletonLift.few_exteriors
+#print axioms Frankl.SingletonLift.through_loss
+#print axioms Frankl.SingletonLift.all_group_tops
+#print axioms Frankl.DoubleBudget.singleton_sum
+#print axioms Frankl.DoubleBudget.no_small
+#print axioms Frankl.DoubleBudget.two_units
+#print axioms Frankl.DoubleBudget.compulsory
+#print axioms Frankl.DoubleBudget.point_fibre
+#print axioms Frankl.DoubleBudget.point_cost
+#print axioms Frankl.DoubleBudget.unit_choice
+#print axioms Frankl.DoubleBudget.unit_discount
+#print axioms Frankl.DoubleBudget.bad_charge
+#print axioms Frankl.DoubleBudget.charge_count
+#print axioms Frankl.DoubleBudget.ledger
+#print axioms Frankl.DoubleBudget.forced_count
+#print axioms Frankl.DoubleBudget.row_interval
+#check Frankl.DoubleProjection.square_comm
+#check Frankl.DoubleProjection.projection_comm
+#check Frankl.DoubleProjection.project_bases
+#check Frankl.DoubleProjection.edge_bounds
+#check Frankl.DoubleProjection.collisions
+#check Frankl.DoubleProjection.at_least_half
+#check Frankl.DoubleProjection.four_squares
+#check Frankl.DoubleProjection.size
+#check Frankl.DoubleProjection.degree_identity
+#check Frankl.DoubleProjection.second_capacity
+#check Frankl.DoubleProjection.seventeen
+#check Frankl.DoubleProjection.eleven
+#check Frankl.DoubleProjection.outside_gap
+#check Frankl.DoubleProjection.first_order_bound
+#check Frankl.DoubleProjection.joint_price
+#check Frankl.DoubleProjection.lifted
+#check Frankl.DoubleProjection.absent
+#check Frankl.DoubleProjection.lift_edge
+#check Frankl.SingletonLift.image_eq
+#check Frankl.SingletonLift.cost
+#check Frankl.SingletonLift.inside
+#check Frankl.SingletonLift.force_up
+#check Frankl.SingletonLift.singleton_active
+#check Frankl.SingletonLift.through
+#check Frankl.SingletonLift.split
+#check Frankl.SingletonLift.half
+#check Frankl.SingletonLift.add
+#check Frankl.SingletonLift.three_quarters
+#check Frankl.SingletonLift.unique_singleton
+#check Frankl.SingletonLift.small_exception
+#check Frankl.SingletonLift.few_exteriors
+#check Frankl.SingletonLift.through_loss
+#check Frankl.SingletonLift.all_group_tops
+#check Frankl.DoubleBudget.singleton_sum
+#check Frankl.DoubleBudget.no_small
+#check Frankl.DoubleBudget.two_units
+#check Frankl.DoubleBudget.compulsory
+#check Frankl.DoubleBudget.point_fibre
+#check Frankl.DoubleBudget.point_cost
+#check Frankl.DoubleBudget.unit_choice
+#check Frankl.DoubleBudget.unit_discount
+#check Frankl.DoubleBudget.bad_charge
+#check Frankl.DoubleBudget.charge_count
+#check Frankl.DoubleBudget.ledger
+#check Frankl.DoubleBudget.forced_count
+#check Frankl.DoubleBudget.row_interval

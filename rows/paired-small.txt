@@ -1,0 +1,3 @@
+Size 4, pair search nodes 33, internal families 7, maximum smaller unforced count 2
+Size 5, pair search nodes 19853, internal families 386, maximum smaller unforced count 4
+Size 6, pair search nodes 201097, stops 0

@@ -344,3 +344,31 @@ To check just the order part required for the size theorem, replace the two full
 Compare through the sections for nine edges in the [first](orders.txt) and [second](ideals.txt) logs. The first run need only reach 9,953 retained labellings, the second 9,811. The full runs through fourteen edges take longer. All allocations must pass the inequalities. The two traversals use different representations and symmetry reductions. They need not give identical counts. Minimum scores, maximum possible stop sizes and maximum integer parts for each size and edge count agree. The floor is evaluated at $m=685$. The slope comparison is needed for larger $m$. The [prefix calculation](prefix.txt) checks the bounds for seven through eleven remaining columns. The [rank check](rank-check.txt) is a direct small-dimensional test of the written rank inequalities.
 
 For the fifteen-column size interval, the LF stream has SHA-256 `ecc9f0264911234da559ea79f0ed6e4b978779aee6cc81e9af221343b658c793`. The two children at original index 1625 use the same triple comparison as the parent. No other boxes are split in this step. Five separate mutations of the first record, changing the index, prefix credit, upper size, dimension or dimension fee, were rejected by the suffix reader. The [rational audit](ten-audit.txt) retains the uncorrected objective and comparisons as inputs. The two affine minimum methods share the suffix inequalities and return the same [10,272-case transcript](ten-suffix.txt). Strict comparisons in the log involve different units, with search caps on trial values. The smallest printed excess is not a universal lower bound on an entropy gap. The [formal guide](../formal/README.md) describes the additional 48 statements and the remaining assumptions.
+
+## Two deleted columns
+
+**AI research draft without independent human peer review.** The [seventeen-row bound](double.md) assumes the 701-member result above. The following incremental checks use C++20 and Python 3.10 or later. Run from the repository root.
+
+~~~sh
+set -euo pipefail
+work=$(mktemp -d)
+for p in double paired paired_check paired_small; do
+    g++ -std=c++20 -O3 -march=native -Wall -Wextra -Werror \
+        -fsanitize=signed-integer-overflow,integer-divide-by-zero \
+        -fno-sanitize-recover=all "rows/$p.cpp" -o "$work/$p"
+done
+for p in double paired; do
+    "$work/$p" >"$work/$p.txt" 2>"$work/$p.log"
+    diff -u "rows/$p-orders.txt" "$work/$p.log"
+done
+cmp "$work/double.txt" "$work/paired.txt"
+sha256sum "$work/double.txt"
+python3 -IBS rows/double_small.py | diff -u rows/double-small.txt -
+"$work/paired_small" | diff -u rows/paired-small.txt -
+python3 -IBS rows/double.py "$work/double.txt" | diff -u rows/double.txt -
+"$work/paired_check" < "$work/paired.txt" | diff -u rows/paired-check.txt -
+~~~
+
+The two order traversals produce the same 3,430 triples and 15 headers. With LF line endings the file has SHA-256 `fa3ed7166bfbdf9a71e8146fb5dff04ef747d08071527d2eca4d5e80fe15acbe`. Different counts of labellings are expected in the [first](double-orders.txt) and [second](paired-orders.txt) logs. The [small enumeration](double-small.txt) uses a clique search on six columns and the [other traversal](paired-small.txt) adds rows in decreasing size. On four and five columns both recover the same maximum smaller count of unforced rows, respectively 2 and 4.
+
+The [interval calculation](double.txt) checks 31,756 pairs of triples and retains 86 cases for the final tests. The [direct enumeration](paired-check.txt) instead examines 2,469,405 row counts after the first comparisons. Neither leaves a feasible case. The programs use the same necessary conditions from the proof. The [Lean checks](../formal/README.md) cover selected implications, including the combination of the finite exclusions into the stated conclusion. They do not certify the search programs.

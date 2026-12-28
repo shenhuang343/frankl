@@ -1,0 +1,15 @@
+First 5, representations 15, viable 7, retained 192
+First 6, representations 56, viable 21, retained 224
+First 7, representations 253, viable 198, retained 213
+First 8, representations 1344, viable 908, retained 289
+First 9, representations 8214, viable 6697, retained 325
+First 10, representations 56661, viable 41203, retained 299
+Second 3, representations 2, viable 2, retained 118
+Second 4, representations 5, viable 5, retained 121
+Second 5, representations 15, viable 15, retained 213
+Second 6, representations 56, viable 56, retained 219
+Second 7, representations 253, viable 253, retained 221
+Second 8, representations 1344, viable 1344, retained 288
+Second 9, representations 8214, viable 8214, retained 227
+Second 10, representations 56661, viable 56660, retained 298
+Second 11, representations 434406, viable 434374, retained 183

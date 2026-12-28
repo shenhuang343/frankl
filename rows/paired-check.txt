@@ -1,0 +1,1 @@
+35 loss pairs, 31756 profile pairs, 2469405 row counts after initial tests, no survivors

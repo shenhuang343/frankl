@@ -1,0 +1,3 @@
+Size 4 internal families 7 maximum smaller unforced count 2
+Size 5 internal families 386 maximum smaller unforced count 4
+Size 6 pair graphs 2822 candidate lists 665520 intersection-closed 18151 stops 0

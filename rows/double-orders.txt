@@ -1,0 +1,15 @@
+First 5, orders 15, viable 7, retained 192
+First 6, orders 56, viable 21, retained 224
+First 7, orders 253, viable 198, retained 213
+First 8, orders 1351, viable 909, retained 289
+First 9, orders 8349, viable 6731, retained 325
+First 10, orders 58510, viable 41642, retained 299
+Second 3, orders 2, viable 2, retained 118
+Second 4, orders 5, viable 5, retained 121
+Second 5, orders 15, viable 15, retained 213
+Second 6, orders 56, viable 56, retained 219
+Second 7, orders 253, viable 253, retained 221
+Second 8, orders 1351, viable 1351, retained 288
+Second 9, orders 8349, viable 8349, retained 227
+Second 10, orders 58510, viable 58509, retained 298
+Second 11, orders 457377, viable 457345, retained 183
