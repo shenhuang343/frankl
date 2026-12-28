@@ -10,6 +10,8 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 
 **[A network criterion for Frankl-completeness](fc/README.md)** reduces arbitrary prescribed sets on $n$ marks to a linear program with $O(n^2 2^n)$ variables and constraints. The fixed-weight version preserves each feasible vector. [Lean equivalences](formal/Frankl/FaceNetwork.lean) · [中文证明](fc/proof-zh.md) · [Exact solver and certificates](fc/algorithm.md) · [Checks](fc/verification.md)
 
+**[Average degree in linear systems](fc/threshold.md)** suffices at $34/15$ for quadruples and at an improved threshold for every $k\ge5$. The gap to the construction is $O(k^2 4^{-k})$. [Lean criterion](formal/Frankl/RayleighPrice.lean) · [Upper bound](formal/Frankl/OptimalShift.lean) · [中文](fc/threshold-zh.md) · [Checks](fc/verification.md#average-degree)
+
 **[Twelve extra points for triple systems](fc/triples.md)** suffice to witness failure of FC, independently of the number of triples. [Lean proof for all disjoint unions of the seven types](formal/Frankl/TwelvePoints.lean) · [Classification and checks](fc/verification.md#triple-extensions) · [中文](fc/triples-zh.md)
 
 **[Finite extensions witnessing non-FC](fc/witness.md)** always fit on $n^2+1$ points in total for $n$ marks. The sharper estimate uses tags of equal size. [Lean proof](formal/Frankl/SmallWitness.lean) · [17-point example](fc/seventeen.py) · [Verification](fc/verification.md#finite-extensions) · [中文](fc/witness-zh.md)
@@ -64,7 +66,7 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 
 ## Lean 4 and Mathlib
 
-The [audit](formal/Audit.lean) lists 2824 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
+The [audit](formal/Audit.lean) lists 2928 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
 
 | Lean declaration | Scope |
 | --- | --- |

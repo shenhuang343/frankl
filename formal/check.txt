@@ -11717,6 +11717,433 @@ Frankl.RepeatedBlocks.unused.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset 
 Frankl.RepeatedBlocks.twelve_with_unused.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
   {U V W : Finset α} (p : Frankl.RepeatedBlocks.Paths U P) (h : U ⊆ V) (d : Disjoint V W) (e : W.card = 12) :
   ∃ F ⊆ (V ∪ W).powerset, Frankl.LocalWeights.Joined F ∧ P ⊆ F ∧ ∀ j ∈ V, 2 * {x ∈ F | j ∈ x}.card < F.card
+'Frankl.DegreeBound.growing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.absent_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.absent_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.absent_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.defeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.one_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.den_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.den_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.best_same_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.outranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.offer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.swapped_offer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.skip_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.shift_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.core_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.Core.to_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.Core.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.Core.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.Core.at_least_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.cost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.Core.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.Core.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.Core.outside_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.Gain.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.first_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.generic_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.amplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.Core.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.fifth_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.Core.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.Scale.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.pair_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.first_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.second_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.third_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.four_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.four_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.four_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.four_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.Core.min_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.rate_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.Core.cost_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.Core.first_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.Core.last_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.Core.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.strict_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.rayleigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.rayleigh_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.bit_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.bit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.vals_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.val_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.integer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.edge_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.den_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.degree_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.degree_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.total_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.average_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.four_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.five_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.root_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.return_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.least_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.optimized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.shifted_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.minimal_shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.sum_neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.high_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.shifted_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.room_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.scale_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.almost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.allows_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.allows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.matching_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.low_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.high_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.room_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.integer_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.change_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.from_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DegreeBound.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.DegreeBound.growing.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {X V : Finset α} {i : α}
+  (f : Frankl.SingleFace.Simple V P i H) {Y : Finset α} (x : X ∈ H) (u : X ⊆ Y) (v : Y ⊆ V) (h : i ∈ X) : Y ∈ H
+Frankl.DegreeBound.absent_rises.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (f : Frankl.SingleFace.Simple V P i H) (h : i ∈ V) : Frankl.Rising (V.erase i) (Frankl.DegreeBound.absent V H i)
+Frankl.DegreeBound.absent_event.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (f : Frankl.SingleFace.Simple V P i H) : Frankl.DegreeBound.absent V H i ⊆ Frankl.Restricted.event V P i
+Frankl.DegreeBound.absent_model.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (f : Frankl.SingleFace.Simple V P i H) : Frankl.SingleFace.model V (Frankl.DegreeBound.absent V H i) = H
+Frankl.DegreeBound.defeats.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {q : α → ℝ} (f : Frankl.SingleFace.Simple V P i H) (h : i ∈ V) (z : Frankl.SingleFace.score V q H < 0) :
+  ¬Frankl.SingleFace.Pays (V.erase i) q (q i) (Frankl.Restricted.event V P i)
+Frankl.DegreeBound.one_choice.{u_1} {α : Type u_1} [DecidableEq α] (q : α → ℝ) (X : Finset α) :
+  ∃ Y,
+    X.Nonempty → Y ⊆ X ∧ Y.Nonempty ∧ ∀ Z ⊆ X, Z.Nonempty → Frankl.FactorCosts.price q Y ≤ Frankl.FactorCosts.price q Z
+Frankl.DegreeBound.optimal.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} (q : α → ℝ) (n : X.Nonempty) :
+  Frankl.DegreeBound.petal q X ⊆ X ∧
+    (Frankl.DegreeBound.petal q X).Nonempty ∧
+      ∀ Z ⊆ X, Z.Nonempty → Frankl.DegreeBound.rate q X ≤ Frankl.FactorCosts.price q Z
+Frankl.DegreeBound.deficit.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {q : α → ℝ} (p : P ⊆ V.powerset) (w : 0 ≤ q) (l : ∀ j ∈ V.erase i, {x ∈ Frankl.FactorCosts.link P i | j ∈ x}.card ≤ 1)
+  (f : ¬Frankl.SingleFace.Pays (V.erase i) q (q i) (Frankl.Restricted.event V P i)) :
+  ∑ X ∈ P with i ∈ X, Frankl.DegreeBound.rate q (X.erase i) < q i
+Frankl.DegreeBound.simultaneous.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (v : V.Nonempty) (l : Frankl.FactorCosts.SimpleLinks V P) (f : ¬Frankl.SingleFace.FC V P) :
+  ∃ y, 0 ≤ y ∧ (∀ i ∈ V, 0 < y i) ∧ ∀ i ∈ V, ∑ X ∈ P with i ∈ X, Frankl.DegreeBound.rate y (X.erase i) < y i
+Frankl.DegreeBound.den_pos {s : ℕ} (z : 0 < s) : 0 < Frankl.DegreeBound.den s
+Frankl.DegreeBound.den_mono {r s : ℕ} (u : s ≤ r) : Frankl.DegreeBound.den s ≤ Frankl.DegreeBound.den r
+Frankl.DegreeBound.value.{u_1} {α : Type u_1} {X : Finset α} (y : α → ℝ) (s : X.Nonempty) :
+  Frankl.DegreeBound.den X.card * Frankl.FactorCosts.price y X = ∑ j ∈ X, y j
+Frankl.DegreeBound.best_same_size.{u_1} {α : Type u_1} [DecidableEq α] {X W : Finset α} {y : α → ℝ} (e : X.Nonempty)
+  (h : W ⊆ X) (n : W.card = (Frankl.DegreeBound.petal y X).card) :
+  ∑ j ∈ Frankl.DegreeBound.petal y X, y j ≤ ∑ j ∈ W, y j
+Frankl.DegreeBound.exchange.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {j t : α} (h : t ∈ X) (o : j ∉ X)
+  (y : α → ℝ) : (insert j (X.erase t)).card = X.card ∧ ∑ i ∈ insert j (X.erase t), y i = ∑ i ∈ X, y i + y j - y t
+Frankl.DegreeBound.outranks.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {i j : α} {y : α → ℝ} (e : X.Nonempty)
+  (h : i ∈ Frankl.DegreeBound.petal y X) (jX : j ∈ X) (o : j ∉ Frankl.DegreeBound.petal y X) : y i ≤ y j
+Frankl.DegreeBound.offer.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} (W : Finset α) (h : W ⊆ X) (n : W.Nonempty)
+  (y : α → ℝ) : Frankl.DegreeBound.den W.card * Frankl.DegreeBound.rate y X ≤ ∑ i ∈ W, y i
+Frankl.DegreeBound.swapped_offer.{u_1} {α : Type u_1} [DecidableEq α] {X W : Finset α} {i j : α} {y : α → ℝ}
+  (h : W ⊆ X.erase j) (n : W.Nonempty) (g : j ∈ X) {d : ℝ} (pos : 0 ≤ d) (m : y j - y i ≤ d) :
+  Frankl.DegreeBound.den W.card * Frankl.DegreeBound.rate y (X.erase i) ≤ ∑ t ∈ W, y t + d
+Frankl.DegreeBound.skip_one.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {i : α} (s : 2 ≤ X.card) (h : i ∈ X) :
+  (X.erase i).Nonempty
+Frankl.DegreeBound.trim.{u_1} {α : Type u_1} [DecidableEq α] {X W : Finset α} {i : α} {y : α → ℝ} {a : α}
+  (s : 2 ≤ X.card) (h : i ∈ X) (e : W = Frankl.DegreeBound.petal y (X.erase i)) (p : a ∈ insert i W)
+  (g : ∀ t ∈ insert i W, y t ≤ y a) (t : α) : t ∈ (insert i W).erase a → ∀ b ∈ X, b ∉ (insert i W).erase a → y t ≤ y b
+Frankl.DegreeBound.shift_cost {u v b c d r' : ℝ} (p : 0 < u) (w : u ≤ v) (e : b ≤ c) (g : u * c - u * b = d)
+  (z : v * c ≤ v * r' + d) : b ≤ r'
+Frankl.DegreeBound.core_exists.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} (s : 2 ≤ X.card) (y : α → ℝ) :
+  ∃ Y j, Frankl.DegreeBound.Core y X Y j
+Frankl.DegreeBound.Core.to_center.{u_1} {α : Type u_1} [DecidableEq α] {X Y W : Finset α} {i j : α} {y : α → ℝ}
+  (f : Frankl.DegreeBound.Core y X Y j) (x : i ∈ Y) (n : W ⊆ X.erase i) (k : Y.card ≤ W.card) :
+  ∃ t ∈ W, y j ≤ y t ∧ insert i (W.erase t) ⊆ X.erase j
+Frankl.DegreeBound.Core.charge.{u_1} {α : Type u_1} [DecidableEq α] {X Y W : Finset α} {i j : α} {y : α → ℝ}
+  (f : Frankl.DegreeBound.Core y X Y j) (x : i ∈ Y) (n : W ⊆ X.erase i) (k : Y.card ≤ W.card) :
+  Frankl.DegreeBound.den W.card * Frankl.DegreeBound.rate y (X.erase j) + (y j - y i) ≤ ∑ t ∈ W, y t
+Frankl.DegreeBound.Core.offset.{u_1} {α : Type u_1} [DecidableEq α] {X Y : Finset α} {i j : α} {y : α → ℝ} {r : ℕ}
+  (f : Frankl.DegreeBound.Core y X Y j) (x : i ∈ Y) (h : X.card = r + 1) (sr : 2 ≤ X.card) :
+  Frankl.DegreeBound.den r * Frankl.DegreeBound.rate y (X.erase j) + (y j - y i) ≤
+    Frankl.DegreeBound.den r * Frankl.DegreeBound.rate y (X.erase i)
+Frankl.DegreeBound.Core.at_least_two.{u_1} {α : Type u_1} [DecidableEq α] {X Y : Finset α} {j : α} {y : α → ℝ}
+  (f : Frankl.DegreeBound.Core y X Y j) (b : ∀ i ∈ X, Frankl.DegreeBound.rate y (X.erase i) < y i) (sr : 2 ≤ X.card) :
+  2 ≤ Y.card
+Frankl.DegreeBound.cauchy.{u_1} {α : Type u_1} {X : Finset α} {y : α → ℝ} (w c : α → ℝ) (b : ∀ i ∈ X, 0 < y i) :
+  (∑ i ∈ X, w i * c i) ^ 2 ≤ (∑ i ∈ X, w i ^ 2 * y i) * ∑ i ∈ X, c i ^ 2 / y i
+Frankl.DegreeBound.cost_nonneg.{u_1} {α : Type u_1} [DecidableEq α] {y : α → ℝ} (w : 0 ≤ y) (r : ℕ) (c : α → ℝ)
+  (X : Finset α) (i : α) : 0 ≤ Frankl.DegreeBound.costAt r y c X i
+Frankl.DegreeBound.Core.square.{u_1} {α : Type u_1} [DecidableEq α] {X Y : Finset α} {j : α} {y : α → ℝ} {r : ℕ} {a : ℝ}
+  (f : Frankl.DegreeBound.Core y X Y j) (u : X.card = r + 1) (sr : 2 ≤ X.card) (b : ∀ i ∈ X, 0 < y i) (c : α → ℝ)
+  (h : a ^ 2 * Frankl.DegreeBound.den Y.card ≤ Frankl.DegreeBound.den r) :
+  (a * ∑ i ∈ Y, c i + c j) ^ 2 ≤ ∑ i ∈ insert j Y, Frankl.DegreeBound.paid r y c X i
+Frankl.DegreeBound.totals.{u_1} {α : Type u_1} {X Y : Finset α} {c : α → ℝ} (v : Frankl.DegreeBound.Range c X)
+  (f : Y ⊆ X) : ↑Y.card ≤ ∑ i ∈ Y, c i ∧ ∑ i ∈ Y, c i ≤ ↑Y.card * (4 / 3)
+Frankl.DegreeBound.Core.global.{u_1} {α : Type u_1} [DecidableEq α] {X Y : Finset α} {j : α} {y c : α → ℝ} {r : ℕ}
+  {a : ℝ} (f : Frankl.DegreeBound.Core y X Y j) (u : X.card = r + 1) (sr : 2 ≤ X.card) (w : 0 ≤ y)
+  (b : ∀ i ∈ X, 0 < y i) (h : a ^ 2 * Frankl.DegreeBound.den Y.card ≤ Frankl.DegreeBound.den r)
+  (x : (∑ i ∈ X, c i) ^ 2 ≤ (a * ∑ i ∈ Y, c i + c j) ^ 2 + Frankl.FactorCosts.squares c (X \ insert j Y)) :
+  Frankl.FactorCosts.cross c X ≤ ∑ i ∈ X, Frankl.DegreeBound.costAt r y c X i
+Frankl.DegreeBound.Core.outside_count.{u_1} {α : Type u_1} [DecidableEq α] {X Y : Finset α} {j : α} {y : α → ℝ} {r : ℕ}
+  (f : Frankl.DegreeBound.Core y X Y j) (u : X.card = r + 1) : Y.card ≤ r ∧ (X \ insert j Y).card = r - Y.card
+Frankl.DegreeBound.Gain.next {s h : ℕ} (g : Frankl.DegreeBound.Gain s h) (b : 10 ≤ 3 * s + 4 * h) :
+  Frankl.DegreeBound.Gain s (h + 1)
+Frankl.DegreeBound.first_gain {s : ℕ} (a : 3 ≤ s) : Frankl.DegreeBound.Gain s 1
+Frankl.DegreeBound.generic_gain {s h : ℕ} (a : 2 ≤ s) (b : s ≠ 2 ∨ h = 0 ∨ 3 ≤ h) : Frankl.DegreeBound.Gain s h
+Frankl.DegreeBound.amplification {s h : ℕ} (a : 2 ≤ s) (b : s ≠ 2 ∨ h = 0 ∨ 3 ≤ h) :
+  ∃ u, 1 ≤ u ∧ u ^ 2 * Frankl.DegreeBound.den s ≤ Frankl.DegreeBound.den (s + h) ∧ ↑h * (4 / 3) ≤ (u - 1) * ↑s
+Frankl.DegreeBound.Core.ordinary.{u_1} {α : Type u_1} [DecidableEq α] {X Y : Finset α} {j : α} {r : ℕ} {y c : α → ℝ}
+  (f : Frankl.DegreeBound.Core y X Y j) (u : X.card = r + 1) (sr : 2 ≤ X.card) (w : 0 ≤ y) (b : ∀ i ∈ X, 0 < y i)
+  (v : Frankl.DegreeBound.Range c X) (s : 2 ≤ Y.card) (h : Y.card ≠ 2 ∨ r - Y.card = 0 ∨ 3 ≤ r - Y.card) :
+  Frankl.FactorCosts.cross c X ≤ ∑ i ∈ X, Frankl.DegreeBound.costAt r y c X i
+Frankl.DegreeBound.fifth_size {A B C : ℝ} (a : 2 ≤ A) (b : 1 ≤ B) (c : B ≤ 4 / 3) (d : 0 ≤ C) (e : C ≤ 8 / 3) :
+  (C + (B + A)) ^ 2 ≤ (20 / 9 * A + B) ^ 2 + C ^ 2 / 2
+Frankl.DegreeBound.Core.five.{u_1} {α : Type u_1} [DecidableEq α] {X Y : Finset α} {j : α} {y c : α → ℝ}
+  (f : Frankl.DegreeBound.Core y X Y j) (u : X.card = 4 + 1) (w : 0 ≤ y) (b : ∀ i ∈ X, 0 < y i)
+  (v : Frankl.DegreeBound.Range c X) (s : Y.card = 2) :
+  Frankl.FactorCosts.cross c X ≤ ∑ i ∈ X, Frankl.DegreeBound.costAt 4 y c X i
+Frankl.DegreeBound.Scale.pos {a : ℝ} (p : Frankl.DegreeBound.Scale a) : 0 < a
+Frankl.DegreeBound.pair_fee {x y A B t : ℝ} (a b : ℝ) (p : 0 < x) (q : 0 < y) (l : 0 < A) (m : t ^ 2 ≤ A * B) :
+  2 * t * a * b ≤ A * y * (a ^ 2 / x) + B * x * (b ^ 2 / y)
+Frankl.DegreeBound.first_surplus {a b c d : ℝ} (p : Frankl.DegreeBound.Scale a) (q : Frankl.DegreeBound.Scale b)
+  (r : Frankl.DegreeBound.Scale c) (s : Frankl.DegreeBound.Scale d) :
+  c * d ≤ 21 / 40 * (a + b) * c + 2 / 9 * (a + b) * d
+Frankl.DegreeBound.second_surplus {a b c d : ℝ} (p : Frankl.DegreeBound.Scale a) (q : Frankl.DegreeBound.Scale b)
+  (r : Frankl.DegreeBound.Scale c) (s : Frankl.DegreeBound.Scale d) :
+  (b + c) * d ≤ 21 / 40 * a * (b + c) + 2 / 9 * a * d + 4 / 3 * b * c
+Frankl.DegreeBound.third_surplus {a b c d : ℝ} (p : Frankl.DegreeBound.Scale a) (q : Frankl.DegreeBound.Scale b)
+  (r : Frankl.DegreeBound.Scale c) (s : Frankl.DegreeBound.Scale d) : (a + b + c) * d ≤ 4 / 3 * (a * b + b * c + c * a)
+Frankl.DegreeBound.four_0 {a b c d x y z w : ℝ} (p : Frankl.DegreeBound.Scale a) (q : Frankl.DegreeBound.Scale b)
+  (r : Frankl.DegreeBound.Scale c) (s : Frankl.DegreeBound.Scale d) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+  (hw : 0 < w) :
+  Frankl.DegreeBound.pairs4 a b c d ≤
+    7 / 3 * (y + z) * (a ^ 2 / x) + 7 / 3 * (x + z) * (b ^ 2 / y) + 7 / 3 * (x + y) * (c ^ 2 / z) +
+      3 / 2 * (x + y) * (d ^ 2 / w)
+Frankl.DegreeBound.four_1 {a b c d x y z w : ℝ} (p : Frankl.DegreeBound.Scale a) (q : Frankl.DegreeBound.Scale b)
+  (r : Frankl.DegreeBound.Scale c) (s : Frankl.DegreeBound.Scale d) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+  (hw : 0 < w) :
+  Frankl.DegreeBound.pairs4 a b c d ≤
+    (y + z + w) * (a ^ 2 / x) + 7 / 3 * (x + z) * (b ^ 2 / y) + 7 / 3 * (x + y) * (c ^ 2 / z) +
+      3 / 2 * (x + y) * (d ^ 2 / w)
+Frankl.DegreeBound.four_2 {a b c d x y z w : ℝ} (p : Frankl.DegreeBound.Scale a) (q : Frankl.DegreeBound.Scale b)
+  (r : Frankl.DegreeBound.Scale c) (s : Frankl.DegreeBound.Scale d) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+  (hw : 0 < w) :
+  Frankl.DegreeBound.pairs4 a b c d ≤
+    (y + z + w) * (a ^ 2 / x) + (x + z + w) * (b ^ 2 / y) + 7 / 3 * (x + y) * (c ^ 2 / z) +
+      3 / 2 * (x + y) * (d ^ 2 / w)
+Frankl.DegreeBound.four_cost {a b c d x y z w A B C D : ℝ} (p : Frankl.DegreeBound.Scale a)
+  (q : Frankl.DegreeBound.Scale b) (r : Frankl.DegreeBound.Scale c) (s : Frankl.DegreeBound.Scale d) (hx : 0 < x)
+  (hy : 0 < y) (hz : 0 < z) (hw : 0 < w) (u : 7 / 3 * (y + z) ≤ A ∨ y + z + w ≤ A)
+  (v : 7 / 3 * (x + z) ≤ B ∨ x + z + w ≤ B) (e : 7 / 3 * (x + y) ≤ C) (f : 3 / 2 * (x + y) ≤ D) :
+  Frankl.DegreeBound.pairs4 a b c d ≤ A * (a ^ 2 / x) + B * (b ^ 2 / y) + C * (c ^ 2 / z) + D * (d ^ 2 / w)
+Frankl.DegreeBound.Core.min_sum.{u_1} {α : Type u_1} [DecidableEq α] {X Y W : Finset α} {j : α} {y : α → ℝ}
+  (f : Frankl.DegreeBound.Core y X Y j) (v : W ⊆ X) (h : Y.card ≤ W.card) (p : 0 ≤ y) : ∑ i ∈ Y, y i ≤ ∑ i ∈ W, y i
+Frankl.DegreeBound.rate_full.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {y : α → ℝ} (n : X.Nonempty)
+  (e : (Frankl.DegreeBound.petal y X).card = X.card) :
+  Frankl.DegreeBound.den X.card * Frankl.DegreeBound.rate y X = ∑ i ∈ X, y i
+Frankl.DegreeBound.Core.cost_three.{u_1} {α : Type u_1} [DecidableEq α] {X Y : Finset α} {j : α} {y : α → ℝ}
+  (f : Frankl.DegreeBound.Core y X Y j) (h : Y.card = 2) :
+  7 * Frankl.DegreeBound.rate y (X.erase j) = 7 / 3 * ∑ i ∈ Y, y i
+Frankl.DegreeBound.Core.first_two.{u_1} {α : Type u_1} [DecidableEq α] {X Y : Finset α} {i j : α} {y : α → ℝ}
+  (f : Frankl.DegreeBound.Core y X Y j) (u : X.card = 4) (h : Y.card = 2) (a : i ∈ Y) :
+  7 / 3 * (∑ t ∈ Y, y t - y i + y j) ≤ 7 * Frankl.DegreeBound.rate y (X.erase i) ∨
+    ∑ t ∈ X, y t - y i ≤ 7 * Frankl.DegreeBound.rate y (X.erase i)
+Frankl.DegreeBound.Core.last_point.{u_1} {α : Type u_1} [DecidableEq α] {X Y : Finset α} {j : α} {y : α → ℝ} {t : α}
+  (f : Frankl.DegreeBound.Core y X Y j) (u : X.card = 4) (h : Y.card = 2) (p : 0 ≤ y) (tX : t ∈ X)
+  (e : X.erase t = insert j Y) : 3 / 2 * ∑ i ∈ Y, y i ≤ 7 * Frankl.DegreeBound.rate y (X.erase t)
+Frankl.DegreeBound.Core.four.{u_1} {α : Type u_1} [DecidableEq α] {X Y : Finset α} {j : α} {y c : α → ℝ}
+  (f : Frankl.DegreeBound.Core y X Y j) (u : X.card = 4) (w : 0 ≤ y) (g : ∀ i ∈ X, 0 < y i)
+  (v : Frankl.DegreeBound.Range c X) (s : Y.card = 2) :
+  Frankl.FactorCosts.cross c X ≤ ∑ i ∈ X, Frankl.DegreeBound.costAt 3 y c X i
+Frankl.DegreeBound.local_bound.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {y c : α → ℝ} {r : ℕ}
+  (u : X.card = r + 1) (a : 3 ≤ r) (w : 0 ≤ y) (b : ∀ i ∈ X, 0 < y i) (v : Frankl.DegreeBound.Range c X)
+  (p : ∀ i ∈ X, Frankl.DegreeBound.rate y (X.erase i) < y i) :
+  Frankl.FactorCosts.cross c X ≤ ∑ i ∈ X, Frankl.DegreeBound.costAt r y c X i
+Frankl.DegreeBound.triples.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {y : α → ℝ} (u : X.card = 2 + 1)
+  (b : ∀ i ∈ X, 0 < y i) (c : α → ℝ) (p : ∀ i ∈ X, Frankl.DegreeBound.rate y (X.erase i) < y i) :
+  Frankl.FactorCosts.cross c X ≤ ∑ i ∈ X, Frankl.DegreeBound.costAt 2 y c X i
+Frankl.DegreeBound.rescale.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {y c : α → ℝ} {r : ℕ}
+  (u : X.card = r + 1) (a : 3 ≤ r) (w : 0 ≤ y) (b : ∀ i ∈ X, 0 < y i) (v : Frankl.DegreeBound.Nearby c X)
+  (p : ∀ i ∈ X, Frankl.DegreeBound.rate y (X.erase i) < y i) :
+  Frankl.FactorCosts.cross c X ≤ ∑ i ∈ X, Frankl.DegreeBound.costAt r y c X i
+Frankl.DegreeBound.edge_bound.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {y c : α → ℝ} (a : 3 ≤ X.card)
+  (w : 0 ≤ y) (b : ∀ i ∈ X, 0 < y i) (v : 4 ≤ X.card → Frankl.DegreeBound.Nearby c X)
+  (p : ∀ i ∈ X, Frankl.DegreeBound.rate y (X.erase i) < y i) :
+  Frankl.FactorCosts.cross c X / Frankl.DegreeBound.den (X.card - 1) ≤
+    ∑ i ∈ X, Frankl.DegreeBound.rate y (X.erase i) * (c i ^ 2 / y i)
+Frankl.DegreeBound.strict_total.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {y c : α → ℝ} (v : ∃ i ∈ V, c i ≠ 0) (b : ∀ i ∈ V, 0 < y i)
+  (f : ∀ i ∈ V, ∑ X ∈ P with i ∈ X, Frankl.DegreeBound.rate y (X.erase i) < y i) :
+  ∑ i ∈ V, ∑ X ∈ P with i ∈ X, Frankl.DegreeBound.rate y (X.erase i) * (c i ^ 2 / y i) < Frankl.FactorCosts.squares c V
+Frankl.DegreeBound.rayleigh.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {c : α → ℝ}
+  (p : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P) (v : ∃ i ∈ V, c i ≠ 0) (s : ∀ X ∈ P, 3 ≤ X.card)
+  (g : ∀ X ∈ P, 4 ≤ X.card → Frankl.DegreeBound.Nearby c X)
+  (t : Frankl.FactorCosts.squares c V ≤ ∑ X ∈ P, Frankl.FactorCosts.cross c X / Frankl.DegreeBound.den (X.card - 1)) :
+  Frankl.SingleFace.FC V P
+Frankl.DegreeBound.rayleigh_uniform.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {c : α → ℝ} {r : ℕ} (p : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P) (v : ∃ i ∈ V, c i ≠ 0) (a : 2 ≤ r)
+  (u : Frankl.FactorCosts.Uniform P r) (g : ∀ X ∈ P, 4 ≤ X.card → Frankl.DegreeBound.Nearby c X)
+  (t : Frankl.DegreeBound.den r * Frankl.FactorCosts.squares c V ≤ ∑ X ∈ P, Frankl.FactorCosts.cross c X) :
+  Frankl.SingleFace.FC V P
+Frankl.DegreeBound.bit_range.{u_1} {α : Type u_1} [DecidableEq α] (P : Frankl.CubeFamily α) (a : ℕ) (i : α) :
+  0 ≤ Frankl.DegreeBound.bit P a i ∧ Frankl.DegreeBound.bit P a i ≤ 1
+Frankl.DegreeBound.bit_count.{u_1} {α : Type u_1} [DecidableEq α] (P : Frankl.CubeFamily α) (a : ℕ) (X : Finset α) :
+  ∃ m, ∑ i ∈ X, Frankl.DegreeBound.bit P a i = ↑m
+Frankl.DegreeBound.vals_near.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X : Finset α} {a : ℕ}
+  {x : ℝ} (g : 3 ≤ x) : Frankl.DegreeBound.Nearby (Frankl.DegreeBound.val P a x) X
+Frankl.DegreeBound.val_squared.{u_1} {α : Type u_1} [DecidableEq α] (P : Frankl.CubeFamily α) (a : ℕ) (x : ℝ) (i : α) :
+  Frankl.DegreeBound.val P a x i ^ 2 = x ^ 2 + (2 * x + 1) * Frankl.DegreeBound.bit P a i
+Frankl.DegreeBound.integer_gap (m h : ℕ) : 0 ≤ (↑m - ↑h) * (↑m - ↑h - 1)
+Frankl.DegreeBound.edge_value.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {r : ℕ} (P : Frankl.CubeFamily α)
+  (a h : ℕ) (x : ℝ) (n : X.card = r + 1) :
+  Frankl.DegreeBound.flat r h x + ∑ i ∈ X, Frankl.DegreeBound.slope r h x * Frankl.DegreeBound.bit P a i ≤
+    Frankl.FactorCosts.cross (Frankl.DegreeBound.val P a x) X
+Frankl.DegreeBound.den_formula {r a h : ℕ} (E : 2 ^ r - 1 = r * a + h) : Frankl.DegreeBound.den r = ↑r * ↑a + ↑h
+Frankl.DegreeBound.degree_value.{u_1} {α : Type u_1} [DecidableEq α] {r a h : ℕ} {x : ℝ} (P : Frankl.CubeFamily α)
+  (i : α) (E : 2 ^ r - 1 = r * a + h) (w : h < r) (u : ↑a ≤ x) :
+  Frankl.DegreeBound.den r * Frankl.DegreeBound.val P a x i ^ 2 +
+      Frankl.DegreeBound.bonus r a h x * ↑{x ∈ P | i ∈ x}.card ≤
+    Frankl.DegreeBound.debit r a h x +
+      ↑{x ∈ P | i ∈ x}.card * (Frankl.DegreeBound.slope r h x * Frankl.DegreeBound.bit P a i)
+Frankl.DegreeBound.degree_total.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {r : ℕ}
+  (p : P ⊆ V.powerset) (f : Frankl.FactorCosts.Uniform P r) :
+  ∑ i ∈ V, ↑{x ∈ P | i ∈ x}.card = ↑(Finset.card P) * (↑r + 1)
+Frankl.DegreeBound.total_value.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {r a h : ℕ}
+  {x : ℝ} (p : P ⊆ V.powerset) (f : Frankl.FactorCosts.Uniform P r) (E : 2 ^ r - 1 = r * a + h) (w : h < r)
+  (u : ↑a ≤ x) :
+  Frankl.DegreeBound.den r * Frankl.FactorCosts.squares (Frankl.DegreeBound.val P a x) V +
+      ↑(Finset.card P) * Frankl.DegreeBound.returnRate r a h x ≤
+    ↑V.card * Frankl.DegreeBound.debit r a h x + ∑ X ∈ P, Frankl.FactorCosts.cross (Frankl.DegreeBound.val P a x) X
+Frankl.DegreeBound.average_degree.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {r a h : ℕ} {x : ℝ} (v : V.Nonempty) (p : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P)
+  (f : Frankl.FactorCosts.Uniform P r) (z : 3 ≤ r) (E : 2 ^ r - 1 = r * a + h) (w : h < r) (m : 3 ≤ x) (u : ↑a ≤ x)
+  (g : ↑V.card * Frankl.DegreeBound.debit r a h x ≤ ↑(Finset.card P) * Frankl.DegreeBound.returnRate r a h x) :
+  Frankl.SingleFace.FC V P
+Frankl.DegreeBound.four_uniform.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (v : V.Nonempty) (p : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P) (f : Frankl.FactorCosts.Uniform P 3)
+  (m : 17 * V.card ≤ 30 * Finset.card P) : Frankl.SingleFace.FC V P
+Frankl.DegreeBound.five_uniform.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (v : V.Nonempty) (p : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P) (f : Frankl.FactorCosts.Uniform P 4)
+  (m : 97 * V.card ≤ 131 * Finset.card P) : Frankl.SingleFace.FC V P
+Frankl.DegreeBound.root_spec (r a h : ℕ) :
+  0 ≤ Frankl.DegreeBound.root r a h ∧ Frankl.DegreeBound.room r a h (Frankl.DegreeBound.root r a h) = 0
+Frankl.DegreeBound.mass_pos {r a h : ℕ} {z : ℝ} (s : h < r) (v : 0 ≤ z) : 0 < Frankl.DegreeBound.mass r a h z
+Frankl.DegreeBound.return_pos {r a h : ℕ} {x : ℝ} (s : h < r) (u : ↑a ≤ x) (m : 1 ≤ x) :
+  0 < Frankl.DegreeBound.returnRate r a h x
+Frankl.DegreeBound.difference {r a h : ℕ} (e : 2 ^ r - 1 = r * a + h) (x z : ℝ) :
+  (↑r + 1) * Frankl.DegreeBound.debit r a h x * Frankl.DegreeBound.mass r a h z -
+      (↑a * Frankl.DegreeBound.mass r a h z + ↑h * (↑a + z)) * Frankl.DegreeBound.returnRate r a h x =
+    ↑h * (↑r - ↑h) * ((↑r + 1) * (x - (↑a + z)) ^ 2 + Frankl.DegreeBound.room r a h z)
+Frankl.DegreeBound.comparison {r a h : ℕ} {z : ℝ} (e : 2 ^ r - 1 = r * a + h) (s : h < r) (v : 0 ≤ z) (x : ℝ) :
+  ((↑r + 1) * Frankl.DegreeBound.debit r a h x -
+        Frankl.DegreeBound.meanBound r a h z * Frankl.DegreeBound.returnRate r a h x) *
+      Frankl.DegreeBound.mass r a h z =
+    ↑h * (↑r - ↑h) * ((↑r + 1) * (x - (↑a + z)) ^ 2 + Frankl.DegreeBound.room r a h z)
+Frankl.DegreeBound.least_threshold {r a h : ℕ} (e : 2 ^ r - 1 = r * a + h) (s : h < r) (x : ℝ) :
+  Frankl.DegreeBound.meanBound r a h (Frankl.DegreeBound.root r a h) * Frankl.DegreeBound.returnRate r a h x ≤
+    (↑r + 1) * Frankl.DegreeBound.debit r a h x
+Frankl.DegreeBound.sharp {r a h : ℕ} (e : 2 ^ r - 1 = r * a + h) (s : h < r) :
+  Frankl.DegreeBound.meanBound r a h (Frankl.DegreeBound.root r a h) *
+      Frankl.DegreeBound.returnRate r a h (↑a + Frankl.DegreeBound.root r a h) =
+    (↑r + 1) * Frankl.DegreeBound.debit r a h (↑a + Frankl.DegreeBound.root r a h)
+Frankl.DegreeBound.improvement {r a h : ℕ} {z : ℝ} (e : 2 ^ r - 1 = r * a + h) (s : h < r) (t : 0 < h) (v : 0 ≤ z) :
+  Frankl.DegreeBound.meanBound r a h z < Frankl.DegreeBound.den r / ↑r
+Frankl.DegreeBound.optimized.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {r a h : ℕ}
+  (v : V.Nonempty) (p : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P) (f : Frankl.FactorCosts.Uniform P r)
+  (z : 4 ≤ r) (E : 2 ^ r - 1 = r * a + h) (w : h < r)
+  (g : ↑V.card * Frankl.DegreeBound.meanBound r a h (Frankl.DegreeBound.root r a h) ≤ ↑(Finset.card P) * (↑r + 1)) :
+  Frankl.SingleFace.FC V P
+Frankl.DegreeBound.shifted_tight.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V S : Finset α}
+  {r a h z : ℕ} (u : Frankl.FactorCosts.Uniform P r) (g : Frankl.DegreeBound.Shifted V S P r a h z)
+  (e : 2 ^ r - 1 = r * a + h) : Frankl.Critical.Tight V P r fun i => ↑(Frankl.Critical.degreeTarget S (a + z) i)
+Frankl.DegreeBound.minimal_shifted.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V S : Finset α}
+  {r a h z : ℕ} [Infinite α] (v : V.Nonempty) (f : P ⊆ V.powerset) (p : Frankl.FactorCosts.Uniform P r) (k : 3 ≤ r)
+  (m : h < r) (e : 2 ^ r - 1 = r * a + h) (l : Frankl.FactorCosts.SimpleLinks V P) (o : Frankl.Critical.Connected V P)
+  (g : Frankl.DegreeBound.Shifted V S P r a h z) :
+  Frankl.SingleFace.FC V P ∧
+    ∀ H ⊂ P, ¬Frankl.Restricted.Pass (Finset.biUnion H id) H ∧ ¬Frankl.SingleFace.FC (Finset.biUnion H id) H
+Frankl.DegreeBound.sum_neighbours.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {r : ℕ}
+  (p : P ⊆ V.powerset) (u : Frankl.FactorCosts.Uniform P r) (w : α → ℝ) :
+  ∑ i ∈ V, Frankl.Critical.neighbours P w i = ∑ i ∈ V, ↑{x ∈ P | i ∈ x}.card * (↑r * w i)
+Frankl.DegreeBound.high_ratio.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V S : Finset α}
+  {r a h z : ℕ} (p : P ⊆ V.powerset) (u : Frankl.FactorCosts.Uniform P r) (e : 2 ^ r - 1 = r * a + h)
+  (g : Frankl.DegreeBound.Shifted V S P r a h z) :
+  (∑ i ∈ V, if i ∈ S then Frankl.DegreeBound.mass r a h ↑z else 0) = ↑V.card * (↑h * (↑a + ↑z))
+Frankl.DegreeBound.shifted_mean.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V S : Finset α}
+  {r a h z : ℕ} (p : P ⊆ V.powerset) (u : Frankl.FactorCosts.Uniform P r) (s : h < r) (e : 2 ^ r - 1 = r * a + h)
+  (g : Frankl.DegreeBound.Shifted V S P r a h z) :
+  ↑(Finset.card P) * (↑r + 1) = ↑V.card * Frankl.DegreeBound.meanBound r a h ↑z
+Frankl.DegreeBound.room_integer {r a h z : ℕ} (q : 0 ≤ Frankl.DegreeBound.room r a h ↑z) :
+  (r * a + h) * z + (r + 1) * z ^ 2 ≤ a * (a + 1)
+Frankl.DegreeBound.scale_limit {r a h z : ℕ} (q : 0 ≤ Frankl.DegreeBound.room r a h ↑z) : r * z ≤ a
+Frankl.DegreeBound.larger {r a h : ℕ} (k : 5 ≤ r) (s : h < r) (e : 2 ^ r - 1 = r * a + h) : r + 1 ≤ a
+Frankl.DegreeBound.almost {a h z : ℕ} (s : h * z ≤ a) : a ≤ (h + 1) * ((a - h * z) / (h + 1)) + h * z + h
+Frankl.DegreeBound.allows_big {r a h z : ℕ} (v : r + 1 ≤ a) (s : h < r) (p : r * z ≤ a) :
+  Frankl.DegreeBound.Allows r a h z
+Frankl.DegreeBound.allows {r a h z : ℕ} (k : 3 ≤ r) (s : h < r) (e : 2 ^ r - 1 = r * a + h)
+  (t : 0 ≤ Frankl.DegreeBound.room r a h ↑z) : Frankl.DegreeBound.Allows r a h z
+Frankl.DegreeBound.proportional (A B C E f : ℚ) (l : 0 ≤ f) (u : f ≤ A * C + B * E) :
+  ∃ t, 0 ≤ t ∧ t ≤ 1 ∧ A * (t * C) + B * (t * E) = f
+Frankl.DegreeBound.agree (a h b z C E : ℚ)
+  (m :
+    (a + z + 1) * (h + 1) * C + (a + z) * (b + 1) * E = a * (a + 1) - (((h + b) * a + h) * z + (h + b + 1) * z ^ 2)) :
+  have L := b * (a + z + 1);
+  have H := h * (a + z);
+  h * L * (a - h * z - (h + 1) * C) = (b + 1) * H * (b * (z + E)) ∧
+    (h + 1) * L * (h * (z + C)) = b * H * (a + 1 - b * z - (b + 1) * E)
+Frankl.DegreeBound.matching_slots {r a h z : ℕ} (k : 3 ≤ r) (s : h < r) (e : 2 ^ r - 1 = r * a + h)
+  (t : 0 ≤ Frankl.DegreeBound.room r a h ↑z) :
+  have b := r - h;
+  have A := (a - h * z) / (h + 1);
+  have B := (a + 1 - b * z) / (b + 1);
+  have L := ↑b * (↑a + ↑z + 1);
+  have H := ↑h * (↑a + ↑z);
+  ∃ t,
+    0 ≤ t ∧
+      t ≤ 1 ∧
+        ↑h * L * (↑a - ↑h * ↑z - (↑h + 1) * (t * ↑A)) = (↑b + 1) * H * (↑b * (↑z + t * ↑B)) ∧
+          (↑h + 1) * L * (↑h * (↑z + t * ↑A)) = ↑b * H * (↑a + 1 - ↑b * ↑z - (↑b + 1) * (t * ↑B))
+Frankl.DegreeBound.low_slots {a h z c : ℕ} (v : h * z ≤ a) (l : c ≤ (a - h * z) / (h + 1)) :
+  c + (a - h * z - (h + 1) * c) + h * (z + c) = a ∧
+    h * (a - h * z - (h + 1) * c) + (h + 1) * (h * (z + c)) = h * (a + z)
+Frankl.DegreeBound.high_slots {a h z c b : ℕ} (p : 0 < h) (v : b * z ≤ a + 1) (l : c ≤ (a + 1 - b * z) / (b + 1)) :
+  b * (z + c) + (a + 1 - b * z - (b + 1) * c) + c = a + 1 ∧
+    (h - 1) * (b * (z + c)) + h * (a + 1 - b * z - (b + 1) * c) + (h + b) * c + (h + b) * z = h * (a + z + 1)
+Frankl.DegreeBound.room_anti {r a h : ℕ} {u v : ℝ} (q : 0 < h) (w : 0 ≤ u) (l : u < v) :
+  Frankl.DegreeBound.room r a h v < Frankl.DegreeBound.room r a h u
+Frankl.DegreeBound.cutoffs {r a h : ℕ} (e : 0 < a) (s : h < r) :
+  ↑a < (↑r + 1) * Frankl.DegreeBound.root r a h ∧ (↑r + 1) * Frankl.DegreeBound.root r a h < ↑a + 1
+Frankl.DegreeBound.integer_choice {r a h : ℕ} (e : 0 < a) (s : h < r) (q : 0 < h) :
+  have z := a / (r + 1);
+  ↑z < Frankl.DegreeBound.root r a h ∧ Frankl.DegreeBound.root r a h < ↑z + 1 ∧ 0 < Frankl.DegreeBound.room r a h ↑z
+Frankl.DegreeBound.change_mean {r h : ℕ} {u v : ℝ} (s : h < r) (a : ℕ) (x : 0 ≤ u) (y : 0 ≤ v) :
+  (Frankl.DegreeBound.meanBound r a h v - Frankl.DegreeBound.meanBound r a h u) *
+      (Frankl.DegreeBound.mass r a h v * Frankl.DegreeBound.mass r a h u) =
+    ↑h * (↑r - ↑h) * (v - u)
+Frankl.DegreeBound.from_old {r a h : ℕ} {u : ℝ} (s : h < r) (e : 2 ^ r - 1 = r * a + h) (v : 0 ≤ u) :
+  (Frankl.DegreeBound.den r / ↑r - Frankl.DegreeBound.meanBound r a h u) * (↑r * Frankl.DegreeBound.mass r a h u) =
+    ↑h * (↑r - ↑h)
+Frankl.DegreeBound.narrow {r a h : ℕ} {u v : ℝ} (s : h < r) (e : 2 ^ r - 1 = r * a + h) (q : 0 < h) (x : 0 ≤ u)
+  (y : u < v) (g : v < u + 1) :
+  have d := Frankl.DegreeBound.meanBound r a h v - Frankl.DegreeBound.meanBound r a h u;
+  0 < d ∧
+    d < ↑h * (↑r - ↑h) / Frankl.DegreeBound.mass r a h u ^ 2 ∧
+      ↑a * d < Frankl.DegreeBound.den r / ↑r - Frankl.DegreeBound.meanBound r a h v
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.LimitRates
@@ -11735,6 +12162,7 @@ replaying Frankl.RepeatedMark
 replaying Frankl.GapLines
 replaying Frankl.LeafLoss
 replaying Frankl.TestRotation
+replaying Frankl.ShortestPetal
 replaying Frankl.ReadD4
 replaying Frankl.SplitLines
 replaying Frankl.TripleD3
@@ -11773,9 +12201,11 @@ replaying Frankl.CommonKL
 replaying Frankl.LevelTable
 replaying Frankl.Moments
 replaying Frankl.SparseEnergy
+replaying Frankl.PetalComparison
 replaying Frankl.Tent
 replaying Frankl.CommonLoss
 replaying Frankl.StoppedFibre
+replaying Frankl.DegreeShift
 replaying Frankl.ReadP2
 replaying Frankl.SharpSplit
 replaying Frankl.SevenRolle
@@ -11790,6 +12220,7 @@ replaying Frankl.MeanCriterion
 replaying Frankl.SparseFailure
 replaying Frankl.SignalHistory
 replaying Frankl.CopyLabels
+replaying Frankl.FourPetals
 replaying Frankl.BlockLift
 replaying Frankl.Finite
 replaying Frankl.Eleven
@@ -11878,9 +12309,11 @@ replaying Frankl.SixTail
 replaying Frankl.SlotTotals
 replaying Frankl.LayerOne
 replaying Frankl.RareBlock
+replaying Frankl.ShiftCapacity
 replaying Frankl.MorrisTests
 replaying Frankl.Prefix
 replaying Frankl.HeightPayment
+replaying Frankl.OptimalShift
 replaying Frankl.SignalMean
 replaying Frankl.FullRows
 replaying Frankl.FractionalEntry
@@ -11912,6 +12345,7 @@ replaying Frankl.MeanEnvelope
 replaying Frankl.LevelCrossing
 replaying Frankl.CommonFamily
 replaying Frankl.TriangleCondition
+replaying Frankl.PetalSquare
 replaying Frankl.IntervalBudget
 replaying Frankl.GeneratorMean
 replaying Frankl.DeletionLists
@@ -11936,6 +12370,7 @@ replaying Frankl.ShadowBudget
 replaying Frankl.ExitFlow
 replaying Frankl.StrictBudget
 replaying Frankl.DegreeRemainder
+replaying Frankl.RayleighPrice
 replaying Frankl.CubeOutside
 replaying Frankl.DyadicCube
 replaying Frankl.Multiple
@@ -11955,11 +12390,13 @@ replaying Frankl.StabilityRate
 replaying Frankl.SlotBound
 replaying Frankl.CutTables
 replaying Frankl.SixEdges
+replaying Frankl.ShiftedCounts
 replaying Frankl.TagLift
 replaying Frankl.Profile
 replaying Frankl.FaceNetwork
 replaying Frankl.Reserve
 replaying Frankl.PairCurve
+replaying Frankl.PetalGrowth
 replaying Frankl.MissingRow
 replaying Frankl.StopScore
 replaying Frankl.TwelvePoints
@@ -11980,8 +12417,10 @@ replaying Frankl.DoubleBudget
 replaying Frankl.Shortfall
 replaying Frankl.TriangleWedge
 replaying Frankl.CriticalSystem
+replaying Frankl.FourCharges
 replaying Frankl.SparseCharge
 replaying Frankl.RankTransfer
+replaying Frankl.PetalDeficit
 replaying Frankl.DirectionCuts
 replaying Frankl.BalanceTable
 replaying Frankl.WeightSecants
@@ -12078,6 +12517,7 @@ replaying Frankl.TriangleSigned
 replaying Frankl.ShadowEntry
 replaying Frankl.Atoms
 replaying Frankl.BareThree
+replaying Frankl.DegreeWindow
 replaying Frankl.SignalFifth
 replaying Frankl.MiddleTags
 replaying Frankl.ShadowBarrier

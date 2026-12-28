@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](proof-zh.md) · [Lean criterion](../formal/Frankl/FaceNetwork.lean) · [Algorithm](algorithm.md) · [Verification](verification.md)
 
+**[Average degree in linear systems](threshold.md).** At every uniformity $k\ge4$ the sufficient average improves on $(2^{k-1}-1)/(k-1)$. The gap to the construction is $O(k^2 4^{-k})$. [中文证明](threshold-zh.md) · [Quadratic criterion](../formal/Frankl/RayleighPrice.lean) · [Checks](verification.md#average-degree)
+
 **[Twelve new points for triples](triples.md).** Every non-FC triple system has such a witness regardless of the number of components. [中文证明](triples-zh.md) · [Lean construction](../formal/Frankl/TwelvePoints.lean) · [Classification check](verification.md#triple-extensions)
 
 **[Finite witnesses](witness.md).** Failure of FC can always be realized on at most $n^2+1$ points in total. The [constructor](extension.py) uses common new points to realize multiple copies of each test. [中文证明](witness-zh.md) · [Verification](verification.md#finite-extensions)

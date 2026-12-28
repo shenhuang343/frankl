@@ -10,6 +10,8 @@
 
 **任意指定集合族的 Frankl 完备性判据** · [中文证明](fc/proof-zh.md) · [英文证明](fc/README.md) · [Lean 等价定理](formal/Frankl/FaceNetwork.lean) · [算法和整数证书](fc/algorithm.md) · [核验范围](fc/verification.md)
 
+**线性四元族的平均度达到 $34/15$ 就完备，每个 $k\ge5$ 的平均度条件也有改进** · [中文证明](fc/threshold-zh.md) · [Lean 二次型判据](formal/Frankl/RayleighPrice.lean) · [一般上界](formal/Frankl/OptimalShift.lean) · [核验范围](fc/verification.md#average-degree)
+
 **三元族不完备时，十二个新点足以见证** · [中文证明](fc/triples-zh.md) · [任意多个分量的 Lean 构造](formal/Frankl/TwelvePoints.lean) · [分类复算与核验范围](fc/verification.md#triple-extensions)
 
 **不完备时，原点和新点合计至多 $n^2+1$ 个就能见证失败** · [中文证明与更紧上界](fc/witness-zh.md) · [Lean 主定理](formal/Frankl/SmallWitness.lean) · [17 点例子](fc/seventeen.py) · [核验范围](fc/verification.md#finite-extensions)
@@ -58,7 +60,7 @@
 | 横截数为 $t$，空行处非零的 $d$ 次多项式，其非零行在任一横截集上至少留下 $2^{t-d}$ 个互异投影 | [多项式定理](free/polynomial-zh.md) · [内部计数](free/residues-zh.md) | [Trace polynomials](free/polynomial.md) · [Internal row counts](free/residues.md) | [Lean](formal/Frankl/TracePolynomial.lean) · [四份证书](free/residues.txt) |
 | 十列取六列自由至 1,094 行 | [十列取六](free/six_in_ten-zh.md) | [Six free among ten](free/six_in_ten.md) | [整数和有理数核算](free/six_in_ten.txt) |
 | 十二列取七列自由至 750 行，十四列取八列至 800 行，另有十三及十六列结论 | [外部行对](free/pairs-zh.md) | [Nested pairs](free/pairs.md) | [两次核算](free/pairs.txt) |
-| 2824 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [2824 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
+| 2928 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [2928 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
 
 <details>
 <summary>更多中文证明与核验入口</summary>
@@ -67,7 +69,7 @@
 
 </details>
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 2824 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 2928 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -528,6 +530,12 @@ $$
 对任意不完备三元族，十二个新点足以构造一个并封闭扩张，使每个原标记点都严格低于一半。证明对同类分量轮换测试族，用十二个点的第六层容纳至多 924 次测试。分类依据 Long 第 2 版，另用流判据对 471 种添加方式逐一重算。对任意固定的有限种不完备分量，也有只依赖这些类型的新点上界。
 
 [中文证明](fc/triples-zh.md) · [English proof](fc/triples.md) · [Lean 定理](formal/Frankl/TwelvePoints.lean) · [分类与测试列表](fc/verification.md#triple-extensions)
+
+## 52. 线性族的平均度阈值
+
+线性四元族平均度达到 $34/15$ 就完备。更一般地，对每个 $k\ge4$，给出一个严格低于 $(2^{k-1}-1)/(k-1)$ 的充分界。另有任意大的极小完备族，删去一条边就给出下界。上下界之差为 $O(k^2 4^{-k})$。证明中的二次型判据也适用于大小不同的边。
+
+[中文证明](fc/threshold-zh.md) · [English proof](fc/threshold.md) · [四元族](formal/Frankl/DegreeShift.lean) · [一般上界](formal/Frankl/OptimalShift.lean) · [区间估计与核验范围](fc/verification.md#average-degree)
 
 <a name="reproduction"></a>
 

@@ -210,3 +210,27 @@ The [classification check](triple_class.py) starts with one triple. On all 471 o
 The [second check](triple_schedules.py) enumerates subsets on at most nine points to compute all sizes and balances. It reconstructs the [short lists](triple_powers.json) by increasing the count at a mark with largest remaining balance, starting from the positive part of each base balance scaled by the other base factors. It compares those lists with the saved file, checks the synchronous, single and paired inequalities and gives a supplementary bound of 851 tests. The [output](triple_schedules.txt) gives the type, $T$, first size beyond the synchronous table, largest cost in that table, number of positive sizes checked separately, maximum cost after splitting for these sizes (three for P1), and final budget.
 
 Here is the argument for the supplementary bound. P1 always costs at most three. For each other type and $m\ge T(T-1)$, writing $m=qT+r$ gives $q\ge r$, so $m=(q-r)T+r(T+1)$ costs at most $2T+1$. Below that threshold, initialize a cost of zero at zero and allow all positive multiples of any $g\ge T$ at cost $g$ up to the stated budget. Then for each $1\le r<T$ and in increasing order of $m\ge r$, allow the cost for $m-r$ plus the cost for $r$ from (2) or (4). Each update concatenates valid lists. An initial sentinel exceeds the budget and cannot create a successful bound. All 67,058 positive sizes below the six thresholds meet their budgets. These scripts are outside the Lean proofs.
+
+## Average degree
+
+[English proof](threshold.md) · [中文证明](threshold-zh.md) · [Examples](average_degree.txt)
+
+The 104 additional audited statements include the following results.
+
+* [PetalDeficit](../formal/Frankl/PetalDeficit.lean) starts with a non-FC linear system, recovers increasing events from the negative tests and obtains strict local inequalities simultaneously. [ShortestPetal](../formal/Frankl/ShortestPetal.lean) and [PetalComparison](../formal/Frankl/PetalComparison.lean) justify the choice of the minimizing set and the comparison between its points and the center.
+* [PetalSquare](../formal/Frankl/PetalSquare.lean) gives the weighted square bound. [PetalGrowth](../formal/Frankl/PetalGrowth.lean), [FourCharges](../formal/Frankl/FourCharges.lean) and [FourPetals](../formal/Frankl/FourPetals.lean) handle the size estimates, including all exceptional cases. [RayleighPrice](../formal/Frankl/RayleighPrice.lean) proves Theorem 2 for finite linear systems of possibly different edge sizes. The example showing sharpness of the local factor is a written calculation.
+* [DegreeShift](../formal/Frankl/DegreeShift.lean) proves the average degree test, including the two convenient integer conditions. [OptimalShift](../formal/Frankl/OptimalShift.lean) proves the optimized upper bound at every uniformity at least five and the comparison with $D/r$. These implications use the definition of FC directly. They do not require a classification of small systems or an enumeration.
+* [ShiftedCounts](../formal/Frankl/ShiftedCounts.lean) proves the average and minimality from the shifted neighbor counts. The negative conclusion after deletions assumes an infinite ambient label type. [ShiftCapacity](../formal/Frankl/ShiftCapacity.lean) checks feasibility, the rational incidence identities and individual row totals. [DegreeWindow](../formal/Frankl/DegreeWindow.lean) locates the root, justifies the integer choice and proves the interval estimates for the root formula. The actual construction of arbitrarily large linear systems by matching slots and graph lifts, the limiting argument after deleting one edge, the direct numerical comparison in (1) for quadruples and the asymptotic notation use written proofs.
+
+From the repository root on Python 3.10 or later run
+
+```sh
+python3 -IBS fc/average_degree.py | diff -u fc/average_degree.txt -
+python3 -IBS fc/critical.py | diff -u fc/critical.txt -
+```
+
+The [first program](average_degree.py) uses exact rational bisection to enclose the positive root. The upper endpoint gives a sufficient average, which it rounds upward to nine decimal places. The first rows give uniformity, construction average, sufficient average and Long's sufficient average. It checks the parameters and incidence identities through uniformity 256. The program fills low slots first to reduce the required number of copies. The formal argument uses equal proportions on both sides.
+
+For edge sizes three through eight, the program takes every nondecreasing tuple of local potentials from $\{1,2,3,5,8,13\}$. It evaluates the prices by testing every nonempty subset of each petal. For the tuples satisfying $B_i<y_i$ throughout, it checks (4) for all choices of local weights in $\{3,4\}$. The `local` lines give edge size, tuple count, retained count and checks. There are 459,728 such checks. This finite sample is supplementary to the general proof.
+
+For uniformities four through seven the program generates all edges of an example and recomputes all degrees, connectivity, distinct neighbors and the eigenvector equation from the sets. The `lift` lines give uniformity, shift, vertex and edge counts and the distribution of the number of high points per edge. The [underlying code](critical.py) also supports the earlier unshifted construction and reproduces its previous log. The programs are outside the Lean proofs.

@@ -174,7 +174,7 @@ The 46 statements for the [53/48 gap](../average/lines.md) include the [inductio
 
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 2824 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps`, `Frankl.EarlyProjection.usual` and `Frankl.RepeatedBlocks.multiply_bound` list only `propext`. The other 2821 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `19f9f6f13bcaa8695bb030bae42a3aabe2d9ff29759dd0e7912c43013bbde53e`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 2928 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps`, `Frankl.EarlyProjection.usual` and `Frankl.RepeatedBlocks.multiply_bound` list only `propext`. The other 2925 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `80a8c8a88706536681f96af134709488266cf92c1582df1bf76599f4a6889903`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 
@@ -197,6 +197,8 @@ The [level set argument](../average/levels.md) adds 111 statements. [MeanCriteri
 [FullRows](Frankl/FullRows.lean) through [SixInternal](Frankl/SixInternal.lean) add 42 statements on the [largest increasing subfamily](../average/inside.md). [InsideSharp](Frankl/InsideSharp.lean) gives the exact supremum with an arbitrary lower cutoff on the number of rows. [Scope and checks](../average/verification.md#largest-increasing-subfamily).
 
 The [face criterion](../fc/README.md) adds 82 statements. [FaceNetwork](Frankl/FaceNetwork.lean) gives the fixed-weight and existence equivalences for arbitrary prescribed sets. [CompleteTest](Frankl/CompleteTest.lean) also supplies the characterization using one negative test per marked point. [Scope and independent checks](../fc/verification.md).
+
+The [average degree results](../fc/threshold.md) add 104 statements. [RayleighPrice](Frankl/RayleighPrice.lean) proves the quadratic criterion. [DegreeShift](Frankl/DegreeShift.lean) gives the bound for quadruples and [OptimalShift](Frankl/OptimalShift.lean) optimizes the parameter at larger ranks. [DegreeWindow](Frankl/DegreeWindow.lean) controls the remaining interval. The [verification record](../fc/verification.md#average-degree) describes the proofs of the local counts and the separate graph constructions.
 
 The [twelve-point theorem for triples](../fc/triples.md) adds 113 statements. [TwelvePoints](Frankl/TwelvePoints.lean) gives the construction on any number of disjoint copies of seven explicit triple patterns, including relabellings and unused marks. Lean checks the balance tables from the generators. The [component classification and separate computation](../fc/verification.md#triple-extensions) use Python.
 

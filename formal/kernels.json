@@ -10,22 +10,22 @@
    {"output":
     {"proc":
      {"stdout":
-      "[anonymous]:thmDecl Frankl.SignalSign.polynomial_identity: lean4lean took 16181\n[anonymous]:thmDecl _private.Frankl.ReadP4.0.Frankl.RepeatedBlocks.read_P4._proof_1_1: lean4lean took 17141\n[anonymous]:thmDecl _private.Frankl.SixBlocks.0.Frankl.Restricted.negative_table._proof_1_1: lean4lean took 6520\n[anonymous]:thmDecl _private.Frankl.TripleP4.0.Frankl.RepeatedBlocks.small_P4._proof_1_1: lean4lean took 1686\n[anonymous]:thmDecl _private.Frankl.TripleP3.0.Frankl.RepeatedBlocks.small_P3._proof_1_1: lean4lean took 1778\n[anonymous]:thmDecl _private.Frankl.ReadP3.0.Frankl.RepeatedBlocks.read_P3._proof_1_1: lean4lean took 3368\n[anonymous]:thmDecl _private.Frankl.ReadD4.0.Frankl.RepeatedBlocks.read_D4._proof_1_1: lean4lean took 7836\n[anonymous]:thmDecl _private.Frankl.TripleD4.0.Frankl.RepeatedBlocks.small_D4._proof_1_1: lean4lean took 1371\n[anonymous]:thmDecl _private.Frankl.ReadD3.0.Frankl.RepeatedBlocks.read_D3._proof_1_1: lean4lean took 1580\n[anonymous]:thmDecl _private.Frankl.Vaughan.0.Frankl.Restricted.equal_table._proof_1_1: lean4lean took 4601\n[anonymous]:thmDecl _private.Frankl.Shortfall.0.Frankl.bend_bound._proof_1_8: lean4lean took 1239\n[anonymous]:thmDecl _private.Frankl.SixBlocks.0.Frankl.Restricted.positive_table._proof_1_1: lean4lean took 4621\nchecked 41897 declarations\n",
+      "[anonymous]:thmDecl Frankl.SignalSign.polynomial_identity: lean4lean took 15100\n[anonymous]:thmDecl _private.Frankl.ReadP4.0.Frankl.RepeatedBlocks.read_P4._proof_1_1: lean4lean took 12563\n[anonymous]:thmDecl _private.Frankl.SixBlocks.0.Frankl.Restricted.negative_table._proof_1_1: lean4lean took 5086\n[anonymous]:thmDecl _private.Frankl.TripleP4.0.Frankl.RepeatedBlocks.small_P4._proof_1_1: lean4lean took 1184\n[anonymous]:thmDecl _private.Frankl.TripleP3.0.Frankl.RepeatedBlocks.small_P3._proof_1_1: lean4lean took 1008\n[anonymous]:thmDecl _private.Frankl.ReadP3.0.Frankl.RepeatedBlocks.read_P3._proof_1_1: lean4lean took 2522\n[anonymous]:thmDecl _private.Frankl.ReadD4.0.Frankl.RepeatedBlocks.read_D4._proof_1_1: lean4lean took 6498\n[anonymous]:thmDecl _private.Frankl.TripleD4.0.Frankl.RepeatedBlocks.small_D4._proof_1_1: lean4lean took 1074\n[anonymous]:thmDecl _private.Frankl.ReadD3.0.Frankl.RepeatedBlocks.read_D3._proof_1_1: lean4lean took 1194\n[anonymous]:thmDecl _private.Frankl.Vaughan.0.Frankl.Restricted.equal_table._proof_1_1: lean4lean took 4177\n[anonymous]:thmDecl _private.Frankl.Shortfall.0.Frankl.bend_bound._proof_1_8: lean4lean took 1444\n[anonymous]:thmDecl _private.Frankl.SixBlocks.0.Frankl.Restricted.positive_table._proof_1_1: lean4lean took 5729\nchecked 42130 declarations\n",
       "stderr": ""}},
     "judgement": "success"},
    "con-ron":
    {"output":
     {"proc":
-     {"stdout": "con-ron: accepted 41900 declarations (--verified)\n",
+     {"stdout": "con-ron: accepted 42133 declarations (--verified)\n",
       "stderr":
       "con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\n"}},
     "judgement": "success"},
    "con-leche":
    {"output":
     {"proc":
-     {"stdout": "con-leche: accepted 41900 declarations (--verified)\n",
+     {"stdout": "con-leche: accepted 42133 declarations (--verified)\n",
       "stderr":
-      "con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\ncon-leche: stats: phases: parse 2.8s (index 0.0s), check 61.5s\ncon-leche: stats: check pool: 61.591s wall, 5 workers, 41900 records, busy 179.323s (58.2%); tail 36.349s after the last start, 5 busy then, 53.202s worker-time in it (29.2%)\ncon-leche: stats: slowest checks: 53.733s theorem Frankl.SignalSign.polynomial_identity (#29793); 11.971s theorem _private.Frankl.ReadP4.0.Frankl.RepeatedBlocks.read_P4._proof_1_1 (#41864)\ncon-leche: stats: peak RSS 1.61 GiB\n"}},
+      "con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\ncon-leche: stats: phases: parse 3.8s (index 0.0s), check 59.1s\ncon-leche: stats: check pool: 59.192s wall, 5 workers, 42133 records, busy 223.925s (75.6%); tail 20.908s after the last start, 5 busy then, 32.667s worker-time in it (31.2%)\ncon-leche: stats: slowest checks: 48.007s theorem Frankl.SignalSign.polynomial_identity (#29793); 11.462s theorem _private.Frankl.ReadP4.0.Frankl.RepeatedBlocks.read_P4._proof_1_1 (#41864)\ncon-leche: stats: peak RSS 1.75 GiB\n"}},
     "judgement": "success"},
    "Lean paranoid":
    {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},

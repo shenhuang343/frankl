@@ -63,9 +63,9 @@ def template(k, step=0):
     return low, edges
 
 
-def partite(k, step=0):
+def partite(k, step=0, *, system=None):
     """Replace each node by k copies and take the component of point zero."""
-    low, edges = template(k, step)
+    low, edges = template(k, step) if system is None else system
     incidence = defaultdict(list)
     for f, row in enumerate(edges):
         for j, x in enumerate(row):
@@ -206,7 +206,7 @@ def quadruples(t):
     return rows
 
 
-def actual(k, rows):
+def actual(k, rows, *, shift=0):
     """Use the set lists alone to reconstruct every degree, pair and sum."""
     graph = defaultdict(list)
     for row in rows:
@@ -222,7 +222,7 @@ def actual(k, rows):
     for x in queue:
         neighbours = graph[x]
         require(len(neighbours) == len(set(neighbours)))
-        require(sum(degree[y] for y in neighbours) == D*degree[x])
+        require(sum(degree[y]+shift for y in neighbours) == D*(degree[x]+shift))
         for y in neighbours:
             if y not in seen:
                 seen.add(y)

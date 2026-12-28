@@ -5671,3 +5671,212 @@ import Frankl
 #check Frankl.RepeatedBlocks.twelve_points
 #check Frankl.RepeatedBlocks.unused
 #check Frankl.RepeatedBlocks.twelve_with_unused
+
+#print axioms Frankl.DegreeBound.growing
+#print axioms Frankl.DegreeBound.absent_rises
+#print axioms Frankl.DegreeBound.absent_event
+#print axioms Frankl.DegreeBound.absent_model
+#print axioms Frankl.DegreeBound.defeats
+#print axioms Frankl.DegreeBound.one_choice
+#print axioms Frankl.DegreeBound.optimal
+#print axioms Frankl.DegreeBound.deficit
+#print axioms Frankl.DegreeBound.simultaneous
+#print axioms Frankl.DegreeBound.den_pos
+#print axioms Frankl.DegreeBound.den_mono
+#print axioms Frankl.DegreeBound.value
+#print axioms Frankl.DegreeBound.best_same_size
+#print axioms Frankl.DegreeBound.exchange
+#print axioms Frankl.DegreeBound.outranks
+#print axioms Frankl.DegreeBound.offer
+#print axioms Frankl.DegreeBound.swapped_offer
+#print axioms Frankl.DegreeBound.skip_one
+#print axioms Frankl.DegreeBound.trim
+#print axioms Frankl.DegreeBound.shift_cost
+#print axioms Frankl.DegreeBound.core_exists
+#print axioms Frankl.DegreeBound.Core.to_center
+#print axioms Frankl.DegreeBound.Core.charge
+#print axioms Frankl.DegreeBound.Core.offset
+#print axioms Frankl.DegreeBound.Core.at_least_two
+#print axioms Frankl.DegreeBound.cauchy
+#print axioms Frankl.DegreeBound.cost_nonneg
+#print axioms Frankl.DegreeBound.Core.square
+#print axioms Frankl.DegreeBound.totals
+#print axioms Frankl.DegreeBound.Core.global
+#print axioms Frankl.DegreeBound.Core.outside_count
+#print axioms Frankl.DegreeBound.Gain.next
+#print axioms Frankl.DegreeBound.first_gain
+#print axioms Frankl.DegreeBound.generic_gain
+#print axioms Frankl.DegreeBound.amplification
+#print axioms Frankl.DegreeBound.Core.ordinary
+#print axioms Frankl.DegreeBound.fifth_size
+#print axioms Frankl.DegreeBound.Core.five
+#print axioms Frankl.DegreeBound.Scale.pos
+#print axioms Frankl.DegreeBound.pair_fee
+#print axioms Frankl.DegreeBound.first_surplus
+#print axioms Frankl.DegreeBound.second_surplus
+#print axioms Frankl.DegreeBound.third_surplus
+#print axioms Frankl.DegreeBound.four_0
+#print axioms Frankl.DegreeBound.four_1
+#print axioms Frankl.DegreeBound.four_2
+#print axioms Frankl.DegreeBound.four_cost
+#print axioms Frankl.DegreeBound.Core.min_sum
+#print axioms Frankl.DegreeBound.rate_full
+#print axioms Frankl.DegreeBound.Core.cost_three
+#print axioms Frankl.DegreeBound.Core.first_two
+#print axioms Frankl.DegreeBound.Core.last_point
+#print axioms Frankl.DegreeBound.Core.four
+#print axioms Frankl.DegreeBound.local_bound
+#print axioms Frankl.DegreeBound.triples
+#print axioms Frankl.DegreeBound.rescale
+#print axioms Frankl.DegreeBound.edge_bound
+#print axioms Frankl.DegreeBound.strict_total
+#print axioms Frankl.DegreeBound.rayleigh
+#print axioms Frankl.DegreeBound.rayleigh_uniform
+#print axioms Frankl.DegreeBound.bit_range
+#print axioms Frankl.DegreeBound.bit_count
+#print axioms Frankl.DegreeBound.vals_near
+#print axioms Frankl.DegreeBound.val_squared
+#print axioms Frankl.DegreeBound.integer_gap
+#print axioms Frankl.DegreeBound.edge_value
+#print axioms Frankl.DegreeBound.den_formula
+#print axioms Frankl.DegreeBound.degree_value
+#print axioms Frankl.DegreeBound.degree_total
+#print axioms Frankl.DegreeBound.total_value
+#print axioms Frankl.DegreeBound.average_degree
+#print axioms Frankl.DegreeBound.four_uniform
+#print axioms Frankl.DegreeBound.five_uniform
+#print axioms Frankl.DegreeBound.root_spec
+#print axioms Frankl.DegreeBound.mass_pos
+#print axioms Frankl.DegreeBound.return_pos
+#print axioms Frankl.DegreeBound.difference
+#print axioms Frankl.DegreeBound.comparison
+#print axioms Frankl.DegreeBound.least_threshold
+#print axioms Frankl.DegreeBound.sharp
+#print axioms Frankl.DegreeBound.improvement
+#print axioms Frankl.DegreeBound.optimized
+#print axioms Frankl.DegreeBound.shifted_tight
+#print axioms Frankl.DegreeBound.minimal_shifted
+#print axioms Frankl.DegreeBound.sum_neighbours
+#print axioms Frankl.DegreeBound.high_ratio
+#print axioms Frankl.DegreeBound.shifted_mean
+#print axioms Frankl.DegreeBound.room_integer
+#print axioms Frankl.DegreeBound.scale_limit
+#print axioms Frankl.DegreeBound.larger
+#print axioms Frankl.DegreeBound.almost
+#print axioms Frankl.DegreeBound.allows_big
+#print axioms Frankl.DegreeBound.allows
+#print axioms Frankl.DegreeBound.proportional
+#print axioms Frankl.DegreeBound.agree
+#print axioms Frankl.DegreeBound.matching_slots
+#print axioms Frankl.DegreeBound.low_slots
+#print axioms Frankl.DegreeBound.high_slots
+#print axioms Frankl.DegreeBound.room_anti
+#print axioms Frankl.DegreeBound.cutoffs
+#print axioms Frankl.DegreeBound.integer_choice
+#print axioms Frankl.DegreeBound.change_mean
+#print axioms Frankl.DegreeBound.from_old
+#print axioms Frankl.DegreeBound.narrow
+#check Frankl.DegreeBound.growing
+#check Frankl.DegreeBound.absent_rises
+#check Frankl.DegreeBound.absent_event
+#check Frankl.DegreeBound.absent_model
+#check Frankl.DegreeBound.defeats
+#check Frankl.DegreeBound.one_choice
+#check Frankl.DegreeBound.optimal
+#check Frankl.DegreeBound.deficit
+#check Frankl.DegreeBound.simultaneous
+#check Frankl.DegreeBound.den_pos
+#check Frankl.DegreeBound.den_mono
+#check Frankl.DegreeBound.value
+#check Frankl.DegreeBound.best_same_size
+#check Frankl.DegreeBound.exchange
+#check Frankl.DegreeBound.outranks
+#check Frankl.DegreeBound.offer
+#check Frankl.DegreeBound.swapped_offer
+#check Frankl.DegreeBound.skip_one
+#check Frankl.DegreeBound.trim
+#check Frankl.DegreeBound.shift_cost
+#check Frankl.DegreeBound.core_exists
+#check Frankl.DegreeBound.Core.to_center
+#check Frankl.DegreeBound.Core.charge
+#check Frankl.DegreeBound.Core.offset
+#check Frankl.DegreeBound.Core.at_least_two
+#check Frankl.DegreeBound.cauchy
+#check Frankl.DegreeBound.cost_nonneg
+#check Frankl.DegreeBound.Core.square
+#check Frankl.DegreeBound.totals
+#check Frankl.DegreeBound.Core.global
+#check Frankl.DegreeBound.Core.outside_count
+#check Frankl.DegreeBound.Gain.next
+#check Frankl.DegreeBound.first_gain
+#check Frankl.DegreeBound.generic_gain
+#check Frankl.DegreeBound.amplification
+#check Frankl.DegreeBound.Core.ordinary
+#check Frankl.DegreeBound.fifth_size
+#check Frankl.DegreeBound.Core.five
+#check Frankl.DegreeBound.Scale.pos
+#check Frankl.DegreeBound.pair_fee
+#check Frankl.DegreeBound.first_surplus
+#check Frankl.DegreeBound.second_surplus
+#check Frankl.DegreeBound.third_surplus
+#check Frankl.DegreeBound.four_0
+#check Frankl.DegreeBound.four_1
+#check Frankl.DegreeBound.four_2
+#check Frankl.DegreeBound.four_cost
+#check Frankl.DegreeBound.Core.min_sum
+#check Frankl.DegreeBound.rate_full
+#check Frankl.DegreeBound.Core.cost_three
+#check Frankl.DegreeBound.Core.first_two
+#check Frankl.DegreeBound.Core.last_point
+#check Frankl.DegreeBound.Core.four
+#check Frankl.DegreeBound.local_bound
+#check Frankl.DegreeBound.triples
+#check Frankl.DegreeBound.rescale
+#check Frankl.DegreeBound.edge_bound
+#check Frankl.DegreeBound.strict_total
+#check Frankl.DegreeBound.rayleigh
+#check Frankl.DegreeBound.rayleigh_uniform
+#check Frankl.DegreeBound.bit_range
+#check Frankl.DegreeBound.bit_count
+#check Frankl.DegreeBound.vals_near
+#check Frankl.DegreeBound.val_squared
+#check Frankl.DegreeBound.integer_gap
+#check Frankl.DegreeBound.edge_value
+#check Frankl.DegreeBound.den_formula
+#check Frankl.DegreeBound.degree_value
+#check Frankl.DegreeBound.degree_total
+#check Frankl.DegreeBound.total_value
+#check Frankl.DegreeBound.average_degree
+#check Frankl.DegreeBound.four_uniform
+#check Frankl.DegreeBound.five_uniform
+#check Frankl.DegreeBound.root_spec
+#check Frankl.DegreeBound.mass_pos
+#check Frankl.DegreeBound.return_pos
+#check Frankl.DegreeBound.difference
+#check Frankl.DegreeBound.comparison
+#check Frankl.DegreeBound.least_threshold
+#check Frankl.DegreeBound.sharp
+#check Frankl.DegreeBound.improvement
+#check Frankl.DegreeBound.optimized
+#check Frankl.DegreeBound.shifted_tight
+#check Frankl.DegreeBound.minimal_shifted
+#check Frankl.DegreeBound.sum_neighbours
+#check Frankl.DegreeBound.high_ratio
+#check Frankl.DegreeBound.shifted_mean
+#check Frankl.DegreeBound.room_integer
+#check Frankl.DegreeBound.scale_limit
+#check Frankl.DegreeBound.larger
+#check Frankl.DegreeBound.almost
+#check Frankl.DegreeBound.allows_big
+#check Frankl.DegreeBound.allows
+#check Frankl.DegreeBound.proportional
+#check Frankl.DegreeBound.agree
+#check Frankl.DegreeBound.matching_slots
+#check Frankl.DegreeBound.low_slots
+#check Frankl.DegreeBound.high_slots
+#check Frankl.DegreeBound.room_anti
+#check Frankl.DegreeBound.cutoffs
+#check Frankl.DegreeBound.integer_choice
+#check Frankl.DegreeBound.change_mean
+#check Frankl.DegreeBound.from_old
+#check Frankl.DegreeBound.narrow
