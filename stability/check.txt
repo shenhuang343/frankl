@@ -1,0 +1,8 @@
+n, nonempty families, cubes, strict inequalities, positive-distance linear ties
+0 1 1 0 0
+1 3 3 0 0
+2 15 9 2 4
+3 255 27 192 36
+4 65535 81 65238 216
+Large-slice tests through r=12 2177939
+Attaining examples checked for j=1,...,16

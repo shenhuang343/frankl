@@ -7290,6 +7290,402 @@ Frankl.AverageGap.abundant.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.Cu
   (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
   (low : (∑ X ∈ P, ↑X.card) / ↑(Finset.card P) < Real.log ↑(Finset.card P) / (2 * Real.log 2) + 1 / 5) :
   ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+'Frankl.EdgeStability.dist_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.dist_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.size_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.fixed_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.agree_else' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.links_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.arcs_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.links_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.arcs_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.arcs_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.lift_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.stack_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.meet_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.meet_stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.stack_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.lift_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.lift_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.stack_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.edge_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.tile_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.tile_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.Box.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.tile_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.box_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.tile_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.low_tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.high_tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.tile_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.box_stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.cheapest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.expression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.rate_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.rate_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.entropy_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.entropy_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.face_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.add_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.nearby_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.climb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.upper_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.charge_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.exact_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.all_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.unique_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.link_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.internal_external' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.face_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.enlarged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.small_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.half_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.dyadic_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.dyadic_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.equal_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.which_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.power_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.same_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.union_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.links_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.edge_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.size_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.erase_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.example_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.example_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.example_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.example_nonbox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.example_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.example_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.ratio_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.ratio_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.dyadic_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.ellis_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.sharp_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.EdgeStability.dist_balance.{u_2} {β : Type u_2} [DecidableEq β] (A B : Finset β) :
+  Frankl.EdgeStability.dist A B + 2 * (A ∩ B).card = A.card + B.card
+Frankl.EdgeStability.symm.{u_2} {β : Type u_2} [DecidableEq β] (A B : Finset β) :
+  Frankl.EdgeStability.dist A B = Frankl.EdgeStability.dist B A
+Frankl.EdgeStability.through.{u_2} {β : Type u_2} [DecidableEq β] (A B C : Finset β) :
+  Frankl.EdgeStability.dist A C ≤ Frankl.EdgeStability.dist A B + Frankl.EdgeStability.dist B C
+Frankl.EdgeStability.dist_zero.{u_2} {β : Type u_2} [DecidableEq β] (A B : Finset β) :
+  Frankl.EdgeStability.dist A B = 0 ↔ A = B
+Frankl.EdgeStability.size_diff.{u_2} {β : Type u_2} [DecidableEq β] (A B : Finset β) :
+  A.card ≤ Frankl.EdgeStability.dist A B + B.card
+Frankl.EdgeStability.fixed_bit.{u_1} {α : Type u_1} [DecidableEq α] {X Y : Finset α} {i : α} (u : i ∉ X) (v : i ∉ Y) :
+  Frankl.EdgeStability.dist (insert i X) (insert i Y) = Frankl.EdgeStability.dist X Y
+Frankl.EdgeStability.opposite.{u_1} {α : Type u_1} [DecidableEq α] {X Y : Finset α} {i : α} (u : i ∉ X) (v : i ∉ Y) :
+  Frankl.EdgeStability.dist X (insert i Y) = Frankl.EdgeStability.dist X Y + 1
+Frankl.EdgeStability.agree_else.{u_1} {α : Type u_1} [DecidableEq α] {X Y : Finset α} {i j : α}
+  (t : Frankl.EdgeStability.dist X Y = 1) (a : i ∈ X) (b : i ∉ Y) (ne : j ≠ i) : j ∈ X ↔ j ∈ Y
+Frankl.EdgeStability.agree.{u_1} {α : Type u_1} [DecidableEq α] {X Y : Finset α} {i j : α}
+  (t : Frankl.EdgeStability.dist X Y = 1) (n : ¬(i ∈ X ↔ i ∈ Y)) (ne : j ≠ i) : j ∈ X ↔ j ∈ Y
+Frankl.EdgeStability.links_symm.{u_1} {α : Type u_1} [DecidableEq α] (A B : Frankl.CubeFamily α) :
+  Frankl.EdgeStability.links A B = Frankl.EdgeStability.links B A
+Frankl.EdgeStability.arcs_union.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} (d : Disjoint A B) :
+  Frankl.EdgeStability.arcs (A ∪ B) =
+    Frankl.EdgeStability.arcs A + Frankl.EdgeStability.arcs B + 2 * Frankl.EdgeStability.links A B
+Frankl.EdgeStability.once.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α}
+  (h : ∀ X ∈ A, ∀ Y ∈ B, ∀ Z ∈ B, Frankl.EdgeStability.dist X Y = 1 → Frankl.EdgeStability.dist X Z = 1 → Y = Z) :
+  Frankl.EdgeStability.links A B ≤ Finset.card A
+Frankl.EdgeStability.across.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {i : α}
+  (d : ∀ X ∈ A, ∀ Y ∈ B, ¬(i ∈ X ↔ i ∈ Y)) : Frankl.EdgeStability.links A B ≤ Finset.card A
+Frankl.EdgeStability.trim.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} (u : A ⊆ B)
+  (C : Frankl.CubeFamily α) : Frankl.EdgeStability.links A C ≤ Frankl.EdgeStability.links B C
+Frankl.EdgeStability.links_union.{u_1} {α : Type u_1} [DecidableEq α] {B C : Frankl.CubeFamily α}
+  (A : Frankl.CubeFamily α) (d : Disjoint B C) :
+  Frankl.EdgeStability.links A (B ∪ C) = Frankl.EdgeStability.links A B + Frankl.EdgeStability.links A C
+Frankl.EdgeStability.arcs_zero.{u_1} {α : Type u_1} [DecidableEq α] : Frankl.EdgeStability.arcs ∅ = 0
+Frankl.EdgeStability.arcs_one.{u_1} {α : Type u_1} [DecidableEq α] (X : Finset α) : Frankl.EdgeStability.arcs {X} = 0
+Frankl.EdgeStability.off.{u_1} {α : Type u_1} {A : Frankl.CubeFamily α} {X V : Finset α} {i : α} (hi : i ∉ V)
+  (a : A ⊆ V.powerset) (x : X ∈ A) : i ∉ X
+Frankl.EdgeStability.independent.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∉ V) (a : A ⊆ V.powerset) (B : Frankl.CubeFamily α) : Disjoint A (Finset.image (insert i) B)
+Frankl.EdgeStability.lift_inj.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∉ V) (a : A ⊆ V.powerset) : Set.InjOn (insert i) ↑A
+Frankl.EdgeStability.stack_size.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∉ V) (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) :
+  Finset.card (Frankl.EdgeStability.stack i A B) = Finset.card A + Finset.card B
+Frankl.EdgeStability.split.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (_hi : i ∉ V) (a : A ⊆ (insert i V).powerset) :
+  A = Frankl.EdgeStability.stack i (Frankl.face₀ V A) (Frankl.face₁ i V A)
+Frankl.EdgeStability.meet_image.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∉ V) (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) :
+  Finset.image (insert i) A ∩ Finset.image (insert i) B = Finset.image (insert i) (A ∩ B)
+Frankl.EdgeStability.meet_stack.{u_1} {α : Type u_1} [DecidableEq α] {A B P Q : Frankl.CubeFamily α} {V : Finset α}
+  {i : α} (hi : i ∉ V) (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) (p : P ⊆ V.powerset) (q : Q ⊆ V.powerset) :
+  Frankl.EdgeStability.stack i A B ∩ Frankl.EdgeStability.stack i P Q = Frankl.EdgeStability.stack i (A ∩ P) (B ∩ Q)
+Frankl.EdgeStability.stack_dist.{u_1} {α : Type u_1} [DecidableEq α] {A B P Q : Frankl.CubeFamily α} {V : Finset α}
+  {i : α} (hi : i ∉ V) (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) (p : P ⊆ V.powerset) (q : Q ⊆ V.powerset) :
+  Frankl.EdgeStability.dist (Frankl.EdgeStability.stack i A B) (Frankl.EdgeStability.stack i P Q) =
+    Frankl.EdgeStability.dist A P + Frankl.EdgeStability.dist B Q
+Frankl.EdgeStability.lift_links.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∉ V) (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) :
+  Frankl.EdgeStability.links A (Finset.image (insert i) B) = (A ∩ B).card
+Frankl.EdgeStability.lift_arcs.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∉ V) (a : A ⊆ V.powerset) :
+  Frankl.EdgeStability.arcs (Finset.image (insert i) A) = Frankl.EdgeStability.arcs A
+Frankl.EdgeStability.stack_arcs.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∉ V) (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) :
+  Frankl.EdgeStability.arcs (Frankl.EdgeStability.stack i A B) =
+    Frankl.EdgeStability.arcs A + Frankl.EdgeStability.arcs B + 2 * (A ∩ B).card
+Frankl.EdgeStability.tiny.{u_1} {α : Type u_1} {A : Frankl.CubeFamily α} (a : A ⊆ ∅.powerset) : A = ∅ ∨ A = {∅}
+Frankl.EdgeStability.edge_max.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) : Frankl.EdgeStability.arcs A ≤ 2 * Frankl.F (Finset.card A)
+Frankl.EdgeStability.tile_mem.{u_1} {α : Type u_1} [DecidableEq α] {X V S W : Finset α} :
+  X ∈ Frankl.EdgeStability.tile V S W ↔ X ⊆ V ∧ ∀ j ∈ V, j ∉ S → (j ∈ X ↔ j ∈ W)
+Frankl.EdgeStability.tile_sub.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} (S W : Finset α) :
+  Frankl.EdgeStability.tile V S W ⊆ V.powerset
+Frankl.EdgeStability.Box.sub.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  (b : Frankl.EdgeStability.Box V A) : A ⊆ V.powerset
+Frankl.EdgeStability.tile_zero.{u_1} {α : Type u_1} [DecidableEq α] (V S : Finset α) (s : S ⊆ V) :
+  Frankl.EdgeStability.tile V S ∅ = S.powerset
+Frankl.EdgeStability.box_zero.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) : Frankl.EdgeStability.Box V {∅}
+Frankl.EdgeStability.tile_size.{u_1} {α : Type u_1} [DecidableEq α] {V S : Finset α} (s : S ⊆ V) (W : Finset α) :
+  Finset.card (Frankl.EdgeStability.tile V S W) = 2 ^ S.card
+Frankl.EdgeStability.low_tile.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} (hi : i ∉ V)
+  (S W : Finset α) :
+  Frankl.face₀ V (Frankl.EdgeStability.tile (insert i V) S W) =
+    if i ∈ S ∨ i ∉ W then Frankl.EdgeStability.tile V S W else ∅
+Frankl.EdgeStability.high_tile.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} (hi : i ∉ V)
+  (S W : Finset α) :
+  Frankl.face₁ i V (Frankl.EdgeStability.tile (insert i V) S W) =
+    if i ∈ S ∨ i ∈ W then Frankl.EdgeStability.tile V S W else ∅
+Frankl.EdgeStability.tile_congr.{u_1} {α : Type u_1} [DecidableEq α] {U V S W T : Finset α} (t : ∀ j ∈ V, j ∈ S ↔ j ∈ T)
+  (w : ∀ j ∈ V, j ∈ W ↔ j ∈ U) : Frankl.EdgeStability.tile V S W = Frankl.EdgeStability.tile V T U
+Frankl.EdgeStability.box_stack.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∉ V) (b : Frankl.EdgeStability.Box V A) :
+  Frankl.EdgeStability.Box (insert i V) (Frankl.EdgeStability.stack i A ∅) ∧
+    Frankl.EdgeStability.Box (insert i V) (Frankl.EdgeStability.stack i ∅ A) ∧
+      Frankl.EdgeStability.Box (insert i V) (Frankl.EdgeStability.stack i A A)
+Frankl.EdgeStability.cheapest.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (A : Frankl.CubeFamily α) :
+  ∃ C,
+    Frankl.EdgeStability.Box V C ∧
+      ∀ (H : Frankl.CubeFamily α),
+        Frankl.EdgeStability.Box V H → Frankl.EdgeStability.dist A C ≤ Frankl.EdgeStability.dist A H
+Frankl.EdgeStability.expression : Frankl.EdgeStability.rate = 3 * Frankl.AverageGap.lg 3 - 4
+Frankl.EdgeStability.rate_lower : 3 / 4 ≤ Frankl.EdgeStability.rate
+Frankl.EdgeStability.rate_upper : Frankl.EdgeStability.rate ≤ 1
+Frankl.EdgeStability.positive : 0 ≤ Frankl.EdgeStability.rate
+Frankl.EdgeStability.entropy_rate {p : ℝ} (lo : 0 ≤ p) (hi : p ≤ 1 / 2) :
+  Frankl.EdgeStability.rate * min p (1 - 2 * p) ≤ Frankl.CommonBinary.h p - 2 * p
+Frankl.EdgeStability.entropy_scaled {a b : ℝ} (lo : 0 ≤ b) (hi : b ≤ a) :
+  Frankl.EdgeStability.rate * min b (a - b) ≤
+    (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a - b * Frankl.AverageGap.lg b - 2 * b
+Frankl.EdgeStability.face_rate {a b k : ℝ} (l : 0 ≤ k) (ha : k ≤ a) (hb : k ≤ b) :
+  Frankl.EdgeStability.rate * min (min a b) (a + b - 2 * k) ≤
+    (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a - b * Frankl.AverageGap.lg b - 2 * k
+Frankl.EdgeStability.nearby.{u_1} {α : Type u_1} [DecidableEq α] {A B P Q : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∉ V) (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) (p : Frankl.EdgeStability.Box V P)
+  (q : Frankl.EdgeStability.Box V Q) :
+  ∃ C,
+    Frankl.EdgeStability.Box (insert i V) C ∧
+      Frankl.EdgeStability.dist (Frankl.EdgeStability.stack i A B) C ≤
+        Frankl.EdgeStability.dist A P + Frankl.EdgeStability.dist B Q +
+          min (min (Finset.card A) (Finset.card B)) (Frankl.EdgeStability.dist A B)
+Frankl.EdgeStability.add_prices.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∉ V) (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) :
+  Frankl.EdgeStability.rate * ↑(min (min (Finset.card A) (Finset.card B)) (Frankl.EdgeStability.dist A B)) ≤
+    Frankl.EdgeStability.excess (Frankl.EdgeStability.stack i A B) - Frankl.EdgeStability.excess A -
+      Frankl.EdgeStability.excess B
+Frankl.EdgeStability.nearby_cube.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) (ne : Finset.Nonempty A) :
+  ∃ C,
+    Frankl.EdgeStability.Box V C ∧
+      Frankl.EdgeStability.rate * ↑(Frankl.EdgeStability.dist A C) ≤ Frankl.EdgeStability.excess A
+Frankl.EdgeStability.reflection {r k : ℕ} (p : k ≤ 2 ^ r) :
+  Frankl.EdgeStability.phi r (2 ^ r - k) = Frankl.EdgeStability.phi r k
+Frankl.EdgeStability.climb (r k : ℕ) : Frankl.EdgeStability.phi (r + 1) k = Frankl.EdgeStability.phi r k + ↑k
+Frankl.EdgeStability.minimum {r k : ℕ} (s : 3 * k ≤ 2 * 2 ^ r) : ↑k ≤ Frankl.EdgeStability.phi r k
+Frankl.EdgeStability.third {r k : ℕ} (s : 3 * k ≤ 2 ^ r) : 2 * ↑k ≤ Frankl.EdgeStability.phi r k
+Frankl.EdgeStability.sixth {r k : ℕ} (s : 6 * k ≤ 2 ^ r) : 3 * ↑k ≤ Frankl.EdgeStability.phi r k
+Frankl.EdgeStability.plateau {r k : ℕ} (lo : 2 ^ r ≤ 6 * k) (hi : 3 * k ≤ 2 * 2 ^ r) :
+  2 ^ r ≤ 2 * Frankl.EdgeStability.phi r k
+Frankl.EdgeStability.corner {r k : ℕ} (small : 4 * k ≤ 2 ^ r) :
+  4 * ↑k ≤ Frankl.EdgeStability.phi r k ∨ 2 ^ r + 4 * ↑k ≤ 4 * Frankl.EdgeStability.phi r k
+Frankl.EdgeStability.beyond {r u : ℕ} (lo : 2 ^ r ≤ u) (hi : 6 * u ≤ 7 * 2 ^ r) : 0 ≤ Frankl.EdgeStability.phi r u
+Frankl.EdgeStability.upper_floor {r u : ℕ} (lo : 2 ^ r ≤ 2 * u) (hi : 6 * u ≤ 7 * 2 ^ r) :
+  4 * (2 ^ r - ↑u) ≤ Frankl.EdgeStability.phi r u ∨
+    2 ^ r + 4 * (2 ^ r - ↑u) ≤ 4 * Frankl.EdgeStability.phi r u ∨ 2 ^ r ≤ 2 * Frankl.EdgeStability.phi r u
+Frankl.EdgeStability.charge_profile {r k t u v : ℕ} (small : 6 * t ≤ 2 ^ r) (big : 2 ^ r ≤ 2 * u)
+  (parts : u + v = 2 ^ r + t) (one : k ≤ u) (two : 2 * k ≤ 2 * v + 2 ^ r + 2 * t) :
+  2 * ↑v + 2 * ↑k ≤ 2 ^ r + Frankl.EdgeStability.phi r t + Frankl.EdgeStability.phi r u + Frankl.EdgeStability.phi r v
+Frankl.EdgeStability.exact_half {r k t u v : ℕ} (small : 6 * t ≤ 2 ^ r) (big : 2 ^ r ≤ 2 * u)
+  (parts : u + v = 2 ^ r + t) (one : k ≤ u) (two : 2 * k ≤ 2 * v + 2 ^ r + 2 * t) :
+  2 * Frankl.F (2 ^ r - t) + 2 * Frankl.F v + 2 * v + 2 * Frankl.F u + 2 * k + 2 ^ r ≤ (r + 1) * (2 * 2 ^ r)
+Frankl.EdgeStability.all_small {r t : ℕ} (small : 6 * t ≤ 2 ^ r) :
+  2 * Frankl.F (2 ^ r - t) + (r + 1) * (2 ^ r + t) + 2 ^ r ≤ (r + 1) * (2 * 2 ^ r)
+Frankl.EdgeStability.mismatch.{u_1} {α : Type u_1} [DecidableEq α] {X V S W : Finset α} (x : X ⊆ V)
+  (y : X ∉ Frankl.EdgeStability.tile V S W) : ∃ i ∈ V, i ∉ S ∧ ¬(i ∈ X ↔ i ∈ W)
+Frankl.EdgeStability.unique_link.{u_1} {α : Type u_1} [DecidableEq α] {X Y Z V S W : Finset α} (x : X ⊆ V)
+  (n : X ∉ Frankl.EdgeStability.tile V S W) (y : Y ∈ Frankl.EdgeStability.tile V S W)
+  (z : Z ∈ Frankl.EdgeStability.tile V S W) (p : Frankl.EdgeStability.dist X Y = 1)
+  (q : Frankl.EdgeStability.dist X Z = 1) : Y = Z
+Frankl.EdgeStability.link_count.{u_1} {α : Type u_1} [DecidableEq α] {A C : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) (c : Frankl.EdgeStability.Box V C) : Frankl.EdgeStability.links (A \ C) (A ∩ C) ≤ (A \ C).card
+Frankl.EdgeStability.pieces.{u_1} {α : Type u_1} [DecidableEq α] (A C : Frankl.CubeFamily α) :
+  Disjoint (A \ C) (A ∩ C) ∧ A \ C ∪ A ∩ C = A
+Frankl.EdgeStability.internal_external.{u_1} {α : Type u_1} [DecidableEq α] {A C : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) (c : Frankl.EdgeStability.Box V C) :
+  Frankl.EdgeStability.arcs A ≤ 2 * Frankl.F (A ∩ C).card + 2 * Frankl.F (A \ C).card + 2 * (A \ C).card
+Frankl.EdgeStability.separate.{u_1} {α : Type u_1} [DecidableEq α] (A : Frankl.CubeFamily α) (W : Finset α) (i : α) :
+  Disjoint (Frankl.EdgeStability.same A W i) (Frankl.EdgeStability.diff A W i) ∧
+    Frankl.EdgeStability.same A W i ∪ Frankl.EdgeStability.diff A W i = A
+Frankl.EdgeStability.different.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X Y W : Finset α} {i : α}
+  (x : X ∈ Frankl.EdgeStability.same A W i) (y : Y ∈ Frankl.EdgeStability.diff A W i) : ¬(i ∈ X ↔ i ∈ Y)
+Frankl.EdgeStability.face_eq.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) (W : Finset α) (i : α) :
+  Frankl.EdgeStability.same A W i ⊆ V.powerset ∧
+    Frankl.EdgeStability.diff A W i ⊆ V.powerset ∧
+      (Frankl.EdgeStability.same A W i).card + (Frankl.EdgeStability.diff A W i).card = Finset.card A ∧
+        Frankl.EdgeStability.arcs A =
+            Frankl.EdgeStability.arcs (Frankl.EdgeStability.same A W i) +
+                Frankl.EdgeStability.arcs (Frankl.EdgeStability.diff A W i) +
+              2 * Frankl.EdgeStability.links (Frankl.EdgeStability.same A W i) (Frankl.EdgeStability.diff A W i) ∧
+          Frankl.EdgeStability.links (Frankl.EdgeStability.same A W i) (Frankl.EdgeStability.diff A W i) ≤
+            (Frankl.EdgeStability.diff A W i).card
+Frankl.EdgeStability.unchanged.{u_1} {α : Type u_1} [DecidableEq α] {V S : Finset α} {i : α} (A : Frankl.CubeFamily α)
+  (W : Finset α) (u : i ∈ V) (n : i ∉ S) :
+  Frankl.EdgeStability.same A W i ∩ Frankl.EdgeStability.tile V S W = A ∩ Frankl.EdgeStability.tile V S W
+Frankl.EdgeStability.add_one.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X Y V S W : Finset α}
+  {i : α} (x : X ∈ Frankl.EdgeStability.same A W i ∩ Frankl.EdgeStability.tile V S W)
+  (y : Y ∈ Frankl.EdgeStability.diff A W i) (a : A ⊆ V.powerset) (z : Frankl.EdgeStability.dist X Y = 1) :
+  Y ∈ Frankl.EdgeStability.tile V (insert i S) W
+Frankl.EdgeStability.enlarged.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V S : Finset α} {i : α}
+  (a : A ⊆ V.powerset) (u : i ∈ V) (n : i ∉ S) (W : Finset α) :
+  Frankl.EdgeStability.links (Frankl.EdgeStability.same A W i) (Frankl.EdgeStability.diff A W i) +
+      (A ∩ Frankl.EdgeStability.tile V S W).card ≤
+    (Frankl.EdgeStability.same A W i \ Frankl.EdgeStability.tile V S W).card +
+      (A ∩ Frankl.EdgeStability.tile V (insert i S) W).card
+Frankl.EdgeStability.small_slices.{u_1} {α : Type u_1} [DecidableEq α] {V S W : Finset α} {A : Frankl.CubeFamily α}
+  (a : A ⊆ V.powerset) (s : S ⊆ V) (few : ∀ i ∈ V, i ∉ S → 2 * (Frankl.EdgeStability.diff A W i).card ≤ 2 ^ S.card) :
+  Frankl.EdgeStability.arcs A ≤
+    2 * Frankl.F (A ∩ Frankl.EdgeStability.tile V S W).card + (S.card + 1) * (A \ Frankl.EdgeStability.tile V S W).card
+Frankl.EdgeStability.half_cube.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V S : Finset α}
+  (a : A ⊆ V.powerset) (s : S ⊆ V) (W : Finset α) (m : Finset.card A = 2 * 2 ^ S.card)
+  (near : 3 * Frankl.EdgeStability.dist A (Frankl.EdgeStability.tile V S W) < 2 * Finset.card A)
+  (far : ∀ i ∈ V, i ∉ S → 2 * (A ∩ Frankl.EdgeStability.tile V (insert i S) W).card ≤ 3 * 2 ^ S.card) :
+  Frankl.EdgeStability.arcs A + 2 ^ S.card ≤ (S.card + 1) * (2 * 2 ^ S.card)
+Frankl.EdgeStability.dyadic_rate {j : ℕ} (p : 0 < j) : 2 * j ≤ 2 ^ j
+Frankl.EdgeStability.dyadic_profile (r j k : ℕ) (p : 0 < j) (small : 3 * k ≤ 2 ^ r) (far : 2 ^ r ≤ 2 ^ j * (2 * k)) :
+  j * 2 ^ r + 2 ^ j * (2 * k + 4 * Frankl.F k) ≤ 2 ^ j * (2 * (r * k))
+Frankl.EdgeStability.equal_size.{u_1} {α : Type u_1} [DecidableEq α] {A C : Frankl.CubeFamily α} {V : Finset α}
+  {d j₀ : ℕ} (a : A ⊆ V.powerset) (c : Frankl.EdgeStability.Box V C) (m : Finset.card A = 2 ^ d)
+  (e : Finset.card C = Finset.card A) (near : 3 * Frankl.EdgeStability.dist A C ≤ 2 * Finset.card A) (p : 0 < j₀)
+  (far : Finset.card A ≤ 2 ^ j₀ * Frankl.EdgeStability.dist A C) :
+  j₀ * Finset.card A + 2 ^ j₀ * Frankl.EdgeStability.arcs A ≤ 2 ^ j₀ * (d * Finset.card A)
+Frankl.EdgeStability.which_power {d r : ℕ} (x : 2 ^ r < 2 ^ d + 2 ^ d) (y : 2 ^ d < 3 * 2 ^ r) : r = d ∨ r + 1 = d
+Frankl.EdgeStability.power_excess.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {d : ℕ}
+  (m : Finset.card A = 2 ^ d) : Frankl.EdgeStability.excess A = ↑(Finset.card A) * ↑d - ↑(Frankl.EdgeStability.arcs A)
+Frankl.EdgeStability.same_dimension.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {d : ℕ} (a : A ⊆ V.powerset) (m : Finset.card A = 2 ^ d)
+  (few : 2 * Frankl.EdgeStability.arcs A + Finset.card A > 2 * (d * Finset.card A)) :
+  ∃ C,
+    Frankl.EdgeStability.Box V C ∧ Finset.card C = Finset.card A ∧ 3 * Frankl.EdgeStability.dist A C < 2 * Finset.card A
+Frankl.EdgeStability.dyadic.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {d j₀ : ℕ}
+  (a : A ⊆ V.powerset) (m : Finset.card A = 2 ^ d) (p : 0 < j₀)
+  (far :
+    ∀ (C : Frankl.CubeFamily α),
+      Frankl.EdgeStability.Box V C →
+        Finset.card C = Finset.card A → Finset.card A ≤ 2 ^ j₀ * Frankl.EdgeStability.dist A C) :
+  j₀ * Finset.card A + 2 ^ j₀ * Frankl.EdgeStability.arcs A ≤ 2 ^ j₀ * (d * Finset.card A)
+Frankl.EdgeStability.union_links.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α}
+  (C : Frankl.CubeFamily α) (d : Disjoint A B) :
+  Frankl.EdgeStability.links (A ∪ B) C = Frankl.EdgeStability.links A C + Frankl.EdgeStability.links B C
+Frankl.EdgeStability.parallel.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∉ V) (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) :
+  Frankl.EdgeStability.links (Finset.image (insert i) A) (Finset.image (insert i) B) = Frankl.EdgeStability.links A B
+Frankl.EdgeStability.whole.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} (hi : i ∉ V) :
+  (insert i V).powerset = Frankl.EdgeStability.stack i V.powerset V.powerset
+Frankl.EdgeStability.links_all.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) : Frankl.EdgeStability.links A V.powerset = V.card * Finset.card A
+Frankl.EdgeStability.edge_identity.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) : Frankl.EdgeStability.edgeBoundary V A + Frankl.EdgeStability.arcs A = V.card * Finset.card A
+Frankl.EdgeStability.size_log.{u_1} {α : Type u_1} {A : Frankl.CubeFamily α} {V : Finset α} {d : ℕ} (a : A ⊆ V.powerset)
+  (m : Finset.card A = 2 ^ d) : d ≤ V.card
+Frankl.EdgeStability.lower_bound.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {d j₀ : ℕ} (a : A ⊆ V.powerset) (m : Finset.card A = 2 ^ d) (p : 0 < j₀)
+  (far :
+    ∀ (C : Frankl.CubeFamily α),
+      Frankl.EdgeStability.Box V C →
+        Finset.card C = Finset.card A → Finset.card A ≤ 2 ^ j₀ * Frankl.EdgeStability.dist A C) :
+  2 ^ j₀ * ((V.card - d) * Finset.card A) + j₀ * Finset.card A ≤ 2 ^ j₀ * Frankl.EdgeStability.edgeBoundary V A
+Frankl.EdgeStability.erase_cube.{u_1} {α : Type u_1} [DecidableEq α] {X V : Finset α} (u : X ⊆ V) :
+  Frankl.EdgeStability.arcs (V.powerset.erase X) + 2 * V.card = V.card * 2 ^ V.card
+Frankl.EdgeStability.example_sub.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (i : α) :
+  Frankl.EdgeStability.exampleCube V i ⊆ (insert i V).powerset
+Frankl.EdgeStability.example_size.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} (hi : i ∉ V) :
+  Finset.card (Frankl.EdgeStability.exampleCube V i) = 2 ^ V.card
+Frankl.EdgeStability.example_arcs.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} (hi : i ∉ V)
+  (u : V.Nonempty) :
+  Frankl.EdgeStability.arcs (Frankl.EdgeStability.exampleCube V i) + 2 * V.card = V.card * 2 ^ V.card + 2
+Frankl.EdgeStability.example_nonbox.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} (hi : i ∉ V)
+  (p : 2 ≤ V.card) : ¬Frankl.EdgeStability.Box (insert i V) (Frankl.EdgeStability.exampleCube V i)
+Frankl.EdgeStability.example_far.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∉ V) (p : 2 ≤ V.card) (b : Frankl.EdgeStability.Box (insert i V) C) :
+  2 ≤ Frankl.EdgeStability.dist (Frankl.EdgeStability.exampleCube V i) C
+Frankl.EdgeStability.example_exact.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} {j₀ : ℕ} (hi : i ∉ V)
+  (p : 0 < j₀) (size : V.card = j₀ + 1) :
+  2 ^ j₀ * Frankl.EdgeStability.edgeBoundary (insert i V) (Frankl.EdgeStability.exampleCube V i) =
+    2 ^ j₀ * (((insert i V).card - V.card) * Finset.card (Frankl.EdgeStability.exampleCube V i)) +
+      j₀ * Finset.card (Frankl.EdgeStability.exampleCube V i)
+Frankl.EdgeStability.attained {j₀ : ℕ} (p : 0 < j₀) :
+  ∃ V,
+    ∃ A ⊆ V.powerset,
+      V.card = j₀ + 2 ∧
+        Finset.card A = 2 ^ (j₀ + 1) ∧
+          (∀ (C : Frankl.CubeFamily ℕ),
+              Frankl.EdgeStability.Box V C → Finset.card A ≤ 2 ^ j₀ * Frankl.EdgeStability.dist A C) ∧
+            2 ^ j₀ * Frankl.EdgeStability.edgeBoundary V A =
+              2 ^ j₀ * ((V.card - (j₀ + 1)) * Finset.card A) + j₀ * Finset.card A
+Frankl.EdgeStability.ratio_lower.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {d : ℕ}
+  (a : A ⊆ V.powerset) (m : Finset.card A = 2 ^ d) (j₀ : ℕ) :
+  ↑j₀ / 2 ^ j₀ ≤ Frankl.EdgeStability.normalized V A d ↔
+    2 ^ j₀ * ((V.card - d) * Finset.card A) + j₀ * Finset.card A ≤ 2 ^ j₀ * Frankl.EdgeStability.edgeBoundary V A
+Frankl.EdgeStability.ratio_exact.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {d j₀ : ℕ} (a : A ⊆ V.powerset) (m : Finset.card A = 2 ^ d)
+  (e : 2 ^ j₀ * Frankl.EdgeStability.edgeBoundary V A = 2 ^ j₀ * ((V.card - d) * Finset.card A) + j₀ * Finset.card A) :
+  Frankl.EdgeStability.normalized V A d = ↑j₀ / 2 ^ j₀
+Frankl.EdgeStability.dyadic_minimum {j₀ : ℕ} (p : 0 < j₀) : IsLeast (Frankl.EdgeStability.values j₀) (↑j₀ / 2 ^ j₀)
+Frankl.EdgeStability.ellis_eleven {j₀ : ℕ} (p : 0 < j₀) : sInf (Frankl.EdgeStability.values j₀) = ↑j₀ / 2 ^ j₀
+Frankl.EdgeStability.sharp_rate {γ : ℝ}
+  (valid :
+    ∀ (V : Finset ℕ),
+      ∀ A ⊆ V.powerset,
+        Finset.Nonempty A →
+          ∃ C, Frankl.EdgeStability.Box V C ∧ γ * ↑(Frankl.EdgeStability.dist A C) ≤ Frankl.EdgeStability.excess A) :
+  γ ≤ Frankl.EdgeStability.rate
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
@@ -7334,6 +7730,7 @@ replaying Frankl.CommonBlocks
 replaying Frankl.Rising
 replaying Frankl.StopRanks
 replaying Frankl.SignalTree
+replaying Frankl.Subcubes
 replaying Frankl.TrianglePrice
 replaying Frankl.RankBoundary
 replaying Frankl.SuffixFeedback
@@ -7367,6 +7764,7 @@ replaying Frankl.Harris
 replaying Frankl.CommonCoarse
 replaying Frankl.Transfer
 replaying Frankl.Intrinsic
+replaying Frankl.DyadicWitness
 replaying Frankl.GoldenRemainder
 replaying Frankl.SixTail
 replaying Frankl.RareBlock
@@ -7375,16 +7773,19 @@ replaying Frankl.SignalMean
 replaying Frankl.LocalWeights
 replaying Frankl.MarkedEntry
 replaying Frankl.SignalRoot
+replaying Frankl.CubeStability
 replaying Frankl.GoldenPair
 replaying Frankl.Projection
 replaying Frankl.TriangleAverage
 replaying Frankl.BlockTrace
+replaying Frankl.CubeMetric
 replaying Frankl.WeakBias
 replaying Frankl.CouplingRate
 replaying Frankl.Delayed
 replaying Frankl.CommonTree
 replaying Frankl.Wide
 replaying Frankl.CommonBinary
+replaying Frankl.HalfCube
 replaying Frankl.CommonFamily
 replaying Frankl.TriangleCondition
 replaying Frankl.IntervalBudget
@@ -7400,12 +7801,15 @@ replaying Frankl.RankDefect
 replaying Frankl.Arrows
 replaying Frankl.TraceReduction
 replaying Frankl.ExitFlow
+replaying Frankl.CubeOutside
+replaying Frankl.DyadicCube
 replaying Frankl.Multiple
 replaying Frankl.SmallColumns
 replaying Frankl.TraceAffine
 replaying Frankl.WeightedBit
 replaying Frankl.RetainedLoss
 replaying Frankl.InsideDensity
+replaying Frankl.StabilityRate
 replaying Frankl.SixEdges
 replaying Frankl.Profile
 replaying Frankl.Reserve
@@ -7420,6 +7824,7 @@ replaying Frankl.StopTail
 replaying Frankl.DoubleBudget
 replaying Frankl.Shortfall
 replaying Frankl.TriangleWedge
+replaying Frankl.HalfProfile
 replaying Frankl.Information
 replaying Frankl.JointRow
 replaying Frankl.ThreeMarks
@@ -7438,6 +7843,7 @@ replaying Frankl.FeedbackEntropy
 replaying Frankl.SignalRolle
 replaying Frankl.Allocation
 replaying Frankl.TraceTransform
+replaying Frankl.CubeStack
 replaying Frankl.CommonMixture
 replaying Frankl.BlockKernel
 replaying Frankl.RankPolynomial
@@ -7475,6 +7881,7 @@ replaying Frankl.WeightedMatch
 replaying Frankl.Envelope
 replaying Frankl.LabelExtension
 replaying Frankl.ZeroPrefix
+replaying Frankl.CubeBoundary
 replaying Frankl.TraceAccounting
 replaying Frankl.PrefixReserve
 replaying Frankl.TraceMasks

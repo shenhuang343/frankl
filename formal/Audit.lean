@@ -3433,3 +3433,210 @@ import Frankl
 #check Frankl.AverageGap.sparse_gap
 #check Frankl.AverageGap.strict_gap
 #check Frankl.AverageGap.abundant
+
+#print axioms Frankl.EdgeStability.dist_balance
+#print axioms Frankl.EdgeStability.symm
+#print axioms Frankl.EdgeStability.through
+#print axioms Frankl.EdgeStability.dist_zero
+#print axioms Frankl.EdgeStability.size_diff
+#print axioms Frankl.EdgeStability.fixed_bit
+#print axioms Frankl.EdgeStability.opposite
+#print axioms Frankl.EdgeStability.agree_else
+#print axioms Frankl.EdgeStability.agree
+#print axioms Frankl.EdgeStability.links_symm
+#print axioms Frankl.EdgeStability.arcs_union
+#print axioms Frankl.EdgeStability.once
+#print axioms Frankl.EdgeStability.across
+#print axioms Frankl.EdgeStability.trim
+#print axioms Frankl.EdgeStability.links_union
+#print axioms Frankl.EdgeStability.arcs_zero
+#print axioms Frankl.EdgeStability.arcs_one
+#print axioms Frankl.EdgeStability.off
+#print axioms Frankl.EdgeStability.independent
+#print axioms Frankl.EdgeStability.lift_inj
+#print axioms Frankl.EdgeStability.stack_size
+#print axioms Frankl.EdgeStability.split
+#print axioms Frankl.EdgeStability.meet_image
+#print axioms Frankl.EdgeStability.meet_stack
+#print axioms Frankl.EdgeStability.stack_dist
+#print axioms Frankl.EdgeStability.lift_links
+#print axioms Frankl.EdgeStability.lift_arcs
+#print axioms Frankl.EdgeStability.stack_arcs
+#print axioms Frankl.EdgeStability.tiny
+#print axioms Frankl.EdgeStability.edge_max
+#print axioms Frankl.EdgeStability.tile_mem
+#print axioms Frankl.EdgeStability.tile_sub
+#print axioms Frankl.EdgeStability.Box.sub
+#print axioms Frankl.EdgeStability.tile_zero
+#print axioms Frankl.EdgeStability.box_zero
+#print axioms Frankl.EdgeStability.tile_size
+#print axioms Frankl.EdgeStability.low_tile
+#print axioms Frankl.EdgeStability.high_tile
+#print axioms Frankl.EdgeStability.tile_congr
+#print axioms Frankl.EdgeStability.box_stack
+#print axioms Frankl.EdgeStability.cheapest
+#print axioms Frankl.EdgeStability.expression
+#print axioms Frankl.EdgeStability.rate_lower
+#print axioms Frankl.EdgeStability.rate_upper
+#print axioms Frankl.EdgeStability.positive
+#print axioms Frankl.EdgeStability.entropy_rate
+#print axioms Frankl.EdgeStability.entropy_scaled
+#print axioms Frankl.EdgeStability.face_rate
+#print axioms Frankl.EdgeStability.nearby
+#print axioms Frankl.EdgeStability.add_prices
+#print axioms Frankl.EdgeStability.nearby_cube
+#print axioms Frankl.EdgeStability.reflection
+#print axioms Frankl.EdgeStability.climb
+#print axioms Frankl.EdgeStability.minimum
+#print axioms Frankl.EdgeStability.third
+#print axioms Frankl.EdgeStability.sixth
+#print axioms Frankl.EdgeStability.plateau
+#print axioms Frankl.EdgeStability.corner
+#print axioms Frankl.EdgeStability.beyond
+#print axioms Frankl.EdgeStability.upper_floor
+#print axioms Frankl.EdgeStability.charge_profile
+#print axioms Frankl.EdgeStability.exact_half
+#print axioms Frankl.EdgeStability.all_small
+#print axioms Frankl.EdgeStability.mismatch
+#print axioms Frankl.EdgeStability.unique_link
+#print axioms Frankl.EdgeStability.link_count
+#print axioms Frankl.EdgeStability.pieces
+#print axioms Frankl.EdgeStability.internal_external
+#print axioms Frankl.EdgeStability.separate
+#print axioms Frankl.EdgeStability.different
+#print axioms Frankl.EdgeStability.face_eq
+#print axioms Frankl.EdgeStability.unchanged
+#print axioms Frankl.EdgeStability.add_one
+#print axioms Frankl.EdgeStability.enlarged
+#print axioms Frankl.EdgeStability.small_slices
+#print axioms Frankl.EdgeStability.half_cube
+#print axioms Frankl.EdgeStability.dyadic_rate
+#print axioms Frankl.EdgeStability.dyadic_profile
+#print axioms Frankl.EdgeStability.equal_size
+#print axioms Frankl.EdgeStability.which_power
+#print axioms Frankl.EdgeStability.power_excess
+#print axioms Frankl.EdgeStability.same_dimension
+#print axioms Frankl.EdgeStability.dyadic
+#print axioms Frankl.EdgeStability.union_links
+#print axioms Frankl.EdgeStability.parallel
+#print axioms Frankl.EdgeStability.whole
+#print axioms Frankl.EdgeStability.links_all
+#print axioms Frankl.EdgeStability.edge_identity
+#print axioms Frankl.EdgeStability.size_log
+#print axioms Frankl.EdgeStability.lower_bound
+#print axioms Frankl.EdgeStability.erase_cube
+#print axioms Frankl.EdgeStability.example_sub
+#print axioms Frankl.EdgeStability.example_size
+#print axioms Frankl.EdgeStability.example_arcs
+#print axioms Frankl.EdgeStability.example_nonbox
+#print axioms Frankl.EdgeStability.example_far
+#print axioms Frankl.EdgeStability.example_exact
+#print axioms Frankl.EdgeStability.attained
+#print axioms Frankl.EdgeStability.ratio_lower
+#print axioms Frankl.EdgeStability.ratio_exact
+#print axioms Frankl.EdgeStability.dyadic_minimum
+#print axioms Frankl.EdgeStability.ellis_eleven
+#print axioms Frankl.EdgeStability.sharp_rate
+#check Frankl.EdgeStability.dist_balance
+#check Frankl.EdgeStability.symm
+#check Frankl.EdgeStability.through
+#check Frankl.EdgeStability.dist_zero
+#check Frankl.EdgeStability.size_diff
+#check Frankl.EdgeStability.fixed_bit
+#check Frankl.EdgeStability.opposite
+#check Frankl.EdgeStability.agree_else
+#check Frankl.EdgeStability.agree
+#check Frankl.EdgeStability.links_symm
+#check Frankl.EdgeStability.arcs_union
+#check Frankl.EdgeStability.once
+#check Frankl.EdgeStability.across
+#check Frankl.EdgeStability.trim
+#check Frankl.EdgeStability.links_union
+#check Frankl.EdgeStability.arcs_zero
+#check Frankl.EdgeStability.arcs_one
+#check Frankl.EdgeStability.off
+#check Frankl.EdgeStability.independent
+#check Frankl.EdgeStability.lift_inj
+#check Frankl.EdgeStability.stack_size
+#check Frankl.EdgeStability.split
+#check Frankl.EdgeStability.meet_image
+#check Frankl.EdgeStability.meet_stack
+#check Frankl.EdgeStability.stack_dist
+#check Frankl.EdgeStability.lift_links
+#check Frankl.EdgeStability.lift_arcs
+#check Frankl.EdgeStability.stack_arcs
+#check Frankl.EdgeStability.tiny
+#check Frankl.EdgeStability.edge_max
+#check Frankl.EdgeStability.tile_mem
+#check Frankl.EdgeStability.tile_sub
+#check Frankl.EdgeStability.Box.sub
+#check Frankl.EdgeStability.tile_zero
+#check Frankl.EdgeStability.box_zero
+#check Frankl.EdgeStability.tile_size
+#check Frankl.EdgeStability.low_tile
+#check Frankl.EdgeStability.high_tile
+#check Frankl.EdgeStability.tile_congr
+#check Frankl.EdgeStability.box_stack
+#check Frankl.EdgeStability.cheapest
+#check Frankl.EdgeStability.expression
+#check Frankl.EdgeStability.rate_lower
+#check Frankl.EdgeStability.rate_upper
+#check Frankl.EdgeStability.positive
+#check Frankl.EdgeStability.entropy_rate
+#check Frankl.EdgeStability.entropy_scaled
+#check Frankl.EdgeStability.face_rate
+#check Frankl.EdgeStability.nearby
+#check Frankl.EdgeStability.add_prices
+#check Frankl.EdgeStability.nearby_cube
+#check Frankl.EdgeStability.reflection
+#check Frankl.EdgeStability.climb
+#check Frankl.EdgeStability.minimum
+#check Frankl.EdgeStability.third
+#check Frankl.EdgeStability.sixth
+#check Frankl.EdgeStability.plateau
+#check Frankl.EdgeStability.corner
+#check Frankl.EdgeStability.beyond
+#check Frankl.EdgeStability.upper_floor
+#check Frankl.EdgeStability.charge_profile
+#check Frankl.EdgeStability.exact_half
+#check Frankl.EdgeStability.all_small
+#check Frankl.EdgeStability.mismatch
+#check Frankl.EdgeStability.unique_link
+#check Frankl.EdgeStability.link_count
+#check Frankl.EdgeStability.pieces
+#check Frankl.EdgeStability.internal_external
+#check Frankl.EdgeStability.separate
+#check Frankl.EdgeStability.different
+#check Frankl.EdgeStability.face_eq
+#check Frankl.EdgeStability.unchanged
+#check Frankl.EdgeStability.add_one
+#check Frankl.EdgeStability.enlarged
+#check Frankl.EdgeStability.small_slices
+#check Frankl.EdgeStability.half_cube
+#check Frankl.EdgeStability.dyadic_rate
+#check Frankl.EdgeStability.dyadic_profile
+#check Frankl.EdgeStability.equal_size
+#check Frankl.EdgeStability.which_power
+#check Frankl.EdgeStability.power_excess
+#check Frankl.EdgeStability.same_dimension
+#check Frankl.EdgeStability.dyadic
+#check Frankl.EdgeStability.union_links
+#check Frankl.EdgeStability.parallel
+#check Frankl.EdgeStability.whole
+#check Frankl.EdgeStability.links_all
+#check Frankl.EdgeStability.edge_identity
+#check Frankl.EdgeStability.size_log
+#check Frankl.EdgeStability.lower_bound
+#check Frankl.EdgeStability.erase_cube
+#check Frankl.EdgeStability.example_sub
+#check Frankl.EdgeStability.example_size
+#check Frankl.EdgeStability.example_arcs
+#check Frankl.EdgeStability.example_nonbox
+#check Frankl.EdgeStability.example_far
+#check Frankl.EdgeStability.example_exact
+#check Frankl.EdgeStability.attained
+#check Frankl.EdgeStability.ratio_lower
+#check Frankl.EdgeStability.ratio_exact
+#check Frankl.EdgeStability.dyadic_minimum
+#check Frankl.EdgeStability.ellis_eleven
+#check Frankl.EdgeStability.sharp_rate

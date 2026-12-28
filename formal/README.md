@@ -166,9 +166,11 @@ The 49 statements for the [relative average size bound](../average/README.md) st
 
 The 48 statements for the [one-fifth gap](../average/gap.md) include the complete low-average theorem [AverageGap.abundant](Frankl/NearAverage.lean) and the stronger internal-density implication [AverageGap.sparse_gap](Frankl/NearAverage.lean). [Verification details](../average/verification.md#one-fifth-gap) list the seven modules and the separate tests.
 
+The 103 statements on [subcube stability](../stability/README.md) culminate in [EdgeStability.dyadic_minimum and ellis_eleven](Frankl/DyadicWitness.lean). [Statement audit and finite checks](../stability/verification.md) describe the full proof of the infimum formula for positive indices, the sharp linear coefficient and the treatment of arbitrary orientations.
+
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 1714 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps` and `Frankl.EarlyProjection.usual` list only `propext`. The other 1712 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `c8de4e390321bdee3be015656aabdae07d845cd9aef39a4639186710f9bf5a22`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 1817 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps` and `Frankl.EarlyProjection.usual` list only `propext`. The other 1815 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `a898322a3068b0fa78587a04ca4db35c05a79662c0a9fdb3ad3a7bee0d1da999`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 
