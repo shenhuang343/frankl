@@ -2714,3 +2714,130 @@ import Frankl
 #check Frankl.RankDefect.rank_bound
 #check Frankl.RankDefect.compare_add
 #check Frankl.RankDefect.tail_bound
+
+#print axioms Frankl.RareBlock.trace_closed
+#print axioms Frankl.RareBlock.trace_cap
+#print axioms Frankl.RareBlock.short_cover
+#print axioms Frankl.RareBlock.inside_cap
+#print axioms Frankl.RareBlock.avoidance
+#print axioms Frankl.RareBlock.daykin
+#print axioms Frankl.RareBlock.ratio
+#print axioms Frankl.RareBlock.capacity
+#print axioms Frankl.JointRow.initial
+#print axioms Frankl.JointRow.side_iff
+#print axioms Frankl.JointRow.flip
+#print axioms Frankl.JointRow.cross
+#print axioms Frankl.JointRow.sides_disjoint
+#print axioms Frankl.JointRow.tip_out
+#print axioms Frankl.JointRow.earlier_union
+#print axioms Frankl.JointRow.tip_union
+#print axioms Frankl.JointRow.retained
+#print axioms Frankl.JointRow.costs
+#print axioms Frankl.JointRow.degree_delete
+#print axioms Frankl.JointRow.both_large
+#print axioms Frankl.JointRow.four
+#print axioms Frankl.FiveBottom.cell_mem
+#print axioms Frankl.FiveBottom.cell_size
+#print axioms Frankl.FiveBottom.trace_space
+#print axioms Frankl.FiveBottom.two_sides
+#print axioms Frankl.FiveBottom.half_cube
+#print axioms Frankl.FiveBottom.type_of
+#print axioms Frankl.FiveBottom.between
+#print axioms Frankl.FiveBottom.marks
+#print axioms Frankl.FiveBottom.kind
+#print axioms Frankl.FiveBottom.upper_rows
+#print axioms Frankl.FiveBottom.exterior
+#print axioms Frankl.FiveBottom.off_joint
+#print axioms Frankl.FiveBottom.joint_mass
+#print axioms Frankl.FiveBottom.joint_cap
+#print axioms Frankl.FiveBottom.parts
+#print axioms Frankl.FiveBottom.rare
+#print axioms Frankl.FiveBottom.second_product
+#print axioms Frankl.FiveBottom.second_cap
+#print axioms Frankl.FiveBottom.eight
+#print axioms Frankl.TwoMarks.sub
+#print axioms Frankl.TwoMarks.closed
+#print axioms Frankl.TwoMarks.gain
+#print axioms Frankl.TwoMarks.local_fill
+#print axioms Frankl.TwoMarks.missing_erase
+#print axioms Frankl.TwoMarks.deg_bound
+#print axioms Frankl.TwoMarks.deg_mono
+#print axioms Frankl.TwoMarks.one
+#print axioms Frankl.TwoMarks.remove_joint
+#print axioms Frankl.TwoMarks.drop_one
+#print axioms Frankl.TwoMarks.patterns
+#print axioms Frankl.TwoMarks.two_counts
+#print axioms Frankl.TwoMarks.two
+#print axioms Frankl.SidePair.delete_degree
+#print axioms Frankl.SidePair.third_point
+#print axioms Frankl.SidePair.mirror
+#print axioms Frankl.SidePair.has_first
+#print axioms Frankl.SidePair.one_sided
+#print axioms Frankl.SidePair.degree_floor
+#print axioms Frankl.SidePair.hit
+#print axioms Frankl.SidePair.side_point
+#print axioms Frankl.SidePair.coincide
+#print axioms Frankl.SidePair.pair
+#check Frankl.RareBlock.trace_closed
+#check Frankl.RareBlock.trace_cap
+#check Frankl.RareBlock.short_cover
+#check Frankl.RareBlock.inside_cap
+#check Frankl.RareBlock.avoidance
+#check Frankl.RareBlock.daykin
+#check Frankl.RareBlock.ratio
+#check Frankl.RareBlock.capacity
+#check Frankl.JointRow.initial
+#check Frankl.JointRow.side_iff
+#check Frankl.JointRow.flip
+#check Frankl.JointRow.cross
+#check Frankl.JointRow.sides_disjoint
+#check Frankl.JointRow.tip_out
+#check Frankl.JointRow.earlier_union
+#check Frankl.JointRow.tip_union
+#check Frankl.JointRow.retained
+#check Frankl.JointRow.costs
+#check Frankl.JointRow.degree_delete
+#check Frankl.JointRow.both_large
+#check Frankl.JointRow.four
+#check Frankl.FiveBottom.cell_mem
+#check Frankl.FiveBottom.cell_size
+#check Frankl.FiveBottom.trace_space
+#check Frankl.FiveBottom.two_sides
+#check Frankl.FiveBottom.half_cube
+#check Frankl.FiveBottom.type_of
+#check Frankl.FiveBottom.between
+#check Frankl.FiveBottom.marks
+#check Frankl.FiveBottom.kind
+#check Frankl.FiveBottom.upper_rows
+#check Frankl.FiveBottom.exterior
+#check Frankl.FiveBottom.off_joint
+#check Frankl.FiveBottom.joint_mass
+#check Frankl.FiveBottom.joint_cap
+#check Frankl.FiveBottom.parts
+#check Frankl.FiveBottom.rare
+#check Frankl.FiveBottom.second_product
+#check Frankl.FiveBottom.second_cap
+#check Frankl.FiveBottom.eight
+#check Frankl.TwoMarks.sub
+#check Frankl.TwoMarks.closed
+#check Frankl.TwoMarks.gain
+#check Frankl.TwoMarks.local_fill
+#check Frankl.TwoMarks.missing_erase
+#check Frankl.TwoMarks.deg_bound
+#check Frankl.TwoMarks.deg_mono
+#check Frankl.TwoMarks.one
+#check Frankl.TwoMarks.remove_joint
+#check Frankl.TwoMarks.drop_one
+#check Frankl.TwoMarks.patterns
+#check Frankl.TwoMarks.two_counts
+#check Frankl.TwoMarks.two
+#check Frankl.SidePair.delete_degree
+#check Frankl.SidePair.third_point
+#check Frankl.SidePair.mirror
+#check Frankl.SidePair.has_first
+#check Frankl.SidePair.one_sided
+#check Frankl.SidePair.degree_floor
+#check Frankl.SidePair.hit
+#check Frankl.SidePair.side_point
+#check Frankl.SidePair.coincide
+#check Frankl.SidePair.pair

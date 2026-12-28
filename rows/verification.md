@@ -421,3 +421,19 @@ Both programs include all labelled union-closed $H$ containing the full set for 
 * [matching_check.py](matching_check.py) splits on the final coordinate. Its upper face contains the top of the smaller cube, and its lower face is an arbitrary union-closed subfamily of the stabiliser of the upper face. Only the upper face is reduced by permutations, with its exact orbit size as multiplicity. For full coverage at label $j$, the largest available base is the intersection of all rows $Y$ omitting $j$ for which $Y\cup\{j\}\notin H$, with empty intersection convention $V\setminus\{j\}$. This is optimal because conditioning additional coordinates to be present can only increase the probability of the increasing shadow event. The program counts full eligibility directly and checks both examples. It does not construct assignments. In [the output](matching-check.txt), the entries of each dimension line are dimension, number of families, global stops, direct and other requests on those stops, additional families admitting full local coverage, and the last count split by number of rows.
 
 At five points the two counts agree on 2,747,402 families, 2,033,230 stops, 51,302,800 direct and 14,360,410 additional requests on those stops and 6,180 further families with full coverage. The C++ run checks another 1,586,217 combinations of local bases up to domination outside the stops.
+
+## Five complete edges
+
+**AI research draft without independent human peer review.** The [eight-point argument](bottom.md) has two routes. The first uses [653 members](fifteen.md), the star restriction on triples, and the six-point cap on quadruples. These local checks need Bash, Python 3.10 or later and the files in the repository. Run from the root.
+
+~~~sh
+set -eo pipefail
+python3 -IBS free/check.py | diff -u free/checked.txt -
+python3 -IBS free/recount.py | diff -u free/recounted.txt -
+python3 -IBS free/tests.py | diff -u free/tests.txt -
+python3 -IBS free/quad.py | diff -u <(head -5 free/balance.txt) -
+~~~
+
+The last command uses two enumerations of candidate lists of seven quadruples on six points. The [first five lines](../free/balance.txt) include 6,435 lists, 6,165 passing the common-point test and 22 representatives. See the [local verification notes](../free/verification.md#small-exclusions). Section 6 of the proof uses just the five-point tests for the local cap on seven points but requires the stronger [701-member bound](bridge.md). The section gives all seven arithmetic checks.
+
+For the general [product inequality](../formal/Frankl/RareBlock.lean), [joint rows](../formal/Frankl/JointRow.lean), [eight-point bound](../formal/Frankl/FiveBottom.lean), [two-mark completion](../formal/Frankl/TwoMarks.lean) and [second high-degree point](../formal/Frankl/SidePair.lean), see the [Lean replay](../formal/README.md#separate-kernel-checks). The inputs to `Diagram`, in particular the [five-base order](directions-zh.md), and the local cap are explicit. The deductions about generators at the end of Section 5 and the second route in Section 6 are outside the current formalization.
