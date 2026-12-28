@@ -10,7 +10,7 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 
 **Rank tails, projections and a 701-set bound for Frankl’s conjecture** · [19-page research draft](docs/frankl-projections-v1.pdf) · [TeX source](docs/frankl-projections-v1.tex) · [Code and certificates at the cited revision](https://github.com/shenhuang343/frankl/tree/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79)
 
-**[An additive gap of 71/47 above Reimer's bound](average/truncation.md)** gives a low-average case of Frankl's conjecture in every dimension. One may include the empty set when computing the mean. [Lean proof](formal/Frankl/FullCriterion.lean) · [中文证明](average/truncation-zh.md) · [Verification](average/verification.md#truncation-and-integer-scores) · [Earlier 7/5 result](average/minimum.md)
+**[An additive gap of 8/5 above Reimer's bound](average/levels.md)** gives a low-average case of Frankl's conjecture in every dimension. One may add the empty set before computing the mean. [Lean proof](formal/Frankl/MeanCriterion.lean) · [中文证明](average/levels-zh.md) · [Verification](average/verification.md#level-sets-and-parity) · [Earlier 71/47 result](average/truncation.md)
 
 **[Lifting pairs and retaining divergence](rows/band.md)** extends the counterexample bound to **731 sets**. [Numerical checks](rows/verification.md#extension-to-731) · [中文证明](rows/band-zh.md)
 
@@ -50,10 +50,11 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 
 ## Lean 4 and Mathlib
 
-The [audit](formal/Audit.lean) lists 2189 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
+The [audit](formal/Audit.lean) lists 2300 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
 
 | Lean declaration | Scope |
 | --- | --- |
+| [`Frankl.LevelGap.augmented`](formal/Frankl/MeanCriterion.lean) | The $8/5$ mean size criterion after adjoining the empty set. The conclusion uses the original row count. |
 | [`Frankl.CountAll.augmented`](formal/Frankl/FullCriterion.lean) | The $71/47$ mean size criterion, with the option of adding the empty set before testing. |
 | [`Frankl.MinimumShadow.abundant`](formal/Frankl/ShadowCriterion.lean) | The $7/5$ criterion, also available as an [integer test](average/minimum.md). |
 | [`Frankl.ClassAverage.abundant`](formal/Frankl/ClassCriterion.lean) | The dimension-free criterion using generator classes. |

@@ -9107,6 +9107,424 @@ Frankl.Avoidance.arbitrarily_large (m : ℕ) {ε : ℝ} (e : 0 < ε) :
   ∃ x ∈ Frankl.Avoidance.attainable m, x < Frankl.ClassAverage.thirdRate + ε
 Frankl.Avoidance.optimal (m : ℕ) : IsGLB (Frankl.Avoidance.attainable m) Frankl.ClassAverage.thirdRate
 Frankl.Avoidance.limit (m : ℕ) : sInf (Frankl.Avoidance.attainable m) = 1 + Frankl.AverageGap.lg 3 / 2
+'Frankl.LevelGap.integrate_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.segment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.in_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.sum_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.alternate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.next_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.steep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.zero_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.payment_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.all_narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.all_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.fees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.linear_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.constant_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.as_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.Sound.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.Sound.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.twoA_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.twoA_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.twoB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.twoB_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.twoC_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.twoC_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.twoD_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.twoD_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.oneA_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.oneA_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.oneB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.oneB_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.oneC_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.oneC_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.oneD_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.oneD_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.levelA_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.levelA_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.levelB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.levelB_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.levelC_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.levelC_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.levelD_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.levelD_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.levelE_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.levelE_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.half_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.sixty_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.rate_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.rate_sixty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.middle_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.smaller_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.compare_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.compare_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.compare_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.targets_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.clip_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.clip_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.int_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.zero_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.short_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.five_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.upper_knot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.log_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.short_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.low_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.log_seven_sixths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.ratio_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.ratio_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.log_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.spare_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.middle_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.middle_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.long_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.long_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.sixty_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.compare_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.short_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.no_integer_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.log_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.strict_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.exact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.full_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.abundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.abundant_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.empty_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.augmented_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.augmented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LevelGap.augmented_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.LevelGap.integrate_signed.{u_2} {β : Type u_2} (A : Finset β) (w f : β → ℝ) {b M : ℝ} (lo : ∀ x ∈ A, 0 ≤ w x)
+  (hi : ∀ x ∈ A, w x ≤ M) (hm : 0 ≤ M) (level : ∀ (t : ℝ), 0 < t → t ≤ M → ∑ x ∈ A with t ≤ w x, f x ≤ b) :
+  ∑ x ∈ A, w x * f x ≤ M * b
+Frankl.LevelGap.segment_bound {a b : ℝ} (s : a ≤ b) (x : ℝ) : 0 ≤ min x b - min x a ∧ min x b - min x a ≤ b - a
+Frankl.LevelGap.in_segment {a b x r : ℝ} (p : 0 < r) (q : r ≤ b - a) : r ≤ min x b - min x a ↔ r + a ≤ x
+Frankl.LevelGap.sum_cap.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {t : ℝ}
+  (p : A ⊆ V.powerset) (ht : 0 ≤ t) : ∑ Y ∈ V.powerset, Frankl.Truncation.capped A t Y = Frankl.LevelGap.height A t
+Frankl.LevelGap.across.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {a b ρ θ : ℝ}
+  (c : Frankl.Closed A) (p : A ⊆ V.powerset) (sa : 0 ≤ a) (s : a ≤ b) (q : Frankl.LevelGap.ExpandsOn V A a b ρ θ) :
+  ρ * (Frankl.LevelGap.height A b - Frankl.LevelGap.height A a) + θ * (b - a) ≤
+    Frankl.Truncation.varSum V (Frankl.Truncation.capped A b) -
+      Frankl.Truncation.varSum V (Frankl.Truncation.capped A a)
+Frankl.LevelGap.alternate.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (A : Frankl.CubeFamily α) (u : ℝ) :
+  Frankl.LevelGap.Wide V A u ∨ Frankl.LevelGap.Narrow V A u
+Frankl.LevelGap.next_height.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (A : Frankl.CubeFamily α) {n : ℕ}
+  (p : 0 < n) : Frankl.LevelGap.Wide V A (1 / ↑n) ∨ Frankl.LevelGap.Narrow V A (1 / (↑n + 1))
+Frankl.LevelGap.plain.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {a ρ : ℝ}
+  (c : Frankl.Closed A) (p : Frankl.Truncation.Expands V.card (Frankl.ClassAverage.domain A).card ρ) (sa : 0 ≤ a)
+  (b : ℝ) : Frankl.LevelGap.ExpandsOn V A a b ρ 0
+Frankl.LevelGap.steep.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {a u : ℝ}
+  (x : Frankl.LevelGap.Narrow V A u) (h : u ≤ a) (b : ℝ) : Frankl.LevelGap.ExpandsOn V A a b 3 0
+Frankl.LevelGap.flat.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {a b v : ℝ}
+  (c : Frankl.Closed A) (x : Frankl.LevelGap.Wide V A v) (h : b ≤ v) (sa : 0 ≤ a)
+  (k : 3 * (Frankl.ClassAverage.domain A).card ≤ 2 ^ V.card) : Frankl.LevelGap.ExpandsOn V A a b 0 (2 ^ V.card / 2)
+Frankl.LevelGap.zero_change.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (C : Frankl.CubeFamily α) :
+  Frankl.LevelGap.change V C 0 = 0 ∧ Frankl.LevelGap.height C 0 = 0
+Frankl.LevelGap.single.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α} {t ρ : ℝ}
+  (c : Frankl.Closed C) (p : C ⊆ V.powerset)
+  (h : Frankl.Truncation.Expands V.card (Frankl.ClassAverage.domain C).card ρ) (t0 : 0 ≤ t) :
+  ρ * Frankl.LevelGap.height C t ≤ Frankl.LevelGap.change V C t
+Frankl.LevelGap.intervals.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α}
+  {a b e t u v : ℝ} (c : Frankl.Closed C) (p : C ⊆ V.powerset)
+  (d : 3 * (Frankl.ClassAverage.domain C).card ≤ 2 ^ V.card) (l : Frankl.LevelGap.Narrow V C u)
+  (k : Frankl.LevelGap.Wide V C v) (r : Frankl.LevelGap.Order u v t e a b) :
+  2 * Frankl.LevelGap.height C t + (Frankl.LevelGap.height C t - Frankl.LevelGap.height C e) -
+        2 * (Frankl.LevelGap.height C b - Frankl.LevelGap.height C a) +
+      2 ^ V.card / 2 * (b - a) ≤
+    Frankl.LevelGap.change V C t
+Frankl.LevelGap.charged.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α}
+  {E : α → Frankl.CubeFamily α} {i j : ℕ} (c : Frankl.Closed C) (m : Frankl.Classes.Matches V C E) (a : C ⊆ V.powerset)
+  (s : Frankl.MinimumShadow.Admits V E i j) (u : i ≤ j) (v : 0 < j) :
+  Frankl.LevelGap.Debited V C (∑ X ∈ C, (↑V.card - 2 * ↑X.card)) (↑i / ↑j)
+Frankl.LevelGap.payment_dual.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {i j : ℕ}
+  (p : B ⊆ V.powerset) (h : Frankl.LocalWeights.Stable A B)
+  (s : Frankl.MinimumShadow.Admits V (Frankl.StopEvents.avoid V A B) i j) (u : i ≤ j) (v : 0 < j) :
+  Frankl.LevelGap.Debited V (Frankl.StopEvents.dual V B) (Frankl.MinimumShadow.surplus V B) (↑i / ↑j)
+Frankl.LevelGap.all_narrow.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (C : Frankl.CubeFamily α) :
+  Frankl.LevelGap.Narrow V C 1
+Frankl.LevelGap.all_wide.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (C : Frankl.CubeFamily α) :
+  Frankl.LevelGap.Wide V C 0
+Frankl.LevelGap.fees.{u_1} {α : Type u_1} [DecidableEq α] (C : Frankl.CubeFamily α) (L z γ β t e a b : ℝ) :
+  ∑ X ∈ C,
+      Frankl.LevelGap.fee L z γ β t e a b (↑(Frankl.gens C X).card)
+        (Frankl.ClassAverage.omissions (Frankl.gens C X).card) =
+    L * ↑(Finset.card C) - β * Frankl.LevelGap.height C t +
+            ∑ X ∈ C, Frankl.Truncation.unpaid t γ (Frankl.gens C X).card -
+          (Frankl.LevelGap.height C t - Frankl.LevelGap.height C e) +
+        2 * (Frankl.LevelGap.height C b - Frankl.LevelGap.height C a) -
+      z / 2 * (b - a) * ↑(Frankl.ClassAverage.domain C).card
+Frankl.LevelGap.price.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α} {u v γ z T : ℝ}
+  (c : Frankl.Closed C) (p : C ⊆ V.powerset) (d : 3 * (Frankl.ClassAverage.domain C).card ≤ 2 ^ V.card)
+  (k : Frankl.LevelGap.Debited V C T γ) (y : z * ↑(Frankl.ClassAverage.domain C).card = 2 ^ V.card)
+  (m : Frankl.LevelGap.Narrow V C u) (w : Frankl.LevelGap.Wide V C v) : Frankl.LevelGap.Charges C T z γ 2 u v
+Frankl.LevelGap.extra.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α} {β γ T : ℝ}
+  (c : Frankl.Closed C) (p : C ⊆ V.powerset)
+  (g : Frankl.Truncation.Expands V.card (Frankl.ClassAverage.domain C).card β) (k : Frankl.LevelGap.Debited V C T γ)
+  (z : ℝ) (y : 2 < β) : Frankl.LevelGap.Charges C T z γ β 1 0
+Frankl.LevelGap.linear_cap {t p : ℝ} (r : Frankl.LevelGap.Piecewise t) {k : ℕ} (h : 2 ≤ k) (l : 0 ≤ p) (v : p ≤ 1) :
+  min 1 (t * ((1 + p) * 2 ^ k)) = (1 - p) * min 1 (t * 2 ^ k) + p * min 1 (t * 2 ^ (k + 1))
+Frankl.LevelGap.constant_cap {t x : ℝ} (r : Frankl.LevelGap.Piecewise t) (h : 128 ≤ x) : min 1 (t * x) = min 1 (t * 128)
+Frankl.LevelGap.as_bill (L z γ β t e a b x y : ℝ) :
+  Frankl.LevelGap.fee L z γ β t e a b x y =
+    Frankl.Truncation.bill L γ t x y + (1 - β) * min 1 (t * x) + min 1 (e * x) + 2 * (min 1 (b * x) - min 1 (a * x)) -
+      z / 2 * (b - a) * x
+Frankl.LevelGap.between {a b t e L z β γ p : ℝ} (s : Frankl.LevelGap.Pieces t e a b) {k : ℕ} (h : 2 ≤ k) (l : 0 ≤ p)
+  (v : p ≤ 1) (g : 0 ≤ γ) :
+  Frankl.LevelGap.fee L z γ β t e a b ((1 + p) * 2 ^ k) (↑k + p) ≤
+    (1 - p) * Frankl.LevelGap.fee L z γ β t e a b (2 ^ k) ↑k +
+      p * Frankl.LevelGap.fee L z γ β t e a b (2 ^ (k + 1)) (↑k + 1)
+Frankl.LevelGap.after {a b t e x L z β γ : ℝ} (s : Frankl.LevelGap.Pieces t e a b) (h : 128 ≤ x) (g : 0 ≤ γ) (q : 0 ≤ z)
+  (v : a ≤ b) :
+  Frankl.LevelGap.fee L z γ β t e a b x (6 + x / 128) ≤ Frankl.LevelGap.fee L z γ β t e a b 128 7 + (x - 128) / 128
+Frankl.LevelGap.component.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {a b t e u v β γ z T : ℝ}
+  (h : Frankl.LevelGap.Charges C T z γ β u v) (r : Frankl.LevelGap.Order u v t e a b) (w : β = 2 ∨ e = t ∧ a = b)
+  (s : Frankl.LevelGap.Pieces t e a b) (d : 0 ≤ z) (x : 0 ≤ γ) (y : γ ≤ 1) (L : ℝ) :
+  Frankl.LevelGap.Sound C L T (Frankl.LevelGap.fee L z γ β t e a b)
+Frankl.LevelGap.merge.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {p L T : ℝ} {f g : ℝ → ℝ → ℝ}
+  (s : Frankl.LevelGap.Sound C L T f) (t : Frankl.LevelGap.Sound C L T g) (h : 0 ≤ p) (k : p ≤ 1) :
+  Frankl.LevelGap.Sound C L T (Frankl.Truncation.mix p f g)
+Frankl.LevelGap.Sound.point.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {L T R : ℝ} {f : ℝ → ℝ → ℝ}
+  (s : Frankl.LevelGap.Sound C L T f) (r : Frankl.LevelGap.Pass f R) (j : ℕ) (p : 0 < j) :
+  f (↑j) (Frankl.ClassAverage.omissions j) ≤ R * ↑j
+Frankl.LevelGap.Sound.bound.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {L T R : ℝ} {f : ℝ → ℝ → ℝ}
+  (s : Frankl.LevelGap.Sound C L T f) (r : Frankl.LevelGap.Pass f R) :
+  L * ↑(Finset.card C) - T ≤ R * ↑(Frankl.ClassAverage.domain C).card
+Frankl.LevelGap.twoA_sound.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {z γ T : ℝ}
+  (h : Frankl.LevelGap.Charges C T z γ 2 1 1) (r : Frankl.Truncation.Rates z γ) :
+  Frankl.LevelGap.Sound C 2 T (Frankl.LevelGap.twoAFee z γ)
+Frankl.LevelGap.twoA_pass {z γ : ℝ} (r : Frankl.Truncation.Rates z γ) :
+  Frankl.LevelGap.Pass (Frankl.LevelGap.twoAFee z γ) (14 / 125 * z)
+Frankl.LevelGap.twoB_sound.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {z γ T : ℝ}
+  (h : Frankl.LevelGap.Charges C T z γ 2 (1 / 2) (1 / 2)) (r : Frankl.Truncation.Rates z γ) :
+  Frankl.LevelGap.Sound C 2 T (Frankl.LevelGap.twoBFee z γ)
+Frankl.LevelGap.twoB_pass {z γ : ℝ} (r : Frankl.Truncation.Rates z γ) :
+  Frankl.LevelGap.Pass (Frankl.LevelGap.twoBFee z γ) (14 / 125 * z)
+Frankl.LevelGap.twoC_sound.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {z γ T : ℝ}
+  (h : Frankl.LevelGap.Charges C T z γ 2 (1 / 3) (1 / 4)) (r : Frankl.Truncation.Rates z γ) :
+  Frankl.LevelGap.Sound C 2 T (Frankl.LevelGap.twoCFee z γ)
+Frankl.LevelGap.twoC_pass {z γ : ℝ} (r : Frankl.Truncation.Rates z γ) :
+  Frankl.LevelGap.Pass (Frankl.LevelGap.twoCFee z γ) (14 / 125 * z)
+Frankl.LevelGap.twoD_sound.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {z γ T : ℝ}
+  (h : Frankl.LevelGap.Charges C T z γ 2 (1 / 4) 0) (r : Frankl.Truncation.Rates z γ) :
+  Frankl.LevelGap.Sound C 2 T (Frankl.LevelGap.twoDFee z γ)
+Frankl.LevelGap.twoD_pass {z γ : ℝ} (r : Frankl.Truncation.Rates z γ) :
+  Frankl.LevelGap.Pass (Frankl.LevelGap.twoDFee z γ) (14 / 125 * z)
+Frankl.LevelGap.oneA_sound.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {z γ T : ℝ}
+  (h : Frankl.LevelGap.Charges C T z γ 2 1 (1 / 4)) (r : Frankl.Truncation.Rates z γ) :
+  Frankl.LevelGap.Sound C 1 T (Frankl.LevelGap.oneAFee z γ)
+Frankl.LevelGap.oneA_pass {z γ : ℝ} (r : Frankl.Truncation.Rates z γ) :
+  Frankl.LevelGap.Pass (Frankl.LevelGap.oneAFee z γ) (37 / 1000 * z)
+Frankl.LevelGap.oneB_sound.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {z γ T : ℝ}
+  (h : Frankl.LevelGap.Charges C T z γ 2 (1 / 4) (1 / 8)) (r : Frankl.Truncation.Rates z γ) :
+  Frankl.LevelGap.Sound C 1 T (Frankl.LevelGap.oneBFee z γ)
+Frankl.LevelGap.oneB_pass {z γ : ℝ} (r : Frankl.Truncation.Rates z γ) :
+  Frankl.LevelGap.Pass (Frankl.LevelGap.oneBFee z γ) (37 / 1000 * z)
+Frankl.LevelGap.oneC_sound.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {z γ T : ℝ}
+  (h : Frankl.LevelGap.Charges C T z γ 2 (1 / 8) (1 / 16)) (r : Frankl.Truncation.Rates z γ) :
+  Frankl.LevelGap.Sound C 1 T (Frankl.LevelGap.oneCFee z γ)
+Frankl.LevelGap.oneC_pass {z γ : ℝ} (r : Frankl.Truncation.Rates z γ) :
+  Frankl.LevelGap.Pass (Frankl.LevelGap.oneCFee z γ) (37 / 1000 * z)
+Frankl.LevelGap.oneD_sound.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {z γ T : ℝ}
+  (h : Frankl.LevelGap.Charges C T z γ 2 (1 / 16) 0) (r : Frankl.Truncation.Rates z γ) :
+  Frankl.LevelGap.Sound C 1 T (Frankl.LevelGap.oneDFee z γ)
+Frankl.LevelGap.oneD_pass {z γ : ℝ} (r : Frankl.Truncation.Rates z γ) :
+  Frankl.LevelGap.Pass (Frankl.LevelGap.oneDFee z γ) (37 / 1000 * z)
+Frankl.LevelGap.levelA_sound.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {z γ T : ℝ}
+  (h : Frankl.LevelGap.Charges C T z γ 2 1 (1 / 32)) (r : Frankl.Truncation.Rates z γ) :
+  Frankl.LevelGap.Sound C 0 T (Frankl.LevelGap.levelAFee z γ)
+Frankl.LevelGap.levelA_pass {z γ : ℝ} (r : Frankl.Truncation.Rates z γ) (top : z ≤ 5) :
+  Frankl.LevelGap.Pass (Frankl.LevelGap.levelAFee z γ) (1 / 100 * z)
+Frankl.LevelGap.levelB_sound.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {z γ T : ℝ}
+  (h : Frankl.LevelGap.Charges C T z γ 2 (1 / 32) (1 / 64)) (r : Frankl.Truncation.Rates z γ) :
+  Frankl.LevelGap.Sound C 0 T (Frankl.LevelGap.levelBFee z γ)
+Frankl.LevelGap.levelB_pass {z γ : ℝ} (r : Frankl.Truncation.Rates z γ) (top : z ≤ 5) :
+  Frankl.LevelGap.Pass (Frankl.LevelGap.levelBFee z γ) (1 / 100 * z)
+Frankl.LevelGap.levelC_sound.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {z γ T : ℝ}
+  (h : Frankl.LevelGap.Charges C T z γ 2 (1 / 64) 0) (r : Frankl.Truncation.Rates z γ) :
+  Frankl.LevelGap.Sound C 0 T (Frankl.LevelGap.levelCFee z γ)
+Frankl.LevelGap.levelC_pass {z γ : ℝ} (r : Frankl.Truncation.Rates z γ) (top : z ≤ 5) :
+  Frankl.LevelGap.Pass (Frankl.LevelGap.levelCFee z γ) (1 / 100 * z)
+Frankl.LevelGap.levelD_sound.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {T : ℝ}
+  (h : Frankl.LevelGap.Charges C T 5 (3 / 5) (5 / 2) 1 0) : Frankl.LevelGap.Sound C 0 T Frankl.LevelGap.levelDFee
+Frankl.LevelGap.levelD_pass : Frankl.LevelGap.Pass Frankl.LevelGap.levelDFee (1 / 125 * 5)
+Frankl.LevelGap.levelE_sound.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {T : ℝ}
+  (h : Frankl.LevelGap.Charges C T 6 (1 / 2) 3 1 0) : Frankl.LevelGap.Sound C 0 T Frankl.LevelGap.levelEFee
+Frankl.LevelGap.levelE_pass : Frankl.LevelGap.Pass Frankl.LevelGap.levelEFee (1 / 125 * 6)
+Frankl.LevelGap.half_price {k r : ℕ} (h : 7 * k ≤ 6 * 2 ^ r) :
+  k + 2 * (2 * Frankl.F (2 ^ r - k)) ≤ 2 * (r * (2 ^ r - k))
+Frankl.LevelGap.sixty_price {k r : ℕ} (h : 6 * k ≤ 5 * 2 ^ r) :
+  3 * k + 5 * (2 * Frankl.F (2 ^ r - k)) ≤ 5 * (r * (2 ^ r - k))
+Frankl.LevelGap.rate_half.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (d : Frankl.MinimumShadow.Controls V A B) (l : 2 ^ V.card ≤ 7 * (Frankl.UnionImage.cone V B).card) :
+  Frankl.MinimumShadow.Admits V (Frankl.StopEvents.avoid V A B) 1 2
+Frankl.LevelGap.rate_sixty.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (d : Frankl.MinimumShadow.Controls V A B) (l : 2 ^ V.card ≤ 6 * (Frankl.UnionImage.cone V B).card) :
+  Frankl.MinimumShadow.Admits V (Frankl.StopEvents.avoid V A B) 3 5
+Frankl.LevelGap.middle_shadow.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (h : Frankl.LocalWeights.Stable A B) (d : Frankl.MinimumShadow.Controls V A B)
+  (l : 2 ^ V.card ≤ 6 * (Frankl.UnionImage.cone V B).card) (s : 5 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) :
+  -Frankl.MinimumShadow.surplus V B ≤ 1 / 125 * 2 ^ V.card
+Frankl.LevelGap.smaller_shadow.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (h : Frankl.LocalWeights.Stable A B) (d : Frankl.MinimumShadow.Controls V A B)
+  (l : 2 ^ V.card ≤ 7 * (Frankl.UnionImage.cone V B).card) (s : 6 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) :
+  -Frankl.MinimumShadow.surplus V B ≤ 1 / 125 * 2 ^ V.card
+Frankl.LevelGap.compare_two.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α} {z γ T : ℝ}
+  (f : Frankl.LevelGap.Cases V C T z γ) (r : Frankl.Truncation.Rates z γ) :
+  2 * ↑(Finset.card C) - T ≤ 14 / 125 * z * ↑(Frankl.ClassAverage.domain C).card
+Frankl.LevelGap.compare_one.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α} {z γ T : ℝ}
+  (f : Frankl.LevelGap.Cases V C T z γ) (r : Frankl.Truncation.Rates z γ) :
+  ↑(Finset.card C) - T ≤ 37 / 1000 * z * ↑(Frankl.ClassAverage.domain C).card
+Frankl.LevelGap.compare_zero.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α} {z γ T : ℝ}
+  (f : Frankl.LevelGap.Cases V C T z γ) (r : Frankl.Truncation.Rates z γ) (s : z ≤ 5) :
+  -T ≤ 1 / 100 * z * ↑(Frankl.ClassAverage.domain C).card
+Frankl.LevelGap.costs.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (h : Frankl.LocalWeights.Stable A B) (d : Frankl.MinimumShadow.Controls V A B)
+  (l : 2 ^ V.card ≤ 6 * (Frankl.UnionImage.cone V B).card) (s : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) :
+  ∃ γ,
+    Frankl.Truncation.Rates (2 ^ V.card / ↑(Frankl.UnionImage.cone V B).card) γ ∧
+      Frankl.LevelGap.Cases V (Frankl.StopEvents.dual V B) (Frankl.MinimumShadow.surplus V B)
+        (2 ^ V.card / ↑(Frankl.UnionImage.cone V B).card) γ
+Frankl.LevelGap.targets_small {N h b o T : ℝ} (f : Frankl.MinimumShadow.Facts N h b o T) (s : 6 * h ≤ N)
+  (g : N ≤ 7 * h → -T ≤ 1 / 125 * N) : Frankl.LevelGap.Targets N b T
+Frankl.LevelGap.targets.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (h : Frankl.LocalWeights.Stable A B) (d : Frankl.MinimumShadow.Controls V A B)
+  (s : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) :
+  Frankl.LevelGap.Targets (2 ^ V.card) (↑(Finset.card B)) (Frankl.MinimumShadow.surplus V B)
+Frankl.LevelGap.clip_le (k u : ℕ) : Frankl.LevelGap.clip k u ≤ u
+Frankl.LevelGap.clip_score {k m u w : ℕ} (h : k * m ≤ 2 * w + u) : k * m ≤ 2 * w + Frankl.LevelGap.clip k u
+Frankl.LevelGap.int_top {n b y : ℕ} {h o : ℝ} (f : Frankl.MinimumShadow.Facts (2 ^ n) h (↑b) o (2 * ↑y - ↑n * ↑b))
+  (t : ↑b ≤ h) (g : Frankl.LevelGap.Targets (2 ^ n) (↑b) (2 * ↑y - ↑n * ↑b)) : Frankl.LevelGap.Top n b y
+Frankl.LevelGap.extend {n a b x y : ℕ} (lo : Frankl.LevelGap.Discrete n a x) (hi : Frankl.LevelGap.Top n b y) :
+  Frankl.LevelGap.Discrete (n + 1) (a + b) (x + y + b)
+Frankl.LevelGap.zero_dimension.{u_1} {α : Type u_1} [DecidableEq α] (P : Frankl.CubeFamily α) :
+  Frankl.LevelGap.Discrete 0 (P ∩ ∅.powerset).card (∑ X ∈ P ∩ ∅.powerset, X.card)
+Frankl.LevelGap.discrete.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (V : Finset α) :
+  Frankl.LevelGap.Discrete V.card (P ∩ V.powerset).card (∑ X ∈ P ∩ V.powerset, X.card)
+Frankl.LevelGap.tight {n : ℕ} (large : 7 ≤ n) : Frankl.LevelGap.Tight n
+Frankl.LevelGap.table {n m u : ℕ} (d : Frankl.LevelGap.Discrete n m u) (large : 7 ≤ n) :
+  Frankl.LevelGap.Envelope (2 ^ n) ↑n ↑m ↑u
+Frankl.LevelGap.short_table {n m u : ℕ} (d : Frankl.LevelGap.Discrete n m u) (small : n ≤ 6) :
+  m ≤ 19 ∧ 8 * m ≤ 2 * u + 12 ∧ 9 * m ≤ 2 * u + 24
+Frankl.LevelGap.five_bounds : 23 / 10 ≤ Frankl.AverageGap.lg 5 ∧ Frankl.AverageGap.lg 5 ≤ 7 / 3
+Frankl.LevelGap.upper_knot : 33 / 10 ≤ Frankl.AverageGap.lg (197 / 20)
+Frankl.LevelGap.log_four : Frankl.AverageGap.lg 16 = 4
+Frankl.LevelGap.dense {n : ℕ} {m w : ℝ} (s : Frankl.LevelGap.Envelope (2 ^ n) (↑n) m w) (size : 2 ^ n ≤ 16 * m) :
+  Frankl.LevelGap.need m < 2 * w
+Frankl.LevelGap.short_chord {m w : ℝ} (h : 5 ≤ m) (l : m ≤ 16) (v : 8 * m ≤ 2 * w + 12) : Frankl.LevelGap.need m ≤ 2 * w
+Frankl.LevelGap.low_dimension {n m w : ℕ} (c : Frankl.LevelGap.Discrete n m w) (s : n ≤ 6) (p : 5 ≤ m) :
+  Frankl.LevelGap.need ↑m ≤ 2 * ↑w
+Frankl.LevelGap.log_seven_sixths : Frankl.AverageGap.lg (7 / 6) ≤ 9 / 40
+Frankl.LevelGap.ratio_five {a b : ℝ} (e : 0 ≤ a) (p : 0 < b) (s : a ≤ 5 * b) :
+  a * (Frankl.AverageGap.lg (a + b) - Frankl.AverageGap.lg a) ≤ 25 / 19 * b
+Frankl.LevelGap.ratio_six {a b : ℝ} (e : 0 ≤ a) (p : 0 < b) (s : a ≤ 6 * b) :
+  a * (Frankl.AverageGap.lg (a + b) - Frankl.AverageGap.lg a) ≤ 27 / 20 * b
+Frankl.LevelGap.log_affine {m : ℝ} {n : ℕ} (p : 0 < m) (s : 8 * m ≤ 2 ^ n) (l : 2 ^ n ≤ 32 * m) :
+  2 ^ n - 8 * m ≤ 12 * m * (↑n - Frankl.AverageGap.lg m - 3)
+Frankl.LevelGap.spare_width {m q : ℝ} {n : ℕ} (p : 0 < m) (s : 8 * m ≤ 2 ^ n) (l : 2 ^ n ≤ 32 * m) (k : 12 * m ≤ q) :
+  2 ^ n - 8 * m ≤ q * (↑n - Frankl.AverageGap.lg m - 3)
+Frankl.LevelGap.middle_five {a b u : ℝ} {n : ℕ} (p : 0 < b) (e : 0 ≤ a) (s : 8 * (a + b) ≤ 2 ^ n)
+  (l : 2 ^ n ≤ 32 * (a + b)) (f : a ≤ 5 * b) (t : -(2 * u - ↑n * b) ≤ 1 / 100 * 2 ^ n) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + 16 / 5 * b ≤ 2 * (u + b)
+Frankl.LevelGap.middle_six {a b u : ℝ} {n : ℕ} (p : 0 < b) (e : 0 ≤ a) (s : 8 * (a + b) ≤ 2 ^ n)
+  (l : 2 ^ n ≤ 32 * (a + b)) (f : a ≤ 6 * b) (t : -(2 * u - ↑n * b) ≤ 1 / 125 * 2 ^ n) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + 16 / 5 * b ≤ 2 * (u + b)
+Frankl.LevelGap.long_charge {a b q : ℝ} (e : 0 ≤ a) (p : 0 < b) (s : a ≤ q) (v : 3 * b ≤ q) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a ≤
+    b * (2 / 5 * Frankl.AverageGap.lg q + 3 / 5 * Frankl.AverageGap.lg (a + b) + 3 / 2)
+Frankl.LevelGap.long_width (n : ℕ) (m : ℝ) (p : 0 < m) (s : 32 * m ≤ 2 ^ n) : Frankl.AverageGap.lg m + 5 ≤ ↑n
+Frankl.LevelGap.sixty_rate {b N T h o : ℝ} (f : Frankl.MinimumShadow.Facts N h b o T) (large : N ≤ 6 * h) :
+  -(2 / 5) * o ≤ T
+Frankl.LevelGap.compare_sizes.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {k : ℕ}
+  (p : B ⊆ V.powerset) (a : A ⊆ V.powerset) (j : Frankl.LocalWeights.Stable A B)
+  (large : 2 ^ V.card ≤ k * (Frankl.UnionImage.cone V B).card) : ↑(Finset.card A) ≤ ↑k * ↑(Finset.card B)
+Frankl.LevelGap.increment.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) (p : B ⊆ V.powerset) (j : Frankl.LocalWeights.Stable A B)
+  (small : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) (d : Frankl.MinimumShadow.Controls V A B)
+  (size : 8 * (↑(Finset.card A) + ↑(Finset.card B)) ≤ 2 ^ V.card) :
+  (↑(Finset.card A) + ↑(Finset.card B)) * Frankl.AverageGap.lg (↑(Finset.card A) + ↑(Finset.card B)) -
+        ↑(Finset.card A) * Frankl.AverageGap.lg ↑(Finset.card A) +
+      16 / 5 * ↑(Finset.card B) ≤
+    2 * (Frankl.AverageGap.mass B + ↑(Finset.card B))
+Frankl.LevelGap.initial.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined A) (r : Frankl.ConeGap.Reduces A) (lo : 5 ≤ Finset.card A) (hi : Finset.card A ≤ 7) :
+  Frankl.LevelGap.need ↑(Finset.card A) ≤ 2 * Frankl.AverageGap.mass A
+Frankl.LevelGap.short_step {a b x y : ℝ} (u : a ≤ 4) (v : 8 ≤ a + b)
+  (cost : a * Frankl.AverageGap.lg a + 4 * (a - 1) ≤ 2 * x)
+  (price : b * (Frankl.AverageGap.lg b / 2 + 1 + Frankl.AverageGap.lg 3 / 2) ≤ y) :
+  Frankl.LevelGap.need (a + b) ≤ 2 * (x + y + b)
+Frankl.LevelGap.step.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (cl : Frankl.LocalWeights.Joined A) (r : Frankl.ConeGap.Reduces A) (a : A ⊆ V.powerset) (p : B ⊆ V.powerset)
+  (j : Frankl.LocalWeights.Stable A B) (s : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card)
+  (d : Frankl.MinimumShadow.Controls V A B) (size : 8 ≤ ↑(Finset.card A) + ↑(Finset.card B))
+  (lo : 8 * (↑(Finset.card A) + ↑(Finset.card B)) ≤ 2 ^ V.card)
+  (ih : 5 ≤ Finset.card A → Frankl.LevelGap.need ↑(Finset.card A) ≤ 2 * Frankl.AverageGap.mass A) :
+  Frankl.LevelGap.need (↑(Finset.card A) + ↑(Finset.card B)) ≤
+    2 * (Frankl.AverageGap.mass A + Frankl.AverageGap.mass B + ↑(Finset.card B))
+Frankl.LevelGap.internal.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (V : Finset α) (m : 5 ≤ (P ∩ V.powerset).card) :
+  Frankl.LevelGap.need ↑(P ∩ V.powerset).card ≤ 2 * Frankl.AverageGap.mass (P ∩ V.powerset)
+Frankl.LevelGap.full.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} (cl : Frankl.LocalWeights.Joined P)
+  (r : Frankl.ConeGap.Reduces P) (m : 5 ≤ Finset.card P) :
+  Frankl.LevelGap.need ↑(Finset.card P) ≤ 2 * Frankl.AverageGap.mass P
+Frankl.LevelGap.no_integer_tie {m w : ℕ} (p : 0 < m) : m ^ (5 * m) * 2 ^ (16 * m) ≠ 2 ^ (10 * w)
+Frankl.LevelGap.log_price {m : ℕ} (p : 0 < m) :
+  Real.log (↑m ^ (5 * m) * 2 ^ (16 * m)) = 5 * (↑m * Frankl.AverageGap.lg ↑m + 16 / 5 * ↑m) * Real.log 2
+Frankl.LevelGap.exact_test {m w : ℕ} (p : 0 < m) :
+  ↑m * Frankl.AverageGap.lg ↑m + 16 / 5 * ↑m ≤ 2 * ↑w ↔ m ^ (5 * m) * 2 ^ (16 * m) < 2 ^ (10 * w)
+Frankl.LevelGap.strict_test {m w : ℕ} (p : 0 < m) (s : m ^ (5 * m) * 2 ^ (16 * m) < 2 ^ (10 * w)) :
+  ↑m * Frankl.AverageGap.lg ↑m + 16 / 5 * ↑m < 2 * ↑w
+Frankl.LevelGap.exact_bound.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (m : 5 ≤ Finset.card P) :
+  Finset.card P ^ (5 * Finset.card P) * 2 ^ (16 * Finset.card P) < 2 ^ (10 * ∑ X ∈ P, X.card)
+Frankl.LevelGap.full_gap.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (m : 5 ≤ Finset.card P) :
+  Real.log ↑(Finset.card P) / (2 * Real.log 2) + 8 / 5 < (∑ X ∈ P, ↑X.card) / ↑(Finset.card P)
+Frankl.LevelGap.abundant.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : (∑ X ∈ P, ↑X.card) / ↑(Finset.card P) ≤ Real.log ↑(Finset.card P) / (2 * Real.log 2) + 8 / 5) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.LevelGap.abundant_integer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : 2 ^ (10 * ∑ X ∈ P, X.card) ≤ Finset.card P ^ (5 * Finset.card P) * 2 ^ (16 * Finset.card P)) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.LevelGap.empty_strict.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (r : Frankl.AverageGap.Strict P) : Frankl.AverageGap.Strict (insert ∅ P)
+Frankl.LevelGap.augmented_gap.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty) (r : Frankl.AverageGap.Strict P) :
+  (insert ∅ P).card ^ (5 * (insert ∅ P).card) * 2 ^ (16 * (insert ∅ P).card) < 2 ^ (10 * ∑ X ∈ P, X.card)
+Frankl.LevelGap.augmented.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : (∑ X ∈ P, ↑X.card) / ↑(insert ∅ P).card ≤ Real.log ↑(insert ∅ P).card / (2 * Real.log 2) + 8 / 5) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.LevelGap.augmented_integer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : 2 ^ (10 * ∑ X ∈ P, X.card) ≤ (insert ∅ P).card ^ (5 * (insert ∅ P).card) * 2 ^ (16 * (insert ∅ P).card)) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.LimitRates
@@ -9136,12 +9554,15 @@ replaying Frankl.SignalCap
 replaying Frankl.ZeroEvent
 replaying Frankl.EarlyProjection
 replaying Frankl.CommonParabola
+replaying Frankl.LevelInduction
 replaying Frankl.BinaryVariance
 replaying Frankl.CouplingVariation
+replaying Frankl.LevelSegments
 replaying Frankl.Dozen
 replaying Frankl.FullCriterion
 replaying Frankl.CutWeights
 replaying Frankl.CommonKL
+replaying Frankl.LevelTable
 replaying Frankl.Moments
 replaying Frankl.Tent
 replaying Frankl.CommonLoss
@@ -9154,6 +9575,7 @@ replaying Frankl.RowPower
 replaying Frankl.Window
 replaying Frankl.TracePolynomial
 replaying Frankl.RelativeRows
+replaying Frankl.MeanCriterion
 replaying Frankl.SignalHistory
 replaying Frankl.BlockLift
 replaying Frankl.Finite
@@ -9171,6 +9593,8 @@ replaying Frankl.ShadowLift
 replaying Frankl.RankBoundary
 replaying Frankl.ClassLines
 replaying Frankl.BinaryAverage
+replaying Frankl.LevelIncrement
+replaying Frankl.LayerZero
 replaying Frankl.SuffixFeedback
 replaying Frankl.EightFaces
 replaying Frankl.SidePair
@@ -9193,11 +9617,15 @@ replaying Frankl.FibreBudget
 replaying Frankl.Cut
 replaying Frankl.Facets
 replaying Frankl.MarkedArrow
+replaying Frankl.LayerCases
 replaying Frankl.MarkedWeight
 replaying Frankl.BlockRate
+replaying Frankl.EvenLimits
 replaying Frankl.ClassCriterion
+replaying Frankl.PriceInterpolation
 replaying Frankl.UpperProfile
 replaying Frankl.SignalLog
+replaying Frankl.SmallLevel
 replaying Frankl.StopEvents
 replaying Frankl.CommonMean
 replaying Frankl.LabelledMatch
@@ -9212,8 +9640,10 @@ replaying Frankl.DyadicWitness
 replaying Frankl.CutCost
 replaying Frankl.GoldenRemainder
 replaying Frankl.SixTail
+replaying Frankl.LayerOne
 replaying Frankl.RareBlock
 replaying Frankl.Prefix
+replaying Frankl.HeightPayment
 replaying Frankl.SignalMean
 replaying Frankl.FullRows
 replaying Frankl.FractionalEntry
@@ -9236,6 +9666,8 @@ replaying Frankl.LargeGap
 replaying Frankl.Wide
 replaying Frankl.CommonBinary
 replaying Frankl.HalfCube
+replaying Frankl.MeanEnvelope
+replaying Frankl.LevelCrossing
 replaying Frankl.CommonFamily
 replaying Frankl.TriangleCondition
 replaying Frankl.IntervalBudget
@@ -9251,6 +9683,7 @@ replaying Frankl.LocalLabels
 replaying Frankl.TriangleFrame
 replaying Frankl.RankDefect
 replaying Frankl.Arrows
+replaying Frankl.MiddleWidth
 replaying Frankl.TraceReduction
 replaying Frankl.ShadowBudget
 replaying Frankl.ExitFlow
@@ -9262,6 +9695,7 @@ replaying Frankl.ShadowCriterion
 replaying Frankl.TraceAffine
 replaying Frankl.WeightedBit
 replaying Frankl.RetainedLoss
+replaying Frankl.LayerMix
 replaying Frankl.InsideDensity
 replaying Frankl.StabilityRate
 replaying Frankl.CutTables
@@ -9276,6 +9710,7 @@ replaying Frankl.Credit
 replaying Frankl.ShadowScores
 replaying Frankl.Grouping
 replaying Frankl.RankMatching
+replaying Frankl.LayerTwo
 replaying Frankl.GoldenCurve
 replaying Frankl.StopTail
 replaying Frankl.DoubleBudget
@@ -9286,6 +9721,7 @@ replaying Frankl.RankTransfer
 replaying Frankl.WeightSecants
 replaying Frankl.HalfProfile
 replaying Frankl.CutBudget
+replaying Frankl.LayerExtra
 replaying Frankl.Information
 replaying Frankl.JointRow
 replaying Frankl.ThirdCone
@@ -9301,6 +9737,7 @@ replaying Frankl.PeelColumn
 replaying Frankl.BasePattern
 replaying Frankl.GeneratorLevels
 replaying Frankl.Tilt
+replaying Frankl.LayerPrice
 replaying Frankl.Pairing
 replaying Frankl.ClassWeights
 replaying Frankl.Distances
@@ -9314,6 +9751,7 @@ replaying Frankl.CommonMixture
 replaying Frankl.IdealDistance
 replaying Frankl.BlockKernel
 replaying Frankl.RankPolynomial
+replaying Frankl.LayerCaps
 replaying Frankl.UnionImage
 replaying Frankl.MinimumColumn
 replaying Frankl.LaterTrace

@@ -31,7 +31,7 @@ int power_bits(int m, int e) {
 struct Run {
     const int n, N;
     Mask families=0, ties=0, tests=0, active=0, transfer=0, dense=0;
-    std::array<int,65> F{}, limit{}, strong{}, cut_floor{};
+    std::array<int,65> F{}, limit{}, strong{}, cut_floor{}, level_floor{};
     // n <= 6 gives h <= 10. 64*2520 clears the dyadic truncations
     // and every class size. The entry-rate denominator is kept separately.
     using Int = std::int64_t;
@@ -49,6 +49,7 @@ struct Run {
             limit[m]=(power_bits(m,5*m)+14*m+9)/10;
             strong[m]=(power_bits(m,m)+4*m+1)/2;
             cut_floor[m]=(power_bits(m,47*m)+142*m+93)/94;
+            level_floor[m]=(power_bits(m,5*m)+16*m+9)/10;
             for (int y=0;y<N;++y) if ((x&y)==x) {
                 up[x]|=bit(y);
                 down[y]|=bit(x);
@@ -92,6 +93,47 @@ struct Run {
         return true;
     }
 
+    // Inspect every nonzero level of the weight 1/j. Work in the
+    // original coordinates, so the level sets are increasing.
+    void layers(Mask top, int h, int T, const std::array<int,64>& count,
+                const std::array<int,64>& owner) const {
+        const int M=N/2;
+        std::array<int,11> size{}, bias{};
+        for (Mask y=shadow(top);y;y&=y-1) {
+            const int z=std::countr_zero(y), j=count[owner[z]];
+            ++size[j];
+            bias[j]+=2*(std::popcount(unsigned(z))-1)-(n-1);
+        }
+        int num=1, den=2;
+        if (6*h>=M) {
+            den=2*(M-h);
+            num=std::max(M,4*h);
+        }
+        int v=0, edge=0;
+        for (int j=1;j<=h;++j) {
+            check(size[j]%j==0);
+            v+=size[j];
+            edge+=bias[j];
+            check(edge>=(n-1)*v-2*F[v] && edge>=2*v);
+            if (6*v<=M) check(edge>=3*v);
+            if (6*v>=M) check(2*edge>=M);
+            if (5*h<=M) check(2*edge>=5*v);
+        }
+        check(v==h);
+        // t=0 or 1/r. Compare the actual capped variation with
+        // the score plus the part of the omission bound left unpaid.
+        for (int r: {0,1,2,3,4,8,16,32,64}) {
+            const Int t=r ? scale/r : 0;
+            Int change=0, unpaid=0;
+            for (int j=1;j<=h;++j) if (size[j]) {
+                change+=bias[j]*std::min(scale/j,t);
+                const Int pay=std::clamp(2*scale/j-t,Int(0),scale/j);
+                unpaid+=(den*(scale/j)-num*pay)*(2*F[j])*(size[j]/j);
+            }
+            check(change*den-unpaid<=T*scale*den);
+        }
+    }
+
     void face(Mask p, int i, int h) {
         ++tests;
         Mask top=p&has[i];
@@ -104,7 +146,7 @@ struct Run {
             check(2*std::popcount(shadow(projected&has[j])&~has[i])>=h);
         // For each superset take the union of the top rows it contains.
         // This is the complement version of intersection closure.
-        std::array<int,64> count{};
+        std::array<int,64> count{}, owner{};
         check(h<=10);
         for (Mask y=shadow(top);y;y&=y-1) {
             int x=0;
@@ -112,6 +154,7 @@ struct Run {
                 x|=std::countr_zero(z);
             check(top&bit(x));
             ++count[x];
+            owner[std::countr_zero(y)]=x;
         }
         constexpr int D=2520; // lcm(1,...,10)
         int O=0, T=-(n-1)*b;
@@ -134,6 +177,9 @@ struct Run {
             check((3*h-M)*O<=(M-h)*T*D);
             for (Int c: total) check(c<=scale*(N-2*h)*T);
         }
+        if (7*h>=M) layers(top,h,T,count,owner);
+        check(125*(2*b-T)<=14*M && 1000*(b-T)<=37*M && -100*T<=M);
+        if (6*h>=M && 5*h<=M) check(-125*T<=M);
         check(192*(-b-T)<=M && -80*T<=M && 500*(b-T)<=23*M &&
               36*(2*b-T)<=5*M && 3*(3*b-T)<=M);
         check(156*(-b-T)<=M && -32*T<=M && 12*(b-T)<=M &&
@@ -148,6 +194,9 @@ struct Run {
         // The original family and the family obtained by adjoining the empty set.
         check(m<64 && w>=cut_floor[m]);
         if (m+1>=5) check(w>=cut_floor[m+1]);
+        if (m>=5) check(w>=level_floor[m]);
+        if (m+1>=5) check(w>=level_floor[m+1]);
+        check(w>=4*(m+1)-6 && 2*w>=9*(m+1)-24);
         above_two+=(w>=strong[m]);
         dense+=(25*m>=N);
         int u=n*m-2*w;

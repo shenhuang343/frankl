@@ -97,3 +97,4 @@ public import Frankl.ThirdSharp
 public import Frankl.ShadowCriterion
 public import Frankl.FullCriterion
 public import Frankl.ShadowBarrier
+public import Frankl.MeanCriterion

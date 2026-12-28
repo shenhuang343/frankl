@@ -2,7 +2,7 @@
 
 **AI research draft without independent human peer review.** [中文证明](relative-zh.md) · [Verification](verification.md) · [Lean theorem](../formal/Frankl/RelativeSize.lean)
 
-**Follow-up.** The [71/47 criterion](truncation.md) uses the original or augmented row count. [Lean proof](../formal/Frankl/FullCriterion.lean) · [Earlier steps](gap.md) · [Gap above one](cone.md) · [53/48 bound](lines.md) · [Generator classes](classes.md) · [Minimum shadow](minimum.md)
+**Follow-up.** The [8/5 criterion](levels.md) uses the original or augmented row count. [Lean proof](../formal/Frankl/MeanCriterion.lean) · [71/47 result](truncation.md) · [Earlier steps](gap.md) · [Gap above one](cone.md) · [53/48 bound](lines.md) · [Generator classes](classes.md) · [Minimum shadow](minimum.md)
 
 Let $P,Q\subseteq 2^V$ be nonempty with $V$ finite. Assume $P$ is union-closed and
 $$

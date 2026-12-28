@@ -234,3 +234,23 @@ python3 -IBS average/barrier.py | diff -u average/barrier.txt -
 ```
 
 The [program](barrier.py) enumerates every family, including the empty family, on each labelled ground of size one through four. A direct check computes the union of rows contained in each possible set. Membership of a point in this union determines its upper shadow. The recursive check counts supersets directly on the two faces and tries every admissible deletion. It checks that no two admissible deletions lead to different answers. On four points 44 of 65,536 families pass and 11 of the passing families are nonempty and increasing. The program checks nine increasing examples through twelve points by testing all one-coordinate extensions, one chosen point on each nonempty subground, both count formulas, the strict lower bound, and the error estimate for $t\ge4$. All comparisons use integers.
+
+## Level sets and parity
+
+[English proof](levels.md) · [中文证明](levels-zh.md) · [Lean conclusion](../formal/Frankl/MeanCriterion.lean) · [Exact arithmetic](levels.txt)
+
+The $8/5$ proof adds 111 audited statements across 20 files. In `Frankl.LevelGap`, `abundant` and `augmented` give the two mean criteria, with `abundant_integer` and `augmented_integer` their integer versions. Each concludes that some element occurs in at least half the original rows. These statements assume union closure, a nonempty row and the applicable test. They require no finite enumeration, external numerical certificate, conjectural estimate or 731-row lower bound.
+
+1. [LevelSegments](../formal/Frankl/LevelSegments.lean) integrates affine bounds over a height interval. [LevelCrossing](../formal/Frankl/LevelCrossing.lean) gives the alternatives at reciprocal heights. [HeightPayment](../formal/Frankl/HeightPayment.lean) and [LayerPrice](../formal/Frankl/LayerPrice.lean) retain the capped variation in the transfer inequality and apply the two boundary estimates on disjoint intervals.
+2. [PriceInterpolation](../formal/Frankl/PriceInterpolation.lean) and [LayerMix](../formal/Frankl/LayerMix.lean) justify the nine class sizes, including 3 separately, and the unbounded tail. [LayerTwo](../formal/Frankl/LayerTwo.lean), [LayerOne](../formal/Frankl/LayerOne.lean), [LayerZero](../formal/Frankl/LayerZero.lean) and [LayerExtra](../formal/Frankl/LayerExtra.lean) prove 117 comparisons in 13 mixtures. The proof works symbolically with affine bounds on entry rates. [SmallLevel](../formal/Frankl/SmallLevel.lean), [LayerCases](../formal/Frankl/LayerCases.lean) and [LayerCaps](../formal/Frankl/LayerCaps.lean) cover the smaller shadows, select a mixture and prove the uniform estimates.
+3. [EvenLimits](../formal/Frankl/EvenLimits.lean), [LevelTable](../formal/Frankl/LevelTable.lean) and [MeanEnvelope](../formal/Frankl/MeanEnvelope.lean) check the rounded recursion, base cases and dense range. [MiddleWidth](../formal/Frankl/MiddleWidth.lean) and [LevelIncrement](../formal/Frankl/LevelIncrement.lean) prove the increment at reciprocal density at least 16. [LevelInduction](../formal/Frankl/LevelInduction.lean) closes the induction. [MeanCriterion](../formal/Frankl/MeanCriterion.lean) excludes equality and applies the internal row lemma.
+
+Run the [minimum shadow commands](#minimum-shadow) and
+
+```sh
+python3 -IBS average/levels.py | diff -u average/levels.txt -
+```
+
+The [Python program](levels.py) uses rational arithmetic and bit counts. It tests each of nine class sizes at four vertices for each of eleven mixtures and at a single vertex for each of the remaining two. The 414 margins include zero. It also checks all 5,888 combinations through class size 128, verifies the slope bound at infinity, and detects two deliberately invalid modifications. It recomputes the recurrence with parity, the logarithm comparisons by powers, the upper and lower bounds at the interval endpoints and the examples. It compares all 30 data rows of each article with those calculations.
+
+The extended [C++ enumeration](minimum.cpp) checks the integer criterion with each row count of at least five and the low-dimensional inequalities. For each nonzero minimum shadow it verifies the improved upper-face scores. Where $7h\ge N$ in the notation of the proof, it computes the boundary of every prefix of the classes ordered by size, taking equal sizes together. It checks (4) directly at zero and at the reciprocals of $1,2,3,4,8,16,32,64$. The [counts](minimum.txt) include 20,235,462 choices of a minimum on six points across 18,081,127 labelled nonempty families of nonempty rows satisfying the internal condition. These finite checks supplement the arbitrary-dimensional proof.

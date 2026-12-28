@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](truncation-zh.md) · [Lean conclusion](../formal/Frankl/FullCriterion.lean) · [Verification](verification.md#truncation-and-integer-scores)
 
+[Level sets and parity](levels.md) improve the additive constant to $8/5$ for both counting conventions.
+
 Let $\mathcal F$ be a finite family of distinct finite sets, closed under union, with at least one nonempty member. Call its members rows. Put $w=\sum_{X\in\mathcal F}|X|$ and let $m=|\mathcal F|$. Logarithms are binary, with $J(x)=x\log x$ and $J(0)=0$.
 
 **Theorem.** If

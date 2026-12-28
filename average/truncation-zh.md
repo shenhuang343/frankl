@@ -2,6 +2,8 @@
 
 **未经独立人工同行评审的 AI 研究稿。** [English](truncation.md) · [Lean 主定理](../formal/Frankl/FullCriterion.lean) · [核验范围](verification.md#truncation-and-integer-scores)
 
+[等高集与奇偶性](levels-zh.md)已将两种计数方式下的常数都改进到 $8/5$。
+
 设 $\mathcal F$ 是由互异有限集组成的有限并封闭族，至少有一个非空成员。把成员称为行，记 $w=\sum_{X\in\mathcal F}|X|$、$m=|\mathcal F|$。对数以 2 为底，记 $J(x)=x\log x$，取 $J(0)=0$。
 
 **定理。** 若

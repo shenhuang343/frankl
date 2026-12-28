@@ -4392,3 +4392,226 @@ import Frankl
 #check Frankl.Avoidance.arbitrarily_large
 #check Frankl.Avoidance.optimal
 #check Frankl.Avoidance.limit
+
+#print axioms Frankl.LevelGap.integrate_signed
+#print axioms Frankl.LevelGap.segment_bound
+#print axioms Frankl.LevelGap.in_segment
+#print axioms Frankl.LevelGap.sum_cap
+#print axioms Frankl.LevelGap.across
+#print axioms Frankl.LevelGap.alternate
+#print axioms Frankl.LevelGap.next_height
+#print axioms Frankl.LevelGap.plain
+#print axioms Frankl.LevelGap.steep
+#print axioms Frankl.LevelGap.flat
+#print axioms Frankl.LevelGap.zero_change
+#print axioms Frankl.LevelGap.single
+#print axioms Frankl.LevelGap.intervals
+#print axioms Frankl.LevelGap.charged
+#print axioms Frankl.LevelGap.payment_dual
+#print axioms Frankl.LevelGap.all_narrow
+#print axioms Frankl.LevelGap.all_wide
+#print axioms Frankl.LevelGap.fees
+#print axioms Frankl.LevelGap.price
+#print axioms Frankl.LevelGap.extra
+#print axioms Frankl.LevelGap.linear_cap
+#print axioms Frankl.LevelGap.constant_cap
+#print axioms Frankl.LevelGap.as_bill
+#print axioms Frankl.LevelGap.between
+#print axioms Frankl.LevelGap.after
+#print axioms Frankl.LevelGap.component
+#print axioms Frankl.LevelGap.merge
+#print axioms Frankl.LevelGap.Sound.point
+#print axioms Frankl.LevelGap.Sound.bound
+#print axioms Frankl.LevelGap.twoA_sound
+#print axioms Frankl.LevelGap.twoA_pass
+#print axioms Frankl.LevelGap.twoB_sound
+#print axioms Frankl.LevelGap.twoB_pass
+#print axioms Frankl.LevelGap.twoC_sound
+#print axioms Frankl.LevelGap.twoC_pass
+#print axioms Frankl.LevelGap.twoD_sound
+#print axioms Frankl.LevelGap.twoD_pass
+#print axioms Frankl.LevelGap.oneA_sound
+#print axioms Frankl.LevelGap.oneA_pass
+#print axioms Frankl.LevelGap.oneB_sound
+#print axioms Frankl.LevelGap.oneB_pass
+#print axioms Frankl.LevelGap.oneC_sound
+#print axioms Frankl.LevelGap.oneC_pass
+#print axioms Frankl.LevelGap.oneD_sound
+#print axioms Frankl.LevelGap.oneD_pass
+#print axioms Frankl.LevelGap.levelA_sound
+#print axioms Frankl.LevelGap.levelA_pass
+#print axioms Frankl.LevelGap.levelB_sound
+#print axioms Frankl.LevelGap.levelB_pass
+#print axioms Frankl.LevelGap.levelC_sound
+#print axioms Frankl.LevelGap.levelC_pass
+#print axioms Frankl.LevelGap.levelD_sound
+#print axioms Frankl.LevelGap.levelD_pass
+#print axioms Frankl.LevelGap.levelE_sound
+#print axioms Frankl.LevelGap.levelE_pass
+#print axioms Frankl.LevelGap.half_price
+#print axioms Frankl.LevelGap.sixty_price
+#print axioms Frankl.LevelGap.rate_half
+#print axioms Frankl.LevelGap.rate_sixty
+#print axioms Frankl.LevelGap.middle_shadow
+#print axioms Frankl.LevelGap.smaller_shadow
+#print axioms Frankl.LevelGap.compare_two
+#print axioms Frankl.LevelGap.compare_one
+#print axioms Frankl.LevelGap.compare_zero
+#print axioms Frankl.LevelGap.costs
+#print axioms Frankl.LevelGap.targets_small
+#print axioms Frankl.LevelGap.targets
+#print axioms Frankl.LevelGap.clip_le
+#print axioms Frankl.LevelGap.clip_score
+#print axioms Frankl.LevelGap.int_top
+#print axioms Frankl.LevelGap.extend
+#print axioms Frankl.LevelGap.zero_dimension
+#print axioms Frankl.LevelGap.discrete
+#print axioms Frankl.LevelGap.tight
+#print axioms Frankl.LevelGap.table
+#print axioms Frankl.LevelGap.short_table
+#print axioms Frankl.LevelGap.five_bounds
+#print axioms Frankl.LevelGap.upper_knot
+#print axioms Frankl.LevelGap.log_four
+#print axioms Frankl.LevelGap.dense
+#print axioms Frankl.LevelGap.short_chord
+#print axioms Frankl.LevelGap.low_dimension
+#print axioms Frankl.LevelGap.log_seven_sixths
+#print axioms Frankl.LevelGap.ratio_five
+#print axioms Frankl.LevelGap.ratio_six
+#print axioms Frankl.LevelGap.log_affine
+#print axioms Frankl.LevelGap.spare_width
+#print axioms Frankl.LevelGap.middle_five
+#print axioms Frankl.LevelGap.middle_six
+#print axioms Frankl.LevelGap.long_charge
+#print axioms Frankl.LevelGap.long_width
+#print axioms Frankl.LevelGap.sixty_rate
+#print axioms Frankl.LevelGap.compare_sizes
+#print axioms Frankl.LevelGap.increment
+#print axioms Frankl.LevelGap.initial
+#print axioms Frankl.LevelGap.short_step
+#print axioms Frankl.LevelGap.step
+#print axioms Frankl.LevelGap.internal
+#print axioms Frankl.LevelGap.full
+#print axioms Frankl.LevelGap.no_integer_tie
+#print axioms Frankl.LevelGap.log_price
+#print axioms Frankl.LevelGap.exact_test
+#print axioms Frankl.LevelGap.strict_test
+#print axioms Frankl.LevelGap.exact_bound
+#print axioms Frankl.LevelGap.full_gap
+#print axioms Frankl.LevelGap.abundant
+#print axioms Frankl.LevelGap.abundant_integer
+#print axioms Frankl.LevelGap.empty_strict
+#print axioms Frankl.LevelGap.augmented_gap
+#print axioms Frankl.LevelGap.augmented
+#print axioms Frankl.LevelGap.augmented_integer
+#check Frankl.LevelGap.integrate_signed
+#check Frankl.LevelGap.segment_bound
+#check Frankl.LevelGap.in_segment
+#check Frankl.LevelGap.sum_cap
+#check Frankl.LevelGap.across
+#check Frankl.LevelGap.alternate
+#check Frankl.LevelGap.next_height
+#check Frankl.LevelGap.plain
+#check Frankl.LevelGap.steep
+#check Frankl.LevelGap.flat
+#check Frankl.LevelGap.zero_change
+#check Frankl.LevelGap.single
+#check Frankl.LevelGap.intervals
+#check Frankl.LevelGap.charged
+#check Frankl.LevelGap.payment_dual
+#check Frankl.LevelGap.all_narrow
+#check Frankl.LevelGap.all_wide
+#check Frankl.LevelGap.fees
+#check Frankl.LevelGap.price
+#check Frankl.LevelGap.extra
+#check Frankl.LevelGap.linear_cap
+#check Frankl.LevelGap.constant_cap
+#check Frankl.LevelGap.as_bill
+#check Frankl.LevelGap.between
+#check Frankl.LevelGap.after
+#check Frankl.LevelGap.component
+#check Frankl.LevelGap.merge
+#check Frankl.LevelGap.Sound.point
+#check Frankl.LevelGap.Sound.bound
+#check Frankl.LevelGap.twoA_sound
+#check Frankl.LevelGap.twoA_pass
+#check Frankl.LevelGap.twoB_sound
+#check Frankl.LevelGap.twoB_pass
+#check Frankl.LevelGap.twoC_sound
+#check Frankl.LevelGap.twoC_pass
+#check Frankl.LevelGap.twoD_sound
+#check Frankl.LevelGap.twoD_pass
+#check Frankl.LevelGap.oneA_sound
+#check Frankl.LevelGap.oneA_pass
+#check Frankl.LevelGap.oneB_sound
+#check Frankl.LevelGap.oneB_pass
+#check Frankl.LevelGap.oneC_sound
+#check Frankl.LevelGap.oneC_pass
+#check Frankl.LevelGap.oneD_sound
+#check Frankl.LevelGap.oneD_pass
+#check Frankl.LevelGap.levelA_sound
+#check Frankl.LevelGap.levelA_pass
+#check Frankl.LevelGap.levelB_sound
+#check Frankl.LevelGap.levelB_pass
+#check Frankl.LevelGap.levelC_sound
+#check Frankl.LevelGap.levelC_pass
+#check Frankl.LevelGap.levelD_sound
+#check Frankl.LevelGap.levelD_pass
+#check Frankl.LevelGap.levelE_sound
+#check Frankl.LevelGap.levelE_pass
+#check Frankl.LevelGap.half_price
+#check Frankl.LevelGap.sixty_price
+#check Frankl.LevelGap.rate_half
+#check Frankl.LevelGap.rate_sixty
+#check Frankl.LevelGap.middle_shadow
+#check Frankl.LevelGap.smaller_shadow
+#check Frankl.LevelGap.compare_two
+#check Frankl.LevelGap.compare_one
+#check Frankl.LevelGap.compare_zero
+#check Frankl.LevelGap.costs
+#check Frankl.LevelGap.targets_small
+#check Frankl.LevelGap.targets
+#check Frankl.LevelGap.clip_le
+#check Frankl.LevelGap.clip_score
+#check Frankl.LevelGap.int_top
+#check Frankl.LevelGap.extend
+#check Frankl.LevelGap.zero_dimension
+#check Frankl.LevelGap.discrete
+#check Frankl.LevelGap.tight
+#check Frankl.LevelGap.table
+#check Frankl.LevelGap.short_table
+#check Frankl.LevelGap.five_bounds
+#check Frankl.LevelGap.upper_knot
+#check Frankl.LevelGap.log_four
+#check Frankl.LevelGap.dense
+#check Frankl.LevelGap.short_chord
+#check Frankl.LevelGap.low_dimension
+#check Frankl.LevelGap.log_seven_sixths
+#check Frankl.LevelGap.ratio_five
+#check Frankl.LevelGap.ratio_six
+#check Frankl.LevelGap.log_affine
+#check Frankl.LevelGap.spare_width
+#check Frankl.LevelGap.middle_five
+#check Frankl.LevelGap.middle_six
+#check Frankl.LevelGap.long_charge
+#check Frankl.LevelGap.long_width
+#check Frankl.LevelGap.sixty_rate
+#check Frankl.LevelGap.compare_sizes
+#check Frankl.LevelGap.increment
+#check Frankl.LevelGap.initial
+#check Frankl.LevelGap.short_step
+#check Frankl.LevelGap.step
+#check Frankl.LevelGap.internal
+#check Frankl.LevelGap.full
+#check Frankl.LevelGap.no_integer_tie
+#check Frankl.LevelGap.log_price
+#check Frankl.LevelGap.exact_test
+#check Frankl.LevelGap.strict_test
+#check Frankl.LevelGap.exact_bound
+#check Frankl.LevelGap.full_gap
+#check Frankl.LevelGap.abundant
+#check Frankl.LevelGap.abundant_integer
+#check Frankl.LevelGap.empty_strict
+#check Frankl.LevelGap.augmented_gap
+#check Frankl.LevelGap.augmented
+#check Frankl.LevelGap.augmented_integer
