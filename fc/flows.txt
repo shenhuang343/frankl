@@ -1,0 +1,6 @@
+n events nested_pairs flow_problems negative
+1 2 3 8 3
+2 3 6 48 18
+3 6 20 384 145
+4 20 168 5120 1969
+5 168 7581 172032 67514

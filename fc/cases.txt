@@ -1,0 +1,35 @@
+all 1 4 FC 2
+all 2 16 FC 14
+all 3 256 FC 252
+pulaj non-FC 338219 -14178
+split non-FC 412 -8
+Morris 0 72 0 0 0 4 0
+strict subtest 3 8 0 -40 24 0 0 8 score -8
+strict subtest 4 8 0 24 -40 0 0 8 score -8
+sunflower FC 12 70
+rejected 6 invalid certificates
+id n result weight_sum_and_arcs_or_copies_and_max_balance
+P1 3 non-FC 3 -1
+P2 5 non-FC 6 -2
+P3 7 non-FC 119 -48
+P4 9 non-FC 538 -192
+D2 4 non-FC 14 -2
+D3 6 non-FC 316 -48
+D4 8 non-FC 1169 -96
+M1 4 FC 18 30
+M2 5 FC 12 70
+M3 5 FC 425 83
+M4 6 FC 106 184
+M5 7 FC 8 360
+T1 5 FC 28 73
+T2 6 FC 55 212
+X 9 FC 12 1968
+D 8 FC 12 848
+E 7 FC 20 400
+4 8 FC 175 1136
+E1 7 FC 184 444
+E2 6 FC 18 156
+P 11 FC 806 11648
+Z 10 FC 536 5088
+Y 9 FC 140 2192
+C 10 FC 33 5088

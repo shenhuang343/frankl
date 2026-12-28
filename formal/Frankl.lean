@@ -99,3 +99,4 @@ public import Frankl.FullCriterion
 public import Frankl.ShadowBarrier
 public import Frankl.MeanCriterion
 public import Frankl.SixInternal
+public import Frankl.FaceNetwork

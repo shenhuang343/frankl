@@ -1,0 +1,126 @@
+# Testing Frankl-completeness one face at a time
+
+**AI research draft without independent human peer review.** [中文证明](proof-zh.md) · [Lean criterion](../formal/Frankl/FaceNetwork.lean) · [Algorithm](algorithm.md) · [Verification](verification.md)
+
+Which prescribed sets force an element of their own ground to occur in at least half the members of **every** finite union-closed extension? We reduce this question to $n$ networks with common point weights. There is no restriction on intersections among the prescribed sets. For a fixed weight vector, the reduction preserves feasibility of that very vector.
+
+Let $V$ be a nonempty finite set of $n$ marked elements and $P\subseteq2^V$ any system of prescribed rows. Extensions are finite union-closed families $F\supseteq P$ of finite sets, allowed to use arbitrarily many new elements. Call $P$ **Frankl-complete** (FC) on $V$ if every extension has an abundant marked element, meaning one in at least half the rows. Usually $V=\bigcup P$. Failure of FC allows abundant elements outside $V$, so it does not give a counterexample to Frankl's conjecture.
+
+For $q_i\ge0$ write
+$$
+ b_i(H)=2|\{X\in H:i\in X\}|-|H|,\qquad L_q(H)=\sum_{i\in V}q_i b_i(H).
+$$
+A test $H\subseteq2^V$ is *stable* if it is union-closed and $X\cup Y\in H$ for all $X\in H,Y\in P$. The test may be empty.
+
+## 1. The criterion
+
+**Theorem 1.** For each fixed nonnegative real vector $q$ the following are equivalent.
+
+1. $L_q(F)\ge0$ for every extension.
+2. $L_q(H)\ge0$ for every stable test.
+3. $L_q(H)\ge0$ for every union-closed $P\subseteq H\subseteq2^V$ containing **all** subsets of $V\setminus\{i\}$ for **some** $i\in V$.
+4. The $n$ flow problems below are feasible at $q$.
+
+**Theorem 2.** The system is FC if and only if the tests in Theorem 1 pass for some $q$ with $\sum_i q_i=1$. Equivalently, there is a linear feasibility problem with $O(n^2 2^n)$ variables and constraints. If the system fails to be FC, there are a probability vector $u$, a number $\epsilon>0$ and just **one** test $H_i$ as in item 3 per marked point, with the full lower face in direction $i$, such that
+$$
+ L_u(H_i)\le-\epsilon\qquad(i\in V).
+$$
+Conversely these data imply failure of FC.
+
+The second item is the stable-family test in [Poonen's criterion](https://doi.org/10.1016/0097-3165%2892%2990068-6), with the inclusion in the [author's correction to Theorem 1](https://math.mit.edu/~poonen/papers/errata.pdf#page=2). The third item allows **every** increasing upper face containing the required rows. Testing only the smallest such upper face in each direction was suggested by Morris and refuted in general by [Pulaj, Propositions 11–12 and Corollary 6](https://arxiv.org/pdf/1702.05947v2#page=19). See [the seven-point comparison](algorithm.md#pulajs-example). For linear systems [Long, Theorem 1](https://hexagonmath.org/pdf/2612.01186v1) uses disjoint petals and a polynomial-size test in the incidence list. The size of the present formulation is polynomial in the size of the full cube and exponential in $n$.
+
+## 2. The networks and their cuts
+
+Fix $i\in V$. Put $S=V\setminus\{i\}$ and form the increasing event
+$$
+ E_i=\{Y\subseteq S:Y\cap X\ne\varnothing\ \text{for every }X\in P\text{ containing }i\}.
+$$
+On the cube $2^S$ put an upward arc $Y\to Y\cup\{j\}$ of capacity $q_j$ whenever $j\in S\setminus Y$. At each $Y\in E_i$ require net inflow at least $q_i$. Outside $E_i$ impose no balance condition. Each network uses its own flows. Assigning one nonnegative variable per arc gives the stated size.
+
+For $D\subseteq2^S$ let $c_q(D)$ sum the capacities of arcs entering $D$. The flow condition is equivalent to
+$$
+ c_q(D)\ge q_i|D|\qquad(D\subseteq E_i). \tag{1}
+$$
+Necessity follows by summing net flows. For sufficiency, among flows in the capacity box minimize the sum of squared positive shortfalls on $E_i$. If $D$ is the nonempty set of deficient vertices, all arcs entering it are saturated and all arcs leaving it carry zero. Otherwise move a sufficiently small $\delta>0$ in the improving direction. A shortfall $a>\delta$ decreases to $a-\delta$, and the cost at the other endpoint increases by at most $\delta^2$. The total strictly decreases. Thus $c_q(D)$ equals total net inflow on $D$, contradicting (1). See [Intake](../formal/Frankl/Intake.lean) and [DeficitEnergy](../formal/Frankl/DeficitEnergy.lean).
+
+It suffices to check (1) on increasing $D$. Indeed minimize $c_q(D)-q_i|D|$ and choose a minimizer of largest size. For any coordinate $k\in S$ write the faces as $(A,B)$ and consider
+$$
+ (A,A\cup B),\qquad(A\cap B,B).
+$$
+Both lie in $E_i$, and their sizes sum to twice the original size. Each has the same incoming cost in direction $k$ as the original. The other costs sum to at most twice the originals by submodularity of directed cut capacity on each edge. Both are minimizers, so $A\subseteq B$ by maximality. This holds for every $k$.
+
+For increasing $D\subseteq E_i$ delete precisely $\{V\setminus Y:Y\in D\}$ from $2^V$. The remaining family $H_i(D)$ contains $P$ and the full lower face, and its upper face is increasing. It is union-closed. Conversely any test in item 3 with distinguished point $i$ has this form, since adjoining any row of the full lower face preserves its upper face. Its balances are
+$$
+ b_i(H_i(D))=-|D|,\qquad
+ b_j(H_i(D))=\sum_{Y\in D}(2\mathbf1_{j\in Y}-1)=|\partial_j D| \quad(j\ne i).
+$$
+The last identity pairs points along direction $j$. Thus $L_q(H_i(D))=c_q(D)-q_i|D|$. This proves $3\iff4$. Also $1\Rightarrow3$. To see $2\Rightarrow1$, group rows of an extension by their parts outside $V$. In each group the traces on $V$ form a stable test and the balances add.
+
+## 3. Why the cuts control every stable test
+
+We prove $4\Rightarrow2$. The proof uses the generator transfer of [Aguilera, Lemma 7](https://hexagonmath.org/pdf/2612.08211v1) and [Long, Lemmas 3–4](https://hexagonmath.org/pdf/2612.08301v2). We give the argument with directional weights, retaining the contribution of edges leaving the domain. For a stable $H$ it gives
+$$
+ L_q(H)\ \ge\ \sum_{X\in H}\sum_{j\in I_H(X)}q_j,\qquad
+ I_H(X)=\bigcap_{\substack{T\in H\\T\subseteq X}}T. \tag{2}
+$$
+
+Take complements of $H$ in $V$ to form an intersection-closed family $C$. On its down-closure $K$, let $x(y)$ be the least member of $C$ containing $y$. Write $G_X=\{y:x(y)=X\}$, $J_X=|G_X|$ and $v(y)=1/J_{x(y)}$, with $v=0$ off $K$. Each class has mass one. If $X\subseteq Z$ in $C$, adjoining $Z\setminus X$ injects $G_X$ into $G_Z$. Hence $v$ is decreasing.
+
+For each $i$ form $B_i$ as in the definition of $E_i$ with $P\cup H$ in place of $P$. Then $B_i\subseteq E_i$. For $y\in K$,
+$$
+ y\in B_i \quad\Longleftrightarrow\quad i\in x(y)\setminus y .
+$$
+Indeed $V\setminus x(y)$ is the largest row of $H$ disjoint from $y$. A row of $P$ disjoint from $y$ can be united with this largest row, so cannot supply a new element.
+
+On $2^{V\setminus\{i\}}$ apply (1) to the positive level sets of $v\mathbf1_{B_i}$ and integrate in height. This just sums finitely many step lengths. Each arc contributes the positive part of the increment, which is zero except on entry to $B_i$, where it is the value of $v$ at the destination. Write $a_{ji}$ for the sum of those values in direction $j$, with $a_{ii}=0$. Then
+$$
+ q_i\sum_{y\in B_i}v(y)\le\sum_{j\in V}q_j a_{ji}. \tag{3}
+$$
+
+For a direction $j$, define $\Delta_j=\sum_{y\subseteq V}(v(y)-v(y\cup\{j\}))$. We claim
+$$
+ \Delta_j\ge 2\sum_i a_{ji} + |\{T\in H:j\in I_H(T)\}| . \tag{4}
+$$
+An edge leaving $K$ from class $G_X$ exits exactly when every subrow of $V\setminus X$ in $H$ contains $j$. To see this, all rows of $H$ disjoint from a generator of $X$ are precisely the subrows in question. Exit edges therefore give the last term. Edges within a class contribute nothing to (3) or (4).
+
+Group all remaining edges by the pair of distinct classes $X\to Z$. Then $j\notin X$ and $Z=x(X\cup\{j\})$. Every generator of $X$ gives one edge of this group, since closure of a point followed by adjoining $j$ and reclosing gives the same result as adjoining $j$ first. Put $u=J_X/J_Z$ and $h=|Z\setminus(X\cup\{j\})|$. The left contribution of the group is $1-u$. Its contribution to twice the entry sum is $2hu$, by the characterization of $B_i$. Adding any subset of the $h$ extra coordinates at the upper endpoint still gives a generator of $Z$. Intersection with $X$ recovers the starting point. Thus $2^h u\le1$.
+
+* If $Z\setminus\{j\}\notin C$, each starting generator can instead be enlarged by the $h$ extra points alone. Its closure contains $Z\setminus\{j\}$ and is contained in $Z$, so it is $Z$. These extra generators do not contain $j$. Thus $(2^h+1)u\le1$ and $2hu\le1-u$.
+* If $Z\setminus\{j\}\in C$, sum over all $r$ groups ending at $Z$. Their upper endpoints are disjoint, so $\sum u\le1$. One group comes from $Z\setminus\{j\}$ and has $h=0$. Every other group has $2hu\le1$. Hence $\sum 2hu\le r-1\le\sum(1-u)$.
+
+This proves (4). Pairing the cube in direction $j$ and using the unit masses of the classes gives
+$$
+ b_j(H)=\Delta_j-2\sum_{y\in B_j} v(y).
+$$
+Multiply by $q_j$ and sum. Equations (3) and (4) give (2), completing Theorem 1. [Weighted transfer in Lean](../formal/Frankl/FaceTransfer.lean) · [Equivalence for extensions](../formal/Frankl/FaceExtensions.lean)
+
+## 4. A common certificate or one obstruction per point
+
+A common probability vector as in Theorem 2 proves FC by averaging. Suppose there is no such vector. On the probability simplex choose $u$ maximizing
+$$
+ t=\min_H L_u(H),
+$$
+where $H$ runs over item 3 of Theorem 1. This is a nonempty finite list, including the full cube. A maximizer exists by continuity, and $t<0$. Fix $i$. Set $\delta=-t/(2\cdot 2^n)>0$. At $(u+\delta e_i)/(1+\delta)$ some test $H$ has score at most $t$, so
+$$
+ L_u(H)+\delta b_i(H)\le(1+\delta)t<t\le L_u(H).
+$$
+Thus $b_i(H)<0$, and $L_u(H)\le t/2$ since $b_i(H)\ge-2^n$. All coordinates other than the distinguished one have nonnegative balance by the formula in Section 2. This test has the full lower face at $i$. Choose it for $H_i$ and take $\epsilon=-t/2$.
+
+Conversely, suppose we have these witnesses. Start with $F=\bigcap_i H_i$, a union-closed family containing $P$. While a marked point $i$ is abundant in $F$, choose that test $H_i$. Write $S=V\cup\bigcup F$ and let $a$ be a fresh point. Add to $F$ the rows
+$$
+ \{a\}\cup X,\qquad X\in (2^S\setminus 2^V)\cup H_i .
+$$
+The new upper face is union-closed. An old row united with a new one stays in that face, because a part outside $V$ suffices, and the unchanged old rows inside $V$ belong to $H_i$. Both cubes have zero marked balances, so the change of the balance vector is exactly $b(H_i)$.
+
+Each step decreases $L_u(F)$ by at least $\epsilon$. Each marked balance stays at least $-2^n$. Indeed this holds initially, and only the chosen point can lose balance. Its prior balance is nonnegative. Thus $L_u(F)\ge-2^n$, forcing termination with all marked balances negative. This proves Theorem 2. The [formal proof](../formal/Frankl/CompleteTest.lean) uses an infinite ambient label type to allow fresh points and quantifies only over finite families of finite sets.
+
+## 5. Running an example
+
+From the repository root, with Python 3.10 or later and the standard library,
+
+```sh
+python3 -IBS fc/solve.py fc/examples/sunflower.json > /tmp/fc-example.json
+python3 -IBS fc/verify.py fc/examples/sunflower.json /tmp/fc-example.json
+```
+
+The output `FC 12 70` means an integer weight sum of 12 and 70 positive flow entries. See [the algorithm and certificate formats](algorithm.md) for a negative instance and the distinction between the linear formulation and the implemented search. [Verification details](verification.md) cover the theorem, examples and finite tests.

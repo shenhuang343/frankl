@@ -4700,3 +4700,168 @@ import Frankl
 #check Frankl.FullRows.six_pass
 #check Frankl.FullRows.six_weight
 #check Frankl.FullRows.six_gap
+
+#print axioms Frankl.SingleFace.compression
+#print axioms Frankl.SingleFace.extend
+#print axioms Frankl.SingleFace.integrate
+#print axioms Frankl.SingleFace.entering
+#print axioms Frankl.SingleFace.mark_eq
+#print axioms Frankl.SingleFace.dual_mark
+#print axioms Frankl.SingleFace.cube_mark
+#print axioms Frankl.SingleFace.edges
+#print axioms Frankl.SingleFace.cost_eq
+#print axioms Frankl.SingleFace.adjustment
+#print axioms Frankl.SingleFace.restricted
+#print axioms Frankl.SingleFace.each
+#print axioms Frankl.SingleFace.total
+#print axioms Frankl.SingleFace.payment
+#print axioms Frankl.SingleFace.retained
+#print axioms Frankl.SingleFace.sufficient
+#print axioms Frankl.SingleFace.fit
+#print axioms Frankl.SingleFace.part
+#print axioms Frankl.SingleFace.mem_model
+#print axioms Frankl.SingleFace.upward
+#print axioms Frankl.SingleFace.lower_face
+#print axioms Frankl.SingleFace.includes
+#print axioms Frankl.SingleFace.model_joined
+#print axioms Frankl.SingleFace.model_mark
+#print axioms Frankl.SingleFace.model_score
+#print axioms Frankl.SingleFace.necessary
+#print axioms Frankl.SingleFace.cycle
+#print axioms Frankl.SingleFace.reduction
+#print axioms Frankl.SingleFace.trace_sum
+#print axioms Frankl.SingleFace.distribute
+#print axioms Frankl.SingleFace.stable_extends
+#print axioms Frankl.SingleFace.all_extensions
+#print axioms Frankl.SingleFace.extension_faces
+#print axioms Frankl.SingleFace.abundant
+#print axioms Frankl.SingleFace.Simple.others
+#print axioms Frankl.SingleFace.mark_min
+#print axioms Frankl.SingleFace.mem_tests
+#print axioms Frankl.SingleFace.in_tests
+#print axioms Frankl.SingleFace.lower_iff
+#print axioms Frankl.SingleFace.simplex_compact
+#print axioms Frankl.SingleFace.simplex_nonempty
+#print axioms Frankl.SingleFace.best
+#print axioms Frankl.SingleFace.valid_shift
+#print axioms Frankl.SingleFace.score_shift
+#print axioms Frankl.SingleFace.uniform
+#print axioms Frankl.SingleFace.alternative
+#print axioms Frankl.SingleFace.padded_fit
+#print axioms Frankl.SingleFace.padded_inside
+#print axioms Frankl.SingleFace.padded_pair
+#print axioms Frankl.SingleFace.padded_stable
+#print axioms Frankl.SingleFace.padded_mark
+#print axioms Frankl.SingleFace.stack_mark
+#print axioms Frankl.SingleFace.internal_stack
+#print axioms Frankl.SingleFace.tag
+#print axioms Frankl.SingleFace.start_fit
+#print axioms Frankl.SingleFace.start_in
+#print axioms Frankl.SingleFace.start_has
+#print axioms Frankl.SingleFace.start_closed
+#print axioms Frankl.SingleFace.score_sum
+#print axioms Frankl.SingleFace.iterate
+#print axioms Frankl.SingleFace.bounded
+#print axioms Frankl.SingleFace.excluded
+#print axioms Frankl.SingleFace.certificate_suffices
+#print axioms Frankl.SingleFace.iff_certificate
+#print axioms Frankl.SingleFace.iff_negative
+#print axioms Frankl.SinkFlow.total
+#print axioms Frankl.SinkFlow.cut_bound
+#print axioms Frankl.SinkFlow.exact_cut
+#print axioms Frankl.SinkFlow.net_adjust
+#print axioms Frankl.SinkFlow.adjust_valid
+#print axioms Frankl.SinkFlow.improves
+#print axioms Frankl.SinkFlow.continuous_energy
+#print axioms Frankl.SinkFlow.covered
+#print axioms Frankl.SinkFlow.saturated
+#print axioms Frankl.SinkFlow.empty
+#print axioms Frankl.SinkFlow.feasible
+#print axioms Frankl.SingleFace.finite_variables
+#print axioms Frankl.SingleFace.price
+#print axioms Frankl.SingleFace.route_iff
+#print axioms Frankl.SingleFace.network_iff
+#print axioms Frankl.SingleFace.network_fixed
+#print axioms Frankl.SingleFace.network_complete
+#check Frankl.SingleFace.compression
+#check Frankl.SingleFace.extend
+#check Frankl.SingleFace.integrate
+#check Frankl.SingleFace.entering
+#check Frankl.SingleFace.mark_eq
+#check Frankl.SingleFace.dual_mark
+#check Frankl.SingleFace.cube_mark
+#check Frankl.SingleFace.edges
+#check Frankl.SingleFace.cost_eq
+#check Frankl.SingleFace.adjustment
+#check Frankl.SingleFace.restricted
+#check Frankl.SingleFace.each
+#check Frankl.SingleFace.total
+#check Frankl.SingleFace.payment
+#check Frankl.SingleFace.retained
+#check Frankl.SingleFace.sufficient
+#check Frankl.SingleFace.fit
+#check Frankl.SingleFace.part
+#check Frankl.SingleFace.mem_model
+#check Frankl.SingleFace.upward
+#check Frankl.SingleFace.lower_face
+#check Frankl.SingleFace.includes
+#check Frankl.SingleFace.model_joined
+#check Frankl.SingleFace.model_mark
+#check Frankl.SingleFace.model_score
+#check Frankl.SingleFace.necessary
+#check Frankl.SingleFace.cycle
+#check Frankl.SingleFace.reduction
+#check Frankl.SingleFace.trace_sum
+#check Frankl.SingleFace.distribute
+#check Frankl.SingleFace.stable_extends
+#check Frankl.SingleFace.all_extensions
+#check Frankl.SingleFace.extension_faces
+#check Frankl.SingleFace.abundant
+#check Frankl.SingleFace.Simple.others
+#check Frankl.SingleFace.mark_min
+#check Frankl.SingleFace.mem_tests
+#check Frankl.SingleFace.in_tests
+#check Frankl.SingleFace.lower_iff
+#check Frankl.SingleFace.simplex_compact
+#check Frankl.SingleFace.simplex_nonempty
+#check Frankl.SingleFace.best
+#check Frankl.SingleFace.valid_shift
+#check Frankl.SingleFace.score_shift
+#check Frankl.SingleFace.uniform
+#check Frankl.SingleFace.alternative
+#check Frankl.SingleFace.padded_fit
+#check Frankl.SingleFace.padded_inside
+#check Frankl.SingleFace.padded_pair
+#check Frankl.SingleFace.padded_stable
+#check Frankl.SingleFace.padded_mark
+#check Frankl.SingleFace.stack_mark
+#check Frankl.SingleFace.internal_stack
+#check Frankl.SingleFace.tag
+#check Frankl.SingleFace.start_fit
+#check Frankl.SingleFace.start_in
+#check Frankl.SingleFace.start_has
+#check Frankl.SingleFace.start_closed
+#check Frankl.SingleFace.score_sum
+#check Frankl.SingleFace.iterate
+#check Frankl.SingleFace.bounded
+#check Frankl.SingleFace.excluded
+#check Frankl.SingleFace.certificate_suffices
+#check Frankl.SingleFace.iff_certificate
+#check Frankl.SingleFace.iff_negative
+#check Frankl.SinkFlow.total
+#check Frankl.SinkFlow.cut_bound
+#check Frankl.SinkFlow.exact_cut
+#check Frankl.SinkFlow.net_adjust
+#check Frankl.SinkFlow.adjust_valid
+#check Frankl.SinkFlow.improves
+#check Frankl.SinkFlow.continuous_energy
+#check Frankl.SinkFlow.covered
+#check Frankl.SinkFlow.saturated
+#check Frankl.SinkFlow.empty
+#check Frankl.SinkFlow.feasible
+#check Frankl.SingleFace.finite_variables
+#check Frankl.SingleFace.price
+#check Frankl.SingleFace.route_iff
+#check Frankl.SingleFace.network_iff
+#check Frankl.SingleFace.network_fixed
+#check Frankl.SingleFace.network_complete

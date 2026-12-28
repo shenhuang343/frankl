@@ -9684,9 +9684,344 @@ Frankl.FullRows.six_weight :
     ∑ X ∈ Frankl.FullRows.six, X.card = 18 ∧
       ∃ i, Finset.card Frankl.FullRows.six ≤ 2 * {x ∈ Frankl.FullRows.six | i ∈ x}.card
 Frankl.FullRows.six_gap : Frankl.ClassAverage.gap Frankl.FullRows.six = 3 - Frankl.AverageGap.lg 6 / 2
+'Frankl.SingleFace.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.entering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.mark_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.dual_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.cube_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.cost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.adjustment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.each' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.mem_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.upward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.lower_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.includes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.model_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.model_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.model_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.trace_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.distribute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.stable_extends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.all_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.extension_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.abundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.Simple.others' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.mark_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.mem_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.in_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.lower_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.simplex_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.simplex_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.valid_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.score_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.padded_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.padded_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.padded_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.padded_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.padded_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.stack_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.internal_stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.start_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.start_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.start_has' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.start_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.score_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.certificate_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.iff_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.iff_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SinkFlow.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SinkFlow.cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SinkFlow.exact_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SinkFlow.net_adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SinkFlow.adjust_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SinkFlow.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SinkFlow.continuous_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SinkFlow.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SinkFlow.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SinkFlow.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SinkFlow.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.finite_variables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.route_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.network_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.network_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SingleFace.network_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.SingleFace.compression.{u_1} {α : Type u_1} [DecidableEq α] {S : Finset α} {i : α} {q : α → ℝ}
+  (A : Frankl.CubeFamily α) (hi : i ∈ S) (p : ∀ j ∈ S, 0 ≤ q j) :
+  Frankl.SingleFace.cost S q (Frankl.raiseFace i A) + Frankl.SingleFace.cost S q (Frankl.trimFace i A) ≤
+    2 * Frankl.SingleFace.cost S q A
+Frankl.SingleFace.extend.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {S : Finset α} {q : α → ℝ}
+  {t : ℝ} (p : ∀ j ∈ S, 0 ≤ q j) (hs : B ⊆ S.powerset) (hb : Frankl.Rising S B) (test : Frankl.SingleFace.Pays S q t B)
+  (A : Frankl.CubeFamily α) : A ⊆ B → t * ↑(Finset.card A) ≤ Frankl.SingleFace.cost S q A
+Frankl.SingleFace.integrate.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {S : Finset α} {q : α → ℝ}
+  {t : ℝ} (p : ∀ j ∈ S, 0 ≤ q j) (hs : B ⊆ S.powerset) (hb : Frankl.Rising S B) (test : Frankl.SingleFace.Pays S q t B)
+  (f : Finset α → ℝ) (lo : ∀ x ∈ S.powerset, 0 ≤ f x) (supp : ∀ x ∈ S.powerset, 0 < f x → x ∈ B) :
+  t * ∑ x ∈ S.powerset, f x ≤ ∑ i ∈ S, q i * ∑ x ∈ S.powerset, max (f (insert i x) - f x) 0
+Frankl.SingleFace.entering.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {S : Finset α} {q : α → ℝ}
+  {t : ℝ} (p : ∀ j ∈ S, 0 ≤ q j) (hs : B ⊆ S.powerset) (hb : Frankl.Rising S B) (test : Frankl.SingleFace.Pays S q t B)
+  (f : Finset α → ℝ) (lo : ∀ x ∈ S.powerset, 0 ≤ f x) (dec : ∀ x ∈ S.powerset, ∀ j ∈ S, f (insert j x) ≤ f x) :
+  (t * ∑ x ∈ S.powerset, if x ∈ B then f x else 0) ≤
+    ∑ i ∈ S, q i * ∑ x ∈ S.powerset, ↑(Frankl.enter B x i) * f (insert i x)
+Frankl.SingleFace.mark_eq.{u_1} {α : Type u_1} [DecidableEq α] (i : α) (A : Frankl.CubeFamily α) :
+  Frankl.SingleFace.mark i A = 2 * ↑{x ∈ A | i ∈ x}.card - ↑(Finset.card A)
+Frankl.SingleFace.dual_mark.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (h : H ⊆ V.powerset) (hi : i ∈ V) :
+  Frankl.SingleFace.mark i (Frankl.StopEvents.dual V H) = -Frankl.SingleFace.mark i H
+Frankl.SingleFace.cube_mark.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} (hi : i ∈ V) :
+  Frankl.SingleFace.mark i V.powerset = 0
+Frankl.SingleFace.edges.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∈ V) (a : A ⊆ V.powerset) (r : Frankl.Rising V A) :
+  ∑ X ∈ V.powerset, ↑(Frankl.enter A X i) = Frankl.SingleFace.mark i A
+Frankl.SingleFace.cost_eq.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {q : α → ℝ}
+  (a : A ⊆ V.powerset) (r : Frankl.Rising V A) : Frankl.SingleFace.cost V q A = Frankl.SingleFace.score V q A
+Frankl.SingleFace.adjustment.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {E : α → Frankl.CubeFamily α} (m : Frankl.Classes.Matches V A E) (h : A ⊆ V.powerset) (hi : i ∈ V) :
+  (∑ y ∈ V.powerset, (Frankl.Classes.w A y - Frankl.Classes.w A (insert i y)) -
+      2 * ∑ y ∈ V.powerset, if y ∈ E i then Frankl.Classes.w A y else 0) =
+    -Frankl.SingleFace.mark i A
+Frankl.SingleFace.restricted.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {j : α}
+  {q : α → ℝ} (f : Frankl.SingleFace.FaceTest V P q) (H : Frankl.CubeFamily α) (hj : j ∈ V) :
+  Frankl.SingleFace.Pays (V.erase j) q (q j) (Frankl.StopEvents.avoid V P H j)
+Frankl.SingleFace.each.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {j : α} {q : α → ℝ}
+  {E : α → Frankl.CubeFamily α} (c : Frankl.Closed A) (p : ∀ i ∈ V, 0 ≤ q i) (a : E j ⊆ (V.erase j).powerset)
+  (r : Frankl.Rising (V.erase j) (E j)) (t : Frankl.SingleFace.Pays (V.erase j) q (q j) (E j)) :
+  (q j * ∑ y ∈ V.powerset, if y ∈ E j then Frankl.Classes.w A y else 0) ≤
+    ∑ i ∈ V, q i * ∑ y ∈ V.powerset, ↑(Frankl.enter (E j) y i) * Frankl.Classes.w A (insert i y)
+Frankl.SingleFace.total.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {q : α → ℝ}
+  {E : α → Frankl.CubeFamily α} (c : Frankl.Closed A) (p : ∀ i ∈ V, 0 ≤ q i)
+  (t :
+    ∀ j ∈ V,
+      E j ⊆ (V.erase j).powerset ∧ Frankl.Rising (V.erase j) (E j) ∧ Frankl.SingleFace.Pays (V.erase j) q (q j) (E j)) :
+  (∑ j ∈ V, q j * ∑ y ∈ V.powerset, if y ∈ E j then Frankl.Classes.w A y else 0) ≤
+    ∑ i ∈ V, q i * ∑ y ∈ V.powerset, Frankl.Classes.early V A E y i
+Frankl.SingleFace.payment.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {q : α → ℝ}
+  {E : α → Frankl.CubeFamily α} (c : Frankl.Closed A) (m : Frankl.Classes.Matches V A E) (a : A ⊆ V.powerset)
+  (p : ∀ i ∈ V, 0 ≤ q i)
+  (t :
+    ∀ j ∈ V,
+      E j ⊆ (V.erase j).powerset ∧ Frankl.Rising (V.erase j) (E j) ∧ Frankl.SingleFace.Pays (V.erase j) q (q j) (E j)) :
+  ∑ i ∈ V, q i * ∑ X ∈ A, Frankl.Classes.loss A X i ≤ -Frankl.SingleFace.score V q A
+Frankl.SingleFace.retained.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α} {q : α → ℝ}
+  (p : ∀ i ∈ V, 0 ≤ q i) (f : Frankl.SingleFace.FaceTest V P q) (h : H ⊆ V.powerset)
+  (s : Frankl.LocalWeights.Stable P H) :
+  (∑ i ∈ V, q i * ∑ X ∈ H, if i ∈ Frankl.RankBoundary.forced H X then 1 else 0) ≤ Frankl.SingleFace.score V q H
+Frankl.SingleFace.sufficient.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {q : α → ℝ}
+  (p : ∀ i ∈ V, 0 ≤ q i) (f : Frankl.SingleFace.FaceTest V P q) : Frankl.SingleFace.StableTest V P q
+Frankl.SingleFace.fit.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} :
+  Frankl.SingleFace.model V A ⊆ V.powerset
+Frankl.SingleFace.part.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (_hi : i ∈ V) (a : A ⊆ (V.erase i).powerset) : A ⊆ V.powerset
+Frankl.SingleFace.mem_model.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X V : Finset α}
+  (a : A ⊆ V.powerset) : X ∈ Frankl.SingleFace.model V A ↔ X ⊆ V ∧ V \ X ∉ A
+Frankl.SingleFace.upward.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X Y S : Finset α}
+  (r : Frankl.Rising S A) (x : X ∈ A) (u : X ⊆ Y) (y : Y ⊆ S) : Y ∈ A
+Frankl.SingleFace.lower_face.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∈ V) (a : A ⊆ (V.erase i).powerset) : (V.erase i).powerset ⊆ Frankl.SingleFace.model V A
+Frankl.SingleFace.includes.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∈ V) (p : P ⊆ V.powerset) (u : A ⊆ Frankl.StopEvents.avoid V P ∅ i) : P ⊆ Frankl.SingleFace.model V A
+Frankl.SingleFace.model_joined.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∈ V) (a : A ⊆ (V.erase i).powerset) (r : Frankl.Rising (V.erase i) A) :
+  Frankl.LocalWeights.Joined (Frankl.SingleFace.model V A)
+Frankl.SingleFace.model_mark.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (a : A ⊆ V.powerset) (hi : i ∈ V) :
+  Frankl.SingleFace.mark i (Frankl.SingleFace.model V A) = Frankl.SingleFace.mark i A
+Frankl.SingleFace.model_score.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {q : α → ℝ} (hi : i ∈ V) (a : A ⊆ (V.erase i).powerset) (r : Frankl.Rising (V.erase i) A) :
+  Frankl.SingleFace.score V q (Frankl.SingleFace.model V A) =
+    Frankl.SingleFace.cost (V.erase i) q A - q i * ↑(Finset.card A)
+Frankl.SingleFace.necessary.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {q : α → ℝ}
+  (p : P ⊆ V.powerset) (h : Frankl.SingleFace.LowerTest V P q) : Frankl.SingleFace.FaceTest V P q
+Frankl.SingleFace.cycle.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {q : α → ℝ}
+  (p : P ⊆ V.powerset) (w : ∀ i ∈ V, 0 ≤ q i) : Frankl.SingleFace.StableTest V P q ↔ Frankl.SingleFace.FaceTest V P q
+Frankl.SingleFace.reduction.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {q : α → ℝ}
+  (p : P ⊆ V.powerset) (w : ∀ i ∈ V, 0 ≤ q i) : Frankl.SingleFace.StableTest V P q ↔ Frankl.SingleFace.LowerTest V P q
+Frankl.SingleFace.trace_sum.{u_1} {α : Type u_1} [DecidableEq α] (F : Finset (Finset α)) (S : Finset α)
+  (g : Finset α → ℝ) :
+  ∑ Z ∈ Finset.image (fun x => x \ S) F, ∑ X ∈ Frankl.LocalWeights.fibre F S Z, g X = ∑ x ∈ F, g (x ∩ S)
+Frankl.SingleFace.distribute.{u_1} {α : Type u_1} [DecidableEq α] (F : Frankl.CubeFamily α) (V : Finset α) (q : α → ℝ) :
+  Frankl.SingleFace.score V q F =
+    ∑ Z ∈ Finset.image (fun x => x \ V) F, Frankl.SingleFace.score V q (Frankl.LocalWeights.fibre F V Z)
+Frankl.SingleFace.stable_extends.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {q : α → ℝ} (p : P ⊆ V.powerset) (f : Frankl.SingleFace.StableTest V P q) : Frankl.SingleFace.Extensions V P q
+Frankl.SingleFace.all_extensions.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {q : α → ℝ} (p : P ⊆ V.powerset) (w : ∀ i ∈ V, 0 ≤ q i) :
+  Frankl.SingleFace.Extensions V P q ↔ Frankl.SingleFace.LowerTest V P q
+Frankl.SingleFace.extension_faces.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {q : α → ℝ} (p : P ⊆ V.powerset) (w : ∀ i ∈ V, 0 ≤ q i) :
+  Frankl.SingleFace.Extensions V P q ↔ Frankl.SingleFace.FaceTest V P q
+Frankl.SingleFace.abundant.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α} {q : α → ℝ}
+  (p : P ⊆ V.powerset) (w : ∀ i ∈ V, 0 ≤ q i) (pos : 0 < ∑ i ∈ V, q i) (f : Frankl.SingleFace.FaceTest V P q)
+  (c : Frankl.LocalWeights.Joined H) (s : P ⊆ H) : ∃ i ∈ V, Finset.card H ≤ 2 * {x ∈ H | i ∈ x}.card
+Frankl.SingleFace.Simple.others.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α}
+  {i j : α} (h : Frankl.SingleFace.Simple V P i H) (hj : j ∈ V) (d : j ≠ i) : 0 ≤ Frankl.SingleFace.mark j H
+Frankl.SingleFace.mark_min.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (a : H ⊆ V.powerset) (i : α) : -2 ^ V.card ≤ Frankl.SingleFace.mark i H
+Frankl.SingleFace.mem_tests.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α} :
+  H ∈ Frankl.SingleFace.tests V P ↔ ∃ i ∈ V, Frankl.SingleFace.Simple V P i H
+Frankl.SingleFace.in_tests.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (v : V.Nonempty) : (Frankl.SingleFace.tests V P).Nonempty
+Frankl.SingleFace.lower_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {q : α → ℝ} :
+  Frankl.SingleFace.LowerTest V P q ↔ ∀ H ∈ Frankl.SingleFace.tests V P, 0 ≤ Frankl.SingleFace.score V q H
+Frankl.SingleFace.simplex_compact.{u_1} {α : Type u_1} (V : Finset α) : IsCompact (Frankl.SingleFace.simplex V)
+Frankl.SingleFace.simplex_nonempty.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} (v : V.Nonempty) :
+  (Frankl.SingleFace.simplex V).Nonempty
+Frankl.SingleFace.best.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (v : V.Nonempty) :
+  ∃ q ∈ Frankl.SingleFace.simplex V,
+    ∃ t,
+      (∀ H ∈ Frankl.SingleFace.tests V P, t ≤ Frankl.SingleFace.score V q H) ∧
+        ∀ w ∈ Frankl.SingleFace.simplex V, ∃ H ∈ Frankl.SingleFace.tests V P, Frankl.SingleFace.score V w H ≤ t
+Frankl.SingleFace.valid_shift.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} {q : α → ℝ} {d : ℝ}
+  (u : q ∈ Frankl.SingleFace.simplex V) (hi : i ∈ V) (p : 0 < d) :
+  Frankl.SingleFace.shift q i d ∈ Frankl.SingleFace.simplex V
+Frankl.SingleFace.score_shift.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} {q : α → ℝ} {d : ℝ}
+  (hi : i ∈ V) (H : Frankl.CubeFamily α) :
+  Frankl.SingleFace.score V (Frankl.SingleFace.shift q i d) H =
+    (Frankl.SingleFace.score V q H + d * Frankl.SingleFace.mark i H) / (1 + d)
+Frankl.SingleFace.uniform.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {q : α → ℝ} {t : ℝ} (u : q ∈ Frankl.SingleFace.simplex V) (s : t < 0) (hi : i ∈ V)
+  (a : ∀ H ∈ Frankl.SingleFace.tests V P, t ≤ Frankl.SingleFace.score V q H)
+  (h : ∀ w ∈ Frankl.SingleFace.simplex V, ∃ H ∈ Frankl.SingleFace.tests V P, Frankl.SingleFace.score V w H ≤ t) :
+  ∃ H, Frankl.SingleFace.Simple V P i H ∧ Frankl.SingleFace.score V q H ≤ t / 2
+Frankl.SingleFace.alternative.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (v : V.Nonempty) (fail : ¬Frankl.SingleFace.Certificate V P) :
+  ∃ q ∈ Frankl.SingleFace.simplex V,
+    ∃ d, 0 < d ∧ ∀ i ∈ V, ∃ H, Frankl.SingleFace.Simple V P i H ∧ Frankl.SingleFace.score V q H ≤ -d
+Frankl.SingleFace.padded_fit.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {V S : Finset α} (d : V ⊆ S)
+  (b : B ⊆ V.powerset) : Frankl.SingleFace.padded V S B ⊆ S.powerset
+Frankl.SingleFace.padded_inside.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {X V S : Finset α}
+  (x : X ∈ Frankl.SingleFace.padded V S B) (u : X ⊆ V) : X ∈ B
+Frankl.SingleFace.padded_pair.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {X Y V S : Finset α}
+  (c : Frankl.LocalWeights.Joined B) (x : X ⊆ S) (y : Y ⊆ S) (u : X ⊆ V → X ∈ B) (v : Y ⊆ V → Y ∈ B) :
+  X ∪ Y ∈ Frankl.SingleFace.padded V S B
+Frankl.SingleFace.padded_stable.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V S : Finset α}
+  (d : V ⊆ S) (b : B ⊆ V.powerset) (c : Frankl.LocalWeights.Joined B) (a : A ⊆ S.powerset) (t : A ∩ V.powerset ⊆ B) :
+  Frankl.LocalWeights.Stable A (Frankl.SingleFace.padded V S B)
+Frankl.SingleFace.padded_mark.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {V S : Finset α} {i : α}
+  (d : V ⊆ S) (b : B ⊆ V.powerset) (hi : i ∈ V) :
+  Frankl.SingleFace.mark i (Frankl.SingleFace.padded V S B) = Frankl.SingleFace.mark i B
+Frankl.SingleFace.stack_mark.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {S : Finset α} {i j : α}
+  (hj : j ∉ S) (a : A ⊆ S.powerset) (b : B ⊆ S.powerset) (hi : i ∈ S) :
+  Frankl.SingleFace.mark i (Frankl.EdgeStability.stack j A B) = Frankl.SingleFace.mark i A + Frankl.SingleFace.mark i B
+Frankl.SingleFace.internal_stack.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {j : α}
+  (hj : j ∉ V) : Frankl.EdgeStability.stack j A B ∩ V.powerset = A ∩ V.powerset
+Frankl.SingleFace.tag.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} [Infinite α]
+  (c : Frankl.LocalWeights.Joined A) (b : B ⊆ V.powerset) (k : Frankl.LocalWeights.Joined B) (t : A ∩ V.powerset ⊆ B) :
+  ∃ H,
+    Frankl.LocalWeights.Joined H ∧
+      H ∩ V.powerset = A ∩ V.powerset ∧
+        ∀ i ∈ V, Frankl.SingleFace.mark i H = Frankl.SingleFace.mark i A + Frankl.SingleFace.mark i B
+Frankl.SingleFace.start_fit.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (P : Frankl.CubeFamily α) :
+  Frankl.SingleFace.start V P ⊆ V.powerset
+Frankl.SingleFace.start_in.{u_1} {α : Type u_1} [DecidableEq α] {B P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∈ V) (b : Frankl.SingleFace.Simple V P i B) : Frankl.SingleFace.start V P ⊆ B
+Frankl.SingleFace.start_has.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) : P ⊆ Frankl.SingleFace.start V P
+Frankl.SingleFace.start_closed.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (P : Frankl.CubeFamily α) :
+  Frankl.LocalWeights.Joined (Frankl.SingleFace.start V P)
+Frankl.SingleFace.score_sum.{u_1} {α : Type u_1} [DecidableEq α] {A B H : Frankl.CubeFamily α} {V : Finset α}
+  (q : α → ℝ) (z : ∀ i ∈ V, Frankl.SingleFace.mark i H = Frankl.SingleFace.mark i A + Frankl.SingleFace.mark i B) :
+  Frankl.SingleFace.score V q H = Frankl.SingleFace.score V q A + Frankl.SingleFace.score V q B
+Frankl.SingleFace.iterate.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {q : α → ℝ}
+  {d : ℝ} [Infinite α] (p : P ⊆ V.powerset) (f : Frankl.SingleFace.FC V P)
+  (m : ∀ i ∈ V, ∃ B, Frankl.SingleFace.Simple V P i B ∧ Frankl.SingleFace.score V q B ≤ -d) (n : ℕ) :
+  ∃ A,
+    Frankl.LocalWeights.Joined A ∧
+      A ∩ V.powerset = Frankl.SingleFace.start V P ∧
+        (∀ j ∈ V, -2 ^ V.card ≤ Frankl.SingleFace.mark j A) ∧
+          Frankl.SingleFace.score V q A ≤ Frankl.SingleFace.score V q (Frankl.SingleFace.start V P) - ↑n * d
+Frankl.SingleFace.bounded.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {q : α → ℝ}
+  (u : q ∈ Frankl.SingleFace.simplex V) (g : ∀ j ∈ V, -2 ^ V.card ≤ Frankl.SingleFace.mark j A) :
+  -2 ^ V.card ≤ Frankl.SingleFace.score V q A
+Frankl.SingleFace.excluded.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {q : α → ℝ}
+  {d : ℝ} [Infinite α] (p : P ⊆ V.powerset) (u : q ∈ Frankl.SingleFace.simplex V) (e : 0 < d)
+  (m : ∀ i ∈ V, ∃ B, Frankl.SingleFace.Simple V P i B ∧ Frankl.SingleFace.score V q B ≤ -d) : ¬Frankl.SingleFace.FC V P
+Frankl.SingleFace.certificate_suffices.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (h : Frankl.SingleFace.Certificate V P) : Frankl.SingleFace.FC V P
+Frankl.SingleFace.iff_certificate.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  [Infinite α] (p : P ⊆ V.powerset) (v : V.Nonempty) : Frankl.SingleFace.FC V P ↔ Frankl.SingleFace.Certificate V P
+Frankl.SingleFace.iff_negative.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  [Infinite α] (p : P ⊆ V.powerset) (v : V.Nonempty) :
+  ¬Frankl.SingleFace.FC V P ↔
+    ∃ q ∈ Frankl.SingleFace.simplex V,
+      ∃ d, 0 < d ∧ ∀ i ∈ V, ∃ B, Frankl.SingleFace.Simple V P i B ∧ Frankl.SingleFace.score V q B ≤ -d
+Frankl.SinkFlow.total.{u_1, u_2} {β : Type u_1} {γ : Type u_2} [DecidableEq β] {A : Finset γ} {s t : γ → β} {f : γ → ℝ}
+  (U : Finset β) :
+  ∑ x ∈ U, Frankl.SinkFlow.net A s t f x = ∑ e ∈ A, ((if t e ∈ U then f e else 0) - if s e ∈ U then f e else 0)
+Frankl.SinkFlow.cut_bound.{u_1, u_2} {β : Type u_1} {γ : Type u_2} [DecidableEq β] {U V : Finset β} {A : Finset γ}
+  {s t : γ → β} {q : γ → ℝ} {b : β → ℝ} (h : Frankl.SinkFlow.Meets A s t q U b) (v : V ⊆ U) :
+  ∑ x ∈ V, b x ≤ Frankl.SinkFlow.capacity A s t q V
+Frankl.SinkFlow.exact_cut.{u_1, u_2} {β : Type u_1} {γ : Type u_2} [DecidableEq β] {V : Finset β} {A : Finset γ}
+  {s t : γ → β} {q f : γ → ℝ} (sat : ∀ e ∈ A, s e ∉ V → t e ∈ V → f e = q e)
+  (zero : ∀ e ∈ A, s e ∈ V → t e ∉ V → f e = 0) :
+  ∑ x ∈ V, Frankl.SinkFlow.net A s t f x = Frankl.SinkFlow.capacity A s t q V
+Frankl.SinkFlow.net_adjust.{u_1, u_2} {β : Type u_1} {γ : Type u_2} [DecidableEq β] [DecidableEq γ] {A : Finset γ}
+  {s t : γ → β} {e : γ} {f : γ → ℝ} {r : ℝ} (h : e ∈ A) (x : β) :
+  Frankl.SinkFlow.net A s t (Frankl.SinkFlow.adjust f e r) x =
+    (Frankl.SinkFlow.net A s t f x + if t e = x then r else 0) - if s e = x then r else 0
+Frankl.SinkFlow.adjust_valid.{u_2} {γ : Type u_2} [DecidableEq γ] {e : γ} {q f : γ → ℝ} {r : ℝ} (p : f ∈ Set.Icc 0 q)
+  (u : 0 ≤ f e + r) (v : f e + r ≤ q e) : Frankl.SinkFlow.adjust f e r ∈ Set.Icc 0 q
+Frankl.SinkFlow.improves.{u_1} {β : Type u_1} [DecidableEq β] {U : Finset β} {x y : β} {b : β → ℝ} {r : ℝ} {g k : β → ℝ}
+  (hx : x ∈ U) (low : g x < b x) (high : y ∈ U → b y ≤ g y) (p : 0 < r) (u : r < b x - g x)
+  (rule : ∀ (z : β), k z = (g z + if x = z then r else 0) - if y = z then r else 0) :
+  Frankl.SinkFlow.energy U b k < Frankl.SinkFlow.energy U b g
+Frankl.SinkFlow.continuous_energy.{u_1, u_2} {β : Type u_1} {γ : Type u_2} [DecidableEq β] (A : Finset γ) (s t : γ → β)
+  (U : Finset β) (b : β → ℝ) : Continuous fun f => Frankl.SinkFlow.energy U b (Frankl.SinkFlow.net A s t f)
+Frankl.SinkFlow.covered.{u_1, u_2} {β : Type u_1} {γ : Type u_2} [DecidableEq β] {U : Finset β} {A : Finset γ}
+  {s t : γ → β} {x : β} {f : γ → ℝ} {b : β → ℝ} (h : x ∉ Frankl.SinkFlow.short A s t f U b) (u : x ∈ U) :
+  b x ≤ Frankl.SinkFlow.net A s t f x
+Frankl.SinkFlow.saturated.{u_1, u_2} {β : Type u_1} {γ : Type u_2} [DecidableEq β] [DecidableEq γ] {U : Finset β}
+  {A : Finset γ} {s t : γ → β} {q f : γ → ℝ} {b : β → ℝ} (a : f ∈ Set.Icc 0 q)
+  (m : Frankl.SinkFlow.Optimal A s t q U b f) (e : γ) (h : e ∈ A) (hs : s e ∉ Frankl.SinkFlow.short A s t f U b)
+  (ht : t e ∈ Frankl.SinkFlow.short A s t f U b) : f e = q e
+Frankl.SinkFlow.empty.{u_1, u_2} {β : Type u_1} {γ : Type u_2} [DecidableEq β] [DecidableEq γ] {U : Finset β}
+  {A : Finset γ} {s t : γ → β} {q f : γ → ℝ} {b : β → ℝ} (a : f ∈ Set.Icc 0 q)
+  (m : Frankl.SinkFlow.Optimal A s t q U b f) (e : γ) (h : e ∈ A) (hs : s e ∈ Frankl.SinkFlow.short A s t f U b)
+  (ht : t e ∉ Frankl.SinkFlow.short A s t f U b) : f e = 0
+Frankl.SinkFlow.feasible.{u_1, u_2} {β : Type u_1} {γ : Type u_2} [DecidableEq β] [DecidableEq γ] {U : Finset β}
+  {A : Finset γ} {s t : γ → β} {q : γ → ℝ} {b : β → ℝ} (p : 0 ≤ q) :
+  Frankl.SinkFlow.Meets A s t q U b ↔ ∀ V ⊆ U, ∑ x ∈ V, b x ≤ Frankl.SinkFlow.capacity A s t q V
+Frankl.SingleFace.finite_variables.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {S : Finset α}
+  {q : α → ℝ} {t : ℝ} (p : 0 ≤ q) :
+  Frankl.SingleFace.Route S q t B ↔
+    Frankl.SinkFlow.Meets (Frankl.SingleFace.arcs S) Prod.snd Frankl.SingleFace.target (fun e => q e.1) B fun x => t
+Frankl.SingleFace.price.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (A : Frankl.CubeFamily α) (q : α → ℝ) :
+  Frankl.SinkFlow.capacity (Frankl.SingleFace.arcs V) Prod.snd Frankl.SingleFace.target (fun e => q e.1) A =
+    Frankl.SingleFace.cost V q A
+Frankl.SingleFace.route_iff.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {S : Finset α} {q : α → ℝ}
+  {t : ℝ} (p : 0 ≤ q) (d : B ⊆ S.powerset) (r : Frankl.Rising S B) :
+  Frankl.SingleFace.Route S q t B ↔ Frankl.SingleFace.Pays S q t B
+Frankl.SingleFace.network_iff.{u_1} {α : Type u_1} [DecidableEq α] {q : α → ℝ} (V : Finset α) (P : Frankl.CubeFamily α)
+  (p : 0 ≤ q) : Frankl.SingleFace.Network V P q ↔ Frankl.SingleFace.FaceTest V P q
+Frankl.SingleFace.network_fixed.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {q : α → ℝ} (p : P ⊆ V.powerset) (w : 0 ≤ q) : Frankl.SingleFace.Extensions V P q ↔ Frankl.SingleFace.Network V P q
+Frankl.SingleFace.network_complete.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  [Infinite α] (p : P ⊆ V.powerset) (v : V.Nonempty) :
+  Frankl.SingleFace.FC V P ↔ ∃ q ∈ Frankl.SingleFace.simplex V, Frankl.SingleFace.Network V P q
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.LimitRates
+replaying Frankl.FaceAlternative
 replaying Frankl.IntegerScores
 replaying Frankl.RoundedScores
 replaying Frankl.MassLines
@@ -9755,6 +10090,7 @@ replaying Frankl.ClassLines
 replaying Frankl.BinaryAverage
 replaying Frankl.LevelIncrement
 replaying Frankl.LayerZero
+replaying Frankl.DirectionalBalance
 replaying Frankl.SuffixFeedback
 replaying Frankl.EightFaces
 replaying Frankl.SidePair
@@ -9789,6 +10125,7 @@ replaying Frankl.SixInternal
 replaying Frankl.SmallLevel
 replaying Frankl.StopEvents
 replaying Frankl.CommonMean
+replaying Frankl.Intake
 replaying Frankl.LabelledMatch
 replaying Frankl.PowerGap
 replaying Frankl.CutInduction
@@ -9837,6 +10174,7 @@ replaying Frankl.DeletionLists
 replaying Frankl.Stabilize
 replaying Frankl.UpperRanks
 replaying Frankl.CompleteRows
+replaying Frankl.DeficitEnergy
 replaying Frankl.CommonCount
 replaying Frankl.SignalSplit
 replaying Frankl.WitnessChains
@@ -9851,6 +10189,7 @@ replaying Frankl.ExitFlow
 replaying Frankl.CubeOutside
 replaying Frankl.DyadicCube
 replaying Frankl.Multiple
+replaying Frankl.SingleTests
 replaying Frankl.SmallColumns
 replaying Frankl.ShadowCriterion
 replaying Frankl.TraceAffine
@@ -9862,7 +10201,9 @@ replaying Frankl.InsideDensity
 replaying Frankl.StabilityRate
 replaying Frankl.CutTables
 replaying Frankl.SixEdges
+replaying Frankl.TagLift
 replaying Frankl.Profile
+replaying Frankl.FaceNetwork
 replaying Frankl.Reserve
 replaying Frankl.PairCurve
 replaying Frankl.MissingRow
@@ -9880,6 +10221,7 @@ replaying Frankl.Shortfall
 replaying Frankl.TriangleWedge
 replaying Frankl.SparseCharge
 replaying Frankl.RankTransfer
+replaying Frankl.DirectionCuts
 replaying Frankl.WeightSecants
 replaying Frankl.HalfProfile
 replaying Frankl.CutBudget
@@ -9889,6 +10231,7 @@ replaying Frankl.JointRow
 replaying Frankl.ThirdCone
 replaying Frankl.ThreeMarks
 replaying Frankl.Fibre
+replaying Frankl.OneFace
 replaying Frankl.StopProfile
 replaying Frankl.SmallInternal
 replaying Frankl.InsideBound
@@ -9925,6 +10268,7 @@ replaying Frankl.CubeApprox
 replaying Frankl.CutDense
 replaying Frankl.GeneratorSum
 replaying Frankl.CutCriterion
+replaying Frankl.FaceTransfer
 replaying Frankl.LineCosts
 replaying Frankl.EmptyTilt
 replaying Frankl.SignalSharp
@@ -9932,6 +10276,7 @@ replaying Frankl.Discount
 replaying Frankl.PairSign
 replaying Frankl.IntervalLoss
 replaying Frankl.ExitRule
+replaying Frankl.FaceExtensions
 replaying Frankl.TwoMarks
 replaying Frankl.Geometry
 replaying Frankl.EdgeSignature
@@ -9944,6 +10289,7 @@ replaying Frankl.SignalKernel
 replaying Frankl.DenseShadow
 replaying Frankl.Flexible
 replaying Frankl.Majorant
+replaying Frankl.CompleteTest
 replaying Frankl.TwoBases
 replaying Frankl.WeightedRanks
 replaying Frankl.Faces
