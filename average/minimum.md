@@ -174,4 +174,23 @@ $$
 $$
 The last two terms sum to $o(1)$ as $t\to\infty$. Taking the [increasing examples](classes.md#3-approaching-the-infimum) with $3|P|+1=2^r$ shows that (2) and union closure alone cannot force a universal gap larger than $1+\tfrac12\log3=1.79248\ldots$. These examples have abundant elements. They only bound what can follow from the internal condition.
 
-**Verification scope.** The main theorem, (2) through (9) in the cases used and the integer comparison are proved in Lean. Section 6 uses a separate construction and a direct nine-point check. The general conjecture remains open.
+## 7. Exact infimum for increasing families
+
+Fix an arbitrary nonnegative integer $M$. Consider all nonempty finite grounds and all increasing families $\mathcal H$ on them with more than $M$ rows and satisfying (2). In this class
+$
+ \inf\left(\frac{w(\mathcal H)}{|\mathcal H|}-\frac12\log|\mathcal H|\right)
+ =1+\frac12\log3, \tag{10}
+$
+and the infimum is never attained.
+
+**Lower bound.** For each coordinate $i$, adding $i$ injects the rows missing it into the rows containing it. On the full ground $V$, the latter rows form exactly $U_i(V)$. Thus (2) implies $3|\mathcal H|<2^{|V|}$. As $\uparrow\mathcal H=\mathcal H$, the [strict one-third inequality](classes.md#1-up-closure-density-at-most-one-third) applies.
+
+**Upper bound.** The last two terms in Section 6 equal
+$
+ \frac{t}{2(2^t-1)}+\frac12\log\frac{2^t}{2^t-1}\le\frac2t\qquad(t\ge4).
+$
+Indeed $t^2\le2^t$ by induction, and $\tfrac12\log((x+1)/x)\le 1/(x+1)$ for $x\ge3$ by $\ln(1+u)\le u$ and $\ln 2>2/3$. Choose $r=2t$ and the increasing family with $3|P|+1=2^{2t}$ and $2w(P)=(2t+2)|P|$. By the same logarithm bound its gap is at most $1+\tfrac12\log3+2^{-2t}$. The product in Section 6 is increasing, has at least $t$ rows and has gap at most $1+\tfrac12\log3+3/t$. We can make $t$ larger than $M$ and the last error as small as desired.
+
+**Equivalent recursive test.** For any family on a nonempty finite $V$, even without union closure, (2) holds if and only if one can delete a coordinate $i$ with $6|U_i(V)|<2^{|V|}$ and the rows missing it satisfy (2) on the remaining coordinates. In fact every deletion satisfying the inequality works when (2) holds. Necessity follows by restriction. Conversely, for any $S\subseteq V$ containing $i$, every member of $U_i(S)$ extends in $2^{|V|-|S|}$ ways into $U_i(V)$. Thus the same $i$ works in $S$. Other subgrounds use the recursive hypothesis. Unused points outside $V$ have empty upper family. The process ends on the empty ground. This proves the product construction by adding one new coordinate at a time.
+
+**Verification scope.** The main theorem, (2) through (9) in the cases used, the integer comparison, the recursive test and (10) are proved in Lean. [ShadowLift](../formal/Frankl/ShadowLift.lean) gives the equivalence, [ShadowProduct](../formal/Frankl/ShadowProduct.lean) constructs the sequence by stacking faces and [ShadowBarrier](../formal/Frankl/ShadowBarrier.lean) proves (10) for every cutoff $M$. See [the independent checks](verification.md#increasing-families). Equation (10) gives an upper limit for arguments using only union closure and (2). The sharp infimum without monotonicity remains undetermined here. The general conjecture remains open.

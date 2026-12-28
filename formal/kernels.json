@@ -10,22 +10,22 @@
    {"output":
     {"proc":
      {"stdout":
-      "[anonymous]:thmDecl Frankl.SignalSign.polynomial_identity: lean4lean took 15064\n[anonymous]:thmDecl Frankl.PairSign.expansion: lean4lean took 1011\n[anonymous]:thmDecl _private.Frankl.Shortfall.0.Frankl.bend_bound._proof_1_8: lean4lean took 1501\nchecked 36133 declarations\n",
+      "[anonymous]:thmDecl Frankl.SignalSign.polynomial_identity: lean4lean took 15066\n[anonymous]:thmDecl Frankl.PairSign.expansion: lean4lean took 1200\n[anonymous]:thmDecl _private.Frankl.Shortfall.0.Frankl.bend_bound._proof_1_8: lean4lean took 1420\nchecked 36176 declarations\n",
       "stderr": ""}},
     "judgement": "success"},
    "con-ron":
    {"output":
     {"proc":
-     {"stdout": "con-ron: accepted 36136 declarations (--verified)\n",
+     {"stdout": "con-ron: accepted 36179 declarations (--verified)\n",
       "stderr":
       "con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\n"}},
     "judgement": "success"},
    "con-leche":
    {"output":
     {"proc":
-     {"stdout": "con-leche: accepted 36136 declarations (--verified)\n",
+     {"stdout": "con-leche: accepted 36179 declarations (--verified)\n",
       "stderr":
-      "con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\ncon-leche: stats: phases: parse 2.8s (index 0.0s), check 56.5s\ncon-leche: stats: check pool: 56.550s wall, 5 workers, 36137 records, busy 130.357s (46.1%); tail 38.102s after the last start, 5 busy then, 38.221s worker-time in it (20.0%)\ncon-leche: stats: slowest checks: 47.696s theorem Frankl.SignalSign.polynomial_identity (#29793)\ncon-leche: stats: peak RSS 1.09 GiB\n"}},
+      "con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\ncon-leche: stats: phases: parse 2.5s (index 0.0s), check 56.9s\ncon-leche: stats: check pool: 56.963s wall, 5 workers, 36180 records, busy 159.803s (56.1%); tail 31.226s after the last start, 5 busy then, 31.225s worker-time in it (19.9%)\ncon-leche: stats: slowest checks: 44.606s theorem Frankl.SignalSign.polynomial_identity (#29793)\ncon-leche: stats: peak RSS 1.12 GiB\n"}},
     "judgement": "success"},
    "Lean paranoid":
    {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},

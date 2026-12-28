@@ -9034,6 +9034,79 @@ Frankl.CountAll.augmented_integer.{u_1} {α : Type u_1} [DecidableEq α] {P : Fr
   (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
   (low : 2 ^ (94 * ∑ X ∈ P, X.card) ≤ (insert ∅ P).card ^ (47 * (insert ∅ P).card) * 2 ^ (142 * (insert ∅ P).card)) :
   ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+'Frankl.Avoidance.restrict_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Avoidance.usable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Avoidance.double_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Avoidance.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Avoidance.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Avoidance.reduce_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Avoidance.no_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Avoidance.adjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Avoidance.recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Avoidance.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Avoidance.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Avoidance.strict_increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Avoidance.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Avoidance.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Avoidance.products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Avoidance.square_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Avoidance.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Avoidance.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Avoidance.product_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Avoidance.product_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Avoidance.arbitrarily_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Avoidance.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Avoidance.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Avoidance.restrict_upper.{u_1} {α : Type u_1} [DecidableEq α] (P : Frankl.CubeFamily α) (S : Finset α) (i : α) :
+  Frankl.SixTail.upper (P ∩ S.powerset) S i = Frankl.SixTail.upper P S i
+Frankl.Avoidance.usable.{u_1} {α : Type u_1} [DecidableEq α] (P : Frankl.CubeFamily α) :
+  Frankl.ConeGap.Reduces P ↔ ∀ (S : Finset α), S.Nonempty → ∃ i ∈ S, 6 * (Frankl.SixTail.upper P S i).card < 2 ^ S.card
+Frankl.Avoidance.double_upper.{u_1} {α : Type u_1} [DecidableEq α] {S : Finset α} {j : α} (P : Frankl.CubeFamily α)
+  (i : α) (h : j ∉ S) : 2 * (Frankl.SixTail.upper P S i).card ≤ (Frankl.SixTail.upper P (insert j S) i).card
+Frankl.Avoidance.propagate.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V S : Finset α} {i : α}
+  (d : S ⊆ V) (h : 2 ^ S.card ≤ 6 * (Frankl.SixTail.upper P S i).card) :
+  2 ^ V.card ≤ 6 * (Frankl.SixTail.upper P V i).card
+Frankl.Avoidance.ceiling.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∉ V) (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) :
+  (Frankl.SixTail.upper (Frankl.EdgeStability.stack i A B) (insert i V) i).card ≤ (Frankl.UnionImage.cone V B).card
+Frankl.Avoidance.reduce_empty.{u_1} {α : Type u_1} [DecidableEq α] : Frankl.ConeGap.Reduces ∅
+Frankl.Avoidance.no_support.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {j : α}
+  (e : j ∉ V) (a : A ⊆ V.powerset) (S : Finset α) : 6 * (Frankl.SixTail.upper A S j).card < 2 ^ S.card
+Frankl.Avoidance.adjoin.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∉ V) (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) (r : Frankl.ConeGap.Reduces A)
+  (k : 3 * (Frankl.UnionImage.cone V B).card < 2 ^ V.card) : Frankl.ConeGap.Reduces (Frankl.EdgeStability.stack i A B)
+Frankl.Avoidance.recursion.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (v : V.Nonempty) :
+  Frankl.ConeGap.Reduces P ↔
+    ∃ i ∈ V,
+      Frankl.ConeGap.Reduces (P ∩ (V.erase i).powerset) ∧
+        3 * (Frankl.UnionImage.cone (V.erase i) (Frankl.face₁ i (V.erase i) P)).card < 2 ^ (V.erase i).card
+Frankl.Avoidance.half.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (h : Frankl.ClassAverage.High V P) (u : i ∈ V) : Finset.card P ≤ 2 * {X ∈ P | i ∈ X}.card
+Frankl.Avoidance.density.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (h : Frankl.ClassAverage.High V P) (r : Frankl.ConeGap.Reduces P) (v : V.Nonempty) : 3 * Finset.card P < 2 ^ V.card
+Frankl.Avoidance.strict_increasing.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (h : Frankl.ClassAverage.High V P) (r : Frankl.ConeGap.Reduces P) (v : V.Nonempty) (p : 0 < Finset.card P) :
+  Frankl.ClassAverage.thirdRate < Frankl.ClassAverage.gap P
+Frankl.Avoidance.start {r : ℕ} {D : Frankl.CubeFamily ℕ} (h : Frankl.ClassAverage.Model (Finset.range r) D) :
+  Frankl.Avoidance.ProductData r 0 (Finset.card D) D ∅
+Frankl.Avoidance.grow {r t b : ℕ} {D L : Frankl.CubeFamily ℕ} (h : Frankl.Avoidance.ProductData r t b D L) :
+  Frankl.Avoidance.ProductData r (t + 1) b (Frankl.EdgeStability.stack (r + t) D D)
+    (Frankl.EdgeStability.stack (r + t) L D)
+Frankl.Avoidance.products {r : ℕ} {D : Frankl.CubeFamily ℕ} (h : Frankl.ClassAverage.Model (Finset.range r) D) (t : ℕ) :
+  ∃ P Q, Frankl.Avoidance.ProductData r t (Finset.card D) P Q
+Frankl.Avoidance.square_le {t : ℕ} (h : 4 ≤ t) : t ^ 2 ≤ 2 ^ t
+Frankl.Avoidance.spare {t : ℕ} (h : 4 ≤ t) : ↑t ^ 2 ≤ 2 ^ t
+Frankl.Avoidance.correction {t : ℕ} (h : 4 ≤ t) : ↑t / (2 * (2 ^ t - 1)) + 1 / 2 ^ t ≤ 2 / ↑t
+Frankl.Avoidance.product_size {r t b : ℕ} {D L : Frankl.CubeFamily ℕ} (d : Frankl.Avoidance.ProductData r t b D L)
+  (a : 0 < b) : t ≤ Finset.card L
+Frankl.Avoidance.product_gap {r t : ℕ} {D L P : Frankl.CubeFamily ℕ} (h : Frankl.ClassAverage.Model (Finset.range r) P)
+  (g : 0 < Finset.card P) (d : Frankl.Avoidance.ProductData r t (Finset.card P) D L) (u : 4 ≤ t) :
+  Frankl.ClassAverage.gap L ≤ Frankl.ClassAverage.gap P + 2 / ↑t
+Frankl.Avoidance.arbitrarily_large (m : ℕ) {ε : ℝ} (e : 0 < ε) :
+  ∃ x ∈ Frankl.Avoidance.attainable m, x < Frankl.ClassAverage.thirdRate + ε
+Frankl.Avoidance.optimal (m : ℕ) : IsGLB (Frankl.Avoidance.attainable m) Frankl.ClassAverage.thirdRate
+Frankl.Avoidance.limit (m : ℕ) : sInf (Frankl.Avoidance.attainable m) = 1 + Frankl.AverageGap.lg 3 / 2
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.LimitRates
@@ -9094,6 +9167,7 @@ replaying Frankl.SignalTree
 replaying Frankl.Subcubes
 replaying Frankl.InitialRows
 replaying Frankl.TrianglePrice
+replaying Frankl.ShadowLift
 replaying Frankl.RankBoundary
 replaying Frankl.ClassLines
 replaying Frankl.BinaryAverage
@@ -9276,6 +9350,7 @@ replaying Frankl.ShadowEntry
 replaying Frankl.Atoms
 replaying Frankl.BareThree
 replaying Frankl.SignalFifth
+replaying Frankl.ShadowBarrier
 replaying Frankl.Branches
 replaying Frankl.SignedSupport
 replaying Frankl.WeightedMatch
@@ -9285,6 +9360,7 @@ replaying Frankl.OmissionCost
 replaying Frankl.ZeroPrefix
 replaying Frankl.ThirdModel
 replaying Frankl.CubeBoundary
+replaying Frankl.ShadowProduct
 replaying Frankl.TraceAccounting
 replaying Frankl.PrefixReserve
 replaying Frankl.TraceMasks

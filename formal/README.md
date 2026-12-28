@@ -174,7 +174,7 @@ The 46 statements for the [53/48 gap](../average/lines.md) include the [inductio
 
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 2166 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps` and `Frankl.EarlyProjection.usual` list only `propext`. The other 2164 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `db192d59765984054c6b8955a568b9e77f93a1f2d9710e9fa301eea55f8dd96f`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 2189 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps` and `Frankl.EarlyProjection.usual` list only `propext`. The other 2187 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `89afa37f7d5b2172a3917b9efb1877438ab69a96e68915b0d36d0c49e7ba6004`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 
@@ -189,3 +189,5 @@ The [generator argument](../average/classes.md) adds 57 statements, including th
 The [minimum-shadow proof](../average/minimum.md) adds 61 statements. [ShadowCriterion](Frankl/ShadowCriterion.lean) proves the $7/5$ bound with the mean taken over nonempty rows and the majority threshold over the original family. [Verification and finite checks](../average/verification.md#minimum-shadow).
 
 The [truncation proof](../average/truncation.md) adds 105 statements. [FullCriterion](Frankl/FullCriterion.lean) gives the $71/47$ criterion for the original and augmented row counts. [CutCriterion](Frankl/CutCriterion.lean) gives the version with the mean over nonempty members. [Verification scope](../average/verification.md#truncation-and-integer-scores).
+
+The [recursive deletion test](Frankl/ShadowLift.lean) and [product construction](Frankl/ShadowProduct.lean) lead to the [exact infimum for increasing families](Frankl/ShadowBarrier.lean). These 23 statements include the construction above every fixed size threshold. [Scope and independent checks](../average/verification.md#increasing-families).

@@ -96,3 +96,4 @@ public import Frankl.ClassLines
 public import Frankl.ThirdSharp
 public import Frankl.ShadowCriterion
 public import Frankl.FullCriterion
+public import Frankl.ShadowBarrier

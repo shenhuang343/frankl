@@ -200,7 +200,7 @@ diff -u <(head -7 "$d/results") <(head -7 "$d/recheck")
 
 These commands use Bash and an x86 CPU with POPCNT. One may omit `-mpopcnt`. The [C++ enumeration](minimum.cpp) visits all nonempty labelled union-closed families of nonempty rows satisfying (2), including those with unused coordinates. A row of size one or two would violate (2) on itself. Rows are considered in descending binary order. Each union required upon insertion is already decided, and failure of (2) persists on adding rows. For each nonzero least shadow the program checks the projection count, (3) for $0\le d\le5$ and the applicable expansion constants, (5) when applicable and (6). Here $h\le10$, so 2520 clears the class denominators. It checks the five scores and integer conclusion for the full family. The [output](minimum.txt) at six points records 18,081,127 families and 20,235,462 choices of a least shadow. As a count check, putting back the optional empty set and the family consisting of that set alone gives 36,162,255 as in [the earlier enumeration](cone.txt).
 
-The [Python check](minimum.py) on up to five points takes combinations of sets, tests closure directly, computes classes by intersection and uses exact fractions. The [counts](minimum-check.txt) agree through five points. It separately checks the six margins and the representative row counts by integer arithmetic. The last column in the two enumerations is a diagnostic for the stronger gap 2. The [nine-point construction](minimum.md#6-a-limit-of-the-internal-condition) violates that stronger inequality, as verified by checking all 511 nonempty subgrounds, every union and the integer power comparison. The limiting construction there is a written argument. A family passing (2) need not be a counterexample to Frankl's conjecture.
+The [Python check](minimum.py) on up to five points takes combinations of sets, tests closure directly, computes classes by intersection and uses exact fractions. The [counts](minimum-check.txt) agree through five points. It separately checks the six margins and the representative row counts by integer arithmetic. The last column in the two enumerations is a diagnostic for the stronger gap 2. The [nine-point construction](minimum.md#6-a-limit-of-the-internal-condition) violates that stronger inequality, as verified by checking all 511 nonempty subgrounds, every union and the integer power comparison. The [limiting construction](#increasing-families) is now formalized. A family passing (2) need not be a counterexample to Frankl's conjecture.
 
 ## Truncation and integer scores
 
@@ -220,3 +220,17 @@ python3 -IBS average/truncation.py | diff -u average/truncation.txt -
 ```
 
 The [Python program](truncation.py) independently checks 128 exact margins, the unbounded tail slope, a deliberately invalid weight vector, the integer recursion through dimension eight, the secant margins, spare room in the sparse case and representative integer thresholds. It also compares the weights, minimum margins and row-count tables in both languages against the exact values. The [C++ program](minimum.cpp) retains the earlier counts. It now verifies the new class costs separately at all eight truncations in the applicable range, the five improved bounds and the integer criterion for every enumerated family with nonempty rows. It checks the augmented bound when the enlarged count is at least five. The six-point run uses $64\cdot2520$ times the entry-rate denominator to clear denominators. This independent run covers the same 18,081,127 labelled families as before. It tests a finite range. The formal argument addresses arbitrary finite sets.
+
+## Increasing families
+
+[English proof](minimum.md#7-exact-infimum-for-increasing-families) · [中文证明](minimum-zh.md#7-递增族的精确下确界) · [Output](barrier.txt)
+
+There are 23 further statements in the audit. The equivalence in [ShadowLift](../formal/Frankl/ShadowLift.lean) applies to arbitrary families on nonempty finite grounds. [ShadowProduct](../formal/Frankl/ShadowProduct.lean) checks the half bound for each coordinate, strict density below one third, the extension by one coordinate and both the size and weight recursions. [ShadowBarrier](../formal/Frankl/ShadowBarrier.lean) gives the error estimate and witnesses above every fixed row count. The theorem `Frankl.Avoidance.limit` computes the infimum over increasing families satisfying the internal condition. It uses no finite enumeration. These examples have abundant elements.
+
+Run
+
+```sh
+python3 -IBS average/barrier.py | diff -u average/barrier.txt -
+```
+
+The [program](barrier.py) enumerates every family, including the empty family, on each labelled ground of size one through four. A direct check computes the union of rows contained in each possible set. Membership of a point in this union determines its upper shadow. The recursive check counts supersets directly on the two faces and tries every admissible deletion. It checks that no two admissible deletions lead to different answers. On four points 44 of 65,536 families pass and 11 of the passing families are nonempty and increasing. The program checks nine increasing examples through twelve points by testing all one-coordinate extensions, one chosen point on each nonempty subground, both count formulas, the strict lower bound, and the error estimate for $t\ge4$. All comparisons use integers.

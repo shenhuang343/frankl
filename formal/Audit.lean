@@ -4345,3 +4345,50 @@ import Frankl
 #check Frankl.CountAll.augmented_gap
 #check Frankl.CountAll.augmented
 #check Frankl.CountAll.augmented_integer
+
+#print axioms Frankl.Avoidance.restrict_upper
+#print axioms Frankl.Avoidance.usable
+#print axioms Frankl.Avoidance.double_upper
+#print axioms Frankl.Avoidance.propagate
+#print axioms Frankl.Avoidance.ceiling
+#print axioms Frankl.Avoidance.reduce_empty
+#print axioms Frankl.Avoidance.no_support
+#print axioms Frankl.Avoidance.adjoin
+#print axioms Frankl.Avoidance.recursion
+#print axioms Frankl.Avoidance.half
+#print axioms Frankl.Avoidance.density
+#print axioms Frankl.Avoidance.strict_increasing
+#print axioms Frankl.Avoidance.start
+#print axioms Frankl.Avoidance.grow
+#print axioms Frankl.Avoidance.products
+#print axioms Frankl.Avoidance.square_le
+#print axioms Frankl.Avoidance.spare
+#print axioms Frankl.Avoidance.correction
+#print axioms Frankl.Avoidance.product_size
+#print axioms Frankl.Avoidance.product_gap
+#print axioms Frankl.Avoidance.arbitrarily_large
+#print axioms Frankl.Avoidance.optimal
+#print axioms Frankl.Avoidance.limit
+#check Frankl.Avoidance.restrict_upper
+#check Frankl.Avoidance.usable
+#check Frankl.Avoidance.double_upper
+#check Frankl.Avoidance.propagate
+#check Frankl.Avoidance.ceiling
+#check Frankl.Avoidance.reduce_empty
+#check Frankl.Avoidance.no_support
+#check Frankl.Avoidance.adjoin
+#check Frankl.Avoidance.recursion
+#check Frankl.Avoidance.half
+#check Frankl.Avoidance.density
+#check Frankl.Avoidance.strict_increasing
+#check Frankl.Avoidance.start
+#check Frankl.Avoidance.grow
+#check Frankl.Avoidance.products
+#check Frankl.Avoidance.square_le
+#check Frankl.Avoidance.spare
+#check Frankl.Avoidance.correction
+#check Frankl.Avoidance.product_size
+#check Frankl.Avoidance.product_gap
+#check Frankl.Avoidance.arbitrarily_large
+#check Frankl.Avoidance.optimal
+#check Frankl.Avoidance.limit
