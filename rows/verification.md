@@ -372,3 +372,32 @@ python3 -IBS rows/double.py "$work/double.txt" | diff -u rows/double.txt -
 The two order traversals produce the same 3,430 triples and 15 headers. With LF line endings the file has SHA-256 `fa3ed7166bfbdf9a71e8146fb5dff04ef747d08071527d2eca4d5e80fe15acbe`. Different counts of labellings are expected in the [first](double-orders.txt) and [second](paired-orders.txt) logs. The [small enumeration](double-small.txt) uses a clique search on six columns and the [other traversal](paired-small.txt) adds rows in decreasing size. On four and five columns both recover the same maximum smaller count of unforced rows, respectively 2 and 4.
 
 The [interval calculation](double.txt) checks 31,756 pairs of triples and retains 86 cases for the final tests. The [direct enumeration](paired-check.txt) instead examines 2,469,405 row counts after the first comparisons. Neither leaves a feasible case. The programs use the same necessary conditions from the proof. The [Lean checks](../formal/README.md) cover selected implications, including the combination of the finite exclusions into the stated conclusion. They do not certify the search programs.
+
+## One interval on fifteen columns
+
+**AI research draft without independent human peer review.** For the [shorter proof from 653](bridge.md), use the rank and prefix inputs above and the same adjusted three-column comparisons as in the 685–699 calculation. The two earlier entropy intervals for $n\ge16$ are unchanged. The commands below concern the case $n=15$. They use Node.js 18 or later, Python 3.10 or later and a C++20 compiler.
+
+~~~sh
+set -euo pipefail
+work=$(mktemp -d)
+for p in orders ideals suffix; do
+    g++ -std=c++20 -O3 -march=native -Wall -Wextra -Werror \
+        -fsanitize=signed-integer-overflow,integer-divide-by-zero \
+        -fno-sanitize-recover=all "rows/$p.cpp" -o "$work/$p"
+done
+for p in orders ideals; do
+    "$work/$p" --from-653 | diff -u "rows/$p-early.txt" -
+done
+node rows/seventh.cjs --from-653 --test
+node rows/seventh.cjs --from-653 --stream --exact > "$work/boxes"
+node rows/seventh.cjs --from-653 --stream --split | cmp "$work/boxes" -
+sha256sum "$work/boxes"
+node rows/seventh.cjs --from-653 --ledger | python3 -IBS rows/lift.py --from-653 "$work/boxes" \
+    | diff -u rows/bridge-audit.txt -
+"$work/suffix" --ten-edges < "$work/boxes" | diff -u rows/bridge-suffix.txt -
+"$work/suffix" --ten-edges --scan < "$work/boxes" | diff -u rows/bridge-suffix.txt -
+~~~
+
+The [lower-set enumeration](orders-early.txt) and [second enumeration](ideals-early.txt) cover five through nine edges. They use 653 for the minimum size and try stops of size four in the fibre calculation. They agree on all the extrema, including the largest floor 326. The first count includes 10,024 labellings and the second 9,882. Both allow repeated isomorphism types.
+
+The new stream with LF line endings has SHA-256 `deabaf551fd36920a87c6662e75edb40b8fbccaa0e832ca594933ef09bf9badd`. Both the generator and [rational audit](bridge-audit.txt) must use `--from-653`. The [suffix calculation](bridge-suffix.txt) uses `--ten-edges` because its upper size is unchanged and its lower-end data are read from the stream. In the earlier 685–699 calculation 2,506 cases failed the initial total-entropy test. At 653–699 this falls to 1,605, with 21 cases using the updated ceilings to rule out a possible entropy assignment on at least one interval. These are finite inequalities on the inputs to the checker. The geometric and entropy derivations also require the written arguments.

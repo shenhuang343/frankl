@@ -2,7 +2,7 @@
 
 Usage: node rows/lift.cjs --ledger | python3 -IBS rows/lift.py boxes
 Here boxes is the complete stream produced separately with --stream.
-For 14 or 15 fixed columns use the matching generator and --fourteen, --fifteen, --seven-edges or --ten-edges.
+For 14 or 15 fixed columns use the matching generator and --fourteen, --fifteen, --seven-edges, --ten-edges or --from-653.
 The pre-change target, the arrays and the selected comparison remain inputs.
 """
 from fractions import Fraction as Q
@@ -133,6 +133,8 @@ if __name__ == "__main__":
         F, M, N, COUNT = 601, 651, 15, 1815
     elif len(sys.argv) == 3 and sys.argv[1] == "--seven-edges":
         F, M, N, COUNT = 653, 683, 15, 1815
+    elif len(sys.argv) == 3 and sys.argv[1] == "--from-653":
+        F, M, N, COUNT = 653, 699, 15, 1816
     elif len(sys.argv) == 3 and sys.argv[1] == "--ten-edges":
         F, M, N, COUNT = 685, 699, 15, 1816
     else:

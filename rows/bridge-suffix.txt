@@ -1,0 +1,7 @@
+Upper odd size 699
+Fifteen columns, ten edges per direction
+Boxes 1816, direct 532, suffix 1284
+Seven free columns, total entropy exclusions 1605, accepted using updated ceilings 21
+Low-count cases 10272, methods 8355 157 113 0 20 0 0 21 1 0 0 0
+Least certified excess 3315945 / 100000000000
+All suffix checks passed

@@ -2437,3 +2437,20 @@ import Frankl
 #check Frankl.DoubleBudget.ledger
 #check Frankl.DoubleBudget.forced_count
 #check Frankl.DoubleBudget.row_interval
+
+#print axioms Frankl.EarlyProjection.prices
+#print axioms Frankl.EarlyProjection.usual
+#print axioms Frankl.EarlyProjection.group
+#print axioms Frankl.EarlyProjection.stop_group
+#print axioms Frankl.EarlyProjection.budget
+#print axioms Frankl.EarlyProjection.impossible
+#print axioms Frankl.EarlyProjection.short_tail
+#print axioms Frankl.EarlyProjection.row_bound
+#check Frankl.EarlyProjection.prices
+#check Frankl.EarlyProjection.usual
+#check Frankl.EarlyProjection.group
+#check Frankl.EarlyProjection.stop_group
+#check Frankl.EarlyProjection.budget
+#check Frankl.EarlyProjection.impossible
+#check Frankl.EarlyProjection.short_tail
+#check Frankl.EarlyProjection.row_bound

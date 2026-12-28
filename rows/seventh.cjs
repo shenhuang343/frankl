@@ -4,8 +4,9 @@ const {check,grid}=require("./check.cjs");
 const {verifyTable}=require("./weighted.cjs");
 const {controls,evaluate}=require("./lift.cjs");
 const {verifyCoefficients}=require("./eighth.cjs");
-const ten=process.argv.includes("--ten-edges");
-const [M,first]=ten?[699,685]:[683,653];
+const early=process.argv.includes("--from-653");
+const ten=early||process.argv.includes("--ten-edges");
+const [M,first]=ten?[699,early?653:685]:[683,653];
 
 function build(i,part,rate){
     const {E,H}=evaluate(i,part,rate,[M,first,15,15]);
@@ -57,5 +58,5 @@ function main(args){
     if(args[0]==="--stream")process.stdout.write("complete\n");
     if(args[0]==="--test")console.log((ten?"Ten":"Seven")+" edges, coverage, scalar tables and sample rows passed");
 }
-if(require.main===module)main(process.argv.slice(2).filter(a=>a!=="--exact"&&a!=="--split"&&a!=="--ten-edges"));
+if(require.main===module)main(process.argv.slice(2).filter(a=>a!=="--exact"&&a!=="--split"&&a!=="--ten-edges"&&a!=="--from-653"));
 module.exports={build};

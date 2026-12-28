@@ -5025,6 +5025,40 @@ Frankl.DoubleBudget.row_interval {w N C c a v m h b t l k r u q p : ℤ} (first 
   (budget : a * t ≤ w * (m - h) + C + (a - v) * b) :
   m ≤ min ((p + q * N - 8 * c - u) / 8) (min (2 * t * l - 1) (2 * t * k + 2 * r - 5)) ∧
     a * t - (C - w * h + (a - v) * b) ≤ w * m
+'Frankl.EarlyProjection.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EarlyProjection.usual' depends on axioms: [propext]
+'Frankl.EarlyProjection.group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EarlyProjection.stop_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EarlyProjection.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EarlyProjection.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EarlyProjection.short_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EarlyProjection.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.EarlyProjection.prices {w g c h v : ℤ} (price : 2 ≤ w) (size : 2 ≤ g) (bill : 0 ≤ c) (full : h = w * g + c)
+  (alt : v = w * ((g + 1) / 2) + 2) : v ≤ h ∧ 2 * v - h ≤ w + 4
+Frankl.EarlyProjection.usual {w g h n j : ℤ} (full : h ≤ w * n + j) : Frankl.EarlyProjection.units w g h n j = 0
+Frankl.EarlyProjection.group {w g h v n j : ℤ} (price : 2 ≤ w) (alt : v = w * ((g + 1) / 2) + 2)
+  (gap : 2 * v - h ≤ w + 4) (size : 1 ≤ n) (bill : 0 ≤ j) (rule : h ≤ w * n + j ∨ 2 ≤ j ∧ (g ≤ 2 * n ∨ 4 ≤ j)) :
+  2 * Frankl.EarlyProjection.units w g h n j ≤ j ∧ h - (h - v) * Frankl.EarlyProjection.units w g h n j ≤ w * n + j
+Frankl.EarlyProjection.stop_group.{u_1} {w g c h : ℤ} {α : Type u_1} [DecidableEq α] {P R : Finset (Finset α)}
+  {V : Finset α} (test : Frankl.RankBoundary.BoundaryTest P V) (rv : R ⊆ V.powerset) (empty : ∅ ∈ P)
+  (st : Frankl.LocalWeights.Stable P R) (rank : 4 ≤ V.card) (top : V ∈ R) (size : g ≤ ↑P.card)
+  (cost : c ≤ ∑ X ∈ P, Frankl.StoppedFibre.bill V X) (price : w = ↑V.card - 2) (full : h = w * g + c) :
+  h ≤ w * ↑R.card + ∑ X ∈ R, Frankl.StoppedFibre.bill V X ∨
+    2 ≤ ∑ X ∈ R, Frankl.StoppedFibre.bill V X ∧ (g ≤ 2 * ↑R.card ∨ 4 ≤ ∑ X ∈ R, Frankl.StoppedFibre.bill V X)
+Frankl.EarlyProjection.budget.{u_1} {w g c h v C m e : ℤ} {ι : Type u_1} [DecidableEq ι] {T : Finset ι} {z : ι}
+  {n j : ι → ℤ} (hz : z ∈ T) (price : 2 ≤ w) (size : 2 ≤ g) (bill : 0 ≤ c) (full : h = w * g + c)
+  (alt : v = w * ((g + 1) / 2) + 2) (height : ∀ i ∈ T, 1 ≤ n i) (debt : ∀ i ∈ T, 0 ≤ j i) (rows : ∑ i ∈ T, n i = m - e)
+  (mass : ∑ i ∈ T, j i ≤ C) (first : c ≤ j z) (initial : h ≤ w * n z + j z)
+  (rule : ∀ i ∈ T, h ≤ w * n i + j i ∨ 2 ≤ j i ∧ (g ≤ 2 * n i ∨ 4 ≤ j i)) :
+  h * ↑T.card ≤ w * (m - e) + C + (h - v) * ((C - c) / 2)
+Frankl.EarlyProjection.impossible {w h v C L m e b t : ℤ} (size : 653 ≤ m) (pos : 0 < h) (pat : 0 ≤ L)
+  (rows : m + 1 ≤ 2 * L * t) (cost : h * t ≤ w * (m - e) + C + (h - v) * b) (slope : 2 * L * w ≤ h)
+  (start : L * (w * (653 - e) + C + (h - v) * b) < 327 * h) : False
+Frankl.EarlyProjection.short_tail {c s n p score : ℤ} (short : s = 2 ∧ n ≤ 2 ∧ p = 5042 ∨ s = 3 ∧ n ≤ 4 ∧ p = 4983)
+  (bill : 0 ≤ c) (low : 5358 ≤ score) (up : score ≤ p + (107 - 8 * s) * n - 8 * c) : False
+Frankl.EarlyProjection.row_bound {m e n : ℤ} (odd : ∃ D, m = 2 * D + 1) (size : 653 ≤ m) (dim : 15 ≤ n) (edges : 5 ≤ e)
+  (orders : n = 15 → 5 ≤ e → e ≤ 9 → False) (fixed : n = 15 → 10 ≤ e → m ≤ 699 → False)
+  (first : 16 ≤ n → m ≤ 683 → False) (last : 16 ≤ n → 685 ≤ m → m ≤ 699 → False) : 701 ≤ m
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
@@ -5042,6 +5076,7 @@ replaying Frankl.DoubleProjection
 replaying Frankl.TriangleSort
 replaying Frankl.SignalCap
 replaying Frankl.ZeroEvent
+replaying Frankl.EarlyProjection
 replaying Frankl.CommonParabola
 replaying Frankl.CouplingVariation
 replaying Frankl.Dozen

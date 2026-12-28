@@ -146,9 +146,11 @@ The 48 further statements in [TraceMasks](Frankl/TraceMasks.lean), [RankBoundary
 
 The 46 additional statements for [two deleted columns](../rows/double.md) are in [DoubleProjection](Frankl/DoubleProjection.lean), [SingletonLift](Frankl/SingletonLift.lean) and [DoubleBudget](Frankl/DoubleBudget.lean). They cover the collision count from squares, the restriction to one singleton, the group and degree sums and the implications of the finite exclusion table. The order enumerations, individual price estimates and numerical exclusion table are inputs to the corresponding arguments outside Lean.
 
+The eight statements in [EarlyProjection](Frankl/EarlyProjection.lean) check the improved contribution of groups without the empty trace, the resulting sum, the contradiction for all sizes starting at 653 given the initial and slope comparisons, the short stops and the final case split of the [single-interval proof](../rows/bridge.md). The geometric and computational inputs remain separate.
+
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 1221 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The report for `Frankl.SmallColumns.dyadic_caps` lists only `propext`. The other 1220 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `5185942f4944c0d59a6e231094f74b50dfa9756cfe9356d0a1b857140627d4ac`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 1229 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps` and `Frankl.EarlyProjection.usual` list only `propext`. The other 1227 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `b8e5b02dc821ec634f548804653012d35674a66232a0da8faa428cb12e89e495`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 

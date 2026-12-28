@@ -14,7 +14,7 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 | --- | --- | --- |
 | [How dense is dense enough?](https://shenhuang343.github.io/frankl/density.html) | At augmented cube density **at least 0.0399834375** (just below 4%), some element has a strict majority, except in a partition algebra. | [17-page preprint](https://shenhuang343.github.io/frankl/frankl-density-v1.pdf) · [Proof](envelope/README.md) · [Certificate tables](envelope/tables/) |
 | [What happens on 14 points?](rows/fourteen.md) | An alternative proof covers up to **14 distinct nonzero incidence columns**, even if several elements have the same column. | [Six-column patterns](rows/six.json) · [Two enumerations](rows/fourteen.md#reproduction) |
-| [How small could a counterexample be?](https://shenhuang343.github.io/frankl/counterexample.html) | **At least 701 sets** with three distinct nonzero columns of degree at least **350**. The latest proof avoids the full 15-point exclusion. | [701 proof](rows/ten.md) · [Rank inequality](rows/boolean.md) · [Fifteen edges](rows/orders.md) · [Reproduction](rows/verification.md#rank-tails-and-fifteen-edges) · [653 preprint](https://shenhuang343.github.io/frankl/frankl-653-v1.pdf) |
+| [How small could a counterexample be?](https://shenhuang343.github.io/frankl/counterexample.html) | **At least 701 sets** with three distinct nonzero columns of degree at least **350**. The latest proof avoids the full 15-point exclusion. | [Shorter proof](rows/bridge.md) · [701 proof](rows/ten.md) · [Rank inequality](rows/boolean.md) · [Fifteen edges](rows/orders.md) · [Reproduction](rows/verification.md#one-interval-on-fifteen-columns) · [653 preprint](https://shenhuang343.github.io/frankl/frankl-653-v1.pdf) |
 | [How many rows merge after deleting two columns?](rows/double.md) | **At least 17 rows** in a globally minimal counterexample with sixteen columns. If the first deletion costs 5, 6 or 7 rows, the second costs at least 12, 11 or 11 respectively. | [Two orders](rows/double.md#3-two-capacities-for-the-same-exterior) · [Reproduction](rows/verification.md#two-deleted-columns) |
 | [Which columns can be kept free?](free/seven.md) | In any counterexample, **every seven columns contain a free five and every eleven contain a free six**, with no bound on the family size. A free set contains no nonempty member. | [Integer certificates](free/verification.md#seven-and-eleven-points) · [Proof from seven to eleven](formal/Frankl/Eleven.lean) |
 | [How many columns can be kept free at once?](free/balance.md) | Through **2,084 sets**, every selection has a free subset containing at least half its columns. For selections of at least 21 columns the bound extends to 2,814 sets. | [Two calculations](free/verification.md#free-sets-through-2084-rows) · [Large selections in Lean](formal/Frankl/Transversal.lean) |
@@ -34,7 +34,7 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 
 ## Lean 4 and Mathlib
 
-The [audit](formal/Audit.lean) lists 1221 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
+The [audit](formal/Audit.lean) lists 1229 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
 
 | Lean declaration | Scope |
 | --- | --- |

@@ -1,4 +1,5 @@
 // Intersection orders of complements of bases. Integer proof in orders.md.
+// --from-653 checks the earlier interval in bridge.md.
 // Build with -std=c++20 -O3. No solver, floating point or saved search tree.
 #include <algorithm>
 #include <bit>
@@ -11,7 +12,9 @@ using namespace std;
 
 namespace {
 constexpr int last=14, masks=1<<(last-1);
-constexpr int start=685, need=(start+1)/2, dim=14;
+// The lower endpoint also controls where the short-tail check ends.
+constexpr int dim=14;
+int start=685,need=343,firstTail=5;
 constexpr int front[]={5149,5149,5042,4983,4881,4666,4316,3740,2980,2273,1698,2122};
 using I=int64_t;
 void check(bool b,const char* why){if(!b)throw runtime_error(why);}
@@ -27,7 +30,7 @@ struct Tail { int bill,rows; };
 Tail tail(int s,int score){
     int h=s*(s-1)*(s-2)/2, l=(1<<s)-1-s-s*(s-1)/2;
     int q=107-8*s, delta=score-front[s], bonus=3*s-8;
-    check(s>=5 && s<=11 && delta>0 && q>0,"tail parameters");
+    check(s>=firstTail && s<=11 && delta>0 && q>0,"tail parameters");
     int c=roundUp(h*(delta-3*q)-q*l*bonus,q*l-8*h);
     int g=roundUp(delta+8*c,q);
     // One further application of the integer rank inequality.
@@ -43,7 +46,9 @@ struct Result {
         int w=s-2, h=w*v.rows+v.bill;
         check(cap>=v.bill&&h>=s,"fibre budget");
         int bad=(cap-v.bill)/2;
-        I num=I(patterns)*(w*(start-e)+cap+(h-s)*bad);
+        int alternative=start==653 ? 2+w*((v.rows+1)/2) : s;
+        check(v.rows>=2&&h>=alternative,"alternative");
+        I num=I(patterns)*(w*(start-e)+cap+(h-alternative)*bad);
         I gap=I(need)*h-num;
         if(2*patterns*w>h || gap<=0){
             cerr<<"e "<<e<<" s "<<s<<" C "<<cap<<" L "<<patterns
@@ -116,15 +121,15 @@ struct Order {
             if(k==k0){
                 least=min(least,total[k]);
                 most=max(most,limit[k]);
-                // Complete order, and stops at two, three or four columns.
+                // Complete order, and stops below the first tail size.
                 check(total[k]>front[0],"complete order");
-                for(int s=2;s<=4;++s)
+                for(int s=2;s<firstTail;++s)
                     check(total[k]>front[s]+(107-8*s)*(1<<(s-1)),"short tail");
                 check(limit[k]<=11,"long tail");
                 sum=0;
                 for(int i=0;i<limit[k];++i){
                     sum+=i<first?low:i<dim-k?rep[i-first]:e+1;
-                    if(i>=4 && tail(i+1,total[k]).bill<=-sum)any=true;
+                    if(i+1>=firstTail && tail(i+1,total[k]).bill<=-sum)any=true;
                 }
                 if(!any)return;
             }
@@ -135,7 +140,7 @@ struct Order {
             for(int a=0;a<=min(limit[k0]-n,dim-r);++a){
                 // A larger k replaces ordinary columns outside the tail.
                 int k=max(k0,a);
-                for(int s=max(5,n+a);s<=min(limit[k],n+a+dim-k-r);++s){
+                for(int s=max(firstTail,n+a);s<=min(limit[k],n+a+dim-k-r);++s){
                     int cap=-charge-a*(e+1)-(s-n-a)*low;
                     if(cap<0)continue;
                     Tail v=tail(s,total[k]);
@@ -185,7 +190,7 @@ struct Order {
         check(generated>=viable&&viable>0,"empty enumeration");
         cout<<"Edges "<<e<<", orders "<<generated<<", capacity "<<viable
             <<", minimum score "<<least<<", maximum stop "<<most<<'\n';
-        for(int s=5;s<=most;++s)if(auto a=result[s];a.branches){
+        for(int s=firstTail;s<=most;++s)if(auto a=result[s];a.branches){
             cout<<"  size "<<s<<", branches "<<a.branches<<", floor "<<a.largest
                 <<", integer margin "<<a.margin<<'\n';
         }
@@ -195,10 +200,12 @@ struct Order {
 }
 
 int main(int argc,char**argv){
-    check(argc==1||argc==2,"usage: orders [maximum edges]");
-    int to=argc==2?stoi(argv[1]):last;
+    check(argc==1||argc==2,"usage: orders [maximum edges | --from-653]");
+    bool early=argc==2&&string(argv[1])=="--from-653";
+    if(early){start=653;need=327;firstTail=4;}
+    int to=early?9:argc==2?stoi(argv[1]):last;
     check(7<=to&&to<=last,"edge range");
-    for(int e=7;e<=to;++e){
+    for(int e=early?5:7;e<=to;++e){
         Order x(e);
         x.visit(1);
         x.report();

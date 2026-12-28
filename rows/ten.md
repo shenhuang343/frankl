@@ -1,5 +1,7 @@
 # A 701-member bound without invoking a fifteen-point exclusion
 
+[From 653 to 701 in one interval on fifteen columns](bridge.md) · [十五列只算一个区间](bridge-zh.md) · [Checks](verification.md#one-interval-on-fifteen-columns)
+
 **AI research draft without independent human peer review.** [中文](ten-zh.md) · [Projection proof](orders.md) · [Suffix record](ten-suffix.txt) · [Rational audit](ten-audit.txt) · [Reproduction](verification.md#rank-tails-and-fifteen-edges)
 
 **Theorem.** If every element of a finite union-closed family with nonempty union occurs in strictly fewer than half its members, then the family has at least **701 members**. At least three distinct nonzero incidence columns have degree at least **350**. In particular Frankl's conjecture holds through 700 members, subject to the written arguments and computational certificates in this draft. The general case remains open.

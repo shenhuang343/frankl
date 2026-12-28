@@ -1,5 +1,7 @@
 # 不调用十五点排除定理的 701 行证明
 
+[From 653 to 701 in one interval on fifteen columns](bridge.md) · [十五列只算一个区间](bridge-zh.md) · [Checks](verification.md#one-interval-on-fifteen-columns)
+
 **AI 研究稿，未经独立人工同行评审。** [English](ten.md) · [投影证明](orders-zh.md) · [末位记录](ten-suffix.txt) · [有理数检查](ten-audit.txt) · [复算方法](verification.md#rank-tails-and-fifteen-edges)
 
 **定理。** 设有限并封闭族的并集非空。若每个元素出现的次数都严格少于成员数的一半，则该族至少有 **701 个成员**，且至少三个互异非零关联列的度数各不低于 **350**。按本研究稿的书面推导与计算证书，至多 700 个成员的情形满足 Frankl 猜想。一般情形仍未解决。

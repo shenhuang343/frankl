@@ -1,0 +1,13 @@
+Edges 5, orders 15, capacity 15, minimum score 5442, maximum stop 6
+Edges 6, orders 56, capacity 56, minimum score 5405, maximum stop 8
+Edges 7, orders 253, capacity 253, minimum score 5416, maximum stop 8
+  size 4, branches 8, floor 216, integer margin 2648
+Edges 8, orders 1351, capacity 1351, minimum score 5395, maximum stop 9
+  size 4, branches 176, floor 221, integer margin 2528
+  size 5, branches 82, floor 155, integer margin 8765
+  size 6, branches 6, floor 106, integer margin 22092
+Edges 9, orders 8349, capacity 8349, minimum score 5358, maximum stop 9
+  size 4, branches 1891, floor 326, integer margin 10
+  size 5, branches 1467, floor 253, integer margin 3390
+  size 6, branches 216, floor 146, integer margin 18105
+All orders through 9 excluded

@@ -1,5 +1,6 @@
 // Second enumeration. Nodes are recorded by the irreducibles below
 // them. Replay the integer constraints separately for every free count.
+// --from-653 checks the earlier interval in bridge.md.
 #include <algorithm>
 #include <bit>
 #include <cassert>
@@ -14,6 +15,7 @@ namespace {
 using std::min;
 using std::max;
 constexpr int maxE=14, N=1<<(maxE-1), maxScore=8000;
+int base=685, tail=5;
 constexpr int top[]={0,0,5042,4983,4881,4666,4316,3740,2980,2273,1698,2122};
 int pop(int m){return std::popcount(unsigned(m));}
 
@@ -63,12 +65,14 @@ void verify(int r,int free,int ordinary,int minimum,int score,int s,int *price){
             if(b<c)continue;
             if(!ways)ways=peak(outside);
             int L=ways*(1<<a);
-            if(L*(1<<(14-s))<343)continue;
-            // h*t <= (s-2)(m-e) + b + (h-s)*bad.
+            if(L*(1<<(14-s))<(base+1)/2)continue;
+            // h*t <= (s-2)(m-e) + b + (h-alt)*bad.
             int h=(s-2)*g+c;
             assert(h>=s && h>=2*(s-2)*L);
-            int64_t credit=int64_t(L)*((685-edge)*(s-2)+b+(h-s)*((b-c)/2));
-            assert(credit<343LL*h);
+            int alt=base==653?(g-g/2)*(s-2)+2:s;
+            assert(g>=2 && h>=alt);
+            int64_t credit=int64_t(L)*((base-edge)*(s-2)+b+(h-alt)*((b-c)/2));
+            assert(credit<int64_t((base+1)/2)*h);
             ++hits[s];
             floorQ[s]=max(floorQ[s],int(credit/h));
         }
@@ -78,7 +82,7 @@ void verify(int r,int free,int ordinary,int minimum,int score,int s,int *price){
 void analyse(int r){
     ++families;
     int patterns=length[edge];
-    if((patterns<<(14-r))<343)return;
+    if((patterns<<(14-r))<(base+1)/2)return;
     ++active;
     // The smallest cost always occurs on an irreducible. A reducible
     // has at least three proper predecessors including the bottom.
@@ -92,24 +96,24 @@ void analyse(int r){
             std::swap(ordered[a],ordered[a-1]);
     }
     for(int k=0;k<=14-r;++k){
-        if((patterns<<k)<343)continue;
+        if((patterns<<k)<(base+1)/2)continue;
         const int extra=14-k-r;
         // Place the three smallest coefficients on the three largest charges.
-        int v=16*(685-edge), prefix[15]={};
+        int v=16*(base-edge), prefix[15]={};
         for(int j=0;j<14;++j){
             int z=j>=14-k?edge+1:ordered[max(0,j-extra)];
             prefix[j+1]=prefix[j]+z;
             v+=z*(j<11?16:j<13?11:0);
         }
         assert(v%2==0&&v>2*5149);
-        for(int j=2;j<=4;++j)assert(v>2*(top[j]+(107-8*j)*(1<<(j-1))));
+        for(int j=2;j<tail;++j)assert(v>2*(top[j]+(107-8*j)*(1<<(j-1))));
         v/=2;
         assert(v<=maxScore);
         minScore=min(minScore,v);
         for(int s=1;s<=14;++s)if(prefix[s]<=0){
             maxSuffix=max(maxSuffix,s);
             assert(s<12);
-            if(s>=5&&region[s][v].cost<=-prefix[s])
+            if(s>=tail&&region[s][v].cost<=-prefix[s])
                 verify(r,k,extra,ordered[0],v,s,price);
         }
     }
@@ -170,11 +174,13 @@ void extend(int n,int r,int degree,int previous,bool newBit){
 
 int main(int argc,char **argv){
     assert(argc==1||argc==2);
-    int stop=argc==1?maxE:std::stoi(argv[1]);
+    bool early=argc==2&&std::string(argv[1])=="--from-653";
+    if(early){base=653;tail=4;}
+    int stop=early?9:argc==1?maxE:std::stoi(argv[1]);
     assert(7<=stop&&stop<=maxE);
-    for(int s=5;s<12;++s)for(int v=5150;v<=maxScore;++v)
+    for(int s=tail;s<12;++s)for(int v=5150;v<=maxScore;++v)
         region[s][v].make(s,v);
-    for(edge=7;edge<=stop;++edge){
+    for(edge=early?5:7;edge<=stop;++edge){
         minScore=maxScore;
         families=active=maxSuffix=0;
         std::fill_n(floorQ,12,0);
@@ -183,7 +189,7 @@ int main(int argc,char **argv){
         assert(active>0);
         std::cout<<"Edges "<<edge<<", representations "<<families<<", viable "<<active
                  <<", minimum score "<<minScore<<", maximum stop "<<maxSuffix<<'\n';
-        for(int s=5;s<=maxSuffix;++s)if(hits[s])
+        for(int s=tail;s<=maxSuffix;++s)if(hits[s])
             std::cout<<"  size "<<s<<", allocations "<<hits[s]<<", floor "<<floorQ[s]<<'\n';
         std::cout.flush();
     }

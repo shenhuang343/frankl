@@ -1,5 +1,7 @@
 # Fifteen complete edges in every direction on fifteen columns
 
+[From 653 to 701 in one interval on fifteen columns](bridge.md) · [十五列只算一个区间](bridge-zh.md) · [Checks](verification.md#one-interval-on-fifteen-columns)
+
 **AI research draft without independent human peer review.** [中文](orders-zh.md) · [Rank inequality](boolean.md) · [Application to 701](ten.md) · [Reproduction](verification.md#rank-tails-and-fifteen-edges)
 
 **Theorem.** Suppose a finite union-closed family with nonempty union has every degree strictly below half its size. Among all such families minimize the number of rows, then the number of columns, and take a representative containing the empty row. If it has fifteen columns, then for each column at least **fifteen pairs of rows** differ in exactly that column.

@@ -1,5 +1,7 @@
 # 十五列极小反例的每个方向至少有十五条完整边
 
+[From 653 to 701 in one interval on fifteen columns](bridge.md) · [十五列只算一个区间](bridge-zh.md) · [Checks](verification.md#one-interval-on-fifteen-columns)
+
 **AI 研究稿，未经独立人工同行评审。** [English](orders.md) · [各层的不等式](boolean-zh.md) · [701 行的应用](ten-zh.md) · [复算说明](verification.md#rank-tails-and-fifteen-edges)
 
 **定理。** 在并集非空、每个元素的度数都严格小于行数一半的有限并封闭族中，先最小化行数，再最小化列数，取一个保留空行的极小者。若恰有十五列，则在每个方向，至少有**十五对行**只差这一列。
