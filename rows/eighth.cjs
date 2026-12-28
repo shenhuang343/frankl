@@ -198,4 +198,4 @@ function main(args){
     stream(args[0]==="--legacy");
 }
 if(require.main===module)main(process.argv.slice(2).filter(a=>a!=="--exact"&&a!=="--split"));
-module.exports={table,rate,amount,evaluate,casesAt,checks};
+module.exports={table,rate,amount,evaluate,casesAt,checks,parents,verifyCoefficients};

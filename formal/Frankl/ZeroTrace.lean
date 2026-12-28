@@ -62,19 +62,19 @@ lemma count {n : ℕ} (he : ∅ ∈ 𝓕) (hn : n+1 ≤ (inside 𝓕 V).card) :
   exact Nat.le_sub_one_of_lt hn
 
 /-- The counting certificate supplies hn. The scalar mesh supplies hl. -/
-theorem exclusion {x m M s v t b : ℝ} {n : ℕ} {Y G : Finset α → ℝ}
+theorem exclusion {x m M s v t b L : ℝ} {n : ℕ} {Y G : Finset α → ℝ}
     (hc : ∀ A ∈ 𝓕, ∀ B ∈ 𝓕, A ∪ B ∈ 𝓕)
     (he : ∅ ∈ 𝓕) (hν : ∀ A ∈ 𝓕, 0 ≤ ν A)
     (hd : Disjoint V I) (hi : i ∈ I) (hj : j ∈ I)
     (hij : i ≠ j) (ha : active 𝓕 i) (hb : active 𝓕 j)
     (hn : n+1 ≤ (inside 𝓕 V).card)
-    (hm : 0 < m) (hM : m ≤ M) (hs : 0 ≤ s) (hz : s*ν ∅ = 1)
+    (hm : 0 < m) (hM : m ≤ M) (hs : 0 ≤ s) (hz : s*ν ∅ = L)
     (hx : ∑ A ∈ avoid 𝓕 I, ν A ≤ x)
     (hv : 0 ≤ v) (ht : 0 ≤ t) (hb' : 0 ≤ b)
     (hY : ∀ A ∈ 𝓕.erase ∅, 0 < Y A) (hG : ∀ A ∈ 𝓕.erase ∅, 0 ≤ G A)
     (hl : ∀ A ∈ 𝓕, A ≠ ∅ → i ∉ A → (∀ l, A ≠ mark 𝓕 l) →
       b ≤ Y A+G A+t*(s*ν A)) :
-    (1-Real.exp (-v))*(n*b-t*(s*x-1))-v*(M*x^2) ≤
+    (1-Real.exp (-v))*(n*b-t*(s*x-L))-v*(M*x^2) ≤
       m*(∑ A ∈ 𝓕.erase ∅, (loss (output 𝓕 ν A) (Y A/m)+G A/m)) := by
   refine certificate hc he hν (erase_avoid hd) (count he hn) hm hM hs hz hx hv ht hb' hY hG ?_
   intro A h

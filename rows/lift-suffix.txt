@@ -1,0 +1,7 @@
+Upper odd size 699
+Boxes 1815, direct 536, suffix 1279
+Seven only 651, pair 1, triple 627, including 11 with a pair option
+Zero-event checks 639, least excess 26141059334 / 100000000000
+Low-count cases 15876, methods 14502 520 479 54 19 20 12 262 1 1 6
+Least certified excess 7264860 / 100000000000
+All suffix checks passed

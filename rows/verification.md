@@ -218,3 +218,32 @@ One rounding unit covers the remainder. Powers of two use the same calculation a
 The lower envelope stores prices $a+bx/10^{11}$ on integer arguments from 0 to $10^{11}$. Insert lines in decreasing order of slope and round each crossing up to the first integer where the newer line is no larger. Taking floors commutes with minima. The `--scan` option instead examines all scores directly. The two approaches agree on the [summary for the new range](eighth-suffix.txt) and the [previous 9,896 cases](legacy-suffix.txt). The latter reproduce the counts and method choices of the JavaScript evaluation, which has a different implementation of the suffix estimates. All approaches use the written arguments, the same certificates and the row generator. The checks do not constitute a formal verification of the whole theorem.
 
 Controls include invalid comparison ranges and coefficient counts, an unknown comparison and a small envelope tested by direct evaluation. Additional test runs rejected empty and truncated streams, a wrong index or dimension, the wrong size range and an excessively large target. The [530 all-zero tests](eighth-suffix.txt) have least excess $0.36018862895$ after scaling by $M=683$. Across the direct and remaining tests the smallest recorded excess is $.0001$, the search cap.
+
+## Extension to 701
+
+**Research draft without independent human peer review.** [Derivation](lift.md) · [中文推导](lift-zh.md)
+
+Keep the earlier checks through 685, including the scalar and weighted tables, the internal counts and the triple comparisons. Use the following commands from the repository root with Bash, Node.js 18 or newer, Python 3.10 or newer and g++ supporting C++20.
+
+~~~sh
+set -euo pipefail
+work=$(mktemp -d)
+node rows/lift.cjs --test
+node rows/lift.cjs --comparisons --exact | diff -u rows/lift-exact.txt -
+node rows/lift.cjs --stream --exact > "$work/boxes"
+node rows/lift.cjs --stream --split | cmp "$work/boxes" -
+sha256sum "$work/boxes"
+node rows/lift.cjs --ledger | python3 -IBS rows/lift.py "$work/boxes" \
+    | diff -u rows/lift-audit.txt -
+g++ -std=c++20 -O3 -Wall -Wextra -Werror \
+    -fsanitize=signed-integer-overflow,integer-divide-by-zero \
+    -fno-sanitize-recover=all rows/suffix.cpp -o "$work/suffix"
+"$work/suffix" --lift < "$work/boxes" | diff -u rows/lift-suffix.txt -
+"$work/suffix" --lift --scan < "$work/boxes" | diff -u rows/lift-suffix.txt -
+~~~
+
+The SHA-256 of the LF row stream is `a6b5b2bc443e3eb2eb4644e1f6ff061ef44a80fc32092abeb9fb4556c9c0adc2`. A successful run of `--test` checks the coverage and selected cases. The nine additional comparisons use the same node predicates as the 685-member argument. The exact transcript uses signed integer divisions for product bounds. The earlier 59 comparisons and the earlier unmodified tables remain separate inputs. The two earlier stream formats and summary outputs are unchanged. Internally the C++ program represents $T$ by $100T$ in all three ranges. It fixes the empty-row numerator for each run, with $L=1$ for both earlier ranges and $L=1.46$ for `--lift`.
+
+The ledger records the stream header, the parameter box, its coefficient vector, the old algebraic target before subtracting any empty-row loss and the reference lower bound at zero. This target already includes the extreme-diameter improvement when applicable. `lift.py` uses these inputs and the original term table. It checks all headers against the stream, the reference at zero, the inequality for the corrected target, the entropy floor and the credit per additional column. For an exponential it uses the degree 23 Taylor polynomial at $x/1024$ as a lower bound by the sign of the remainder. It checks positivity before ten downward-rounded squarings. For a logarithm it uses exact fractions in the series in $w=(x-1)/(x+1)$ through exponent 65, bounding the tail by $2w^{67}/(67(1-w^2))$. The 120 nonzero tangent choices for the empty-row loss can then be checked with rational arithmetic. Both signs in the normalization correction occur. The checks reject deliberate changes to a target, an entropy floor and a column credit. They share the box selection and the uncorrected row estimate with the generator. They do not rebuild the entire pair of score arrays.
+
+The suffix check validates the input order and the number of subdivisions. The seven newly divided indices add eleven cells. For negative prices it minimizes the signed linear term at the upper endpoint, and the first pass with such prices must include every position. Changing either rule in a test build triggered the corresponding startup control. The final four method counts in [the transcript](lift-suffix.txt) refer to the four refined exponents. In this range the smallest recorded margin is $0.00007264860$ at scale $M=699$. All checks require strict positivity. Joint merging, combinatorial reductions and the complete implication for a minimum counterexample still rely on written proofs. The [kernel checks](../formal/README.md) cover selected lemmas.

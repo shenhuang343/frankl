@@ -129,11 +129,11 @@ lemma output_bound {T : Finset (Finset α)} {x M m : ℝ}
   exact (mul_le_mul_of_nonneg_left (h.trans (pow_le_pow_left₀ hn hx 2)) hm).trans
     (mul_le_mul_of_nonneg_right hM (sq_nonneg x))
 
-lemma input_bound {T : Finset (Finset α)} {x s : ℝ}
+lemma input_bound {T : Finset (Finset α)} {x s L : ℝ}
     (he : ∅ ∈ 𝓕) (hν : ∀ X ∈ 𝓕, 0 ≤ ν X)
-    (hs : T ⊆ (avoid 𝓕 I).erase ∅) (h : 0 ≤ s) (hz : s*ν ∅ = 1)
+    (hs : T ⊆ (avoid 𝓕 I).erase ∅) (h : 0 ≤ s) (hz : s*ν ∅ = L)
     (hx : ∑ X ∈ avoid 𝓕 I, ν X ≤ x) :
-    ∑ X ∈ T, s*ν X ≤ s*x-1 := by
+    ∑ X ∈ T, s*ν X ≤ s*x-L := by
   have z : (∅ : Finset α) ∈ avoid 𝓕 I := mem_avoid.mpr ⟨he,by simp⟩
   have ht := sum_le_sum_of_subset_of_nonneg (f:=ν) hs
     (fun X hX _ => hν X (mem_avoid.mp (mem_of_mem_erase hX)).1)
@@ -147,17 +147,17 @@ lemma input_bound {T : Finset (Finset α)} {x s : ℝ}
 
 /-- A family-level zero-output inequality. The hypothesis on T separates
 the combinatorial counting statement from the divergence argument. -/
-theorem certificate {T : Finset (Finset α)} {x m M s v t b : ℝ} {n : ℕ}
+theorem certificate {T : Finset (Finset α)} {x m M s v t b L : ℝ} {n : ℕ}
     {V G : Finset α → ℝ}
     (hc : ∀ X ∈ 𝓕, ∀ Y ∈ 𝓕, X ∪ Y ∈ 𝓕)
     (he : ∅ ∈ 𝓕) (hν : ∀ X ∈ 𝓕, 0 ≤ ν X)
     (hts : T ⊆ (avoid 𝓕 I).erase ∅) (hn : n ≤ T.card)
-    (hm : 0 < m) (hM : m ≤ M) (hs : 0 ≤ s) (hz : s*ν ∅ = 1)
+    (hm : 0 < m) (hM : m ≤ M) (hs : 0 ≤ s) (hz : s*ν ∅ = L)
     (hx : ∑ X ∈ avoid 𝓕 I, ν X ≤ x)
     (hv : 0 ≤ v) (ht : 0 ≤ t) (hb : 0 ≤ b)
     (hV : ∀ X ∈ 𝓕.erase ∅, 0 < V X) (hG : ∀ X ∈ 𝓕.erase ∅, 0 ≤ G X)
     (hl : ∀ X ∈ T, b ≤ V X+G X+t*(s*ν X)) :
-    (1-exp (-v))*(n*b-t*(s*x-1))-v*(M*x^2) ≤
+    (1-exp (-v))*(n*b-t*(s*x-L))-v*(M*x^2) ≤
       m*(∑ X ∈ 𝓕.erase ∅, (loss (output 𝓕 ν X) (V X/m)+G X/m)) := by
   have ht' : T ⊆ avoid 𝓕 I := fun X hX => mem_of_mem_erase (hts hX)
   have ht'' : T ⊆ 𝓕.erase ∅ := fun X hX =>

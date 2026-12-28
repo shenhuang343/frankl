@@ -1,4 +1,4 @@
-// Independent evaluation of the suffix inequalities in weighted.md.
+// Independent evaluation of the suffix inequalities in weighted.md, eighth.md and lift.md.
 // Compile with signed overflow checks enabled, as in eighth.md. All divisions are directed.
 #include <algorithm>
 #include <array>
@@ -15,6 +15,8 @@ using I=long long;
 using Wide=__int128_t;
 using Vec=vector<I>;
 constexpr I S=100000000000LL, u=S/1000, phi=161803398875LL;
+bool lift=false;
+I L0=S; // empty-row numerator, fixed for the entire run
 constexpr I infinity=9000000000000000LL;
 constexpr int N=4000;
 void demand(bool ok,const char* label="invalid data"){
@@ -113,13 +115,13 @@ constexpr int caps[][17]={
     {400,3835,7,285,121,12,272,84,20,254,57,30,239,41,50,220,27},
     {500,4360,7,282,141,12,282,103,20,268,73,30,256,53,50,237,35}};
 I capped(I alpha,I q,I lambda,I denom,I prev,I v,I h,I T){
-    const I R=lo(golden,q)-divhi(lambda,T-1);
+    const I R=lo(golden,q)-hi(lambda,100,T-100);
     for(auto const& item:caps)if(v<=item[0]*u){
         I b=hi(h,S,denom)+prev;
         for(int j=2;j<17;j+=3){
             I mass=b+h*item[j];
             if(hi(item[j+1],mass,1000)<=R)
-                alpha=max(alpha,lo(R-hi(item[j+2],mass,1000),T-1,T));
+                alpha=max(alpha,lo(R-hi(item[j+2],mass,1000),T-100,T));
         }
         break;
     }
@@ -129,22 +131,26 @@ struct Box {
     int index,reserve,charge,mode,M,n;
     I goal,p0,p1,h1,w1,t,r,curvature,mj,mk;
     array<I,N+1> Y,J;
-    I q,lambda,empty,H;
+    I q,lambda,empty,H,lowEntropy=0,nFee=0,capEntropy=0;
     bool read(){
         if(!(cin>>index))return false;
         cin>>reserve>>charge>>mode>>M>>n>>goal>>p0>>p1>>h1>>w1>>t>>r>>curvature>>mj>>mk;
+        if(lift)cin>>lowEntropy>>nFee;
+        demand(nFee>=0);
         for(auto &x:Y)cin>>x;
         for(auto &x:J)cin>>x;
         demand(cin.good() && M>=601&&M<=900&&n>=13&&n<=30 && p0>=0&&p0<=p1&&p1<=500);
         demand(w1>=0&&w1<=500&&h1>=70&&h1<=1000&&r>=0&&t>=0&&curvature>=0);
         q=S-p1*u;
+        if(lift&&p1>0)capEntropy=-lo(q,lg(q).a)-lo(S-q,lg(S-q).a);
         lambda=hi(phi,S-p0*u);
-        empty=lo(S,S,M*h1*u);
-        H=lg(M*h1*u).b+1780*p1*(u/1000)+3270*w1*(u/1000);
+        empty=lo(L0,S,M*h1*u);
+        H=lg(M*h1*u).b+1780*p1*(u/1000)+3270*w1*(u/1000)-lo(lo(L0,lg(L0).a),S,M*h1*u);
         demand(0<empty && empty<q);
         return true;
     }
 };
+// T is in hundredths here and in all fixed-point routines (eta = 100/T).
 struct Discount {
     static constexpr int ratio=1000;
     array<I,ratio+1> input{},output{};
@@ -152,15 +158,15 @@ struct Discount {
     I uniform[10][9]{};
     int T;
     I root(I x,I y) const {
-        return exponential(divlo(lg(x).a-lg(y).b,T)).a;
+        return exponential(lo(lg(x).a-lg(y).b,100,T)).a;
     }
     Discount(int T1):T(T1){
-        demand(6<=T && T<=20);
+        demand(600<=T && T<=2000);
         for(I i=1;i<=ratio;++i){
             I x=i*(S/ratio);
             input[i]=homogeneous(x);
-            I a=exponential(hi(lg(x).b,T,T-1)).b;
-            I z=exponential(hi(lg(S+a).b,T-1,T)).b;
+            I a=exponential(hi(lg(x).b,T,T-100)).b;
+            I z=exponential(hi(lg(S+a).b,T-100,T)).b;
             output[i]=max(0LL,S+x-z);
         }
         const int code[]={0,1,3,5,7},weights[]={1,1,6,6,14};
@@ -178,7 +184,7 @@ struct Discount {
             I sum=0;
             for(int j=0;j<r;++j){
                 I v=(1<<j)*S;
-                if(e<=7)v=min(v,S+(r==1?0:hi(e-1,j*S,r-1)));
+                if(e<=7||lift)v=min(v,S+(r==1?0:hi(e-1,j*S,r-1)));
                 I a=v/S,b=v%S;
                 sum+=lo(S-b,root(S,a*S))+lo(b,root(S,(a+1)*S));
             }
@@ -266,7 +272,7 @@ Vec tails(const Box& E,I th,I credit){
     Vec z(10),result(10);
     for(int j=1;j<=9;++j){
         auto [k,l,g]=A[j];
-        z[j]=penalty(k,l,g,j,E.h1*u);
+        z[j]=penalty(k,l,g,j,hi(E.h1*u,S,L0));
         I v=0,slope=0;
         for(int i=j;i>0;--i){
             slope+=A[i][2];
@@ -278,6 +284,8 @@ Vec tails(const Box& E,I th,I credit){
     }
     return cache[name]=result;
 }
+I segmentPrice(I l,int i,I step){return lo(l,min(S,(l<0?i+1:i)*step));}
+bool stopWithinPass(int pass,I sum,I goal){return pass>0 && sum>goal;}
 bool scan=false;
 struct Cell {
     const Box& E;
@@ -320,7 +328,7 @@ struct Cell {
             I y=c*u;
             I z=infinity;
             for(int j=0;j<=G;++j)z=min(z,V[j]+slack[j]+lo(lo(E.h1*u,y),nu[j]));
-            I mass=(count-1)*z+y-hi(y,E.M*hi(E.h1*u,x));
+            I mass=(count-1)*z+lo(y,L0)-hi(y,E.M*hi(E.h1*u,x));
             if(mass<=0)continue;
             for(I v=100*u;v<=3*S;v+=100*u){
                 I val=lo(S-exponential(-v).b,mass)-hi(v,E.M*hi(x,x));
@@ -329,7 +337,7 @@ struct Cell {
         }
         return result;
     }
-    I mark(int i,I l) const {return marked[i]+lo(l,i*step);}
+    I mark(int i,I l) const {return marked[i]+segmentPrice(l,i,step);}
     I line(I l) const {
         if(!l)return 0;
         I z=infinity;
@@ -345,7 +353,7 @@ struct Cell {
                 I y=x+u/4;
                 I b=bound(E.q,0,y);
                 if(x>=8*u)direct=min(direct,E.M*lo(x,b)+lo(a*u,x));
-                else small=min(small,lo(y,divlo(((T-1)*b-E.lambda)*E.M,T)+a*u));
+                else small=min(small,lo(y,divlo(((T-100)*b-100*E.lambda)*E.M,T)+a*u));
             }
             memo[name]={direct,small};
         }
@@ -456,7 +464,7 @@ struct Cell {
             if(a<=slope)break;
             slope=a;y=min(y,hi(target-weight,S,slope*E.M));
         }
-        I alpha=divlo((T-1)*slope-E.lambda,T);
+        I alpha=divlo((T-100)*slope-100*E.lambda,T);
         alpha=capped(alpha,E.q,E.lambda,denom,prev,v,y,T);
         I loss=min(0LL,E.M*lo(alpha,y));
         I v0=pay(i,r,max(0LL,alpha),kappa,weight)+loss;
@@ -478,6 +486,69 @@ struct Cell {
             v=x;
         }
         return v;
+    }
+    // Under failure of the overall target, all other positions retain their
+    // certified minima even when this one only uses the direct entropy bound.
+    I ceiling(int r,int j,I theta,I past,I cap,I price,I budget) const {
+        I prev=hi(722*u,past),result=0;
+        for(int i=0;i<=G;++i){
+            I weight=mark(i,price);
+            if(weight>budget)continue;
+            I v=min(S,(i+1)*step);
+            I denom=ambiguous(min(j*v,divhi(cap*j,r)));
+            I y=theta,slope=0;
+            for(int it=0;it<9;++it){
+                I d=max(E.empty,E.q-hi(y,S,denom)-prev);
+                I a=bound(E.q,d,y);
+                if(a<=slope)break;
+                slope=a;
+                y=min(y,hi(budget-weight,S,slope*E.M));
+                if(y<=result)break;
+            }
+            result=max(result,y);
+            if(result==theta)break;
+        }
+        return result;
+    }
+    I tighten(const Vec& th,int r,I base,I right,I price,I goal){
+        I sum=base;
+        Vec low(r),y(r);
+        for(int j=0;j<r;++j)y[j]=th[j]*u;
+        for(int pass=0;pass<4;++pass){
+            I past=0;
+            bool changed=false;
+            for(int j=0;j<r;++j){
+                if(pass){
+                    I budget=goal-sum+low[j];
+                    I v=ceiling(r,j+1,y[j],past,right,price,budget);
+                    if(v<y[j]){y[j]=v;changed=true;}
+                }
+                I x=least(r,j+1,divhi(y[j],u),past,right,800*u,price,2500*u,u/10);
+                if(!pass||x>low[j]){sum+=x-low[j];low[j]=x;changed=true;}
+                past+=y[j];
+                // Prices can be negative. Complete the first pass in full.
+                if(stopWithinPass(pass,sum,goal))break;
+            }
+            if(!changed||sum>goal)break;
+        }
+        return sum;
+    }
+    I refined(const Vec& th,int r,int floorH,I level,I goal,I offset){
+        int k=int(th.size());
+        demand(r>0 && r<=k);
+        I x=infinity,left=0;
+        for(I right:{500,560,610,660,720,780,860,1000}){
+            I price=(left?600*u-(left-500)*4*u:(r<5?300:650)*u)+offset;
+            I base=-infinity;
+            for(I l=max(0LL,price);l<=3500*u;l+=100*u){
+                I H=prefix(k,r,k==r?0:int(th[r]),floorH,level,l);
+                base=max(base,H+(E.n-r)*line(l)-l+lo(l-price,left*u));
+            }
+            I value=tighten(th,r,base,right*u,price,goal);
+            x=min(x,value);left=right;
+            if(x<=goal)break;
+        }
+        return x;
     }
     I attempt(const Vec& th,int r,int floorH,I level,I lambda,I kappa,bool split,I prec,I goal){
         int k=int(th.size());
@@ -516,12 +587,28 @@ struct Suite {
     int solve(const Vec& th,int r,I floorH,I level,I goal,I& excess){
         demand(floorH>=0&&level<=3000);
         int which=-1;
+        if(lift){
+            I sum=0;
+            for(int j=0;j<r;++j)sum+=th[j]*u;
+            E.n=16;
+            while(E.n<=E.M/2 && (E.n-r)*E.capEntropy+sum<E.lowEntropy)++E.n;
+            demand(E.n<=E.M/2,"infeasible dimension");
+            goal-=(E.n-16)*E.nFee;
+        }
         for(auto [G,T,a,b,c,d,split,eps]:runs){
             ++which;
             I l=(r<=3?0:r==4?a:r==5?b:r==6?c:d)*u;
-            I got=cells(G,T).attempt(th,r,floorH,level,l,gain,split,eps,goal);
+            I got=cells(G,100*T).attempt(th,r,floorH,level,l,gain,split,eps,goal);
             excess=max(excess,got-goal);
             if(excess>0)return which;
+        }
+        if(lift&&r>0)for(int T:{800,900,850,775}){
+            ++which;
+            for(I offset:{0,-250,250}){
+                I got=cells(500,T).refined(th,r,floorH,level,goal,u*offset);
+                excess=max(excess,got-goal);
+                if(excess>0)return which;
+            }
         }
         return -1;
     }
@@ -530,6 +617,13 @@ struct Suite {
 void controls(){
     demand(Wide(phi)*(phi-S)>Wide(S)*S && Wide(phi-1)*(phi-1-S)<Wide(S)*S);
     demand(golden+phi<2*S);
+    // On [.2,.3] a negative slope gives its minimum at .3.
+    demand(segmentPrice(-300*u,2,S/10)==-90*u,"negative price");
+    demand(segmentPrice(300*u,2,S/10)==60*u,"positive price");
+    demand(segmentPrice(-300*u,10,S/10)==-300*u,"last cell");
+    // The initial partial sum 1.1 followed by -.2 would miss a goal of 1.
+    demand(!stopWithinPass(0,1100*u,S),"incomplete pass");
+    demand(!stopWithinPass(1,S,S)&&stopWithinPass(1,S+1,S));
     auto z=lg(2*S);
     demand(z.a>=693147*u/1000 && z.b<=693148*u/1000);
     for(I a:{S/8,S/2,S,3*S/2,2*S}){
@@ -556,17 +650,24 @@ int main(int argc,char**argv){
         string arg=argv[j];
         if(arg=="--scan")scan=true;
         else if(arg=="--legacy")legacy=true;
-        else throw runtime_error("options are --legacy and --scan");
+        else if(arg=="--lift")lift=true;
+        else throw runtime_error("options are --legacy, --lift and --scan");
     }
+    demand(!legacy||!lift);
+    if(lift)L0=1460*u;
     controls();
     const Vec seven={37,37,37,36,35,32,26},eight={36,35,34,33,32,31,30,26};
     ordered(seven);ordered(eight);
-    const int M=legacy?651:683;
+    const int M=legacy?651:lift?699:683;
     int count=0,tests=0,active=0,basic=0,aux=0,dual=0,pairs=0,noEight=0;
     I least=infinity,leastEvent=infinity;
-    array<int,size(runs)> chosen{};
+    array<int,size(runs)+4> chosen{};
     for(int i=0;i<1797;++i){
         int times=i==368?5:(!legacy&&i==1558)?3:(!legacy&&i==1603)?2:1;
+        if(lift){
+            if(i==790||i==1590)times=4;
+            if(i==789||i==824||i==980||i==1234||i==1369)times=2;
+        }
         for(int it=0;it<times;++it){
             Box E;
             demand(E.read()&&E.index==i&&E.M==M&&E.n==16,"box order or size");
@@ -598,7 +699,7 @@ int main(int argc,char**argv){
             }
             demand(!legacy&&0<=E.charge&&E.charge<=5000);
             // For a nonempty prefix, a missing free eight forces many zero outputs.
-            auto &C=engine.cells(200,9);
+            auto &C=engine.cells(200,900);
             auto trace=[&](int rows,I probability){
                 I v=C.zeros(rows,probability);
                 if(v<=E.goal)cerr<<"zero event at box "<<i<<", excess "<<v-E.goal<<"\n";
@@ -621,7 +722,7 @@ int main(int argc,char**argv){
     }
     string end;
     demand(bool(cin>>end)&&end=="complete"&&!(cin>>end),"incomplete or extra input");
-    demand(count==(legacy?1801:1804)&&active==basic+dual+pairs&&least>0);
+    demand(count==(legacy?1801:lift?1815:1804)&&active==basic+dual+pairs&&least>0);
     demand(noEight==dual+aux+pairs);
     cout<<"Upper odd size "<<M<<"\n";
     cout<<"Boxes "<<count<<", direct "<<count-active<<", suffix "<<active<<"\n";
@@ -631,7 +732,7 @@ int main(int argc,char**argv){
         cout<<"Zero-event checks "<<noEight<<", least excess "<<leastEvent<<" / "<<S<<"\n";
     }
     cout<<"Low-count cases "<<tests<<", methods";
-    for(int a:chosen)cout<<" "<<a;
+    for(size_t j=0;j<size(runs)+(lift?4:0);++j)cout<<" "<<chosen[j];
     cout<<"\nLeast certified excess "<<least<<" / "<<S<<"\n";
     cout<<"All suffix checks passed\n";
 }

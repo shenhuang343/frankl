@@ -3402,16 +3402,16 @@ Frankl.ZeroEvent.output_bound.{u_2} {α : Type u_2} [DecidableEq α] {𝓕 : Fin
   (hs : T ⊆ Frankl.ZeroEvent.avoid 𝓕 I) (hm : 0 ≤ m) (hM : m ≤ M) (hx : ∑ X ∈ Frankl.ZeroEvent.avoid 𝓕 I, ν X ≤ x) :
   ∑ X ∈ T, m * Frankl.ZeroEvent.output 𝓕 ν X ≤ M * x ^ 2
 Frankl.ZeroEvent.input_bound.{u_2} {α : Type u_2} [DecidableEq α] {𝓕 : Finset (Finset α)} {ν : Finset α → ℝ}
-  {I : Finset α} {T : Finset (Finset α)} {x s : ℝ} (he : ∅ ∈ 𝓕) (hν : ∀ X ∈ 𝓕, 0 ≤ ν X)
-  (hs : T ⊆ (Frankl.ZeroEvent.avoid 𝓕 I).erase ∅) (h : 0 ≤ s) (hz : s * ν ∅ = 1)
-  (hx : ∑ X ∈ Frankl.ZeroEvent.avoid 𝓕 I, ν X ≤ x) : ∑ X ∈ T, s * ν X ≤ s * x - 1
+  {I : Finset α} {T : Finset (Finset α)} {x s L : ℝ} (he : ∅ ∈ 𝓕) (hν : ∀ X ∈ 𝓕, 0 ≤ ν X)
+  (hs : T ⊆ (Frankl.ZeroEvent.avoid 𝓕 I).erase ∅) (h : 0 ≤ s) (hz : s * ν ∅ = L)
+  (hx : ∑ X ∈ Frankl.ZeroEvent.avoid 𝓕 I, ν X ≤ x) : ∑ X ∈ T, s * ν X ≤ s * x - L
 Frankl.ZeroEvent.certificate.{u_2} {α : Type u_2} [DecidableEq α] {𝓕 : Finset (Finset α)} {ν : Finset α → ℝ}
-  {I : Finset α} {T : Finset (Finset α)} {x m M s v t b : ℝ} {n : ℕ} {V G : Finset α → ℝ}
+  {I : Finset α} {T : Finset (Finset α)} {x m M s v t b L : ℝ} {n : ℕ} {V G : Finset α → ℝ}
   (hc : ∀ X ∈ 𝓕, ∀ Y ∈ 𝓕, X ∪ Y ∈ 𝓕) (he : ∅ ∈ 𝓕) (hν : ∀ X ∈ 𝓕, 0 ≤ ν X)
   (hts : T ⊆ (Frankl.ZeroEvent.avoid 𝓕 I).erase ∅) (hn : n ≤ T.card) (hm : 0 < m) (hM : m ≤ M) (hs : 0 ≤ s)
-  (hz : s * ν ∅ = 1) (hx : ∑ X ∈ Frankl.ZeroEvent.avoid 𝓕 I, ν X ≤ x) (hv : 0 ≤ v) (ht : 0 ≤ t) (hb : 0 ≤ b)
+  (hz : s * ν ∅ = L) (hx : ∑ X ∈ Frankl.ZeroEvent.avoid 𝓕 I, ν X ≤ x) (hv : 0 ≤ v) (ht : 0 ≤ t) (hb : 0 ≤ b)
   (hV : ∀ X ∈ 𝓕.erase ∅, 0 < V X) (hG : ∀ X ∈ 𝓕.erase ∅, 0 ≤ G X) (hl : ∀ X ∈ T, b ≤ V X + G X + t * (s * ν X)) :
-  (1 - Real.exp (-v)) * (↑n * b - t * (s * x - 1)) - v * (M * x ^ 2) ≤
+  (1 - Real.exp (-v)) * (↑n * b - t * (s * x - L)) - v * (M * x ^ 2) ≤
     m * ∑ X ∈ 𝓕.erase ∅, (Frankl.ZeroEvent.loss (Frankl.ZeroEvent.output 𝓕 ν X) (V X / m) + G X / m)
 Frankl.ZeroEvent.scaled_certificate {m M D B : ℝ} (hm : 0 < m) (hM : m ≤ M) (h : B ≤ m * D) (hB : 0 ≤ B) : B ≤ M * D
 Frankl.ZeroTrace.mark_mem.{u_1} {α : Type u_1} [DecidableEq α] {𝓕 : Finset (Finset α)} {i j : α}
@@ -3428,14 +3428,14 @@ Frankl.ZeroTrace.erase_avoid.{u_1} {α : Type u_1} [DecidableEq α] {𝓕 : Fins
 Frankl.ZeroTrace.count.{u_1} {α : Type u_1} [DecidableEq α] {𝓕 : Finset (Finset α)} {V : Finset α} {n : ℕ} (he : ∅ ∈ 𝓕)
   (hn : n + 1 ≤ (Frankl.ZeroTrace.inside 𝓕 V).card) : n ≤ ((Frankl.ZeroTrace.inside 𝓕 V).erase ∅).card
 Frankl.ZeroTrace.exclusion.{u_1} {α : Type u_1} [DecidableEq α] {𝓕 : Finset (Finset α)} {ν : Finset α → ℝ}
-  {I V : Finset α} {i j : α} {x m M s v t b : ℝ} {n : ℕ} {Y G : Finset α → ℝ} (hc : ∀ A ∈ 𝓕, ∀ B ∈ 𝓕, A ∪ B ∈ 𝓕)
+  {I V : Finset α} {i j : α} {x m M s v t b L : ℝ} {n : ℕ} {Y G : Finset α → ℝ} (hc : ∀ A ∈ 𝓕, ∀ B ∈ 𝓕, A ∪ B ∈ 𝓕)
   (he : ∅ ∈ 𝓕) (hν : ∀ A ∈ 𝓕, 0 ≤ ν A) (hd : Disjoint V I) (hi : i ∈ I) (hj : j ∈ I) (hij : i ≠ j)
   (ha : Frankl.ZeroTrace.active 𝓕 i) (hb : Frankl.ZeroTrace.active 𝓕 j)
-  (hn : n + 1 ≤ (Frankl.ZeroTrace.inside 𝓕 V).card) (hm : 0 < m) (hM : m ≤ M) (hs : 0 ≤ s) (hz : s * ν ∅ = 1)
+  (hn : n + 1 ≤ (Frankl.ZeroTrace.inside 𝓕 V).card) (hm : 0 < m) (hM : m ≤ M) (hs : 0 ≤ s) (hz : s * ν ∅ = L)
   (hx : ∑ A ∈ Frankl.ZeroEvent.avoid 𝓕 I, ν A ≤ x) (hv : 0 ≤ v) (ht : 0 ≤ t) (hb' : 0 ≤ b)
   (hY : ∀ A ∈ 𝓕.erase ∅, 0 < Y A) (hG : ∀ A ∈ 𝓕.erase ∅, 0 ≤ G A)
   (hl : ∀ A ∈ 𝓕, A ≠ ∅ → i ∉ A → (∀ (l : α), A ≠ Frankl.ZeroTrace.mark 𝓕 l) → b ≤ Y A + G A + t * (s * ν A)) :
-  (1 - Real.exp (-v)) * (↑n * b - t * (s * x - 1)) - v * (M * x ^ 2) ≤
+  (1 - Real.exp (-v)) * (↑n * b - t * (s * x - L)) - v * (M * x ^ 2) ≤
     m * ∑ A ∈ 𝓕.erase ∅, (Frankl.ZeroEvent.loss (Frankl.ZeroEvent.output 𝓕 ν A) (Y A / m) + G A / m)
 Frankl.ZeroPrefix.group_two {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
   a.negMulLog + b.negMulLog = (a + b).negMulLog + (a + b) * Real.binEntropy (a / (a + b))
@@ -3472,6 +3472,128 @@ Frankl.ZeroPrefix.alternative {d t x c z v M a S H T : ℝ} (hm : 0 ≤ M) (ha :
   (small : z < v → T < S ∨ T < S + a * (H - x) - a * (H - t))
   (large : v ≤ z → T - M * c < S ∨ T - M * c < S + a * (H - x) - a * (H - t)) :
   T < S + M * Frankl.ZeroPrefix.debit d t x c z v
+'Frankl.EmptyTilt.base_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.base_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.linear_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.num_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.distinguished' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.untouched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.numerator_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.log_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.entropy_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.empty_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.empty_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.empty_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.adjusted_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.signed_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EmptyTilt.self_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SuffixFeedback.better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SuffixFeedback.trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SuffixFeedback.sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SuffixFeedback.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SuffixFeedback.omit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SuffixFeedback.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SuffixFeedback.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SuffixFeedback.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SuffixFeedback.lower_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SuffixFeedback.extra_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SuffixFeedback.signed_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.EmptyTilt.base_zero : Frankl.EmptyTilt.base 0 = 1
+Frankl.EmptyTilt.base_pos (x : ℝ) : 0 < Frankl.EmptyTilt.base x
+Frankl.EmptyTilt.linear_upper {x : ℝ} (hx : 0 ≤ x) (hu : x ≤ 1) : Frankl.EmptyTilt.base x ≤ 1 - x / 2
+Frankl.EmptyTilt.num_pos.{u_1} {ι : Type u_1} [DecidableEq ι] {s : ι → ℝ} {o : ι} {L : ℝ} (hl : 0 < L) (a : ι) :
+  0 < Frankl.EmptyTilt.num s o L a
+Frankl.EmptyTilt.mass_pos.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {L : ℝ} (s : ι → ℝ) (o : ι) (hl : 0 < L) :
+  0 < Frankl.EmptyTilt.mass s o L
+Frankl.EmptyTilt.total.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {L : ℝ} (s : ι → ℝ) (o : ι) (hl : 0 < L) :
+  ∑ a, Frankl.EmptyTilt.prob s o L a = 1
+Frankl.EmptyTilt.distinguished.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {s : ι → ℝ} {o : ι} {L : ℝ} :
+  Frankl.EmptyTilt.prob s o L o = L / Frankl.EmptyTilt.mass s o L
+Frankl.EmptyTilt.untouched.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {s : ι → ℝ} {o : ι} {L : ℝ} {a : ι}
+  (h : a ≠ o) : Frankl.EmptyTilt.prob s o L a = Frankl.EmptyTilt.base (s a) / Frankl.EmptyTilt.mass s o L
+Frankl.EmptyTilt.expand.{u_1} {ι : Type u_1} [DecidableEq ι] {s : ι → ℝ} {o : ι} {L : ℝ} (hs : s o = 0) (a : ι) :
+  Frankl.EmptyTilt.num s o L a = Frankl.EmptyTilt.base (s a) + if a = o then L - 1 else 0
+Frankl.EmptyTilt.change.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {s : ι → ℝ} {o : ι} (hs : s o = 0) (L : ℝ) :
+  Frankl.EmptyTilt.mass s o L = ∑ a, Frankl.EmptyTilt.base (s a) + (L - 1)
+Frankl.EmptyTilt.upper.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {s : ι → ℝ} {o : ι} {L : ℝ} (hs : s o = 0)
+  (h : ∀ (i : ι), 0 ≤ s i ∧ s i ≤ 1) (ht : 2 * (L - 1) ≤ ∑ i, s i) : Frankl.EmptyTilt.mass s o L ≤ ↑(Fintype.card ι)
+Frankl.EmptyTilt.numerator_eq.{u_1} {ι : Type u_1} [DecidableEq ι] {s : ι → ℝ} {o : ι} {L : ℝ} {f : ι → ℝ}
+  (hf : f o = 0) (a : ι) : Frankl.EmptyTilt.num s o L a * f a = Frankl.EmptyTilt.base (s a) * f a
+Frankl.EmptyTilt.moment.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {s : ι → ℝ} {o : ι} {L : ℝ} {f : ι → ℝ}
+  (hf : f o = 0) :
+  ∑ a, Frankl.EmptyTilt.prob s o L a * f a = (∑ a, Frankl.EmptyTilt.base (s a) * f a) / Frankl.EmptyTilt.mass s o L
+Frankl.EmptyTilt.column.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {s : ι → ℝ} {o : ι} {L : ℝ} {f : ι → ℝ}
+  (hf : f o = 0) (hs : s o = 0) (hl : 0 < L)
+  (h : ∑ a, Frankl.EmptyTilt.base (s a) * f a ≤ ∑ a, Frankl.EmptyTilt.base (s a) * s a) :
+  ∑ a, Frankl.EmptyTilt.prob s o L a * f a ≤ ∑ a, Frankl.EmptyTilt.prob s o L a * s a
+Frankl.EmptyTilt.log_num.{u_1} {ι : Type u_1} [DecidableEq ι] {s : ι → ℝ} {o : ι} {L : ℝ} (hs : s o = 0) (a : ι) :
+  Real.log (Frankl.EmptyTilt.num s o L a) = -(178 / 100 * s a + 327 / 100 * s a ^ 2) + if a = o then Real.log L else 0
+Frankl.EmptyTilt.entropy_term.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {s : ι → ℝ} {o : ι} {L : ℝ}
+  (hs : s o = 0) (hl : 0 < L) (a : ι) :
+  -(Frankl.EmptyTilt.prob s o L a * Real.log (Frankl.EmptyTilt.prob s o L a)) =
+    Frankl.EmptyTilt.prob s o L a * Real.log (Frankl.EmptyTilt.mass s o L) +
+          178 / 100 * (Frankl.EmptyTilt.prob s o L a * s a) +
+        327 / 100 * (Frankl.EmptyTilt.prob s o L a * s a ^ 2) -
+      if a = o then L * Real.log L / Frankl.EmptyTilt.mass s o L else 0
+Frankl.EmptyTilt.entropy.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {s : ι → ℝ} {o : ι} {L : ℝ} (hs : s o = 0)
+  (hl : 0 < L) :
+  ∑ a, -(Frankl.EmptyTilt.prob s o L a * Real.log (Frankl.EmptyTilt.prob s o L a)) =
+    Real.log (Frankl.EmptyTilt.mass s o L) + 178 / 100 * ∑ a, Frankl.EmptyTilt.prob s o L a * s a +
+        327 / 100 * ∑ a, Frankl.EmptyTilt.prob s o L a * s a ^ 2 -
+      L * Real.log L / Frankl.EmptyTilt.mass s o L
+Frankl.EmptyTilt.empty_input.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {s : ι → ℝ} {o : ι} {L : ℝ} (hl : 0 < L) :
+  Frankl.EmptyTilt.mass s o L * Frankl.EmptyTilt.prob s o L o = L
+Frankl.EmptyTilt.empty_square {m h L : ℝ} (hm : 0 < m) (hh : 0 < h) : m * (L / (m * h)) ^ 2 = L ^ 2 / (m * h ^ 2)
+Frankl.EmptyTilt.empty_term {m h L y v : ℝ} (hm : 0 < m) (hh : 0 < h) (hy : 0 < y) :
+  (1 - Real.exp (-v)) * y - v * (L ^ 2 / (m * h ^ 2)) ≤ m * Frankl.ZeroEvent.loss ((L / (m * h)) ^ 2) (y / m)
+Frankl.EmptyTilt.adjusted_price.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {s : ι → ℝ} {o : ι} {L : ℝ}
+  (V Z : ι → ℝ) (hs : s o = 0) :
+  ∑ i, (V i - Frankl.EmptyTilt.num s o L i * Z i) = ∑ i, (V i - Frankl.EmptyTilt.base (s i) * Z i) - (L - 1) * Z o
+Frankl.EmptyTilt.shift {M m h L z l : ℝ} (hm : 0 < m) (hh : 0 < h) :
+  M * ((L - 1) * z / m - l * (L * Real.log L / (m * h))) = M / m * ((L - 1) * z - l * (L * Real.log L) / h)
+Frankl.EmptyTilt.correction {L z z₀ l u h h₀ : ℝ} (hl : 1 ≤ L) (hz : z₀ ≤ z) (ha : 0 ≤ l) (hb : l ≤ u) (hp : 0 < h₀)
+  (hh : h₀ ≤ h) : (L - 1) * z₀ - u * (L * Real.log L) / h₀ ≤ (L - 1) * z - l * (L * Real.log L) / h
+Frankl.EmptyTilt.signed_scale {a b M m w : ℝ} (hw : 0 < w) (hm : w ≤ m) (hM : m ≤ M) (h : a ≤ b) :
+  (if a < 0 then M / w * a else a) ≤ M / m * b
+Frankl.EmptyTilt.self_denominator {L m h a : ℝ} (hl : 0 < L) (hm : 0 < m) (hh : 0 < h) (ha : 0 < a) :
+  m * (2 * (2 * (L / (m * h)) * a) * a ^ 2 / (2 * (L / (m * h)) * a + a ^ 2)) = 2 * a / (1 / (m * a) + h / (2 * L))
+Frankl.SuffixFeedback.better.{u_1} {ι : Type u_1} {D f g : ι → ℝ} {pay : ι → ℝ → Prop}
+  (hf : Frankl.SuffixFeedback.Valid D pay f) (hg : Frankl.SuffixFeedback.Valid D pay g) :
+  Frankl.SuffixFeedback.Valid D pay fun i => max (f i) (g i)
+Frankl.SuffixFeedback.trial.{u_1} {ι : Type u_1} {D f : ι → ℝ} {pay : ι → ℝ → Prop}
+  (h : ∀ (i : ι), D i < f i → pay i (f i)) : Frankl.SuffixFeedback.Valid D pay f
+Frankl.SuffixFeedback.sum_le.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {D f : ι → ℝ} {pay : ι → ℝ → Prop} {U : ℝ}
+  (hj : Frankl.SuffixFeedback.Joint D pay U) (hf : Frankl.SuffixFeedback.Valid D pay f) : ∑ i, f i ≤ U
+Frankl.SuffixFeedback.direct.{u_1} {ι : Type u_1} [DecidableEq ι] {D f : ι → ℝ} {pay : ι → ℝ → Prop}
+  (hf : Frankl.SuffixFeedback.Valid D pay f) (j : ι) :
+  Frankl.SuffixFeedback.Valid D pay fun i => f i + if i = j then D j - f j else 0
+Frankl.SuffixFeedback.omit_one.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {D f : ι → ℝ} {pay : ι → ℝ → Prop}
+  {U : ℝ} (hj : Frankl.SuffixFeedback.Joint D pay U) (hf : Frankl.SuffixFeedback.Valid D pay f) (j : ι) :
+  D j ≤ U - ∑ i, f i + f j
+Frankl.SuffixFeedback.ceiling.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {D f : ι → ℝ} {pay : ι → ℝ → Prop}
+  {U M z w b a T : ℝ} (hj : Frankl.SuffixFeedback.Joint D pay U) (hf : Frankl.SuffixFeedback.Valid D pay f) (j : ι)
+  (ht : U + a ≤ T) (hs : 0 < M * z) (hl : w + M * z * b ≤ D j) : b ≤ (T - a - ∑ i, f i + f j - w) / (M * z)
+Frankl.SuffixFeedback.exclude.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {D f : ι → ℝ} {pay : ι → ℝ → Prop}
+  {U base x : ℝ} (hj : Frankl.SuffixFeedback.Joint D pay U) (hf : Frankl.SuffixFeedback.Valid D pay f)
+  (h : x < base + ∑ i, f i) : x < base + U
+Frankl.SuffixFeedback.dimension.{u_1} {ι : Type u_1} [Fintype ι] {A : Finset ι} {b t : ι → ℝ} {H cap : ℝ}
+  (hH : H ≤ ∑ i, b i) (hcap : ∀ (i : ι), b i ≤ cap) (ht : ∀ i ∈ A, b i ≤ t i) :
+  H ≤ (↑(Fintype.card ι) - ↑A.card) * cap + ∑ i ∈ A, t i
+Frankl.SuffixFeedback.lower_dimension {H cap low n r k : ℝ} (hc : 0 ≤ cap) (h : H ≤ (n - r) * cap + low)
+  (ht : (k - r) * cap + low < H) : k < n
+Frankl.SuffixFeedback.extra_fee {m M n a b k c f : ℝ} (hm : 0 < m) (hM : m ≤ M) (hc : 0 ≤ c) (ha : a ≤ k) (hk : k ≤ n)
+  (hb : n ≤ b) : (b - a) * min 0 (c - M * f) + (k - a) * max 0 (c - M * f) ≤ (n - a) * (M / m * c - M * f)
+Frankl.SuffixFeedback.signed_cell {l u w ρ : ℝ} (hw : l ≤ w) (hu : w ≤ u) : (ρ * if ρ < 0 then u else l) ≤ ρ * w
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
@@ -3504,6 +3626,7 @@ replaying Frankl.Finite
 replaying Frankl.CommonBlocks
 replaying Frankl.SignalTree
 replaying Frankl.TrianglePrice
+replaying Frankl.SuffixFeedback
 replaying Frankl.GoldenLogs
 replaying Frankl.SectionCaps
 replaying Frankl.Clipped
@@ -3564,6 +3687,7 @@ replaying Frankl.CommonMixture
 replaying Frankl.BlockKernel
 replaying Frankl.TriangleBits
 replaying Frankl.CommonThreshold
+replaying Frankl.EmptyTilt
 replaying Frankl.SignalSharp
 replaying Frankl.Discount
 replaying Frankl.PairSign

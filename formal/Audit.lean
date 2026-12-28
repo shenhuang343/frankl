@@ -1665,3 +1665,76 @@ import Frankl
 #check Frankl.ZeroPrefix.tangent
 #check Frankl.ZeroPrefix.adjusted
 #check Frankl.ZeroPrefix.alternative
+
+#print axioms Frankl.EmptyTilt.base_zero
+#print axioms Frankl.EmptyTilt.base_pos
+#print axioms Frankl.EmptyTilt.linear_upper
+#print axioms Frankl.EmptyTilt.num_pos
+#print axioms Frankl.EmptyTilt.mass_pos
+#print axioms Frankl.EmptyTilt.total
+#print axioms Frankl.EmptyTilt.distinguished
+#print axioms Frankl.EmptyTilt.untouched
+#print axioms Frankl.EmptyTilt.expand
+#print axioms Frankl.EmptyTilt.change
+#print axioms Frankl.EmptyTilt.upper
+#print axioms Frankl.EmptyTilt.numerator_eq
+#print axioms Frankl.EmptyTilt.moment
+#print axioms Frankl.EmptyTilt.column
+#print axioms Frankl.EmptyTilt.log_num
+#print axioms Frankl.EmptyTilt.entropy_term
+#print axioms Frankl.EmptyTilt.entropy
+#print axioms Frankl.EmptyTilt.empty_input
+#print axioms Frankl.EmptyTilt.empty_square
+#print axioms Frankl.EmptyTilt.empty_term
+#print axioms Frankl.EmptyTilt.adjusted_price
+#print axioms Frankl.EmptyTilt.shift
+#print axioms Frankl.EmptyTilt.correction
+#print axioms Frankl.EmptyTilt.signed_scale
+#print axioms Frankl.EmptyTilt.self_denominator
+#print axioms Frankl.SuffixFeedback.better
+#print axioms Frankl.SuffixFeedback.trial
+#print axioms Frankl.SuffixFeedback.sum_le
+#print axioms Frankl.SuffixFeedback.direct
+#print axioms Frankl.SuffixFeedback.omit_one
+#print axioms Frankl.SuffixFeedback.ceiling
+#print axioms Frankl.SuffixFeedback.exclude
+#print axioms Frankl.SuffixFeedback.dimension
+#print axioms Frankl.SuffixFeedback.lower_dimension
+#print axioms Frankl.SuffixFeedback.extra_fee
+#print axioms Frankl.SuffixFeedback.signed_cell
+#check Frankl.EmptyTilt.base_zero
+#check Frankl.EmptyTilt.base_pos
+#check Frankl.EmptyTilt.linear_upper
+#check Frankl.EmptyTilt.num_pos
+#check Frankl.EmptyTilt.mass_pos
+#check Frankl.EmptyTilt.total
+#check Frankl.EmptyTilt.distinguished
+#check Frankl.EmptyTilt.untouched
+#check Frankl.EmptyTilt.expand
+#check Frankl.EmptyTilt.change
+#check Frankl.EmptyTilt.upper
+#check Frankl.EmptyTilt.numerator_eq
+#check Frankl.EmptyTilt.moment
+#check Frankl.EmptyTilt.column
+#check Frankl.EmptyTilt.log_num
+#check Frankl.EmptyTilt.entropy_term
+#check Frankl.EmptyTilt.entropy
+#check Frankl.EmptyTilt.empty_input
+#check Frankl.EmptyTilt.empty_square
+#check Frankl.EmptyTilt.empty_term
+#check Frankl.EmptyTilt.adjusted_price
+#check Frankl.EmptyTilt.shift
+#check Frankl.EmptyTilt.correction
+#check Frankl.EmptyTilt.signed_scale
+#check Frankl.EmptyTilt.self_denominator
+#check Frankl.SuffixFeedback.better
+#check Frankl.SuffixFeedback.trial
+#check Frankl.SuffixFeedback.sum_le
+#check Frankl.SuffixFeedback.direct
+#check Frankl.SuffixFeedback.omit_one
+#check Frankl.SuffixFeedback.ceiling
+#check Frankl.SuffixFeedback.exclude
+#check Frankl.SuffixFeedback.dimension
+#check Frankl.SuffixFeedback.lower_dimension
+#check Frankl.SuffixFeedback.extra_fee
+#check Frankl.SuffixFeedback.signed_cell
