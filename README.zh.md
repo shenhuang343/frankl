@@ -17,7 +17,8 @@
 | 至多 14 个互异非零关联列的另一证明 | [十四点](rows/fourteen-zh.md) | [Alternative proof through 14 points](rows/fourteen.md) | [枚举](rows/fourteen.md#reproduction) |
 | 反例至少有 653 个成员，不调用十五点排除定理 | [653 行](rows/fifteen-zh.md) | [653-member lower bound without the 15-point theorem](rows/fifteen.md) | [复算](rows/verification.md#the-fifteen-column-interval) |
 | 依赖十五点排除等外部前提，反例至少有 701 个成员 | [701 行](rows/lift-zh.md) | [Conditional 701-member lower bound](rows/lift.md) | [前提](rows/upstream.md) |
-| 909 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [909 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
+| 不限行数，任意七列中有五列自由，任意十一列中有六列自由 | [自由集](free/seven-zh.md) | [Seven and eleven columns](free/seven.md) | [整数证书](free/seven.txt) · [Lean](formal/Frankl/Eleven.lean) |
+| 951 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [951 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
 
 <details>
 <summary>更多中文证明与核验入口</summary>
@@ -26,7 +27,7 @@
 
 </details>
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 909 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 951 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -282,9 +283,19 @@ $$
 
 关键步骤是把逐位收紧后的熵上界再次代入总熵不等式。共检验 1,815 个盒、674 项全零事件和 14,003 项末位情形。76 项末位情形至少一次用到更新后的总熵比较。[Lean 推导](formal/Frankl/FeedbackEntropy.lean)在联合估计等假设下核对更新和迭代逻辑，完整论证仍待独立核验。
 
+## 21. 不限制行数的七列与十一列定理
+
+[中文证明](free/seven-zh.md) · [English proof](free/seven.md) · [证书复算](free/seven.txt) · [Lean 蕴含证明](formal/Frankl/Eleven.lean)
+
+在严格反例中，**任意七列中有五列自由，任意十一列中有六列自由**。自由列集不包含任何完整的非空行。第 12 节的十一列结论假设全族至多 900 行，这里取消了行数条件。
+
+七列结论把每个缺失大集合的正分分摊给必然缺失的小集合，两个程序分别枚举 18,922 个局部模式并核对 3,152,401 个整数分摊项。十一列结论通过八元集上的计数推出。给定七列结论后，Lean 从有限并封闭族定义证明了十一列结论。七列证书的枚举和数值仍在 Lean 外核验。
+
 <a name="reproduction"></a>
 
 ## 核验方法 · Reproduction
+
+第 21 节的[复算命令](free/verification.md#seven-and-eleven-points)使用 Python 标准库、C++17 和 XZ Utils。
 
 第 14 节的[有理数检查器](rows/check_golden.py)可在仓库根目录用 `python3 rows/check_golden.py` 运行。它核验切线系数的数值区间，解析推导另见 [Lean 证明](formal/Frankl/GoldenPair.lean)。
 

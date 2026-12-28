@@ -13,6 +13,7 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 | [How dense is dense enough?](https://shenhuang343.github.io/frankl/density.html) | At augmented cube density **at least 0.0399834375** (just below 4%), some element has a strict majority, except in a partition algebra. | [Proof](envelope/README.md) · [Certificate tables](envelope/tables/) |
 | [What happens on 14 points?](rows/fourteen.md) | An alternative proof covers up to **14 distinct nonzero incidence columns**, even if several elements have the same column. | [Six-column patterns](rows/six.json) · [Two enumerations](rows/fourteen.md#reproduction) |
 | [How small could a counterexample be?](https://shenhuang343.github.io/frankl/counterexample.html) | **At least 653 sets** without invoking the 15-point exclusion. The **conditional 701-set bound** needs that exclusion and further local inputs. | [653 proof](rows/fifteen.md) · [701 proof](rows/lift.md) · [Assumptions](rows/upstream.md) |
+| [Which columns can be kept free?](free/seven.md) | In any counterexample, **every seven columns contain a free five and every eleven contain a free six**, with no bound on the family size. A free set contains no nonempty member. | [Integer certificates](free/verification.md#seven-and-eleven-points) · [Proof from seven to eleven](formal/Frankl/Eleven.lean) |
 | [How much slack is there in the Chase–Lovett binary entropy inequality?](https://shenhuang343.github.io/frankl/entropy.html) | The optimal coefficient for a specified remainder lies in an interval of width **10⁻¹⁸**. The inequality and the enclosure have Lean proofs. | [Derivation](rows/golden.md) · [Lean 4](formal/Frankl/GoldenPair.lean) · [Rational checker](rows/check_golden.py) |
 
 The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden/README.md), [column bounds](columns/README.md), [free subsets](free/README.md), [couplings](coupling/README.md) and [common thresholds](common/README.md).
@@ -27,13 +28,14 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 
 ## Lean 4 and Mathlib
 
-The [audit](formal/Audit.lean) lists 909 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
+The [audit](formal/Audit.lean) lists 951 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
 
 | Lean declaration | Scope |
 | --- | --- |
 | [`Frankl.Golden.pair_bound`](formal/Frankl/GoldenPair.lean#L50-L54) and [`best_interval`](formal/Frankl/GoldenPair.lean#L121-L126) | Two-variable remainder and the supremum of its admissible coefficients, using natural logarithms. |
 | [`Frankl.SignalFamily.frequency`](formal/Frankl/SignalFamily.lean#L173-L178) | Some element has frequency above 0.38288525996679779 in a finite union-closed family of at least two sets. |
 | [`Frankl.SignalFamily.label_frequency`](formal/Frankl/SignalFamily.lean#L180-L184) | For a [label](signals/README.md) with entropy o(log N) on N uniformly sampled sets, if each element is absent or at least half frequent in each cell, the frequency bound is 0.42024650111937058 − o(1). |
+| [`Frankl.Eleven.six_free`](formal/Frankl/Eleven.lean) | The seven-column assertion implies the eleven-column assertion. Two separate programs check the seven-column data. |
 | [`Frankl.CommonCount.count`](formal/Frankl/CommonCount.lean#L74) | A [column count](common/columns.md) under explicit covering and frequency hypotheses. |
 
 **Verification limits.** Lean covers selected steps of the density, 14-point and counterexample arguments. The full proofs also use written deductions and computational certificates. See the [formalization guide](formal/README.md), [density audit](audit/density-zh.md) and [entropy input audit](audit/entropy/README.md).

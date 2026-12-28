@@ -1806,3 +1806,88 @@ import Frankl
 #check Frankl.FeedbackEntropy.branch
 #check Frankl.FeedbackEntropy.range653
 #check Frankl.FeedbackEntropy.degree326
+
+#print axioms Frankl.MissingRow.largest
+#print axioms Frankl.MissingRow.missing_point
+#print axioms Frankl.MissingRow.payment
+#print axioms Frankl.MissingRow.budget
+#print axioms Frankl.MissingRow.empty_intersection
+#print axioms Frankl.MissingRow.other_point
+#print axioms Frankl.MissingRow.common_point
+#print axioms Frankl.EightFaces.mem_absent
+#print axioms Frankl.EightFaces.mem_pairs
+#print axioms Frankl.EightFaces.mem_forced
+#print axioms Frankl.EightFaces.witnesses
+#print axioms Frankl.EightFaces.forced_sub
+#print axioms Frankl.EightFaces.count_forced
+#print axioms Frankl.EightFaces.pair_count
+#print axioms Frankl.EightFaces.across_of_free
+#print axioms Frankl.EightFaces.present_pair
+#print axioms Frankl.EightFaces.all_absent
+#print axioms Frankl.EightFaces.no_singletons
+#print axioms Frankl.EightFaces.balance
+#print axioms Frankl.EightFaces.present_test
+#print axioms Frankl.RankLoss.inside
+#print axioms Frankl.RankLoss.double_count
+#print axioms Frankl.RankLoss.single_loss
+#print axioms Frankl.RankLoss.full_loss
+#print axioms Frankl.RankLoss.sum_loss
+#print axioms Frankl.RankLoss.lower_ranks
+#print axioms Frankl.RankLoss.top_ranks
+#print axioms Frankl.RankLoss.erase_sum
+#print axioms Frankl.RankLoss.coatom
+#print axioms Frankl.RankLoss.singletons
+#print axioms Frankl.RankLoss.ordered
+#print axioms Frankl.Eleven.cross
+#print axioms Frankl.Eleven.required
+#print axioms Frankl.Eleven.local_test
+#print axioms Frankl.Eleven.sum_count
+#print axioms Frankl.Eleven.rank_test
+#print axioms Frankl.Eleven.rank_sum
+#print axioms Frankl.Eleven.cube
+#print axioms Frankl.Eleven.unit_score
+#print axioms Frankl.Eleven.group_score
+#print axioms Frankl.Eleven.frequent_if_no_free_six
+#print axioms Frankl.Eleven.six_free
+#check Frankl.MissingRow.largest
+#check Frankl.MissingRow.missing_point
+#check Frankl.MissingRow.payment
+#check Frankl.MissingRow.budget
+#check Frankl.MissingRow.empty_intersection
+#check Frankl.MissingRow.other_point
+#check Frankl.MissingRow.common_point
+#check Frankl.EightFaces.mem_absent
+#check Frankl.EightFaces.mem_pairs
+#check Frankl.EightFaces.mem_forced
+#check Frankl.EightFaces.witnesses
+#check Frankl.EightFaces.forced_sub
+#check Frankl.EightFaces.count_forced
+#check Frankl.EightFaces.pair_count
+#check Frankl.EightFaces.across_of_free
+#check Frankl.EightFaces.present_pair
+#check Frankl.EightFaces.all_absent
+#check Frankl.EightFaces.no_singletons
+#check Frankl.EightFaces.balance
+#check Frankl.EightFaces.present_test
+#check Frankl.RankLoss.inside
+#check Frankl.RankLoss.double_count
+#check Frankl.RankLoss.single_loss
+#check Frankl.RankLoss.full_loss
+#check Frankl.RankLoss.sum_loss
+#check Frankl.RankLoss.lower_ranks
+#check Frankl.RankLoss.top_ranks
+#check Frankl.RankLoss.erase_sum
+#check Frankl.RankLoss.coatom
+#check Frankl.RankLoss.singletons
+#check Frankl.RankLoss.ordered
+#check Frankl.Eleven.cross
+#check Frankl.Eleven.required
+#check Frankl.Eleven.local_test
+#check Frankl.Eleven.sum_count
+#check Frankl.Eleven.rank_test
+#check Frankl.Eleven.rank_sum
+#check Frankl.Eleven.cube
+#check Frankl.Eleven.unit_score
+#check Frankl.Eleven.group_score
+#check Frankl.Eleven.frequent_if_no_free_six
+#check Frankl.Eleven.six_free

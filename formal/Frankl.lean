@@ -43,3 +43,4 @@ public import Frankl.EmptyTilt
 public import Frankl.SuffixFeedback
 public import Frankl.SixTail
 public import Frankl.FeedbackEntropy
+public import Frankl.Eleven

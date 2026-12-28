@@ -3729,6 +3729,186 @@ Frankl.FeedbackEntropy.range653 {m n : ℕ} (odd : m % 2 = 1) (hn : 15 ≤ n) (h
   (c : n = 15 → 601 ≤ m → m ≤ 651 → False) (d : 16 ≤ n → 33 ≤ m → m ≤ 617 → False)
   (e : 16 ≤ n → 619 ≤ m → m ≤ 639 → False) (f : 16 ≤ n → 641 ≤ m → m ≤ 651 → False) : 653 ≤ m
 Frankl.FeedbackEntropy.degree326 {d : ℕ} (h : 653 ≤ 2 * d + 1) : 326 ≤ d
+'Frankl.MissingRow.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MissingRow.missing_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MissingRow.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MissingRow.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MissingRow.empty_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MissingRow.other_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MissingRow.common_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EightFaces.mem_absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EightFaces.mem_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EightFaces.mem_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EightFaces.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EightFaces.forced_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EightFaces.count_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EightFaces.pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EightFaces.across_of_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EightFaces.present_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EightFaces.all_absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EightFaces.no_singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EightFaces.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EightFaces.present_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankLoss.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankLoss.double_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankLoss.single_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankLoss.full_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankLoss.sum_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankLoss.lower_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankLoss.top_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankLoss.erase_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankLoss.coatom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankLoss.singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankLoss.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Eleven.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Eleven.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Eleven.local_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Eleven.sum_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Eleven.rank_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Eleven.rank_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Eleven.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Eleven.unit_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Eleven.group_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Eleven.frequent_if_no_free_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Eleven.six_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.MissingRow.largest.{u_1} {α : Type u_1} [DecidableEq α] {P H : Finset (Finset α)} {Y : Finset α}
+  (h : Frankl.LocalWeights.Stable P H) (hy : Y ∉ H) (ha : ∃ X ∈ H, X ⊆ Y) :
+  ∃ j, Frankl.MissingRow.uncovered P Y j ∧ Frankl.MissingRow.uncovered H Y j
+Frankl.MissingRow.missing_point.{u_1} {α : Type u_1} [DecidableEq α] {H : Finset (Finset α)} {Y : Finset α}
+  (h : Frankl.LocalWeights.Joined H) (hy : Y ∉ H) (ne : Y.Nonempty) : ∃ j, Frankl.MissingRow.uncovered H Y j
+Frankl.MissingRow.payment.{u_1} {α : Type u_1} [DecidableEq α] {P H L : Finset (Finset α)} {Y : Finset α}
+  (h : Frankl.LocalWeights.Stable P H) (hy : Y ∉ H) (g : Finset α → ℤ) (cost : ℤ) (pos : ∀ X ∈ L, 0 ≤ g X)
+  (all : cost ≤ ∑ X ∈ L with X ⊆ Y, g X)
+  (each : ∀ (j : α), Frankl.MissingRow.uncovered P Y j → cost ≤ ∑ X ∈ L with X ⊆ Y ∧ j ∈ X, g X) :
+  cost ≤ ∑ X ∈ L \ H, g X
+Frankl.MissingRow.budget.{u_1} {α : Type u_1} [DecidableEq α] {H L U : Finset (Finset α)} (c : Finset α → ℤ)
+  (g : Finset α → Finset α → ℤ) (pos : ∀ Y ∈ U, ∀ X ∈ L, 0 ≤ g Y X) (funded : ∀ X ∈ L, ∑ Y ∈ U, g Y X ≤ -c X)
+  (due : ∀ Y ∈ U, Y ∉ H → c Y ≤ ∑ X ∈ L \ H, g Y X) : ∑ Y ∈ U \ H, c Y + ∑ X ∈ L \ H, c X ≤ 0
+Frankl.MissingRow.empty_intersection.{u_1} {α : Type u_1} [DecidableEq α] {P H L U : Finset (Finset α)}
+  (h : Frankl.LocalWeights.Stable P H) (c : Finset α → ℤ) (g : Finset α → Finset α → ℤ)
+  (pos : ∀ Y ∈ U, ∀ X ∈ L, 0 ≤ g Y X) (funded : ∀ X ∈ L, ∑ Y ∈ U, g Y X ≤ -c X)
+  (all : ∀ Y ∈ U, c Y ≤ ∑ X ∈ L with X ⊆ Y, g Y X)
+  (each : ∀ Y ∈ U, ∀ (j : α), Frankl.MissingRow.uncovered P Y j → c Y ≤ ∑ X ∈ L with X ⊆ Y ∧ j ∈ X, g Y X)
+  (split : ∑ X ∈ H, c X + ∑ Y ∈ U \ H, c Y + ∑ X ∈ L \ H, c X = 0) : 0 ≤ ∑ X ∈ H, c X
+Frankl.MissingRow.other_point.{u_1} {α : Type u_1} [DecidableEq α] {H : Finset (Finset α)} {Y : Finset α}
+  (h : Frankl.LocalWeights.Joined H) (hy : Y ∉ H) (i : α) (ne : (Y.erase i).Nonempty) (common : ∀ X ∈ H, i ∈ X) :
+  ∃ j, j ≠ i ∧ Frankl.MissingRow.uncovered H Y j
+Frankl.MissingRow.common_point.{u_1} {α : Type u_1} [DecidableEq α] {H L U : Finset (Finset α)}
+  (h : Frankl.LocalWeights.Joined H) (i : α) (common : ∀ X ∈ H, i ∈ X) (c b : Finset α → ℤ)
+  (g : Finset α → Finset α → ℤ) (base : ℤ) (ne : ∀ Y ∈ U, (Y.erase i).Nonempty) (pos : ∀ Y ∈ U, ∀ X ∈ L, 0 ≤ g Y X)
+  (funded : ∀ X ∈ L, ∑ Y ∈ U, g Y X ≤ -c X) (yes : ∀ Y ∈ U, b Y ≤ c Y)
+  (no : ∀ Y ∈ U, ∀ j ∈ Y, j ≠ i → b Y ≤ ∑ X ∈ L with X ⊆ Y ∧ j ∈ X, g Y X) (enough : 0 ≤ base + ∑ Y ∈ U, b Y)
+  (split : base + ∑ Y ∈ U ∩ H, c Y - ∑ X ∈ L \ H, c X ≤ ∑ X ∈ H, c X) : 0 ≤ ∑ X ∈ H, c X
+Frankl.EightFaces.mem_absent.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {H : Finset (Finset α)} {i : α} :
+  i ∈ Frankl.EightFaces.absent H V ↔ i ∈ V ∧ V.erase i ∉ H
+Frankl.EightFaces.mem_pairs.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {H : Finset (Finset α)} {i j : α} :
+  (i, j) ∈ Frankl.EightFaces.pairs H V ↔ (i ∈ V ∧ j ∈ V) ∧ i ≠ j ∧ (V.erase i).erase j ∉ H
+Frankl.EightFaces.mem_forced.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {H : Finset (Finset α)} {i j : α}
+  {w : α → α} : (i, j) ∈ Frankl.EightFaces.forced H V w ↔ (i ∈ Frankl.EightFaces.absent H V ∧ j ∈ V) ∧ i ≠ j ∧ w i ≠ j
+Frankl.EightFaces.witnesses.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {H : Finset (Finset α)}
+  (h : Frankl.LocalWeights.Joined H) (v : V.card = 8) : ∃ w, Frankl.EightFaces.Witness H V w
+Frankl.EightFaces.forced_sub.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {H : Finset (Finset α)} {w : α → α}
+  (hw : Frankl.EightFaces.Witness H V w) : Frankl.EightFaces.forced H V w ⊆ Frankl.EightFaces.pairs H V
+Frankl.EightFaces.count_forced.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {H : Finset (Finset α)} {w : α → α}
+  (hw : Frankl.EightFaces.Witness H V w) (v : V.card = 8) :
+  (Frankl.EightFaces.forced H V w).card = (Frankl.EightFaces.absent H V).card * 6
+Frankl.EightFaces.pair_count.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {H : Finset (Finset α)}
+  (h : Frankl.LocalWeights.Joined H) (v : V.card = 8) :
+  (Frankl.EightFaces.absent H V).card * 6 ≤ (Frankl.EightFaces.pairs H V).card
+Frankl.EightFaces.across_of_free.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {P : Finset (Finset α)}
+  (v : V.card = 8) (free : ∀ j ∈ V, ∃ T ⊆ V.erase j, T.card = 5 ∧ ∀ A ∈ P, A ⊆ T → A = ∅)
+  (hit : ∀ B ⊆ V, B.card = 6 → ∃ A ∈ P, A ⊆ B ∧ A ≠ ∅) : Frankl.EightFaces.Across P V
+Frankl.EightFaces.present_pair.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {H : Finset (Finset α)} {w : α → α}
+  (eq : Frankl.EightFaces.forced H V w = Frankl.EightFaces.pairs H V) {i j : α} (hi : i ∈ V) (hj : j ∈ V) (ne : i ≠ j)
+  (out : i ∉ Frankl.EightFaces.absent H V ∨ w i = j) : (V.erase i).erase j ∈ H
+Frankl.EightFaces.all_absent.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {P H : Finset (Finset α)} {w : α → α}
+  (h : Frankl.LocalWeights.Stable P H) (ac : Frankl.EightFaces.Across P V) (hw : Frankl.EightFaces.Witness H V w)
+  (eq : Frankl.EightFaces.forced H V w = Frankl.EightFaces.pairs H V) (ne : (Frankl.EightFaces.absent H V).Nonempty) :
+  Frankl.EightFaces.absent H V = V
+Frankl.EightFaces.no_singletons.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {P H : Finset (Finset α)}
+  (h : Frankl.LocalWeights.Stable P H) (ac : Frankl.EightFaces.Across P V) (v : V.card = 8)
+  (ne : (Frankl.EightFaces.absent H V).Nonempty)
+  (tight : (Frankl.EightFaces.pairs H V).card = (Frankl.EightFaces.absent H V).card * 6) (i : α) : i ∈ V → {i} ∉ H
+Frankl.EightFaces.balance (p r d₁ d₂ d₃ d₄ d₅ : ℕ) (hp : p ≤ 8) (hr : 6 * p ≤ r) (a : r ≤ 42 * d₁) (b : 2 * r ≤ 12 * d₂)
+  (c : 3 * r ≤ 6 * d₃) (d : 20 * r ≤ 24 * d₄) (e : 5 * r ≤ 6 * d₅) (strict : 0 < p → r = 6 * p → d₁ = 8) :
+  2772 * r + 41580 * p ≤ 4158 * d₁ + 4620 * d₂ + 4950 * d₃ + 4752 * d₄ + 2772 * d₅
+Frankl.EightFaces.present_test.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {P H : Finset (Finset α)}
+  (h : Frankl.LocalWeights.Stable P H) (ac : Frankl.EightFaces.Across P V) (v : V.card = 8) (p r d₁ d₂ d₃ d₄ d₅ : ℕ)
+  (hp : p = (Frankl.EightFaces.absent H V).card) (hr : r = (Frankl.EightFaces.pairs H V).card)
+  (single : d₁ = {i ∈ V | {i} ∉ H}.card) (a : r ≤ 42 * d₁) (b : 2 * r ≤ 12 * d₂) (c : 3 * r ≤ 6 * d₃)
+  (d : 20 * r ≤ 24 * d₄) (e : 5 * r ≤ 6 * d₅) :
+  2772 * r + 41580 * p ≤ 4158 * d₁ + 4620 * d₂ + 4950 * d₃ + 4752 * d₄ + 2772 * d₅
+Frankl.RankLoss.inside.{u_1} {α : Type u_1} [DecidableEq α] {S : Finset α} {H : Finset (Finset α)} {Y : Finset α}
+  (hy : Y ⊆ S) (r : ℕ) : Finset.powersetCard r Y \ H = {x ∈ Finset.powersetCard r S \ H | x ⊆ Y}
+Frankl.RankLoss.double_count.{u_1} {α : Type u_1} [DecidableEq α] (H : Finset (Finset α)) (S : Finset α) (r k : ℕ)
+  (le : r ≤ k) :
+  ∑ Y ∈ Finset.powersetCard k S, Frankl.RankLoss.d H Y r = Frankl.RankLoss.d H S r * (S.card - r).choose (k - r)
+Frankl.RankLoss.single_loss.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {H : Finset (Finset α)}
+  (h : Frankl.LocalWeights.Joined H) (out : V ∉ H) (v : 0 < V.card) (r : ℕ) (pos : 1 ≤ r) :
+  (V.card - 1).choose (r - 1) ≤ Frankl.RankLoss.d H V r
+Frankl.RankLoss.full_loss.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {P H : Finset (Finset α)}
+  (h : Frankl.LocalWeights.Stable P H) (out : V ∉ H) (required : V ∈ P) (r : ℕ) :
+  Frankl.RankLoss.d H V r = V.card.choose r
+Frankl.RankLoss.sum_loss.{u_1} {α : Type u_1} [DecidableEq α] (H : Finset (Finset α)) (S : Finset α) (r k u : ℕ)
+  (le : r ≤ k) (bound : ∀ V ∈ Finset.powersetCard k S, V ∉ H → u ≤ Frankl.RankLoss.d H V r) :
+  Frankl.RankLoss.d H S k * u ≤ Frankl.RankLoss.d H S r * (S.card - r).choose (k - r)
+Frankl.RankLoss.lower_ranks.{u_1} {α : Type u_1} [DecidableEq α] {H : Finset (Finset α)}
+  (h : Frankl.LocalWeights.Joined H) (S : Finset α) (r k : ℕ) (pos : 1 ≤ r) (le : r ≤ k) :
+  Frankl.RankLoss.d H S k * (k - 1).choose (r - 1) ≤ Frankl.RankLoss.d H S r * (S.card - r).choose (k - r)
+Frankl.RankLoss.top_ranks.{u_1} {α : Type u_1} [DecidableEq α] {P H : Finset (Finset α)}
+  (h : Frankl.LocalWeights.Stable P H) (S : Finset α) (r k : ℕ) (le : r ≤ k) (required : Finset.powersetCard k S ⊆ P) :
+  Frankl.RankLoss.d H S k * k.choose r ≤ Frankl.RankLoss.d H S r * (S.card - r).choose (k - r)
+Frankl.RankLoss.erase_sum.{u_1} {α : Type u_1} [DecidableEq α] (S : Finset α) (k : ℕ) (hs : S.card = k + 1)
+  (f : Finset α → ℕ) : ∑ i ∈ S, f (S.erase i) = ∑ V ∈ Finset.powersetCard k S, f V
+Frankl.RankLoss.coatom.{u_1} {α : Type u_1} [DecidableEq α] (H : Finset (Finset α)) (S : Finset α) (k : ℕ)
+  (hs : S.card = k + 1) : (Frankl.EightFaces.absent H S).card = Frankl.RankLoss.d H S k
+Frankl.RankLoss.singletons.{u_1} {α : Type u_1} [DecidableEq α] (H : Finset (Finset α)) (V : Finset α) :
+  Frankl.RankLoss.d H V 1 = {i ∈ V | {i} ∉ H}.card
+Frankl.RankLoss.ordered.{u_1} {α : Type u_1} [DecidableEq α] (H : Finset (Finset α)) (V : Finset α) (v : V.card = 8) :
+  (Frankl.EightFaces.pairs H V).card = 2 * Frankl.RankLoss.d H V 6
+Frankl.Eleven.cross.{u_1} {α : Type u_1} [DecidableEq α] {V S : Finset α} {P : Finset (Finset α)}
+  (seven : Frankl.Eleven.Seven P S) (hits : Frankl.Eleven.Hits P S) (sub : V ⊆ S) (v : V.card = 8) :
+  Frankl.EightFaces.Across P V
+Frankl.Eleven.required.{u_1} {α : Type u_1} [DecidableEq α] {S : Finset α} {P : Finset (Finset α)}
+  (hp : Frankl.LocalWeights.Joined P) (seven : Frankl.Eleven.Seven P S) (hits : Frankl.Eleven.Hits P S) (k : ℕ)
+  (ge : 8 ≤ k) : Finset.powersetCard k S ⊆ P
+Frankl.Eleven.local_test.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {P H : Finset (Finset α)}
+  (h : Frankl.LocalWeights.Stable P H) (ac : Frankl.EightFaces.Across P V) (v : V.card = 8) (hv : V ∈ P) :
+  5544 * Frankl.RankLoss.d H V 6 + 41580 * Frankl.RankLoss.d H V 7 + 443520 * Frankl.RankLoss.d H V 8 ≤
+    3696 * Frankl.RankLoss.d H V 0 + 4158 * Frankl.RankLoss.d H V 1 + 4620 * Frankl.RankLoss.d H V 2 +
+          4950 * Frankl.RankLoss.d H V 3 +
+        4752 * Frankl.RankLoss.d H V 4 +
+      2772 * Frankl.RankLoss.d H V 5
+Frankl.Eleven.sum_count.{u_1} {α : Type u_1} [DecidableEq α] {S : Finset α} (H : Finset (Finset α)) (size : S.card = 11)
+  (i : ℕ) (le : i ≤ 8) :
+  ∑ V ∈ Finset.powersetCard 8 S, Frankl.RankLoss.d H V i = Frankl.RankLoss.d H S i * (11 - i).choose (8 - i)
+Frankl.Eleven.rank_test.{u_1} {α : Type u_1} [DecidableEq α] {S : Finset α} {P H : Finset (Finset α)}
+  (hp : Frankl.LocalWeights.Joined P) (seven : Frankl.Eleven.Seven P S) (hits : Frankl.Eleven.Hits P S)
+  (size : S.card = 11) (h : Frankl.LocalWeights.Stable P H) :
+  Frankl.RankLoss.d H S 6 + 3 * Frankl.RankLoss.d H S 7 + 5 * Frankl.RankLoss.d H S 8 + 7 * Frankl.RankLoss.d H S 9 +
+        9 * Frankl.RankLoss.d H S 10 +
+      11 * Frankl.RankLoss.d H S 11 ≤
+    11 * Frankl.RankLoss.d H S 0 + 9 * Frankl.RankLoss.d H S 1 + 7 * Frankl.RankLoss.d H S 2 +
+          5 * Frankl.RankLoss.d H S 3 +
+        3 * Frankl.RankLoss.d H S 4 +
+      Frankl.RankLoss.d H S 5
+Frankl.Eleven.rank_sum.{u_1} {α : Type u_1} [DecidableEq α] {S : Finset α} (H : Finset (Finset α))
+  (size : S.card = 11) :
+  ∑ X ∈ S.powerset \ H, Frankl.Eleven.score X = ∑ r ∈ Finset.range 12, ↑(Frankl.RankLoss.d H S r) * (2 * ↑r - 11)
+Frankl.Eleven.cube.{u_1} {α : Type u_1} [DecidableEq α] {S : Finset α} (size : S.card = 11) :
+  ∑ X ∈ S.powerset, Frankl.Eleven.score X = 0
+Frankl.Eleven.unit_score.{u_1} {α : Type u_1} [DecidableEq α] {S : Finset α} (size : S.card = 11) {X : Finset α}
+  (hx : X ⊆ S) : Frankl.LocalWeights.charge S (fun x => 1) X = Frankl.Eleven.score X
+Frankl.Eleven.group_score.{u_1} {α : Type u_1} [DecidableEq α] {S : Finset α} {P H : Finset (Finset α)}
+  (hp : Frankl.LocalWeights.Joined P) (seven : Frankl.Eleven.Seven P S) (hits : Frankl.Eleven.Hits P S)
+  (size : S.card = 11) (sub : H ⊆ S.powerset) (h : Frankl.LocalWeights.Stable P H) :
+  0 ≤ ∑ X ∈ H, Frankl.LocalWeights.charge S (fun x => 1) X
+Frankl.Eleven.frequent_if_no_free_six.{u_1} {α : Type u_1} [DecidableEq α] {S : Finset α} {P : Finset (Finset α)}
+  (hp : Frankl.LocalWeights.Joined P) (seven : Frankl.Eleven.Seven P S) (hits : Frankl.Eleven.Hits P S)
+  (size : S.card = 11) : ∃ i ∈ S, P.card ≤ 2 * {X ∈ P | i ∈ X}.card
+Frankl.Eleven.six_free.{u_1} {α : Type u_1} [DecidableEq α] {S : Finset α} {P : Finset (Finset α)}
+  (hp : Frankl.LocalWeights.Joined P) (seven : Frankl.Eleven.Seven P S) (size : S.card = 11)
+  (strict : ∀ i ∈ S, 2 * {X ∈ P | i ∈ X}.card < P.card) : ∃ T ⊆ S, T.card = 6 ∧ Frankl.Eleven.Free P T
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
@@ -3758,10 +3938,13 @@ replaying Frankl.Window
 replaying Frankl.SignalHistory
 replaying Frankl.BlockLift
 replaying Frankl.Finite
+replaying Frankl.Eleven
 replaying Frankl.CommonBlocks
 replaying Frankl.SignalTree
 replaying Frankl.TrianglePrice
 replaying Frankl.SuffixFeedback
+replaying Frankl.EightFaces
+replaying Frankl.RankLoss
 replaying Frankl.GoldenLogs
 replaying Frankl.SectionCaps
 replaying Frankl.Clipped
@@ -3805,6 +3988,7 @@ replaying Frankl.WeightedBit
 replaying Frankl.Profile
 replaying Frankl.Reserve
 replaying Frankl.PairCurve
+replaying Frankl.MissingRow
 replaying Frankl.Credit
 replaying Frankl.Grouping
 replaying Frankl.GoldenCurve

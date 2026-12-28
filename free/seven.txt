@@ -1,0 +1,11 @@
+Original local and deletion checks passed
+Covers by number of triples and quadruples 1 2 9 41 209 884 2755 5273 5626 3118 876 122 6
+Total covers, equal weight certificates, positive shares 18922 16 3152401
+Missing charges, zero weights and overspending rejected
+All seven-column checks passed
+Complementary covers by depth 1 2 9 41 209 884 2755 5273 5626 3118 876 122 6
+Covers 18922 positive shares 3152401
+Eight-set coefficients 3696 4158 4620 4950 4752 2772 -5544 -41580 -443520
+Rank pairs 153 exceptions using integer rounding {(4, 12): -330, (5, 15): -1452, (6, 18): -2574, (7, 21): -3696, (8, 24): -660}
+Crossing extensions 336 perfect matchings 105
+All eleven-column arithmetic checks passed

@@ -2,6 +2,8 @@
 
 **Research draft without independent human peer review.** [中文证明](proof-zh.md) · [Verification](verification.md) · [Integer replay](checked.txt) · [Second calculation](recounted.txt)
 
+The [seven- and eleven-point theorem](seven.md) gives a free five among seven columns and a free six among eleven, with no limit on the number of rows.
+
 Let $\mathcal F$ be a finite union-closed family of $m$ distinct finite sets. Assume $\bigcup\mathcal F\ne\varnothing$ and every point occurs in strictly fewer than half its members. Call a set **free** if it contains no nonempty member of $\mathcal F$. In particular we look at members **contained in** the chosen ground, without projecting rows onto it.
 
 **Theorem.** If $m\le900$, every finite set $V$ of points contains a free set of size at least $\lceil |V|/2\rceil$. In addition,

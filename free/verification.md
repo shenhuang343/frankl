@@ -32,3 +32,26 @@ For instance the internal 16-point objective is at least $38409134398170/10^{10}
 The [recount](recount.py) uses the same saved multipliers and the same mathematical reductions. It builds separate linear forms in expected pair counts. A nested event of ranks $a,b$ on $s$ points now has upper bound $\binom sb\binom ba$. The deletion step retains fraction $(s-b)/s$. A single count of rank $b$ in a full child equals the count of parent pairs of ranks $b,s-1$ divided by $s$. For the extension terms the count of pairs at ranks $a,a+i$ already includes all choices of the extra $i$ positions. Each line used for singleton extensions is retested against every integer singleton count. External checks count the ways to choose the original and additional positions producing each extension. All divisions use rational arithmetic. The [outputs](recounted.txt) agree exactly before any ceiling is taken.
 
 The [controls](tests.py) test 202 stable layers made from upper levels of Boolean lattices, with optional extra points at the top. They test four mutations of the local star certificates and twenty controls for the nested-pair bounds. The tests do not require an actual counterexample. The rank recount shares the multipliers, does not check the star trees, and does not replace the proof that the inequalities follow from the family assumptions. There is no Lean verification of this entire calculation. No solver is needed to verify the certificate.
+
+## Seven and eleven points
+
+Read the [seven-point argument and eleven-point deduction](seven.md). Both results apply regardless of the number of rows. Reproduce [the log](seven.txt) from the repository root with Bash, Python 3.10+, a C++17 compiler and XZ Utils.
+
+~~~sh
+set -eo pipefail
+work=$(mktemp -d)
+c++ -std=c++17 -O3 -Wall -Wextra -pedantic free/seven.cpp -o "$work/seven"
+(
+    python3 -IBS free/check.py | diff -u free/checked.txt -
+    echo 'Original local and deletion checks passed'
+    python3 -IBS free/seven.py
+    xz -dc free/weights/seven.txt.xz | "$work/seven"
+    python3 -IBS free/eleven.py
+) | diff -u free/seven.txt -
+~~~
+
+[seven.py](seven.py) uses the Python standard library, including `lzma`. Each line of the decompressed [table](weights/seven.txt.xz) contains a row count, that many masks, seven weights in increasing bit order, a payment count, then that many triples `Y X amount`. Integers are separated by whitespace. Bit zero represents the first column. Six-sets and the top are implicit in each pattern. The largest column weight is 29. The linear programs used to find solutions imposed the three displayed payment constraints, sign conditions, weight bounds and a normalization, then maximized a common margin for rounding. Validation uses only integer arithmetic. Any other table satisfying the checks would suffice.
+
+The Python program computes all levels from scratch under permutations respecting the degree classes. It compares sets of representatives, verifies payments and checks mutations. The [C++ replay](seven.cpp) works on complementary blocks. It applies all 5,040 permutations to test initial lists and checks every record of the same table in traversal order. It uses the closed form of the one-point baseline and enumerates all larger intersections. The two programs share the mathematical argument and the certificate data. They do not import one another or an optimization library.
+
+The [eleven-point check](eleven.py) verifies the scale, coefficients and integer rounding. Five pairs fail the elementary rounding test. They have $q=3p$ and $4\le p\le8$. The first three lack enough pairs on $p$ vertices. For $p=7$ the program checks the possible locations of the extra point. For $p=8$ the four complementary edges form one of 105 perfect matchings. The argument that these are the only possibilities is in the text. The [Lean proof](../formal/Frankl/Eleven.lean) uses the seven-point statement as a hypothesis and proves the implication directly without importing these scores or matchings.
