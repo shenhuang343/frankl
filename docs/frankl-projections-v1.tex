@@ -1,0 +1,1456 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=25mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{pine}{HTML}{006453}
+\definecolor{ink}{HTML}{122F35}
+\usepackage[colorlinks=true,allcolors=pine,pdfencoding=auto,
+ pdftitle={Rank tails, projections and a 701-set bound for Frankl's conjecture},
+ pdfauthor={Shenhao Huang},pdfsubject={Research draft, version 1. Primarily AI-generated, without independent human peer review.},
+ pdfkeywords={union-closed sets, Frankl conjecture, rank distribution, projections, entropy}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Union-closed sets \enspace / \enspace Rank tails and projections}
+\fancyhead[R]{\sffamily\small Shenhao Huang}
+\fancyfoot[L]{\small\sffamily\color{pine}Research draft v1 \enspace / \enspace 28 December 2026 \enspace / \enspace No independent human peer review}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rev}{7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79}
+\newcommand{\src}[2]{\href{https://github.com/shenhuang343/frankl/blob/\rev/#1}{#2}}
+\newcommand{\tree}{\href{https://github.com/shenhuang343/frankl/tree/\rev}{source tree}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ep}{\varnothing}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\Rstar}{R_{\ast}}
+\newcommand{\targ}{T_{\ast}}
+\newcommand{\bits}[1]{2^{#1}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\dg}{\operatorname{deg}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\noindent{\sffamily\small\bfseries\color{pine} EXTREMAL SET THEORY \quad / \quad RESEARCH PREPRINT \quad / \quad v1}
+\par\medskip
+\noindent{\color{ink}\LARGE\bfseries Rank tails, projections and a 701-set bound\\[3pt]for Frankl's conjecture}\par\medskip
+\noindent\href{https://orcid.org/0009-0009-0442-9959}{\textbf{Shenhao Huang}}
+\hfill 28 December 2026\par\medskip
+\hrule\medskip
+\noindent\textbf{Abstract.}
+We give a computer-assisted argument that a counterexample to Frankl's
+union-closed sets conjecture needs at least 701 members and at least
+three distinct incidence columns of degree at least 350.
+The main combinatorial estimate compares the average set size on
+each upper rank tail of a stable family with the corresponding average
+in the Boolean cube, under a local shadow condition. We apply it after
+deleting columns and identifying equal rows. For a globally minimum
+counterexample containing the empty set, with the number of columns
+minimized second, deletion of any one of fifteen columns would cost at
+least fifteen rows. Deletion of any two of sixteen columns would cost
+at least seventeen rows. The size argument uses only ten of the fifteen
+edges and a single entropy calculation on fifteen columns from 653 to
+699 members. It does not require a theorem excluding every size on
+fifteen points. The finite certificates and partial Lean formalizations
+are linked below. This primarily AI-generated manuscript has not
+undergone independent human peer review.
+\par\medskip
+\noindent\textbf{MSC 2020}\enspace 05D05 \qquad
+\textbf{Keywords}\enspace union-closed families, projections, entropy
+\section{Results and scope}
+Let $\F$ be a finite family of distinct finite sets, closed under
+pairwise union, with $\Omega=\bigcup\F\ne\ep$. Its members are
+\emph{rows} and the incidence vectors of its elements are \emph{columns}.
+Write $m=|\F|$, $n=|\Omega|$ and $\dg(i)=|\{A\in\F:i\in A\}|$.
+Call $\F$ a strict counterexample if $2\dg(i)<m$ for every $i$.
+
+\begin{theorem}\label{size}
+Every strict counterexample has $m\ge701$. At least three distinct
+nonzero columns have degree at least $350$.
+\end{theorem}
+
+Minimize $m$ over all strict counterexamples, then $n$, and take
+a representative containing $\ep$. We call this the normalized minimum.
+On deleting columns identify duplicate rows. The \emph{loss} is the
+decrease in the number of distinct rows. An edge in direction $i$
+consists of $A,A\cup\{i\}$ in $\F$ with $i\notin A$. Their number is
+the loss on deleting $i$.
+
+\begin{theorem}\label{structure}
+In a normalized minimum the following assertions hold.
+\begin{enumerate}
+\item If $n=15$, each direction has at least fifteen edges.
+\item If $n=16$, deleting any two distinct columns costs at least
+seventeen rows. If the first deletion costs $5,6,7$ rows, respectively,
+the second costs at least $12,11,11$ rows, respectively.
+\end{enumerate}
+\end{theorem}
+
+These conditional statements leave existence open.
+For the conjecture and its history see the survey of Bruhn and
+Schaudt~\cite{survey}.
+
+\subsection{Dependence of the arguments}
+The size theorem extends the calculation through $652$ rows
+in~\cite{previous}. It uses entropy growth under independent
+unions~\cite{gilmer,chase}, the finite estimates of Long~\cite{long},
+and the local and numerical results specified below. Long's work
+also treats the case of fifteen points. We keep that exclusion
+separate. The point of retaining the fifteen-column case here is to
+obtain a different proof in a bounded interval. We develop the
+projection argument even for sizes outside that interval.
+
+\newpage
+The proof uses the following steps in order.
+\begin{enumerate}
+\item Theorem~\ref{rank} retains the boundary edges leaving a downset
+in the generator argument of Long~\cite{boundary}. It needs no
+assumption about a counterexample or about its size.
+\item A projection on fourteen columns has signed degree deviations.
+The rank estimate and the intersection order of the edge bases
+exclude five through nine edges when $m\ge653$. This is
+Proposition~\ref{ten}. The stronger fifteen-edge statement comes later.
+\item Section~\ref{entropy} proves Theorem~\ref{size}. The
+fifteen-column calculation needs only Proposition~\ref{ten}.
+For $n\ge16$ we apply two finite estimates in their stated dimension
+ranges. Both use the five-edge lemma.
+\item Section~\ref{two} combines two intersection orders over the
+same exterior coordinates. Only the original family is assumed to be
+a normalized minimum.
+\end{enumerate}
+The linked proofs, parameter files and finite computations form part
+of the argument. Section~\ref{repro} records their scope.
+
+\subsection{Normalization and five edges}\label{five}
+Equal columns can be merged without identifying rows. An even
+minimum is impossible, since deleting an inclusion-minimal row
+preserves union closure and leaves all degrees at most $m/2-1$.
+The union stays nonempty since strict failure implies $m>2$.
+Replacing an inclusion-minimal row by $\ep$ if needed preserves closure
+and strict failure. Any loss or identification of columns would
+contradict minimality. Thus $m=2D+1$, every degree is at most $D$,
+and all columns are distinct. A singleton row would inject omissions
+of its point into occurrences by union. A pair row would inject rows
+avoiding both points into rows containing both, forcing the two degrees
+to sum to at least $m$. We also use the local fact that no point lies
+in three triples, verified by the \src{free/README.md}{local weight checks}.
+For results on triple systems see Pulaj~\cite{pulaj}.
+
+For a column $i$ put
+\[
+ Q=\{A\in\F:i\notin A\},\quad
+ P=\{A\in Q:A\cup\{i\}\in\F\},\quad
+ M_i=\bigcup Q,\quad e=|P|.
+\]
+The marks $M_i$ are distinct proper rows, since $z\notin M_i$ means
+that column $z$ is contained in column $i$ in the support order.
+None is empty. A maximal column occurs in every mark except its own
+and in $\Omega$, so $n\le D$. Let $G$ denote the projection away
+from $i$. For $z\ne i$ set
+\[
+ j_z=|\{A\in P:z\in A\}|,\qquad
+ \alpha_z=D-\dg_{\F}(z)+j_z=D-\dg_G(z),\qquad
+ d=\min_{z\ne i}\alpha_z .
+\]
+The result through fourteen points from~\cite{previous} gives
+$n\ge15$. The smaller projection $G$ has nonempty union, thus
+$2(D-d)\ge m-e$ by minimality, giving $e\ge2d+1$.
+Joining both endpoints of an edge with a row of $Q$ shows that
+$P$ is stable under union with $Q$. In particular $M_i\in P$.
+
+\begin{lemma}[Directional estimate of Long~\cite{long}]\label{dir}
+We have $d\ge2$, $e\ge5$, and $j_y\ge2$ at every minimizer $y$.
+If $j_z=0$ then $\alpha_z\ge e$, and if $j_z=1$ then $\alpha_z\ge3$.
+\end{lemma}
+\begin{proof}
+At $j_z=0$ we have $z\notin M_i$, so every occurrence requires $i$
+and the $e$ upper endpoints omit $z$. Thus $\alpha_z\ge e>d$.
+Suppose $j_y=1$ at a minimizer. The only base containing $y$ is
+$M_i$. At most $D-e+1$ occurrences of $y$ contain $i$. Since
+$\dg_{\F}(y)=D-d+1$, at least $e-d-1\ge e-2d$ rows of $Q\setminus P$
+contain $y$, where $d\ge1$ follows from $j_y=1$.
+Each of these rows joins with every base to give $M_i$. Consequently
+it contains every $z$ with $\alpha_z<e$, since $z\in M_i$ and
+some base omits $z$.
+
+Delete the first $e-2d$ such rows in increasing size from $G$.
+A subrow in $G$ of any $A\in Q\setminus P$ must itself belong to
+$Q\setminus P$, since an upper preimage would supply $A\cup\{i\}$.
+Hence expressing a deleted row as a union of retained proper subrows
+would give a smaller such row containing $y$, already deleted.
+The top is retained. All remaining degrees are at most $D-e+d$
+among $2(D-e+d)+1$ rows, a contradiction. The conclusions follow.
+\end{proof}
+
+\section{A rank inequality at a stop}\label{boundarysec}
+
+Let $S$ have $s\ge1$ elements and let $K\subseteq2^S$ be union-closed
+with $\ep\in K$. For $i\in S$ write
+\begin{equation}\label{stop}
+ U_i(K)=\{Y\subseteq S:\exists X\in K,\ i\in X\subseteq Y\},
+ \qquad 3|U_i(K)|\ge 2^{s-1}.
+\end{equation}
+We say that the order \emph{stops} if all the inequalities in
+\eqref{stop} hold. Then $S\in K$.
+Let $R\subseteq 2^S$ be nonempty and union-closed, with
+$X\cup Y\in R$ for all $X\in R$ and $Y\in K$. We say that $R$ is
+stable under $K$. Write
+\[
+ c(R)=\sum_{X\in R}(2|X|-s),\qquad
+ I_R(X)=\bigcap_{\substack{Y\in R\\Y\subseteq X}}Y,\qquad
+ R_j=\{X\in R:|X|\ge j\}.
+\]
+Thus $S$ belongs to $R$ and every $R_j$ for $0\le j\le s$.
+
+\begin{theorem}\label{rank}
+Under \eqref{stop}, every such $R$ satisfies
+\begin{align}
+ c(R)&\ge\sum_{X\in R}|I_R(X)|
+       \ge \sum_{X\in\min_{\subseteq} R}|X|, \label{exits}\\
+ \frac{c(R_j)}{|R_j|}
+ &\ge \frac{j\binom{s}{j}}{\sum_{k=j}^s\binom{s}{k}}
+       \qquad(0\le j\le s). \label{ranktail}
+\end{align}
+The right side of \eqref{ranktail} is the average of $2|X|-s$ in
+the corresponding tail of $2^S$. All ranks attain equality together
+when $R=K=2^S$.
+\end{theorem}
+
+The role of stability is that $R$ may be the set of traces at a
+fixed exterior. In particular, $R$ can omit the empty set and need
+not contain $K$. Keeping the edges leaving the shadow accounts for
+the first sum in \eqref{exits}.
+
+\subsection{Entering an increasing event}
+Use one unit per edge of the Boolean cube, oriented upwards.
+We recall the following input from~\cite{boundary,density}.
+For an increasing event $E$ of density at most $2/3$ and a
+nonnegative function $f$ supported on $E$,
+\begin{equation}\label{entrance}
+ \sum_{y\longrightarrow z}\max\{0,f(z)-f(y)\}\ \ge\
+ \sum_y f(y).
+\end{equation}
+Here and below the dimension of this cube may be zero.
+
+For clarity, the edge-isoperimetric profile $\phi(a)$, in units of
+cube cardinality, satisfies $\phi(1-a)=\phi(a)$ and
+$\phi(a)=a+\phi(2a)/2$ for dyadic $a\le1/2$. Indeed the first $k$
+binary integers minimize boundary at size $k$, by the face-splitting
+argument in~\cite[\S2]{density}. The recurrences give simultaneously
+$\phi(a)\ge2a$ for $a\le1/3$ and $\phi(a)\ge a$ for $a\le2/3$ by
+induction on the denominator. For the first, use the second at $2a$.
+For the second, only $1/2<a\le2/3$ needs care, and the first at
+$2a-1$ suffices by symmetry.
+
+For an indicator choose a largest minimizer of incoming edge count
+minus cardinality among subsets of $E$. If its two faces in a
+coordinate are $A,B$, the alternatives with faces
+$(A,A\cup B)$ and $(A\cap B,B)$ both lie in $E$.
+Their cardinalities sum to twice the original. Their incoming edge
+counts sum to at most twice the original by submodularity of the
+directed cut within faces. In the chosen direction the incoming count
+is $|B\setminus A|$ for the original family and for each alternative.
+Thus the \emph{change} in crossing cost is zero, clarifying the wording
+in~\cite[\S2.2]{density}.
+Both alternatives minimize. Maximality therefore gives $A\subseteq B$.
+The minimizer is increasing, so all boundary edges enter it.
+The profile bound proves nonnegativity of the minimum. Integrating
+superlevel indicators proves~\eqref{entrance}.
+
+\subsection{Generators and exits}
+Take complements of $R$ in $S$, obtaining an intersection-closed
+family $\mathcal C$. On its downset $H$ let $x(y)$ be the least
+member of $\mathcal C$ containing $y$. Write
+\[
+ J_Z=|\{y\in H:x(y)=Z\}|,\qquad
+ v(y)=1/J_{x(y)},\qquad O(y)=x(y)\setminus y .
+\]
+Extend by zero and the empty set, respectively, off $H$.
+Each class has unit mass since $Z$ generates itself. For
+$X\subseteq Z$ in $\mathcal C$, adjoining $Z\setminus X$ maps
+generators of $X$ injectively to generators of $Z$ by monotonicity
+of closure. Hence $v$ decreases under inclusion.
+Let $V_i$ be the total variation of $v$ on edges in direction $i$.
+Pairing the two faces gives
+\begin{equation}\label{variation}
+ \sum_i V_i=\sum_y v(y)(s-2|y|)
+           =c(R)+2\sum_y v(y)|O(y)|.
+\end{equation}
+
+For $i\ne j$ let $B_{ij}$ sum $v(z)$ over $z\in H$ containing $i$
+where $j\in O(z)$ and $j\notin x(z\setminus\{i\})$.
+The generator transfer of~\cite{boundary}, with the exits retained,
+reads
+\begin{equation}\label{transfer}
+ V_i\ \ge\ 2\sum_{j\ne i}B_{ij}+
+    \sum_{\substack{y\in H\\y\cup\{i\}\notin H}}v(y).
+\end{equation}
+To prove it, an exit contributes exactly the displayed lower mass.
+Among internal edges with different closures, group those with
+lower closure $X$ and upper closure $Z$. We have $i\notin X$,
+and every generator of $X$ goes to $Z$ when $i$ is added.
+Put $a=J_X$, $b=J_Z$, $u=|Z\setminus(X\cup\{i\})|$.
+The group has variation $1-a/b$ and owes $2ua/b$.
+Freely adjoining the $u$ extra bits to each upper generator gives
+$2^ua\le b$. If $Z\setminus\{i\}\notin\mathcal C$, adding all
+these extra bits to each lower generator without adding $i$ gives
+closure $Z$ as well. This yields $(2^u+1)a\le b$, enough since
+$2^u\ge2u$. Otherwise $Z\setminus\{i\}$ is itself a lower source
+and owes zero. Each other source owes at most one, and the sum of
+$a/b$ over all sources of $Z$ is at most one by disjointness.
+Summing proves~\eqref{transfer}.
+
+On the $j$-absent face take all queries $y$ such that each row
+of $K\cup R$ containing $j$ meets $y$. Call this event $E$. This is increasing. By
+complementation and~\eqref{stop} it has density at most $2/3$.
+On $H$ this is precisely the condition $j\in O(y)$.
+Indeed $S\setminus x(y)$ is the largest row of $R$ disjoint from $y$,
+and a witness in $K$ can be joined to this row. Apply
+\eqref{entrance} to $v\ind_E$ on this face. Only entrances to $E$
+contribute because $v$ decreases, so
+\[
+ \sum_{i\ne j} B_{ij}\ge\sum_{y:\,j\in O(y)}v(y).
+\]
+In~\eqref{variation} and~\eqref{transfer} this leaves all exits.
+For $X=S\setminus x(y)$ the rows disjoint from $y$ are exactly
+the members of $R$ contained in $X$. The exit directions at $y$
+therefore form $I_R(X)$. Summing each class of mass one gives
+\eqref{exits}, since a minimal row contributes its whole size.
+
+\subsection{Passage to the Boolean tail}
+Each $R_j$ is stable and its rank-$j$ rows are minimal. Let $n_j$
+count those rows, $N_j=|R_j|$, $H_j=c(R_j)$, and put
+$a_j=\binom{s}{j}$, $A_j=ja_j$, $B_j=\sum_{k=j}^s a_k$.
+Then $H_j\ge jn_j$ and $H_j=(2j-s)n_j+H_{j+1}$ for $j<s$.
+Since $A_{j+1}=(s-j)a_j$, we have
+$\sum_{k=j}^s(2k-s)a_k=A_j$ by telescoping.
+For $D_j=B_jH_j-A_jN_j$, substitution gives
+\[
+ (s-j)D_j=
+ \big[(s-j)a_j-(2j-s)B_{j+1}\big](H_j-jn_j)+jD_{j+1}.
+\]
+The bracket equals $\sum_{k>j}2(k-j)a_k\ge0$.
+Descending from $D_s=0$ proves \eqref{ranktail} and completes the
+proof of Theorem~\ref{rank}. \hfill$\square$
+
+\newpage
+\begin{corollary}\label{bad}
+If $s\ge4$ and $\ep\notin R$, then $c(R)\ge2$. If $R$ also has no
+singleton then $c(R)\ge4$. If $R$ contains a singleton then
+$2|R|\ge|K|$.
+\end{corollary}
+\begin{proof}
+Two minimal rows suffice for either charge bound. A unique minimal
+row belongs as a subset to every row, hence is contained in every
+$I_R(X)$. This suffices when $|R|\ge2$, and a single row must be
+$S$. Finally joining a fixed singleton to the members of $K$
+identifies at most two at a time.
+\end{proof}
+
+\section{A projection to fourteen columns}\label{ordersec}
+Suppose $n=15$. We use $m\ge653$ from~\cite{previous} throughout
+this section.
+\begin{proposition}\label{ten}
+In the normalized minimum on fifteen columns, every direction has at
+least ten edges. This deduction uses no lower bound on $m$ above 653.
+\end{proposition}
+Assume $5\le e\le9$ in the notation of Section~\ref{five}.
+The fourteen deviations after projection are
+\begin{equation}\label{bias}
+ b_z=m-e-2\dg_G(z)=1-e+2\alpha_z .
+\end{equation}
+Some may be negative. The fact that the upper estimates below work
+with both signs is important for this argument.
+
+\subsection{Ordering and section bounds}\label{sectioninput}
+For a family on fourteen columns containing both endpoints, start
+with all columns in $S$. Apply \eqref{stop} to the rows contained in
+$S$. Unless the order stops, choose a column with minimum shadow
+size $|U_i|$, remove it from $S$ and continue. At a stop append the
+remaining columns in any order. Number positions accordingly.
+With $N'$ the total number of rows and $b_z=N'-2\dg(z)$, put
+\[
+ 8T=8N'+8\sum_z b_z-8b_1-\tfrac52(b_2+b_3).
+\]
+All coefficients of deviations are nonnegative. A section consists
+of the rows having a specified first present column.
+
+We use the following \emph{section input} to both projections in
+this paper. A complete order gives $8T\le5149$. If the order stops
+with $s$ remaining, the contribution from the first $14-s$ sections
+is at most $P_s$ in the table, for $1\le s\le11$.
+\begin{center}\small
+\begin{tabular}{@{}crrrrrrrrrrr@{}}
+\toprule
+$s$ &1&2&3&4&5&6&7&8&9&10&11\\
+\midrule
+$P_s$ &5042&5042&4983&4881&4666&4316&3740&2980&2273&1698&2122\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are the two-downset estimates of~\cite{density} applied at
+unit height, with integer rounding. Their use here is local to the
+selected sections. The \src{rows/stopped.md}{complete and short
+prefix calculations} and \src{rows/orders.md}{longer stop calculation}
+give the details. In particular the first unselected minimum supplies
+a lower bound $1/3$ on relative shadow size whenever the witness
+range reaches the stop. No projection is taken from an unselected
+source. The \src{rows/prefix.txt}{reverse computation} gives 1541
+instead of 2122 at $s=11$. We use the larger valid bound.
+For $s=1$ the last selection was made with two columns remaining.
+A witness for the selected column would cover at least half its face,
+so that section is empty. This explains $P_1=P_2$. The section
+inequalities require neither signs of the individual deviations
+nor strict failure in the projection.
+
+At a stop let $K$ consist of the rows contained in $S$, with
+$N=|K|$. For each occupied trace $Z$ outside $S$ let $R_Z$ be
+the family of traces on $S$ over it. Each is union-closed and stable
+under $K$. The empty exterior gives $K$. Theorem~\ref{rank} yields
+\begin{equation}\label{budget}
+ 0\le c(K)\le\sum_Z c(R_Z)=-\sum_{z\in S} b_z.
+\end{equation}
+When $s\le11$, each $X\in K$ contributes $107-16|X|$ to $8T$,
+since the first three columns are absent. Consequently
+\begin{equation}\label{prefix}
+ 8T\le P_s+(107-8s)N-8c(K).
+\end{equation}
+
+\subsection{Encoding the rows omitting a column}\label{masks}
+Write $M=M_i$. Since $P$ is union-closed and contains $M$,
+\[
+ \D=\{M\setminus A:A\in P\}
+\]
+is intersection-closed with bottom $\ep$. The complement
+$Y=M\setminus X$ of any $X\in Q$ has $a\cap Y\in\D$ for all
+$a\in\D$ by stability. Its \emph{mask} is the set of nodes of $\D$
+contained in $Y$. In the principal ideal $\downarrow a$ the mask
+restricts to $\downarrow(a\cap Y)$. Let $\mathcal L$ consist of all
+subsets of nodes restricting to a principal ideal in every principal
+ideal. These subsets are downsets and contain the bottom.
+
+A column $z\in\bigcup\D$ belongs to a least node $a$, by intersection
+closure. Then $z\in Y$ exactly when $a$ is in the mask, since $a\cap Y$
+is a node. The number of bases containing $z$ is
+$j(a)=e-|\{d\in\D:a\subseteq d\}|$. By Lemma~\ref{dir}, a lower
+bound on its deviation is
+\begin{equation}\label{price}
+ p(a)=1-e+2\begin{cases}3&j(a)=1,\\ j(a)&j(a)\ge2.\end{cases}
+\end{equation}
+Outside $\bigcup\D$ a column is either present in all bases or outside
+$M$, giving a lower bound $e+1$ in both cases. We allow arbitrary
+bits on all such columns.
+
+Let $J$ consist of the nonzero nodes with a greatest strict predecessor.
+For each of these nodes choose a representative column in the node
+but outside that predecessor. Its least node is the specified one,
+so the representatives are distinct. A mask is determined by its
+restriction to $J$. Indeed, for two different masks choose a minimal
+node $a$ in their symmetric difference. Every strict predecessor
+belongs to both. The mask omitting $a$ restricts on $\downarrow a$
+to a principal ideal whose largest element is therefore the greatest
+strict predecessor of $a$.
+
+Write $r=|J|$, $p_*=\min_{a\ne\ep} p(a)$, and let $k$ be the number
+of arbitrary bits. A nonzero node outside $J$ has at least three
+strict predecessors, counting bottom. For any representative node
+beneath it, $j$ is no larger and the adjustment in \eqref{price} does
+not put its price above that of the given node. Thus the minimum is
+attained on $J$. Counting masks and arbitrary bits gives
+\begin{equation}\label{allmasks}
+ 327\le (m+1)/2\le |Q|\le 2^k|\mathcal L|,\qquad k+r\le14 .
+\end{equation}
+Use the list of prices consisting of $p(a)$ for $a\in J$, $k$ copies
+of $e+1$ and $14-r-k$ copies of $p_*$. Substitute these lower bounds
+and $N'=653-e$ in $8T$, assigning the three largest prices to the
+three discounted positions, largest first. The result $v$ is a lower
+bound for every order.
+
+The sum of the $s$ smallest prices must be nonpositive at a stop by
+\eqref{budget}. For a specified stop let $T_0\subseteq J$ be the
+nodes represented in $S$ and let $a$ arbitrary bits lie in $S$.
+Put $u_0=s-|T_0|-a$, requiring $0\le u_0\le14-r-k$. We may take
+\begin{align}
+ C&=-\sum_{x\in T_0}p(x)-a(e+1)-u_0p_* ,
+   \label{cap}\\
+ L&=2^a\max_{U\subseteq J\setminus T_0}
+ |\{B\in\mathcal L:B\cap(J\setminus T_0)=U\}|. \label{per}
+\end{align}
+Here $C$ bounds the total charge in \eqref{budget} from above.
+At most $L$ rows of $Q$ have a given exterior, since it fixes
+the representatives and arbitrary bits outside $S$. All remaining
+nonconstant columns are determined by the mask.
+
+\subsection{Counting exterior traces}\label{counting}
+The table below gives $v\ge5358$ and forces $s\le9$. A complete
+order is therefore impossible. The projection has no singleton,
+since a lift would have size at most two. All pairs lift to triples
+through $i$, so there are at most two. This excludes $s=1$ since
+$S\in K$. For $s=2,3$, respectively, $N\le2,4$, and
+\eqref{prefix} gives $8T\le5224,5315$.
+
+Suppose $4\le s\le9$. The rank-three estimate \eqref{ranktail}
+for $K$ implies
+\[
+ A(N-3)\le B(c(K)+u),\quad
+ A=3\binom{s}{3},\quad B=2^s-1-s-\binom{s}{2},\quad u=3s-8.
+\]
+Indeed at most three rows are discarded and their removal increases
+charge by at most $s+2(s-4)$. Put $q=107-8s$ and $\delta=v-P_s$.
+Eliminating $N$ with \eqref{prefix}, using $qB>8A$, gives
+\[
+ c_0=\max\left(0,\ceil{\frac{A(\delta-3q)-qBu}{qB-8A}}\right)
+       \le c(K),\qquad
+ g=\ceil{\frac{\delta+8c_0}{q}}\le N .
+\]
+Raise $c_0$ to at least $\ceil{A(g-3)/B}-u$ and update $g$ once.
+Discard $c_0>C$. For the rest $g\ge2$ and we put
+\[
+ w=s-2,\qquad h=wg+c_0,\qquad v'=w\ceil{g/2}+2,\qquad
+ b=\fl{(C-c_0)/2}.
+\]
+Then $h\ge v'$ and $2v'-h\le w+4$.
+
+A group $R_Z$ containing $\ep$ contains all of $K$, so
+$w|R_Z|+c(R_Z)\ge h$. Each extra row contributes $2|X|-2\ge0$.
+A group without $\ep$ but with a singleton has value at least $v'$
+by Corollary~\ref{bad}. Count one unit for it. A group containing
+neither has value at least $w+4\ge2v'-h$. Count two units.
+The internal group already spends at least $c_0$ of the charge and
+each unit spends at least two. Thus for $t$ occupied exteriors,
+\begin{equation}\label{fibre}
+ ht\le w(m-e)+C+(h-v')b,\qquad
+ (m+1)/2\le Lt,\qquad t\le2^{14-s}.
+\end{equation}
+After discarding $L2^{14-s}<327$, it suffices to verify
+\begin{equation}\label{compare}
+ 2Lw\le h,\qquad L\{w(653-e)+C+(h-v')b\}<327h .
+\end{equation}
+Indeed the affine upper bound on $Lt$ has slope at most $1/2$
+and is strictly below $(m+1)/2$ at 653. For example, in a tight test with $e=9$, $s=4$, $C=8$, $L=5$,
+$c_0=6$ and $g=7$, we have $h=20$, $v'=10$, $b=1$.
+The strict comparison is $6530<6540$. Replacing the
+ceiling by a floor would give equality in this test.
+
+\subsection{Two enumerations}\label{enum}
+The \src{rows/orders.cpp}{first traversal} starts from the bottom,
+adding maximal nodes in order of increasing number of strict
+predecessors, with ties. The strict lower set $X$ of a new node is
+an old permitted mask, since the meet with any old node must exist.
+Conversely this supplies all new meets. An old mask $B$ extends
+to include the new node exactly if $X\subseteq B$. Omitting the node
+requires $X\cap B$ to be an old principal ideal. This enumerates
+the masks along with the order. For fixed $a,T_0,s$, try only the
+smallest $k\ge a$ with sufficient capacity in \eqref{allmasks}.
+Reducing a larger $k$ replaces an exterior price by $p_*$, preserves
+\eqref{cap}--\eqref{per}, and weakens the score test.
+
+The \src{rows/ideals.cpp}{second traversal} represents a node $x$
+by $\downarrow x\cap J$. These sets distinguish nodes, reflect
+inclusion and preserve intersection. A subset $B$ of representative
+bits is a permitted readout exactly when $B\cap x$ is a represented
+node for each represented $x$. To verify sufficiency take the
+nodes contained in $B$. Their restriction at each $x$ is principal,
+and their trace on representative bits is $B$ by testing each node
+carrying its own bit. Order nodes by increasing cardinality in this
+representation, composite nodes first at a tie. A composite node is
+a new allowed subset $x$ of old bits. Retain those readouts whose
+intersection with $x$ is either $x$ or an old node. A representative
+node appends a fresh bit to an old node $x$, its greatest strict
+predecessor. All old readouts survive, and those containing $x$ may
+also take the new bit. This traversal tries every $k$ and scans
+internal sizes through $2^s$ using both the score and rank inequalities.
+
+At ties in the first traversal sort the numerical masks of the strict
+lower sets. In the second sort composite masks and the parent masks
+of representative nodes within their respective ties. If two adjacent
+indistinguishable nodes have equal lower sets or equal parents, the
+first later mask distinguishing them takes the earlier one. To see
+completeness choose a lexicographically least list of such masks among
+labellings respecting the size and type order. A violation could be
+removed by transposing the two labels, decreasing the first differing
+mask. Thus at least one labelling of each order survives.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$e$ & Lower sets & Representative bits & Minimum $v$ & Largest $s$ & Floor\\
+\midrule
+5&15&15&5442&6&--\\
+6&56&56&5405&8&--\\
+7&253&253&5416&8&216\\
+8&1,351&1,344&5395&9&221\\
+9&8,349&8,214&5358&9&326\\
+\bottomrule
+\end{tabular}
+\end{center}
+Counts are retained labellings. The largest $s$ uses the price test
+alone. The last column gives the largest floor of the second left
+side of \eqref{compare} divided by $h$, or a dash when no such test
+is needed. All slope tests pass. The two traversals agree on the
+extrema. The \src{rows/orders-early.txt}{first} and
+\src{rows/ideals-early.txt}{second} records exclude all cases, proving
+Proposition~\ref{ten}. \hfill$\square$
+
+\section{From 653 to 701 sets}\label{entropy}
+
+Suppose a strict counterexample exists with at most 700 members.
+By parity and the earlier size result the normalized minimum has
+$653\le m\le699$. The following are the only ranges needed.
+The column headed direct counts parameter boxes already excluded
+by the row and prefix estimate. Each of the other boxes requires
+one or more checks on the final positions.
+\begin{center}\small
+\begin{tabular}{@{}lrrcrrl@{}}
+\toprule
+Columns & $m_0$ & $M$ & Final positions & Direct & Other & Record\\
+\midrule
+$16\le n\le D$&653&683&7 or 8&539&1,265&\src{rows/eighth-suffix.txt}{First interval}\\
+$16\le n\le D$&685&699&7 or 8&536&1,279&\src{rows/lift-suffix.txt}{Second interval}\\
+$n=15$&653&699&7&532&1,284&\src{rows/bridge-suffix.txt}{One interval}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The bounds $m_0,M$ refer to odd sizes. We take the first two
+calculations from the \src{rows/eighth.md}{eight-position estimate}
+and the \src{rows/lift.md}{empty-row calculation} in the \tree.
+Their use in this table is conditional only on the indicated
+range and the local inputs. Earlier applications inferred $n\ge16$
+from a separate fifteen-point exclusion. Here $n\ge16$ is one case
+of the proof. No minimization is performed inside this case.
+We describe the estimates to specify what is used in the new third
+line and how its hypotheses are verified.
+
+\subsection{Weights and the row estimate}
+Use natural logarithms. Let $w$ be a nonnegative unit vector in
+$\ell^1$ supported on maximal columns. Set $s_A=\sum_{i\in A}w_i$.
+Choose $w$ to minimize $\sum_A\int_{s_A}^1 F(u)\,du$, with
+$F(u)=\exp(-1.78u-3.27u^2)$. The first line uses $L_0=1$,
+the other two use $L_0=1.46$. Let
+\[
+ f_{\ep}=L_0,\quad f_A=F(s_A)\ (A\ne\ep),\quad
+ mh=\sum_A f_A,\quad \nu(A)=f_A/(mh).
+\]
+Take independent $X,Y$ of law $\nu$ and write $\pi$ for the law of
+$Z=X\cup Y$. Set $p=\E s_X$, $q=1-p$, $W=\E s_X^2$,
+$\varphi=(1+\sqrt5)/2$, $\lambda=\varphi q$.
+The derivative toward any maximal column gives
+$\sum_A F(s_A)(\ind_{i\in A}-s_A)\le0$.
+The empty term vanishes. Thus all column probabilities are at most
+$p$, with equality on the support of $w$. Since $F$ decreases,
+$p$ is at most the uniform mean score, hence $p<1/2$.
+Jensen's inequality gives $h\ge e^{-5.05/2}>.070$.
+Also $F(u)\le1/(1+u)\le1-u/2$, and $\sum_A s_A\ge5$ by
+Lemma~\ref{dir}, so $h<1$. We have $p^2\le W\le p$ and
+\begin{equation}\label{inputentropy}
+ H(X)=\log(mh)+1.78p+3.27W-L_0\log L_0/(mh),\qquad
+ m\pi_{\ep}=L_0^2/(mh^2).
+\end{equation}
+
+Write $\Gamma=H(Z)-\lambda H(X)$ and $\Gamma_I$ for the corresponding
+difference on a prefix $I$. With $b,b'$ the input and output
+conditional entropies of a bit given their respective earlier bits,
+write $\Delta=b'-\lambda b$. If $x,y$ are independent copies of the
+conditional input absence probability, then $b'\ge\E h_2(xy)$ by
+conditioning on both input histories. By~\cite[Corollary 3.2]{chase}
+\[
+ h_2(xy)\ge \tfrac{\varphi}{2}\{xh_2(y)+yh_2(x)\},
+\]
+so $\Delta\ge0$. Here $h_2$ denotes binary entropy in nats.
+
+We use the row inequality of~\cite[\S3]{previous}. To specify
+the inputs, let $T_{ij}=\Pr(i\in X,j\notin X)$, sampling $i,j$
+independently with weights $w$. Then $\E T_{ij}=p-W$,
+$\E s_Z=2p-p^2$ and $\E s_Z^2=p^2+2qW+\E T_{ij}^2$.
+The auxiliary triples of functions and constants satisfy
+$\E P_j(s_Z)\ge2h\E H_j(s_X)-h^2\xi_j$.
+They are the exponential and power tests of that section.
+On each box of $(p,h,W)$ the row certificate specifies
+\begin{align*}
+ P(u)&=c+Au-Bu^2+\sum_j\beta_jP_j(u),\qquad V(u)=\exp P(u),\\
+ J(u)&=V(u)-tu-F(u)\left[z+u_1u+u_2u^2+2\sum_j\beta_j H_j(u)\right].
+\end{align*}
+Here $B,t,r_0,\beta_j\ge0$ and
+$c_0\ge\sup J$, $c_2\ge\sup_u(J(u)-r_0(1-u))$ on $[0,1]$.
+Put $g(u)=c_0-J(u)$, $\ell(w)=c_2+r_0w-J(1-w)$,
+$D_0=z+2\sum_j\beta_j H_j(0)$ and
+$\sigma=\sum_i w_i(D-\dg(i))$.
+Since $s_{M_i}=1-w_i$, with ordinary rows excluding the marks and
+both endpoints, set
+\begin{align*}
+ mQ_m&=Dt+(m-n-2)c_0+nc_2+J(0)+J(1)+r_0-(L_0-1)D_0,\\
+ mD_J&=t\sigma+\sum_{A\ {\rm ordinary}}g(s_A)+\sum_i\ell(w_i).
+\end{align*}
+Write $D(a,v)=a\log(a/v)-a+v$, continuously extended at $a=0$.
+Split $\sum_A D(\pi_A,V(s_A)/m)=R_0+\Rstar$ into the empty and
+nonempty terms. Expanding this sum and using the moment bounds gives
+\begin{equation}\label{master}
+\begin{aligned}
+0\ge {}& 1+\lambda H(X)-\log m+c+A(2p-p^2)-B(p^2+2qW)\\
+ &-h^2\sum_j\beta_j\xi_j-h(z+u_1p+u_2W)-Q_m\\
+ &+\Gamma+R_0+\Rstar+D_J-B\E T_{ij}^2 .
+\end{aligned}
+\end{equation}
+The correction to $Q_m$ occurs only at $\ep$, even if some nonempty
+rows have score zero.
+
+\subsection{Finite prefix estimates}
+The comparisons of Long~\cite{long} and their
+\src{rows/triples-zh.md}{adjusted forms} use at most three
+positive-weight columns. As in~\cite[\S4]{previous}, choose a
+prefix maximizing the adjusted gain, allowing the empty prefix.
+On designated triples set
+\[
+ \Gamma_I^*=\Gamma_I-.00132\pos{H_0-H(X_I)}
+                 -c_*\ind_{\{\Pr(X_I=0)\ge.200\}} .
+\]
+Here $H_0,c_*\ge0$ are local parameters. Other prefixes keep their
+specified unadjusted gain. The finite input is a lower bound on
+$\Gamma_I^*-B\E T_{ij}^2$. The triple comparisons use
+$-BC(p-W)-a(p)$ with $C$ fixed and $a$ affine on a specified
+domain. The two simpler modes use the empty prefix or a diameter
+pair and the \src{rows/eighth.md}{diameter estimates}. The checks
+must match the domain, $B$, and both adjustments.
+
+For box endpoints denoted by subscripts $-,+$, use the tangent
+\[
+ MR_0\ge mR_0\ge (1-e^{-v})V(0)-vL_0^2/(m_0h_-^2)
+ \qquad (v\ge0).
+\]
+For $L_0=1.46$ the scaled change at fixed $p,h,W$ apart from
+this empty divergence is
+\[
+ \frac{M}{m}\big[(L_0-1)D_0-\lambda L_0\log L_0/h\big].
+\]
+If the bracket has lower bound $a$, use $\min(a,Ma/m_0)$.
+The target $\targ$ bounds from above minus $M$ times the resulting
+lower estimate in~\eqref{master} after setting aside the terms on
+the left below. We seek the contradiction
+\begin{equation}\label{objective}
+ \mathcal L=M(\Gamma-\Gamma_I+\Rstar+D_J+\Gamma_I-\Gamma_I^*)>\targ .
+\end{equation}
+All four contributions are nonnegative. For $n\ge16$ the estimate
+accounts for the possible extra columns through $n\le D$. For $n=15$
+we count precisely fifteen marks and use $\xi_j(15)$.
+
+\subsection{Seven free positions among twelve}\label{free}
+A set of columns is \emph{free} if it contains no nonempty row.
+For the third line we use the fact that every twelve columns in a
+strict counterexample through 750 rows contain a free seven. We give the reduction and the distinguishing
+constraints of its \src{free/pairs.md}{integer certificates}.
+
+Fix twelve columns $V_0$ and suppose otherwise. The rows contained
+in $V_0$, with $\ep$ included, have transversal number at least six.
+Give each row $A$ the integer score $200|A\cap V_0|-1079$.
+The \src{free/pairs.txt}{certificates} give a total of at least
+$90{,}850$ on the nonempty internal rows and at least zero on each
+group with fixed nonempty exterior. Even allowing the empty row,
+\[
+ 90{,}850-1079+1079m-2400\fl{(m-1)/2}\ \ge\ 342
+ \qquad(1\le m\le750).
+\]
+This contradicts the degree sum on $V_0$.
+
+For precision, the external-group tests refine the single-row
+deletion estimates in the \src{free/balance.md}{transversal proof}.
+From the current support of size $s$ delete a uniform point and
+all rows containing it. Shrink to the union of the surviving traces,
+stopping if the group disappears. By stability every surviving
+internal row lies in this union, so the lower bound $t$ on the
+internal transversal number decreases by at most one.
+Let $y_{a,b}$ include the probability of reaching the state $(s,t)$
+and finding both members of a uniform nested pair of sizes $a,b$
+in the trace family. For the corresponding joint probability
+$z_{h,a,b}$ of transition to $(h,t-1)$ and success there, we have
+\[
+ \sum_{h\ge b}\binom hb z_{h,a,b}=\binom{s-1}b y_{a,b}\qquad(a<b<s).
+\]
+The larger member survives with probability $(s-b)/s$.
+For a present trace $A$ of size $a$ and a $k$-subset of the remaining
+$s-a$ positions, consider its extensions in the group on those
+positions. Their transversal number is at least
+$j=t-a+f(a)-(s-a)+k$, where $f(a)$ is the guaranteed free size on
+$a$ points. Indeed a hitting set for the extensions can be completed
+using the omitted positions and at most $a-f(a)$ positions in $A$.
+When $j>0$, witnesses for a minimum transversal and their unions
+give at least $2^j-1$ nonempty extensions of total size at least
+$j2^{j-1}$. Averaging over the $k$-subsets produces linear
+constraints on nested pairs. The \src{free/pairs.md}{full argument}
+also uses the counts of singleton extensions, the seven initial
+cases and the internal deletion certificates. These finite score
+bounds are computational inputs to this paper.
+
+After the prefix on fifteen columns there are at least twelve
+positions left. Select a free seven among them and put it last.
+The history consisting of zeros before these positions selects only
+$\ep$. In particular an ambiguous history cannot meet that row.
+Use $\targ$ without any extra $Mc_*$ deduction in this case.
+On the two larger-dimensional lines the
+\src{rows/eighth.md}{zero-event argument} uses seven or eight free
+positions. It tests seven at a reduced target only when the prefix
+pays the deduction. If $\Pr(X_I=0)=x$, the probability of the zero
+output prefix is $x^2$. The estimates for a missing free eight
+use this fact and lower bounds on internal rows, with the empty
+numerator $L_0$ accounted for separately.
+
+\subsection{Ten edges and conditional entropy}\label{tenentropy}
+We detail the change to the fixed-dimension calculation in
+\cite[\S\S5--6]{previous}. Choose low-entropy positions backwards
+from the end of the seven free columns. At step $j$ choose a
+lightest remaining position with input entropy below $\theta_j$
+conditioned on all columns except itself and those already chosen.
+Stop if none is eligible. Use thresholds
+\[
+ (.037,.037,.037,.036,.035,.032,.026)
+\]
+except for the two children specified below. The thresholds decrease
+weakly and removing conditions cannot decrease entropy. Hence the
+$r$ chosen positions have nondecreasing weights in selection order.
+The other $7-r$ final positions each have conditional entropy at
+least the next threshold when read. There are at least five middle
+positions between the prefix and the final seven.
+
+We use the \src{rows/weighted.md}{scalar, ambiguous-history and
+weighted entropy estimates} of~\cite[\S5]{previous} with these
+thresholds. In particular for the zero history the input mass is
+at least $L_0/(Mh_+)$. For a low position $j$ with entropies $b_j,b'_j$,
+a trial lower bound $\Delta_j\ge z b_j$ permits
+\[
+ \Delta_j\ge\eta b'_j+\alpha b_j,\qquad
+ \alpha=(1-\eta)z-\eta\varphi(1-p_-)
+\]
+with a common $0<\eta<1$. If $\alpha<0$, retain the loss using the
+current upper bound $y_j$ on $b_j$. For positive coefficients the
+input estimate on disjoint complete edges follows by conditioning
+on all other columns. In the weighted version the positive
+coefficient applies directly to the sum of retained edge entropies,
+as shown in~\cite[\S5.2]{previous}.
+
+Here is why ten edges may be used jointly. Keep ten in each
+direction requiring this estimate, including the edge with base
+$M_i$. Each other base is ordinary. Indeed a different mark $M_z$
+could not be a base at $i$, since $M_z\cup\{i\}$ would be a larger
+row missing $z$. For a subset of charged positions the sum of the
+corresponding $b'_j$ dominates their joint conditional entropy given
+the complementary columns by the chain rule. Remove the empty mass
+in each layer, which can only decrease homogeneous entropy. No
+edge meets $\ep$. Write $p'=1/(1-\eta)$. For masses $a_i=m\pi_i$
+and positive references $v_i=V(s_i)$ in one layer, put $a=\sum_i a_i$.
+Nonnegative relative entropy against probabilities proportional
+to $v_i^{p'}$ gives
+\begin{equation}\label{norm}
+ \sum_iD(a_i,v_i)+\eta\left(a\log a-\sum_i a_i\log a_i\right)
+ \ge \sum_i v_i-\|v\|_{p'}+D(a,\|v\|_{p'}).
+\end{equation}
+The deficit of the norm telescopes over binary merges with gain
+$g_\eta(u,v)=u+v-\|(u,v)\|_{p'}$. This function is nondecreasing,
+concave and homogeneous, hence superadditive. If $k$ retained
+edges share a pair of blocks, the two block norms are at least
+$k^{-\eta}$ times the sums of the retained masses on their respective
+sides by H\"older. The gain is therefore at least $k^{-\eta}$ times
+the sum of their separate gains.
+
+Average over a uniform order of all $r$ low positions, using dummy
+steps at uncharged positions. For a fixed retained edge, given $j$
+earlier steps, at most $2^j$ retained edges can share the two blocks.
+Each of the nine others must differ on some already merged column,
+which for a prescribed difference has probability at most
+$j/(r-1)$ if $r>1$. Linear interpolation $\psi_\eta$ of $k^{-\eta}$
+at positive integers is convex and decreasing. The average discount
+can therefore be bounded below by
+\[
+ d_{10}=\frac1r\sum_{j=0}^{r-1}
+    \psi_\eta\!\left(\min\{2^j,1+9j/(r-1)\}\right)
+\]
+for $r>1$, and $d_{10}=1$ for $r=1$. No edges are used at $r=0$.
+
+With $\HH(u,v)=(u+v)\log(u+v)-u\log u-v\log v$,
+an ordinary retained edge in a direction of weight $w$ with base
+score $s$ contributes at least
+\begin{equation}\label{edge}
+ \frac{\max(0,\alpha)}{h_+}\HH(F(s),F(s+w))+
+ d_{10}g_\eta(V(s),V(s+w))+\frac{g(s)}r
+\end{equation}
+to the scaled estimate, apart from any negative input term already
+charged once per position. For the mark take $s=1-w$ and use
+$\ell(w)$ in place of $g(s)/r$. Use nine copies of a cell lower
+bound for \eqref{edge} and the mark bound. The scaling uses
+$M\ge m$ on nonnegative terms. An ordinary row can be a base at
+most once per direction. This proves the required simultaneous
+estimate for any subset of the low positions. It spends no part
+of $t\sigma$. Marked middle-position merges are performed last,
+as in~\cite[\S5.2]{previous}.
+
+\subsection{Updating the ceilings}
+For clarity we record the logical condition on the numerical trials.
+Fix the order, the number of low positions, the output fraction and
+the interval for total low weight. Transfer a linear price $\rho w_j$
+to each low mark, accounting for the total price and the outside marks
+as in the \src{rows/lift.md}{feedback argument}. Put
+$D_j=M\Delta_j+\ell(w_j)+\rho w_j$. Write $A_*$ for the fixed part
+including the high and middle positions and the compensating
+corrections. The coefficient $.830$ used to compensate middle
+positions is at most $.00132M$.
+
+A proposed $z_j$ may use the edge argument under the local hypothesis
+$D_j<z_j$. For any prescribed subset use $D_j$ directly on that
+subset. Elsewhere charge edges precisely at the positions with
+$D_j<z_j$. The joint argument above gives the lower estimate
+$A_*+\sum_j z_j$ with the prescribed terms replaced by $D_j$.
+Thus, assuming $\mathcal L\le\targ$, prescribing position $j$
+alone yields
+\begin{equation}\label{feedback}
+ D_j\le \targ-A_*-\sum_i z_i+z_j=:U_j .
+\end{equation}
+On a weight cell with $\ell(w_j)+\rho w_j\ge v_j$ and
+$\Delta_j\ge s_j b_j$, $s_j>0$, discard $v_j>U_j$.
+Otherwise take the minimum of $y_j$ and an upward rounding of
+$(U_j-v_j)/(Ms_j)$. Use the
+maximum over surviving cells. Retain the best valid lower estimate
+at each position and recompute as needed. Finish the first pass
+before comparing sums because the price may be negative. Every
+ceiling is justified under the same supposition. At any full pass
+the necessary test
+\[
+ \log(m_0 h_-)+1.78p_-+3.27W_--\frac{L_0\log L_0}{m_0h_-}
+       \le (15-r)h_2(p_+)+\sum_{j=1}^r y_j
+\]
+follows from \eqref{inputentropy} and the chain rule, starting at
+$y_j=\theta_j$. Failure rules out the branch. It supplies no
+additive credit to \eqref{objective}.
+
+\subsection{Certificate results and degree bound}
+The third line uses the \src{rows/lift.json}{1,815-box cover}
+with one extra split. Original index 1625 has
+\[
+ .437\le p\le.444,\qquad .200\le h\le.215,\qquad .187\le W\le.218 .
+\]
+Split it at $h=.214$. Both children retain comparison 14 in mode
+16, with $H_0=1.500$, and use $(.044,.044,.044,.036,.035,.032,.026)$.
+The \src{rows/seventh.cjs}{two coefficient lists} retain $B=6$.
+Recompute the row targets and entropy floors with $m_0=653$,
+$M=699$. All $1{,}284\cdot8=10{,}272$ low-count cases close.
+Of these, 1,605 are excluded by initial total entropy. Updated
+ceilings exclude an interval in 21 successful cases. The two
+methods of calculating affine minima give identical output.
+For the larger dimensions there are 14,774 and 15,876 low-count
+checks respectively, and 530 and 639 zero-event checks.
+The \src{rows/verification.md}{verification record} specifies
+the scalar tables and which comparisons are recomputed.
+
+The three lines exclude all possible sizes of a normalized minimum
+through 700, giving the first assertion of Theorem~\ref{size}.
+For the degree assertion use Long's deletion argument~\cite{long}.
+In any strict counterexample merge equal columns and let $d_3$ be
+the third largest remaining degree. While some column exceeds $d_3$,
+delete a row minimal among rows containing it. Such a row cannot be
+a union of two retained rows. The total excess decreases by at least
+one each time, and was at most $m-1-2d_3$ since only two columns
+could exceed $d_3$. Remove inclusion-minimal rows until exactly
+$2d_3+1$ remain. The union is nonempty since $d_3\ge1$. We have a
+strict counterexample of size $2d_3+1$, so $d_3\ge350$.
+This proves Theorem~\ref{size}. \hfill$\square$
+
+\section{Fifteen edges on fifteen columns}\label{fifteen}
+The preceding section used only the first five rows of the order
+calculation. Now that Theorem~\ref{size} is available, take the
+weaker starting value $685$ in order to reuse the
+\src{rows/orders.md}{longer enumeration}. Here $10\le e\le14$,
+so \eqref{allmasks} requires at least 343 rows and $v$ uses
+$N'=685-e$. We use the same $P_s$ and rank-three bound.
+The price test gives $s\le11$. The minimum score is 5493.
+At $s=4$ we have $N\le8$ by the restrictions on singletons and
+pairs, so $8T\le4881+75\cdot8=5481$. Smaller stops and complete
+orders are excluded as before.
+
+For $s\ge5$ a group lacking the empty trace already has value
+$w|R_Z|+c(R_Z)\ge w+2=s$. Count one unit for every such group.
+The same proof as for \eqref{fibre} and \eqref{compare} applies
+with $v'=s$ and starting value 685. Check $h\ge s$ and
+\[
+ 2Lw\le h,\qquad L\{w(685-e)+C+(h-s)b\}<343h .
+\]
+The two traversals give the following extrema. The last column
+uses the same floor convention as in Section~\ref{enum}.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$e$ & \src{rows/orders.txt}{Lower sets} &
+\src{rows/ideals.txt}{Representative bits} & Minimum $v$ & Largest $s$ & Floor\\
+\midrule
+10&58,510&56,661&5577&10&144\\
+11&457,377&434,406&5524&11&191\\
+12&3,935,879&3,656,187&5519&11&217\\
+13&36,891,845&33,445,483&5514&11&280\\
+14&373,402,189&329,802,896&5493&11&291\\
+\bottomrule
+\end{tabular}
+\end{center}
+All slope tests pass. The last column is strictly below 343.
+Together with Proposition~\ref{ten} this proves the first part of
+Theorem~\ref{structure}. No upper bound on $m$ occurs in the
+projection comparison.
+
+\section{Deleting two columns on sixteen points}\label{two}
+Suppose now that $n=16$. Let $G$ and $H$ be obtained by deleting
+$i$ and then $j$, respectively. Denote the two losses by $r,t$,
+their sum by $h$, and the original edge count at $j$ by $e_j$.
+Use $Q,P$ as in Section~\ref{five} for the first deletion and
+$Q',P'$ in $G$ for the second. Thus $|P|=r$ and $|P'|=t$.
+
+\subsection{Squares and the list of cases}
+Each original $j$-edge projects to a $j$-edge. At most two original
+edges have the same image. Two do exactly when the four patterns
+on $i,j$ occur over the same other coordinates. If there are $u$
+such squares and $d_z=|\{A\in P:z\in A\}|$, then
+\begin{equation}\label{squares}
+ e_j\le2t,\qquad e_j\le t+u,\qquad u\le d_j\le r-u .
+\end{equation}
+Each square gives a different pair in $P$, with one member through
+$j$. By Lemma~\ref{dir}, $r,e_j\ge5$.
+
+We exclude the following 35 pairs. The final column gives the least
+lower bound for $8T$ in the corresponding row at $m=701$, with
+$T$ the score for $H$.
+\begin{center}\small
+\begin{tabular}{@{}rclrr@{}}
+\toprule
+$r$ & Excluded $t$ & Extra condition & Pairs & Score floor\\
+\midrule
+5&3--11&None&9&5643\\
+6&3--10&None&8&5643\\
+7&3--10&None&8&5638\\
+8&4--8&$e_j\ge r$&5&5675\\
+9&5--7&$e_j\ge r$&3&5643\\
+10&5--6&$e_j\ge r$&2&5595\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first three rows imply the bounds on the second loss.
+For total loss, delete the direction with fewer original edges
+first, so $t\ge\ceil{r/2}$. When $r\ge11$ this is enough.
+For $r\le10$ the table covers all $h\le16$. In its last row
+$u\ge4$, so $4\le d_j\le6$. In the whole table $h\le17$.
+
+\subsection{Combining the deviations}
+Write $\alpha_z=D-\dg_G(z)$ for $z\ne i$. Lemma~\ref{dir} gives
+\begin{equation}\label{supply}
+ |Q|\ge(m+1)/2,\qquad |Q'|\ge(m+1)/2-r+2.
+\end{equation}
+For $z\ne i,j$ let $d'_z=|\{A\in P':z\in A\}|$. The final deviation is
+\[
+ b_z=|H|-2\dg_H(z)=1-r-t+2(\alpha_z+d'_z).
+\]
+Set $M=\bigcup Q$, $M'=\bigcup Q'$. Both base families are
+nonempty in the table. Their respective tops $M,M'$ are bases
+by stability.
+On $M$ assign $p_z=1-r+2d_z$, replacing $d_z=1$ by 3 in this
+formula. On $M'$ assign $p'_z=-t+2d'_z$. Outside each union use
+the minimum price of a column nonconstant on its corresponding
+base family. Such columns exist since $r,t\ge3$. A column outside
+the union takes only the value zero on the rows being encoded.
+
+\begin{lemma}\label{twocharges}
+For each of the fourteen remaining columns, $p_z+p'_z\le b_z$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{dir} gives $p_z\le1-r+2\alpha_z$, including $z\notin M$
+since then $\alpha_z\ge r$. This suffices if $z\in M'$.
+Otherwise every occurrence in $G$ requires $j$ and the $t$ upper
+endpoints at $j$ omit $z$. Hence $\alpha_z\ge\alpha_j+t$.
+Also $d_z\le d_j$ by projecting the first bases into $G$.
+Thus $p_z\le1-r+2(\alpha_j+1)$, including the adjustment at
+$d_z=1$ since $\alpha_j\ge2$. When $d_z=0$ the minimum price
+suffices by using a minimizer of $\alpha$, with base count between
+2 and $(r-1)/2$. Finally $p'_z\le t-2$ since some second column
+is nonconstant on $P'$. Adding proves the claim.
+\end{proof}
+The proof uses no minimality of $G$. This is why the second price
+has no correction when $d'_z=1$.
+
+\subsection{Two capacities over one exterior}\label{twocap}
+Order $H$ as in Section~\ref{sectioninput}. At a stop with $s$
+columns $S$ remaining use $S\cup\{j\}$ as the interior for
+the first order and $S$ for the second. Both fix the same exterior.
+Denote the number of occupied exteriors by $L$. Encode $Q,Q'$
+separately by Section~\ref{masks}. For the two orders form triples
+$(x,v,l)$ and $(y,v',k)$, respectively.
+The first entries bound the sums of their prices on $S$ from
+below. The second entries bound the respective contributions to
+$8T$ from below, including $-8r$ and $-8t$. The third entries
+bound the numbers of rows in $Q,Q'$ over each exterior. In bounding
+$Q$ we allow $j$ to vary. Then
+\begin{equation}\label{joint}
+\begin{aligned}
+ C=-x-y&\ge\sum_Z c(R_Z),&\qquad 8T&\ge8m+v+v',\\
+ (m+1)/2&\le lL,& (m+1)/2-r+2&\le kL,\qquad L\le2^{14-s}.
+\end{aligned}
+\end{equation}
+Indeed all exteriors coming from $Q$ or $Q'$ occur in $H$.
+For the deviation sum use Lemma~\ref{twocharges} and \eqref{budget}.
+
+Here are the rules for forming the triples in the
+\src{rows/double.cpp}{first} and \src{rows/paired.cpp}{second}
+enumerations.
+\begin{itemize}
+\item Use one actual price per representative. Put the minimum
+nonconstant price on other constrained columns. Columns identically
+one on the bases may carry arbitrary bits and cost $r+1$ or $t$.
+Use \eqref{per} with the respective interiors. The total capacity
+must reach 351 or 343, respectively, by \eqref{supply}, $m\ge701$
+and $r\le10$. For fixed interior representatives and fixed number
+of interior arbitrary bits, decreasing the number of exterior
+arbitrary bits subject to this constraint can only reduce the price
+and preserves the capacity bound over one exterior. The second
+traversal tries every total.
+\item For the first order subtract the largest assigned interior
+price to remove $j$. In the case $r=10$ subtract at most 3,
+by \eqref{squares}. This also works if $j$ is assigned a relaxed
+price, since then its assigned price is no larger than its actual
+one. In each list separately assign the three discounts to the
+largest exterior prices when $4\le s\le11$. The discounted
+positions in the two relaxations need not coincide.
+\item For a complete order or a short stop use the global minimum,
+discarding the largest first price and applying the discounts
+separately. A stop with $s\ge12$ is tested using only charges and
+capacities. No compatible pair is found in this range.
+\item Discard a capacity too small even with every exterior, and
+$x+y>0$. Keep only undominated triples in the direction of smaller
+first and second entries and larger capacity. For screening before
+pairing, the other list has prices at least $2-t$ or $5-r$ per
+column. The two lists for each order size agree in both traversals.
+\end{itemize}
+
+\subsection{Singletons and short stops}
+A singleton $\{a\}$ in $H$ has only the lift $\{i,j,a\}$ since
+$\F$ has no singleton or pair. By union at least half the rows of
+$H$ contain $a$, and each such row has a lift containing both
+$i,j$. Were there a second singleton, apply the same argument
+among rows avoiding $a$. At least three quarters of $H$ would
+meet the two singletons. This forces
+$D\ge3(m-h)/4$, impossible for $m\ge701$ and $h\le17$.
+
+The score floors above exclude a complete order and $s\le3$
+by \eqref{prefix}, since $N\le2^s-s+1$ with at most one singleton.
+For $4\le s\le11$, use
+\begin{align}
+ 8m+v+v'&\le P_s+(107-8s)N-8c(K), \label{doubleu}\\
+ s(s-1)(N-1-a_1)&\le(2^s-1-s)\{c(K)+s+(s-2)a_1\},\label{doublek}
+\end{align}
+where $a_1\in\{0,1\}$ counts the singleton rows of $K$.
+The second estimate is \eqref{ranktail} at rank two, and
+$c(K)\equiv sN\pmod2$.
+
+\subsection{Three cases for the internal rows}\label{smallcase}
+\paragraph{Case 1. No singleton in $K$.}
+Each pair in $K$ has a lift containing at least one of $i,j$.
+If there is no lift through $i$, its union with $\{j\}$ is a triple
+of $\F$. List these exceptions for $i$, and define the other list
+by symmetry. The lists are disjoint. By the triple restriction each
+has at most two entries and each point occurs at most twice across
+them. Four entries using each point twice are impossible.
+Indeed every point in the union of the four triples would occur in
+two of them. On the face through any such point their upward
+closures have relative size at least $1/4+1/4-1/8=3/8$.
+On this union, \eqref{stop} holds for the internal rows of $\F$.
+Summing \eqref{exits} over the exterior traces gives a degree sum
+at least half the product of the number of points and $m$, a
+contradiction.
+
+An internal row containing a pair outside one exception list
+has a lift through the corresponding deleted coordinate, by union.
+Call this a forced occurrence. The \src{rows/double_small.py}{small
+enumeration} and \src{rows/paired_small.cpp}{second calculation}
+give the following implications.
+\begin{center}\small
+\begin{tabular}{@{}rll@{}}
+\toprule
+$s$ & Condition & Consequence\\
+\midrule
+4 & $N\ge11$ & One coordinate has at least $N-2$ forced occurrences\\
+5 & $N\ge16$, $c(K)\le13$ & One coordinate has at least $N-4$ forced occurrences\\
+6 & $N\ge23$ & $c(K)>10$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For four and five points, fix by relabelling the rows missing one
+point. Add the other rows in decreasing size, requiring unions with
+earlier rows to be present. For each list count rows containing no
+pair outside the list, then maximize the smaller count over both
+lists and all families. The second calculation assigns coordinates
+to individual pairs. The two computations retain 7 and 386 families
+respectively and give maxima 2 and 4.
+
+On six points let $a,b,d,p$ count sizes one through four in the
+complement family. Since $\ep,S\in K$ and there is no singleton,
+\[
+ a+b+d+p\ge21,\qquad c(K)=4a+2b-2p,\qquad 2p\le c(K)+6.
+\]
+The last inequality follows by applying \eqref{exits} to $K$
+without the empty row, making all pairs minimal. Thus if $c(K)\le10$,
+$p\le8$ and $b+2a\le13$. After fixing the singletons and pairs,
+list candidate triples and four-sets whose intersections with the
+fixed members are present. Two candidates may coexist only if
+their intersection is known or a candidate triple. Enumerate
+cliques with the stated restrictions and check all intersections
+and \eqref{stop} at every sufficient size. None of the 18,151
+intersection-closed candidates stops. The other search builds $K$
+by decreasing size with the same cap on pairs and tests the
+upward closures directly.
+
+\paragraph{Case 2. A singleton $\{a\}$ and a lift away from it.}
+Suppose some $Y\in K$ avoids $a$ and has a lift through $i$ or $j$.
+Fix that deleted coordinate. In each group having a row avoiding $a$,
+adjoining the lift of $Y$ gives a row avoiding $a$ with a lift
+through the chosen coordinate. All rows containing $a$ have such a
+lift as well. Hence at most
+\[
+ d=D-\ceil{(m-h)/2}=\fl{(h-1)/2}
+\]
+groups have a row avoiding $a$. This bounds the number of groups
+containing the empty trace. At most $h$ rows of $Q$ project to rows
+containing $a$, because each image has another lift through $i$.
+All preimages missing $i$ can be charged to the loss. Similarly at
+most $t\le h$ rows of $Q'$ project to rows containing $a$.
+By \eqref{supply} and the capacities,
+\begin{equation}\label{singleton}
+ (m+1)/2-r+2\le d\min(l,k)+h .
+\end{equation}
+
+\paragraph{Case 3. A singleton $\{a\}$ and only zero lifts away from it.}
+Write $K_1,K_0$ for the rows in $K$ containing and avoiding $a$,
+respectively. Since adjoining $a$ sends $K_0$ injectively into
+$K_1$, $|K_0|\le\fl{N/2}$. The family $K_1$ is stable under $K$
+and has $c(K_1)\ge |K_1|$ by \eqref{exits}, as all subrows in that
+family contain $a$. All rows of $K_0$ are original rows. Its
+nonempty rows have size at least three, with at most
+$\fl{2(s-1)/3}$ triples by the pointwise triple bound.
+
+Start with $N-s-1$ as the charge obtained by counting one per
+nonempty row and $-s$ for $\ep$. For a lower bound on $c(K)$,
+subtract $s+1-2j$ per row of size $j$ in $K_0$ whenever positive.
+Maximize the deduction by filling the ranks in order from $3$ to
+$\fl{s/2}$, with at most $\fl{N/2}-1$ rows, at most $\binom{s-1}j$
+per rank and the preceding triple cap. For $s=4,5,6$ one also has
+$|K_0|\le2,4,10$ respectively by counting available rows.
+This bounds $|K_1|$ from below, while $|K_1|\le2^{s-1}$.
+
+\subsection{Finishing the two-column comparison}
+Take $0\le c\le c(K)$ and set
+\[
+ w=s-2,\qquad A=wN+c,\qquad B=w\fl{N/2}+1,\qquad b=\fl{(C-c)/2}.
+\]
+Here $N\ge2$ and $A\ge B$. Call a group good if it contains the
+empty trace. Its value $w|R_Z|+c(R_Z)$ is at least $A$. Count one
+unit for a remaining group with a singleton and two units for one
+without, as in Section~\ref{counting}. Their respective lower
+bounds are $B$ and $2B-A$, since $2B-A\le2$. Thus
+\begin{equation}\label{total}
+ AL\le w(m-h)+C+(A-B)b .
+\end{equation}
+At least $\max(0,L-b)$ groups are good. In Case 2 also impose
+$L\le d+b$.
+
+If Case 1 supplies $f>0$ forced occurrences of a fixed coordinate,
+each good group has at least $f$ by adjoining the corresponding
+internal lifts to any lift of its empty trace. Each other group
+has at least one since its top can absorb any internal row. Distinct
+projections require distinct lifts. Case 3 gives the same conclusion
+using column $a$ and any $1\le f\le|K_1|$. Hence
+\begin{equation}\label{degree}
+ L+(f-1)\max(0,L-b)\le D .
+\end{equation}
+
+For each pair of triples use \eqref{doubleu} at $m=701$ to
+bound $N$ below and \eqref{doublek} with $c(K)\le C$ to bound
+it above. Use the three cases to improve $c$, rounding upwards
+to the parity of $sN$. In Case 1 for $s=5,N\ge16$ split the
+charge range at 13, using $f=N-4$ only for $c(K)\le13$.
+For $s=6,N\ge23$ raise the lower bound to 11.
+At fixed $N$, \eqref{doubleu} bounds $m$ above. Then
+\eqref{total} bounds $L$ above. For fixed $L$ the remaining
+conditions \eqref{joint}, \eqref{doubleu}, \eqref{singleton},
+\eqref{total} and \eqref{degree}, where applicable, are linear
+in $m$. Test that no odd integer at least 701 fits.
+The other calculation loops over odd $m$ until even $N=2^s$
+cannot satisfy \eqref{doubleu}. It tries actual internal sizes
+and charges and tests \eqref{total} and \eqref{degree} at the
+least $L$ required by \eqref{joint}, since their left sides
+are nondecreasing.
+
+The two order programs produce identical lists of 3,430 triples
+with 15 headers. Of 31,756 pairs the
+\src{rows/double.txt}{interval calculation} retains 86 cases for
+the last comparisons. The \src{rows/paired-check.txt}{other calculation}
+examines 2,469,405 row counts after its initial tests. Both exclude
+all 35 loss pairs. This proves the second part of
+Theorem~\ref{structure}. \hfill$\square$
+
+\section{Reproduction and scope of verification}\label{repro}
+The linked \tree{} fixes the source, inputs and transcripts.
+The revision identifier for \texttt{shenhuang343/frankl} is
+\begin{center}
+\small\ttfamily 7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79
+\end{center}
+All numerical inputs in this paper are local to that revision
+or to the earlier works cited. The repository also contains a
+route conditional on a fifteen-point theorem. It is not a
+prerequisite for this paper.
+
+\paragraph{Checks in dependency order.}
+Use the earlier calculations cited in~\cite{previous} for the
+size and small-ground inputs. For the section bounds use the
+\src{envelope/README.md}{density certificates} of~\cite{density},
+then \src{rows/stopped.py}{the signed section sums} and
+\src{rows/prefix.py}{the prefix computations}.
+The \src{rows/rank-check.txt}{rank check} directly tests all
+admissible labelled trace families through five columns.
+At five columns it finds 2,033,230 families passing the stop
+condition using the maximal possible stabilizing family.
+This check is separate from the proof for arbitrary $s$.
+
+For the free set and row estimates see
+\src{free/verification.md}{the integer certificate instructions}
+and \src{rows/verification.md}{the comparison and suffix instructions}.
+The latter include the earlier intervals for $n\ge16$, the scalar
+tables and local triple comparisons. For the first part of
+Theorem~\ref{structure} the full order computations through fourteen
+edges are needed. Theorem~\ref{size} only requires the orders
+through nine edges in Section~\ref{enum}. The following commands
+replay the incremental fifteen-column tests from the repository
+root with Bash, C++20, Node.js 18 or later and Python 3.10 or later.
+They require scratch space for a stream of about 183 MiB.
+\begingroup\small
+\begin{verbatim}
+set -euo pipefail
+d=$(mktemp -d)
+for p in orders ideals suffix; do
+  g++ -std=c++20 -O3 -Wall -Wextra -Werror \
+    -fsanitize=signed-integer-overflow,integer-divide-by-zero \
+    -fno-sanitize-recover=all rows/$p.cpp -o "$d/$p"
+done
+for p in orders ideals; do
+  "$d/$p" --from-653 | diff -u rows/$p-early.txt -
+done
+node rows/seventh.cjs --from-653 --stream --exact > "$d/boxes"
+node rows/seventh.cjs --from-653 --stream --split | cmp "$d/boxes" -
+node rows/seventh.cjs --from-653 --ledger |
+  python3 -IBS rows/lift.py --from-653 "$d/boxes" |
+  diff -u rows/bridge-audit.txt -
+"$d/suffix" --ten-edges < "$d/boxes" | diff -u rows/bridge-suffix.txt -
+"$d/suffix" --ten-edges --scan < "$d/boxes" |
+  diff -u rows/bridge-suffix.txt -
+\end{verbatim}
+\endgroup
+With LF line endings the SHA-256 digest of the box stream is
+\begin{center}\small\ttfamily
+deabaf551fd36920a87c6662e75edb40b8fbccaa0e832ca594933ef09bf9badd
+\end{center}
+The row generator uses directed bounds. The
+\src{rows/bridge-audit.txt}{rational audit} checks the correction
+at the empty set, the reference at zero, entropy floors and dimension
+fee. It takes the uncorrected target and the selected comparisons
+as inputs. The two suffix evaluations use the same inequalities
+with different methods of minimizing affine functions. An excess
+reported by these programs can have different units in different
+branches and is not a uniform entropy margin.
+
+\paragraph{Formal scope.}
+The \src{formal/README.md}{Lean guide} distinguishes conditional
+lemmas from complete formal arguments. At this revision
+\src{formal/Frankl/RankBoundary.lean}{RankBoundary} and
+\src{formal/Frankl/UpperRanks.lean}{UpperRanks} cover the exit
+description and the passage from a boundary hypothesis to the
+Boolean comparison. \src{formal/Frankl/TraceMasks.lean}{TraceMasks},
+\src{formal/Frankl/FibreBudget.lean}{FibreBudget} and
+\src{formal/Frankl/EarlyProjection.lean}{EarlyProjection}
+check the representative and capacity arguments and the
+conditional summations. The \src{formal/Frankl/DoubleProjection.lean}{square},
+\src{formal/Frankl/SingletonLift.lean}{singleton} and
+\src{formal/Frankl/DoubleBudget.lean}{group} files cover parts of
+the two-column calculation. The geometry connecting the boundary
+steps, completeness of the enumerations, parts of the entropy
+estimates and the full assembly of the theorems remain outside
+these Lean statements. The \src{formal/kernels.json}{kernel report}
+applies to selected declarations and their dependencies.
+
+\newpage
+\paragraph{Two deletions.}
+For Section~\ref{two}, the \src{rows/double.md}{detailed proof} and
+\src{rows/verification.md}{reproduction commands} specify both
+order enumerations, the small internal-family searches and both
+integer checks. The following commands share only the compilation
+options and temporary directory with the preceding block.
+\begingroup\small
+\begin{verbatim}
+for p in double paired paired_check paired_small; do
+  g++ -std=c++20 -O3 -Wall -Wextra -Werror \
+    -fsanitize=signed-integer-overflow,integer-divide-by-zero \
+    -fno-sanitize-recover=all rows/$p.cpp -o "$d/$p"
+done
+for p in double paired; do
+  "$d/$p" > "$d/$p.txt" 2> "$d/$p.log"
+  diff -u "rows/$p-orders.txt" "$d/$p.log"
+done
+cmp "$d/double.txt" "$d/paired.txt"
+python3 -IBS rows/double_small.py | diff -u rows/double-small.txt -
+"$d/paired_small" | diff -u rows/paired-small.txt -
+python3 -IBS rows/double.py "$d/double.txt" | diff -u rows/double.txt -
+"$d/paired_check" < "$d/paired.txt" | diff -u rows/paired-check.txt -
+\end{verbatim}
+\endgroup
+The SHA-256 digest of the combined triple list is
+\begin{center}\small\ttfamily
+fa3ed7166bfbdf9a71e8146fb5dff04ef747d08071527d2eca4d5e80fe15acbe
+\end{center}
+Both calculations use the same necessary conditions.
+Agreement cannot detect an error shared by the reductions.
+
+\paragraph{Provenance.}
+OpenAI Codex generated most of the text, developed the arguments
+and produced the computational checks in the project of Shenhao
+Huang. This research draft has not undergone independent human
+peer review.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{survey}
+H.~Bruhn and O.~Schaudt, \emph{The journey of the union-closed
+sets conjecture}, \href{https://arxiv.org/abs/1309.3297}{arXiv:1309.3297} (2013).
+\bibitem{chase}
+Z.~Chase and S.~Lovett, \emph{Approximate union closed conjecture},
+\href{https://arxiv.org/abs/2211.11689}{arXiv:2211.11689} (2022).
+\bibitem{gilmer}
+J.~Gilmer, \emph{A constant lower bound for the union-closed sets conjecture},
+\href{https://arxiv.org/abs/2211.09055}{arXiv:2211.09055} (2022).
+\bibitem{density}
+S.~Huang, \emph{A density threshold below 4\% for Frankl's
+union-closed sets conjecture},
+\href{https://hexagonmath.org/2612.10095v1}{Hexagon 2612.10095v1} (2026).
+\bibitem{previous}
+S.~Huang, \emph{Counterexamples to Frankl's union-closed sets
+conjecture need at least 653 sets},
+\href{https://hexagonmath.org/2612.10096v1}{Hexagon 2612.10096v1} (2026).
+\bibitem{long}
+C.~D.~Long, \emph{Any counterexample to Frankl's conjecture has at least
+601 sets and 16 elements},
+\href{https://hexagonmath.org/2612.01184v10}{Hexagon 2612.01184v10} (2026).
+\bibitem{boundary}
+C.~D.~Long, \emph{Frankl's conjecture at cube density 3/50},
+\href{https://hexagonmath.org/2612.08301v2}{Hexagon 2612.08301v2} (2026).
+\bibitem{pulaj}
+J.~Pulaj, \emph{Characterizing 3-sets in Union-Closed Families},
+\href{https://arxiv.org/abs/1903.02317}{arXiv:1903.02317} (2019).
+\end{thebibliography}
+\endgroup
+\end{document}

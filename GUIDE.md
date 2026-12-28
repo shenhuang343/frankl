@@ -8,6 +8,15 @@ These research drafts give partial results on Frankl’s union-closed sets conje
 
 ## Counterexample size and ground sets
 
+The [19-page draft](docs/frankl-projections-v1.pdf) ([TeX](docs/frankl-projections-v1.tex)) presents the rank estimate in Section 2, the size and degree bounds in Sections 3–4 and the stronger projection bounds in Sections 5–6. The commands in Section 7 use [this revision](https://github.com/shenhuang343/frankl/tree/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79). To build this PDF with pdfLaTeX, run the following in a temporary directory with the TeX file.
+
+```sh
+export SOURCE_DATE_EPOCH=1798416000 FORCE_SOURCE_DATE=1
+for i in 1 2 3; do
+  pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -file-line-error frankl-projections-v1.tex || exit 1
+done
+```
+
 - The [shorter proof from 653 to 701](rows/bridge.md) uses one interval on fifteen columns and no separate analysis at six or seven edges. Its [checks](rows/verification.md#one-interval-on-fifteen-columns) need only orders through nine bases.
 - [Two deleted columns](rows/double.md) cost at least seventeen rows on sixteen columns in a globally minimal counterexample. The proof uses the 701-member bound and counts two projections over the same exterior. See the [two enumerations](rows/verification.md#two-deleted-columns).
 - The [701-member argument](rows/ten.md) avoids the fifteen-point exclusion and gives third-largest degree at least 350. A [bound on every rank tail](rows/boolean.md) controls the number of fibres in a stopped projection. Two enumerations give [fifteen complete edges per direction](rows/orders.md) on fifteen columns under global minimality. Ten suffice for the size bound.
