@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: >-
+  Please credit this repository as "Shenhao Huang with Codex".
+  For a specific result, cite the note title, theorem or section, assumptions
+  and the permanent link to the revision used.
+title: "Partial results on Frankl's union-closed sets conjecture"
+authors:
+  - family-names: Huang
+    given-names: Shenhao
+repository-code: "https://github.com/shenhuang343/frankl"
+url: "https://github.com/shenhuang343/frankl"
+abstract: >-
+  Shenhao Huang with Codex. These English and Chinese research drafts study
+  finite union-closed families of sets. Topics include a sufficient density
+  threshold below 4%, a quantitative remainder for the Chase–Lovett binary
+  entropy inequality, and bounds on the size of a hypothetical counterexample.
+  The repository includes numerical certificates and Lean 4 proofs of selected
+  results. The general conjecture remains open. The drafts have not undergone
+  independent human peer review.
+keywords:
+  - Frankl's conjecture
+  - union-closed sets conjecture
+  - union-closed families
+  - 并闭集猜想
+  - extremal set theory
+  - combinatorics
+  - Chase–Lovett inequality
+  - binary entropy
+  - formal verification
+  - Lean 4
+  - Mathlib

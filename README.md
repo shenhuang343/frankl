@@ -1,10 +1,29 @@
-# Frankl 猜想的部分结果
+# Frankl 猜想的部分结果（并闭集猜想） · Frankl's union-closed sets conjecture
 
-**研究稿 · 2026 年 12 月 28 日 · OpenAI Codex**
+[English guide](#english-guide) · [复算 / Reproduction](#reproduction) · [Lean 4 / Mathlib](formal/README.md) · [引用 / Citation](#citation)
 
-含中英文证明和可复核的数值证书。一般情形仍未解决。本文未经人工同行评审。
+**Shenhao Huang with Codex** · 研究稿 / Research drafts · 2026 年 12 月 28 日
+
+给定有限个互不相同的有限集，其中至少一个非空，且任意两个集合的并仍在其中。是否总有一个元素出现在至少一半的集合中？这就是 Frankl 猜想，也称并封闭集族猜想。一般情形仍未解决。本仓库收录中英文研究稿与可复核的数值证书，尚未经人工同行评审。
+
+**Partial results on the union-closed sets conjecture.** Must some element occur in at least half the sets in every finite union-closed family of finite sets with nonempty union? These drafts study density thresholds, element frequencies and the minimum size of a counterexample. They include a Lean 4 proof of a quantitative remainder for the Chase–Lovett binary entropy inequality. The conjecture remains open. The drafts have not undergone human peer review.
+
+| 主要结果 | 中文 | English | 核验 · Checks |
+| --- | --- | --- | --- |
+| 补入空集后密度至少 4%，除分划代数外均有严格多数 | [密度界](envelope/proof-zh.md) | [4% density threshold and the partition algebra exception](envelope/README.md) | [证书](envelope/tables/) |
+| Chase–Lovett 不等式的定量余项，最优系数区间宽度为 $10^{-18}$ | [二元熵](rows/golden-zh.md) | [Chase–Lovett remainder and bounds on the optimal coefficient](rows/golden.md) | [Lean 4](formal/Frankl/GoldenPair.lean) |
+| 在所列熵前提下，1,000 个成员中至少 462 个含有同一元素 | [频率下界](hidden/proof-zh.md) | [Finite-size frequency bounds under entropy assumptions](hidden/README.md) | [复算](hidden/verification.md) |
+| 至多 14 个互异非零关联列的另一证明 | [十四点](rows/fourteen-zh.md) | [Alternative proof through 14 points](rows/fourteen.md) | [枚举](rows/fourteen.md#reproduction) |
+| 反例至少有 653 个成员，不调用十五点排除定理 | [653 行](rows/fifteen-zh.md) | [653-member lower bound without the 15-point theorem](rows/fifteen.md) | [复算](rows/verification.md#the-fifteen-column-interval) |
+| 依赖十五点排除等外部前提，反例至少有 701 个成员 | [701 行](rows/lift-zh.md) | [Conditional 701-member lower bound](rows/lift.md) | [前提](rows/upstream.md) |
+| 909 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [909 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
+
+<details>
+<summary>更多中文证明与核验入口</summary>
 
 [653 行的另一证明](rows/fifteen-zh.md) · [十四点的另一证明](rows/fourteen-zh.md) · [701 行条件下界](rows/lift-zh.md) · [685 行的全零事件估计](rows/eighth-zh.md) · [653 行的加权估计](rows/weighted-zh.md) · [十三点的另一种证明](rows/small-zh.md) · [二元熵不等式的定量余项](rows/golden-zh.md) · [900 行内的自由集](free/proof-zh.md) · [共用阈值与列数](common/columns-zh.md) · [混合模型](common/proof-zh.md) · [短标签与精确系数](signals/proof-zh.md) · [四列分组与频率](coupling/transfer-zh.md) · [极大列数与行数](blocks/proof-zh.md) · [全规模列数上界](columns/proof-zh.md) · [有限规模列数上界](dozen/proof-zh.md) · [有限规模频率下界](hidden/proof-zh.md) · [隐藏标签的熵估计](hidden/labels-zh.md) · [数值复核](hidden/verification.md)
+
+</details>
 
 **依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 909 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
@@ -262,6 +281,8 @@ $$
 
 关键步骤是把逐位收紧后的熵上界再次代入总熵不等式。共检验 1,815 个盒、674 项全零事件和 14,003 项末位情形。76 项末位情形至少一次用到更新后的总熵比较。[Lean 推导](formal/Frankl/FeedbackEntropy.lean)在联合估计等假设下核对更新和迭代逻辑，完整论证仍待独立核验。
 
+<a name="reproduction"></a>
+
 ## 核验方法 · Reproduction
 
 第 20 节的[复算命令](rows/verification.md#the-fifteen-column-interval)覆盖八条新增或调整的三列比较、两种算法产生的行数据、独立的有理数复算和末位检验。
@@ -414,4 +435,12 @@ These research drafts give partial results on Frankl’s union-closed sets conje
 
 - [Common thresholds](common/README.md) give $\log_2 k+D_{\mathrm{KL}}(p\Vert Q)\ge(1/h(1/2-\eta)-1)\log_2 N$ for the stated model when $p^*\le1/2-\eta$. Without a model assumption, a [count below the maximal columns](common/columns.md) gives $n-b\ge(\log_2 N-b)^2/[(1-h(1/4))b]$ for $\log_2 N>b$ and $p^*\le1/2$. [Lean and test coverage](common/verification.md).
 
-Run the forty-seven Python commands above with Python 3.10 or newer. They use only the standard library and require no network access. They verify the finite certificates. The second verifier for the all-size bound needs GMP. Additional C++20 checks cover the eight-bit first-section lists and all nonempty intersection-closed families through dimension five. The analytic arguments and dependence on earlier work are explained in each note.
+Run the [50 Python commands above](#reproduction) with Python 3.10 or newer. They use only the standard library and require no network access. They verify the finite certificates. The second verifier for the all-size bound needs GMP. Additional C++20 checks cover the eight-bit first-section lists and all nonempty intersection-closed families through dimension five. The analytic arguments and dependence on earlier work are explained in each note.
+
+## Citation
+
+Shenhao Huang with Codex. *Partial results on Frankl's union-closed sets conjecture*. [shenhuang343/frankl](https://github.com/shenhuang343/frankl) · [CITATION.cff](CITATION.cff)
+
+引用具体结论时，请注明稿件标题、所用定理或章节及版本。打开证明文件，按 `y` 将当前链接固定到该次提交，再复制地址。引用条件下界时，请同时列明所用前提。
+
+To cite a result, give the note title, theorem or section, and a link to the exact revision. Open the note on GitHub and press `y` to get a permanent link. For conditional bounds, include the assumptions.
