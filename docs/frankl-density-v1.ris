@@ -1,0 +1,17 @@
+TY  - UNPB
+AU  - Huang, Shenhao
+TI  - A density threshold below 4% for Frankl's union-closed sets conjecture
+PY  - 2026
+DA  - 2026/12/28
+UR  - https://shenhuang343.github.io/frankl/density.html
+L1  - https://shenhuang343.github.io/frankl/frankl-density-v1.pdf
+AB  - For a finite union-closed family with nonempty union, a sufficient augmented cube density for strict majority is 127947/3200000, with partition algebras as the only exceptions. We give a weighted form. Two downsets control the score in each section and the distribution of generators across sections. Exact finite certificates combine these estimates. On sixteen active elements the resulting upper bounds for a strict counterexample are 2,583 sets for odd size and 2,568 for even size, counting the empty set.
+N1  - Preprint, version 1. Primarily AI-generated. No independent human peer review.
+KW  - union-closed sets conjecture
+KW  - Frankl conjecture
+KW  - extremal set theory
+KW  - density threshold
+KW  - edge isoperimetry
+KW  - Boolean cube
+KW  - downsets
+ER  -

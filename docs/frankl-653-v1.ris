@@ -1,0 +1,17 @@
+TY  - UNPB
+AU  - Huang, Shenhao
+TI  - Counterexamples to Frankl's union-closed sets conjecture need at least 653 sets
+PY  - 2026
+DA  - 2026/12/28
+UR  - https://shenhuang343.github.io/frankl/counterexample.html
+L1  - https://shenhuang343.github.io/frankl/frankl-653-v1.pdf
+AB  - A finite union-closed family with nonempty union and at most 652 sets has an element in at least half the sets. In a counterexample at least three distinct incidence columns must each have degree at least 326. The proof uses free columns and simultaneous conditional entropy bounds for the remaining odd sizes from 601 through 651 on fifteen columns. It does not require a general exclusion of fifteen-point counterexamples.
+N1  - Preprint, version 1. Primarily AI-generated. No independent human peer review.
+KW  - union-closed sets conjecture
+KW  - Frankl conjecture
+KW  - extremal set theory
+KW  - 653 sets
+KW  - minimal counterexample
+KW  - conditional entropy
+KW  - free sets
+ER  -

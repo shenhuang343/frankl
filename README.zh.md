@@ -6,6 +6,10 @@
 
 给定有限个互不相同的有限集，其中至少一个非空，且任意两个集合的并仍在其中。是否总有一个元素出现在至少一半的集合中？这就是 Frankl 猜想（弗兰克尔猜想），也称并封闭集猜想、并闭集猜想或并封闭集族猜想。**一般情形仍未解决。** 这些由 AI 辅助撰写的研究稿尚未经独立人工同行评审。
 
+**密度阈值** · [17 页英文预印本](https://shenhuang343.github.io/frankl/frankl-density-v1.pdf) · [摘要和源码](https://shenhuang343.github.io/frankl/density.html) · [BibTeX](docs/frankl-density-v1.bib) · [RIS](docs/frankl-density-v1.ris)
+
+**反例至少含 653 个集合** · [12 页英文预印本](https://shenhuang343.github.io/frankl/frankl-653-v1.pdf) · [摘要和源码](https://shenhuang343.github.io/frankl/counterexample.html) · [BibTeX](docs/frankl-653-v1.bib) · [RIS](docs/frankl-653-v1.ris)
+
 从极小反例入手，可先读[十四点的另一证明](rows/fourteen-zh.md)和[不调用十五点排除定理的 653 行推导](rows/fifteen-zh.md)。若关注香农熵方法，[二元熵余项](rows/golden-zh.md)有完整的 Lean 证明。[短标签估计](signals/proof-zh.md)给出了另一种带条件的频率下界。
 
 | 主要结果 | 中文 | English | 核验 · Checks |

@@ -1,0 +1,897 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[margin=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{115E59}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Counterexamples to Frankl's union-closed sets conjecture need at least 653 sets},
+ pdfauthor={Shenhao Huang},pdfkeywords={union-closed sets, Frankl conjecture, entropy, finite certificates}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape A 653-set lower bound for Frankl's conjecture}
+\fancyhead[R]{\small Shenhao Huang}
+\fancyfoot[C]{\thepage}
+\setlength\parindent{1.3em}
+\setlength\emergencystretch{1.6em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\rev}{33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460}
+\newcommand{\src}[2]{\href{https://github.com/shenhuang343/frankl/blob/\rev/#1}{#2}}
+\title{Counterexamples to Frankl's union-closed sets conjecture need at least 653 sets}
+\author{Shenhao Huang}
+\date{28 December 2026}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\newcommand{\ep}{\varnothing}
+\newcommand{\Rstar}{R_{\ast}}
+\newcommand{\targ}{T_{\ast}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Counterexamples to Frankl's union-closed sets\\[4pt]
+conjecture need at least 653 sets\par}
+\vspace{12pt}
+{\large\href{https://orcid.org/0009-0009-0442-9959}{Shenhao Huang}}\par
+\vspace{4pt}28 December 2026
+\end{center}
+\begin{abstract}
+We give a computer-assisted argument that a finite union-closed family with
+nonempty union and at most 652 members has an element in at least half its
+members. In a counterexample at least three distinct incidence columns must
+each have degree at least 326. The critical case is a minimum counterexample
+on fifteen columns with 601 to 651 members. After a prefix of at most three
+columns we use six or seven free columns at the end of an entropy chain.
+A failed lower bound on the total entropy gain imposes simultaneous upper
+bounds on conditional input entropies. Testing their sum against the entropy
+of the tilted input closes the remaining cases. This route needs no theorem
+excluding every counterexample on fifteen points. The finite certificates
+and partial Lean formalizations are linked below. This primarily AI-generated manuscript has not undergone independent human peer review.
+\end{abstract}
+
+\section{The bound and its dependencies}
+Let $\F$ be a finite family of distinct finite sets, closed under pairwise
+union, with $\Omega=\bigcup\F\ne\ep$. Write $m=|\F|$ and
+$\deg(i)=|\{A\in\F:i\in A\}|$. Call a member a \emph{row} and the vector
+$(\ind_{i\in A})_{A\in\F}$ a \emph{column}. A strict counterexample to
+Frankl's conjecture satisfies $2\deg(i)<m$ for every $i\in\Omega$.
+
+\begin{theorem}\label{thm}
+Every strict counterexample has at least $653$ members. At least three
+distinct nonzero columns have degree at least $326$.
+\end{theorem}
+
+Entropy growth under independent unions, used by Gilmer~\cite{gilmer}
+and Chase and Lovett~\cite{chase}, also yields finite size restrictions.
+Long~\cite{long} developed a tilted input law, row estimates and entropy
+comparisons on short prefixes for this purpose. We use those methods and
+some of his numerical parameters. This paper reorganizes the size argument
+in the author's archive~\cite{archive}, focusing on how to avoid assuming
+the fifteen-point exclusion in the passage from small grounds to 653.
+The linked proofs and finite calculations are part of the argument.
+The separate 701-set bound in
+\src{rows/lift.md}{the extended calculation} remains conditional on
+the fifteen-point exclusion and its local inputs. The unrestricted
+conjecture remains open.
+
+Suppose there is a strict counterexample with at most $652$ rows. Minimize
+$m$ globally and then $n=|\Omega|$. Merging equal columns preserves the
+rows and all retained degrees, so the columns are distinct. If $m$ is
+even, deleting an inclusion-minimal row preserves closure and leaves
+degrees at most $m/2-1$, a contradiction. Here $m>2$ by strict failure,
+so the union after deletion is nonempty. When needed, replace a minimal
+row by $\ep$. This preserves strict failure and closure. Minimality rules
+out losing or identifying columns. Henceforth
+\[
+ \ep\in\F,\qquad m=2d_*+1,\qquad \deg(i)\le d_* .
+\]
+A singleton row would inject the omissions of its point into the occurrences
+by union. A pair row would inject the rows missing both points into the
+rows containing both, forcing the degree sum to be at least $m$.
+Thus both types of rows are absent.
+
+Mark $M_i=\bigcup\{A\in\F:i\notin A\}$. Its missing points are those
+whose columns are contained in column $i$, with containment understood
+as containment of supports. These marks are distinct proper rows. None is
+empty since at least two distinct rows miss $i$. A maximal column occurs
+in all marks except its own and in $\Omega$, so $n\le d_*$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Columns & Odd $m$ & Final bits & Direct & Other boxes & Calculation\\
+\midrule
+15 & 31--559 & 6 & 682 & 1,119 & \src{rows/range.md}{Stage 0}\\
+15 & 561--599 & 6 & 608 & 1,193 & \src{rows/range.md}{Stage 1}\\
+16--308 & 33--617 & 7 & 600 & 1,201 & \src{rows/range.md}{Stage 2}\\
+16--319 & 619--639 & 7 & 579 & 1,222 & \src{rows/range.md}{Stage 3}\\
+16--325 & 641--651 & 7 & 564 & 1,237 & \src{rows/weighted.md}{Weighted estimate}\\
+15 & 601--651 & 6 or 7 & 579 & 1,236 & \src{rows/fifteen.md}{Fixed dimension}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The table lists every remaining possibility once $n\ge15$ is known.
+The direct column counts parameter boxes excluded before the final bits are
+used. In the first five lines we take the local inequalities and
+calculations on the indicated ranges from the linked arguments. Their
+earlier conclusions about minimum size or dimension play no role here.
+In particular, applying a calculation for $n\ge16$ is legitimate only
+within that case. We never minimize subject to a lower bound on $n$.
+
+\section{Structural inputs}
+\paragraph{Small grounds.}
+We use two finite results from~\cite{archive}. In each result a minimum is
+taken separately under an \emph{upper} bound on the number of columns,
+so projections and deletions used in proving the structural lemmas
+preserve the restriction.
+
+First, the \src{rows/small.md}{proof through thirteen points} uses
+$m>1+12n$ for $m\le4096$ from the \src{dozen/README.md}{column estimate}.
+For $n\le6$ this already contradicts $m\le2^n$. For $7\le n\le13$, the
+first four sections of the minimum-shadow order, with
+$q=(.0335,.0100,.0237,.0890)$, give
+\[
+ \tfrac76m+n-\tfrac76\le n+\sum_{s=1}^4 2^{n-s}q_s+
+ \sum_{s=5}^{n-2}(s-4)\left\lfloor 2^{n-s}/3\right\rfloor .
+\]
+The \src{rows/four.py}{692-leaf check} gives odd upper bounds
+$3,9,23,51,107,227,465$, respectively. Only $n=12,13$ remain,
+with $147\le m\le465$. Five free final columns suffice for
+\src{rows/small.cjs}{the size calculation} on this rectangle.
+Of 1,801 boxes, 953 pass directly and 848 require six choices of the
+number of low-entropy positions.
+
+Second, the \src{rows/fourteen.md}{proof on fourteen points} uses the
+first eight sections of the same order and enumerates the family $P$
+of rows contained in the last six points. At a step with $r$ remaining
+points $V$, choose $i$ to minimize the size of
+\[
+ U_i(V)=\{Y\subseteq V:\exists A\in\F,\ i\in A\subseteq Y\}.
+\]
+The \src{audit/density-zh.md}{ordering lemma} gives $3|U_i(V)|<2^{r-1}$.
+Starting at the final two points, extend by one point at a time, checking
+closure, the shadow rule and local restrictions on triples and five-sets.
+The \src{rows/six.py}{enumeration up to permutation} leaves 10,607 classes.
+An \src{rows/six_audit.py}{ordered enumeration} gives 129,002 families.
+The \src{rows/six.json}{120 local weight certificates} eliminate patterns
+by fixing every outside coordinate and summing weighted degrees within
+each resulting layer. Each layer is closed under union and under adjoining
+internal rows. To bound its total signed weight below one can close just
+its negative-weight members under these operations. Adding back the
+omitted members cannot decrease the total. This yields
+\[
+ \sum_{A\in P}(107-16|A|)\le602,\qquad
+ 8m+99\le4316+602 .
+\]
+Thus $m\le601$ by parity. The column estimate gives $m\ge171$ and
+\src{rows/fourteen.cjs}{the fourteen-column calculation} excludes
+$171$--$539$, $541$--$579$ and $581$--$601$ using six final positions.
+It uses the entropy estimates below with its own parameters and does
+not require any prior lower bound of 601. This proves $n\ge15$.
+
+\paragraph{Free sets.}
+A set of columns is \emph{free} if it contains no nonempty row. The
+\src{free/README.md}{free-set theorem} of~\cite{archive} gives a free six
+in any twelve points and a free seven in any thirteen for $m\le900$.
+We also use its \src{free/trace.md}{local counting refinement}. If twelve
+points contain no free seven, at least 186 rows including $\ep$ lie
+entirely within those twelve. These statements concern containment
+before projection.
+
+\paragraph{Edges.}
+A complete edge in direction $i$ is a pair of rows $A,A\cup\{i\}$ with
+$i\notin A$. Call $A$ its base. Use the direction properties of
+Long~\cite[Lemmas 4 and 11]{long} in the
+\src{rows/directions-zh.md}{form proved for a global minimum}.
+Each direction has at least five complete edges, including the one
+based at $M_i$. Every other base is ordinary, meaning neither $\ep$
+nor the top nor a mark. Indeed adding $i$ to $M_j$ for $j\ne i$
+would contradict maximality of $M_j$ among rows missing $j$.
+
+For nonnegative weights $w_i$ summing to one, supported on maximal
+columns, set $s(A)=\sum_{i\in A}w_i$ and
+$\sigma=\sum_i w_i(d_*-\deg(i))$. If there are five or six edges,
+four distinct ordinary bases $A,D,B,C$ satisfy
+\begin{equation}\label{directions}
+ s(B)+s(C)-\tfrac12(s(A)+s(D))+\tfrac12\sigma\ge 1-w_i .
+\end{equation}
+With five, $A\subsetneq D\subsetneq B,C\subsetneq M_i$ and
+$B\cup C=M_i$. Then the same inequality holds without $\sigma/2$.
+
+\section{A row inequality with an exceptional empty row}
+All logarithms are natural. Put $F(s)=\exp(-1.78s-3.27s^2)$ and choose
+the weights above to minimize $\E_U\int_{s(A)}^1 F(t)\,dt$, where $U$
+is uniform on $\F$. Use $L=1$ in the first five lines of the table
+and $L=1.46$ in its final line. Define
+\[
+ f_{\ep}=L,\qquad f_A=F(s(A))\quad(A\ne\ep),\qquad
+ mh=\sum_A f_A,\qquad \nu(A)=f_A/(mh).
+\]
+Let $X,Y$ be independent with law $\nu$, let $\pi$ be the law of
+$Z=X\cup Y$, and write
+\[
+ p=\E s(X),\qquad q=1-p,\qquad W=\E s(X)^2,\qquad
+ \lambda=\ph q,\qquad \ph=(1+\sqrt5)/2.
+\]
+The one-sided derivative toward any maximal column gives
+$\E_{A\sim U} F(s(A))\ind_{i\in A}\le\E_U F(s)s$, with the expectations here
+taken over uniform rows. The exceptional numerator affects neither
+side. Every column is contained in a maximal one, so its probability
+under $\nu$ is at most $p$, with equality on the support of the weights.
+Monotonicity gives $p\le\E_U s<1/2$. Jensen's inequality gives
+$h\ge e^{-5.05/2}>.07$. Also $F(s)\le1/(1+s)\le1-s/2$ and
+$\sum_A s(A)\ge5$ by the edge count, so $h<1$. We have $p^2\le W\le p$
+and
+\begin{equation}\label{entropy}
+ H(X)=\log(mh)+1.78p+3.27W-\frac{L\log L}{mh},\qquad
+ m\pi_{\ep}=\frac{L^2}{mh^2}.
+\end{equation}
+
+Write $G=H(Z)-\lambda H(X)$ and $G_I=H(Z_I)-\lambda H(X_I)$ for
+a list $I$ of columns. For any order, let $b,b'$ denote the input and
+output conditional entropies of one position given the respective
+earlier positions. If $x$ is the conditional probability of input
+absence and $y$ an independent copy, conditioning on both input
+histories gives $b'\ge\E h_2(xy)$, where $h_2$ is binary entropy.
+Chase and Lovett~\cite[Corollary 3.2]{chase} give
+\[
+ h_2(xy)\ge\tfrac{\ph}{2}\{xh_2(y)+yh_2(x)\}.
+\]
+Thus $\Delta=b'-\lambda b\ge0$ since $\E x\ge q$. The quantitative
+remainder of~\cite{archive} is unnecessary.
+
+Draw columns $i,j$ independently with weights $w$, and put
+$T=T_{ij}=\Pr(i\in X,j\notin X)$. Equal marginals on the support give
+\begin{equation}\label{moments}
+ \E T=p-W,\quad \E s(Z)=2p-p^2,\quad
+ \E s(Z)^2=p^2+2qW+\E T^2,
+\end{equation}
+the last by averaging $1-2q^2+(q-T)^2$.
+
+\paragraph{Auxiliary moments.}
+The certificates use functions satisfying
+$\E P_j(s(Z))\ge2h\E H_j(s(X))-h^2\xi_j$.
+For $P_j=e^{-bs}$, $b>0$, take $H_j=ae^{-ds}$ and
+$\xi_j=a^2e^{(b-d)^2/b}$. Draw a Poisson number $K$ of columns of mean
+$b$ with replacement according to $w$. If $Q$ is the conditional
+probability that $X$ misses them all, expand the nonnegative expectation
+of $(Q-ah e^{b-d}(d/b)^K)^2$.
+
+For $P_j=(1-s)^k$, put $f=1-s$, $D_k=\binom k2$ and take
+\[
+ H_j=af^k+D_k(a'/14)sf^{k-1},\qquad
+ \xi_j=a^2+(n-1)D_k(a'/14)^2 .
+\]
+Decompose $(\sqrt{w_i}\ind_{i\notin X})_i=f_X(\sqrt{w_i})_i+z_X$
+orthogonally. Then $\|z_X\|^2=s_X f_X$, where $s_X=s(X)$ and
+$f_X=1-s_X$. Expand $f_Z^k=(f_X f_Y+\langle z_X,z_Y\rangle)^k$.
+Each expected term is a nonnegative multiple of a squared tensor norm.
+Keep orders zero and two, using rank at most $n-1$ for the second
+moment matrix, to obtain
+\[
+ \E f_Z^k\ge(\E f_X^k)^2+
+ \frac{D_k}{n-1}(\E s_Xf_X^{k-1})^2 .
+\]
+Take tangents at $ah$ and $(n-1)a'h/14$ respectively.
+
+\paragraph{Slack on rows.}
+For each box in $(p,h,W)$ use coefficients with $B,t,r_0,\beta_j\ge0$.
+Set
+\begin{align*}
+ P(s)&=c+As-Bs^2+\sum_j\beta_jP_j(s),\qquad V(s)=e^{P(s)},\\
+ J(s)&=V(s)-ts-F(s)\left(z+us+vs^2+2\sum_j\beta_j H_j(s)\right).
+\end{align*}
+Take $c_0\ge\sup J$, $c_2\ge\sup_s[J(s)-r_0(1-s)]$ on $[0,1]$.
+Put $g(s)=c_0-J(s)$, $\ell(w)=c_2+r_0w-J(1-w)$ and
+$D_0=z+2\sum_j\beta_j H_j(0)$. Since $s(M_i)=1-w_i$, define
+\begin{align*}
+ mQ_m&=d_*t+(m-n-2)c_0+nc_2+J(0)+J(1)+r_0-(L-1)D_0,\\
+ mD_J&=t\sigma+\sum_{A\ {\rm ordinary}}g(s(A))+\sum_i\ell(w_i).
+\end{align*}
+Then $D_J\ge0$ and $Q_m-D_J=\E_U(J+ts)-(L-1)D_0/m$.
+This adjustment changes the expression at just the empty row, including
+when other rows have score zero.
+
+Let $D(x,y)=x\log(x/y)-x+y$ with the continuous value at $x=0$.
+Write $R=\sum_A D(\pi_A,V(s(A))/m)=R_0+\Rstar$, separating $\ep$
+from the nonempty rows. Closure ensures $\sum_{A\in\F}\pi_A=1$.
+Expanding $R$ gives
+$0=1+H(Z)-\log m+\E P(s(Z))-\E_U V+R$.
+Substituting the moments cancels the $H_j$ terms and gives
+\begin{equation}\label{master}
+\begin{aligned}
+ 0\ge{}&1+\lambda H(X)-\log m+c+A(2p-p^2)-B(p^2+2qW)\\
+ &-h^2\sum_j\beta_j\xi_j-h(z+up+vW)-Q_m\\
+ &+G+R_0+\Rstar+D_J-B\E T^2 .
+\end{aligned}
+\end{equation}
+
+\section{The prefix and the choice of final columns}
+Write $m_0,M$ for the extreme sizes in a line of the table and use
+subscripts $-,+$ for box endpoints. Let $I$ be a list of at most three
+positive-weight columns. Repetitions count once in the reading order.
+Put $H_I=H(X_I)$, $x=\Pr(X_I=0)$. On designated triples the certificate
+uses
+\begin{equation}\label{reserve}
+ G_I^*=G_I-d\pos{H_0-H_I}-c_*\ind_{\{x\ge .200\}},
+ \qquad d=.00132 .
+\end{equation}
+Here $H_0,c_*\ge0$ are local to the comparison. On unadjusted lists set
+$G_I^*=G_I$. Include the empty list with value zero. Choose $I$
+maximizing $G_I^*$ over the lists in the comparison and write
+$\Gamma^*=G_I^*$. This choice precedes all subsequent ordering decisions.
+
+\paragraph{A finite prefix estimate.}
+Let $\mu=p-W$ and $D=\max T_{ij}$ on the support. The two simplest
+modes use $\Gamma^*\ge0$ or the gain on a pair at distance $D$.
+The latter is
+\[
+ H(a,q^2-a,q^2-a,1-2q^2+a)-\lambda H(q-D,D,D,p-D),
+ \quad a=(q-D)^2 .
+\]
+We have $\E T^2\le D\mu-(D-1/3)_+(\mu-D/2)_+$.
+Indeed, distances above $1/3$ form a triangle-free graph since each
+row separates at most two pairs of a triple. If $u_i$ is the weight
+of the neighbors of $i$, then $u_i+u_j\le1$ on edges. Averaging yields
+$2(\sum_i w_i u_i)^2\le 2\sum_i w_i u_i^2\le\sum_i w_i u_i$, hence
+$\Pr(T>1/3)\le1/2$. Combine $T^2\le DT$ with
+$T^2\le T/3+\ind_{\{T>1/3\}}D(D-1/3)_+$.
+
+The remaining modes use the
+\src{rows/triples-zh.md}{three-column comparison lemma} of the archive,
+in the form
+\begin{equation}\label{triple}
+ \Gamma^*-B\E T^2\ge-BC\mu-a(p)
+\end{equation}
+for a tabulated threshold $C$ and affine function $a$. It is a finite
+input on specified intervals of $p$ and, where required, $\mu$.
+The \src{rows/triples.cjs}{base checks} cover 104 comparisons. Extensions
+check the parent domain and quadratic coefficient. A modified comparison
+must be verified with its deductions in place. In the signed tests the
+quantity substituted is $\max(0,G_I^*)$, since the tested expression is
+nonincreasing in its nonnegative argument. To bound the first deduction,
+take an affine upper tangent $U$ to $H_I$ and a lower bound $U_-$ on that
+tangent throughout a cell. Since $\lambda\ge d$,
+\[
+ -\lambda H_I-d\pos{H_0-H_I}\ge -\lambda U-d\pos{H_0-U_-}.
+\]
+With triple intersection probability $y$ and three pair distances $d_i$,
+inclusion-exclusion gives $x=1-\sum_i d_i-y$. Retain the entire second
+deduction on a cell unless its upper bound on $x$ is below $.200$.
+The \src{rows/eighth.md}{adjusted comparisons} use only triples with at
+least two distinct active columns when the second deduction is needed.
+
+\paragraph{The target.}
+The tangent to $D(a,b)$ at $a=e^{-v}b$ gives
+$D(a,b)\ge (1-e^{-v})b-va$. Hence for $v\ge0$
+\[
+ MR_0\ge mR_0\ge(1-e^{-v})V(0)-vL^2/(m_0 h_-^2).
+\]
+Use this and the prefix estimate in \eqref{master}. Define $\targ$ as an
+upper bound on minus $M$ times the resulting lower estimate, leaving out
+$G-G_I+\Rstar+D_J+G_I-G_I^*$. Consequently a contradiction follows from
+\begin{equation}\label{target}
+ \mathcal L=M(G-G_I+\Rstar+D_J+G_I-G_I^*)>\targ .
+\end{equation}
+If $\targ<0$, all remaining terms are nonnegative and the box is finished.
+
+The \src{rows/range.cjs}{range checker} minimizes the size-dependent
+part over every odd $m$ in the range. For variable dimension, each
+additional column contributes $(c_0-c_2)/m$ to the row estimate and
+costs $h^2\sum_j\beta_j(\xi_j(n+1)-\xi_j(n))$ in the moment estimate.
+Use $m=M$ for the first term when $c_0\ge c_2$, and $h=h_+$ for the cost.
+Accumulate any negative difference over the full dimension interval.
+At $n=15$ count exactly fifteen marks and use $\xi_j(15)$.
+When $L=1.46$, the scaled change in the right side of
+\eqref{master}, apart from the separate empty divergence, at fixed
+$p,h,W$ is
+\[
+ \frac{M}{m}\left((L-1)D_0-\lambda L\log L/h\right).
+\]
+For a lower bound $a$ on the bracket take $\min(a,Ma/m_0)$.
+
+\paragraph{The last line of the table.}
+Fix $n=15$, $m_0=601$ and $M=651$. Place the chosen prefix first
+and a free set of $k$ positions last. At least $15-3-k$ positions
+remain between them. The zero input history at any final position
+then comes only from $\ep$. The following choices cover the
+\src{rows/fifteen.cjs}{box tests}.
+\begin{itemize}
+\item When six positions suffice, use twelve columns outside the prefix
+and take a free six. The simple modes with at most two prefix columns
+can use a free seven in thirteen columns.
+\item In boxes testing both lengths, take seven for an empty prefix or
+an unadjusted pair. On an adjusted triple with $x\ge.200$, use six
+at the reduced target $\targ-Mc_*$ by \eqref{reserve}.
+\item On an adjusted triple with $x<.200$, choose twelve columns outside
+$I$. If they contain a free seven, use it at target $\targ$. Otherwise
+there are at least 185 nonempty internal rows. Each is ordinary since
+it misses two distinct active columns.
+\end{itemize}
+
+In the last alternative the internal rows satisfy
+$\sum F(s)\le .200Mh_+-L$ and $\sum m\pi_A\le .040M$ since
+$\Pr(Z_I=0)=x^2$. For $v,t'\ge0$ and
+$0\le b_*\le\inf_s(V(s)+g(s)+t'F(s))$, the same divergence tangent gives
+\begin{equation}\label{zero}
+ M(\Rstar+D_J)\ge(1-e^{-v})\{185b_*-t'(.200Mh_+-L)\}-.040Mv.
+\end{equation}
+The certificate tests this bound alone against $\targ$, without adding
+any suffix contribution. In the first five lines of the table we can
+take the indicated free set directly outside any three-column prefix.
+
+\section{Estimating the remaining entropy gain}
+
+\subsection{Choosing low-entropy positions}
+Choose positions backwards from the end. A remaining final position
+is eligible if its input entropy, conditioned on all columns except
+itself and the already chosen positions, is below the next threshold
+$\theta_j$. Choose a lightest eligible position. Stop when none exists.
+The thresholds are nonincreasing. Removing conditions can only increase
+entropy, so the selected weights are nondecreasing in selection order.
+Call these $r$ positions low and number them $1,\ldots,r$ backwards.
+Every other final position has entropy at least the next threshold when
+read. For the fixed fifteen-column calculation the threshold lists are
+\[
+\begin{array}{ll}
+ k=6 & (.038,.037,.036,.035,.032,.027),\\
+ k=7 & (.037,.037,.037,.036,.035,.032,.026).
+\end{array}
+\]
+The weighted calculation at $n\ge16$ uses the second list.
+Stages 0--3 take the first $k$ entries of
+$(.026,.025,.024,.022,.020,.019,.017)$.
+
+\paragraph{A scalar bound.}
+For $a(x)=h_2(x)/x$ the \src{rows/verification.md}{scalar checks}
+certify lines $(c',k')$ with $0\le c'<.38196$ and
+$a(x^2)\ge a(x)(\ph+c'-k'a(x))$ on $0<x<1$.
+Let $x$ again denote the conditional absence probability of a bit,
+$d_x=\Pr(x=1)$ and $Q=1-p_+$. For any
+$0\le d'\le\min(d_x,Q)$ we have
+\begin{equation}\label{scalar}
+ \Delta\ge b\{.38196d'+c'(Q-d')-k'b\}.
+\end{equation}
+Indeed the two cross terms with $x=1$ give $2d_x b$.
+If $b>0$, reweight histories with $x<1$ by $x$, normalizing by
+$v=\E x-d_x$. The new variable $R$ satisfies $\E a(R)=b/v$.
+For $0<c\le1$, $a(cx)$ is convex as a function of $a(x)$.
+The derivative ratio $\log(1-cx)/(c\log(1-x))$ is the average of
+$c^{j-1}$ with weights proportional to $x^j/j$, nonincreasing in $x$,
+while $a(x)$ decreases. Two applications of Jensen give
+$\E a(RR')\ge a(t^2)$ for independent copies and $a(t)=b/v$.
+Adding $v^2 a(t^2)$ to the cross terms and using
+$\E x\ge q\ge Q$ and $2-\ph>.38196$ proves \eqref{scalar}.
+The case $b=0$ follows directly.
+
+On a free suffix, $d_x\ge L/(Mh_+)$. In addition, pooling the input
+history pairs $(0,a),(a,0),(a,a)$ for a nonzero history $a$ improves
+the output bound. Write $\alpha_a$ for its probability and $x_a$ for
+its conditional absence probability. The two groups have masses
+$2L\alpha_a/(mh)$ and $\alpha_a^2$, and probabilities $x_a,x_a^2$.
+Concavity of $h_2(x)+2x^2$ gives an extra amount $J'$ with
+\[
+ mJ'\ge 2\sum_{a\ne0}
+ \frac{\alpha_a x_a^2(1-x_a)^2}{1/(m\alpha_a)+h/(2L)} .
+\]
+At most $m/2$ histories have both values possible. Cauchy--Schwarz
+and $h_2(x)\le\log 2-1/2+2x(1-x)$ give
+$MJ'\ge(b-.194)_+^2/(1+h/L)$.
+For several high positions the
+\src{rows/advance.md}{simultaneous estimate} also bounds the entropy of
+$j$ chosen bits on a history containing $t$ rows by
+$\log\min(t,2^j)$. The recursion takes the smaller of the bound with
+all entropies at least $.450$ and the bound with one below $.450$
+and one fewer position, retaining the separate single-bit bounds as
+well. In these calculations the quadratic penalty uses $h_+/L$.
+
+\paragraph{Ambiguous histories.}
+Let $\omega=\sum_{j=1}^r w_j\in[l,u]$ and let $w_+$ bound the current
+weight above. At step $j$ the weight still unread, including this bit,
+is at most $\tau=\min(jw_+,ju/r)$ by the order of selection. Put
+\[
+ \HH(a,b)=(a+b)\log(a+b)-a\log a-b\log b,\qquad
+ v(t)=\exp(-8.32t+3.27t^2).
+\]
+For simultaneous ceilings $b_i\le y_i$ on the low positions,
+\begin{equation}\label{amb}
+ \E[x\ind_{\{x<1\}}]\le
+ b/\HH(1,v(\tau))+.722\sum_{i<j}y_i .
+\end{equation}
+Indeed no ambiguous history contains the empty row. Its input masses
+have pairwise ratios at least $v(\tau)$ since scores differ by at
+most $\tau$. If its absent mass is $a$ and its largest absent row
+has mass $ca$, the present mass is at least $ca\,v(\tau)$.
+The current entropy thus includes at least $ca\,\HH(1,v(\tau))$.
+The entropy remaining on the absent side is at least
+$2a(\log 2)(1-c)$ by decomposing the sorted conditional distribution
+into uniform initial segments and using
+$\log k\ge2(\log2)(1-1/k)$. Sum over histories and use
+$.722\cdot2\log 2>1$. Subtracting the right side of \eqref{amb}
+from $Q$ gives another lower bound on $d_x$.
+
+\subsection{Using complete edges jointly}
+A local trial first obtains a slope $\Delta\ge z b$ by
+\eqref{scalar} and \eqref{amb}. For a common fraction $\eta=1/T_0$
+of output entropy and $\bar\lambda=\ph(1-p_-)$ this gives
+\[
+ \Delta\ge\eta b'+\alpha b,\qquad
+ \alpha=(1-\eta)z-\eta\bar\lambda .
+\]
+When $\alpha<0$ use $\alpha b\ge\alpha y_j$.
+For a positive coefficient the input entropy can be bounded below
+by conditioning on every other column. Each complete edge then
+contributes $\HH(F(s),F(s+w))/(mh)$ for its base score $s$ and
+direction weight $w$.
+
+\paragraph{Weighted refinement.}
+The \src{rows/weighted.md}{weighted calculation} uses
+$K_g(x)=\min(h_2(x),g(1-x))$ with a scalar $g>0$.
+The kernel
+\[
+ L_1(x,y)=xh_2(y)+yh_2(x)-h_2(xy)
+ =\sum_{k\ge1}\frac{(x-x^{k+1})(y-y^{k+1})}{k(k+1)}
+\]
+is positive semidefinite by the logarithm series. The 60 diagonal
+checks give, for the selected $t>0$ and $A>D>0$,
+\[
+ L_1(x,x)\le (x+t h_2(x))\{A h_2(x)-(A-D)K_g(x)\}.
+\]
+The first $x$ on the right may be replaced by $x\ind_{\{x<1\}}$.
+Let $U$ bound the mean of that first factor, using \eqref{amb} and
+$t y_j$, and write $k_g=\E K_g(x)$. Cauchy--Schwarz for the kernel
+and the arithmetic-geometric mean inequality give
+$b'\ge2\E[x]b-U(Ab-(A-D)k_g)$ by averaging over independent copies.
+Thus for $R'=.38196Q-\bar\lambda/(T_0-1)$ and $AU\le R'$,
+\[
+ \Delta\ge\eta b'+(1-\eta)(R'-DU)k_g .
+\]
+Here $(1-\eta)(R'-AU)(b-k_g)\ge0$ was dropped.
+The homogeneous function $\min(\HH(a,b),gb)$ is superadditive.
+When $g v(w_+)\ge\HH(1,v(w_+))$, the ratio of present to absent
+edge mass is at least $v(w_+)$, so the minimum retains the full edge
+entropy. This justifies using the stronger eligible coefficient on
+complete edges.
+
+\paragraph{The output term.}
+For a subset of directions using $\eta b'$, the sum of their $b'$
+bounds below their joint conditional entropy given the complement.
+In each layer of this complement remove the empty-row mass first.
+Conditional entropy in homogeneous form is nondecreasing in each
+mass, and no complete edge meets $\ep$. Set $a_i=m\pi_i$,
+$v_i=V(s_i)$, $a=\sum a_i$ in the remaining layer and
+$p'=1/(1-\eta)$. Nonnegative relative entropy with reference
+probabilities proportional to $v_i^{p'}$ gives
+\begin{equation}\label{norm}
+ \sum_i D(a_i,v_i)+\eta\left(a\log a-\sum_i a_i\log a_i\right)
+ \ge\sum_i v_i-\|v\|_{p'}+D(a,\|v\|_{p'}).
+\end{equation}
+The difference of norms telescopes over binary merges with gain
+$g_\eta(a,b)=a+b-\|(a,b)\|_{p'}$. This function is monotone,
+homogeneous and superadditive. With parallel pairs $(a_i,b_i)$ and
+positive auxiliary weights $u_i$, H\"older's inequality gives a
+combined gain of at least
+$\sum_i (u_i/\sum_j u_j)^\eta g_\eta(a_i,b_i)$.
+
+Average over a uniform order of the $r$ low positions, allowing dummy
+steps for unused positions. With equal weights, if $j$ directions
+precede the given one, the expected number of parallel pairs sharing
+its merge among $e$ retained edges is at most
+$\min(2^j,1+(e-1)j/(r-1))$ for $r>1$, and is one for $r=1$.
+Each other base must differ on at least one already merged coordinate.
+Use convex interpolation of $k^{-\eta}$ at positive integers.
+The fixed-dimension test keeps at most eight edges per direction
+including the mark. For five edges choose representatives from
+$D\setminus A,B\setminus C,C\setminus B$ in \eqref{directions}.
+On these columns the base masks are $0,1,3,5,7$. The weighted test
+assigns them respective weights $1,1,6,6,14$. Include any outside
+representatives in the random order for comparison only. A pair
+sharing a merge must agree on representatives still to come. Sum
+the possible weights subject to that restriction to bound the
+denominator above. The empty and full subsets of earlier representatives
+each have probability $1/4$, and each other subset has probability
+$1/12$.
+
+For example, with discount $\delta$ the scaled contribution from an
+ordinary edge has the lower bound
+\[
+ \frac{\alpha_+}{h_+}\HH(F(s),F(s+w))+
+ \delta g_\eta(V(s),V(s+w))+\frac{g(s)}r ,
+\]
+with any negative input term counted separately as above. For the
+marked edge use its full mark slack once in place of $g(s)/r$.
+Nonnegative contributions scaled by $m$ are valid at scale $M$.
+To use \eqref{directions}, shift the two lower base expressions by
+$+\kappa s/2$ and two upper ones by $-\kappa s$, then add
+$\kappa(1-w)$. For six edges require $\kappa\le2t/r$ so at most
+$t\sigma/r$ is used. With five edges no degree slack is needed.
+The remaining ordinary edges can always be used unshifted.
+
+\paragraph{Marks and middle positions.}
+Increase low mark slacks by $\rho w$ and the others by $\lambda_* w$,
+where $\lambda_*\ge\max(0,\rho)$. If $L_*\ge0$ is a common lower bound
+on $\ell(w)+\lambda_* w$, retain outside the low positions
+\[
+ (n-r)L_*-\lambda_*+(\lambda_*-\rho)l .
+\]
+This follows by subtracting the total increase and using $\omega\ge l$.
+For $\rho<0$ take the right endpoint of a weight cell in a lower bound
+on $\rho w$.
+
+One can add $ab$ with $a=.830$ to each $M\Delta$ after the prefix
+and deduct $a(H(X)-H_I)$ in total. On adjusted triples $Md\ge a$
+allows the deduction to be replaced, using \eqref{reserve}, by
+$a(H(X)-H_0)$. An empty list leaves three extra middle positions,
+an unadjusted pair one. Their estimates must cover the corresponding
+deficit $a(H_0-H_I)_+$ or the credit is reduced. The
+\src{rows/weighted.md}{middle-position calculation} applies
+\eqref{scalar} with $d'=0$ on intervals of width $.00025$.
+For intervals starting below $.008$ it can use the marked edge
+in \eqref{norm}, subtracting any mark slack already counted. These
+merges take place after the low positions. At each such step only
+one pair is used, so monotonicity gives its full gain even when
+several marks share the top.
+
+\section{Retesting the total input entropy}
+We now explain the extra test for $n=15$, $601\le m\le651$.
+Keep fixed the prefix, suffix order, $r$, output fraction and a cell
+$[l,u]$ for the total low weight. Write $B_*$ for the target after
+any $Mc_*$ deduction and $\mathcal L_*$ for the left side of
+\eqref{target} with the same deduction. Write $A_*$ for the fixed
+part of its lower bound, including the high and middle positions,
+outside marks and prefix corrections. For each low position put
+\[
+ D_j=M\Delta_j+\ell(w_j)+\rho w_j .
+\]
+A trial value $z_j$ is supported if either $D_j\ge z_j$ or the edge
+calculation gives $z_j$ whenever $D_j<z_j$. In the latter case one
+may tighten the entropy ceiling under this local supposition by
+\eqref{scalar} and \eqref{amb}. A trial at a larger value also suffices
+if its two branches both give the stated lower bound.
+
+\begin{lemma}\label{feedback}
+Suppose $b_j\le y_j$ simultaneously, and $z_j$ are supported with
+the common choices above. Under $\mathcal L_*\le B_*$, each position
+satisfies
+\begin{equation}\label{ceiling}
+ D_j\le U_j:=B_*-A_*-\sum_i z_i+z_j .
+\end{equation}
+On a weight cell where $\ell(w_j)+\rho w_j\ge v_j$ and
+$\Delta_j\ge s_j b_j$ with $s_j>0$, it follows that
+$b_j\le\min(y_j,(U_j-v_j)/(Ms_j))$.
+\end{lemma}
+\begin{proof}
+For any subset of positions require their direct expressions $D_j$.
+Of the remaining ones merge precisely those with $D_i<z_i$, using
+\eqref{norm} once for the whole subset requiring edges. The fractions
+$1/r$ for ordinary slacks and the bounds on degree slack prevent double
+counting. The common output fraction and the dummy steps in the average
+leave the edge estimates valid for this subset. Use the middle merges
+last. Thus $A_*+\sum_i z_i$ remains a lower bound with any prescribed
+terms $z_j$ replaced by $D_j$. Prescribing just $j$ gives
+\eqref{ceiling}. The second conclusion follows by substitution.
+\end{proof}
+
+Discard cells with $v_j>U_j$. Replace $y_j$ by the maximum of the new
+bounds over all surviving cells, rounding upwards. If none survives the
+branch is impossible. Each update holds under the same supposition.
+We can retain earlier lower bounds on the other positions and recompute
+$z_j$ with the improved ceiling. Complete the first pass before testing
+a sum since $\rho$ may be negative. There is no convergence requirement.
+
+The point of fixing the dimension is that updated ceilings also constrain
+the entropy of the entire input. Put
+\[
+ H_-=\log(m_0h_-)+1.78p_-+3.27W_--L\log L/(m_0h_-),
+ \qquad C=h_2(p_+).
+\]
+Every marginal has entropy at most $C$. By \eqref{entropy} and the chain
+rule the necessary inequality is
+\begin{equation}\label{retest}
+ H_-\le H(X)\le(15-r)C+\sum_{j=1}^r y_j .
+\end{equation}
+Test this with $y_j=\theta_j$ initially and again after each completed
+pass. A strict violation rules out the branch. Its gap is measured in
+nats and is never added to a lower bound on $\mathcal L_*$.
+Every interval of total weight must pass, although different intervals
+can pass for different reasons.
+
+\section{The certificates and conclusion}
+
+The initial cover in~\cite{archive} consists of 1,797 closed boxes
+together with 49 discarded boxes in
+$[0,.5]\times[.07,1]\times[0,.5]$ for $(p,h,W)$. Disjoint interiors
+and volume equality give coverage, since a nonempty relatively open
+complement would have positive volume. Discards violate $p^2\le W\le p$.
+The first five lines of the table in Section~1 use 1,801 boxes after
+subdivision. The \src{rows/ranged.txt}{four stage transcripts} give
+$7{,}833$, $8{,}351$, $9{,}608$ and $9{,}776$ tests by low count.
+The \src{rows/weighted-exact.txt}{weighted transcript} gives $9{,}896$.
+All these tests give strict exclusions.
+
+For the last line, use the 1,815 boxes defined by the
+\src{rows/lift.json}{refined parameters} with the following twelve
+changes to the prefix deductions. Indices start at zero. Take
+$H_0=1.500$ at comparison 7 and $1.650$ elsewhere in this table.
+Here the applied row may be an extension of the stated comparison.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{\hspace{2em}}rrrr@{}}
+\toprule
+Box & Comparison & Row & $10^6c_*$ & Box & Comparison & Row & $10^6c_*$\\
+\midrule
+199&20&20&1400&290&95&95&1700\\
+215&105&105&1300&293&122&122&1400\\
+248&150&150&1100&312&151&151&1300\\
+253&143&143&1100&401&135&325&2430\\
+263&121&121&1400&413&96&96&1600\\
+284&134&315&1250&798&7&7&1900\\
+\bottomrule
+\end{tabular}
+\end{center}
+Comparisons 134, 135, 143 and 150 use earlier parameters. The other
+eight are checked by \src{rows/fifteen-exact.txt}{integer division} and
+\src{rows/fifteen-split.txt}{split products}, traversing 1,414,608 and
+1,414,660 nodes, respectively. The
+\src{rows/fifteen-audit.txt}{rational audit} checks the empty-row
+correction, entropy floors and zero additional dimension credit.
+
+The \src{rows/fifteen-suffix.txt}{final computation} excludes 579 boxes
+directly. Of the others, 554 use six positions only, eight use seven
+only and 674 test both lengths. In the last group seven six-position
+targets are already negative. Thus the number of tests by low count is
+\[
+ 554\cdot7+8\cdot8+674\cdot8+667\cdot7=14{,}003.
+\]
+There are 674 separate checks of \eqref{zero}. The initial entropy bound
+excludes 682 tests. Of 212 tests reaching the individual ceiling methods,
+76 use updated \eqref{retest} on at least one interval of total weight.
+For example, disabling the retest in the archived calculation leaves
+box 185 unresolved at $k=r=6$. Only the sign of an excess is used.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm}]
+The final line excludes the last 26 odd sizes from 601 to 651 for
+$n=15$. Together with the preceding lines and the small-ground
+results this contradicts the existence of the normalized minimum.
+By parity this excludes every strict counterexample through size 652.
+
+For the degree assertion use the deletion argument of~\cite{long}.
+In any strict counterexample merge equal columns. There are at least
+three remaining columns by the small-ground results. Let $c_3$ be the
+third-largest degree. While some point has degree greater than $c_3$,
+delete a row minimal among rows containing that point. Such a row
+cannot be the union of two retained rows, since one of them would
+be smaller and contain the point. Each deletion decreases the total
+degree excess above $c_3$ by at least one. Initially that excess is
+at most $m-1-2c_3$ since the two largest degrees sum to less than
+$m$. Thus at least $2c_3+1$ rows survive. Delete inclusion-minimal
+rows until exactly $2c_3+1$ remain. All degrees are at most $c_3$
+and the union is nonempty since $c_3\ge1$. The size assertion gives
+$2c_3+1\ge653$, as required.
+\end{proof}
+
+\section{Reproduction and limits of verification}
+Use the \href{https://github.com/shenhuang343/frankl/tree/\rev}{pinned source tree}
+of \texttt{shenhuang343/frankl} at revision
+\begin{center}\small\texttt{\rev}\end{center}
+All source links in this paper use that revision. The archived
+technical note and data are identified by~\cite{archive}. Run the commands below from the repository root with Bash, Node.js 18
+or later, Python 3.10 or later and a C++20 compiler.
+
+\paragraph{Prerequisites.}
+The last interval is an incremental computation. The accompanying
+\src{free/verification.md}{free-set checks},
+\src{free/trace.md}{local counts},
+\src{rows/small.md}{four-table and small-ground checks} and
+\src{rows/fourteen.md}{fourteen-point reproduction} specify the
+structural inputs. For the entropy comparisons follow the
+\src{rows/verification.md}{verification guide}, including the 104 base
+comparisons, the amended comparisons, the scalar and weighted tests,
+and the comparison parameters reused from the two extensions. Use
+the local calculations in \src{rows/range.md}{the four ranges} and
+\src{rows/weighted.md}{the weighted interval}. Older statements in
+those files that assume a fifteen-point theorem are unnecessary for
+the case split of Section~1.
+
+After the local structural checks, the principal numerical steps
+before the last interval can be run as follows.
+{\footnotesize
+\begin{verbatim}
+set -euo pipefail
+node rows/triples.cjs --exact | diff -u rows/triples-exact.txt -
+node rows/triple-tests.cjs --exact
+node rows/range.cjs --exact | diff -u rows/ranged.txt -
+node rows/weighted.cjs --exact | diff -u rows/weighted-exact.txt -
+node rows/eighth.cjs --comparisons --exact | diff -u rows/eighth-exact.txt -
+node rows/lift.cjs --comparisons --exact | diff -u rows/lift-exact.txt -
+\end{verbatim}
+}
+
+\paragraph{Fixed fifteen-column interval.}
+The following commands reproduce only the additional computation
+for $601\le m\le651$ and compare with the archived records.
+{\footnotesize
+\begin{verbatim}
+set -euo pipefail
+work=$(mktemp -d)
+node rows/fifteen.cjs --test
+node rows/fifteen.cjs --comparisons --exact | diff -u rows/fifteen-exact.txt -
+node rows/fifteen.cjs --comparisons --split | diff -u rows/fifteen-split.txt -
+node rows/fifteen.cjs --stream --exact > "$work/boxes"
+node rows/fifteen.cjs --stream --split | cmp "$work/boxes" -
+sha256sum "$work/boxes"
+node rows/fifteen.cjs --ledger | python3 -IBS rows/lift.py --fifteen "$work/boxes" \
+    | diff -u rows/fifteen-audit.txt -
+g++ -std=c++20 -O3 -Wall -Wextra -Werror \
+    -fsanitize=signed-integer-overflow,integer-divide-by-zero \
+    -fno-sanitize-recover=all rows/suffix.cpp -o "$work/suffix"
+"$work/suffix" --fifteen < "$work/boxes" | diff -u rows/fifteen-suffix.txt -
+"$work/suffix" --fifteen --scan < "$work/boxes" | diff -u rows/fifteen-suffix.txt -
+\end{verbatim}
+}
+\noindent
+The SHA-256 digest of the generated row stream with LF line endings is
+\begin{center}\small\texttt{2eb88d9493f94d24de9724bdd9d23409ee936f9769509a7f9d5c00f36050cb3f}.\end{center}
+The two suffix runs compare a lower envelope with a direct scan of
+affine minima. They share the row functions and the entropy estimates.
+Agreement checks the implementation of the minimization. It cannot
+establish the correspondence of the finite inequalities to the
+mathematical hypotheses.
+
+\paragraph{Directed bounds.}
+The \src{rows/verification.md}{arithmetic notes} give the error allowances
+for the row extrema and the elementary functions. For example, on the
+score grid of denominator $N=4000$ the bound $P''\ge-2B$ permits
+multiplication of the largest mesh value of $V$ by $\exp(B/(4N^2))$
+to get a global upper bound. If the upper comparison function for $J$
+has second derivative bounded below by $-C$, both mesh maxima defining
+$c_0,c_2$ receive the addition $C/(8N^2)$. Subtracting the linear
+mark adjustment leaves this curvature bound unchanged. The integer
+row calculation uses units of $10^{-11}$ with outward bounds.
+After reducing the logarithm argument to $[1,2)$ by powers of two,
+it uses the odd series for $2\operatorname{arctanh}((x-1)/(x+1))$
+through degree 33. The verification notes include the tail and rounding
+bounds. Search heuristics can choose a candidate, but the final
+inequality must hold on the whole cell.
+
+\paragraph{Formalization.}
+The \src{formal/README.md}{Lean inventory} records partial results.
+In particular, \src{formal/Frankl/EmptyTilt.lean}{EmptyTilt} treats
+the exceptional numerator, \src{formal/Frankl/WeightedBit.lean}{WeightedBit}
+treats the weighted entropy implication given its diagonal hypothesis,
+and \src{formal/Frankl/FeedbackEntropy.lean}{FeedbackEntropy} treats
+iteration and the total entropy test under local and joint hypotheses.
+The full theorem has no end-to-end Lean verification. The complete
+mathematical argument and its numerical implementation require
+independent review.
+
+\paragraph{AI disclosure.}
+OpenAI Codex generated most of the text and contributed to the mathematical arguments, proof
+formalization and verification code.
+The project credit is Shenhao Huang with Codex.
+This research draft has not undergone independent human peer review.
+
+\begin{thebibliography}{9}
+\bibitem{gilmer}
+J.~Gilmer, \emph{A constant lower bound for the union-closed sets conjecture},
+\href{https://arxiv.org/abs/2211.09055}{arXiv:2211.09055} (2022).
+\bibitem{chase}
+Z.~Chase and S.~Lovett, \emph{Approximate union closed conjecture},
+\href{https://arxiv.org/abs/2211.11689}{arXiv:2211.11689} (2022).
+\bibitem{long}
+C.~D.~Long, \emph{Any counterexample to Frankl's conjecture has at least
+601 sets and 16 elements},
+\href{https://hexagonmath.org/2612.01184v10}{Hexagon 2612.01184v10} (2026).
+\bibitem{archive}
+S.~Huang with Codex, \emph{Partial results on Frankl's union-closed sets
+conjecture}, Zenodo, snapshot of 28 December 2026,
+\href{https://doi.org/10.5281/zenodo.25703331}{doi:10.5281/zenodo.25703331}.
+\end{thebibliography}
+\end{document}

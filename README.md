@@ -10,9 +10,9 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 
 | Research question | Result in the drafts | How to check it |
 | --- | --- | --- |
-| [How dense is dense enough?](https://shenhuang343.github.io/frankl/density.html) | At augmented cube density **at least 0.0399834375** (just below 4%), some element has a strict majority, except in a partition algebra. | [Proof](envelope/README.md) · [Certificate tables](envelope/tables/) |
+| [How dense is dense enough?](https://shenhuang343.github.io/frankl/density.html) | At augmented cube density **at least 0.0399834375** (just below 4%), some element has a strict majority, except in a partition algebra. | [17-page preprint](https://shenhuang343.github.io/frankl/frankl-density-v1.pdf) · [Proof](envelope/README.md) · [Certificate tables](envelope/tables/) |
 | [What happens on 14 points?](rows/fourteen.md) | An alternative proof covers up to **14 distinct nonzero incidence columns**, even if several elements have the same column. | [Six-column patterns](rows/six.json) · [Two enumerations](rows/fourteen.md#reproduction) |
-| [How small could a counterexample be?](https://shenhuang343.github.io/frankl/counterexample.html) | **At least 653 sets** without invoking the 15-point exclusion. The **conditional 701-set bound** needs that exclusion and further local inputs. | [653 proof](rows/fifteen.md) · [701 proof](rows/lift.md) · [Assumptions](rows/upstream.md) |
+| [How small could a counterexample be?](https://shenhuang343.github.io/frankl/counterexample.html) | **At least 653 sets** without invoking the 15-point exclusion. The **conditional 701-set bound** needs that exclusion and further local inputs. | [12-page preprint](https://shenhuang343.github.io/frankl/frankl-653-v1.pdf) · [653 proof](rows/fifteen.md) · [701 proof](rows/lift.md) · [Assumptions](rows/upstream.md) |
 | [Which columns can be kept free?](free/seven.md) | In any counterexample, **every seven columns contain a free five and every eleven contain a free six**, with no bound on the family size. A free set contains no nonempty member. | [Integer certificates](free/verification.md#seven-and-eleven-points) · [Proof from seven to eleven](formal/Frankl/Eleven.lean) |
 | [How much slack is there in the Chase–Lovett binary entropy inequality?](https://shenhuang343.github.io/frankl/entropy.html) | The optimal coefficient for a specified remainder lies in an interval of width **10⁻¹⁸**. The inequality and the enclosure have Lean proofs. | [Derivation](rows/golden.md) · [Lean 4](formal/Frankl/GoldenPair.lean) · [Rational checker](rows/check_golden.py) |
 
@@ -59,5 +59,9 @@ Huang, S. (2026). *Partial results on Frankl's union-closed sets conjecture* (Ve
 [BibTeX](docs/Frankl-Zenodo.bib) · [RIS](docs/Frankl-Zenodo.ris) · [CITATION.cff](CITATION.cff) · [Archived release](https://github.com/shenhuang343/frankl/releases/tag/snapshot-2026-12-28) · [All versions DOI](https://doi.org/10.5281/zenodo.25703330)
 
 For a specific result, include its section, assumptions and revision. Press `y` on a GitHub file page, then copy the permanent URL.
+
+Huang, S. (2026). *[A density threshold below 4% for Frankl's union-closed sets conjecture](https://shenhuang343.github.io/frankl/density.html)*. Preprint v1, 28 December. [PDF](https://shenhuang343.github.io/frankl/frankl-density-v1.pdf) · [BibTeX](docs/frankl-density-v1.bib) · [RIS](docs/frankl-density-v1.ris).
+
+Huang, S. (2026). *[Counterexamples to Frankl's union-closed sets conjecture need at least 653 sets](https://shenhuang343.github.io/frankl/counterexample.html)*. Preprint v1, 28 December. [PDF](https://shenhuang343.github.io/frankl/frankl-653-v1.pdf) · [BibTeX](docs/frankl-653-v1.bib) · [RIS](docs/frankl-653-v1.ris).
 
 For the optimal coefficient and contact point, cite Huang, S. (2026). *A sharp remainder for the Chase–Lovett binary entropy inequality*. [Hexagon 2612.10038v1](https://hexagonmath.org/2612.10038v1) · [BibTeX](docs/entropy-remainder-v1.bib) · [RIS](docs/entropy-remainder-v1.ris).
