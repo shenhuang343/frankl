@@ -7921,14 +7921,183 @@ Frankl.ConeGap.enlarged.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeF
   (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty) (r : Frankl.AverageGap.Strict P) :
   2 ^ 66 * (insert ∅ P).card ^ (3 * (insert ∅ P).card) * 3 ^ (9 * (insert ∅ P).card - 36) <
     2 ^ (6 * ∑ X ∈ P, X.card + 8 * (insert ∅ P).card)
+'Frankl.BinaryGap.join_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.kink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.at_bend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.left_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.right_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.Lines.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.lines_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.below_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.three_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.four_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.base_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.small_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.two_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.first_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.first_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.slack_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.second_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.shift_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.high_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.Budget.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.Budget.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.same_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.Budget.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.Budget.lower_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.Budget.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.Budget.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.Budget.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.split_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.pair_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.all_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.internal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.no_integer_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.log_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.strict_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.integer_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.strict_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.abundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BinaryGap.augmented' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.BinaryGap.join_order {t : ℕ} {x : ℝ} (p : 8 * x ≤ 11 * 2 ^ t) :
+  Frankl.BinaryGap.right t x ≤ Frankl.BinaryGap.left t x
+Frankl.BinaryGap.kink : Frankl.AverageGap.lg (11 / 8) ≤ 43 / 88
+Frankl.BinaryGap.at_bend (t : ℕ) : Frankl.AverageGap.lg (2 ^ t * (11 / 8)) ≤ ↑t + 43 / 88
+Frankl.BinaryGap.left_bound {t : ℕ} {x : ℝ} (lo : 2 ^ t ≤ x) (hi : 8 * x ≤ 11 * 2 ^ t) :
+  x * Frankl.AverageGap.lg x / 2 + 53 * x / 48 ≤ Frankl.BinaryGap.left t x
+Frankl.BinaryGap.right_bound {t : ℕ} {x : ℝ} (lo : 11 * 2 ^ t ≤ 8 * x) (hi : x ≤ 2 * 2 ^ t) :
+  x * Frankl.AverageGap.lg x / 2 + 53 * x / 48 ≤ Frankl.BinaryGap.right t x
+Frankl.BinaryGap.Lines.lower {w : ℝ} {m : ℕ} (s : Frankl.BinaryGap.Lines (↑m) w) (p : 0 < m) :
+  ↑m * Frankl.AverageGap.lg ↑m / 2 + 53 * ↑m / 48 + 5 / 4 ≤ w
+Frankl.BinaryGap.tangent {x : ℝ} (p : 0 < x) (k : ℕ) :
+  ↑k * x * Real.log 2 + x - 2 ^ k ≤ x * Frankl.AverageGap.lg x * Real.log 2
+Frankl.BinaryGap.lines_top {x : ℝ} (p : 0 < x) (k : ℕ) :
+  Frankl.BinaryGap.left k x ≤ x * Frankl.AverageGap.lg x / 2 + 5 * x / 4 ∧
+    Frankl.BinaryGap.right k x ≤ x * Frankl.AverageGap.lg x / 2 + 5 * x / 4
+Frankl.BinaryGap.below_lines {x w : ℝ} (p : 0 < x) (g : x * Frankl.AverageGap.lg x / 2 + 5 * x / 4 + 5 / 4 ≤ w) :
+  Frankl.BinaryGap.Lines x w
+Frankl.BinaryGap.three_lines (k : ℕ) : Frankl.BinaryGap.left k 3 + 5 / 4 ≤ 7 ∧ Frankl.BinaryGap.right k 3 + 5 / 4 ≤ 7
+Frankl.BinaryGap.four_lines (k : ℕ) : Frankl.BinaryGap.left k 4 + 5 / 4 ≤ 10 ∧ Frankl.BinaryGap.right k 4 + 5 / 4 ≤ 10
+Frankl.BinaryGap.base_lines.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined A) (r : Frankl.ConeGap.Reduces P) (s : A ⊆ P) (lo : 3 ≤ Finset.card A)
+  (hi : Finset.card A ≤ 4) : Frankl.BinaryGap.Lines (↑(Finset.card A)) (Frankl.AverageGap.mass A)
+Frankl.BinaryGap.small_lines {w a b v : ℝ} (u : a ≤ 2) (s : 5 ≤ a + b)
+  (ha : a * Frankl.AverageGap.lg a / 2 + 2 * (a - 1) ≤ w) (hb : b * Frankl.AverageGap.lg b / 2 + 5 * b / 3 ≤ v) :
+  Frankl.BinaryGap.Lines (a + b) (w + v + b)
+Frankl.BinaryGap.middle {b k : ℕ} (lo : 3 * 2 ^ k ≤ 2 * b) (hi : 4 * b ≤ 7 * 2 ^ k) :
+  4 * Frankl.F b + 5 * 2 ^ k ≤ 2 * (k * b) + 4 * b
+Frankl.BinaryGap.last {b k : ℕ} (lo : 7 * 2 ^ k ≤ 4 * b) (hi : b ≤ 2 * 2 ^ k) :
+  2 * Frankl.F b + 6 * 2 ^ k ≤ k * b + 4 * b
+Frankl.BinaryGap.two_bounds {b k : ℕ} (lo : 2 ^ k ≤ b) (hi : b ≤ 2 * 2 ^ k) :
+  (Frankl.BinaryGap.residue k b ≤ 0 ∨ Frankl.BinaryGap.residue k b ≤ 3 * ↑b / 2 - 2 * 2 ^ k) ∧
+    (Frankl.BinaryGap.residue k b ≤ 0 ∨
+      Frankl.BinaryGap.residue k b ≤ 4 * ↑b / 3 - 7 * 2 ^ k / 4 ∨
+        Frankl.BinaryGap.residue k b ≤ 11 * ↑b / 6 - 8 * 2 ^ k / 3)
+Frankl.BinaryGap.first_slope {N a b q : ℝ} (p : 0 < q) (small : q ≤ N) (l : a ≤ q) (h : 3 * b ≤ q) :
+  N * b / q ≤ b + (N - a) / 3
+Frankl.BinaryGap.first_residue {N b q u : ℝ} (p : 0 < q) (x : 0 ≤ N) (l : 0 ≤ b) (h : 3 * b ≤ q) (s : 4 * N ≤ q)
+  (r : u ≤ 0 ∨ u ≤ 3 * b / 2 - 2 * N) : 8 * N * b / q + u ≤ 2 * b
+Frankl.BinaryGap.slack_positive {N a b q : ℝ} (p : 0 < q) (l : a ≤ q) (g : N ≤ b) (x : 0 ≤ N) (h : 3 * b ≤ q)
+  (s : 4 * N ≤ q) : 0 ≤ Frankl.BinaryGap.slack a b q N
+Frankl.BinaryGap.second_residue {N a b q u : ℝ} (p : 0 < q) (l : a ≤ q) (g : N ≤ b) (x : 0 ≤ N) (h : 3 * b ≤ q)
+  (s : 4 * N ≤ q) (r : u ≤ 0 ∨ u ≤ 4 * b / 3 - 7 * N / 4 ∨ u ≤ 11 * b / 6 - 8 * N / 3) :
+  u ≤ Frankl.BinaryGap.slack a b q N
+Frankl.BinaryGap.higher {N a b q : ℝ} (p : 0 < q) (l : 0 ≤ b) (g : b ≤ N / 4) (f : 11 * N ≤ 8 * (a + b)) (h : a ≤ q) :
+  2 * N * b / q ≤ 16 * b / 9
+Frankl.BinaryGap.shift_line {a w : ℝ} {t : ℕ} (pos : 0 < t) (s : Frankl.BinaryGap.Lines a w) :
+  Frankl.BinaryGap.left t a + 5 / 4 ≤ w + (a - 2 ^ t) / 3
+Frankl.BinaryGap.high_line {a w : ℝ} {t : ℕ} (s : Frankl.BinaryGap.Lines a w) :
+  Frankl.BinaryGap.right t a + 5 / 4 ≤ w - max 0 ((11 * 2 ^ t / 8 - a) / 6)
+Frankl.BinaryGap.budget.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {q : ℕ}
+  (p : P ⊆ V.powerset) (cl : Frankl.LocalWeights.Joined P) (pos : 0 < Finset.card P) (size : 3 * Finset.card P ≤ q)
+  (limit : q * (Frankl.UnionImage.cone V P).card ≤ Finset.card P * 2 ^ V.card) :
+  Frankl.BinaryGap.Budget (Finset.card P) q (Frankl.AverageGap.mass P + ↑(Finset.card P))
+Frankl.BinaryGap.Budget.pos {v : ℝ} {b q : ℕ} (h : Frankl.BinaryGap.Budget b q v) : 0 < ↑q
+Frankl.BinaryGap.Budget.order {v : ℝ} {b q : ℕ} (h : Frankl.BinaryGap.Budget b q v) : 3 * ↑b ≤ ↑q
+Frankl.BinaryGap.same_line {a w v : ℝ} {b t : ℕ} (f : Frankl.BinaryGap.Lines a w) (pay : (↑t / 2 + 13 / 6) * ↑b ≤ v) :
+  Frankl.BinaryGap.Paid t (a + ↑b) (w + v)
+Frankl.BinaryGap.Budget.large {a w v : ℝ} {b q t : ℕ} (h : Frankl.BinaryGap.Budget b q v)
+  (f : Frankl.BinaryGap.Lines a w) (g : 2 ^ t ≤ 2 * b) : Frankl.BinaryGap.Paid t (a + ↑b) (w + v)
+Frankl.BinaryGap.Budget.lower_line {a w v : ℝ} {b q t : ℕ} (h : Frankl.BinaryGap.Budget b q v)
+  (f : Frankl.BinaryGap.Lines a w) (l : a ≤ ↑q) (tpos : 0 < t) (u : 2 * ↑(Frankl.F b) ≤ (↑t - 2) * ↑b) :
+  Frankl.BinaryGap.left t (a + ↑b) + 5 / 4 ≤ w + v
+Frankl.BinaryGap.Budget.small {a w v : ℝ} {b q t : ℕ} (h : Frankl.BinaryGap.Budget b q v)
+  (f : Frankl.BinaryGap.Lines a w) (l : a ≤ ↑q) (g : 4 * b ≤ 2 ^ t) : Frankl.BinaryGap.Paid t (a + ↑b) (w + v)
+Frankl.BinaryGap.Budget.center {a w v : ℝ} {b k q : ℕ} (h : Frankl.BinaryGap.Budget b q v)
+  (f : Frankl.BinaryGap.Lines a w) (l : a ≤ ↑q) (lo : 2 ^ k ≤ b) (hi : b ≤ 2 * 2 ^ k) :
+  Frankl.BinaryGap.Paid (k + 2) (a + ↑b) (w + v)
+Frankl.BinaryGap.Budget.split {a w v : ℝ} {b q : ℕ} (h : Frankl.BinaryGap.Budget b q v) (f : Frankl.BinaryGap.Lines a w)
+  (l : a ≤ ↑q) : Frankl.BinaryGap.Lines (a + ↑b) (w + v)
+Frankl.BinaryGap.split_cost.{u_1} {α : Type u_1} [DecidableEq α] {A B P : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) (h : Frankl.LocalWeights.Stable A B) (r : Frankl.ConeGap.Reduces P)
+  (s : A ⊆ P) (small : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) (size : 5 ≤ Finset.card A + Finset.card B)
+  (ind : 3 ≤ Finset.card A → Frankl.BinaryGap.Lines (↑(Finset.card A)) (Frankl.AverageGap.mass A)) :
+  Frankl.BinaryGap.Lines (↑(Finset.card A) + ↑(Finset.card B))
+    (Frankl.AverageGap.mass A + Frankl.AverageGap.mass B + ↑(Finset.card B))
+Frankl.BinaryGap.pair_induction.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (V : Finset α) (lo : 3 ≤ (P ∩ V.powerset).card) :
+  Frankl.BinaryGap.Lines (↑(P ∩ V.powerset).card) (Frankl.AverageGap.mass (P ∩ V.powerset))
+Frankl.BinaryGap.all_lines.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (m : 3 ≤ Finset.card P) (r : Frankl.ConeGap.Reduces P) :
+  Frankl.BinaryGap.Lines (↑(Finset.card P)) (Frankl.AverageGap.mass P)
+Frankl.BinaryGap.internal_gap.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (m : 3 ≤ Finset.card P) (r : Frankl.ConeGap.Reduces P) :
+  ↑(Finset.card P) * Frankl.AverageGap.lg ↑(Finset.card P) / 2 + 53 * ↑(Finset.card P) / 48 + 5 / 4 ≤
+    Frankl.AverageGap.mass P
+Frankl.BinaryGap.no_integer_tie {m w : ℕ} (p : 0 < m) : m ^ (24 * m) * 2 ^ (53 * m + 60) ≠ 2 ^ (48 * w)
+Frankl.BinaryGap.log_price {m : ℕ} (p : 0 < m) :
+  Real.log (↑m ^ (24 * m) * 2 ^ (53 * m + 60)) =
+    48 * (↑m * Frankl.AverageGap.lg ↑m / 2 + 53 * ↑m / 48 + 5 / 4) * Real.log 2
+Frankl.BinaryGap.exact_test {m w : ℕ} (p : 0 < m) :
+  ↑m * Frankl.AverageGap.lg ↑m / 2 + 53 * ↑m / 48 + 5 / 4 ≤ ↑w ↔ m ^ (24 * m) * 2 ^ (53 * m + 60) < 2 ^ (48 * w)
+Frankl.BinaryGap.strict_test {m w : ℕ} (p : 0 < m) (s : m ^ (24 * m) * 2 ^ (53 * m + 60) < 2 ^ (48 * w)) :
+  ↑m * Frankl.AverageGap.lg ↑m / 2 + 53 * ↑m / 48 + 5 / 4 < ↑w
+Frankl.BinaryGap.integer_test.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (m : 3 ≤ Finset.card P) (r : Frankl.ConeGap.Reduces P) :
+  Finset.card P ^ (24 * Finset.card P) * 2 ^ (53 * Finset.card P + 60) < 2 ^ (48 * ∑ X ∈ P, X.card)
+Frankl.BinaryGap.strict_mean.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty) (r : Frankl.AverageGap.Strict P) :
+  Real.log ↑(Finset.card P) / (2 * Real.log 2) + 53 / 48 + 5 / (4 * ↑(Finset.card P)) <
+    (∑ X ∈ P, ↑X.card) / ↑(Finset.card P)
+Frankl.BinaryGap.abundant.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low :
+    (∑ X ∈ P, ↑X.card) / ↑(Finset.card P) ≤
+      Real.log ↑(Finset.card P) / (2 * Real.log 2) + 53 / 48 + 5 / (4 * ↑(Finset.card P))) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.BinaryGap.integer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : 2 ^ (48 * ∑ X ∈ P, X.card) ≤ Finset.card P ^ (24 * Finset.card P) * 2 ^ (53 * Finset.card P + 60)) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.BinaryGap.linear.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty) (t : ℕ)
+  (low :
+    48 * ∑ X ∈ P, X.card + 43 * 2 ^ t < (24 * t + 96) * Finset.card P + 60 ∨
+      48 * ∑ X ∈ P, X.card + 54 * 2 ^ t < (24 * t + 104) * Finset.card P + 60) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.BinaryGap.augmented.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low :
+    2 ^ (48 * ∑ X ∈ P, X.card) ≤ (insert ∅ P).card ^ (24 * (insert ∅ P).card) * 2 ^ (53 * (insert ∅ P).card + 60)) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
 replaying Frankl
 replaying Frankl.SignalSign
+replaying Frankl.MassLines
 replaying Frankl.CouplingCost
 replaying Frankl.CommonSlope
 replaying Frankl.First
 replaying Frankl.PairCuts
 replaying Frankl.LiftEdges
 replaying Frankl.GapLines
+replaying Frankl.SplitLines
 replaying Frankl.Slice
 replaying Frankl.ForkBases
 replaying Frankl.CouplingGain
@@ -7968,6 +8137,7 @@ replaying Frankl.SignalTree
 replaying Frankl.Subcubes
 replaying Frankl.TrianglePrice
 replaying Frankl.RankBoundary
+replaying Frankl.BinaryAverage
 replaying Frankl.SuffixFeedback
 replaying Frankl.EightFaces
 replaying Frankl.SidePair
@@ -7991,6 +8161,7 @@ replaying Frankl.Facets
 replaying Frankl.MarkedArrow
 replaying Frankl.MarkedWeight
 replaying Frankl.BlockRate
+replaying Frankl.UpperProfile
 replaying Frankl.SignalLog
 replaying Frankl.StopEvents
 replaying Frankl.CommonMean
@@ -8006,6 +8177,7 @@ replaying Frankl.SixTail
 replaying Frankl.RareBlock
 replaying Frankl.Prefix
 replaying Frankl.SignalMean
+replaying Frankl.BinaryGrowth
 replaying Frankl.LocalWeights
 replaying Frankl.MarkedEntry
 replaying Frankl.SignalRoot
@@ -8096,6 +8268,7 @@ replaying Frankl.TriangleBits
 replaying Frankl.CommonThreshold
 replaying Frankl.RelativeSize
 replaying Frankl.CubeApprox
+replaying Frankl.LineCosts
 replaying Frankl.EmptyTilt
 replaying Frankl.SignalSharp
 replaying Frankl.Discount

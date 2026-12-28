@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](cone-zh.md) · [Lean theorem](../formal/Frankl/LargeGap.lean) · [Verification](verification.md#cone-gap)
 
+The [two-line argument](lines.md) raises the constant to $53/48$. The up-closure estimates and the rounding procedure used there are given below.
+
 Let $\mathcal F$ be a finite union-closed family of distinct finite sets with at least one nonempty member. Call its members rows and its elements columns. Put $m=|\mathcal F|$ and $w(\mathcal F)=\sum_{X\in\mathcal F}|X|$. All logarithms are binary, with $0\log 0=0$. Set
 $$
  c=\tfrac32\log 3-\tfrac43=1.0441104177\ldots,\qquad

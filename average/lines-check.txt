@@ -1,0 +1,11 @@
+m logarithmic two_lines rounded
+5 13 13 13
+16 51 51 53
+64 264 264 268
+128 591 591 598
+256 1308 1308 1316
+512 2871 2871 2884
+731 4286 4299 4326
+1024 6252 6252 6270
+rounded table agrees through 1024
+recurrence comparisons at fifteen scales 53/48 281/252

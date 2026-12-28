@@ -170,9 +170,11 @@ The 103 statements on [subcube stability](../stability/README.md) culminate in [
 
 A further 58 statements cover the [gap above one](../average/cone.md) and the power-of-two version of internal sparsity. The [main file](Frankl/LargeGap.lean) derives abundance directly from closure, a nonempty member and the displayed bound on the mean. It also gives an integer criterion and a form with the empty set adjoined. The [scope and test record](../average/verification.md#cone-gap) distinguishes these results from the supplemental table of integer recurrences.
 
+The 46 statements for the [53/48 gap](../average/lines.md) include the [induction over internal rows](Frankl/BinaryGrowth.lean), [real and integer criteria](Frankl/BinaryAverage.lean), and the two linear tests. See the [verification record](../average/verification.md#two-lines) for the scope of the proofs and supplementary comparisons.
+
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 1875 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps` and `Frankl.EarlyProjection.usual` list only `propext`. The other 1873 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `1d2622bd093eab3a58633b3931d34b46d177f272b6d95969b0f4ee9be43b1816`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 1921 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps` and `Frankl.EarlyProjection.usual` list only `propext`. The other 1919 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `71739fe6e8a3073ca4a54790bd058579d7623a69c94ef5a9899b0b1e04182924`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 

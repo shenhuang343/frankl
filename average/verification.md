@@ -102,3 +102,28 @@ echo 'All cone and split checks agree.'
 * On six points the same program **restricts the enumeration to (3)**. Rows of size one and two are impossible. At each inclusion of a nonempty row, violation of (3) on any subground is permanent under additional rows, so the branch can be pruned. The empty row does not affect (3). This visits 36,162,255 nonempty families meeting (3). Among them 60 realize equality in (4) with $m=3$. The program tests 57,234,372 nonempty upper faces selected by a strict shadow inequality, checking the projected multiplier, the rank bound and the one-third estimate. This count concerns splits on the full ground. The [output](cone.txt) keeps the restricted run separate.
 * [cone.py](cone.py) constructs families directly by subsets through four points. At five points it considers all families without rows of size one or two, obtaining the same 4,345 nonempty families satisfying (3) as the unrestricted C++ enumeration. Both implementations agree on the 62 rounded thresholds for (4) at $3\le m\le64$. See the [Python output](cone-check.txt).
 * [rounded.cpp](rounded.cpp) obtains $F$ by splitting at parity and checks all 13 ranks $0,\ldots,12$, sufficient since $q\le3072$. The Python program instead counts bits directly and uses the optimal rank. The programs independently compute the [table](rounded.txt), including the least minimizing $a$. Python also verifies the analytic threshold for every one of the 524,790 integer splits. The recurrence and this finite table in Section 7 are separate from the end-to-end Lean proof of Theorems 1 and 2.
+
+## Two lines
+
+[Proof](lines.md) · [中文证明](lines-zh.md)
+
+The next 46 audited statements cover Theorems 1 and 2 without a size restriction. [BinaryAverage.abundant](../formal/Frankl/BinaryAverage.lean) uses the rational correction $53/48+5/(4m)$ and the inclusive condition. The same file gives an integer test by powers, a version with the empty set adjoined, and the two integer linear tests at any scale.
+
+* [MassLines](../formal/Frankl/MassLines.lean) compares both lines to the binary logarithm. It handles the three- and four-row cases directly.
+* [UpperProfile](../formal/Frankl/UpperProfile.lean) proves the refined bounds on the binary sums. [LineCosts](../formal/Frankl/LineCosts.lean) controls the change of scale and the middle range.
+* [SplitLines](../formal/Frankl/SplitLines.lean) proves the two inequalities for any nonempty upper face with the stated multiplier. [BinaryGrowth](../formal/Frankl/BinaryGrowth.lean) applies them to actual faces, proves the induction and recovers the logarithmic lower bound.
+
+Run in Bash from the repository root. As above, omit `-mpopcnt` on other platforms.
+
+```bash
+set -eo pipefail
+d=$(mktemp -d)
+g++ -std=c++20 -O3 -Wall -Wextra -Werror -mpopcnt -fsanitize=undefined -fno-sanitize-recover=all average/lines.cpp -o "$d/lines"
+"$d/lines" | diff -u average/lines.txt -
+python3 -IBS average/lines.py | diff -u average/lines-check.txt -
+echo 'Both two-line checks agree.'
+```
+
+[lines.cpp](lines.cpp) checks the unrounded cost at **134,225,910 splits** with $5\le a+b\le16,384$ and $b>0$. For $a=0,1,2$ it starts with weights $0,0,3$. It compares the optimal rank with the required increase in the upper envelope of the two lines by clearing all denominators. There are 2,142 equalities in this arithmetic comparison. These are counts of parameters. They do not imply existence of a family realizing a split. The [output](lines.txt) also gives the integer recurrence, rounded at every step.
+
+[lines.py](lines.py) compares the unrounded logarithmic expression to the two-line expression by exact powers from $m=5$ to $1,024$, checks the entries of the [previous table](rounded.txt) against the lines and evaluates the three-step and five-step comparisons at 15 scales using rational arithmetic. [Output](lines-check.txt). The limits of the recurrence in Section 6 are proved in writing. None of these finite enumerations is an input to either theorem.

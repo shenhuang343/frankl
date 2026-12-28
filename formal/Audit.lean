@@ -3757,3 +3757,96 @@ import Frankl
 #check Frankl.ConeGap.insert_empty
 #check Frankl.ConeGap.empty_degree
 #check Frankl.ConeGap.enlarged
+
+#print axioms Frankl.BinaryGap.join_order
+#print axioms Frankl.BinaryGap.kink
+#print axioms Frankl.BinaryGap.at_bend
+#print axioms Frankl.BinaryGap.left_bound
+#print axioms Frankl.BinaryGap.right_bound
+#print axioms Frankl.BinaryGap.Lines.lower
+#print axioms Frankl.BinaryGap.tangent
+#print axioms Frankl.BinaryGap.lines_top
+#print axioms Frankl.BinaryGap.below_lines
+#print axioms Frankl.BinaryGap.three_lines
+#print axioms Frankl.BinaryGap.four_lines
+#print axioms Frankl.BinaryGap.base_lines
+#print axioms Frankl.BinaryGap.small_lines
+#print axioms Frankl.BinaryGap.middle
+#print axioms Frankl.BinaryGap.last
+#print axioms Frankl.BinaryGap.two_bounds
+#print axioms Frankl.BinaryGap.first_slope
+#print axioms Frankl.BinaryGap.first_residue
+#print axioms Frankl.BinaryGap.slack_positive
+#print axioms Frankl.BinaryGap.second_residue
+#print axioms Frankl.BinaryGap.higher
+#print axioms Frankl.BinaryGap.shift_line
+#print axioms Frankl.BinaryGap.high_line
+#print axioms Frankl.BinaryGap.budget
+#print axioms Frankl.BinaryGap.Budget.pos
+#print axioms Frankl.BinaryGap.Budget.order
+#print axioms Frankl.BinaryGap.same_line
+#print axioms Frankl.BinaryGap.Budget.large
+#print axioms Frankl.BinaryGap.Budget.lower_line
+#print axioms Frankl.BinaryGap.Budget.small
+#print axioms Frankl.BinaryGap.Budget.center
+#print axioms Frankl.BinaryGap.Budget.split
+#print axioms Frankl.BinaryGap.split_cost
+#print axioms Frankl.BinaryGap.pair_induction
+#print axioms Frankl.BinaryGap.all_lines
+#print axioms Frankl.BinaryGap.internal_gap
+#print axioms Frankl.BinaryGap.no_integer_tie
+#print axioms Frankl.BinaryGap.log_price
+#print axioms Frankl.BinaryGap.exact_test
+#print axioms Frankl.BinaryGap.strict_test
+#print axioms Frankl.BinaryGap.integer_test
+#print axioms Frankl.BinaryGap.strict_mean
+#print axioms Frankl.BinaryGap.abundant
+#print axioms Frankl.BinaryGap.integer
+#print axioms Frankl.BinaryGap.linear
+#print axioms Frankl.BinaryGap.augmented
+#check Frankl.BinaryGap.join_order
+#check Frankl.BinaryGap.kink
+#check Frankl.BinaryGap.at_bend
+#check Frankl.BinaryGap.left_bound
+#check Frankl.BinaryGap.right_bound
+#check Frankl.BinaryGap.Lines.lower
+#check Frankl.BinaryGap.tangent
+#check Frankl.BinaryGap.lines_top
+#check Frankl.BinaryGap.below_lines
+#check Frankl.BinaryGap.three_lines
+#check Frankl.BinaryGap.four_lines
+#check Frankl.BinaryGap.base_lines
+#check Frankl.BinaryGap.small_lines
+#check Frankl.BinaryGap.middle
+#check Frankl.BinaryGap.last
+#check Frankl.BinaryGap.two_bounds
+#check Frankl.BinaryGap.first_slope
+#check Frankl.BinaryGap.first_residue
+#check Frankl.BinaryGap.slack_positive
+#check Frankl.BinaryGap.second_residue
+#check Frankl.BinaryGap.higher
+#check Frankl.BinaryGap.shift_line
+#check Frankl.BinaryGap.high_line
+#check Frankl.BinaryGap.budget
+#check Frankl.BinaryGap.Budget.pos
+#check Frankl.BinaryGap.Budget.order
+#check Frankl.BinaryGap.same_line
+#check Frankl.BinaryGap.Budget.large
+#check Frankl.BinaryGap.Budget.lower_line
+#check Frankl.BinaryGap.Budget.small
+#check Frankl.BinaryGap.Budget.center
+#check Frankl.BinaryGap.Budget.split
+#check Frankl.BinaryGap.split_cost
+#check Frankl.BinaryGap.pair_induction
+#check Frankl.BinaryGap.all_lines
+#check Frankl.BinaryGap.internal_gap
+#check Frankl.BinaryGap.no_integer_tie
+#check Frankl.BinaryGap.log_price
+#check Frankl.BinaryGap.exact_test
+#check Frankl.BinaryGap.strict_test
+#check Frankl.BinaryGap.integer_test
+#check Frankl.BinaryGap.strict_mean
+#check Frankl.BinaryGap.abundant
+#check Frankl.BinaryGap.integer
+#check Frankl.BinaryGap.linear
+#check Frankl.BinaryGap.augmented

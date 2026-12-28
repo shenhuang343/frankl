@@ -2,6 +2,8 @@
 
 **AI 研究稿，未经独立人工同行评审。** [English](cone.md) · [Lean 结论](../formal/Frankl/LargeGap.lean) · [核验范围](verification.md#cone-gap)
 
+[后续证明](lines-zh.md)用两条直线把常数项推到 $53/48$。以下给出其中用到的上影估计与逐步取整方法。
+
 设 $\mathcal F$ 是有限并封闭族，成员是互异的有限集，且至少有一个成员非空。以下称成员为行，元素为列，记 $m=|\mathcal F|$，$w(\mathcal F)=\sum_{X\in\mathcal F}|X|$。对数以 2 为底，约定 $0\log 0=0$。令
 $$
  c=\tfrac32\log 3-\tfrac43=1.0441104177\ldots,\qquad

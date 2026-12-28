@@ -89,3 +89,4 @@ public import Frankl.NearAverage
 public import Frankl.DyadicWitness
 public import Frankl.PowerGap
 public import Frankl.LargeGap
+public import Frankl.BinaryAverage
