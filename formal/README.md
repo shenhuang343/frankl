@@ -174,7 +174,7 @@ The 46 statements for the [53/48 gap](../average/lines.md) include the [inductio
 
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 2655 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps` and `Frankl.EarlyProjection.usual` list only `propext`. The other 2653 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `82bb7e6a26d0365eb35d808ea8e8ec4fde5f0d09d649ac778aa4fec20e1a8ea8`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 2711 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps` and `Frankl.EarlyProjection.usual` list only `propext`. The other 2709 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `c26cdc5ce21d2130374eaebdf22f37bc5743f324eb18eedfea8d509f4a7cfa1a`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 
@@ -197,6 +197,8 @@ The [level set argument](../average/levels.md) adds 111 statements. [MeanCriteri
 [FullRows](Frankl/FullRows.lean) through [SixInternal](Frankl/SixInternal.lean) add 42 statements on the [largest increasing subfamily](../average/inside.md). [InsideSharp](Frankl/InsideSharp.lean) gives the exact supremum with an arbitrary lower cutoff on the number of rows. [Scope and checks](../average/verification.md#largest-increasing-subfamily).
 
 The [face criterion](../fc/README.md) adds 82 statements. [FaceNetwork](Frankl/FaceNetwork.lean) gives the fixed-weight and existence equivalences for arbitrary prescribed sets. [CompleteTest](Frankl/CompleteTest.lean) also supplies the characterization using one negative test per marked point. [Scope and independent checks](../fc/verification.md).
+
+The [finite extension bound](../fc/witness.md) adds 56 statements. [SmallWitness](Frankl/SmallWitness.lean) bounds the size of the ambient set needed to disprove FC. [LeastCopies](Frankl/LeastCopies.lean) proves order independence for fixed tests. The refinement using link sizes and the specific 17-point extension are covered by the [written arguments and separate checks](../fc/verification.md#finite-extensions).
 
 The [restricted tests at optimal degree](../fc/degree.md) add 50 statements. [LinearMorris](Frankl/LinearMorris.lean) gives the linear-system scores and normalization. [MixedCounts](Frankl/MixedCounts.lean) proves the joint conclusion with strict budget slack from either set of incidence counts. [Exact formal scope and four examples](../fc/verification.md#degree-counterexamples).
 

@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](proof-zh.md) · [Lean criterion](../formal/Frankl/FaceNetwork.lean) · [Algorithm](algorithm.md) · [Verification](verification.md)
 
+**[Finite witnesses](witness.md).** Failure of FC can always be realized on at most $n^2+1$ points in total. The [constructor](extension.py) uses common new points to realize multiple copies of each test. [中文证明](witness-zh.md) · [Verification](verification.md#finite-extensions)
+
 **[The two restricted tests at optimal degree](degree.md).** They can fail strictly even on linear systems of the smallest admissible maximum degree and arbitrarily large incidence girth. [中文证明](degree-zh.md) · [Verification](verification.md#degree-counterexamples)
 
 **[Minimal FC systems](critical.md).** For every $k\ge4$ we give arbitrarily large linear $k$-partite examples at the smallest possible maximum degree. Deleting any one edge destroys FC. [中文证明](critical-zh.md) · [Verification](verification.md#minimal-systems)

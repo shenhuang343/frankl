@@ -1,0 +1,9 @@
+six 7 11 343 72 exact 77902 -2 257
+pulaj 7 11 331 88 exact 77904 -4 196
+hundred 100 10 236 5 upper bound
+strict 605 16 10015 37 upper bound
+clutters 1 1 negative 1 expanded 1 max extra 0
+clutters 2 1 negative 1 expanded 1 max extra 0
+clutters 3 2 negative 2 expanded 2 max extra 3
+clutters 4 17 negative 12 expanded 12 max extra 6
+clutters 5 1451 negative 147 expanded 147 max extra 7

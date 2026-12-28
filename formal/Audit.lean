@@ -5331,3 +5331,116 @@ import Frankl
 #check Frankl.SparseFailure.Params.at_boundary
 #check Frankl.SparseFailure.Params.low_count
 #check Frankl.SparseFailure.strict_at_minimum
+
+#print axioms Frankl.SmallExtension.cube_insert
+#print axioms Frankl.SmallExtension.cube_square
+#print axioms Frankl.SmallExtension.total_linear
+#print axioms Frankl.SmallExtension.correlation
+#print axioms Frankl.SmallExtension.balance_square
+#print axioms Frankl.SmallExtension.project
+#print axioms Frankl.SmallExtension.perpendicular
+#print axioms Frankl.SmallExtension.orthogonalize
+#print axioms Frankl.SmallExtension.ortho_det
+#print axioms Frankl.SmallExtension.square_det_bound
+#print axioms Frankl.SmallExtension.order_inverse
+#print axioms Frankl.SmallExtension.row_unit
+#print axioms Frankl.SmallExtension.dual_order
+#print axioms Frankl.SmallExtension.abs_cramer
+#print axioms Frankl.SmallExtension.bounded_copies
+#print axioms Frankl.SmallExtension.losses_strict
+#print axioms Frankl.SmallExtension.demand_parity
+#print axioms Frankl.SmallExtension.loss_parity
+#print axioms Frankl.SmallExtension.loss_bound
+#print axioms Frankl.SmallExtension.demand_bound
+#print axioms Frankl.SmallExtension.mark_erase
+#print axioms Frankl.SmallExtension.start_empty
+#print axioms Frankl.SmallExtension.solve_tests
+#print axioms Frankl.SmallExtension.negative_counts
+#print axioms Frankl.SmallExtension.increasing_count
+#print axioms Frankl.SmallExtension.copy_count
+#print axioms Frankl.SmallExtension.copy_stable
+#print axioms Frankl.SmallExtension.coded_witness
+#print axioms Frankl.SmallExtension.coded_iff
+#print axioms Frankl.SmallExtension.witness
+#print axioms Frankl.SmallExtension.on_iff
+#print axioms Frankl.SmallExtension.finite_iff
+#print axioms Frankl.SmallExtension.fixed_ambient
+#print axioms Frankl.SmallExtension.small_extension
+#print axioms Frankl.SmallExtension.debt_comparison
+#print axioms Frankl.SmallExtension.reachable_le
+#print axioms Frankl.SmallExtension.step_size
+#print axioms Frankl.SmallExtension.terminates
+#print axioms Frankl.SmallExtension.same_counts
+#print axioms Frankl.SmallExtension.least_counts
+#print axioms Frankl.SmallExtension.det_integer
+#print axioms Frankl.SmallExtension.reduce_columns
+#print axioms Frankl.SmallExtension.det_multiple
+#print axioms Frankl.SmallExtension.merge_fit
+#print axioms Frankl.SmallExtension.outer_union
+#print axioms Frankl.SmallExtension.stable_product
+#print axioms Frankl.SmallExtension.merge_joined
+#print axioms Frankl.SmallExtension.read_trace
+#print axioms Frankl.SmallExtension.box_disjoint
+#print axioms Frankl.SmallExtension.empty_disjoint
+#print axioms Frankl.SmallExtension.merge_mark
+#print axioms Frankl.SmallExtension.tag_names
+#print axioms Frankl.SmallExtension.heavy_rising
+#print axioms Frankl.SmallExtension.middle_tags
+#print axioms Frankl.SmallExtension.encode
+#print axioms Frankl.SmallExtension.encode_on
+#check Frankl.SmallExtension.cube_insert
+#check Frankl.SmallExtension.cube_square
+#check Frankl.SmallExtension.total_linear
+#check Frankl.SmallExtension.correlation
+#check Frankl.SmallExtension.balance_square
+#check Frankl.SmallExtension.project
+#check Frankl.SmallExtension.perpendicular
+#check Frankl.SmallExtension.orthogonalize
+#check Frankl.SmallExtension.ortho_det
+#check Frankl.SmallExtension.square_det_bound
+#check Frankl.SmallExtension.order_inverse
+#check Frankl.SmallExtension.row_unit
+#check Frankl.SmallExtension.dual_order
+#check Frankl.SmallExtension.abs_cramer
+#check Frankl.SmallExtension.bounded_copies
+#check Frankl.SmallExtension.losses_strict
+#check Frankl.SmallExtension.demand_parity
+#check Frankl.SmallExtension.loss_parity
+#check Frankl.SmallExtension.loss_bound
+#check Frankl.SmallExtension.demand_bound
+#check Frankl.SmallExtension.mark_erase
+#check Frankl.SmallExtension.start_empty
+#check Frankl.SmallExtension.solve_tests
+#check Frankl.SmallExtension.negative_counts
+#check Frankl.SmallExtension.increasing_count
+#check Frankl.SmallExtension.copy_count
+#check Frankl.SmallExtension.copy_stable
+#check Frankl.SmallExtension.coded_witness
+#check Frankl.SmallExtension.coded_iff
+#check Frankl.SmallExtension.witness
+#check Frankl.SmallExtension.on_iff
+#check Frankl.SmallExtension.finite_iff
+#check Frankl.SmallExtension.fixed_ambient
+#check Frankl.SmallExtension.small_extension
+#check Frankl.SmallExtension.debt_comparison
+#check Frankl.SmallExtension.reachable_le
+#check Frankl.SmallExtension.step_size
+#check Frankl.SmallExtension.terminates
+#check Frankl.SmallExtension.same_counts
+#check Frankl.SmallExtension.least_counts
+#check Frankl.SmallExtension.det_integer
+#check Frankl.SmallExtension.reduce_columns
+#check Frankl.SmallExtension.det_multiple
+#check Frankl.SmallExtension.merge_fit
+#check Frankl.SmallExtension.outer_union
+#check Frankl.SmallExtension.stable_product
+#check Frankl.SmallExtension.merge_joined
+#check Frankl.SmallExtension.read_trace
+#check Frankl.SmallExtension.box_disjoint
+#check Frankl.SmallExtension.empty_disjoint
+#check Frankl.SmallExtension.merge_mark
+#check Frankl.SmallExtension.tag_names
+#check Frankl.SmallExtension.heavy_rising
+#check Frankl.SmallExtension.middle_tags
+#check Frankl.SmallExtension.encode
+#check Frankl.SmallExtension.encode_on

@@ -1,0 +1,9 @@
+mark 1 copies 29 sizes 85 92
+mark 2 copies 29 sizes 85 85
+mark 3 copies 44 sizes 86 86
+mark 4 copies 16 sizes 82 86
+mark 5 copies 44 sizes 86 89
+mark 6 copies 34 sizes 80 80
+mark 7 copies 14 sizes 76 76
+rows 42201 generators 210
+frequencies 21100 21100 21100 21100 21100 21100 21100 33269 31924 29959 28988 31084 21184 21340 21854 21854 23654

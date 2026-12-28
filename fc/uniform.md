@@ -77,6 +77,8 @@ All these tests contain $P$. No nonzero nonnegative weights can have nonnegative
 
 For an explicit extension use eleven exterior points. At exterior trace $\varnothing$ use the closure of $P$ under unions including the empty union. These 16 rows have balances $(8,8,8,4,8,2,-2)$. Choose 343 distinct traces of size five out of $\binom{11}5=462$. Assign to them the seven tests for $P^+$ with multiplicities $(47,47,72,26,72,56,23)$. At every trace of size at least six use the full seven-cube. Use no other rows. This is union-closed. Each test contains the initial closure and two distinct size-five traces unite to a larger trace. The resulting 159,822 rows on 18 points have balances $(-2,-2,-18,-10,-6,-44,-4)$ on the first seven points.
 
+A [smaller extension](witness.md#5-a-17-point-extension-for-six-quadruples) uses ten new points. In its 42,201 rows the seven marks each occur 21,100 times.
+
 Alternatively $u=(36,36,32,32,33,22,22)^\top$ satisfies
 $$
  Ru=(-7,-7,-10,-10,-6,-16,-24)^\top.

@@ -152,3 +152,36 @@ for name in hundred strict; do
     python3 -IBS fc/check_blocks.py "$f.json" "$f.blocks.json"
 done
 ```
+
+## Finite extensions
+
+[English proof](witness.md) · [中文证明](witness-zh.md)
+
+The 56 additional audited declarations include the following steps.
+
+| Statement | Formal proof |
+| --- | --- |
+| The squared norm of any balance vector | [CubeSigns](../formal/Frankl/CubeSigns.lean), `balance_square` |
+| Hadamard's bound and nonnegative inverse | [OrthogonalDet](../formal/Frankl/OrthogonalDet.lean), `square_det_bound` and [FaceMatrix](../formal/Frankl/FaceMatrix.lean), `dual_order` |
+| Parity divisor and bounded integer solutions | [ParityDivisor](../formal/Frankl/ParityDivisor.lean), `det_multiple` and [IntegerCopies](../formal/Frankl/IntegerCopies.lean), `bounded_copies` |
+| Strict deficits with bounded counts | [TestMatrix](../formal/Frankl/TestMatrix.lean), `negative_counts` |
+| Increasing families of any admissible size | [CopyLabels](../formal/Frankl/CopyLabels.lean), `increasing_count` |
+| Union closure and balances on exterior classes | [TraceClasses](../formal/Frankl/TraceClasses.lean), `merge_joined` and [TraceTotals](../formal/Frankl/TraceTotals.lean), `merge_mark` |
+| Tags of any positive common size with enough choices | [MiddleTags](../formal/Frankl/MiddleTags.lean), `middle_tags` and [CodedWitness](../formal/Frankl/CodedWitness.lean), `encode_on` |
+| Main finite bound | [SmallWitness](../formal/Frankl/SmallWitness.lean), `coded_witness`, `coded_iff`, `fixed_ambient`, `small_extension` |
+| The least counts and order independence | [LeastCopies](../formal/Frankl/LeastCopies.lean), `reachable_le`, `terminates`, `same_counts` |
+
+Theorem 1 is formalized for arbitrary nonempty finite sets of marks. The main finite version takes $s,r$ with $r>0$ and $\binom{s}{r}\ge n$ as inputs. It gives a witness on any prescribed ambient ground of at least $n+(n-1)^2+s$ points including all marks, assuming the common certificate fails. The formal proof uses one tag per direction. The algorithm's chunking, the bound in terms of link sizes, the variant using nested tests and all example calculations are outside the Lean proofs.
+
+Run from the repository root using Python 3.10 or newer.
+
+```sh
+python3 -IBS fc/extension_cases.py | diff -u fc/extension_cases.txt -
+python3 -IBS fc/seventeen.py | diff -u fc/seventeen.txt -
+```
+
+The first script compares the [constructor](extension.py) with the saved reports for [six](examples/six.extension.json), [pulaj](examples/pulaj.extension.json), [hundred](examples/hundred.extension.json) and [strict](examples/strict.extension.json). The [checker](check_extension.py) validates the input certificates, recomputes omitted proportions and conditional biases by local set enumeration, and checks the trace counts and strict deficits. On the two seven-point inputs it generates the entire extension and reconstructs it by taking all unions of a list of generators. The output columns give marks, extra points, total copies, maximum copies and base mode. For expanded cases they also give total rows, maximum marked balance and generator count. The two larger cases use only bounds for the base and no global cube. They give witnesses with at most 10 and 16 new points respectively. Six types of report corruption per example must be rejected.
+
+For $1\le n\le5$ the script enumerates all systems of incomparable generators of size at least three, including empty systems. Across these 1,472 inputs it verifies 163 negative cases in both input formats and materializes all 163 of the extensions from the block solver. It checks certificates of FC on the remaining inputs. The least-count procedure is tested with forward and reverse initial queues.
+
+The second script constructs the [17-point family](seventeen.py) directly and recovers all 42,201 rows under unions of 210 generators. It checks all frequencies and inclusion of the six quadruples. No optimization output is needed to replay this example. These are finite tests of the programs, which have not been verified in Lean.

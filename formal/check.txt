@@ -10986,6 +10986,252 @@ Frankl.SparseFailure.strict_at_minimum.{u_1} {α : Type u_1} [DecidableEq α] {P
     h + 1 < r ∧ Frankl.SparseFailure.Pattern V P r a h g ∨ r = h + 1 ∧ ∃ S, Frankl.SparseFailure.Mixed V S P r a h g) :
   (Frankl.FactorCosts.AtMost V P (a + 1) ∧ ¬Frankl.FactorCosts.AtMost V P a) ∧
     Frankl.Restricted.Pass V P ∧ Frankl.Restricted.Equalities V P ∧ ¬Frankl.SingleFace.FC V P
+'Frankl.SmallExtension.cube_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.cube_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.total_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.balance_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.perpendicular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.orthogonalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.ortho_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.square_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.order_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.row_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.dual_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.abs_cramer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.bounded_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.losses_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.demand_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.loss_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.loss_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.demand_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.mark_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.start_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.solve_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.negative_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.increasing_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.copy_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.copy_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.coded_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.coded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.on_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.fixed_ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.small_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.debt_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.reachable_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.step_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.terminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.same_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.least_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.det_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.reduce_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.det_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.merge_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.outer_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.stable_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.merge_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.read_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.box_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.empty_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.merge_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.tag_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.heavy_rising' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.middle_tags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallExtension.encode_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.SmallExtension.cube_insert.{u_1} {α : Type u_1} [DecidableEq α] {X V : Finset α} {i : α} (hi : i ∉ V)
+  (x : X ∈ V.powerset) (w : α → ℝ) :
+  Frankl.SmallExtension.linearCube (insert i V) w X = Frankl.SmallExtension.linearCube V w X - w i ∧
+    Frankl.SmallExtension.linearCube (insert i V) w (insert i X) = Frankl.SmallExtension.linearCube V w X + w i
+Frankl.SmallExtension.cube_square.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (w : α → ℝ) :
+  ∑ X ∈ V.powerset, Frankl.SmallExtension.linearCube V w X ^ 2 = 2 ^ V.card * ∑ i ∈ V, w i ^ 2
+Frankl.SmallExtension.total_linear.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (w : α → ℝ)
+  (H : Frankl.CubeFamily α) : ∑ X ∈ H, Frankl.SmallExtension.linearCube V w X = Frankl.SingleFace.score V w H
+Frankl.SmallExtension.correlation.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (h : H ⊆ V.powerset) (w : α → ℝ) :
+  ∑ X ∈ V.powerset, Frankl.SmallExtension.sign H X * Frankl.SmallExtension.linearCube V w X =
+    2 * Frankl.SingleFace.score V w H
+Frankl.SmallExtension.balance_square.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (h : H ⊆ V.powerset) (v : V.Nonempty) : ∑ i ∈ V, Frankl.SingleFace.mark i H ^ 2 ≤ (2 ^ (V.card - 1)) ^ 2
+Frankl.SmallExtension.project.{u_1} {ι : Type u_1} [Fintype ι] (x y : ι → ℝ) :
+  ∃ c, (x + c • y) ⬝ᵥ y = 0 ∧ (x + c • y) ⬝ᵥ (x + c • y) ≤ x ⬝ᵥ x
+Frankl.SmallExtension.perpendicular.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℝ} {S T : Finset ι}
+  {i : ι} (a : Frankl.SmallExtension.Ortho M S) (o : i ∉ S) (s : T ⊆ S) :
+  ∃ N, N.det = M.det ∧ (∀ (j : ι), j ≠ i → N j = M j) ∧ N i ⬝ᵥ N i ≤ M i ⬝ᵥ M i ∧ ∀ j ∈ T, N i ⬝ᵥ M j = 0
+Frankl.SmallExtension.orthogonalize.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (M : Matrix ι ι ℝ) (S : Finset ι) :
+  ∃ N, N.det = M.det ∧ Frankl.SmallExtension.Ortho N S ∧ ∀ (i : ι), N i ⬝ᵥ N i ≤ M i ⬝ᵥ M i
+Frankl.SmallExtension.ortho_det.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℝ}
+  (a : Frankl.SmallExtension.Ortho M Finset.univ) : M.det ^ 2 = ∏ i, M i ⬝ᵥ M i
+Frankl.SmallExtension.square_det_bound.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (M : Matrix ι ι ℝ) {B : ℝ}
+  (p : 0 ≤ B) (h : ∀ (i : ι), M i ⬝ᵥ M i ≤ B ^ 2) : |M.det| ≤ B ^ Fintype.card ι
+Frankl.SmallExtension.order_inverse.{u_1} {ι : Type u_1} [Fintype ι] {M : Matrix ι ι ℝ}
+  (s : Frankl.SmallExtension.StrictRows M) {x : ι → ℝ} (y : 0 ≤ M.mulVec x) : 0 ≤ x
+Frankl.SmallExtension.row_unit.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℝ}
+  (s : Frankl.SmallExtension.StrictRows M) : IsUnit M
+Frankl.SmallExtension.dual_order.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℝ}
+  (s : Frankl.SmallExtension.StrictRows M) {x : ι → ℝ} (y : 0 ≤ M.transpose.mulVec x) : 0 ≤ x
+Frankl.SmallExtension.abs_cramer.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℝ}
+  (s : Frankl.SmallExtension.StrictRows M) {y : ι → ℝ} (p : 0 ≤ y) :
+  have z := M.transpose.cramer y;
+  (M.transpose.mulVec fun i => |z i|) = |M.det| • y
+Frankl.SmallExtension.bounded_copies.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℝ} (k : ι)
+  (s : Frankl.SmallExtension.StrictRows M) (a : ∀ (i : ι), Frankl.SmallExtension.ParityRow (M i)) {y : ι → ℝ}
+  (p : 0 ≤ y) (b : Frankl.SmallExtension.ParityRow y) (x : ∀ (i : ι), M i ⬝ᵥ M i ≤ (2 ^ (Fintype.card ι - 1)) ^ 2)
+  (z : y ⬝ᵥ y ≤ (2 ^ (Fintype.card ι - 1)) ^ 2) :
+  ∃ c, (∀ (i : ι), c i ≤ 2 ^ (Fintype.card ι - 1) ^ 2) ∧ ∀ (j : ι), y j ≤ ∑ i, ↑(c i) * M i j
+Frankl.SmallExtension.losses_strict.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {q : α → ℝ} {d : ℝ} {T : α → Frankl.CubeFamily α} (u : q ∈ Frankl.SingleFace.simplex V) (e : 0 < d)
+  (t : ∀ i ∈ V, Frankl.SingleFace.Simple V P i (T i)) (z : ∀ i ∈ V, Frankl.SingleFace.score V q (T i) ≤ -d) :
+  Frankl.SmallExtension.StrictRows (Frankl.SmallExtension.losses V T)
+Frankl.SmallExtension.demand_parity.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (A : Frankl.CubeFamily α) :
+  Frankl.SmallExtension.ParityRow (Frankl.SmallExtension.demands V A)
+Frankl.SmallExtension.loss_parity.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (T : α → Frankl.CubeFamily α)
+  (i : ↥V) : Frankl.SmallExtension.ParityRow (Frankl.SmallExtension.losses V T i)
+Frankl.SmallExtension.loss_bound.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {T : α → Frankl.CubeFamily α} (v : V.Nonempty) (t : ∀ i ∈ V, Frankl.SingleFace.Simple V P i (T i)) (i : ↥V) :
+  Frankl.SmallExtension.losses V T i ⬝ᵥ Frankl.SmallExtension.losses V T i ≤ (2 ^ (V.card - 1)) ^ 2
+Frankl.SmallExtension.demand_bound.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  (v : V.Nonempty) (a : A ⊆ V.powerset) :
+  Frankl.SmallExtension.demands V A ⬝ᵥ Frankl.SmallExtension.demands V A ≤ (2 ^ (V.card - 1)) ^ 2
+Frankl.SmallExtension.mark_erase.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} (h : ∅ ∈ A) (i : α) :
+  Frankl.SingleFace.mark i (Finset.erase A ∅) = Frankl.SingleFace.mark i A + 1
+Frankl.SmallExtension.start_empty.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (P : Frankl.CubeFamily α) :
+  ∅ ∈ Frankl.SingleFace.start V P
+Frankl.SmallExtension.solve_tests.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {V : Finset α}
+  {T : α → Frankl.CubeFamily α} (v : V.Nonempty)
+  (s : Frankl.SmallExtension.StrictRows (Frankl.SmallExtension.losses V T))
+  (t : ∀ i ∈ V, Frankl.SingleFace.Simple V P i (T i)) (a : A ⊆ V.powerset) :
+  ∃ c,
+    (∀ i ∈ V, c i ≤ 2 ^ (V.card - 1) ^ 2) ∧
+      ∀ j ∈ V, Frankl.SingleFace.mark j A + ∑ i ∈ V, ↑(c i) * Frankl.SingleFace.mark j (T i) ≤ 0
+Frankl.SmallExtension.negative_counts.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (v : V.Nonempty) (f : ¬Frankl.SingleFace.Certificate V P) :
+  ∃ T c,
+    (∀ i ∈ V, Frankl.SingleFace.Simple V P i (T i)) ∧
+      (∀ i ∈ V, c i ≤ 2 ^ (V.card - 1) ^ 2) ∧
+        ∀ j ∈ V,
+          Frankl.SingleFace.mark j (Frankl.SingleFace.start V P) + ∑ i ∈ V, ↑(c i) * Frankl.SingleFace.mark j (T i) < 0
+Frankl.SmallExtension.increasing_count.{u_1} {α : Type u_1} [DecidableEq α] (W : Finset α) {c : ℕ}
+  (b : c ≤ 2 ^ W.card) : ∃ D ⊆ W.powerset, Frankl.Rising W D ∧ Finset.card D = c
+Frankl.SmallExtension.copy_count.{u_1} {α : Type u_1} [DecidableEq α] (W : Finset α) {c : ℕ} (b : c ≤ 2 ^ W.card) :
+  ∃ D ⊆ W.powerset, Frankl.LocalWeights.Joined D ∧ Finset.card D = c
+Frankl.SmallExtension.copy_stable.{u_1} {α : Type u_1} [DecidableEq α] {A B C : Frankl.CubeFamily α} (a : A ⊆ B)
+  (c : Frankl.LocalWeights.Joined B) (k : Frankl.LocalWeights.Joined C) :
+  Frankl.LocalWeights.Stable A (Frankl.Restricted.box B C)
+Frankl.SmallExtension.coded_witness.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V L : Finset α}
+  (p : P ⊆ V.powerset) (v : V.Nonempty) (f : ¬Frankl.SingleFace.Certificate V P) {s r : ℕ} (h : V ⊆ L)
+  (n : V.card + ((V.card - 1) ^ 2 + s) ≤ L.card) (u : 0 < r) (l : V.card ≤ s.choose r) :
+  ∃ F ⊆ L.powerset, Frankl.LocalWeights.Joined F ∧ P ⊆ F ∧ ∀ j ∈ V, 2 * {x ∈ F | j ∈ x}.card < F.card
+Frankl.SmallExtension.coded_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V L : Finset α}
+  (p : P ⊆ V.powerset) (v : V.Nonempty) {s r : ℕ} (h : V ⊆ L) (n : V.card + ((V.card - 1) ^ 2 + s) ≤ L.card) (u : 0 < r)
+  (l : V.card ≤ s.choose r) : Frankl.SmallExtension.On L V P ↔ Frankl.SingleFace.Certificate V P
+Frankl.SmallExtension.witness.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V L : Finset α}
+  (p : P ⊆ V.powerset) (v : V.Nonempty) (f : ¬Frankl.SingleFace.Certificate V P) (h : V ⊆ L)
+  (n : V.card + ((V.card - 1) ^ 2 + V.card) ≤ L.card) :
+  ∃ F ⊆ L.powerset, Frankl.LocalWeights.Joined F ∧ P ⊆ F ∧ ∀ j ∈ V, 2 * {x ∈ F | j ∈ x}.card < F.card
+Frankl.SmallExtension.on_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V L : Finset α}
+  (p : P ⊆ V.powerset) (v : V.Nonempty) (h : V ⊆ L) (n : V.card + ((V.card - 1) ^ 2 + V.card) ≤ L.card) :
+  Frankl.SmallExtension.On L V P ↔ Frankl.SingleFace.Certificate V P
+Frankl.SmallExtension.finite_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V L : Finset α}
+  (p : P ⊆ V.powerset) (v : V.Nonempty) (h : V ⊆ L) (n : V.card + ((V.card - 1) ^ 2 + V.card) ≤ L.card) :
+  Frankl.SingleFace.FC V P ↔ Frankl.SmallExtension.On L V P
+Frankl.SmallExtension.fixed_ambient.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  [Fintype α] (p : P ⊆ V.powerset) (v : V.Nonempty) (n : V.card + ((V.card - 1) ^ 2 + V.card) ≤ Fintype.card α) :
+  Frankl.SingleFace.FC V P ↔ Frankl.SingleFace.Certificate V P
+Frankl.SmallExtension.small_extension.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  [Infinite α] (p : P ⊆ V.powerset) (v : V.Nonempty) (f : ¬Frankl.SingleFace.FC V P) :
+  ∃ L,
+    V ⊆ L ∧
+      (L \ V).card = (V.card - 1) ^ 2 + V.card ∧
+        ∃ F ⊆ L.powerset, Frankl.LocalWeights.Joined F ∧ P ⊆ F ∧ ∀ i ∈ V, 2 * {x ∈ F | i ∈ x}.card < F.card
+Frankl.SmallExtension.debt_comparison.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {V : Finset α}
+  {i : α} {T : α → Frankl.CubeFamily α} {a b : α → ℕ} (t : ∀ i ∈ V, Frankl.SingleFace.Simple V P i (T i))
+  (h : Frankl.SmallExtension.below V a b) (u : i ∈ V) (e : a i = b i) :
+  Frankl.SmallExtension.debt V A T a i ≤ Frankl.SmallExtension.debt V A T b i
+Frankl.SmallExtension.reachable_le.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {V : Finset α}
+  {T : α → Frankl.CubeFamily α} {a b : α → ℕ} (t : ∀ i ∈ V, Frankl.SingleFace.Simple V P i (T i))
+  (w : Frankl.SmallExtension.Ends V A T b) (h : Frankl.SmallExtension.Reach V A T a) : Frankl.SmallExtension.below V a b
+Frankl.SmallExtension.step_size.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} (u : i ∈ V) (a : α → ℕ) :
+  ∑ j ∈ V, Frankl.SmallExtension.addOne a i j = ∑ j ∈ V, a j + 1
+Frankl.SmallExtension.terminates.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {V : Finset α}
+  {T : α → Frankl.CubeFamily α} {b : α → ℕ} (t : ∀ i ∈ V, Frankl.SingleFace.Simple V P i (T i))
+  (w : Frankl.SmallExtension.Ends V A T b) :
+  ∃ c, Frankl.SmallExtension.Reach V A T c ∧ Frankl.SmallExtension.Ends V A T c
+Frankl.SmallExtension.same_counts.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {V : Finset α}
+  {T : α → Frankl.CubeFamily α} {a b : α → ℕ} (t : ∀ i ∈ V, Frankl.SingleFace.Simple V P i (T i))
+  (h : Frankl.SmallExtension.Reach V A T a) (k : Frankl.SmallExtension.Reach V A T b)
+  (f : Frankl.SmallExtension.Ends V A T a) (g : Frankl.SmallExtension.Ends V A T b) (i : α) : i ∈ V → a i = b i
+Frankl.SmallExtension.least_counts.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (v : V.Nonempty) (f : ¬Frankl.SingleFace.Certificate V P) :
+  ∃ T c,
+    (∀ i ∈ V, Frankl.SingleFace.Simple V P i (T i)) ∧
+      Frankl.SmallExtension.Reach V (Frankl.SingleFace.start V P) T c ∧
+        Frankl.SmallExtension.Ends V (Frankl.SingleFace.start V P) T c ∧
+          (∀ i ∈ V, c i ≤ 2 ^ (V.card - 1) ^ 2) ∧
+            ∀ (b : α → ℕ),
+              Frankl.SmallExtension.Ends V (Frankl.SingleFace.start V P) T b → Frankl.SmallExtension.below V c b
+Frankl.SmallExtension.det_integer.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℝ}
+  (a : ∀ (i j : ι), ∃ t, M i j = ↑t) : ∃ n, |M.det| = ↑n
+Frankl.SmallExtension.reduce_columns.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℝ} {S : Finset ι}
+  {k : ι} (u : k ∉ S) (a : ∀ (i j : ι), ∃ t, M i j = ↑t) (b : ∀ (i j : ι), j ∈ S → ∃ m, M i j - M i k = 2 * ↑m) :
+  ∃ n, |M.det| = 2 ^ S.card * ↑n
+Frankl.SmallExtension.det_multiple.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℝ} (k : ι)
+  (p : ∀ (i : ι), Frankl.SmallExtension.ParityRow (M i)) : ∃ n, |M.det| = 2 ^ (Fintype.card ι - 1) * ↑n
+Frankl.SmallExtension.merge_fit.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {U S W : Finset α}
+  {T D : α → Frankl.CubeFamily α} {G : Frankl.CubeFamily α} (g : Frankl.SmallExtension.Traces S W D G)
+  (a : A ⊆ U.powerset) (b : ∀ i ∈ S, T i ⊆ U.powerset) : Frankl.SmallExtension.mergeRows U S A G T D ⊆ (U ∪ W).powerset
+Frankl.SmallExtension.outer_union.{u_1} {α : Type u_1} [DecidableEq α] {X Y U S W : Finset α}
+  {D : α → Frankl.CubeFamily α} {G : Frankl.CubeFamily α} (g : Frankl.SmallExtension.Traces S W D G)
+  (x : X ∈ Frankl.Restricted.box U.powerset G) (y : Y ⊆ U ∪ W) : X ∪ Y ∈ Frankl.Restricted.box U.powerset G
+Frankl.SmallExtension.stable_product.{u_1} {α : Type u_1} [DecidableEq α] {A B C : Frankl.CubeFamily α} {X Y : Finset α}
+  (t : Frankl.LocalWeights.Stable A B) (x : X ∈ Frankl.Restricted.box B C) (y : Y ∈ A) :
+  X ∪ Y ∈ Frankl.Restricted.box B C
+Frankl.SmallExtension.merge_joined.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {U S W : Finset α}
+  {T D : α → Frankl.CubeFamily α} {G : Frankl.CubeFamily α} (g : Frankl.SmallExtension.Traces S W D G)
+  (a : A ⊆ U.powerset) (k : Frankl.LocalWeights.Joined A) (b : ∀ i ∈ S, T i ⊆ U.powerset)
+  (t : ∀ i ∈ S, Frankl.LocalWeights.Stable A (T i)) :
+  Frankl.LocalWeights.Joined (Frankl.SmallExtension.mergeRows U S A G T D)
+Frankl.SmallExtension.read_trace.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {X U W : Finset α}
+  (d : Disjoint U W) (a : A ⊆ U.powerset) (b : B ⊆ W.powerset) (x : X ∈ Frankl.Restricted.box A B) : X ∩ W ∈ B
+Frankl.SmallExtension.box_disjoint.{u_1} {α : Type u_1} [DecidableEq α] {A B H K : Frankl.CubeFamily α} {U W : Finset α}
+  (d : Disjoint U W) (a : A ⊆ U.powerset) (b : B ⊆ W.powerset) (h : H ⊆ U.powerset) (k : K ⊆ W.powerset)
+  (s : Disjoint B K) : Disjoint (Frankl.Restricted.box A B) (Frankl.Restricted.box H K)
+Frankl.SmallExtension.empty_disjoint.{u_1} {α : Type u_1} [DecidableEq α] {A H K : Frankl.CubeFamily α} {U W : Finset α}
+  (d : Disjoint U W) (a : A ⊆ U.powerset) (h : H ⊆ U.powerset) (k : K ⊆ W.powerset) (s : ∅ ∉ K) :
+  Disjoint A (Frankl.Restricted.box H K)
+Frankl.SmallExtension.merge_mark.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {U S W : Finset α}
+  {j : α} {T D : α → Frankl.CubeFamily α} {G : Frankl.CubeFamily α} (g : Frankl.SmallExtension.Traces S W D G)
+  (d : Disjoint U W) (a : A ⊆ U.powerset) (b : ∀ i ∈ S, T i ⊆ U.powerset) (hj : j ∈ U) :
+  Frankl.SingleFace.mark j (Frankl.SmallExtension.mergeRows U S A G T D) =
+    Frankl.SingleFace.mark j A + ∑ i ∈ S, ↑(Finset.card (D i)) * Frankl.SingleFace.mark j (T i)
+Frankl.SmallExtension.tag_names.{u_1} {α : Type u_1} [DecidableEq α] {S W : Finset α} {r : ℕ}
+  (h : S.card ≤ W.card.choose r) : ∃ f, (∀ i ∈ S, f i ⊆ W ∧ (f i).card = r) ∧ Set.InjOn f ↑S
+Frankl.SmallExtension.heavy_rising.{u_1} {α : Type u_1} [DecidableEq α] (W : Finset α) (r : ℕ) :
+  Frankl.Rising W ({x ∈ W.powerset | r < x.card})
+Frankl.SmallExtension.middle_tags.{u_1} {α : Type u_1} [DecidableEq α] {S W : Finset α} {r : ℕ} (p : 0 < r)
+  (h : S.card ≤ W.card.choose r) : ∃ D G, Frankl.SmallExtension.Traces S W D G ∧ ∀ i ∈ S, Finset.card (D i) = 1
+Frankl.SmallExtension.encode.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {V W : Finset α}
+  {T : α → Frankl.CubeFamily α} {c : α → ℕ} {M : Finset α} {r : ℕ} (t : ∀ i ∈ V, Frankl.SingleFace.Simple V P i (T i))
+  (a : A ⊆ V.powerset) (k : Frankl.LocalWeights.Joined A) (u : ∀ i ∈ V, A ⊆ T i) (d : Disjoint V W)
+  (e : Disjoint (V ∪ W) M) (h : 0 < r) (l : V.card ≤ M.card.choose r) (w : ∀ i ∈ V, c i ≤ 2 ^ W.card) :
+  ∃ F ⊆ (V ∪ W ∪ M).powerset,
+    Frankl.LocalWeights.Joined F ∧
+      A ⊆ F ∧
+        ∀ j ∈ V,
+          Frankl.SingleFace.mark j F = Frankl.SingleFace.mark j A + ∑ i ∈ V, ↑(c i) * Frankl.SingleFace.mark j (T i)
+Frankl.SmallExtension.encode_on.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {V : Finset α}
+  {T : α → Frankl.CubeFamily α} {c : α → ℕ} {L : Finset α} {r s b : ℕ}
+  (t : ∀ i ∈ V, Frankl.SingleFace.Simple V P i (T i)) (a : A ⊆ V.powerset) (k : Frankl.LocalWeights.Joined A)
+  (u : ∀ i ∈ V, A ⊆ T i) (v : V ⊆ L) (n : V.card + (b + s) ≤ L.card) (h : 0 < r) (l : V.card ≤ s.choose r)
+  (w : ∀ i ∈ V, c i ≤ 2 ^ b) :
+  ∃ F ⊆ L.powerset,
+    Frankl.LocalWeights.Joined F ∧
+      A ⊆ F ∧
+        ∀ j ∈ V,
+          Frankl.SingleFace.mark j F = Frankl.SingleFace.mark j A + ∑ i ∈ V, ↑(c i) * Frankl.SingleFace.mark j (T i)
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.LimitRates
@@ -11012,6 +11258,7 @@ replaying Frankl.SignatureBands
 replaying Frankl.Hidden
 replaying Frankl.SignalGram
 replaying Frankl.Cone
+replaying Frankl.TraceTotals
 replaying Frankl.CutChord
 replaying Frankl.DoubleProjection
 replaying Frankl.TriangleSort
@@ -11047,6 +11294,7 @@ replaying Frankl.RelativeRows
 replaying Frankl.MeanCriterion
 replaying Frankl.SparseFailure
 replaying Frankl.SignalHistory
+replaying Frankl.CopyLabels
 replaying Frankl.BlockLift
 replaying Frankl.Finite
 replaying Frankl.Eleven
@@ -11071,6 +11319,7 @@ replaying Frankl.AvoidLoss
 replaying Frankl.LayerZero
 replaying Frankl.DisjointEvent
 replaying Frankl.DirectionalBalance
+replaying Frankl.SmallWitness
 replaying Frankl.TightCriterion
 replaying Frankl.SuffixFeedback
 replaying Frankl.EightFaces
@@ -11096,9 +11345,11 @@ replaying Frankl.Facets
 replaying Frankl.MarkedArrow
 replaying Frankl.LayerCases
 replaying Frankl.MarkedWeight
+replaying Frankl.TestMatrix
 replaying Frankl.BlockRate
 replaying Frankl.EvenLimits
 replaying Frankl.ClassCriterion
+replaying Frankl.OrthogonalDet
 replaying Frankl.PriceInterpolation
 replaying Frankl.UpperProfile
 replaying Frankl.SliceCosts
@@ -11143,6 +11394,7 @@ replaying Frankl.TriangleAverage
 replaying Frankl.BlockTrace
 replaying Frankl.CubeMetric
 replaying Frankl.WeakBias
+replaying Frankl.CubeSigns
 replaying Frankl.FullPrice
 replaying Frankl.CutTransfer
 replaying Frankl.CouplingRate
@@ -11159,6 +11411,7 @@ replaying Frankl.TriangleCondition
 replaying Frankl.IntervalBudget
 replaying Frankl.GeneratorMean
 replaying Frankl.DeletionLists
+replaying Frankl.LeastCopies
 replaying Frankl.Stabilize
 replaying Frankl.UpperRanks
 replaying Frankl.CompleteRows
@@ -11184,11 +11437,13 @@ replaying Frankl.SingleTests
 replaying Frankl.SmallColumns
 replaying Frankl.ShadowCriterion
 replaying Frankl.TraceAffine
+replaying Frankl.TraceClasses
 replaying Frankl.WeightedBit
 replaying Frankl.RetainedLoss
 replaying Frankl.LayerMix
 replaying Frankl.FreeDirection
 replaying Frankl.InsideDensity
+replaying Frankl.FaceMatrix
 replaying Frankl.StabilityRate
 replaying Frankl.SlotBound
 replaying Frankl.CutTables
@@ -11244,6 +11499,7 @@ replaying Frankl.HeightRepeat
 replaying Frankl.UniformFailure
 replaying Frankl.Tilt
 replaying Frankl.LayerPrice
+replaying Frankl.CodedWitness
 replaying Frankl.Pairing
 replaying Frankl.RegularThreshold
 replaying Frankl.ClassWeights
@@ -11291,6 +11547,7 @@ replaying Frankl.InsideSharp
 replaying Frankl.TriangleOrder
 replaying Frankl.TriangleMean
 replaying Frankl.CutMix
+replaying Frankl.IntegerCopies
 replaying Frankl.SignalDiagonal
 replaying Frankl.SignalKernel
 replaying Frankl.SparseMorris
@@ -11301,12 +11558,14 @@ replaying Frankl.CompleteTest
 replaying Frankl.UniformEvents
 replaying Frankl.TwoBases
 replaying Frankl.WeightedRanks
+replaying Frankl.ParityDivisor
 replaying Frankl.Faces
 replaying Frankl.TriangleSigned
 replaying Frankl.ShadowEntry
 replaying Frankl.Atoms
 replaying Frankl.BareThree
 replaying Frankl.SignalFifth
+replaying Frankl.MiddleTags
 replaying Frankl.ShadowBarrier
 replaying Frankl.Branches
 replaying Frankl.SignedSupport
