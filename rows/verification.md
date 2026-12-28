@@ -457,3 +457,21 @@ python3 -IBS rows/signatures_check.py | diff -u rows/signatures-check.txt -
 The [record](signatures.txt) counts families, marks, eligible marks, signatures, positions shattering all their pairs, total rows in the lists, cases above half the signature cube, cases passing the last necessary test, and the intersection of the last two classes. On five points there are 2,747,402 base families and 11,739,280 eligible marked families.
 
 [signatures_check.py](signatures_check.py) uses arbitrary binary record families with no closure requirement. For every family on at most four positions it checks the exterior count, omission sum, and consequences of the strict inequality. The [second record](signatures-check.txt) gives dimension, number of families, equality count for the nonempty exterior bound, families above half, those passing the strict test and the largest surviving size (zero if none). For three positions the largest such size is 5 and for four it is 10. These are tests of the counting restrictions only.
+
+## Three-mark completion
+
+**AI research draft without independent human peer review.** The [theorem](three-marks.md) with exterior deficit eight, including the cost-seven tie on a smaller ground, has a [Lean proof](../formal/Frankl/ThreeMarks.lean). See the [kernel replay](../formal/README.md#separate-kernel-checks). The following supplementary checks use Bash, C++20 and Python 3.10 or later at the repository root.
+
+~~~sh
+set -eo pipefail
+d=$(mktemp -d)
+g++ -std=c++20 -Wall -Wextra -Werror -O3 -fsanitize=undefined -fno-sanitize-recover=all rows/three_marks.cpp -o "$d/three_marks"
+"$d/three_marks" | diff -u rows/three-marks.txt -
+python3 -IBS rows/three_marks.py | diff -u rows/three-marks-check.txt -
+~~~
+
+[three_marks.cpp](three_marks.cpp) fixes the marks on the first three of five labelled points. It visits all 1,373,701 union-closed families containing the empty row and the top. It decides membership of rows in descending binary order, so every union with a previously chosen row, other than the row itself, has already been decided. This tests all choices of three marks up to permuting the ground.
+
+For every maximal missing bare row the program closes the first addition under unions and tests the old and new generator assertions by taking the union of all proper subrows. It applies each operation, directly recomputes closure, and verifies the three signed degree changes and the remaining allowance. In the second-addition cases it tries every maximal allowable second base. For families with all bases bare it tests joint generator existence whenever a mark is at half without a singleton. See the [record](three-marks.txt). Of 1,462,527 choices of first base, 15,138 use the second step. In 846 cases the base moves strictly upwards and trying to supply all missing traces at the first base would violate closure. The final three counts give the number of zero increments after each tested operation.
+
+[three_marks.py](three_marks.py) independently tests the deficit arithmetic for all 64 masks. Then it enumerates union-closed trace families $K$ with empty trace, nonempty upper ideals $L$ missing the empty trace, and every larger system that can be used for the second addition. The [output](three-marks-check.txt) includes all 294 pairs $(K,L)$ and the thirteen-row example. The entries in `first_second_remaining` give the two addition counts and number of remaining zero increments, followed by the multiplicity. Neither program assumes the frequency hypotheses of the full theorem. The numerical application to families of size at most 692 also uses the [701-member argument](bridge.md).

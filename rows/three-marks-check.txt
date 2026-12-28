@@ -1,0 +1,4 @@
+masks 64 ('late', 9) ('ordinary', 51) ('triangle', 4) tails (0, 37) (1, 30) (2, 3)
+systems 61 ideals 294 ('late', 15) ('ordinary', 275) ('triangle', 4)
+first_second_remaining ((5, 1, 1), 12) ((5, 2, 0), 6) ((6, 1, 0), 3)
+example 13 18 20 missing_if_local 28 30

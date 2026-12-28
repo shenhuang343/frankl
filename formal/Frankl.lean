@@ -80,3 +80,4 @@ public import Frankl.LabelExtension
 public import Frankl.RankDefect
 public import Frankl.SidePair
 public import Frankl.MinimumProjection
+public import Frankl.ThreeMarks

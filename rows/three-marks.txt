@@ -1,0 +1,4 @@
+families 1373701 all_bare 62517 tight_tests 20388
+maximal_bases 1462527 ordinary 1444929 triangle 2460 two_steps 15138 selected_pair_generators 259773
+second_adds_one 12630 second_adds_two 2508 strictly_larger 846 invalid_if_forced_local 846
+verified 1462527 remaining_marks 843936 570090 48501

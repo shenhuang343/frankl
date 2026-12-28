@@ -3022,3 +3022,124 @@ import Frankl
 #check Frankl.MinimumProjection.every_direction
 #check Frankl.MinimumProjection.top_effect
 #check Frankl.MinimumProjection.triple
+
+#print axioms Frankl.TraceReduction.back
+#print axioms Frankl.TraceReduction.strict
+#print axioms Frankl.TraceReduction.basic
+#print axioms Frankl.TraceReduction.parity
+#print axioms Frankl.TraceReduction.lower
+#print axioms Frankl.TraceReduction.strip
+#print axioms Frankl.TraceReduction.zero_absent
+#print axioms Frankl.TraceReduction.one_free
+#print axioms Frankl.TraceReduction.strip_two
+#print axioms Frankl.TraceReduction.two_free
+#print axioms Frankl.TraceReduction.finish
+#print axioms Frankl.TraceReduction.strip_three
+#print axioms Frankl.TraceReduction.erased
+#print axioms Frankl.TraceReduction.filled
+#print axioms Frankl.TraceReduction.loss
+#print axioms Frankl.TraceReduction.survives
+#print axioms Frankl.TraceReduction.ep_erase
+#print axioms Frankl.BareThree.retain
+#print axioms Frankl.BareThree.joint
+#print axioms Frankl.BareThree.cut_one
+#print axioms Frankl.BareThree.two_sets
+#print axioms Frankl.BareThree.step
+#print axioms Frankl.BareThree.total
+#print axioms Frankl.BareThree.four_ready
+#print axioms Frankl.BareThree.full
+#print axioms Frankl.BareThree.bare_case
+#print axioms Frankl.LaterTrace.start
+#print axioms Frankl.LaterTrace.later
+#print axioms Frankl.LaterTrace.restricted
+#print axioms Frankl.LaterTrace.second
+#print axioms Frankl.TraceAccounting.binary
+#print axioms Frankl.TraceAccounting.bit_one
+#print axioms Frankl.TraceAccounting.bit_zero
+#print axioms Frankl.TraceAccounting.cover
+#print axioms Frankl.TraceAccounting.tally
+#print axioms Frankl.TraceAccounting.swap_first
+#print axioms Frankl.TraceAccounting.swap_last
+#print axioms Frankl.TraceAccounting.counts
+#print axioms Frankl.TraceAccounting.ranges
+#print axioms Frankl.TraceAccounting.big
+#print axioms Frankl.TraceAccounting.flip
+#print axioms Frankl.TraceAccounting.gen_pair
+#print axioms Frankl.TraceAccounting.pair_if
+#print axioms Frankl.PairCuts.flip_ok
+#print axioms Frankl.PairCuts.action
+#print axioms Frankl.PairCuts.cut
+#print axioms Frankl.PairCuts.package
+#print axioms Frankl.PairCuts.triangle
+#print axioms Frankl.PairCuts.classify
+#print axioms Frankl.PairCuts.allowed
+#print axioms Frankl.PairCuts.normal
+#print axioms Frankl.ThreeMarks.change_order
+#print axioms Frankl.ThreeMarks.missing_case
+#print axioms Frankl.ThreeMarks.complete
+#print axioms Frankl.ThreeMarks.fourth
+#print axioms Frankl.ThreeMarks.up_degree
+#print axioms Frankl.ThreeMarks.fewer
+#print axioms Frankl.ThreeMarks.restrict
+#print axioms Frankl.ThreeMarks.on_smaller_ground
+#print axioms Frankl.ThreeMarks.projected
+#check Frankl.TraceReduction.back
+#check Frankl.TraceReduction.strict
+#check Frankl.TraceReduction.basic
+#check Frankl.TraceReduction.parity
+#check Frankl.TraceReduction.lower
+#check Frankl.TraceReduction.strip
+#check Frankl.TraceReduction.zero_absent
+#check Frankl.TraceReduction.one_free
+#check Frankl.TraceReduction.strip_two
+#check Frankl.TraceReduction.two_free
+#check Frankl.TraceReduction.finish
+#check Frankl.TraceReduction.strip_three
+#check Frankl.TraceReduction.erased
+#check Frankl.TraceReduction.filled
+#check Frankl.TraceReduction.loss
+#check Frankl.TraceReduction.survives
+#check Frankl.TraceReduction.ep_erase
+#check Frankl.BareThree.retain
+#check Frankl.BareThree.joint
+#check Frankl.BareThree.cut_one
+#check Frankl.BareThree.two_sets
+#check Frankl.BareThree.step
+#check Frankl.BareThree.total
+#check Frankl.BareThree.four_ready
+#check Frankl.BareThree.full
+#check Frankl.BareThree.bare_case
+#check Frankl.LaterTrace.start
+#check Frankl.LaterTrace.later
+#check Frankl.LaterTrace.restricted
+#check Frankl.LaterTrace.second
+#check Frankl.TraceAccounting.binary
+#check Frankl.TraceAccounting.bit_one
+#check Frankl.TraceAccounting.bit_zero
+#check Frankl.TraceAccounting.cover
+#check Frankl.TraceAccounting.tally
+#check Frankl.TraceAccounting.swap_first
+#check Frankl.TraceAccounting.swap_last
+#check Frankl.TraceAccounting.counts
+#check Frankl.TraceAccounting.ranges
+#check Frankl.TraceAccounting.big
+#check Frankl.TraceAccounting.flip
+#check Frankl.TraceAccounting.gen_pair
+#check Frankl.TraceAccounting.pair_if
+#check Frankl.PairCuts.flip_ok
+#check Frankl.PairCuts.action
+#check Frankl.PairCuts.cut
+#check Frankl.PairCuts.package
+#check Frankl.PairCuts.triangle
+#check Frankl.PairCuts.classify
+#check Frankl.PairCuts.allowed
+#check Frankl.PairCuts.normal
+#check Frankl.ThreeMarks.change_order
+#check Frankl.ThreeMarks.missing_case
+#check Frankl.ThreeMarks.complete
+#check Frankl.ThreeMarks.fourth
+#check Frankl.ThreeMarks.up_degree
+#check Frankl.ThreeMarks.fewer
+#check Frankl.ThreeMarks.restrict
+#check Frankl.ThreeMarks.on_smaller_ground
+#check Frankl.ThreeMarks.projected

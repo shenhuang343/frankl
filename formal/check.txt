@@ -6347,11 +6347,336 @@ Frankl.MinimumProjection.triple.{u_1} {α : Type u_1} [DecidableEq α] {F : Fins
             Frankl.WeakBias.degree F x + 1 = D ∧
               Frankl.WeakBias.degree (Frankl.BasePattern.bases F i) x = 2 ∧
                 ∃ A, Frankl.EdgeSignature.Generator F A ∧ i ∈ A ∧ x ∈ A)
+'Frankl.TraceReduction.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceReduction.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceReduction.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceReduction.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceReduction.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceReduction.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceReduction.zero_absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceReduction.one_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceReduction.strip_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceReduction.two_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceReduction.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceReduction.strip_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceReduction.erased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceReduction.filled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceReduction.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceReduction.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceReduction.ep_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BareThree.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BareThree.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BareThree.cut_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BareThree.two_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BareThree.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BareThree.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BareThree.four_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BareThree.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.BareThree.bare_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LaterTrace.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LaterTrace.later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LaterTrace.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LaterTrace.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceAccounting.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceAccounting.bit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceAccounting.bit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceAccounting.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceAccounting.tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceAccounting.swap_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceAccounting.swap_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceAccounting.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceAccounting.ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceAccounting.big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceAccounting.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceAccounting.gen_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceAccounting.pair_if' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCuts.flip_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCuts.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCuts.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCuts.package' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCuts.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCuts.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCuts.allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.PairCuts.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ThreeMarks.change_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ThreeMarks.missing_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ThreeMarks.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ThreeMarks.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ThreeMarks.up_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ThreeMarks.fewer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ThreeMarks.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ThreeMarks.on_smaller_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ThreeMarks.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.TraceReduction.back.{u_1} {α : Type u_1} [DecidableEq α] {G H : Finset (Finset α)} {p q : ℕ}
+  (h : Frankl.TraceReduction.Result H p) (bound : H.card + p ≤ G.card + q) : Frankl.TraceReduction.Result G q
+Frankl.TraceReduction.strict.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)}
+  (hc : Frankl.LocalWeights.Joined G) (size : 2 ≤ G.card) (h : ∀ (x : α), 1 ≤ Frankl.TraceReduction.gap G x) :
+  Frankl.TraceReduction.Result G 0
+Frankl.TraceReduction.basic.{u_1} {α : Type u_1} [DecidableEq α] (G : Finset (Finset α)) (x : α)
+  (h : 0 ≤ Frankl.TraceReduction.gap G x) : 2 * Frankl.WeakBias.degree G x ≤ G.card
+Frankl.TraceReduction.parity.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {a : α}
+  (zero : Frankl.TraceReduction.gap G a = 0) (x : α) (pos : 0 < Frankl.TraceReduction.gap G x) :
+  2 ≤ Frankl.TraceReduction.gap G x
+Frankl.TraceReduction.lower.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)}
+  (hc : Frankl.LocalWeights.Joined G) (ep : ∅ ∈ G) (i : α) :
+  Frankl.LocalWeights.Joined (Frankl.BasePattern.without G i) ∧ ∅ ∈ Frankl.BasePattern.without G i
+Frankl.TraceReduction.strip.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {i : α}
+  (hc : Frankl.LocalWeights.Joined G) (single : {i} ∈ G) (h : Frankl.TraceReduction.gap G i = 0) :
+  G.card = 2 * (Frankl.BasePattern.without G i).card ∧
+    ∀ (x : α), Frankl.TraceReduction.gap G x ≤ 2 * Frankl.TraceReduction.gap (Frankl.BasePattern.without G i) x
+Frankl.TraceReduction.zero_absent.{u_1} {α : Type u_1} [DecidableEq α] (G : Finset (Finset α)) (i : α) :
+  Frankl.TraceReduction.gap (Frankl.BasePattern.without G i) i = ↑(Frankl.BasePattern.without G i).card
+Frankl.TraceReduction.one_free.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {a : α}
+  (hc : Frankl.LocalWeights.Joined G) (ep : ∅ ∈ G) (size : 3 ≤ G.card) (cap : 0 ≤ Frankl.TraceReduction.gap G a)
+  (out : ∀ (x : α), x ≠ a → 2 ≤ Frankl.TraceReduction.gap G x) : Frankl.TraceReduction.Result G 1
+Frankl.TraceReduction.strip_two.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {a b : α}
+  (hc : Frankl.LocalWeights.Joined G) (ep : ∅ ∈ G) (size : 5 ≤ G.card) (ha : Frankl.TraceReduction.gap G a = 0)
+  (hb : Frankl.TraceReduction.gap G b = 0) (out : ∀ (x : α), x ≠ a → x ≠ b → 4 ≤ Frankl.TraceReduction.gap G x)
+  (s : {a} ∈ G) : Frankl.TraceReduction.Result G 3
+Frankl.TraceReduction.two_free.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {a b : α}
+  (hc : Frankl.LocalWeights.Joined G) (ep : ∅ ∈ G) (size : 5 ≤ G.card) (ha : 0 ≤ Frankl.TraceReduction.gap G a)
+  (hb : 0 ≤ Frankl.TraceReduction.gap G b) (out : ∀ (x : α), x ≠ a → x ≠ b → 4 ≤ Frankl.TraceReduction.gap G x) :
+  Frankl.TraceReduction.Result G 3
+Frankl.TraceReduction.finish.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {a b c : α} {u v w r : ℤ}
+  {n : ℕ} (hc : Frankl.LocalWeights.Joined G) (ep : ∅ ∈ G) (size : 5 ≤ G.card) (x : u ≤ Frankl.TraceReduction.gap G a)
+  (y : v ≤ Frankl.TraceReduction.gap G b) (z : w ≤ Frankl.TraceReduction.gap G c)
+  (out : ∀ (t : α), t ≠ a → t ≠ b → t ≠ c → r + 1 ≤ Frankl.TraceReduction.gap G t) (fits : ↑G.card + r ≤ ↑n)
+  (ok : Frankl.TraceReduction.Ready u v w r) : ∃ H, Frankl.TwoMarks.Failure H ∧ H.card ≤ n
+Frankl.TraceReduction.strip_three.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {a b c : α}
+  (hc : Frankl.LocalWeights.Joined G) (ep : ∅ ∈ G) (size : 10 ≤ G.card) (ha : Frankl.TraceReduction.gap G a = 0)
+  (hb : 0 ≤ Frankl.TraceReduction.gap G b) (hz : 0 ≤ Frankl.TraceReduction.gap G c)
+  (out : ∀ (x : α), x ≠ a → x ≠ b → x ≠ c → 8 ≤ Frankl.TraceReduction.gap G x) (s : {a} ∈ G) :
+  Frankl.TraceReduction.Result G 7
+Frankl.TraceReduction.erased.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {X : Finset α} (h : X ∈ G)
+  (x : α) : Frankl.TraceReduction.gap (G.erase X) x = Frankl.TraceReduction.gap G x + if x ∈ X then 1 else -1
+Frankl.TraceReduction.filled.{u_1} {α : Type u_1} [DecidableEq α] (G : Finset (Finset α)) (U : Finset α) (x : α) :
+  Frankl.TraceReduction.gap (Frankl.TwoMarks.fill G U) x =
+    Frankl.TraceReduction.gap G x + Frankl.TraceReduction.gap (Frankl.TwoMarks.extra G U) x
+Frankl.TraceReduction.loss.{u_1} {α : Type u_1} [DecidableEq α] (G : Finset (Finset α)) (U : Finset α) (x : α) :
+  Frankl.TraceReduction.gap G x - ↑(Frankl.TwoMarks.extra G U).card ≤
+    Frankl.TraceReduction.gap (Frankl.TwoMarks.fill G U) x
+Frankl.TraceReduction.survives.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {Y : Finset α}
+  (X : Finset α) (g : Frankl.EdgeSignature.Generator G Y) (ne : Y ≠ X) : Frankl.EdgeSignature.Generator (G.erase X) Y
+Frankl.TraceReduction.ep_erase.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {X : Finset α} (e : ∅ ∈ G)
+  (g : Frankl.EdgeSignature.Generator G X) : ∅ ∈ G.erase X
+Frankl.BareThree.retain.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {X T : Finset α} {i : α}
+  (b : Frankl.BareThree.Bare G T) (h : i ∈ T) (m : i ∈ X) : Frankl.BareThree.Bare (G.erase X) T
+Frankl.BareThree.joint.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {T : Finset α} {i : α}
+  (hc : Frankl.LocalWeights.Joined G) (ep : ∅ ∈ G) (bare : Frankl.BareThree.Bare G T)
+  (clean : Frankl.BareThree.Clean G T) (it : i ∈ T) (ti : Frankl.TraceReduction.gap G i = 0) :
+  ∃ X, Frankl.EdgeSignature.Generator G X ∧ i ∈ X ∧ ∃ j ∈ T, j ≠ i ∧ j ∈ X
+Frankl.BareThree.cut_one.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {X : Finset α} {i : α}
+  (hc : Frankl.LocalWeights.Joined G) (size : 3 ≤ G.card) (cap : ∀ (x : α), 0 ≤ Frankl.TraceReduction.gap G x)
+  (zero : Frankl.TraceReduction.gap G i = 0) (gen : Frankl.EdgeSignature.Generator G X)
+  (all : ∀ (x : α), Frankl.TraceReduction.gap G x = 0 → x ∈ X) : Frankl.TraceReduction.Result G 0
+Frankl.BareThree.two_sets.{u_1} {α : Type u_1} [DecidableEq α] {X Y T : Finset α} {i j k x : α} (xi : i ∈ X)
+  (xj : j ∈ X) (iy : i ∈ T) (jy : j ∈ T) (kt : k ∈ T) (kx : k ∉ X) (ky : k ∈ Y) (lk : x ≠ k) (xt : x ∈ T) (xy : x ∈ Y)
+  (ij : j ≠ i) (size : T.card = 3) : (∀ z ∈ T, z ∈ X ∨ z ∈ Y) ∧ ∃ z ∈ T, z ∈ X ∧ z ∈ Y
+Frankl.BareThree.step.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {T : Finset α} {r : ℤ}
+  (g : Frankl.BareThree.Stage G T r) (sz : 3 ≤ G.card) (lim : 1 ≤ r) (three : T.card = 3) :
+  Frankl.TraceReduction.Result G 0 ∨
+    ∃ H,
+      Frankl.BareThree.Stage H T (r - 2) ∧
+        H.card + 2 = G.card ∧
+          (∀ x ∈ T, Frankl.TraceReduction.gap G x ≤ Frankl.TraceReduction.gap H x) ∧
+            ∃ x ∈ T, Frankl.TraceReduction.gap G x + 2 ≤ Frankl.TraceReduction.gap H x
+Frankl.BareThree.total.{u_1} {α : Type u_1} [DecidableEq α] {G H : Finset (Finset α)} {a b c : α}
+  (all : ∀ x ∈ {a, b, c}, Frankl.TraceReduction.gap G x ≤ Frankl.TraceReduction.gap H x)
+  (plus : ∃ x ∈ {a, b, c}, Frankl.TraceReduction.gap G x + 2 ≤ Frankl.TraceReduction.gap H x) :
+  Frankl.TraceReduction.gap G a + Frankl.TraceReduction.gap G b + Frankl.TraceReduction.gap G c + 2 ≤
+    Frankl.TraceReduction.gap H a + Frankl.TraceReduction.gap H b + Frankl.TraceReduction.gap H c
+Frankl.BareThree.four_ready.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {a b c : α}
+  (cap : ∀ (x : α), 0 ≤ Frankl.TraceReduction.gap G x)
+  (total : 4 ≤ Frankl.TraceReduction.gap G a + Frankl.TraceReduction.gap G b + Frankl.TraceReduction.gap G c) :
+  Frankl.TraceReduction.Ready (Frankl.TraceReduction.gap G a) (Frankl.TraceReduction.gap G b)
+    (Frankl.TraceReduction.gap G c) 3
+Frankl.BareThree.full.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {a b c : α}
+  (g : Frankl.BareThree.Stage G {a, b, c} 8) (n : 10 ≤ G.card) (three : {a, b, c}.card = 3) :
+  Frankl.TraceReduction.Result G 7
+Frankl.BareThree.bare_case.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {a b c : α}
+  (hc : Frankl.LocalWeights.Joined G) (ep : ∅ ∈ G) (n : 10 ≤ G.card) (three : {a, b, c}.card = 3)
+  (bare : Frankl.BareThree.Bare G {a, b, c}) (cap : ∀ (x : α), 0 ≤ Frankl.TraceReduction.gap G x)
+  (out : ∀ (x : α), x ≠ a → x ≠ b → x ≠ c → 8 ≤ Frankl.TraceReduction.gap G x) : Frankl.TraceReduction.Result G 7
+Frankl.LaterTrace.start.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {T W : Finset α}
+  (hc : Frankl.LocalWeights.Joined G) (ep : ∅ ∈ G) (hw : W ∈ G) (absent : W \ T ∉ G) :
+  ∃ U, Frankl.LaterTrace.Place G T U
+Frankl.LaterTrace.later.{u_1} {α : Type u_1} [DecidableEq α] {H : Finset (Finset α)} {U T W : Finset α}
+  (hc : Frankl.LocalWeights.Joined H) (ep : ∅ ∈ H) (upper : ∀ X ∈ H, U ⊆ X → X \ T ∈ H) (u : U ∈ H) (d : Disjoint U T)
+  (s : W ⊆ T) (no : W ∪ U ∉ H) :
+  ∃ V ∈ H,
+    U ⊆ V ∧
+      Disjoint V T ∧ W ∪ V ∈ Frankl.TwoMarks.extra H (W ∪ V) ∧ ∀ X ∈ Frankl.TwoMarks.extra H (W ∪ V), X \ T = V ∧ W ⊆ X
+Frankl.LaterTrace.restricted.{u_1} {α : Type u_1} [DecidableEq α] {H : Finset (Finset α)} {U : Finset α} {a b c : α}
+  (hc : Frankl.LocalWeights.Joined H) (ep : ∅ ∈ H) (upper : ∀ X ∈ H, U ⊆ X → X \ {a, b, c} ∈ H) (u : U ∈ H)
+  (d : Disjoint U {a, b, c}) (no : insert c U ∉ H) (ac : insert a (insert c U) ∈ H)
+  (abc : insert a (insert b (insert c U)) ∈ H) (bc : b ≠ c) :
+  ∃ S,
+    have E := Frankl.TwoMarks.extra H S;
+    1 ≤ E.card ∧
+      E.card ≤ 2 ∧
+        (insert b (insert c U) ∈ H → E.card = 1) ∧
+          Frankl.WeakBias.degree E a = 0 ∧ Frankl.WeakBias.degree E b + 1 ≤ E.card ∧ Frankl.WeakBias.degree E c = E.card
+Frankl.LaterTrace.second.{u_1} {α : Type u_1} [DecidableEq α] {G H : Finset (Finset α)} {U : Finset α} {a b c : α}
+  {n : ℕ} (hc : Frankl.LocalWeights.Joined H) (ep : ∅ ∈ H) (upper : ∀ X ∈ H, U ⊆ X → X \ {a, b, c} ∈ H) (u : U ∈ H)
+  (d : Disjoint U {a, b, c}) (no : insert c U ∉ H) (ac : insert a (insert c U) ∈ H)
+  (abc : insert a (insert b (insert c U)) ∈ H) (ne : b ≠ c) (large : n = 6 → insert b (insert c U) ∈ H)
+  (size : 10 ≤ G.card) (cnt : H.card = G.card + n) (range : n = 5 ∨ n = 6) (ha : ↑n - 6 ≤ Frankl.TraceReduction.gap H a)
+  (hb : 6 - ↑n ≤ Frankl.TraceReduction.gap H b) (hz : 8 - ↑n ≤ Frankl.TraceReduction.gap H c)
+  (out : ∀ (x : α), x ≠ a → x ≠ b → x ≠ c → 8 - ↑n ≤ Frankl.TraceReduction.gap H x) : Frankl.TraceReduction.Result G 7
+Frankl.TraceAccounting.binary.{u_1} {α : Type u_1} [DecidableEq α] (H : Finset (Finset α)) (U : Finset α) :
+  0 ≤ Frankl.TraceAccounting.bit H U ∧ Frankl.TraceAccounting.bit H U ≤ 1
+Frankl.TraceAccounting.bit_one.{u_1} {α : Type u_1} [DecidableEq α] {H : Finset (Finset α)} {U : Finset α} :
+  Frankl.TraceAccounting.bit H U = 1 ↔ U ∈ H
+Frankl.TraceAccounting.bit_zero.{u_1} {α : Type u_1} [DecidableEq α] {H : Finset (Finset α)} {U : Finset α} :
+  Frankl.TraceAccounting.bit H U = 0 ↔ U ∉ H
+Frankl.TraceAccounting.cover.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {U : Finset α} {a b c : α}
+  (place : Frankl.LaterTrace.Place G {a, b, c} U) : Frankl.TwoMarks.extra G U ⊆ Frankl.TraceAccounting.seven U a b c
+Frankl.TraceAccounting.tally.{u_1} {α : Type u_1} [DecidableEq α] {H : Finset (Finset α)} {U : Finset α} {a b c : α}
+  (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) (dis : Disjoint U {a, b, c}) (sub : H ⊆ Frankl.TraceAccounting.seven U a b c)
+  (f : Finset α → ℤ) :
+  ∑ X ∈ H, f X =
+    Frankl.TraceAccounting.bit H U * f U + Frankl.TraceAccounting.bit H (insert a U) * f (insert a U) +
+              Frankl.TraceAccounting.bit H (insert b U) * f (insert b U) +
+            Frankl.TraceAccounting.bit H (insert c U) * f (insert c U) +
+          Frankl.TraceAccounting.bit H (insert a (insert b U)) * f (insert a (insert b U)) +
+        Frankl.TraceAccounting.bit H (insert a (insert c U)) * f (insert a (insert c U)) +
+      Frankl.TraceAccounting.bit H (insert b (insert c U)) * f (insert b (insert c U))
+Frankl.TraceAccounting.swap_first.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {U : Finset α}
+  {a b c : α} {u v w p q r : ℤ} (d : Frankl.TraceAccounting.Chart G U a b c u v w p q r) :
+  Frankl.TraceAccounting.Chart G U b a c v u w p r q
+Frankl.TraceAccounting.swap_last.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {U : Finset α} {a b c : α}
+  {u v w p q r : ℤ} (d : Frankl.TraceAccounting.Chart G U a b c u v w p q r) :
+  Frankl.TraceAccounting.Chart G U a c b u w v q p r
+Frankl.TraceAccounting.counts.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {U : Finset α} {a b c : α}
+  {u v w p q r : ℤ} (d : Frankl.TraceAccounting.Chart G U a b c u v w p q r) :
+  have E := Frankl.TwoMarks.extra G U;
+  ↑E.card = 1 + u + v + w + p + q + r ∧
+    ↑(Frankl.WeakBias.degree E a) = u + p + q ∧
+      ↑(Frankl.WeakBias.degree E b) = v + p + r ∧ ↑(Frankl.WeakBias.degree E c) = w + q + r
+Frankl.TraceAccounting.ranges.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {U : Finset α} {a b c : α}
+  {u v w p q r : ℤ} (d : Frankl.TraceAccounting.Chart G U a b c u v w p q r) :
+  (0 ≤ u ∧ u ≤ 1) ∧ (0 ≤ v ∧ v ≤ 1) ∧ (0 ≤ w ∧ w ≤ 1) ∧ (0 ≤ p ∧ p ≤ 1) ∧ (0 ≤ q ∧ q ≤ 1) ∧ 0 ≤ r ∧ r ≤ 1
+Frankl.TraceAccounting.big.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {U : Finset α} {a b c : α}
+  {u v w p q r : ℤ} (d : Frankl.TraceAccounting.Chart G U a b c u v w p q r) (hc : Frankl.LocalWeights.Joined G)
+  (ep : ∅ ∈ G) (size : 10 ≤ G.card) (cap : ∀ (t : α), 0 ≤ Frankl.TraceReduction.gap G t)
+  (out : ∀ t ∉ {a, b, c}, 8 ≤ Frankl.TraceReduction.gap G t) (aa : u = 1) (bb : v = 1) (cc : w = 0) (pp : p = 1)
+  (qq : q = 1) : Frankl.TraceReduction.Result G 7
+Frankl.TraceAccounting.flip.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {a b c : α}
+  (g : Frankl.TraceAccounting.Pair G a b c) : Frankl.TraceAccounting.Pair G b a c
+Frankl.TraceAccounting.gen_pair.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {U : Finset α} {a b c : α}
+  {u v w p q r : ℤ} (d : Frankl.TraceAccounting.Chart G U a b c u v w p q r) (hc : Frankl.LocalWeights.Joined G)
+  (pp : p = 1) (miss : v = 0) :
+  Frankl.TraceAccounting.Pair G a b c ∧ Frankl.TraceAccounting.Pair (Frankl.TwoMarks.fill G U) a b c
+Frankl.TraceAccounting.pair_if.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {U : Finset α} {a b c : α}
+  {u v w p q r : ℤ} (d : Frankl.TraceAccounting.Chart G U a b c u v w p q r) (hc : Frankl.LocalWeights.Joined G)
+  (pp : p = 1) (miss : u = 0 ∨ v = 0) :
+  Frankl.TraceAccounting.Pair G a b c ∧ Frankl.TraceAccounting.Pair (Frankl.TwoMarks.fill G U) a b c
+Frankl.PairCuts.flip_ok.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {a b c : α} {t : ℤ}
+  (p : Frankl.PairCuts.Permit G a b c t) : Frankl.PairCuts.Permit G b a c t
+Frankl.PairCuts.action.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {a b c : α} {t : ℤ}
+  (hc : Frankl.LocalWeights.Joined G) (ep : ∅ ∈ G) (p : Frankl.PairCuts.Permit G a b c t) :
+  ∃ H,
+    Frankl.LocalWeights.Joined H ∧
+      ∅ ∈ H ∧
+        ↑H.card + t = ↑G.card ∧
+          Frankl.TraceReduction.gap H a = Frankl.TraceReduction.gap G a + t ∧
+            Frankl.TraceReduction.gap H b = Frankl.TraceReduction.gap G b + t ∧
+              Frankl.TraceReduction.gap H c = Frankl.TraceReduction.gap G c - t ∧
+                (∀ (x : α), Frankl.TraceReduction.gap G x - t ≤ Frankl.TraceReduction.gap H x) ∧
+                  ∀ (i j k : α),
+                    c = i ∨ c = j → Frankl.TraceAccounting.Pair G i j k → Frankl.TraceAccounting.Pair H i j k
+Frankl.PairCuts.cut.{u_1} {α : Type u_1} [DecidableEq α] {H : Finset (Finset α)} {a b c : α} {i₁ i₂ i₃ : ℤ}
+  (hc : Frankl.LocalWeights.Joined H) (ep : ∅ ∈ H) (ab : Frankl.PairCuts.Permit H a b c i₁)
+  (ac : Frankl.PairCuts.Permit H a c b i₂) (bc : Frankl.PairCuts.Permit H b c a i₃) :
+  ∃ K,
+    Frankl.LocalWeights.Joined K ∧
+      ∅ ∈ K ∧
+        ↑K.card + i₁ + i₂ + i₃ = ↑H.card ∧
+          Frankl.TraceReduction.gap K a = Frankl.TraceReduction.gap H a + i₁ + i₂ - i₃ ∧
+            Frankl.TraceReduction.gap K b = Frankl.TraceReduction.gap H b + i₁ - i₂ + i₃ ∧
+              Frankl.TraceReduction.gap K c = Frankl.TraceReduction.gap H c - i₁ + i₂ + i₃ ∧
+                ∀ (x : α), Frankl.TraceReduction.gap H x - i₁ - i₂ - i₃ ≤ Frankl.TraceReduction.gap K x
+Frankl.PairCuts.package.{u_1} {α : Type u_1} [DecidableEq α] {G H : Finset (Finset α)} {a b c : α}
+  {u v w i₁ i₂ i₃ n : ℤ} (hc : Frankl.LocalWeights.Joined H) (ep : ∅ ∈ H) (ab : Frankl.PairCuts.Permit H a b c i₁)
+  (ac : Frankl.PairCuts.Permit H a c b i₂) (bc : Frankl.PairCuts.Permit H b c a i₃) (g : 10 ≤ G.card)
+  (growth : ↑H.card = ↑G.card + n) (nn : 0 ≤ n) (ha : u ≤ Frankl.TraceReduction.gap H a)
+  (hb : v ≤ Frankl.TraceReduction.gap H b) (hz : w ≤ Frankl.TraceReduction.gap H c)
+  (out : ∀ x ∉ {a, b, c}, 8 - n ≤ Frankl.TraceReduction.gap H x)
+  (ok : Frankl.TraceReduction.Ready (u + i₁ + i₂ - i₃) (v + i₁ - i₂ + i₃) (w - i₁ + i₂ + i₃) (7 - n - i₁ - i₂ - i₃)) :
+  Frankl.TraceReduction.Result G 7
+Frankl.PairCuts.triangle.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {a b c : α}
+  (hc : Frankl.LocalWeights.Joined G) (ep : ∅ ∈ G) (size : 10 ≤ G.card)
+  (cap : ∀ (t : α), 0 ≤ Frankl.TraceReduction.gap G t) (out : ∀ t ∉ {a, b, c}, 8 ≤ Frankl.TraceReduction.gap G t)
+  (ab : Frankl.TraceAccounting.Pair G a b c) (ac : Frankl.TraceAccounting.Pair G a c b)
+  (bc : Frankl.TraceAccounting.Pair G b c a) : Frankl.TraceReduction.Result G 7
+Frankl.PairCuts.classify {u v w p q r : ℤ}
+  (h : (0 ≤ u ∧ u ≤ 1) ∧ (0 ≤ v ∧ v ≤ 1) ∧ (0 ≤ w ∧ w ≤ 1) ∧ (0 ≤ p ∧ p ≤ 1) ∧ (0 ≤ q ∧ q ≤ 1) ∧ 0 ≤ r ∧ r ≤ 1) :
+  Frankl.PairCuts.ordinary u v w p q r ∨
+    Frankl.PairCuts.request u v p = 1 ∧ Frankl.PairCuts.request u w q = 1 ∧ Frankl.PairCuts.request v w r = 1 ∨
+      Frankl.PairCuts.exception u v w p q ∨
+        Frankl.PairCuts.exception v u w p r ∨
+          Frankl.PairCuts.exception u w v q p ∨
+            Frankl.PairCuts.exception w u v q r ∨
+              Frankl.PairCuts.exception v w u r p ∨ Frankl.PairCuts.exception w v u r q
+Frankl.PairCuts.allowed.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {U : Finset α} {a b c : α}
+  {u v w p q r : ℤ} (d : Frankl.TraceAccounting.Chart G U a b c u v w p q r) (hc : Frankl.LocalWeights.Joined G) :
+  Frankl.PairCuts.Permit (Frankl.TwoMarks.fill G U) a b c (Frankl.PairCuts.request u v p) ∧
+    (Frankl.PairCuts.request u v p = 1 → Frankl.TraceAccounting.Pair G a b c)
+Frankl.PairCuts.normal.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {U : Finset α} {a b c : α}
+  {u v w p q r : ℤ} (d : Frankl.TraceAccounting.Chart G U a b c u v w p q r) (hc : Frankl.LocalWeights.Joined G)
+  (ep : ∅ ∈ G) (size : 10 ≤ G.card) (cap : ∀ (t : α), 0 ≤ Frankl.TraceReduction.gap G t)
+  (out : ∀ t ∉ {a, b, c}, 8 ≤ Frankl.TraceReduction.gap G t) (ok : Frankl.PairCuts.ordinary u v w p q r) :
+  Frankl.TraceReduction.Result G 7
+Frankl.ThreeMarks.change_order.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {U T : Finset α} {i j k : α}
+  {u v w p q r : ℤ} (d : Frankl.TraceAccounting.Chart G U i j k u v w p q r) (hc : Frankl.LocalWeights.Joined G)
+  (ep : ∅ ∈ G) (size : 10 ≤ G.card) (cap : ∀ (t : α), 0 ≤ Frankl.TraceReduction.gap G t)
+  (out : ∀ t ∉ T, 8 ≤ Frankl.TraceReduction.gap G t) (e : {i, j, k} = T) (m : Frankl.PairCuts.exception u v w p q) :
+  Frankl.TraceReduction.Result G 7
+Frankl.ThreeMarks.missing_case.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {U : Finset α} {a b c : α}
+  {u v w p q r : ℤ} (d : Frankl.TraceAccounting.Chart G U a b c u v w p q r) (hc : Frankl.LocalWeights.Joined G)
+  (ep : ∅ ∈ G) (size : 10 ≤ G.card) (cap : ∀ (t : α), 0 ≤ Frankl.TraceReduction.gap G t)
+  (out : ∀ t ∉ {a, b, c}, 8 ≤ Frankl.TraceReduction.gap G t) : Frankl.TraceReduction.Result G 7
+Frankl.ThreeMarks.complete.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {a b c : α}
+  (hc : Frankl.LocalWeights.Joined G) (ep : ∅ ∈ G) (size : 10 ≤ G.card) (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c)
+  (ha : 2 * Frankl.WeakBias.degree G a ≤ G.card) (hb : 2 * Frankl.WeakBias.degree G b ≤ G.card)
+  (hz : 2 * Frankl.WeakBias.degree G c ≤ G.card)
+  (ext : ∀ (t : α), t ≠ a → t ≠ b → t ≠ c → 2 * Frankl.WeakBias.degree G t + 8 ≤ G.card) :
+  ∃ K, Frankl.TwoMarks.Failure K ∧ K.card ≤ G.card + 7
+Frankl.ThreeMarks.fourth.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {a b c : α} {m d : ℕ}
+  (hc : Frankl.LocalWeights.Joined G) (ep : ∅ ∈ G) (size : 10 ≤ G.card) (sz : G.card = 2 * d) (room : G.card + 7 ≤ m)
+  (min : ∀ (K : Finset (Finset α)), Frankl.TwoMarks.Failure K → m < K.card) (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c)
+  (ha : Frankl.WeakBias.degree G a ≤ d) (hb : Frankl.WeakBias.degree G b ≤ d) (hz : Frankl.WeakBias.degree G c ≤ d) :
+  ∃ t, t ≠ a ∧ t ≠ b ∧ t ≠ c ∧ d ≤ Frankl.WeakBias.degree G t + 3
+Frankl.ThreeMarks.up_degree.{u_1, u_2} {α : Type u_1} [DecidableEq α] {β : Type u_2} [DecidableEq β]
+  (K : Finset (Finset β)) (e : β ↪ α) (x : β) :
+  Frankl.WeakBias.degree (Finset.image (Finset.map e) K) (e x) = Frankl.WeakBias.degree K x
+Frankl.ThreeMarks.fewer.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {D : ℕ}
+  (g : Frankl.MinimumProjection.Global F D) (i : α) (K : Finset (Finset { x // x ≠ i }))
+  (bad : Frankl.TwoMarks.Failure K) : F.card < K.card
+Frankl.ThreeMarks.restrict.{u_1} {α : Type u_1} [DecidableEq α] {G : Finset (Finset α)} {i : α}
+  (hc : Frankl.LocalWeights.Joined G) (ep : ∅ ∈ G) (no : ∀ X ∈ G, i ∉ X) :
+  ∃ H,
+    Frankl.LocalWeights.Joined H ∧
+      ∅ ∈ H ∧ H.card = G.card ∧ ∀ (x : { x // x ≠ i }), Frankl.WeakBias.degree H x = Frankl.WeakBias.degree G ↑x
+Frankl.ThreeMarks.on_smaller_ground.{u_1} {α : Type u_1} [DecidableEq α] {F G : Finset (Finset α)} {a b c i : α}
+  {D d : ℕ} (g : Frankl.MinimumProjection.Global F D) (hc : Frankl.LocalWeights.Joined G) (ep : ∅ ∈ G)
+  (no : ∀ X ∈ G, i ∉ X) (size : 10 ≤ G.card) (sz : G.card = 2 * d) (room : G.card + 7 ≤ F.card) (ai : a ≠ i)
+  (bi : b ≠ i) (ci : c ≠ i) (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) (ha : Frankl.WeakBias.degree G a ≤ d)
+  (hb : Frankl.WeakBias.degree G b ≤ d) (hz : Frankl.WeakBias.degree G c ≤ d) :
+  ∃ t, t ≠ i ∧ t ≠ a ∧ t ≠ b ∧ t ≠ c ∧ d ≤ Frankl.WeakBias.degree G t + 3
+Frankl.ThreeMarks.projected.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {a b c i : α} {D d : ℕ}
+  (g : Frankl.MinimumProjection.Global F D) (ep : ∅ ∈ F) (n : 9 ≤ D) (loss : 7 ≤ (Frankl.BasePattern.bases F i).card)
+  (sz : (Frankl.SixEdges.dropCol F i).card = 2 * d) (ai : a ≠ i) (bi : b ≠ i) (ci : c ≠ i) (ab : a ≠ b) (ac : a ≠ c)
+  (bc : b ≠ c) (ha : Frankl.WeakBias.degree (Frankl.SixEdges.dropCol F i) a ≤ d)
+  (hb : Frankl.WeakBias.degree (Frankl.SixEdges.dropCol F i) b ≤ d)
+  (hz : Frankl.WeakBias.degree (Frankl.SixEdges.dropCol F i) c ≤ d) :
+  ∃ t, t ≠ i ∧ t ≠ a ∧ t ≠ b ∧ t ≠ c ∧ d ≤ Frankl.WeakBias.degree (Frankl.SixEdges.dropCol F i) t + 3
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
 replaying Frankl.CommonSlope
 replaying Frankl.First
+replaying Frankl.PairCuts
 replaying Frankl.Slice
 replaying Frankl.ForkBases
 replaying Frankl.CouplingGain
@@ -6448,6 +6773,7 @@ replaying Frankl.LocalLabels
 replaying Frankl.TriangleFrame
 replaying Frankl.RankDefect
 replaying Frankl.Arrows
+replaying Frankl.TraceReduction
 replaying Frankl.ExitFlow
 replaying Frankl.Multiple
 replaying Frankl.SmallColumns
@@ -6469,6 +6795,7 @@ replaying Frankl.Shortfall
 replaying Frankl.TriangleWedge
 replaying Frankl.Information
 replaying Frankl.JointRow
+replaying Frankl.ThreeMarks
 replaying Frankl.Fibre
 replaying Frankl.StopProfile
 replaying Frankl.Support
@@ -6486,6 +6813,7 @@ replaying Frankl.TraceTransform
 replaying Frankl.CommonMixture
 replaying Frankl.BlockKernel
 replaying Frankl.RankPolynomial
+replaying Frankl.LaterTrace
 replaying Frankl.TriangleBits
 replaying Frankl.CommonThreshold
 replaying Frankl.EmptyTilt
@@ -6506,6 +6834,7 @@ replaying Frankl.WeightedRanks
 replaying Frankl.Faces
 replaying Frankl.TriangleSigned
 replaying Frankl.Atoms
+replaying Frankl.BareThree
 replaying Frankl.SignalFifth
 replaying Frankl.Branches
 replaying Frankl.SignedSupport
@@ -6513,6 +6842,7 @@ replaying Frankl.WeightedMatch
 replaying Frankl.Envelope
 replaying Frankl.LabelExtension
 replaying Frankl.ZeroPrefix
+replaying Frankl.TraceAccounting
 replaying Frankl.PrefixReserve
 replaying Frankl.TraceMasks
 replaying Frankl.TriangleDiameter
