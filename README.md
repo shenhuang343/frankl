@@ -6,9 +6,11 @@
 
 [Zenodo DOI · 10.5281/zenodo.25703331](https://doi.org/10.5281/zenodo.25703331) · [BibTeX](docs/Frankl-Zenodo.bib) · [双语介绍 / Project page](https://shenhuang343.github.io/frankl/)
 
-给定有限个互不相同的有限集，其中至少一个非空，且任意两个集合的并仍在其中。是否总有一个元素出现在至少一半的集合中？这就是 Frankl 猜想，也称并封闭集族猜想。一般情形仍未解决。本仓库收录中英文研究稿与可复核的数值证书，尚未经人工同行评审。
+给定有限个互不相同的有限集，其中至少一个非空，且任意两个集合的并仍在其中。是否总有一个元素出现在至少一半的集合中？这就是弗兰克尔猜想（Frankl 猜想），也称并闭集猜想或并封闭集族猜想。一般情形仍未解决。本仓库收录中英文研究稿与可复核的数值证书，尚未经人工同行评审。
 
-**Partial results on the union-closed sets conjecture.** Must some element occur in at least half the sets in every finite union-closed family of finite sets with nonempty union? These drafts study density thresholds, element frequencies and the minimum size of a counterexample. They include a Lean 4 proof of a quantitative remainder for the Chase–Lovett binary entropy inequality. The conjecture remains open. The drafts have not undergone human peer review.
+**Partial results on the union-closed sets conjecture.** Frankl's conjecture is an open problem in extremal set theory. For finite union-closed families of finite sets with nonempty union, must some element belong to at least half the sets? These drafts give a [density threshold below 4%](envelope/README.md) and a lower bound of [653 sets](rows/fifteen.md) for any counterexample. The [701-set bound](rows/lift.md) requires [additional assumptions](rows/upstream.md). The drafts have not undergone human peer review.
+
+**Lean 4 formalization.** The [Mathlib proof](formal/Frankl/GoldenPair.lean) establishes a quantitative remainder for the Chase–Lovett binary entropy inequality. To check which results are formalized, see the [theorem list](formal/Audit.lean) and [replay instructions](formal/README.md). The [toolchain](formal/lean-toolchain) pins `leanprover/lean4:v4.37.1`.
 
 | 主要结果 | 中文 | English | 核验 · Checks |
 | --- | --- | --- | --- |
