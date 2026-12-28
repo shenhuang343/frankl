@@ -6671,6 +6671,115 @@ Frankl.ThreeMarks.projected.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (
   (hb : Frankl.WeakBias.degree (Frankl.SixEdges.dropCol F i) b ≤ d)
   (hz : Frankl.WeakBias.degree (Frankl.SixEdges.dropCol F i) c ≤ d) :
   ∃ t, t ≠ i ∧ t ≠ a ∧ t ≠ b ∧ t ≠ c ∧ d ≤ Frankl.WeakBias.degree (Frankl.SixEdges.dropCol F i) t + 3
+'Frankl.TwoBases.complementary_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoBases.choose_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoBases.co_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoBases.in_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoBases.outside_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoBases.outside_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoBases.common_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoBases.common_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoBases.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoBases.fork_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoBases.chain_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoBases.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoBases.monotone_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoBases.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoBases.four_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoBases.common_omissions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoBases.implies_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoBases.strict_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoBases.equal_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.TwoBases.complementary_counts.{u_1} {α : Type u_1} [DecidableEq α] (P : Finset (Finset α)) (y : α) :
+  Frankl.WeakBias.degree P y + (Frankl.BasePattern.without P y).card = P.card
+Frankl.TwoBases.choose_peak.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {D : ℕ}
+  (g : Frankl.MinimumProjection.Global F D) (i : α) :
+  ∃ y,
+    Frankl.MinimumProjection.Peak F i y D ∧
+      ∀ (z : α),
+        Frankl.MinimumProjection.Peak F i z D →
+          Frankl.WeakBias.degree (Frankl.BasePattern.bases F i) y ≤
+            Frankl.WeakBias.degree (Frankl.BasePattern.bases F i) z
+Frankl.TwoBases.co_base.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {i y : α}
+  (hc : Frankl.LocalWeights.Joined F) (ok : (Frankl.BasePattern.without (Frankl.BasePattern.bases F i) y).Nonempty) :
+  ∃ B ∈ Frankl.BasePattern.without (Frankl.BasePattern.bases F i) y, ∀ X ∈ Frankl.BasePattern.without F i, y ∉ X → X ⊆ B
+Frankl.TwoBases.in_top.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {i : α} {M : Finset α} {y z : α}
+  {D : ℕ} (p : Frankl.MinimumProjection.Peak F i y D) (top : ∀ X ∈ Frankl.BasePattern.without F i, X ⊆ M) (ne : z ≠ i)
+  (h : D - (Frankl.BasePattern.bases F i).card < Frankl.WeakBias.degree (Frankl.SixEdges.dropCol F i) z) : z ∈ M
+Frankl.TwoBases.outside_count.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {i x : α} {B C : Finset α}
+  {y : α} (pB : B ∈ Frankl.BasePattern.bases F i) (yb : y ∈ B) (c : ∀ X ∈ Frankl.BasePattern.without F i, y ∉ X → X ⊆ C)
+  (xb : x ∉ B) (xc : x ∉ C) :
+  Frankl.WeakBias.degree (Frankl.BasePattern.bases F i) x < Frankl.WeakBias.degree (Frankl.BasePattern.bases F i) y
+Frankl.TwoBases.outside_loss.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {i x y : α} {D : ℕ}
+  (p : Frankl.MinimumProjection.Peak F i y D)
+  (best :
+    ∀ (z : α),
+      Frankl.MinimumProjection.Peak F i z D →
+        Frankl.WeakBias.degree (Frankl.BasePattern.bases F i) y ≤
+          Frankl.WeakBias.degree (Frankl.BasePattern.bases F i) z)
+  (ne : x ≠ i)
+  (less :
+    Frankl.WeakBias.degree (Frankl.BasePattern.bases F i) x < Frankl.WeakBias.degree (Frankl.BasePattern.bases F i) y) :
+  Frankl.WeakBias.degree F x + 2 ≤ Frankl.WeakBias.degree F y
+Frankl.TwoBases.common_count.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {M : Finset α} {y z : α}
+  (pm : M ∈ P) (ym : y ∈ M) (zm : z ∈ M) :
+  P.card + 1 ≤
+    Frankl.WeakBias.degree P y + Frankl.WeakBias.degree P z +
+      (Frankl.BasePattern.without (Frankl.BasePattern.without P y) z).card
+Frankl.TwoBases.common_pair.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {i : α} {B C : Finset α}
+  {y z : α} (pC : C ∈ Frankl.BasePattern.bases F i) (yb : y ∈ B) (yc : y ∉ C)
+  (b : ∀ X ∈ Frankl.BasePattern.without F i, z ∉ X → X ⊆ B) (c : ∀ X ∈ Frankl.BasePattern.without F i, y ∉ X → X ⊆ C)
+  (many : 3 ≤ (Frankl.BasePattern.without (Frankl.BasePattern.bases F i) y).card)
+  (both : 2 ≤ (Frankl.BasePattern.without (Frankl.BasePattern.without (Frankl.BasePattern.bases F i) y) z).card) :
+  Frankl.TwoBases.CommonPair (Frankl.BasePattern.bases F i) B C
+Frankl.TwoBases.cover.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {D : ℕ}
+  (g : Frankl.MinimumProjection.Global F D) (i : α) : ∃ y z B C M, Frankl.TwoBases.Cover F i y z B C M D
+Frankl.TwoBases.fork_of_two.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {i : α} {B C M : Finset α}
+  {y z : α} {D : ℕ} (h : Frankl.TwoBases.Cover F i y z B C M D)
+  (j : Frankl.WeakBias.degree (Frankl.BasePattern.bases F i) y = 2) : C ⊂ B ∨ B ∪ C = M ∧ z ∈ C
+Frankl.TwoBases.chain_loss.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {i : α} {B C M : Finset α}
+  {y z : α} {D : ℕ} (h : Frankl.TwoBases.Cover F i y z B C M D) (zc : z ∉ C) :
+  C ⊂ B ∧ Frankl.WeakBias.degree F z + 2 ≤ Frankl.WeakBias.degree F y
+Frankl.TwoBases.near.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {i x : α} {B C M : Finset α} {y z : α}
+  {D : ℕ} (h : Frankl.TwoBases.Cover F i y z B C M D) (ne : x ≠ i) (deg : D ≤ Frankl.WeakBias.degree F x + 1) :
+  x ∈ B ∪ C
+Frankl.TwoBases.monotone_value.{u_1} {α : Type u_1} [DecidableEq α] {V A B : Finset α} {w : α → ℝ}
+  (pos : ∀ x ∈ V, 0 ≤ w x) (sub : A ⊆ B) : Frankl.TwoBases.value V w A ≤ Frankl.TwoBases.value V w B
+Frankl.TwoBases.weighted.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {V : Finset α} {i : α}
+  {B C M : Finset α} {y z : α} {D : ℕ} (h : Frankl.TwoBases.Cover F i y z B C M D) (ni : i ∉ V) {w : α → ℝ}
+  (pos : ∀ x ∈ V, 0 ≤ w x) {k : ℕ} (hk : k ≤ D - Frankl.WeakBias.degree F y + 2) :
+  ↑k * (∑ x ∈ V, w x + Frankl.TwoBases.value V w (B ∩ C)) ≤
+    ↑k * (Frankl.TwoBases.value V w B + Frankl.TwoBases.value V w C) + ∑ x ∈ V, w x * ↑(D - Frankl.WeakBias.degree F x)
+Frankl.TwoBases.four_rows.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {V : Finset α} {i : α}
+  {B C M : Finset α} {y z : α} {D : ℕ} (h : Frankl.TwoBases.Cover F i y z B C M D) (ni : i ∉ V) {w : α → ℝ}
+  (pos : ∀ x ∈ V, 0 ≤ w x) :
+  ∃ A ∈ Frankl.BasePattern.bases F i,
+    ∃ L ∈ Frankl.BasePattern.bases F i,
+      A ≠ L ∧
+        A ⊂ B ∧
+          A ⊂ C ∧
+            L ⊂ B ∧
+              L ⊂ C ∧
+                2 * ∑ x ∈ V, w x + Frankl.TwoBases.value V w A + Frankl.TwoBases.value V w L ≤
+                  2 * (Frankl.TwoBases.value V w B + Frankl.TwoBases.value V w C) +
+                    ∑ x ∈ V, w x * ↑(D - Frankl.WeakBias.degree F x)
+Frankl.TwoBases.common_omissions.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {i : α} {B C M : Finset α}
+  {y z : α} {D : ℕ} (h : Frankl.TwoBases.Cover F i y z B C M D) :
+  2 + (D - Frankl.WeakBias.degree F y) + (D - Frankl.WeakBias.degree F z) ≤
+    ((Frankl.BasePattern.without (Frankl.BasePattern.without (Frankl.BasePattern.bases F i) y) z).erase C).card +
+      if z ∈ C then 0 else 1
+Frankl.TwoBases.implies_both.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {X : Finset α} {i x : α}
+  {B C M : Finset α} {y z : α} {D : ℕ} (h : Frankl.TwoBases.Cover F i y z B C M D) (no : x ∉ B ∪ C)
+  (mem : X ∈ Frankl.BasePattern.without F i) (xx : x ∈ X) : y ∈ X ∧ z ∈ X
+Frankl.TwoBases.strict_drop.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {i x : α} {B C M : Finset α}
+  {y z : α} {D : ℕ} (h : Frankl.TwoBases.Cover F i y z B C M D) (no : x ∉ B ∪ C) (ne : x ≠ i) :
+  Frankl.WeakBias.degree (Frankl.SixEdges.dropCol F i) x < Frankl.WeakBias.degree (Frankl.SixEdges.dropCol F i) y ∧
+    Frankl.WeakBias.degree (Frankl.BasePattern.bases F i) x < Frankl.WeakBias.degree (Frankl.BasePattern.bases F i) y
+Frankl.TwoBases.equal_case.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {i x : α} {B C M : Finset α}
+  {y z : α} {D : ℕ} (h : Frankl.TwoBases.Cover F i y z B C M D) (no : x ∉ B ∪ C) (ne : x ≠ i)
+  (sharp : Frankl.WeakBias.degree F x + 2 = Frankl.WeakBias.degree F y) :
+  Frankl.EdgeSignature.Marked (Frankl.BasePattern.bases F i) x =
+    (Frankl.EdgeSignature.Marked (Frankl.BasePattern.bases F i) y).erase B
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
@@ -6830,6 +6939,7 @@ replaying Frankl.SignalDiagonal
 replaying Frankl.SignalKernel
 replaying Frankl.Flexible
 replaying Frankl.Majorant
+replaying Frankl.TwoBases
 replaying Frankl.WeightedRanks
 replaying Frankl.Faces
 replaying Frankl.TriangleSigned

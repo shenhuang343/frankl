@@ -3143,3 +3143,42 @@ import Frankl
 #check Frankl.ThreeMarks.restrict
 #check Frankl.ThreeMarks.on_smaller_ground
 #check Frankl.ThreeMarks.projected
+
+#print axioms Frankl.TwoBases.complementary_counts
+#print axioms Frankl.TwoBases.choose_peak
+#print axioms Frankl.TwoBases.co_base
+#print axioms Frankl.TwoBases.in_top
+#print axioms Frankl.TwoBases.outside_count
+#print axioms Frankl.TwoBases.outside_loss
+#print axioms Frankl.TwoBases.common_count
+#print axioms Frankl.TwoBases.common_pair
+#print axioms Frankl.TwoBases.cover
+#print axioms Frankl.TwoBases.fork_of_two
+#print axioms Frankl.TwoBases.chain_loss
+#print axioms Frankl.TwoBases.near
+#print axioms Frankl.TwoBases.monotone_value
+#print axioms Frankl.TwoBases.weighted
+#print axioms Frankl.TwoBases.four_rows
+#print axioms Frankl.TwoBases.common_omissions
+#print axioms Frankl.TwoBases.implies_both
+#print axioms Frankl.TwoBases.strict_drop
+#print axioms Frankl.TwoBases.equal_case
+#check Frankl.TwoBases.complementary_counts
+#check Frankl.TwoBases.choose_peak
+#check Frankl.TwoBases.co_base
+#check Frankl.TwoBases.in_top
+#check Frankl.TwoBases.outside_count
+#check Frankl.TwoBases.outside_loss
+#check Frankl.TwoBases.common_count
+#check Frankl.TwoBases.common_pair
+#check Frankl.TwoBases.cover
+#check Frankl.TwoBases.fork_of_two
+#check Frankl.TwoBases.chain_loss
+#check Frankl.TwoBases.near
+#check Frankl.TwoBases.monotone_value
+#check Frankl.TwoBases.weighted
+#check Frankl.TwoBases.four_rows
+#check Frankl.TwoBases.common_omissions
+#check Frankl.TwoBases.implies_both
+#check Frankl.TwoBases.strict_drop
+#check Frankl.TwoBases.equal_case

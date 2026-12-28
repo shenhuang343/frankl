@@ -23,6 +23,7 @@
 | 后续预印本，唯一非退化对角接触点与宽度为 $10^{-22}$ 的系数区间，尚未形式化或独立审阅 | [中文导读](https://shenhuang343.github.io/frankl/zh.html#entropy) | [Sharp remainder](https://shenhuang343.github.io/frankl/entropy-remainder.html) | [有理数复算](docs/check_contact.py) |
 | 在所列熵前提下，1,000 个成员中至少 462 个含有同一元素 | [频率下界](hidden/proof-zh.md) | [Finite-size frequency bounds under entropy assumptions](hidden/README.md) | [复算](hidden/verification.md) |
 | 至多 14 个互异非零关联列的另一证明 | [十四点](rows/fourteen-zh.md) | [Alternative proof through 14 points](rows/fourteen.md) | [枚举](rows/fourteen.md#reproduction) |
+| 全局极小反例的每个方向都有两个真基行，覆盖其余所有满度或只差一次满度的列，且同时严格包含至少两个不同基行 | [两个基行的覆盖](rows/cover-zh.md) | [Two covering bases](rows/cover.md) | [Lean](formal/Frankl/TwoBases.lean) · [检查](rows/verification.md#two-covering-bases) |
 | 若三点度数至多为一半，其余至少低四次，则可在至多增加七行内得到严格反例，要求含空集且至少十行 | [三点补全](rows/three-marks-zh.md) | [Three-mark completion](rows/three-marks.md) | [Lean](formal/Frankl/ThreeMarks.lean) · [检查](rows/verification.md#three-mark-completion) |
 | 若全局极小反例恰有三个满度点，则它们的每个方向至少有七条完整边，其中至少四条经过指定的另一个满度点 | [投影与生成行](rows/signatures-zh.md) | [Projected maxima and generators](rows/signatures.md) | [Lean](formal/Frankl/MinimumProjection.lean) · [检查](rows/verification.md#edge-signatures) |
 | 全局极小反例若有恰含五条完整边的方向，则五个基行至少共有八点，两列在遗漏该方向的行上一致 | [五条边的结构](rows/bottom-zh.md) | [Five complete edges](rows/bottom.md) | [八点证明](formal/Frankl/FiveBottom.lean) · [两列证明](formal/Frankl/SidePair.lean) |
@@ -36,7 +37,7 @@
 | 至多 2,084 行时任意列集中至少一半可以保留为自由列 | [横截集与见证行](free/balance-zh.md) | [A free half through 2,084 members](free/balance.md) | [两套核算](free/balance.txt) · [大列数的 Lean 证明](formal/Frankl/Transversal.lean) |
 | 横截数为 $t$，空行处非零的 $d$ 次多项式，其非零行在任一横截集上至少留下 $2^{t-d}$ 个互异投影 | [多项式定理](free/polynomial-zh.md) · [内部计数](free/residues-zh.md) | [Trace polynomials](free/polynomial.md) · [Internal row counts](free/residues.md) | [Lean](formal/Frankl/TracePolynomial.lean) · [四份证书](free/residues.txt) |
 | 十二列取七列自由至 750 行，十四列取八列至 800 行，另有十三及十六列结论 | [外部行对](free/pairs-zh.md) | [Nested pairs](free/pairs.md) | [两次核算](free/pairs.txt) |
-| 1571 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [1571 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
+| 1590 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [1590 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
 
 <details>
 <summary>更多中文证明与核验入口</summary>
@@ -45,7 +46,7 @@
 
 </details>
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 1571 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 1590 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -384,6 +385,12 @@ $$
 例如，若全局极小反例投影后损失至少七行，剩下 $2h\ge10$ 行，指定三列度数至多为 $h$，则必有第四列度数至少为 $h-3$。这个推论不依赖 701 行证书。
 
 [中文证明](rows/three-marks-zh.md) · [English](rows/three-marks.md) · [主定理和投影推论的 Lean 证明](formal/Frankl/ThreeMarks.lean) · [换位置的证明](formal/Frankl/LaterTrace.lean) · [枚举和反向测试](rows/verification.md#three-mark-completion)
+
+## 33. 两个基行能覆盖哪些列
+
+[中文证明](rows/cover-zh.md) · [English](rows/cover.md) · [覆盖与加权不等式的 Lean 证明](formal/Frankl/TwoBases.lean) · [核验](rows/verification.md#two-covering-bases)
+
+在全局极小反例中固定任一方向 $i$，在删去 $i$ 后达到最高度数的列中，选基行出现次数最少的 $y$。存在两个严格小于基行顶行的不同基行 $B,C$，它们同时严格包含另外两个不同的基行。除 $i$ 外，$B\cup C$ 漏掉的每一列在原族中的度数都比 $y$ 至少小二。得分估计因而适用于任意完整边数。
 
 <a name="reproduction"></a>
 

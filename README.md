@@ -16,6 +16,7 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 | --- | --- | --- |
 | [How dense is dense enough?](https://shenhuang343.github.io/frankl/density.html) | At augmented cube density **at least 0.0399834375** (just below 4%), some element has a strict majority, except in a partition algebra. | [17-page preprint](https://shenhuang343.github.io/frankl/frankl-density-v1.pdf) · [Proof](envelope/README.md) · [Certificate tables](envelope/tables/) |
 | [What happens on 14 points?](rows/fourteen.md) | An alternative proof covers up to **14 distinct nonzero incidence columns**, even if several elements have the same column. | [Six-column patterns](rows/six.json) · [Two enumerations](rows/fourteen.md#reproduction) |
+| [Which columns must two bases cover?](rows/cover.md) | In every direction of a global minimum, two proper bases cover all other columns within **one** of the degree cap and have **two** distinct common proper subrows that are bases. | [Lean proof and weighted bounds](formal/Frankl/TwoBases.lean) · [Checks](rows/verification.md#two-covering-bases) |
 | [How far below half can the fourth degree be?](rows/three-marks.md) | If three marked degrees are at most half and all other degrees are at least **four below half**, completion gives a strict failure using at most **seven extra rows**. Assumes at least ten rows including the empty row. | [Lean proof](formal/Frankl/ThreeMarks.lean) · [Second addition](formal/Frankl/LaterTrace.lean) · [Checks](rows/verification.md#three-mark-completion) |
 | [What if exactly three columns are tight?](rows/signatures.md) | In a global minimum, each of those directions has at least **seven complete edges**, including at least **four** through either other tight point. A general bound uses the pairs shattered by the edge signatures. | [Main Lean statements](formal/Frankl/MinimumProjection.lean) · [Combinatorial proof](formal/Frankl/SignatureBands.lean) · [Checks](rows/verification.md#edge-signatures) |
 | [What does a five-edge direction force?](rows/bottom.md) | The five bases have at least **eight common points**. A column of maximum degree and a second within one of it agree on every row omitting this direction. | [Product bound](formal/Frankl/RareBlock.lean) · [Bottom size](formal/Frankl/FiveBottom.lean) · [Pair](formal/Frankl/SidePair.lean) · [Checks](rows/verification.md#five-complete-edges) |
@@ -40,7 +41,7 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 
 ## Lean 4 and Mathlib
 
-The [audit](formal/Audit.lean) lists 1571 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
+The [audit](formal/Audit.lean) lists 1590 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
 
 | Lean declaration | Scope |
 | --- | --- |

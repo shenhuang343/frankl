@@ -4,6 +4,8 @@
 
 下文展开 [Long 第 10 版](https://hexagonmath.org/pdf/2612.01184v10) 引理 4、5、11 的推导，核对它们在更大行数上的使用条件。还可参阅原作者的[极小列分拆](https://github.com/long-mathematics/frankl-union-closed-sets/blob/5bacb24ef68849495be2122952ee679bb4f17bf5/research/full-conjecture/projection/five-edges.md)和[六条边情形](https://github.com/long-mathematics/frankl-union-closed-sets/blob/5bacb24ef68849495be2122952ee679bb4f17bf5/research/finite551/sixedges/README.md)。
 
+[两个基行的覆盖](cover-zh.md)把下面的四行得分不等式推广到任意完整边数。
+
 [十五列上的加强](stopped-zh.md)在全局极小性下给出每个方向至少七条完整边。
 
 ## 投影与删行

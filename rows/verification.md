@@ -475,3 +475,24 @@ python3 -IBS rows/three_marks.py | diff -u rows/three-marks-check.txt -
 For every maximal missing bare row the program closes the first addition under unions and tests the old and new generator assertions by taking the union of all proper subrows. It applies each operation, directly recomputes closure, and verifies the three signed degree changes and the remaining allowance. In the second-addition cases it tries every maximal allowable second base. For families with all bases bare it tests joint generator existence whenever a mark is at half without a singleton. See the [record](three-marks.txt). Of 1,462,527 choices of first base, 15,138 use the second step. In 846 cases the base moves strictly upwards and trying to supply all missing traces at the first base would violate closure. The final three counts give the number of zero increments after each tested operation.
 
 [three_marks.py](three_marks.py) independently tests the deficit arithmetic for all 64 masks. Then it enumerates union-closed trace families $K$ with empty trace, nonempty upper ideals $L$ missing the empty trace, and every larger system that can be used for the second addition. The [output](three-marks-check.txt) includes all 294 pairs $(K,L)$ and the thirteen-row example. The entries in `first_second_remaining` give the two addition counts and number of remaining zero increments, followed by the multiplicity. Neither program assumes the frequency hypotheses of the full theorem. The numerical application to families of size at most 692 also uses the [701-member argument](bridge.md).
+
+## Two covering bases
+
+**AI research draft without independent human peer review.** The [theorem](cover.md) uses the same minimality assumptions as the [signature proof](signatures.md). See [TwoBases.lean](../formal/Frankl/TwoBases.lean) and the [kernel replay](../formal/README.md#separate-kernel-checks). The formal parameters for the scores are any finite subset of points other than $i$ and real weights nonnegative on that subset. The proof does not require enumeration.
+
+To repeat the supplementary tests, use Bash, C++20 and Python 3.10 or later from the repository root.
+
+~~~sh
+set -eo pipefail
+d=$(mktemp -d)
+g++ -std=c++20 -Wall -Wextra -Werror -O3 -fsanitize=undefined -fno-sanitize-recover=all rows/cover.cpp -o "$d/cover"
+"$d/cover" | diff -u rows/cover.txt -
+python3 -IBS rows/cover.py | diff -u rows/cover-check.txt -
+diff -u <(sed -n '2,4p' rows/cover.txt) <(head -3 rows/cover-check.txt)
+~~~
+
+[cover.cpp](cover.cpp) enumerates labelled union-closed families $P$ containing the top on two through five points in decreasing row order. The marks are fixed to 0 and 1 by symmetry. Require $j_y\ge2$, a base containing $y$ but missing $z$, and try each integer $a\ge j_y$ with $2a<r$. Among deficit labels consistent with the choice of $y$, the smallest possible for $x$ is $\max(0,a+\mathbf 1_{\{j_x<j_y\}}-j_x)$. Require that at $z$ this minimum is at most $r-a-1-j_z$. The largest allowed deficit at $z$ gives the hardest common-row count. The smallest labels give the hardest score bound, checked on each coordinate mass.
+
+The [record](cover.txt) lists dimension, families, eligible pairs $(P,a)$, nested pairs of bases, pairs missing part of the top, missed points attaining the deficit bound, instances attaining the common-row bound, missed points where omitting the tie rule would allow a smaller deficit with $j_x\ge2$, and incomparable pairs missing part of the top. The sixth and eighth columns count individual points with multiplicity across instances.
+
+[cover.py](cover.py) uses subsets of the list of all rows and direct closure checks for every subfamily on at most four points. It checks every eligible pair of lower rows and each allowed deficit at $z$ for the count. Its first three [output lines](cover-check.txt) agree with the C++ run. It also constructs the two examples from Section 5 of the note, checking stability under unions and the available witnesses in $Q\setminus P$. The labels in these tests are local data. They need not come from degrees in a counterexample.

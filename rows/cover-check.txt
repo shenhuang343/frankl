@@ -1,0 +1,5 @@
+2 8 0 0 0 0 0 0 0
+3 90 2 0 0 0 2 0 0
+4 4542 221 1 1 1 106 0 0
+tie before and after hx h
+incomparable, missed x

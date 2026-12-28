@@ -1,0 +1,5 @@
+points families choices chains uncovered sharp lower_equality untied nonfull_forks
+2 8 0 0 0 0 0 0 0
+3 90 2 0 0 0 2 0 0
+4 4542 221 1 1 1 106 0 0
+5 2747402 161841 803 1007 306 14760 215 204

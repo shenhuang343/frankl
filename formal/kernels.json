@@ -10,22 +10,22 @@
    {"output":
     {"proc":
      {"stdout":
-      "[anonymous]:thmDecl Frankl.SignalSign.polynomial_identity: lean4lean took 15340\n[anonymous]:thmDecl _private.Frankl.Shortfall.0.Frankl.bend_bound._proof_1_8: lean4lean took 1520\nchecked 34520 declarations\n",
+      "[anonymous]:thmDecl Frankl.SignalSign.polynomial_identity: lean4lean took 15958\n[anonymous]:thmDecl _private.Frankl.Shortfall.0.Frankl.bend_bound._proof_1_8: lean4lean took 1503\nchecked 34580 declarations\n",
       "stderr": ""}},
     "judgement": "success"},
    "con-ron":
    {"output":
     {"proc":
-     {"stdout": "con-ron: accepted 34523 declarations (--verified)\n",
+     {"stdout": "con-ron: accepted 34583 declarations (--verified)\n",
       "stderr":
       "con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\n"}},
     "judgement": "success"},
    "con-leche":
    {"output":
     {"proc":
-     {"stdout": "con-leche: accepted 34523 declarations (--verified)\n",
+     {"stdout": "con-leche: accepted 34583 declarations (--verified)\n",
       "stderr":
-      "con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\ncon-leche: stats: phases: parse 2.0s (index 0.0s), check 51.9s\ncon-leche: stats: check pool: 51.953s wall, 5 workers, 34524 records, busy 109.190s (42.0%); tail 37.635s after the last start, 5 busy then, 37.690s worker-time in it (20.0%)\ncon-leche: stats: slowest checks: 43.710s theorem Frankl.SignalSign.polynomial_identity (#29793)\ncon-leche: stats: peak RSS 1.08 GiB\n"}},
+      "con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\ncon-leche: stats: phases: parse 2.3s (index 0.0s), check 51.2s\ncon-leche: stats: check pool: 51.231s wall, 5 workers, 34584 records, busy 116.022s (45.2%); tail 35.017s after the last start, 5 busy then, 35.090s worker-time in it (20.0%)\ncon-leche: stats: slowest checks: 41.487s theorem Frankl.SignalSign.polynomial_identity (#29793)\ncon-leche: stats: peak RSS 1.10 GiB\n"}},
     "judgement": "success"},
    "Lean paranoid":
    {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
