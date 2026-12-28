@@ -1,0 +1,35 @@
+Representatives, union and intersection nodes 22 40618 41713
+All labelled lists, lists after common-point test 6435 6165
+Relabelled patterns 6165
+Complementary graphs covered 6165
+All quadruple checks passed
+Seven points with 17 five-sets, feasible count pairs checked 426
+13 inside, constraints, multipliers, bound times scale 4548 165 3062725418096472
+13 outside, constraints, multipliers, bound times scale 986 185 1652999998032
+13 total, end, minimum contradiction, free points 305120 2084 219 7
+15 inside, constraints, multipliers, bound times scale 12672 607 369395383340513
+15 outside, constraints, multipliers, bound times scale 1703 285 999999994123
+15 total, end, minimum contradiction, free points 36875 2084 505 8
+17 inside, constraints, multipliers, bound times scale 26181 2770 182644194601668
+17 total, end, minimum contradiction, free points 18265 2084 568 9
+19 inside, constraints, multipliers, bound times scale 28295 3896 299485263330731
+19 total, end, minimum contradiction, free points 29949 2084 10170 10
+16 inside, constraints, multipliers, bound times scale 35286 2825 259194128597609
+16 outside, constraints, multipliers, bound times scale 2542 720 1029999985935
+16 total, end, minimum contradiction, free points 25863 1128 22 9
+18 inside, constraints, multipliers, bound times scale 116577 12803 700843942513688
+18 outside, constraints, multipliers, bound times scale 3806 1060 1389999936727
+18 total, end, minimum contradiction, free points 70026 1754 5 10
+All balance checks passed
+Seven-point incidence comparison 426
+13 expected counts reproduce 3062725418096472 1652999998032
+15 expected counts reproduce 369395383340513 999999994123
+16 expected counts reproduce 259194128597609 1029999985935
+17 expected counts reproduce 182644194601668 0
+18 expected counts reproduce 700843942513688 1389999936727
+19 expected counts reproduce 299485263330731 0
+All balance recounts passed
+Extension families at sizes 4 to 7 2270 59 60 60
+Exterior layers, support drops and stops 97 291 6067
+Mutations and empty certificates rejected 40
+Balance controls passed

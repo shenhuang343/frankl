@@ -55,3 +55,25 @@ c++ -std=c++17 -O3 -Wall -Wextra -pedantic free/seven.cpp -o "$work/seven"
 The Python program computes all levels from scratch under permutations respecting the degree classes. It compares sets of representatives, verifies payments and checks mutations. The [C++ replay](seven.cpp) works on complementary blocks. It applies all 5,040 permutations to test initial lists and checks every record of the same table in traversal order. It uses the closed form of the one-point baseline and enumerates all larger intersections. The two programs share the mathematical argument and the certificate data. They do not import one another or an optimization library.
 
 The [eleven-point check](eleven.py) verifies the scale, coefficients and integer rounding. Five pairs fail the elementary rounding test. They have $q=3p$ and $4\le p\le8$. The first three lack enough pairs on $p$ vertices. For $p=7$ the program checks the possible locations of the extra point. For $p=8$ the four complementary edges form one of 105 perfect matchings. The argument that these are the only possibilities is in the text. The [Lean proof](../formal/Frankl/Eleven.lean) uses the seven-point statement as a hypothesis and proves the implication directly without importing these scores or matchings.
+
+## Free sets through 2084 rows
+
+Read the [proof](balance.md) and run the preceding seven- and eleven-point checks, including `free/check.py`. Reproduce the [new log](balance.txt) with the Python standard library.
+
+~~~sh
+set -eo pipefail
+(
+    python3 -IBS free/quad.py
+    python3 -IBS free/balance.py
+    python3 -IBS free/rebalance.py
+    python3 -IBS free/balance_tests.py
+) | diff -u free/balance.txt -
+~~~
+
+[quad.py](quad.py) uses the two six-point checkers in the sibling [rows directory](../rows/). A labelled list of seven four-sets on six points corresponds to seven edges by taking complements. All five edges incident to a vertex would give an empty common intersection on the other five points. This gives a separate check of the lists passing to the charge test.
+
+[balance.py](balance.py) builds inequalities in probability coordinates. The [multiplier files](weights/) named `n-balance-in.json` and `n-balance-out.json` contain pairs of a zero-based constraint index and a positive integer weight. A missing index has weight zero. Equality constraints occupy two consecutive positions, one for each sign. The scale is $10^{10}$. To search for such multipliers one can minimize the indicated integer objective under all the inequalities with each nonconstant variable in $[0,1]$. We used SciPy's HiGHS interface, negated the inequality marginals, scaled and rounded. The resulting lower bound is recomputed entirely with integers. Neither an optimal solution nor a particular version of the solver is necessary for verification.
+
+[rebalance.py](rebalance.py) extends the [earlier recount](recount.py) using exact fractions. It counts choices of the row $A$, then pairs $(A,K)$, then triples $(A,K,U)$ with $U$ a $g$-subset of the selected witnesses. The corresponding upper bounds are $\binom na$, $\binom na\binom rk$ and $\binom na\binom rk\binom hg$. The expected number of extensions of rank $i$ within $K$ comes from counting the $\binom{r-i}{k-i}$ choices of $K$ containing each extension. The exterior recount uses the expected number of sets of each rank at a state or transition. It applies survival fraction $(s-i)/s$ and keeps the parent size on the incoming counts. The two programs check the same multipliers with different coordinates.
+
+[balance_tests.py](balance_tests.py) constructs witness chains on actual extension families, including all eligible families with bottom and top on four positions. It checks the exterior system by explicit deletion on 97 layers, with branches that lose more than one point and branches that stop. It tests malformed and empty certificates for all ten objectives. These controls supplement the proof. The [Lean files](../formal/README.md) cover the large-order argument and the combinatorial construction of the chains. They leave the LP construction, the numerical data and the complete small-order assertions to the written and executable checks.

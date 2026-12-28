@@ -3909,6 +3909,122 @@ Frankl.Eleven.frequent_if_no_free_six.{u_1} {α : Type u_1} [DecidableEq α] {S 
 Frankl.Eleven.six_free.{u_1} {α : Type u_1} [DecidableEq α] {S : Finset α} {P : Finset (Finset α)}
   (hp : Frankl.LocalWeights.Joined P) (seven : Frankl.Eleven.Seven P S) (size : S.card = 11)
   (strict : ∀ i ∈ S, 2 * {X ∈ P | i ∈ X}.card < P.card) : ∃ T ⊆ S, T.card = 6 ∧ Frankl.Eleven.Free P T
+'Frankl.Transversal.choose_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Transversal.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Transversal.union_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Transversal.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Transversal.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Transversal.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Transversal.containing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Transversal.deleting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Transversal.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Transversal.incident' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Transversal.twenty_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Transversal.internal_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Transversal.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Transversal.half_after_twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Transversal.half_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WitnessChains.ext_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WitnessChains.ext_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WitnessChains.ext_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WitnessChains.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WitnessChains.hit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WitnessChains.single_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WitnessChains.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WitnessChains.nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WitnessChains.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WitnessChains.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WitnessChains.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WitnessChains.shift_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WitnessChains.shift_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WitnessChains.shift_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WitnessChains.row_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Transversal.choose_least.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {V : Finset α}
+  (sub : P ⊆ V.powerset) : ∃ T ⊆ V, Frankl.Transversal.Least P T
+Frankl.Transversal.witnesses.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {T : Finset α}
+  (h : Frankl.Transversal.Least P T) : ∃ w, Frankl.Transversal.Private P T w
+Frankl.Transversal.union_mem.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {T : Finset α}
+  {w : α → Finset α} (hp : Frankl.LocalWeights.Joined P) (hw : Frankl.Transversal.Private P T w) {A : Finset α}
+  (sub : A ⊆ T) (ne : A.Nonempty) : A.biUnion w ∈ P
+Frankl.Transversal.trace.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {T : Finset α} {w : α → Finset α}
+  (hw : Frankl.Transversal.Private P T w) {A : Finset α} (sub : A ⊆ T) : A.biUnion w ∩ T = A
+Frankl.Transversal.injective.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {T : Finset α}
+  {w : α → Finset α} (hw : Frankl.Transversal.Private P T w) : Set.InjOn (fun A => A.biUnion w) ↑T.powerset
+Frankl.Transversal.cube.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {T : Finset α}
+  (hp : Frankl.LocalWeights.Joined P) (h : Frankl.Transversal.Least P T) : 2 ^ T.card ≤ P.card + 1
+Frankl.Transversal.containing.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {T : Finset α}
+  {w : α → Finset α} (hp : Frankl.LocalWeights.Joined P) (hw : Frankl.Transversal.Private P T w) (e : α) :
+  2 ^ T.card ≤ {X ∈ P | e ∈ X}.card + 2 ^ {i ∈ T | e ∉ w i}.card
+Frankl.Transversal.deleting.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {V T : Finset α}
+  (hp : Frankl.LocalWeights.Joined P) (sub : P ⊆ V.powerset) (h : Frankl.Transversal.Least P T) (e : α) :
+  2 ^ (T.card - 1) ≤ {X ∈ P | e ∉ X}.card + 1
+Frankl.Transversal.overlap.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {V T : Finset α}
+  {w : α → Finset α} (hp : Frankl.LocalWeights.Joined P) (sub : P ⊆ V.powerset) (h : Frankl.Transversal.Least P T)
+  (hw : Frankl.Transversal.Private P T w) {e : α} {k : ℕ} (big : k ≤ {i ∈ T | e ∈ w i}.card) :
+  2 ^ T.card + 2 ^ (T.card - 1) ≤ P.card + 1 + 2 ^ (T.card - k)
+Frankl.Transversal.incident.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {V T : Finset α}
+  {w : α → Finset α} (sub : P ⊆ V.powerset) (st : T ⊆ V) (hw : Frankl.Transversal.Private P T w) {k b : ℕ}
+  (large : ∀ X ∈ P, X ≠ ∅ → b + 1 ≤ X.card) (num : (V.card - T.card) * k < T.card * b) :
+  ∃ e ∈ V \ T, k + 1 ≤ {i ∈ T | e ∈ w i}.card
+Frankl.Transversal.twenty_one.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {V T : Finset α}
+  (hp : Frankl.LocalWeights.Joined P) (sub : P ⊆ V.powerset) (st : T ⊆ V) (h : Frankl.Transversal.Least P T)
+  (large : ∀ X ∈ P, X ≠ ∅ → 3 ≤ X.card) (v : V.card = 21) (t : T.card = 11) : 2815 ≤ P.card
+Frankl.Transversal.internal_joined.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)}
+  (h : Frankl.LocalWeights.Joined P) (V : Finset α) : Frankl.LocalWeights.Joined (Frankl.Transversal.internal P V)
+Frankl.Transversal.avoid.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {V T : Finset α}
+  (c : Frankl.Transversal.Cover (Frankl.Transversal.internal P V) T) : Frankl.Eleven.Free P (V \ T)
+Frankl.Transversal.half_after_twenty.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {V : Finset α}
+  (hp : Frankl.LocalWeights.Joined P) (large : ∀ X ∈ P, X ≠ ∅ → 3 ≤ X.card) (size : P.card ≤ 2814) (v : 21 ≤ V.card) :
+  ∃ A ⊆ V, V.card ≤ 2 * A.card ∧ Frankl.Eleven.Free P A
+Frankl.Transversal.half_of_odd.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {V : Finset α}
+  (hp : Frankl.LocalWeights.Joined P) (large : ∀ X ∈ P, X ≠ ∅ → 3 ≤ X.card) (size : P.card ≤ 2814)
+  (odd : ∀ S ⊆ V, S.card ≤ 19 → S.card % 2 = 1 → ∃ A ⊆ S, S.card ≤ 2 * A.card ∧ Frankl.Eleven.Free P A) :
+  ∃ A ⊆ V, V.card ≤ 2 * A.card ∧ Frankl.Eleven.Free P A
+Frankl.WitnessChains.ext_mem.{u_1} {α : Type u_1} [DecidableEq α] {A K U : Finset α} {P : Finset (Finset α)} :
+  U ∈ Frankl.WitnessChains.Ext P A K ↔ U ⊆ K ∧ A ∪ U ∈ P
+Frankl.WitnessChains.ext_joined.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)}
+  (hp : Frankl.LocalWeights.Joined P) (A K : Finset α) : Frankl.LocalWeights.Joined (Frankl.WitnessChains.Ext P A K)
+Frankl.WitnessChains.ext_least.{u_1} {α : Type u_1} [DecidableEq α] (P : Finset (Finset α)) (A K : Finset α) :
+  ∃ T ⊆ K, Frankl.Transversal.Least (Frankl.WitnessChains.Ext P A K) T
+Frankl.WitnessChains.combine.{u_1} {α : Type u_1} [DecidableEq α] {V A K T B : Finset α} {P : Finset (Finset α)}
+  (hp : Frankl.LocalWeights.Joined P) (ha : A ∈ P) (sub : P ⊆ V.powerset)
+  (inside : Frankl.Transversal.Cover (Frankl.Transversal.internal P A) B)
+  (outside : Frankl.Transversal.Cover (Frankl.WitnessChains.Ext P A K) T) :
+  Frankl.Transversal.Cover P (V \ (A ∪ K) ∪ (B ∪ T))
+Frankl.WitnessChains.hit_bound.{u_1} {α : Type u_1} [DecidableEq α] {V A K T B : Finset α} {P : Finset (Finset α)}
+  (hp : Frankl.LocalWeights.Joined P) (ha : A ∈ P) (sub : P ⊆ V.powerset)
+  (inside : Frankl.Transversal.Cover (Frankl.Transversal.internal P A) B)
+  (outside : Frankl.Transversal.Cover (Frankl.WitnessChains.Ext P A K) T) {d : ℕ}
+  (atLeast : ∀ (Z : Finset α), Frankl.Transversal.Cover P Z → d ≤ Z.card) : d ≤ (V \ (A ∪ K)).card + B.card + T.card
+Frankl.WitnessChains.single_sub.{u_1} {α : Type u_1} [DecidableEq α] (P : Finset (Finset α)) (A K : Finset α) :
+  Frankl.WitnessChains.singles P A K ⊆ K
+Frankl.WitnessChains.cube.{u_1} {α : Type u_1} [DecidableEq α] {A K B : Finset α} {P : Finset (Finset α)}
+  (hp : Frankl.LocalWeights.Joined P) (ha : A ∈ P) (sb : B ⊆ Frankl.WitnessChains.singles P A K) :
+  B ∈ Frankl.WitnessChains.Ext P A K
+Frankl.WitnessChains.nontrivial.{u_1} {α : Type u_1} [DecidableEq α] {A K U : Finset α} {P : Finset (Finset α)}
+  (hx : U ∈ Frankl.WitnessChains.Ext P A (K \ Frankl.WitnessChains.singles P A K)) (one : U.Nonempty) : 2 ≤ U.card
+Frankl.WitnessChains.realizes.{u_1} {α : Type u_1} [DecidableEq α] {A K T U B : Finset α} {P : Finset (Finset α)}
+  {w : α → Finset α} (hp : Frankl.LocalWeights.Joined P) (ha : A ∈ P)
+  (hw : Frankl.Transversal.Private (Frankl.WitnessChains.Ext P A (K \ Frankl.WitnessChains.singles P A K)) T w)
+  (su : U ⊆ T) (sb : B ⊆ Frankl.WitnessChains.singles P A K) : U.biUnion w ∪ B ∈ Frankl.WitnessChains.Ext P A K
+Frankl.WitnessChains.sub.{u_1} {α : Type u_1} [DecidableEq α] {A K L T U : Finset α} {P : Finset (Finset α)}
+  {w : α → Finset α} (hw : Frankl.Transversal.Private (Frankl.WitnessChains.Ext P A (K \ L)) T w) (su : U ⊆ T) :
+  U.biUnion w ⊆ K \ L
+Frankl.WitnessChains.recover.{u_1} {α : Type u_1} [DecidableEq α] {A K L T U B : Finset α} {P : Finset (Finset α)}
+  {w : α → Finset α} (hw : Frankl.Transversal.Private (Frankl.WitnessChains.Ext P A (K \ L)) T w) (st : T ⊆ K \ L)
+  (su : U ⊆ T) (sb : B ⊆ L) : ((U.biUnion w ∪ B) ∩ T, (U.biUnion w ∪ B) ∩ L) = (U, B)
+Frankl.WitnessChains.shift_mono.{u_1} {α : Type u_1} [DecidableEq α] {T U : Finset α} {w : α → Finset α} {U' : Finset α}
+  (inc : U ⊆ U') : Frankl.WitnessChains.shift w T U ≤ Frankl.WitnessChains.shift w T U'
+Frankl.WitnessChains.shift_lower.{u_1} {α : Type u_1} [DecidableEq α] {A K T U : Finset α} {P : Finset (Finset α)}
+  {w : α → Finset α}
+  (hw : Frankl.Transversal.Private (Frankl.WitnessChains.Ext P A (K \ Frankl.WitnessChains.singles P A K)) T w)
+  (su : U ⊆ T) (ne : U.Nonempty) : 1 ≤ Frankl.WitnessChains.shift w T U
+Frankl.WitnessChains.shift_upper.{u_1} {α : Type u_1} [DecidableEq α] {A K L T U : Finset α} {P : Finset (Finset α)}
+  {w : α → Finset α} (hw : Frankl.Transversal.Private (Frankl.WitnessChains.Ext P A (K \ L)) T w) (st : T ⊆ K \ L)
+  (sl : L ⊆ K) (su : U ⊆ T) : Frankl.WitnessChains.shift w T U + T.card + L.card ≤ K.card
+Frankl.WitnessChains.row_size.{u_1} {α : Type u_1} [DecidableEq α] {A K L T U B : Finset α} {P : Finset (Finset α)}
+  {w : α → Finset α} (hw : Frankl.Transversal.Private (Frankl.WitnessChains.Ext P A (K \ L)) T w) (su : U ⊆ T)
+  (sb : B ⊆ L) : (U.biUnion w ∪ B).card = U.card + Frankl.WitnessChains.shift w T U + B.card
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
@@ -3950,6 +4066,7 @@ replaying Frankl.SectionCaps
 replaying Frankl.Clipped
 replaying Frankl.SignalChain
 replaying Frankl.TriangleSupport
+replaying Frankl.Transversal
 replaying Frankl.SignalFamily
 replaying Frankl.Cut
 replaying Frankl.Facets
@@ -3980,6 +4097,7 @@ replaying Frankl.TriangleCondition
 replaying Frankl.Stabilize
 replaying Frankl.CommonCount
 replaying Frankl.SignalSplit
+replaying Frankl.WitnessChains
 replaying Frankl.TriangleFrame
 replaying Frankl.Arrows
 replaying Frankl.Multiple

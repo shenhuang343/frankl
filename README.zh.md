@@ -22,7 +22,8 @@
 | 反例至少有 653 个成员，不调用十五点排除定理 | [653 行](rows/fifteen-zh.md) | [653-member lower bound without the 15-point theorem](rows/fifteen.md) | [复算](rows/verification.md#the-fifteen-column-interval) |
 | 依赖十五点排除等外部前提，反例至少有 701 个成员 | [701 行](rows/lift-zh.md) | [Conditional 701-member lower bound](rows/lift.md) | [前提](rows/upstream.md) |
 | 不限行数，任意七列中有五列自由，任意十一列中有六列自由 | [自由集](free/seven-zh.md) | [Seven and eleven columns](free/seven.md) | [整数证书](free/seven.txt) · [Lean](formal/Frankl/Eleven.lean) |
-| 951 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [951 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
+| 至多 2,084 行时任意列集中至少一半可以保留为自由列 | [横截集与见证行](free/balance-zh.md) | [A free half through 2,084 members](free/balance.md) | [两套核算](free/balance.txt) · [大列数的 Lean 证明](formal/Frankl/Transversal.lean) |
+| 981 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [981 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
 
 <details>
 <summary>更多中文证明与核验入口</summary>
@@ -31,7 +32,7 @@
 
 </details>
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 951 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 981 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -295,9 +296,19 @@ $$
 
 七列结论把每个缺失大集合的正分分摊给必然缺失的小集合，两个程序分别枚举 18,922 个局部模式并核对 3,152,401 个整数分摊项。十一列结论通过八元集上的计数推出。给定七列结论后，Lean 从有限并封闭族定义证明了十一列结论。七列证书的枚举和数值仍在 Lean 外核验。
 
+## 22. 任意列集中至少一半自由的范围扩大到 2,084 行
+
+[中文证明](free/balance-zh.md) · [English proof](free/balance.md) · [整数证书与复算](free/balance.txt)
+
+若严格反例至多有 2,084 行，则任意列集中都有至少一半的列组成自由集。此外，1,128 行内任意十六列有九列自由，1,754 行内任意十八列有十列自由。这些是反例的必要条件。反例行数下界仍需另证。
+
+若选择的列数至少为 21，只要族并封闭、每个非空行至少有三个元素且全族至多 2,814 行，就可取出一半自由列。[Lean 证明](formal/Frankl/Transversal.lean)用最小横截集的见证行取并，再删去一个被多条见证行共用的点补计。小列数的证明还使用[扩充族的见证行](formal/Frankl/WitnessChains.lean)及十份整数乘数表。表格和线性组合在 Lean 之外核验。
+
 <a name="reproduction"></a>
 
 ## 核验方法 · Reproduction
+
+第 22 节的[复算命令](free/verification.md#free-sets-through-2084-rows)在七列、十一列核验之后运行，使用 Python 标准库。
 
 第 21 节的[复算命令](free/verification.md#seven-and-eleven-points)使用 Python 标准库、C++17 和 XZ Utils。
 

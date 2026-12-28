@@ -1891,3 +1891,64 @@ import Frankl
 #check Frankl.Eleven.group_score
 #check Frankl.Eleven.frequent_if_no_free_six
 #check Frankl.Eleven.six_free
+
+#print axioms Frankl.Transversal.choose_least
+#print axioms Frankl.Transversal.witnesses
+#print axioms Frankl.Transversal.union_mem
+#print axioms Frankl.Transversal.trace
+#print axioms Frankl.Transversal.injective
+#print axioms Frankl.Transversal.cube
+#print axioms Frankl.Transversal.containing
+#print axioms Frankl.Transversal.deleting
+#print axioms Frankl.Transversal.overlap
+#print axioms Frankl.Transversal.incident
+#print axioms Frankl.Transversal.twenty_one
+#print axioms Frankl.Transversal.internal_joined
+#print axioms Frankl.Transversal.avoid
+#print axioms Frankl.Transversal.half_after_twenty
+#print axioms Frankl.Transversal.half_of_odd
+#print axioms Frankl.WitnessChains.ext_mem
+#print axioms Frankl.WitnessChains.ext_joined
+#print axioms Frankl.WitnessChains.ext_least
+#print axioms Frankl.WitnessChains.combine
+#print axioms Frankl.WitnessChains.hit_bound
+#print axioms Frankl.WitnessChains.single_sub
+#print axioms Frankl.WitnessChains.cube
+#print axioms Frankl.WitnessChains.nontrivial
+#print axioms Frankl.WitnessChains.realizes
+#print axioms Frankl.WitnessChains.sub
+#print axioms Frankl.WitnessChains.recover
+#print axioms Frankl.WitnessChains.shift_mono
+#print axioms Frankl.WitnessChains.shift_lower
+#print axioms Frankl.WitnessChains.shift_upper
+#print axioms Frankl.WitnessChains.row_size
+#check Frankl.Transversal.choose_least
+#check Frankl.Transversal.witnesses
+#check Frankl.Transversal.union_mem
+#check Frankl.Transversal.trace
+#check Frankl.Transversal.injective
+#check Frankl.Transversal.cube
+#check Frankl.Transversal.containing
+#check Frankl.Transversal.deleting
+#check Frankl.Transversal.overlap
+#check Frankl.Transversal.incident
+#check Frankl.Transversal.twenty_one
+#check Frankl.Transversal.internal_joined
+#check Frankl.Transversal.avoid
+#check Frankl.Transversal.half_after_twenty
+#check Frankl.Transversal.half_of_odd
+#check Frankl.WitnessChains.ext_mem
+#check Frankl.WitnessChains.ext_joined
+#check Frankl.WitnessChains.ext_least
+#check Frankl.WitnessChains.combine
+#check Frankl.WitnessChains.hit_bound
+#check Frankl.WitnessChains.single_sub
+#check Frankl.WitnessChains.cube
+#check Frankl.WitnessChains.nontrivial
+#check Frankl.WitnessChains.realizes
+#check Frankl.WitnessChains.sub
+#check Frankl.WitnessChains.recover
+#check Frankl.WitnessChains.shift_mono
+#check Frankl.WitnessChains.shift_lower
+#check Frankl.WitnessChains.shift_upper
+#check Frankl.WitnessChains.row_size

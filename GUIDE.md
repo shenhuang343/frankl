@@ -4,7 +4,7 @@
 
 ## Scope and dependencies
 
-These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [951 separately checked statements](formal/README.md) cover the quantitative binary entropy bound, the two reductions from pointwise tests to bounds for column distances, selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
+These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [981 separately checked statements](formal/README.md) cover the quantitative binary entropy bound, the two reductions from pointwise tests to bounds for column distances, selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
 
 ## Counterexample size and ground sets
 
@@ -21,6 +21,7 @@ These research drafts give partial results on Frankl’s union-closed sets conje
 - The [seven- and eleven-column theorem](free/seven.md) gives a free five in every seven columns and a free six in every eleven, without a size restriction. Two programs check the seven-point covering and charge data. The implication from seven to eleven is proved in [Lean](formal/Frankl/Eleven.lean).
 
 - The [binary entropy remainder](rows/golden.md) gives a two-variable correction and encloses its best coefficient for the stated form within $10^{-18}$. The [Lean proof](formal/Frankl/GoldenPair.lean) includes the equality cases of the Chase–Lovett inequality and the averaged estimate.
+- [Free sets through 2,084 rows](free/balance.md) extends the earlier free half. Every 16 columns contain a free nine through 1,128 rows and every 18 contain a free ten through 1,754. The [large-order result](formal/Frankl/Transversal.lean) through 2,814 rows applies on at least 21 columns. The [integer and rational replays](free/verification.md#free-sets-through-2084-rows) cover the small orders.
 - [Free sets through 900 rows](free/README.md) shows that in any strict counterexample of this size every choice of columns contains a subset of at least half its size containing no nonempty member. Every 18 columns contain a free ten. Through 770 rows every 16 contain a free nine. The proof includes its own local exclusions and [two rank computations](free/verification.md).
 
 ## Dense families and partition algebras

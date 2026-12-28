@@ -44,11 +44,13 @@ def key(path, a=0, b=0):
     return (path, a, b)
 
 
-def extensions(path, t):
+def extensions(path, t, available=None):
+    if available is None:
+        available = free
     n = path[-1]
     for a in range(3, n):
         r = n-a
-        k = n-t-free(a)+1
+        k = n-t-available(a)+1
         if not 1 <= k <= r:
             continue
 
@@ -72,14 +74,17 @@ def extensions(path, t):
                            *[(-comb(r, j)*comb(r-j, k-j), e(j)) for j in range(2, k+1)])
 
 
-def interior(n, d, rich=True):
+def interior(n, d, rich=True, *, available=None, limits=None):
     """Start on n points with hitting number at least d."""
+
+    if limits is None:
+        limits = FLOOR
 
     def visit(path):
         t = d+1-len(path)
         bmax = path[-1]
-        assert bmax >= FLOOR[t] and t >= 2
-        children = range(FLOOR[t-1], bmax)
+        assert bmax >= limits[t] and t >= 2
+        children = range(limits[t-1], bmax)
         for b in [0, *range(3, bmax)]:
             for a in [0, *range(3, b)]:
                 event = key(path, a, b)
@@ -95,7 +100,7 @@ def interior(n, d, rich=True):
                     elif b:
                         yield line((1, event), (-1, key(path)))
         if rich:
-            yield from extensions(path, t)
+            yield from extensions(path, t, available)
         if t > 2:
             for j in children:
                 yield from visit(path+(j,))

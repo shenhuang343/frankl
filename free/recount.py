@@ -30,7 +30,8 @@ def payments(n, side):
     return dict(seq)
 
 
-def recount(n, d, num, den, use_extensions, side="in"):
+def recount(n, d, num, den, use_extensions, side="in", *,
+            profile=available, supplement=None):
     bills = payments(n, side)
     balance = defaultdict(F)
     index = 0
@@ -56,7 +57,8 @@ def recount(n, d, num, den, use_extensions, side="in"):
 
     def walk(path, t):
         m = path[-1]
-        children = range(minimum(t-1), m)
+        lo = next(u for u in range(m) if u-profile(u) >= t-1)
+        children = range(lo, m)
         for high in range(m):
             if high in {1, 2}:
                 continue
@@ -79,7 +81,7 @@ def recount(n, d, num, den, use_extensions, side="in"):
         if use_extensions:
             for a in range(3, m):
                 r = m-a
-                hit = t-(a-available(a))
+                hit = t-(a-profile(a))
                 if hit <= 0 or hit > r:
                     continue
 
@@ -116,8 +118,9 @@ def recount(n, d, num, den, use_extensions, side="in"):
     w = take()
     add(w, (n,), 0, 3)
     add(-w*((2*n)//3), (n,), 0, 0)
+    adjustment = supplement(add, take) if supplement is not None else 0
     assert not bills
-    value = balance.pop(((n,), 0, 0))
+    value = balance.pop(((n,), 0, 0)) + adjustment
     for (path, a, b), cost in balance.items():
         value += min(0, cost)*C(path[-1], b)*C(b, a)
     assert (value*UNIT).denominator == 1

@@ -14,6 +14,7 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 | [What happens on 14 points?](rows/fourteen.md) | An alternative proof covers up to **14 distinct nonzero incidence columns**, even if several elements have the same column. | [Six-column patterns](rows/six.json) · [Two enumerations](rows/fourteen.md#reproduction) |
 | [How small could a counterexample be?](https://shenhuang343.github.io/frankl/counterexample.html) | **At least 653 sets** without invoking the 15-point exclusion. The **conditional 701-set bound** needs that exclusion and further local inputs. | [12-page preprint](https://shenhuang343.github.io/frankl/frankl-653-v1.pdf) · [653 proof](rows/fifteen.md) · [701 proof](rows/lift.md) · [Assumptions](rows/upstream.md) |
 | [Which columns can be kept free?](free/seven.md) | In any counterexample, **every seven columns contain a free five and every eleven contain a free six**, with no bound on the family size. A free set contains no nonempty member. | [Integer certificates](free/verification.md#seven-and-eleven-points) · [Proof from seven to eleven](formal/Frankl/Eleven.lean) |
+| [How many columns can be kept free at once?](free/balance.md) | Through **2,084 sets**, every selection has a free subset containing at least half its columns. For selections of at least 21 columns the bound extends to 2,814 sets. | [Two calculations](free/verification.md#free-sets-through-2084-rows) · [Large selections in Lean](formal/Frankl/Transversal.lean) |
 | [How much slack is there in the Chase–Lovett binary entropy inequality?](https://shenhuang343.github.io/frankl/entropy.html) | The optimal coefficient for a specified remainder lies in an interval of width **10⁻¹⁸**. The inequality and the enclosure have Lean proofs. | [Derivation](rows/golden.md) · [Lean 4](formal/Frankl/GoldenPair.lean) · [Rational checker](rows/check_golden.py) |
 
 The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden/README.md), [column bounds](columns/README.md), [free subsets](free/README.md), [couplings](coupling/README.md) and [common thresholds](common/README.md).
@@ -28,7 +29,7 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 
 ## Lean 4 and Mathlib
 
-The [audit](formal/Audit.lean) lists 951 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
+The [audit](formal/Audit.lean) lists 981 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
 
 | Lean declaration | Scope |
 | --- | --- |
