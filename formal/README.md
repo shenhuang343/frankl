@@ -174,7 +174,7 @@ The 46 statements for the [53/48 gap](../average/lines.md) include the [inductio
 
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 2567 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps` and `Frankl.EarlyProjection.usual` list only `propext`. The other 2565 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `fa3ee3edb204ae8c77a99920bf2b73b16532f4c8e30930a3003167009fca70cb`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 2605 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps` and `Frankl.EarlyProjection.usual` list only `propext`. The other 2603 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `c62100c37f7849bd218e80e794a2cd1d094ddcafc68658394c3c348884641efd`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 
@@ -197,6 +197,8 @@ The [level set argument](../average/levels.md) adds 111 statements. [MeanCriteri
 [FullRows](Frankl/FullRows.lean) through [SixInternal](Frankl/SixInternal.lean) add 42 statements on the [largest increasing subfamily](../average/inside.md). [InsideSharp](Frankl/InsideSharp.lean) gives the exact supremum with an arbitrary lower cutoff on the number of rows. [Scope and checks](../average/verification.md#largest-increasing-subfamily).
 
 The [face criterion](../fc/README.md) adds 82 statements. [FaceNetwork](Frankl/FaceNetwork.lean) gives the fixed-weight and existence equivalences for arbitrary prescribed sets. [CompleteTest](Frankl/CompleteTest.lean) also supplies the characterization using one negative test per marked point. [Scope and independent checks](../fc/verification.md).
+
+The [minimal systems](../fc/critical.md) add 38 statements. [TightCriterion](Frankl/TightCriterion.lean) gives the full classification given a positive vector at equality. [TwoDegrees](Frankl/TwoDegrees.lean) proves minimality from explicit local counts. [Formal scope, written construction and examples](../fc/verification.md#minimal-systems).
 
 The [sparse systems](../fc/sparse.md) and [component networks](../fc/components.md) add 84 statements. [BlockMinimum](Frankl/BlockMinimum.lean) proves the exact split. [LinearBound](Frankl/LinearBound.lean) recovers Long's criterion on linear systems and proves necessity more generally. [RegularThreshold](Frankl/RegularThreshold.lean) proves the regular threshold and the obstruction to small complete subsystems under a finite expansion hypothesis. [Written existence proof and program checks](../fc/verification.md#sparse-systems).
 

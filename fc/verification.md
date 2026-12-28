@@ -102,3 +102,26 @@ for name in sunflower pulaj; do
     cmp "$f.blocks.json" "$out/$name.json"
 done
 ```
+
+## Minimal systems
+
+[Deterministic construction](critical.md) · [中文证明](critical-zh.md) · [Generator and tests](critical.py) · [Output](critical.txt)
+
+The following nine modules add 38 audited statements.
+
+* [FullPrice](../formal/Frankl/FullPrice.lean) gives the fixed-vector equivalence on linear uniform systems when no weight exceeds twice any other. [MaxRatio](../formal/Frankl/MaxRatio.lean) proves equality propagation for a subsystem on a possibly smaller ground. [CriticalSystem](../formal/Frankl/CriticalSystem.lean) applies this argument to the restricted tests and FC. The negative conclusion includes every proper subsystem on its own support.
+* [RepeatedMark](../formal/Frankl/RepeatedMark.lean) gives a strict loss in a repeated direction, and [TightCriterion](../formal/Frankl/TightCriterion.lean) proves `critical_iff` for arbitrary connected uniform systems with a positive vector satisfying the displayed equality in the paper. It checks the equivalence with linearity and local minimization directly, without calling a spectral theorem.
+* [DegreeRemainder](../formal/Frankl/DegreeRemainder.lean) proves that the remainder is nonzero and identifies the integer degree threshold. [TwoDegrees](../formal/Frankl/TwoDegrees.lean) proves `minimal_of_counts` from the local incidence counts, linearity and connectivity. [SlotBound](../formal/Frankl/SlotBound.lean) verifies the integer bounds on the proposed parameters in both cases, and [SlotTotals](../formal/Frankl/SlotTotals.lean) verifies the two row sums, neighbor counts and rational matching identities.
+
+The existence proof uses additional written steps. Clearing denominators, matching the slots by bijections, passing to a connected component, constructing the partite and cyclic copies, and excluding cycles have not been formalized. The direct family of quadruples and the Python implementation are also outside the proof assistant.
+
+From the repository root run
+
+```sh
+set -eo pipefail
+python3 -IBS fc/critical.py | diff -u fc/critical.txt -
+```
+
+The script checks the parameters at $\delta=0$ for $4\le k\le256$. For $4\le k\le9$ it builds a partite template and chooses shifts. It checks the zero-shift connected layer, the unit shift, all part indices, degrees, neighbor counts and the uniqueness of each neighbor of every point of index zero. Translation of indices covers the other layers. The `lift` lines give $k$, the layer count, low and high point counts, and edge count. For $4\le k\le6$ it also expands all edges explicitly and reconstructs the degree and incidence conditions from the resulting lists.
+
+The separate direct construction of quadruples is checked at seven values of $t$ through $t=1000$. In the 16-point example, the [local solver](components.py) produces one positive certificate for the system and nine negative ones for its single-edge deletions. All ten are checked with the [independent verifier](check_blocks.py). Each point originally had degree at least two, so none is lost in these single deletions. The field after the classification is the number of blocks verified, followed by the largest block size.

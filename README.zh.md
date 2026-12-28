@@ -10,6 +10,8 @@
 
 **任意指定集合族的 Frankl 完备性判据** · [中文证明](fc/proof-zh.md) · [英文证明](fc/README.md) · [Lean 等价定理](formal/Frankl/FaceNetwork.lean) · [算法和整数证书](fc/algorithm.md) · [核验范围](fc/verification.md)
 
+**任意大的极小完备族** · [每个 $k\ge4$ 的确定性构造](fc/critical-zh.md) · [等号情形的刻画](formal/Frankl/TightCriterion.lean) · [核验范围](fc/verification.md#minimal-systems)
+
 **每个固定的 $k\ge4$ 都存在没有小完备子族的完备生成族** · [中文证明](fc/sparse-zh.md) · [局部网络](fc/components-zh.md) · [Lean 证明范围](fc/verification.md#sparse-systems)
 
 **每个 $k\ge4$ 都有通过 Morris 和 Vaughan 简化测试却不完备的等大小生成族** · [中文证明](fc/uniform-zh.md) · [全体 $k$ 的 Morris 反例](formal/Frankl/UniformFailure.lean) · [七点同时反例](formal/Frankl/Vaughan.lean) · [核验范围](fc/verification.md#uniform-generators)
@@ -50,7 +52,7 @@
 | 横截数为 $t$，空行处非零的 $d$ 次多项式，其非零行在任一横截集上至少留下 $2^{t-d}$ 个互异投影 | [多项式定理](free/polynomial-zh.md) · [内部计数](free/residues-zh.md) | [Trace polynomials](free/polynomial.md) · [Internal row counts](free/residues.md) | [Lean](formal/Frankl/TracePolynomial.lean) · [四份证书](free/residues.txt) |
 | 十列取六列自由至 1,094 行 | [十列取六](free/six_in_ten-zh.md) | [Six free among ten](free/six_in_ten.md) | [整数和有理数核算](free/six_in_ten.txt) |
 | 十二列取七列自由至 750 行，十四列取八列至 800 行，另有十三及十六列结论 | [外部行对](free/pairs-zh.md) | [Nested pairs](free/pairs.md) | [两次核算](free/pairs.txt) |
-| 2567 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [2567 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
+| 2605 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [2605 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
 
 <details>
 <summary>更多中文证明与核验入口</summary>
@@ -59,7 +61,7 @@
 
 </details>
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 2567 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 2605 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -494,6 +496,14 @@ $$
 逐面判据还可按每个点的链接中的连通分支拆分。若分支最大点数为 $b$，线性规划的规模降为 $O(n+n^2 2^b)$。程序用至多 5 点的局部网络独立检查了两个 600 点连通例子。
 
 [中文证明](fc/sparse-zh.md) · [English](fc/sparse.md) · [分组算法](fc/components-zh.md) · [Lean 定理](formal/Frankl/RegularThreshold.lean) · [核验范围](fc/verification.md#sparse-systems)
+
+## 48. 最大度数最小时的极小完备族
+
+对每个固定的 $k\ge4$，可以直接构造任意大的完备 $k$ 元生成族，使删除任意一条边就失去完备性，且在剩余点集上连 Morris 的简化测试也通不过。这些族可以同时是连通、线性、$k$ 部的，关联图的最短圈长可以任意大，最大度数仍取到必要下界。四元集另有直接例子，$16t$ 个点上有 $9t$ 条边，各点度数为二或三。
+
+对连通 $k$ 元系统，令 $A$ 的非对角项是每对点共同出现的边数，对角线取零。若有正向量 $w$ 满足 $Aw=(2^{k-1}-1)w$，就得到精确的完备性判据。等号情形的刻画、按局部计数判断极小性和构造的参数界已形式化。实现位置数及排除短圈的步骤另有书面证明。
+
+[中文证明](fc/critical-zh.md) · [English](fc/critical.md) · [构造程序](fc/critical.py) · [Lean 极小性](formal/Frankl/TwoDegrees.lean) · [核验范围](fc/verification.md#minimal-systems)
 
 <a name="reproduction"></a>
 

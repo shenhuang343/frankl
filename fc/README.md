@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](proof-zh.md) · [Lean criterion](../formal/Frankl/FaceNetwork.lean) · [Algorithm](algorithm.md) · [Verification](verification.md)
 
+**[Minimal FC systems](critical.md).** For every $k\ge4$ we give arbitrarily large linear $k$-partite examples at the smallest possible maximum degree. Deleting any one edge destroys FC. [中文证明](critical-zh.md) · [Verification](verification.md#minimal-systems)
+
 **[Sparse systems](sparse.md).** For $k\ge4$ there are large linear regular FC systems with no FC subsystem up to a positive fraction of their size. The [local algorithm](components.md) needs only the components of individual links. [中文证明](sparse-zh.md) · [中文算法](components-zh.md) · [Verification](verification.md#sparse-systems)
 
 **[Uniform generators](uniform.md).** A family of six quadruples on seven points passes the tests of both Morris and Vaughan and fails FC. The construction extends to every uniformity at least four. [中文](uniform-zh.md) · [Lean](../formal/Frankl/UniformFailure.lean) · [Verification](verification.md#uniform-generators)

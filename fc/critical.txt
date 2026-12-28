@@ -1,0 +1,24 @@
+slot identities 4 256
+lift 4 7 336 112 252
+lift 5 13 1300 2925 3120
+lift 6 31 5208 1116 6510
+lift 7 61 65758 59780 187880
+lift 8 127 154432 24384 405384
+lift 9 249 645408 4376673 17784576
+quadruples 1 16 9
+quadruples 2 32 18
+quadruples 3 48 27
+quadruples 5 80 45
+quadruples 13 208 117
+quadruples 100 1600 900
+quadruples 1000 16000 9000
+delete none FC 36 3
+delete 1 non-FC 32 3
+delete 2 non-FC 32 3
+delete 3 non-FC 32 3
+delete 4 non-FC 32 3
+delete 5 non-FC 32 3
+delete 6 non-FC 32 3
+delete 7 non-FC 32 3
+delete 8 non-FC 32 3
+delete 9 non-FC 32 3

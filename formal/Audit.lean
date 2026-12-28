@@ -5153,3 +5153,80 @@ import Frankl
 #check Frankl.FactorCosts.support_mono
 #check Frankl.FactorCosts.subsystem
 #check Frankl.FactorCosts.complete_subfamily
+
+#print axioms Frankl.Critical.add_price
+#print axioms Frankl.Critical.full_price
+#print axioms Frankl.Critical.priced_by_vector
+#print axioms Frankl.Critical.vector_fc
+#print axioms Frankl.Critical.half_ratio_iff
+#print axioms Frankl.Critical.at_edge
+#print axioms Frankl.Critical.equality_forces_all
+#print axioms Frankl.Critical.no_deletion
+#print axioms Frankl.Critical.tight_minimal
+#print axioms Frankl.Critical.adjacent
+#print axioms Frankl.Critical.strict_bias
+#print axioms Frankl.Critical.strict_step
+#print axioms Frankl.Critical.toll_pos
+#print axioms Frankl.Critical.strict_rate
+#print axioms Frankl.Critical.strict_cost
+#print axioms Frankl.Critical.cost_of_link
+#print axioms Frankl.Critical.sum_of_prices
+#print axioms Frankl.Critical.linear_if_tight
+#print axioms Frankl.Critical.tight_priced
+#print axioms Frankl.Critical.link_nonempty
+#print axioms Frankl.Critical.tight_cheapest
+#print axioms Frankl.Critical.scale_tight
+#print axioms Frankl.Critical.scale_price
+#print axioms Frankl.Critical.critical_iff
+#print axioms Frankl.Critical.nonzero_residue
+#print axioms Frankl.Critical.optimal_degree
+#print axioms Frankl.Critical.parameters
+#print axioms Frankl.Critical.target_sum
+#print axioms Frankl.Critical.counts_tight
+#print axioms Frankl.Critical.minimal_of_counts
+#print axioms Frankl.Critical.quadratic_growth
+#print axioms Frankl.Critical.large_quotient
+#print axioms Frankl.Critical.rounded_down
+#print axioms Frankl.Critical.large_slots
+#print axioms Frankl.Critical.slots
+#print axioms Frankl.Critical.low_slots
+#print axioms Frankl.Critical.high_slots
+#print axioms Frankl.Critical.match_mixed
+#check Frankl.Critical.add_price
+#check Frankl.Critical.full_price
+#check Frankl.Critical.priced_by_vector
+#check Frankl.Critical.vector_fc
+#check Frankl.Critical.half_ratio_iff
+#check Frankl.Critical.at_edge
+#check Frankl.Critical.equality_forces_all
+#check Frankl.Critical.no_deletion
+#check Frankl.Critical.tight_minimal
+#check Frankl.Critical.adjacent
+#check Frankl.Critical.strict_bias
+#check Frankl.Critical.strict_step
+#check Frankl.Critical.toll_pos
+#check Frankl.Critical.strict_rate
+#check Frankl.Critical.strict_cost
+#check Frankl.Critical.cost_of_link
+#check Frankl.Critical.sum_of_prices
+#check Frankl.Critical.linear_if_tight
+#check Frankl.Critical.tight_priced
+#check Frankl.Critical.link_nonempty
+#check Frankl.Critical.tight_cheapest
+#check Frankl.Critical.scale_tight
+#check Frankl.Critical.scale_price
+#check Frankl.Critical.critical_iff
+#check Frankl.Critical.nonzero_residue
+#check Frankl.Critical.optimal_degree
+#check Frankl.Critical.parameters
+#check Frankl.Critical.target_sum
+#check Frankl.Critical.counts_tight
+#check Frankl.Critical.minimal_of_counts
+#check Frankl.Critical.quadratic_growth
+#check Frankl.Critical.large_quotient
+#check Frankl.Critical.rounded_down
+#check Frankl.Critical.large_slots
+#check Frankl.Critical.slots
+#check Frankl.Critical.low_slots
+#check Frankl.Critical.high_slots
+#check Frankl.Critical.match_mixed

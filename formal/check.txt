@@ -10579,6 +10579,160 @@ Frankl.FactorCosts.complete_subfamily.{u_1} {α : Type u_1} [DecidableEq α] {H 
   (g : Frankl.FactorCosts.AtMost V P d) (b : r * d ≤ 2 ^ r + r - 2) (j : H ⊆ P)
   (c : Frankl.SingleFace.FC (Finset.biUnion H id) H) :
   ∃ J ⊆ H, 40 * (Finset.biUnion J id).card + Finset.card J < 40 * r * Finset.card J
+'Frankl.Critical.add_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.full_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.priced_by_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.vector_fc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.half_ratio_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.at_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.equality_forces_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.no_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.tight_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.strict_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.strict_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.toll_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.strict_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.strict_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.cost_of_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.sum_of_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.linear_if_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.tight_priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.link_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.tight_cheapest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.scale_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.scale_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.critical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.nonzero_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.optimal_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.target_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.counts_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.minimal_of_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.quadratic_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.large_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.rounded_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.large_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.low_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.high_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Critical.match_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Critical.add_price.{u_1} {α : Type u_1} [DecidableEq α] {X V : Finset α} {i : α} {q : α → ℝ} (p : 0 ≤ q)
+  (v : Frankl.Critical.Comparable V q) (a : X ⊆ V) (x : X.Nonempty) (h : i ∈ V) (o : i ∉ X) :
+  Frankl.FactorCosts.price q (insert i X) ≤ Frankl.FactorCosts.price q X
+Frankl.Critical.full_price.{u_1} {α : Type u_1} [DecidableEq α] {X V W : Finset α} {q : α → ℝ} (p : 0 ≤ q)
+  (v : Frankl.Critical.Comparable V q) (a : X ⊆ V) (s : W ⊆ X) (n : W.Nonempty) :
+  Frankl.FactorCosts.price q X ≤ Frankl.FactorCosts.price q W
+Frankl.Critical.priced_by_vector.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {q : α → ℝ} {r : ℕ} (f : P ⊆ V.powerset) (u : Frankl.FactorCosts.Uniform P r) (z : 0 < r) (w : 0 ≤ q)
+  (v : Frankl.Critical.Comparable V q) (y : ∀ i ∈ V, (2 ^ r - 1) * q i ≤ Frankl.Critical.neighbours P q i) :
+  Frankl.FactorCosts.Priced V P q
+Frankl.Critical.vector_fc.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {q : α → ℝ}
+  {r : ℕ} (a : V.Nonempty) (f : P ⊆ V.powerset) (u : Frankl.FactorCosts.Uniform P r) (z : 0 < r)
+  (l : Frankl.FactorCosts.SimpleLinks V P) (w : 0 ≤ q) (g : ∀ i ∈ V, 0 < q i) (v : Frankl.Critical.Comparable V q)
+  (y : ∀ i ∈ V, (2 ^ r - 1) * q i ≤ Frankl.Critical.neighbours P q i) : Frankl.SingleFace.FC V P
+Frankl.Critical.half_ratio_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {q : α → ℝ}
+  {r : ℕ} (f : P ⊆ V.powerset) (u : Frankl.FactorCosts.Uniform P r) (z : 0 < r) (l : Frankl.FactorCosts.SimpleLinks V P)
+  (w : 0 ≤ q) (v : Frankl.Critical.Comparable V q) :
+  Frankl.SingleFace.Extensions V P q ↔ ∀ i ∈ V, (2 ^ r - 1) * q i ≤ Frankl.Critical.neighbours P q i
+Frankl.Critical.at_edge.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {X V W : Finset α} {i : α}
+  {w q : α → ℝ} {r : ℕ} {c : ℝ} (f : P ⊆ V.powerset) (u : Frankl.FactorCosts.Uniform P r) (z : 0 < r)
+  (g : ∀ j ∈ V, 0 < w j) (b : H ⊆ P) (a : H ⊆ W.powerset) (m : ∀ j ∈ W, q j ≤ c * w j) (d : 0 < c)
+  (s : Frankl.Critical.neighbours P w i = (2 ^ r - 1) * w i) (h : (2 ^ r - 1) * q i ≤ Frankl.Critical.neighbours H q i)
+  (t : q i = c * w i) (x : X ∈ P) (ix : i ∈ X) : X ∈ H ∧ ∀ j ∈ X, q j = c * w j
+Frankl.Critical.equality_forces_all.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V W : Finset α}
+  {w q : α → ℝ} {r : ℕ} (f : P ⊆ V.powerset) (u : Frankl.FactorCosts.Uniform P r) (z : 0 < r) (g : ∀ j ∈ V, 0 < w j)
+  (s : Frankl.Critical.Tight V P r w) (o : Frankl.Critical.Connected V P) (b : H ⊆ P) (a : H ⊆ W.powerset) (e : W ⊆ V)
+  (n : 0 < ∑ j ∈ W, q j) (p : ∀ j ∈ W, 0 ≤ q j) (l : Frankl.FactorCosts.Original W H q) :
+  H = P ∧ W = V ∧ ∃ c, 0 < c ∧ ∀ j ∈ V, q j = c * w j
+Frankl.Critical.no_deletion.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α} {w : α → ℝ}
+  {r : ℕ} [Infinite α] (v : V.Nonempty) (f : P ⊆ V.powerset) (u : Frankl.FactorCosts.Uniform P r) (z : 0 < r)
+  (g : ∀ j ∈ V, 0 < w j) (s : Frankl.Critical.Tight V P r w) (o : Frankl.Critical.Connected V P) (h : H ⊂ P) :
+  ¬Frankl.Restricted.Pass (Finset.biUnion H id) H ∧ ¬Frankl.SingleFace.FC (Finset.biUnion H id) H
+Frankl.Critical.tight_minimal.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {w : α → ℝ}
+  {r : ℕ} [Infinite α] (v : V.Nonempty) (f : P ⊆ V.powerset) (u : Frankl.FactorCosts.Uniform P r) (z : 0 < r)
+  (g : ∀ j ∈ V, 0 < w j) (s : Frankl.Critical.Tight V P r w) (o : Frankl.Critical.Connected V P)
+  (l : Frankl.FactorCosts.SimpleLinks V P) (p : 0 ≤ w) (b : Frankl.Critical.Comparable V w) :
+  Frankl.SingleFace.FC V P ∧
+    ∀ H ⊂ P, ¬Frankl.Restricted.Pass (Finset.biUnion H id) H ∧ ¬Frankl.SingleFace.FC (Finset.biUnion H id) H
+Frankl.Critical.adjacent.{u_1} {α : Type u_1} {V : Finset α} {w : α → ℝ} (a : ℝ) (b : 1 ≤ a)
+  (h : ∀ j ∈ V, w j = a ∨ w j = a + 1) : Frankl.Critical.Comparable V w ∧ ∀ j ∈ V, 0 < w j
+Frankl.Critical.strict_bias {b z m R : ℝ} (hb : 0 < b) (hz : 0 ≤ z) (hm : z < m) (hr : 1 < R) (p : R * z ≤ m - b) :
+  (b + z) / (m - z) < b / m + 1 / (R - 1)
+Frankl.Critical.strict_step.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V W : Finset α} {j : α}
+  (a : P ⊆ V.powerset) (e : ∅ ∉ P) (h : j ∈ W) (s : W ⊆ V)
+  (p : 0 < Frankl.SingleFace.mark j (Frankl.FactorCosts.hit V P)) :
+  Frankl.FactorCosts.rate V (insert W P) j < Frankl.FactorCosts.rate V P j + Frankl.FactorCosts.toll W j
+Frankl.Critical.toll_pos.{u_1} {α : Type u_1} [DecidableEq α] {W : Finset α} {j : α} (h : j ∈ W) :
+  0 < Frankl.FactorCosts.toll W j
+Frankl.Critical.strict_rate.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X Y V : Finset α} {j : α}
+  (a : P ⊆ V.powerset) (e : ∅ ∉ P) (h : j ∈ V) (x : X ∈ P) (y : Y ∈ P) (u : j ∈ X) (v : j ∈ Y) (d : X ≠ Y) :
+  Frankl.FactorCosts.rate V P j < ∑ W ∈ P, Frankl.FactorCosts.toll W j
+Frankl.Critical.strict_cost.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X Y V : Finset α} {j : α}
+  {q : α → ℝ} (a : P ⊆ V.powerset) (e : ∅ ∉ P) (w : ∀ j ∈ V, 0 < q j) (h : j ∈ V) (x : X ∈ P) (y : Y ∈ P) (u : j ∈ X)
+  (v : j ∈ Y) (d : X ≠ Y) :
+  Frankl.SingleFace.score V q (Frankl.FactorCosts.hit V P) / ↑(Frankl.FactorCosts.hit V P).card <
+    ∑ W ∈ P, Frankl.FactorCosts.price q W
+Frankl.Critical.cost_of_link.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {q : α → ℝ} (p : P ⊆ V.powerset) (o : Frankl.FactorCosts.Original V P q) (hi : i ∈ V)
+  (n : ∅ ∉ Frankl.FactorCosts.link P i) :
+  q i ≤
+    Frankl.SingleFace.score (V.erase i) q (Frankl.FactorCosts.hit (V.erase i) (Frankl.FactorCosts.link P i)) /
+      ↑(Frankl.FactorCosts.hit (V.erase i) (Frankl.FactorCosts.link P i)).card
+Frankl.Critical.sum_of_prices.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {q : α → ℝ} {r : ℕ} (u : Frankl.FactorCosts.Uniform P r) (z : 0 < r) (t : Frankl.Critical.Tight V P r q)
+  (hi : i ∈ V) : ∑ X ∈ Frankl.FactorCosts.link P i, Frankl.FactorCosts.price q X = q i
+Frankl.Critical.linear_if_tight.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {q : α → ℝ} {r : ℕ} (f : P ⊆ V.powerset) (u : Frankl.FactorCosts.Uniform P r) (z : 0 < r) (w : ∀ j ∈ V, 0 < q j)
+  (o : Frankl.FactorCosts.Original V P q) (t : Frankl.Critical.Tight V P r q) : Frankl.FactorCosts.SimpleLinks V P
+Frankl.Critical.tight_priced.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {q : α → ℝ}
+  {r : ℕ} (u : Frankl.FactorCosts.Uniform P r) (z : 0 < r) (t : Frankl.Critical.Tight V P r q)
+  (b : Frankl.Critical.Cheapest V P q) (w : 0 ≤ q) : Frankl.FactorCosts.Priced V P q
+Frankl.Critical.link_nonempty.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {r : ℕ}
+  (u : Frankl.FactorCosts.Uniform P r) (z : 0 < r) (i : α) : ∅ ∉ Frankl.FactorCosts.link P i
+Frankl.Critical.tight_cheapest.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {q : α → ℝ}
+  {r : ℕ} (u : Frankl.FactorCosts.Uniform P r) (z : 0 < r) (t : Frankl.Critical.Tight V P r q)
+  (p : Frankl.FactorCosts.Priced V P q) : Frankl.Critical.Cheapest V P q
+Frankl.Critical.scale_tight.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {w q : α → ℝ}
+  {r : ℕ} {c : ℝ} (f : P ⊆ V.powerset) (t : Frankl.Critical.Tight V P r w) (e : ∀ i ∈ V, q i = c * w i) :
+  Frankl.Critical.Tight V P r q
+Frankl.Critical.scale_price.{u_1} {α : Type u_1} {X V : Finset α} {w q : α → ℝ} {c : ℝ} (e : ∀ i ∈ V, q i = c * w i)
+  (a : X ⊆ V) : Frankl.FactorCosts.price q X = c * Frankl.FactorCosts.price w X
+Frankl.Critical.critical_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {w : α → ℝ}
+  {r : ℕ} [Infinite α] (v : V.Nonempty) (f : P ⊆ V.powerset) (u : Frankl.FactorCosts.Uniform P r) (z : 0 < r)
+  (p : 0 ≤ w) (g : ∀ j ∈ V, 0 < w j) (s : Frankl.Critical.Tight V P r w) (o : Frankl.Critical.Connected V P) :
+  Frankl.SingleFace.FC V P ↔ Frankl.FactorCosts.SimpleLinks V P ∧ Frankl.Critical.Cheapest V P w
+Frankl.Critical.nonzero_residue {r : ℕ} (z : 2 ≤ r) : ¬r ∣ 2 ^ r - 1
+Frankl.Critical.optimal_degree {r a h : ℕ} (z : 3 ≤ r) (e : 2 ^ r - 1 = r * a + h) (s : h < r) :
+  0 < h ∧ 2 ≤ a ∧ 2 ^ r ≤ r * (a + 1) + 1 ∧ r * (a + 1) ≤ 2 ^ r + r - 2
+Frankl.Critical.parameters {r : ℕ} (z : 3 ≤ r) :
+  ∃ a h, 2 ≤ a ∧ 0 < h ∧ h < r ∧ 2 ^ r - 1 = r * a + h ∧ 2 ^ r ≤ r * (a + 1) + 1 ∧ r * (a + 1) ≤ 2 ^ r + r - 2
+Frankl.Critical.target_sum.{u_1} {α : Type u_1} [DecidableEq α] (S X : Finset α) (a : ℕ) :
+  ∑ j ∈ X, Frankl.Critical.degreeTarget S a j = X.card * a + (X ∩ S).card
+Frankl.Critical.counts_tight.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V S : Finset α} {a h r : ℕ}
+  (p : Frankl.FactorCosts.Uniform P r) (g : Frankl.Critical.AdjacentDegrees V S P a h) (e : 2 ^ r - 1 = r * a + h) :
+  Frankl.Critical.Tight V P r fun i => ↑(Frankl.Critical.degreeTarget S a i)
+Frankl.Critical.minimal_of_counts.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V S : Finset α}
+  {a h r : ℕ} [Infinite α] (v : V.Nonempty) (f : P ⊆ V.powerset) (p : Frankl.FactorCosts.Uniform P r) (z : 3 ≤ r)
+  (m : h < r) (e : 2 ^ r - 1 = r * a + h) (l : Frankl.FactorCosts.SimpleLinks V P) (o : Frankl.Critical.Connected V P)
+  (g : Frankl.Critical.AdjacentDegrees V S P a h) :
+  Frankl.SingleFace.FC V P ∧
+    ∀ H ⊂ P, ¬Frankl.Restricted.Pass (Finset.biUnion H id) H ∧ ¬Frankl.SingleFace.FC (Finset.biUnion H id) H
+Frankl.Critical.quadratic_growth {r : ℕ} (m : 7 ≤ r) : 2 * r * r + 1 ≤ 2 ^ r
+Frankl.Critical.large_quotient {r a h : ℕ} (m : 7 ≤ r) (e : 2 ^ r - 1 = r * a + h) (s : h < r) : 2 * r ≤ a
+Frankl.Critical.rounded_down (n d : ℕ) (g : 0 < d) (s : d ≤ n) : n ≤ 2 * (d * (n / d))
+Frankl.Critical.large_slots {r a h t : ℕ} (m : 7 ≤ r) (e : 2 ^ r - 1 = r * a + h) (s : h < r) (l : 0 < h) (j : t ≤ 1) :
+  Frankl.Critical.SlotOK r a h t
+Frankl.Critical.slots {r a h t : ℕ} (z : 3 ≤ r) (e : 2 ^ r - 1 = r * a + h) (s : h < r) (j : t ≤ 1) :
+  Frankl.Critical.SlotOK r a h t
+Frankl.Critical.low_slots {a h c z t : ℕ} (p : (h + 1) * c + z = a + t) (g : t ≤ h * c) :
+  c + z + (h * c - t) = a ∧ h * z + (h + 1) * (h * c - t) + t = a * h
+Frankl.Critical.high_slots {h b d e : ℕ} (k : 0 < h) (p : (b + 1) * e ≤ d) :
+  b * e + (d - (b + 1) * e) + e = d ∧ (h - 1) * (b * e) + h * (d - (b + 1) * e) + (b + h) * e = d * h
+Frankl.Critical.match_mixed (D B H X Z U : ℚ) (d : D ≠ 0) (b : 0 < B) (x : X ≠ 0) (p : H * Z + (H + 1) * U = X) :
+  have R := X / (D * B);
+  have E := Z * D * H / ((B + 1) * X);
+  H * Z = (B + 1) * R * (B * E) ∧ (H + 1) * U = B * R * (D - (B + 1) * E)
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.LimitRates
@@ -10592,6 +10746,7 @@ replaying Frankl.First
 replaying Frankl.PairCuts
 replaying Frankl.LiftEdges
 replaying Frankl.PetalPay
+replaying Frankl.RepeatedMark
 replaying Frankl.GapLines
 replaying Frankl.SplitLines
 replaying Frankl.Slice
@@ -10659,6 +10814,7 @@ replaying Frankl.LevelIncrement
 replaying Frankl.AvoidLoss
 replaying Frankl.LayerZero
 replaying Frankl.DirectionalBalance
+replaying Frankl.TightCriterion
 replaying Frankl.SuffixFeedback
 replaying Frankl.EightFaces
 replaying Frankl.SidePair
@@ -10707,6 +10863,7 @@ replaying Frankl.DyadicWitness
 replaying Frankl.CutCost
 replaying Frankl.GoldenRemainder
 replaying Frankl.SixTail
+replaying Frankl.SlotTotals
 replaying Frankl.LayerOne
 replaying Frankl.RareBlock
 replaying Frankl.MorrisTests
@@ -10726,6 +10883,7 @@ replaying Frankl.TriangleAverage
 replaying Frankl.BlockTrace
 replaying Frankl.CubeMetric
 replaying Frankl.WeakBias
+replaying Frankl.FullPrice
 replaying Frankl.CutTransfer
 replaying Frankl.CouplingRate
 replaying Frankl.Delayed
@@ -10757,6 +10915,7 @@ replaying Frankl.MiddleWidth
 replaying Frankl.TraceReduction
 replaying Frankl.ShadowBudget
 replaying Frankl.ExitFlow
+replaying Frankl.DegreeRemainder
 replaying Frankl.CubeOutside
 replaying Frankl.DyadicCube
 replaying Frankl.Multiple
@@ -10770,6 +10929,7 @@ replaying Frankl.LayerMix
 replaying Frankl.FreeDirection
 replaying Frankl.InsideDensity
 replaying Frankl.StabilityRate
+replaying Frankl.SlotBound
 replaying Frankl.CutTables
 replaying Frankl.SixEdges
 replaying Frankl.TagLift
@@ -10790,9 +10950,11 @@ replaying Frankl.RankMatching
 replaying Frankl.LayerTwo
 replaying Frankl.GoldenCurve
 replaying Frankl.StopTail
+replaying Frankl.TwoDegrees
 replaying Frankl.DoubleBudget
 replaying Frankl.Shortfall
 replaying Frankl.TriangleWedge
+replaying Frankl.CriticalSystem
 replaying Frankl.SparseCharge
 replaying Frankl.RankTransfer
 replaying Frankl.DirectionCuts
@@ -10815,6 +10977,7 @@ replaying Frankl.Collision
 replaying Frankl.NearAverage
 replaying Frankl.PeelColumn
 replaying Frankl.BasePattern
+replaying Frankl.MaxRatio
 replaying Frankl.GeneratorLevels
 replaying Frankl.HeightRepeat
 replaying Frankl.UniformFailure
