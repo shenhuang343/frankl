@@ -108,3 +108,4 @@ public import Frankl.LeastCopies
 public import Frankl.TwelvePoints
 public import Frankl.DegreeWindow
 public import Frankl.ExpansionGap
+public import Frankl.BalancedEnergy

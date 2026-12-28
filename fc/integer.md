@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文](integer-zh.md) · [Earlier bounds and notation](threshold.md) · [Lean upper bound](../formal/Frankl/OptimalPlan.lean) · [Verification](verification.md#integer-correction)
 
+**[A second correction](second.md)** retains the edge square and reduces the remaining interval to $O(k^2/32^k)$.
+
 Let $\tau_k$ denote the supremum of the average degree of a nonempty non-FC linear $k$-uniform system on its support. Here linear means two distinct edges meet in at most one point. Non-FC means there is a union-closed extension in which every point of the original support occurs in strictly fewer than half the rows.
 
 ## 1. The correction from integrality

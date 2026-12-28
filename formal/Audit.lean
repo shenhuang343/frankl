@@ -6037,3 +6037,154 @@ import Frankl
 #check Frankl.DegreeBound.laplace_bound
 #check Frankl.DegreeBound.cut_gap
 #check Frankl.DegreeBound.cut_obstruction
+
+#print axioms Frankl.TwoRounds.step_square
+#print axioms Frankl.TwoRounds.step_residue
+#print axioms Frankl.TwoRounds.step_slack
+#print axioms Frankl.TwoRounds.coeff_range
+#print axioms Frankl.TwoRounds.point_linear
+#print axioms Frankl.TwoRounds.point_budget
+#print axioms Frankl.TwoRounds.gap_integer
+#print axioms Frankl.TwoRounds.offset_ineq
+#print axioms Frankl.TwoRounds.integral_core
+#print axioms Frankl.TwoRounds.level_sum
+#print axioms Frankl.TwoRounds.edge_residue
+#print axioms Frankl.TwoRounds.jump_bound
+#print axioms Frankl.TwoRounds.Possible.low_line
+#print axioms Frankl.TwoRounds.Possible.point
+#print axioms Frankl.TwoRounds.Possible.edge
+#print axioms Frankl.TwoRounds.due_point
+#print axioms Frankl.TwoRounds.extras
+#print axioms Frankl.TwoRounds.candidate_sum
+#print axioms Frankl.TwoRounds.due_edge
+#print axioms Frankl.TwoRounds.total
+#print axioms Frankl.TwoRounds.candidate_bounds
+#print axioms Frankl.TwoRounds.complete
+#print axioms Frankl.TwoRounds.Scale.min
+#print axioms Frankl.TwoRounds.Scale.pos
+#print axioms Frankl.TwoRounds.Scale.term
+#print axioms Frankl.TwoRounds.Scale.cost_bound
+#print axioms Frankl.TwoRounds.Scale.gain_bound
+#print axioms Frankl.TwoRounds.Scale.fee_control
+#print axioms Frankl.TwoRounds.Scale.fee_with
+#print axioms Frankl.TwoRounds.Scale.margins
+#print axioms Frankl.TwoRounds.Scale.possible
+#print axioms Frankl.TwoRounds.Scale.profit_pos
+#print axioms Frankl.TwoRounds.quotient
+#print axioms Frankl.TwoRounds.top_level
+#print axioms Frankl.TwoRounds.full_scale
+#print axioms Frankl.TwoRounds.factor_le
+#print axioms Frankl.TwoRounds.varying_average
+#print axioms Frankl.TwoRounds.twice_average
+#print axioms Frankl.TwoRounds.adjustment
+#print axioms Frankl.TwoRounds.adjust_gain
+#print axioms Frankl.TwoRounds.exact_gain
+#print axioms Frankl.TwoRounds.identity
+#print axioms Frankl.TwoRounds.corrected_formula
+#print axioms Frankl.TwoRounds.low_count
+#print axioms Frankl.TwoRounds.two_errors
+#print axioms Frankl.TwoRounds.one_error
+#print axioms Frankl.TwoRounds.spread_error
+#print axioms Frankl.TwoRounds.spread_estimate
+#print axioms Frankl.TwoRounds.spread_pos
+#print axioms Frankl.TwoRounds.pay_regular
+#print axioms Frankl.TwoRounds.regular_lower
+#print axioms Frankl.TwoRounds.rate_change
+#print axioms Frankl.TwoRounds.rate_bounds
+#print axioms Frankl.TwoRounds.control
+#print axioms Frankl.TwoRounds.uniform_error
+#print axioms Frankl.TwoRounds.Factors.symmetric
+#print axioms Frankl.TwoRounds.Factors.apply
+#print axioms Frankl.TwoRounds.back_pair
+#print axioms Frankl.TwoRounds.Factors.shift
+#print axioms Frankl.TwoRounds.shift_quad
+#print axioms Frankl.TwoRounds.Factors.energy
+#print axioms Frankl.TwoRounds.Factors.norm
+#print axioms Frankl.TwoRounds.arithmetic
+#print axioms Frankl.TwoRounds.negative
+#print axioms Frankl.TwoRounds.obstruction
+#print axioms Frankl.TwoRounds.pay_point
+#print axioms Frankl.TwoRounds.pay_edge
+#print axioms Frankl.TwoRounds.pay_total
+#print axioms Frankl.TwoRounds.count_bit
+#print axioms Frankl.TwoRounds.transpose
+#print axioms Frankl.TwoRounds.sum_edges
+#print axioms Frankl.TwoRounds.energy_eq
+#print axioms Frankl.TwoRounds.Balanced.points
+#print axioms Frankl.TwoRounds.Balanced.energy
+#print axioms Frankl.TwoRounds.Balanced.obstruction
+#check Frankl.TwoRounds.step_square
+#check Frankl.TwoRounds.step_residue
+#check Frankl.TwoRounds.step_slack
+#check Frankl.TwoRounds.coeff_range
+#check Frankl.TwoRounds.point_linear
+#check Frankl.TwoRounds.point_budget
+#check Frankl.TwoRounds.gap_integer
+#check Frankl.TwoRounds.offset_ineq
+#check Frankl.TwoRounds.integral_core
+#check Frankl.TwoRounds.level_sum
+#check Frankl.TwoRounds.edge_residue
+#check Frankl.TwoRounds.jump_bound
+#check Frankl.TwoRounds.Possible.low_line
+#check Frankl.TwoRounds.Possible.point
+#check Frankl.TwoRounds.Possible.edge
+#check Frankl.TwoRounds.due_point
+#check Frankl.TwoRounds.extras
+#check Frankl.TwoRounds.candidate_sum
+#check Frankl.TwoRounds.due_edge
+#check Frankl.TwoRounds.total
+#check Frankl.TwoRounds.candidate_bounds
+#check Frankl.TwoRounds.complete
+#check Frankl.TwoRounds.Scale.min
+#check Frankl.TwoRounds.Scale.pos
+#check Frankl.TwoRounds.Scale.term
+#check Frankl.TwoRounds.Scale.cost_bound
+#check Frankl.TwoRounds.Scale.gain_bound
+#check Frankl.TwoRounds.Scale.fee_control
+#check Frankl.TwoRounds.Scale.fee_with
+#check Frankl.TwoRounds.Scale.margins
+#check Frankl.TwoRounds.Scale.possible
+#check Frankl.TwoRounds.Scale.profit_pos
+#check Frankl.TwoRounds.quotient
+#check Frankl.TwoRounds.top_level
+#check Frankl.TwoRounds.full_scale
+#check Frankl.TwoRounds.factor_le
+#check Frankl.TwoRounds.varying_average
+#check Frankl.TwoRounds.twice_average
+#check Frankl.TwoRounds.adjustment
+#check Frankl.TwoRounds.adjust_gain
+#check Frankl.TwoRounds.exact_gain
+#check Frankl.TwoRounds.identity
+#check Frankl.TwoRounds.corrected_formula
+#check Frankl.TwoRounds.low_count
+#check Frankl.TwoRounds.two_errors
+#check Frankl.TwoRounds.one_error
+#check Frankl.TwoRounds.spread_error
+#check Frankl.TwoRounds.spread_estimate
+#check Frankl.TwoRounds.spread_pos
+#check Frankl.TwoRounds.pay_regular
+#check Frankl.TwoRounds.regular_lower
+#check Frankl.TwoRounds.rate_change
+#check Frankl.TwoRounds.rate_bounds
+#check Frankl.TwoRounds.control
+#check Frankl.TwoRounds.uniform_error
+#check Frankl.TwoRounds.Factors.symmetric
+#check Frankl.TwoRounds.Factors.apply
+#check Frankl.TwoRounds.back_pair
+#check Frankl.TwoRounds.Factors.shift
+#check Frankl.TwoRounds.shift_quad
+#check Frankl.TwoRounds.Factors.energy
+#check Frankl.TwoRounds.Factors.norm
+#check Frankl.TwoRounds.arithmetic
+#check Frankl.TwoRounds.negative
+#check Frankl.TwoRounds.obstruction
+#check Frankl.TwoRounds.pay_point
+#check Frankl.TwoRounds.pay_edge
+#check Frankl.TwoRounds.pay_total
+#check Frankl.TwoRounds.count_bit
+#check Frankl.TwoRounds.transpose
+#check Frankl.TwoRounds.sum_edges
+#check Frankl.TwoRounds.energy_eq
+#check Frankl.TwoRounds.Balanced.points
+#check Frankl.TwoRounds.Balanced.energy
+#check Frankl.TwoRounds.Balanced.obstruction

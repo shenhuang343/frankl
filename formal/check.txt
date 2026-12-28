@@ -12505,6 +12505,426 @@ Frankl.DegreeBound.cut_obstruction.{u_1, u_2} {α : Type u_1} [DecidableEq α] {
         Frankl.FactorCosts.squares (Frankl.DegreeBound.applyTo L M e) L <
       0) :
   ¬Frankl.Restricted.Pass V P ∧ ¬Frankl.SingleFace.FC V P
+'Frankl.TwoRounds.step_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.step_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.step_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.coeff_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.point_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.point_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.gap_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.offset_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.integral_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.level_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.edge_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.jump_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.Possible.low_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.Possible.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.Possible.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.due_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.extras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.candidate_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.due_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.candidate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.Scale.min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.Scale.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.Scale.term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.Scale.cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.Scale.gain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.Scale.fee_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.Scale.fee_with' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.Scale.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.Scale.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.Scale.profit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.top_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.full_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.factor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.varying_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.twice_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.adjustment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.adjust_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.exact_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.corrected_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.low_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.two_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.one_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.spread_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.spread_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.spread_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.pay_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.regular_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.rate_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.rate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.uniform_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.Factors.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.Factors.apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.back_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.Factors.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.shift_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.Factors.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.Factors.norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.pay_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.pay_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.pay_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.count_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.sum_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.Balanced.points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.Balanced.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TwoRounds.Balanced.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.TwoRounds.step_square (l t : ℝ) :
+  Frankl.DegreeBound.stepAt l t ^ 2 =
+    Frankl.DegreeBound.fracVar l + Frankl.DegreeBound.tilt l * Frankl.DegreeBound.stepAt l t
+Frankl.TwoRounds.step_residue (l t : ℝ) : ∃ m, Frankl.DegreeBound.stepAt l t + l = ↑m
+Frankl.TwoRounds.step_slack (l t : ℝ) (it : ∃ m, t = ↑m) :
+  (2 * Frankl.DegreeBound.stepAt l t - Frankl.DegreeBound.tilt l) * (t - l - Frankl.DegreeBound.stepAt l t) =
+    |t - l - Frankl.DegreeBound.stepAt l t|
+Frankl.TwoRounds.coeff_range {l j M F b g : ℝ} (a : |M - F| ≤ j) (w : |b| ≤ 1) (z : |g| ≤ 2) (u : |l| ≤ j)
+  (r : 4 * j + 2 ≤ F) : |(M - F - g / 2) * Frankl.DegreeBound.tilt l - (b * j + g * l)| ≤ F + g / 2
+Frankl.TwoRounds.point_linear {l j M F b g t : ℝ} (a : |M - F| ≤ j) (w : |b| ≤ 1) (z : |g| ≤ 2) (u : |l| ≤ j)
+  (r : 4 * j + 2 ≤ F) (it : ∃ m, t = ↑m) :
+  have y := Frankl.DegreeBound.stepAt l t;
+  Frankl.TwoRounds.fixedPay l j M F b g + Frankl.TwoRounds.coeff l j M F b g * t ≤
+    2 * F * y * (t - l) - M * y ^ 2 + (b * j + g * t) * y
+Frankl.TwoRounds.point_budget {l j F b g t J S D x : ℝ} (p : 1 ≤ F) (a : |D + j - F| ≤ j) (w : |b| ≤ 1) (z : |g| ≤ 2)
+  (u : |l| ≤ j) (r : 4 * j + 2 ≤ F) (it : ∃ m, t = ↑m) (e : l = (D + j) * x - j * S) (h : |S - x| ≤ 3 / 2 * F) :
+  have y := Frankl.DegreeBound.stepAt l t;
+  have c := x + y / F;
+  (2 * x * S - x ^ 2) * J - D * x ^ 2 + Frankl.TwoRounds.linearGain l j (D + j) F b g +
+        (2 * x + Frankl.TwoRounds.linearCost l j (D + j) F b g) * t -
+      5 * |J - j| ≤
+    2 * c * (J * S + t) - (D + J) * c ^ 2 + (b * J + g * t) * y / F ^ 2
+Frankl.TwoRounds.gap_integer {z : ℝ} (i : ∃ m, z = ↑m) : 0 ≤ z * (z - 1)
+Frankl.TwoRounds.offset_ineq (p : Frankl.DegreeBound.DegreePlan) (u y : ℝ)
+  (i : ∃ m, y + Frankl.TwoRounds.offset p u = ↑m) :
+  Frankl.DegreeBound.fracVar (p.level 0) + u * Frankl.TwoRounds.diff p -
+        (Int.fract (p.level 1) - Int.fract (p.level 0)) ^ 2 * u * (u - 1) +
+      (Frankl.DegreeBound.tilt (p.level 0) + Frankl.TwoRounds.jump p * u) * y ≤
+    y ^ 2
+Frankl.TwoRounds.integral_core {a h : ℕ} {p : Frankl.DegreeBound.DegreePlan} (v : p.Range) (u : p.a = ↑a)
+  (e : p.h = ↑h) : (p.r - p.h) * p.level 0 + p.h * p.level 1 = ↑(↑h * (↑a + 1))
+Frankl.TwoRounds.level_sum.{u_1} {α : Type u_1} [DecidableEq α] (p : Frankl.DegreeBound.DegreePlan)
+  (P : Frankl.CubeFamily α) (a : ℕ) (X : Finset α) :
+  ∑ i ∈ X, p.level (Frankl.DegreeBound.bit P a i) =
+    ↑X.card * p.level 0 + (∑ i ∈ X, Frankl.DegreeBound.bit P a i) * (p.level 1 - p.level 0)
+Frankl.TwoRounds.edge_residue.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {r a h : ℕ}
+  {p : Frankl.DegreeBound.DegreePlan} (v : p.Range) (g : p.r = ↑r) (u : p.a = ↑a) (e : p.h = ↑h)
+  (P : Frankl.CubeFamily α) (hX : X.card = r + 1) :
+  ∃ m, ∑ i ∈ X, Frankl.TwoRounds.state p P a h i + Frankl.TwoRounds.offset p (Frankl.DegreeBound.above P a h X) = ↑m
+Frankl.TwoRounds.jump_bound (p : Frankl.DegreeBound.DegreePlan) : |Frankl.TwoRounds.jump p| ≤ 2
+Frankl.TwoRounds.Possible.low_line {p : Frankl.DegreeBound.DegreePlan} {F s J : ℝ} (q : Frankl.TwoRounds.Possible p F)
+  (lo : s = 0 ∧ J ≤ p.a ∨ s = 1 ∧ p.a + 1 ≤ J) :
+  J * Frankl.TwoRounds.base p F - Frankl.TwoRounds.bill p F ≤
+    (2 * (p.x + s) * p.mid - (p.x + s) ^ 2) * J - p.D * (p.x + s) ^ 2 + Frankl.TwoRounds.gain p F s -
+        5 * |J - (p.a + s)| +
+      (1 + Frankl.TwoRounds.fee p F) * J * s
+Frankl.TwoRounds.Possible.point {p : Frankl.DegreeBound.DegreePlan} {F s t J : ℝ} (q : Frankl.TwoRounds.Possible p F)
+  (lo : s = 0 ∧ J ≤ p.a ∨ s = 1 ∧ p.a + 1 ≤ J) (it : ∃ m, t = ↑m) :
+  have y := Frankl.DegreeBound.stepAt (p.level s) t;
+  have c := p.x + s + y / F;
+  J * Frankl.TwoRounds.base p F - Frankl.TwoRounds.bill p F + Frankl.TwoRounds.extra p F s * t -
+      (1 + Frankl.TwoRounds.fee p F) * J * s ≤
+    2 * c * (J * p.mid + t) - (p.D + J) * c ^ 2 +
+      (Frankl.DegreeBound.tilt (p.level 0) * J + Frankl.TwoRounds.jump p * t) * y / F ^ 2
+Frankl.TwoRounds.Possible.edge {p : Frankl.DegreeBound.DegreePlan} {F : ℝ} (q : Frankl.TwoRounds.Possible p F)
+  (u y R : ℝ) (e : 0 ≤ u * (u - 1)) (i : ∃ m, R + Frankl.TwoRounds.offset p u = ↑m) (j : R = F * (y - p.mid - u)) :
+  2 * (p.mid + u) * y -
+          ((p.r + 1) * Frankl.TwoRounds.extra p F 0 +
+              (p.h + u) * (Frankl.TwoRounds.extra p F 1 - Frankl.TwoRounds.extra p F 0)) *
+            u +
+        (1 + Frankl.TwoRounds.fee p F) * (p.h + u) +
+      (Frankl.DegreeBound.tilt (p.level 0) + Frankl.TwoRounds.jump p * u) * R / F ^ 2 ≤
+    y ^ 2 + Frankl.TwoRounds.price p F
+Frankl.TwoRounds.due_point.{u_1} {α : Type u_1} [DecidableEq α] {a : ℕ} {p : Frankl.DegreeBound.DegreePlan} {F : ℝ}
+  (q : Frankl.TwoRounds.Possible p F) (u : p.a = ↑a) (P : Frankl.CubeFamily α) (i : α) (h : ℕ) :
+  p.D * Frankl.TwoRounds.candidate p F P a h i ^ 2 + ↑{x ∈ P | i ∈ x}.card * Frankl.TwoRounds.base p F -
+      Frankl.TwoRounds.bill p F ≤
+    ∑ X ∈ P with i ∈ X, Frankl.TwoRounds.due p F P a h X i
+Frankl.TwoRounds.extras.{u_1} {α : Type u_1} [DecidableEq α] (p : Frankl.DegreeBound.DegreePlan) (F : ℝ)
+  (P : Frankl.CubeFamily α) (a : ℕ) (X : Finset α) :
+  ∑ i ∈ X, Frankl.TwoRounds.extra p F (Frankl.DegreeBound.bit P a i) =
+    ↑X.card * Frankl.TwoRounds.extra p F 0 +
+      (∑ i ∈ X, Frankl.DegreeBound.bit P a i) * (Frankl.TwoRounds.extra p F 1 - Frankl.TwoRounds.extra p F 0)
+Frankl.TwoRounds.candidate_sum.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {r h : ℕ}
+  {p : Frankl.DegreeBound.DegreePlan} {F : ℝ} (q : Frankl.TwoRounds.Possible p F) (g : p.r = ↑r) (e : p.h = ↑h)
+  (P : Frankl.CubeFamily α) (a : ℕ) (u : X.card = r + 1) :
+  ∑ i ∈ X, Frankl.TwoRounds.state p P a h i =
+    F * (∑ i ∈ X, Frankl.TwoRounds.candidate p F P a h i - p.mid - Frankl.DegreeBound.above P a h X)
+Frankl.TwoRounds.due_edge.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {r a h : ℕ}
+  {p : Frankl.DegreeBound.DegreePlan} {F : ℝ} (q : Frankl.TwoRounds.Possible p F) (g : p.r = ↑r) (w : p.a = ↑a)
+  (e : p.h = ↑h) (P : Frankl.CubeFamily α) (u : X.card = r + 1) :
+  ∑ i ∈ X, Frankl.TwoRounds.due p F P a h X i ≤
+    Frankl.FactorCosts.cross (Frankl.TwoRounds.candidate p F P a h) X + Frankl.TwoRounds.price p F
+Frankl.TwoRounds.total.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {r a h : ℕ}
+  {p : Frankl.DegreeBound.DegreePlan} {F : ℝ} (s : P ⊆ V.powerset) (f : Frankl.FactorCosts.Uniform P r)
+  (q : Frankl.TwoRounds.Possible p F) (g : p.r = ↑r) (u : p.a = ↑a) (e : p.h = ↑h) :
+  p.D * Frankl.FactorCosts.squares (Frankl.TwoRounds.candidate p F P a h) V +
+      ↑(Finset.card P) * Frankl.TwoRounds.profit p F ≤
+    ↑V.card * Frankl.TwoRounds.bill p F + ∑ X ∈ P, Frankl.FactorCosts.cross (Frankl.TwoRounds.candidate p F P a h) X
+Frankl.TwoRounds.candidate_bounds.{u_1} {α : Type u_1} [DecidableEq α] {p : Frankl.DegreeBound.DegreePlan} {F : ℝ}
+  (q : Frankl.TwoRounds.Possible p F) (P : Frankl.CubeFamily α) (a h : ℕ) (i : α) :
+  p.x - 1 / 18 ≤ Frankl.TwoRounds.candidate p F P a h i ∧ Frankl.TwoRounds.candidate p F P a h i ≤ p.x + 1 + 1 / 18
+Frankl.TwoRounds.complete.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {r a h : ℕ}
+  {p : Frankl.DegreeBound.DegreePlan} {F : ℝ} (v : V.Nonempty) (s : P ⊆ V.powerset)
+  (l : Frankl.FactorCosts.SimpleLinks V P) (f : Frankl.FactorCosts.Uniform P r) (z : 3 ≤ r)
+  (q : Frankl.TwoRounds.Possible p F) (g : p.r = ↑r) (u : p.a = ↑a) (e : p.h = ↑h) (d : p.D = Frankl.DegreeBound.den r)
+  (m : ↑V.card * Frankl.TwoRounds.bill p F ≤ ↑(Finset.card P) * Frankl.TwoRounds.profit p F) : Frankl.SingleFace.FC V P
+Frankl.TwoRounds.Scale.min {p : Frankl.DegreeBound.DegreePlan} {F : ℝ} (q : Frankl.TwoRounds.Scale p F) : 18 ≤ F
+Frankl.TwoRounds.Scale.pos {p : Frankl.DegreeBound.DegreePlan} {F : ℝ} (q : Frankl.TwoRounds.Scale p F) : 0 < F
+Frankl.TwoRounds.Scale.term {p : Frankl.DegreeBound.DegreePlan} {F s : ℝ} (q : Frankl.TwoRounds.Scale p F)
+  (e : s = 0 ∨ s = 1) : |2 * F - (p.D + (p.a + s)) + Frankl.TwoRounds.jump p| ≤ F + 2
+Frankl.TwoRounds.Scale.cost_bound {p : Frankl.DegreeBound.DegreePlan} {F s : ℝ} (q : Frankl.TwoRounds.Scale p F)
+  (e : s = 0 ∨ s = 1) : |Frankl.TwoRounds.cost p F s| ≤ 2 / F
+Frankl.TwoRounds.Scale.gain_bound {p : Frankl.DegreeBound.DegreePlan} {F s : ℝ} (q : Frankl.TwoRounds.Scale p F)
+  (e : s = 0 ∨ s = 1) : |Frankl.TwoRounds.gain p F s| ≤ 1
+Frankl.TwoRounds.Scale.fee_control {p : Frankl.DegreeBound.DegreePlan} {F : ℝ} (q : Frankl.TwoRounds.Scale p F) :
+  |Frankl.TwoRounds.fee p F| ≤ (2 * (p.r + 1) + 1) / F
+Frankl.TwoRounds.Scale.fee_with {p : Frankl.DegreeBound.DegreePlan} {F : ℝ} (q : Frankl.TwoRounds.Scale p F) {y : ℝ}
+  (lo : 0 ≤ y) (hi : y ≤ p.a + 1) : |y * Frankl.TwoRounds.fee p F| ≤ 5
+Frankl.TwoRounds.Scale.margins {p : Frankl.DegreeBound.DegreePlan} {F : ℝ} (q : Frankl.TwoRounds.Scale p F) :
+  5 ≤ Frankl.TwoRounds.unitPay p F ∧ 5 ≤ Frankl.TwoRounds.slope p F - Frankl.TwoRounds.unitPay p F
+Frankl.TwoRounds.Scale.possible {p : Frankl.DegreeBound.DegreePlan} {F : ℝ} (q : Frankl.TwoRounds.Scale p F) :
+  Frankl.TwoRounds.Possible p F
+Frankl.TwoRounds.Scale.profit_pos {p : Frankl.DegreeBound.DegreePlan} {F : ℝ} (q : Frankl.TwoRounds.Scale p F) :
+  0 < Frankl.TwoRounds.profit p F
+Frankl.TwoRounds.quotient {r a h : ℕ} (z : 4 ≤ r) (e : 2 ^ r - 1 = r * a + h) (s : h < r) :
+  h ≤ a ∧ 4 * (↑a + 1) + 2 ≤ Frankl.TwoRounds.factor r
+Frankl.TwoRounds.top_level {r a h : ℕ} (z : 4 ≤ r) (e : 2 ^ r - 1 = r * a + h) (s : h < r) (i : ℝ) :
+  i = 0 ∨ i = 1 → |(Frankl.DegreeBound.certPlan r a h).level i| ≤ ↑a + i
+Frankl.TwoRounds.full_scale {r a h : ℕ} {F : ℝ} (z : 4 ≤ r) (e : 2 ^ r - 1 = r * a + h) (s : h < r)
+  (l : Frankl.TwoRounds.factor r ≤ F) (u : F ≤ Frankl.DegreeBound.den r + ↑a) :
+  Frankl.TwoRounds.Scale (Frankl.DegreeBound.certPlan r a h) F
+Frankl.TwoRounds.factor_le {r a h : ℕ} (z : 4 ≤ r) (e : 2 ^ r - 1 = r * a + h) (s : h < r) :
+  Frankl.TwoRounds.factor r ≤ Frankl.DegreeBound.den r + ↑a
+Frankl.TwoRounds.varying_average.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {r a h : ℕ} {F : ℝ} (v : V.Nonempty) (p : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P)
+  (f : Frankl.FactorCosts.Uniform P r) (z : 4 ≤ r) (e : 2 ^ r - 1 = r * a + h) (s : h < r)
+  (b : Frankl.TwoRounds.factor r ≤ F) (y : F ≤ Frankl.DegreeBound.den r + ↑a)
+  (m : ↑V.card * Frankl.TwoRounds.target r a h F ≤ ↑(Finset.card P) * (↑r + 1)) : Frankl.SingleFace.FC V P
+Frankl.TwoRounds.twice_average.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {r a h : ℕ}
+  (v : V.Nonempty) (p : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P) (f : Frankl.FactorCosts.Uniform P r)
+  (z : 4 ≤ r) (e : 2 ^ r - 1 = r * a + h) (s : h < r)
+  (m : ↑V.card * Frankl.TwoRounds.target r a h (Frankl.TwoRounds.factor r) ≤ ↑(Finset.card P) * (↑r + 1)) :
+  Frankl.SingleFace.FC V P
+Frankl.TwoRounds.adjustment (p : Frankl.DegreeBound.DegreePlan) (F u : ℝ) :
+  (p.a + u) * Frankl.TwoRounds.profit p F - (p.r + 1) * Frankl.TwoRounds.bill p F =
+    (p.a + u) * p.regularRate - (p.r + 1) * p.regularDebt +
+          (p.r + 1) * ((1 - u) * Frankl.TwoRounds.gain p F 0 + u * Frankl.TwoRounds.gain p F 1) +
+        Frankl.TwoRounds.pairCount p u * Frankl.TwoRounds.fee p F +
+      (p.a + u) * Frankl.DegreeBound.fracVar (p.level 0) / F ^ 2
+Frankl.TwoRounds.adjust_gain (p : Frankl.DegreeBound.DegreePlan) (F s : ℝ) :
+  Frankl.TwoRounds.gain p F s = Frankl.TwoRounds.term p F s / F ^ 2 - Frankl.TwoRounds.cost p F s * p.level s
+Frankl.TwoRounds.exact_gain (p : Frankl.DegreeBound.DegreePlan) (F u : ℝ)
+  (b : (p.a + u) * p.regularRate = (p.r + 1) * p.regularDebt)
+  (l : (p.r - p.h) * Frankl.TwoRounds.pairCount p u = (p.r + 1) * (1 - u) * p.level 0)
+  (m : (p.h + 1) * Frankl.TwoRounds.pairCount p u = (p.r + 1) * u * p.level 1) :
+  (p.a + u) * Frankl.TwoRounds.profit p F - (p.r + 1) * Frankl.TwoRounds.bill p F =
+    Frankl.TwoRounds.benefit p F u / F ^ 2
+Frankl.TwoRounds.identity {r a h : ℕ} (e : 2 ^ r - 1 = r * a + h) (s : h < r) (F : ℝ) :
+  have p := Frankl.DegreeBound.certPlan r a h;
+  have z := Frankl.DegreeBound.root r a h;
+  Frankl.DegreeBound.meanBound r a h z * Frankl.TwoRounds.profit p F - (↑r + 1) * Frankl.TwoRounds.bill p F =
+    Frankl.TwoRounds.benefit p F (Frankl.DegreeBound.highShare r a h z) / F ^ 2
+Frankl.TwoRounds.corrected_formula {F : ℝ} {r a h : ℕ} (z : 4 ≤ r) (e : 2 ^ r - 1 = r * a + h) (s : h < r)
+  (l : Frankl.TwoRounds.factor r ≤ F) (w : F ≤ Frankl.DegreeBound.den r + ↑a) :
+  have p := Frankl.DegreeBound.certPlan r a h;
+  have t := Frankl.DegreeBound.root r a h;
+  Frankl.TwoRounds.target r a h F =
+    Frankl.DegreeBound.meanBound r a h t -
+      Frankl.TwoRounds.benefit p F (Frankl.DegreeBound.highShare r a h t) / (F ^ 2 * Frankl.TwoRounds.profit p F)
+Frankl.TwoRounds.low_count (p : Frankl.DegreeBound.DegreePlan) (u : ℝ)
+  (l : (p.r - p.h) * Frankl.TwoRounds.pairCount p u = (p.r + 1) * (1 - u) * p.level 0) :
+  (p.r - p.h + 1) * (p.a + u - Frankl.TwoRounds.pairCount p u) = (p.r + 1) * (1 - u) * (p.a - p.level 0)
+Frankl.TwoRounds.two_errors (p : Frankl.DegreeBound.DegreePlan) (u : ℝ) (v : p.Range) (d : 0 ≤ u) (w : u ≤ 1)
+  (l : (p.r - p.h) * Frankl.TwoRounds.pairCount p u = (p.r + 1) * (1 - u) * p.level 0)
+  (m : (p.h + 1) * Frankl.TwoRounds.pairCount p u = (p.r + 1) * u * p.level 1) (c : p.a ≤ (p.r + 1) * (p.x - p.a))
+  (j : (p.r + 1) * (p.x - p.a) ≤ p.a + 1) :
+  |p.a + u - Frankl.TwoRounds.pairCount p u - p.a * (1 - u)| ≤ (p.r + 1) * (1 - u) ∧
+    |Frankl.TwoRounds.pairCount p u - p.a * u| ≤ (p.r + 1) * u
+Frankl.TwoRounds.one_error {p : Frankl.DegreeBound.DegreePlan} {F u s Y : ℝ} (v : p.Range) (d : 0 ≤ u)
+  (a : |Y - p.a * u| ≤ (p.r + 1) * u) (h : (p.r + 1) * (F - p.D) = p.D) (b : s = 0 ∨ s = 1) :
+  |(p.r + 1) * u * Frankl.TwoRounds.term p F s + Y * Frankl.DegreeBound.fracVar (p.level s) -
+        (p.r + 1) * u * F * Frankl.DegreeBound.fracVar (p.level s)| ≤
+    4 * (p.r + 1) * u * Frankl.DegreeBound.fracVar (p.level s)
+Frankl.TwoRounds.spread_error {p : Frankl.DegreeBound.DegreePlan} {F u : ℝ} (v : p.Range) (d : 0 ≤ u) (w : u ≤ 1)
+  (l : (p.r - p.h) * Frankl.TwoRounds.pairCount p u = (p.r + 1) * (1 - u) * p.level 0)
+  (m : (p.h + 1) * Frankl.TwoRounds.pairCount p u = (p.r + 1) * u * p.level 1) (c : p.a ≤ (p.r + 1) * (p.x - p.a))
+  (j : (p.r + 1) * (p.x - p.a) ≤ p.a + 1) (h : (p.r + 1) * (F - p.D) = p.D) :
+  |Frankl.TwoRounds.benefit p F u - (p.r + 1) * F * Frankl.TwoRounds.spread p u| ≤
+    4 * (p.r + 1) * Frankl.TwoRounds.spread p u
+Frankl.TwoRounds.spread_estimate {r a h : ℕ} (z : 4 ≤ r) (e : 2 ^ r - 1 = r * a + h) (s : h < r) :
+  have p := Frankl.DegreeBound.certPlan r a h;
+  have u := Frankl.DegreeBound.highShare r a h (Frankl.DegreeBound.root r a h);
+  |Frankl.TwoRounds.benefit p (Frankl.TwoRounds.factor r) u -
+        (p.r + 1) * Frankl.TwoRounds.factor r * Frankl.TwoRounds.spread p u| ≤
+    4 * (p.r + 1) * Frankl.TwoRounds.spread p u
+Frankl.TwoRounds.spread_pos {r a h : ℕ} (z : 4 ≤ r) (e : 2 ^ r - 1 = r * a + h) (s : h < r) :
+  0 <
+    Frankl.TwoRounds.spread (Frankl.DegreeBound.certPlan r a h)
+      (Frankl.DegreeBound.highShare r a h (Frankl.DegreeBound.root r a h))
+Frankl.TwoRounds.pay_regular {p : Frankl.DegreeBound.DegreePlan} (v : p.Range) : p.D ≤ p.regularPay
+Frankl.TwoRounds.regular_lower {p : Frankl.DegreeBound.DegreePlan} (v : p.Range) : 2 * (p.r + 1) * p.D ≤ p.regularRate
+Frankl.TwoRounds.rate_change {p : Frankl.DegreeBound.DegreePlan} {F : ℝ} (q : Frankl.TwoRounds.Scale p F) :
+  |Frankl.TwoRounds.profit p F - p.regularRate| ≤ 8 * (p.r + 1)
+Frankl.TwoRounds.rate_bounds {p : Frankl.DegreeBound.DegreePlan} {F : ℝ} (q : Frankl.TwoRounds.Scale p F) :
+  (p.r + 1) * p.D ≤ Frankl.TwoRounds.profit p F ∧ p.regularRate ≤ 2 * Frankl.TwoRounds.profit p F
+Frankl.TwoRounds.control {k D F R P V B : ℝ} (h : 0 < k) (d : 0 < D) (f : D ≤ F) (u : 0 ≤ V) (r : 0 ≤ R) (v : k * D ≤ P)
+  (x : R ≤ 2 * P) (a : |P - R| ≤ 8 * k) (b : |B - k * F * V| ≤ 4 * k * V) :
+  |B / (F ^ 2 * P) * R / k - V / F| ≤ 16 * V / D ^ 2
+Frankl.TwoRounds.uniform_error {r a h : ℕ} (z : 4 ≤ r) (e : 2 ^ r - 1 = r * a + h) (s : h < r) :
+  have p := Frankl.DegreeBound.certPlan r a h;
+  have t := Frankl.DegreeBound.root r a h;
+  have V := Frankl.TwoRounds.spread p (Frankl.DegreeBound.highShare r a h t);
+  |(Frankl.DegreeBound.meanBound r a h t - Frankl.TwoRounds.target r a h (Frankl.TwoRounds.factor r)) * p.regularRate /
+          (↑r + 1) -
+        V / Frankl.TwoRounds.factor r| ≤
+    16 * V / Frankl.DegreeBound.den r ^ 2
+Frankl.TwoRounds.Factors.symmetric.{u_1, u_2} {α : Type u_1} [DecidableEq α] {β : Type u_2} {L : Finset α}
+  {T : Finset β} {M : α → α → ℝ} {N : α → β → ℝ} {J : α → ℝ} (v : Frankl.TwoRounds.Factors L T M N J) :
+  Frankl.DegreeBound.SelfAdjointOn L M
+Frankl.TwoRounds.Factors.apply.{u_1, u_2} {α : Type u_1} [DecidableEq α] {i : α} {β : Type u_2} {L : Finset α}
+  {T : Finset β} {M : α → α → ℝ} {N : α → β → ℝ} {J : α → ℝ} (v : Frankl.TwoRounds.Factors L T M N J) (hi : i ∈ L)
+  (e : α → ℝ) :
+  Frankl.DegreeBound.applyTo L M e i = Frankl.TwoRounds.backSum T N (Frankl.TwoRounds.outSum L N e) i - J i * e i
+Frankl.TwoRounds.back_pair.{u_1, u_2} {α : Type u_1} {β : Type u_2} (L : Finset α) (T : Finset β) (N : α → β → ℝ)
+  (e : α → ℝ) :
+  Frankl.DegreeBound.productSum L e (Frankl.TwoRounds.backSum T N (Frankl.TwoRounds.outSum L N e)) =
+    Frankl.FactorCosts.squares (Frankl.TwoRounds.outSum L N e) T
+Frankl.TwoRounds.Factors.shift.{u_1, u_2} {α : Type u_1} [DecidableEq α] {i : α} {β : Type u_2} {L : Finset α}
+  {T : Finset β} {M : α → α → ℝ} {N : α → β → ℝ} {J w e : α → ℝ} {D : ℝ} (v : Frankl.TwoRounds.Factors L T M N J)
+  (eq : e = Frankl.DegreeBound.residual L M D w) (hi : i ∈ L) (F : ℝ) :
+  Frankl.DegreeBound.residual L M D (Frankl.TwoRounds.shifted L M D F w) i =
+    Frankl.TwoRounds.backSum T N (Frankl.TwoRounds.outSum L N e) i + (F - D - J i) * e i
+Frankl.TwoRounds.shift_quad.{u_1} {α : Type u_1} {L : Finset α} {M : α → α → ℝ} {w e : α → ℝ} {D : ℝ}
+  (v : Frankl.DegreeBound.SelfAdjointOn L M) (eq : e = Frankl.DegreeBound.residual L M D w) (F : ℝ) :
+  Frankl.DegreeBound.quadratic L M D (Frankl.TwoRounds.shifted L M D F w) =
+    F ^ 2 * Frankl.DegreeBound.quadratic L M D w + F * Frankl.FactorCosts.squares e L +
+      Frankl.DegreeBound.productSum L e (Frankl.DegreeBound.residual L M D (Frankl.TwoRounds.shifted L M D F w))
+Frankl.TwoRounds.Factors.energy.{u_1, u_2} {α : Type u_1} [DecidableEq α] {β : Type u_2} {L : Finset α} {T : Finset β}
+  {M : α → α → ℝ} {N : α → β → ℝ} {J w e : α → ℝ} {D F t : ℝ} (v : Frankl.TwoRounds.Factors L T M N J)
+  (eq : e = Frankl.DegreeBound.residual L M D w) (d : ∀ i ∈ L, |F - D - J i + t| ≤ 1) :
+  Frankl.DegreeBound.quadratic L M D (Frankl.TwoRounds.shifted L M D F w) ≤
+    F ^ 2 * Frankl.DegreeBound.quadratic L M D w + (F + 1 - t) * Frankl.FactorCosts.squares e L +
+      Frankl.FactorCosts.squares (Frankl.TwoRounds.outSum L N e) T
+Frankl.TwoRounds.Factors.norm.{u_1, u_2} {α : Type u_1} [DecidableEq α] {β : Type u_2} {L : Finset α} {T : Finset β}
+  {M : α → α → ℝ} {N : α → β → ℝ} {J w e : α → ℝ} {D F t : ℝ} (v : Frankl.TwoRounds.Factors L T M N J)
+  (eq : e = Frankl.DegreeBound.residual L M D w) (d : ∀ i ∈ L, |F - D - J i + t| ≤ 1) :
+  Frankl.FactorCosts.squares (Frankl.DegreeBound.residual L M D (Frankl.TwoRounds.shifted L M D F w)) L ≤
+    2 * Frankl.FactorCosts.squares (Frankl.TwoRounds.miss L T N t e) L + 2 * Frankl.FactorCosts.squares e L
+Frankl.TwoRounds.arithmetic {D F t C c m W A E Q S : ℝ} (d : 1 ≤ D) (f : 1 ≤ F) (l : 0 < c) (n : 0 < m)
+  (g : C + 3 + (2 * C + 4) / c < W) (a : A ≤ m + m / F) (b : E ≤ t * A + C * m) (u : S ≤ 2 * (C * D * m) + 2 * A)
+  (h : Q ≤ -(F + W) * m + (F + 1 - t) * A + E) : c * D * Q + S < 0
+Frankl.TwoRounds.negative.{u_2, u_3} {β : Type u_2} {γ : Type u_3} [DecidableEq β] {L : Finset β} {T : Finset γ}
+  {M : β → β → ℝ} {N : β → γ → ℝ} {J w e : β → ℝ} {D F t m C c W : ℝ} (v : Frankl.TwoRounds.Factors L T M N J)
+  (eq : e = Frankl.DegreeBound.residual L M D w) (d : 1 ≤ D) (f : 1 ≤ F) (l : 0 < c) (n : 0 < m)
+  (j : ∀ i ∈ L, |F - D - J i + t| ≤ 1) (g : C + 3 + (2 * C + 4) / c < W)
+  (a : Frankl.FactorCosts.squares e L ≤ m + m / F)
+  (b : Frankl.FactorCosts.squares (Frankl.TwoRounds.outSum L N e) T ≤ t * Frankl.FactorCosts.squares e L + C * m)
+  (u : Frankl.FactorCosts.squares (Frankl.TwoRounds.miss L T N t e) L ≤ C * D * m)
+  (h : F ^ 2 * Frankl.DegreeBound.quadratic L M D w ≤ -(F + W) * m)
+  (x : Frankl.DegreeBound.HasGap L M D (c * D) (Frankl.TwoRounds.shifted L M D F w))
+  (p : 0 < Frankl.FactorCosts.squares (Frankl.TwoRounds.shifted L M D F w) L) (y : β → ℝ)
+  (s : 0 < Frankl.FactorCosts.squares y L) : Frankl.DegreeBound.quadratic L M D y < 0
+Frankl.TwoRounds.obstruction.{u_1, u_2, u_3} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {β : Type u_2} {γ : Type u_3} [DecidableEq β] {L : Finset β} {T : Finset γ} {M : β → β → ℝ} {N : β → γ → ℝ}
+  {J w e : β → ℝ} {F t m C c W : ℝ} [Infinite α] {π : α → β} {r : ℕ} {b₀ x d₀ : ℝ} (ne : V.Nonempty)
+  (cv : Frankl.DegreeBound.Covers V P L M π) (z : P ⊆ V.powerset) (uf : Frankl.FactorCosts.Uniform P r) (rz : 0 < r)
+  (v : Frankl.TwoRounds.Factors L T M N J) (eq : e = Frankl.DegreeBound.residual L M (Frankl.DegreeBound.den r) w)
+  (d : 1 ≤ Frankl.DegreeBound.den r) (f : 1 ≤ F) (l : 0 < c) (n : 0 < m)
+  (j : ∀ i ∈ L, |F - Frankl.DegreeBound.den r - J i + t| ≤ 1) (g : C + 3 + (2 * C + 4) / c < W)
+  (a : Frankl.FactorCosts.squares e L ≤ m + m / F)
+  (b : Frankl.FactorCosts.squares (Frankl.TwoRounds.outSum L N e) T ≤ t * Frankl.FactorCosts.squares e L + C * m)
+  (u : Frankl.FactorCosts.squares (Frankl.TwoRounds.miss L T N t e) L ≤ C * Frankl.DegreeBound.den r * m)
+  (h : F ^ 2 * Frankl.DegreeBound.quadratic L M (Frankl.DegreeBound.den r) w ≤ -(F + W) * m)
+  (ma : ∀ i ∈ L, ∀ j ∈ L, 0 ≤ M i j) (row : ∀ i ∈ L, ∑ j ∈ L, M i j ≤ d₀) (dp : 0 < d₀) (bp : 0 ≤ b₀)
+  (cuts : Frankl.DegreeBound.BoundCuts L M b₀) (xp : 0 < x)
+  (rate : 4 * d₀ * (c * Frankl.DegreeBound.den r + d₀ - Frankl.DegreeBound.den r) ≤ b₀ ^ 2)
+  (center : ∀ i ∈ L, 2 * |x - Frankl.TwoRounds.shifted L M (Frankl.DegreeBound.den r) F w i| ≤ x) :
+  ¬Frankl.Restricted.Pass V P ∧ ¬Frankl.SingleFace.FC V P
+Frankl.TwoRounds.pay_point {F : ℝ} (p : Frankl.DegreeBound.DegreePlan) (f : 0 < F) (s t e : ℝ) (u : e = t - p.level s)
+  (a : e ^ 2 = Frankl.DegreeBound.fracVar (p.level s) + Frankl.DegreeBound.tilt (p.level s) * e) :
+  F ^ 2 * (p.x + s) * e + (2 * F - p.D - (p.a + s)) * e ^ 2 +
+      (Frankl.DegreeBound.tilt (p.level 0) * (p.a + s) + Frankl.TwoRounds.jump p * t) * e =
+    F ^ 2 * (Frankl.TwoRounds.intercept p F s + Frankl.TwoRounds.gradientAt p F s * t)
+Frankl.TwoRounds.pay_edge (p : Frankl.DegreeBound.DegreePlan) (u y : ℝ) (s : u = 0 ∨ u = 1)
+  (g : y ^ 2 = Frankl.DegreeBound.fracVar (p.level u) + Frankl.DegreeBound.tilt (p.level u) * y) :
+  y ^ 2 =
+    Frankl.DegreeBound.fracVar (p.level 0) + Frankl.TwoRounds.diff p * u +
+      (Frankl.DegreeBound.tilt (p.level 0) + Frankl.TwoRounds.jump p * u) * y
+Frankl.TwoRounds.pay_total {F : ℝ} (p : Frankl.DegreeBound.DegreePlan) (f : 0 < F) (n m H R : ℝ)
+  (g : H = (p.r + 1) * m - p.a * n) (t : R = (p.a + 1) * H - p.h * m) :
+  F ^ 2 *
+          (Frankl.TwoRounds.intercept p F 0 * n +
+              (Frankl.TwoRounds.intercept p F 1 - Frankl.TwoRounds.intercept p F 0) * H +
+            ((p.r - p.h) * Frankl.TwoRounds.gradientAt p F 0 + (p.h + 1) * Frankl.TwoRounds.gradientAt p F 1) * R) +
+        Frankl.DegreeBound.fracVar (p.level 0) * m +
+      Frankl.TwoRounds.diff p * R =
+    F ^ 2 * (Frankl.TwoRounds.profit p F * m - Frankl.TwoRounds.bill p F * n)
+Frankl.TwoRounds.count_bit.{u_1} {α : Type u_1} (L : Finset α) (s : α → ℝ) (h : ∀ i ∈ L, s i = 0 ∨ s i = 1)
+  (f g : ℝ → ℝ) (t : α → ℝ) :
+  ∑ i ∈ L, (f (s i) + g (s i) * t i) =
+    f 0 * ↑L.card + (f 1 - f 0) * ∑ i ∈ L, s i + g 0 * ∑ i ∈ L, t i + (g 1 - g 0) * ∑ i ∈ L, s i * t i
+Frankl.TwoRounds.transpose.{u_1, u_2} {α : Type u_1} {β : Type u_2} (L : Finset α) (T : Finset β) (N : α → β → ℝ)
+  (e : α → ℝ) (f : β → ℝ) :
+  ∑ j ∈ T, f j * Frankl.TwoRounds.outSum L N e j = ∑ i ∈ L, Frankl.TwoRounds.backSum T N f i * e i
+Frankl.TwoRounds.sum_edges.{u_1, u_2} {α : Type u_1} {β : Type u_2} {L : Finset α} {T : Finset β} {J t : α → ℝ}
+  {θ : β → ℝ} (p : Frankl.DegreeBound.DegreePlan) (e : α → ℝ) (N : α → β → ℝ) (h : ∀ j ∈ T, θ j = 0 ∨ θ j = 1)
+  (d : ∀ i ∈ L, ∑ j ∈ T, N i j = J i) (v : ∀ i ∈ L, Frankl.TwoRounds.backSum T N θ i = t i)
+  (g :
+    ∀ j ∈ T,
+      Frankl.TwoRounds.outSum L N e j ^ 2 =
+        Frankl.DegreeBound.fracVar (p.level (θ j)) +
+          Frankl.DegreeBound.tilt (p.level (θ j)) * Frankl.TwoRounds.outSum L N e j) :
+  Frankl.FactorCosts.squares (Frankl.TwoRounds.outSum L N e) T =
+    Frankl.DegreeBound.fracVar (p.level 0) * ↑T.card + Frankl.TwoRounds.diff p * ∑ j ∈ T, θ j +
+      ∑ i ∈ L, (Frankl.DegreeBound.tilt (p.level 0) * J i + Frankl.TwoRounds.jump p * t i) * e i
+Frankl.TwoRounds.energy_eq.{u_1, u_2} {α : Type u_1} [DecidableEq α] {β : Type u_2} {L : Finset α} {T : Finset β}
+  {N : α → β → ℝ} {J e w : α → ℝ} {D : ℝ} {M : α → α → ℝ} (v : Frankl.TwoRounds.Factors L T M N J)
+  (eq : e = Frankl.DegreeBound.residual L M D w) (F : ℝ) :
+  Frankl.DegreeBound.quadratic L M D (Frankl.TwoRounds.shifted L M D F w) =
+    ∑ i ∈ L, (F ^ 2 * w i * e i + (2 * F - D - J i) * e i ^ 2) +
+      Frankl.FactorCosts.squares (Frankl.TwoRounds.outSum L N e) T
+Frankl.TwoRounds.Balanced.points.{u_1, u_2} {α : Type u_1} {β : Type u_2} {L : Finset α} {T : Finset β} {N : α → β → ℝ}
+  {t e σ : α → ℝ} {θ : β → ℝ} {p : Frankl.DegreeBound.DegreePlan} {F : ℝ}
+  (v : Frankl.TwoRounds.Balanced L T N p σ t e θ) (f : 0 < F) :
+  ∑ i ∈ L,
+          (F ^ 2 * (p.x + σ i) * e i + (2 * F - p.D - (p.a + σ i)) * e i ^ 2 +
+            (Frankl.DegreeBound.tilt (p.level 0) * (p.a + σ i) + Frankl.TwoRounds.jump p * t i) * e i) +
+        Frankl.DegreeBound.fracVar (p.level 0) * ↑T.card +
+      Frankl.TwoRounds.diff p * ∑ j ∈ T, θ j =
+    F ^ 2 * (Frankl.TwoRounds.profit p F * ↑T.card - Frankl.TwoRounds.bill p F * ↑L.card)
+Frankl.TwoRounds.Balanced.energy.{u_1, u_2} {α : Type u_1} [DecidableEq α] {β : Type u_2} {L : Finset α} {T : Finset β}
+  {N : α → β → ℝ} {t e σ : α → ℝ} {θ : β → ℝ} {p : Frankl.DegreeBound.DegreePlan} {F : ℝ} {M : α → α → ℝ}
+  (v : Frankl.TwoRounds.Balanced L T N p σ t e θ) (f : 0 < F) (q : Frankl.TwoRounds.Factors L T M N fun i => p.a + σ i)
+  (x : e = Frankl.DegreeBound.residual L M p.D fun i => p.x + σ i) :
+  Frankl.DegreeBound.quadratic L M p.D (Frankl.TwoRounds.shifted L M p.D F fun i => p.x + σ i) =
+    F ^ 2 * (Frankl.TwoRounds.profit p F * ↑T.card - Frankl.TwoRounds.bill p F * ↑L.card)
+Frankl.TwoRounds.Balanced.obstruction.{u_1, u_2, u_3} {α : Type u_1} [DecidableEq α] {β : Type u_2} {L : Finset α}
+  {T : Finset β} {N : α → β → ℝ} {t e σ : α → ℝ} {θ : β → ℝ} {p : Frankl.DegreeBound.DegreePlan} {F : ℝ} {M : α → α → ℝ}
+  {γ : Type u_3} [DecidableEq γ] [Infinite γ] {U : Finset γ} {R : Frankl.CubeFamily γ} {π : γ → α} {r : ℕ}
+  {b d c x z : ℝ} (v : Frankl.TwoRounds.Balanced L T N p σ t e θ) (f : 0 < F)
+  (q : Frankl.TwoRounds.Factors L T M N fun i => p.a + σ i)
+  (y : e = Frankl.DegreeBound.residual L M p.D fun i => p.x + σ i) (ne : U.Nonempty)
+  (cv : Frankl.DegreeBound.Covers U R L M π) (su : R ⊆ U.powerset) (uf : Frankl.FactorCosts.Uniform R r) (rz : 0 < r)
+  (eD : p.D = Frankl.DegreeBound.den r) (cp : 0 < c) (ma : ∀ i ∈ L, ∀ j ∈ L, 0 ≤ M i j)
+  (row : ∀ i ∈ L, ∑ j ∈ L, M i j ≤ d) (dp : 0 < d) (bp : 0 ≤ b) (cuts : Frankl.DegreeBound.BoundCuts L M b) (xp : 0 < x)
+  (rate : 4 * d * (c + d - p.D) ≤ b ^ 2)
+  (center : ∀ i ∈ L, 2 * |x - Frankl.TwoRounds.shifted L M p.D F (fun i => p.x + σ i) i| ≤ x)
+  (j : ∀ i ∈ L, |F - p.D - (p.a + σ i) + z| ≤ 1)
+  (h :
+    c * (F ^ 2 * (Frankl.TwoRounds.profit p F * ↑T.card - Frankl.TwoRounds.bill p F * ↑L.card)) +
+          2 * Frankl.FactorCosts.squares (Frankl.TwoRounds.miss L T N z e) L +
+        2 * Frankl.FactorCosts.squares e L <
+      0) :
+  ¬Frankl.Restricted.Pass U R ∧ ¬Frankl.SingleFace.FC U R
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.LimitRates
@@ -12513,6 +12933,7 @@ replaying Frankl.IntegerScores
 replaying Frankl.ReadD3
 replaying Frankl.RoundedScores
 replaying Frankl.MassLines
+replaying Frankl.SecondMargins
 replaying Frankl.CouplingCost
 replaying Frankl.CommonSlope
 replaying Frankl.First
@@ -12544,6 +12965,7 @@ replaying Frankl.DoubleProjection
 replaying Frankl.TriangleSort
 replaying Frankl.SignalCap
 replaying Frankl.ZeroEvent
+replaying Frankl.RateControl
 replaying Frankl.EarlyProjection
 replaying Frankl.RotationCounts
 replaying Frankl.IncidenceCover
@@ -12556,6 +12978,7 @@ replaying Frankl.LinearBound
 replaying Frankl.CouplingVariation
 replaying Frankl.LevelSegments
 replaying Frankl.Dozen
+replaying Frankl.SlotEquality
 replaying Frankl.FullCriterion
 replaying Frankl.ReadP1
 replaying Frankl.CutWeights
@@ -12569,6 +12992,7 @@ replaying Frankl.CommonLoss
 replaying Frankl.StoppedFibre
 replaying Frankl.DegreeShift
 replaying Frankl.ReadP2
+replaying Frankl.SecondBound
 replaying Frankl.SharpSplit
 replaying Frankl.SevenRolle
 replaying Frankl.SplitLimit
@@ -12589,6 +13013,7 @@ replaying Frankl.Eleven
 replaying Frankl.CutCharge
 replaying Frankl.CommonBlocks
 replaying Frankl.ExpansionGap
+replaying Frankl.SecondSaving
 replaying Frankl.Rising
 replaying Frankl.RealExpansion
 replaying Frankl.StopRanks
@@ -12637,6 +13062,7 @@ replaying Frankl.Cut
 replaying Frankl.Facets
 replaying Frankl.ReadP3
 replaying Frankl.MarkedArrow
+replaying Frankl.SecondScale
 replaying Frankl.LayerCases
 replaying Frankl.RotationPadding
 replaying Frankl.MarkedWeight
@@ -12653,6 +13079,7 @@ replaying Frankl.SignalLog
 replaying Frankl.SixInternal
 replaying Frankl.SmallLevel
 replaying Frankl.StopEvents
+replaying Frankl.MomentGap
 replaying Frankl.CommonMean
 replaying Frankl.Intake
 replaying Frankl.ThreeRoles
@@ -12669,6 +13096,7 @@ replaying Frankl.Intrinsic
 replaying Frankl.DyadicWitness
 replaying Frankl.CutCost
 replaying Frankl.MixedCounts
+replaying Frankl.SecondSum
 replaying Frankl.GoldenRemainder
 replaying Frankl.SixTail
 replaying Frankl.SlotTotals
@@ -12771,6 +13199,7 @@ replaying Frankl.MissingRow
 replaying Frankl.StopScore
 replaying Frankl.TwelvePoints
 replaying Frankl.UniformMargins
+replaying Frankl.TwiceEdge
 replaying Frankl.SparseShadow
 replaying Frankl.Credit
 replaying Frankl.TraceFC
@@ -12781,6 +13210,7 @@ replaying Frankl.BiasStep
 replaying Frankl.RankMatching
 replaying Frankl.LayerTwo
 replaying Frankl.GoldenCurve
+replaying Frankl.BalancedEnergy
 replaying Frankl.StopTail
 replaying Frankl.TwoDegrees
 replaying Frankl.DoubleBudget
@@ -12801,6 +13231,7 @@ replaying Frankl.LayerExtra
 replaying Frankl.Information
 replaying Frankl.JointRow
 replaying Frankl.ThirdCone
+replaying Frankl.TwicePoint
 replaying Frankl.ThreeMarks
 replaying Frankl.Fibre
 replaying Frankl.OneFace
@@ -12836,6 +13267,7 @@ replaying Frankl.TripleD2
 replaying Frankl.CubeStack
 replaying Frankl.CommonMixture
 replaying Frankl.LinearMorris
+replaying Frankl.EdgeMoment
 replaying Frankl.IdealDistance
 replaying Frankl.BlockKernel
 replaying Frankl.TripleP3
@@ -12872,6 +13304,7 @@ replaying Frankl.TriangleOrder
 replaying Frankl.DegreePlan
 replaying Frankl.TriangleMean
 replaying Frankl.CutMix
+replaying Frankl.RateError
 replaying Frankl.IntegerCopies
 replaying Frankl.SignalDiagonal
 replaying Frankl.SignalKernel

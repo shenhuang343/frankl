@@ -142,11 +142,12 @@
     <h2><a href="frankl-flow-v1.pdf">哪些指定集合能保证原底集内有高频元素？</a></h2>
     <p>在 <i>n</i> 个标记点上指定一些集合，允许扩张时增加新点。是否每个并封闭扩张中都有一个原标记点至少出现一半？这个问题可以用一个线性规划判定。不完备时，至多用 <i>n</i>² + 1 个点就能见证失败。若指定集合全是三元集，增加 12 个点就够了。</p>
     <p>流判据和点数的二次上界已有 Lean 证明。三元族的结果使用 Long 的分类，七类分量的构造已形式化。这些研究稿尚未经独立人工同行评审。</p>
-    <p>对任意两条边至多交于一点的 <i>k</i> 元族，平均度达到一定值就能保证完备。取整修正后的充分界与不完备族平均度上确界的差为 O(1/(<i>k</i>8<sup><i>k</i></sup>))。充分界已有 Lean 证明，构造和渐近估计采用书面证明。</p>
+    <p>对任意两条边至多交于一点的 <i>k</i> 元族，平均度达到一定值就能保证完备。取整修正后的充分界与不完备族平均度上确界的差为 O(<i>k</i>²/32<sup><i>k</i></sup>)。充分界已有 Lean 证明，构造和渐近估计采用书面证明。</p>
     <div class="links">
       <a href="frankl-flow-v1.pdf">流判据与有限见证（12 页英文研究稿）</a>
       <a href="frankl-flow-v1.tex">TeX 源码</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/fc/proof-zh.md">中文证明</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/fc/second-zh.md">第二次取整修正</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/fc/integer-zh.md">取整误差与渐近公式</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/fc/threshold-zh.md">线性族的平均度</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/fc/verification.md">核验范围</a>
@@ -157,7 +158,7 @@
   <div class="label">06　核验范围</div>
   <div>
     <h2>哪些部分已经形式化？</h2>
-    <p>Lean 4 与 Mathlib 证明覆盖了二元熵余项、系数区间、部分频率定理及若干中间引理。仓库记录了 3006 条命题的公理清单和六项内核检查。密度、十四点及反例规模的完整推导仍需结合书面论证与数值证书核验。</p>
+    <p>Lean 4 与 Mathlib 证明覆盖了二元熵余项、系数区间、部分频率定理及若干中间引理。仓库记录了 3081 条命题的公理清单和六项内核检查。密度、十四点及反例规模的完整推导仍需结合书面论证与数值证书核验。</p>
     <p>使用 Python 3.10 或更新版本，在仓库根目录运行以下命令，可先检查二元熵切线证书、密度汇总和六列枚举。</p>
     <pre><code>python3 rows/check_golden.py
 python3 -IBS envelope/verify.py --totals

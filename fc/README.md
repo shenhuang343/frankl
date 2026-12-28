@@ -4,6 +4,8 @@
 
 [A flow criterion and finite witnesses for Frankl-completeness](../docs/frankl-flow-v1.pdf) · [Source](../docs/frankl-flow-v1.tex) · [Rebuild and check the tables](verification.md#flow-preprint)
 
+**[The second correction](second.md)** retains the integer information in the edge sums. Its sufficient average is within $O(k^2/32^k)$ of the true threshold. [中文证明](second-zh.md) · [Lean upper bound](../formal/Frankl/SecondBound.lean) · [Exact energy](../formal/Frankl/BalancedEnergy.lean) · [Checks](verification.md#second-correction)
+
 **[The integer correction](integer.md).** A second rounding step determines the leading error in the first average degree bound. The corrected bound is within $O(1/(k8^k))$ of the supremum for non-FC linear systems. [中文证明](integer-zh.md) · [Lean upper bound](../formal/Frankl/OptimalPlan.lean) · [Five finite examples](integer_lifts.txt) · [Checks](verification.md#integer-correction)
 
 **[Average degree in linear systems](threshold.md).** At every uniformity $k\ge4$ the sufficient average improves on $(2^{k-1}-1)/(k-1)$. The gap to the construction is $O(k^2 4^{-k})$. [中文证明](threshold-zh.md) · [Quadratic criterion](../formal/Frankl/RayleighPrice.lean) · [Checks](verification.md#average-degree)

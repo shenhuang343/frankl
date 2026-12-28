@@ -12,6 +12,8 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 
 **[A network criterion for Frankl-completeness](fc/README.md)** reduces arbitrary prescribed sets on $n$ marks to a linear program with $O(n^2 2^n)$ variables and constraints. The fixed-weight version preserves each feasible vector. [Lean equivalences](formal/Frankl/FaceNetwork.lean) · [中文证明](fc/proof-zh.md) · [Exact solver and certificates](fc/algorithm.md) · [Checks](fc/verification.md)
 
+**[A second correction for linear systems](fc/second.md)** gives a sufficient average within $O(k^2/32^k)$ of the threshold. At every $k\ge5$ the sufficient average strictly improves on the first integer correction. [Lean proof of sufficiency](formal/Frankl/SecondBound.lean) · [Conditional lower bound](formal/Frankl/BalancedEnergy.lean) · [中文](fc/second-zh.md) · [Checks](fc/verification.md#second-correction)
+
 **[The average degree threshold for linear systems](fc/integer.md)** is determined to within $O(1/(k8^k))$. The leading correction to the previous bound has an explicit variance formula. At $k=8$ the certified interval has width below $10^{-8}$. [Lean upper bound](formal/Frankl/OptimalPlan.lean) · [Finite examples](fc/integer_lifts.txt) · [中文](fc/integer-zh.md) · [Checks](fc/verification.md#integer-correction)
 
 **[Average degree in linear systems](fc/threshold.md)** suffices at $34/15$ for quadruples and at an improved threshold for every $k\ge5$. The gap to the construction is $O(k^2 4^{-k})$. [Lean criterion](formal/Frankl/RayleighPrice.lean) · [Upper bound](formal/Frankl/OptimalShift.lean) · [中文](fc/threshold-zh.md) · [Checks](fc/verification.md#average-degree)
@@ -70,7 +72,7 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 
 ## Lean 4 and Mathlib
 
-The [audit](formal/Audit.lean) lists 3006 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
+The [audit](formal/Audit.lean) lists 3081 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
 
 | Lean declaration | Scope |
 | --- | --- |
