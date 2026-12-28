@@ -153,8 +153,7 @@ def caps_and_chains(n, d, add, take):
     return loss
 
 
-def outgoing(n, d, num, den):
-    table = payments(n, "balance-out")
+def outgoing_ranks(n, d, num, den, table):
     order = 0
 
     def next_weight():
@@ -203,6 +202,12 @@ def outgoing(n, d, num, den):
                     w = next_weight()
                     cost[z+1, h, i, s] += w/C(h, i)
                     cost[z+1, h, h, s] -= w
+    return cost, sizes, next_weight
+
+
+def outgoing(n, d, num, den):
+    table = payments(n, "balance-out")
+    cost, _, _ = outgoing_ranks(n, d, num, den, table)
     assert not table
     return cost.pop((0, n, n))+sum(min(w, 0)*C(k[1], k[2]) for k, w in cost.items())
 

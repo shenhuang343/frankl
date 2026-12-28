@@ -2039,3 +2039,66 @@ import Frankl
 #check Frankl.TracePolynomial.Degree.required
 #check Frankl.TracePolynomial.polynomial_degree
 #check Frankl.TracePolynomial.parity_trace
+
+#print axioms Frankl.ExternalPairs.fibre_size
+#print axioms Frankl.ExternalPairs.small_fibre
+#print axioms Frankl.ExternalPairs.below
+#print axioms Frankl.ExternalPairs.sup_mem
+#print axioms Frankl.ExternalPairs.full
+#print axioms Frankl.ExternalPairs.retained
+#print axioms Frankl.ExternalPairs.shrink
+#print axioms Frankl.ExternalPairs.survives
+#print axioms Frankl.ExternalPairs.full_step
+#print axioms Frankl.ExternalPairs.combine
+#print axioms Frankl.ExternalPairs.hit_bound
+#print axioms Frankl.ExternalPairs.worth
+#print axioms Frankl.ExternalPairs.rank_mass
+#print axioms Frankl.ExternalPairs.count
+#print axioms Frankl.ExternalPairs.extension_bounds
+#print axioms Frankl.ExternalPairs.from_singles
+#print axioms Frankl.ExternalPairs.external_singles
+#print axioms Frankl.ExternalPairs.uniform_singletons
+#print axioms Frankl.ExternalPairs.within
+#print axioms Frankl.ExternalPairs.deletion_sum
+#print axioms Frankl.ExternalPairs.deletion_split
+#print axioms Frankl.ExternalPairs.singleton_cap
+#print axioms Frankl.ExternalPairs.total_score
+#print axioms Frankl.ExternalPairs.bottom
+#print axioms Frankl.ExternalPairs.exterior
+#print axioms Frankl.ExternalPairs.with_empty
+#print axioms Frankl.ExternalPairs.contradiction
+#print axioms Frankl.ExternalPairs.twelve_gap
+#print axioms Frankl.ExternalPairs.thirteen_gap
+#print axioms Frankl.ExternalPairs.fourteen_gap
+#print axioms Frankl.ExternalPairs.sixteen_gap
+#check Frankl.ExternalPairs.fibre_size
+#check Frankl.ExternalPairs.small_fibre
+#check Frankl.ExternalPairs.below
+#check Frankl.ExternalPairs.sup_mem
+#check Frankl.ExternalPairs.full
+#check Frankl.ExternalPairs.retained
+#check Frankl.ExternalPairs.shrink
+#check Frankl.ExternalPairs.survives
+#check Frankl.ExternalPairs.full_step
+#check Frankl.ExternalPairs.combine
+#check Frankl.ExternalPairs.hit_bound
+#check Frankl.ExternalPairs.worth
+#check Frankl.ExternalPairs.rank_mass
+#check Frankl.ExternalPairs.count
+#check Frankl.ExternalPairs.extension_bounds
+#check Frankl.ExternalPairs.from_singles
+#check Frankl.ExternalPairs.external_singles
+#check Frankl.ExternalPairs.uniform_singletons
+#check Frankl.ExternalPairs.within
+#check Frankl.ExternalPairs.deletion_sum
+#check Frankl.ExternalPairs.deletion_split
+#check Frankl.ExternalPairs.singleton_cap
+#check Frankl.ExternalPairs.total_score
+#check Frankl.ExternalPairs.bottom
+#check Frankl.ExternalPairs.exterior
+#check Frankl.ExternalPairs.with_empty
+#check Frankl.ExternalPairs.contradiction
+#check Frankl.ExternalPairs.twelve_gap
+#check Frankl.ExternalPairs.thirteen_gap
+#check Frankl.ExternalPairs.fourteen_gap
+#check Frankl.ExternalPairs.sixteen_gap

@@ -98,3 +98,30 @@ The [C++ program](polynomial.cpp) visits labelled families on up to five points.
 [residues.py](residues.py) uses the same index and multiplier format as the balance check. Files named `n-mod6.json` and `n-mod7.json` correspond to transversal lower bounds six and seven. The shared rank caps use only minimum support sizes for deletion targets below the initial one. The script checks those sizes against the list obtained without a size-dependent free set assumption. The calculation also removes the extra inequalities from the three strengthened certificates to check that the remaining multipliers alone fall short. [recount_mod.py](recount_mod.py) reconstructs the counts in rationals. In a path on $s$ columns with a base row of size $a$, a nested count of ranks $a,a+i$ divided by $\binom sa$ counts extensions per choice of base, including zero contributions from absent bases. The residue comparisons use masks of forbidden nonzero residues. The [four scaled results](residues.txt) agree before rounding.
 
 The Lean files prove the general algebraic statements. The finite enumeration and the specific linear combinations for the internal counts run separately.
+
+## Nested pairs in exterior fibres
+
+Read the [proof](pairs.md) and run the preceding local, balance and polynomial checks first. The additional commands use only the Python standard library.
+
+```sh
+set -eo pipefail
+(
+    python3 -IBS free/pairs.py
+    python3 -IBS free/recount_pairs.py
+    python3 -IBS free/pair_tests.py
+) | diff -u free/pairs.txt -
+```
+
+The first program prints the number of constraints, number of positive multipliers and scaled lower bound for each certificate. The second rebuilds the same bounds in expected counts with rational arithmetic. Compare the last number on each certificate line in the two parts of [the log](pairs.txt). The 14 results must agree before rounding. For a machine comparison after reproducing the log, use
+
+```sh
+awk '$2 ~ /^(pair-|balance-out)/ { key=$1 FS $2
+  if (NF==5) { first[key]=$5; next }
+  if (NF!=3 || !(key in first) || ("x" first[key])!=("x" $3)) exit 1
+  delete first[key]; n++
+} END { if (n!=14 || length(first)) exit 1 }' free/pairs.txt
+```
+
+[Pair certificates](weights/) ending in `-pair-in.json` cover the four internal systems. For the twelve-column exterior calculation, `-pair-empty` means that the empty trace occurs, while a numerical suffix gives the lower endpoint of the singleton count interval with the empty trace absent. Thirteen and fourteen columns use `-pair-out`. Sixteen columns reuse `16-balance-out.json`.
+
+[Direct tests](pair_tests.py) construct 70 stable fibres on 8 to 12 columns, 65 of which omit at least one internal row. They evaluate the exterior inequalities at the true rational probabilities. All seven twelve-column branches occur. The test examples have smaller transversal numbers than the certificates. The program also tests duplicate, negative, out-of-range and nonintegral entries and verifies that empty payments are insufficient. These tests supplement the written counting proof.

@@ -17,6 +17,7 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 | [How small could a counterexample be?](https://shenhuang343.github.io/frankl/counterexample.html) | **At least 653 sets** without invoking the 15-point exclusion. The **conditional 701-set bound** needs that exclusion and further local inputs. | [12-page preprint](https://shenhuang343.github.io/frankl/frankl-653-v1.pdf) · [653 proof](rows/fifteen.md) · [701 proof](rows/lift.md) · [Assumptions](rows/upstream.md) |
 | [Which columns can be kept free?](free/seven.md) | In any counterexample, **every seven columns contain a free five and every eleven contain a free six**, with no bound on the family size. A free set contains no nonempty member. | [Integer certificates](free/verification.md#seven-and-eleven-points) · [Proof from seven to eleven](formal/Frankl/Eleven.lean) |
 | [How many columns can be kept free at once?](free/balance.md) | Through **2,084 sets**, every selection has a free subset containing at least half its columns. For selections of at least 21 columns the bound extends to 2,814 sets. | [Two calculations](free/verification.md#free-sets-through-2084-rows) · [Large selections in Lean](formal/Frankl/Transversal.lean) |
+| [When can we keep more than half?](free/pairs.md) | Every twelve columns contain a free seven through **750** sets. The corresponding ranges for seven of thirteen, eight of fourteen and nine of sixteen extend to **2,478**, **800** and **1,168** sets. | [Pair certificates](free/verification.md#nested-pairs-in-exterior-fibres) · [Deletion and scoring in Lean](formal/Frankl/ExternalPairs.lean) |
 | [What can low-degree polynomials detect?](free/polynomial.md) | On a union-closed family containing the empty set, the nonzero rows of a degree-$d$ polynomial nonzero at the empty set have at least $2^{t-d}$ distinct traces on any transversal of a family with transversal number $t$. | [Lean proof](formal/Frankl/TracePolynomial.lean) · [Row counts](free/residues.md) · [Two calculations](free/verification.md#trace-polynomials-and-residues) |
 | [How much slack is there in the Chase–Lovett binary entropy inequality?](https://shenhuang343.github.io/frankl/entropy.html) | The optimal coefficient for a specified remainder lies in an interval of width **10⁻¹⁸**. The inequality and the enclosure have Lean proofs. | [Derivation](rows/golden.md) · [Lean 4](formal/Frankl/GoldenPair.lean) · [Rational checker](rows/check_golden.py) |
 
@@ -32,7 +33,7 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 
 ## Lean 4 and Mathlib
 
-The [audit](formal/Audit.lean) lists 1024 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
+The [audit](formal/Audit.lean) lists 1055 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
 
 | Lean declaration | Scope |
 | --- | --- |

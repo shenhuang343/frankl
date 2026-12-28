@@ -4203,6 +4203,143 @@ Frankl.TracePolynomial.polynomial_degree.{u_1, u_2} {α : Type u_1} {R : Type u_
 Frankl.TracePolynomial.parity_trace.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {V T Y : Finset α}
   (hp : Frankl.LocalWeights.Joined P) (zero : ∅ ∈ P) (s : P ⊆ V.powerset) (h : Frankl.Transversal.Least P T)
   (sy : Y ⊆ T) : ∃ X ∈ P, X ∩ T = Y ∧ ↑X.card = ∑ i ∈ Y, ↑(Frankl.TracePolynomial.exchanges P V T i).card
+'Frankl.ExternalPairs.fibre_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.small_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.sup_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.full_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.hit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.worth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.rank_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.extension_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.from_singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.external_singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.uniform_singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.deletion_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.deletion_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.singleton_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.total_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.with_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.twelve_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.thirteen_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.fourteen_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ExternalPairs.sixteen_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.ExternalPairs.fibre_size.{u_1} {α : Type u_1} [DecidableEq α] {Z : Finset α} {i : α} (h : i ∈ Z)
+  (F : Finset (Finset α)) (V : Finset α) : (Frankl.LocalWeights.fibre F V Z).card ≤ {X ∈ F | i ∈ X}.card
+Frankl.ExternalPairs.small_fibre.{u_1} {α : Type u_1} [DecidableEq α] {Z : Finset α} {F : Finset (Finset α)}
+  (nz : Z.Nonempty) (rare : ∀ i ∈ Z, 2 * {X ∈ F | i ∈ X}.card < F.card) (size : F.card ≤ 750) (V : Finset α) :
+  (Frankl.LocalWeights.fibre F V Z).card ≤ 374
+Frankl.ExternalPairs.below.{u_1} {α : Type u_1} [DecidableEq α] {A : Finset α} {H : Finset (Finset α)} (h : A ∈ H) :
+  A ⊆ Frankl.ExternalPairs.supp H
+Frankl.ExternalPairs.sup_mem.{u_1} {α : Type u_1} [DecidableEq α] {P H : Finset (Finset α)}
+  (h : Frankl.LocalWeights.Joined H) (sub : P ⊆ H) (ne : P.Nonempty) : Frankl.ExternalPairs.supp P ∈ H
+Frankl.ExternalPairs.full.{u_1} {α : Type u_1} [DecidableEq α] {H : Finset (Finset α)}
+  (h : Frankl.LocalWeights.Joined H) (ne : H.Nonempty) : Frankl.ExternalPairs.supp H ∈ H
+Frankl.ExternalPairs.retained.{u_1} {α : Type u_1} [DecidableEq α] {P H : Finset (Finset α)}
+  (h : Frankl.LocalWeights.Stable P H) (i : α) :
+  Frankl.LocalWeights.Stable (Frankl.ExternalPairs.kept P i) (Frankl.ExternalPairs.kept H i)
+Frankl.ExternalPairs.shrink.{u_1} {α : Type u_1} [DecidableEq α] {P H : Finset (Finset α)} {i : α}
+  (h : Frankl.LocalWeights.Stable P H) (ne : (Frankl.ExternalPairs.kept H i).Nonempty) :
+  Frankl.ExternalPairs.kept P i ⊆ (Frankl.ExternalPairs.supp (Frankl.ExternalPairs.kept H i)).powerset
+Frankl.ExternalPairs.survives.{u_1} {α : Type u_1} [DecidableEq α] {B : Finset α} {P H : Finset (Finset α)} {i : α}
+  (h : Frankl.LocalWeights.Stable P H) (ne : (Frankl.ExternalPairs.kept H i).Nonempty) {d : ℕ}
+  (atLeast : ∀ (Z : Finset α), Frankl.Transversal.Cover P Z → d ≤ Z.card)
+  (cover :
+    Frankl.Transversal.Cover
+      (Frankl.Transversal.internal (Frankl.ExternalPairs.kept P i)
+        (Frankl.ExternalPairs.supp (Frankl.ExternalPairs.kept H i)))
+      B) :
+  d ≤ B.card + 1
+Frankl.ExternalPairs.full_step.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {H : Finset (Finset α)} {i : α}
+  (h : Frankl.LocalWeights.Joined H) (sub : H ⊆ V.powerset) :
+  (Frankl.ExternalPairs.kept H i).Nonempty ∧ Frankl.ExternalPairs.supp (Frankl.ExternalPairs.kept H i) = V.erase i ↔
+    V.erase i ∈ H
+Frankl.ExternalPairs.combine.{u_1} {α : Type u_1} [DecidableEq α] {V A K T B : Finset α} {P H : Finset (Finset α)}
+  (hp : Frankl.LocalWeights.Stable P H) (ha : A ∈ H) (sub : P ⊆ V.powerset)
+  (inside : Frankl.Transversal.Cover (Frankl.Transversal.internal P A) B)
+  (outside : Frankl.Transversal.Cover (Frankl.WitnessChains.Ext H A K) T) :
+  Frankl.Transversal.Cover P (V \ (A ∪ K) ∪ (B ∪ T))
+Frankl.ExternalPairs.hit_bound.{u_1} {α : Type u_1} [DecidableEq α] {V A K T B : Finset α} {P H : Finset (Finset α)}
+  (hp : Frankl.LocalWeights.Stable P H) (ha : A ∈ H) (sub : P ⊆ V.powerset)
+  (inside : Frankl.Transversal.Cover (Frankl.Transversal.internal P A) B)
+  (outside : Frankl.Transversal.Cover (Frankl.WitnessChains.Ext H A K) T) {d : ℕ}
+  (atLeast : ∀ (Z : Finset α), Frankl.Transversal.Cover P Z → d ≤ Z.card) : d ≤ (V \ (A ∪ K)).card + B.card + T.card
+Frankl.ExternalPairs.worth.{u_1} {α : Type u_1} [DecidableEq α] {T : Finset α} {P : Finset (Finset α)}
+  (hp : Frankl.LocalWeights.Joined P) (h : Frankl.Transversal.Least P T) {i : α} (hi : i ∈ T) :
+  2 ^ (T.card - 1) ≤ {X ∈ P | i ∈ X}.card
+Frankl.ExternalPairs.rank_mass.{u_1} {α : Type u_1} [DecidableEq α] {T : Finset α} {P : Finset (Finset α)}
+  (hp : Frankl.LocalWeights.Joined P) (h : Frankl.Transversal.Least P T) : T.card * 2 ^ (T.card - 1) ≤ ∑ X ∈ P, X.card
+Frankl.ExternalPairs.count.{u_1} {α : Type u_1} [DecidableEq α] {T : Finset α} {P : Finset (Finset α)}
+  (hp : Frankl.LocalWeights.Joined P) (h : Frankl.Transversal.Least P T) (em : ∅ ∈ P) : 2 ^ T.card ≤ P.card
+Frankl.ExternalPairs.extension_bounds.{u_1} {α : Type u_1} [DecidableEq α] {V A K B : Finset α}
+  {P H : Finset (Finset α)} (hp : Frankl.LocalWeights.Stable P H) (ha : A ∈ H) (sub : P ⊆ V.powerset)
+  (inside : Frankl.Transversal.Cover (Frankl.Transversal.internal P A) B) {d j : ℕ}
+  (atLeast : ∀ (Z : Finset α), Frankl.Transversal.Cover P Z → d ≤ Z.card) (cost : (V \ (A ∪ K)).card + B.card + j ≤ d) :
+  2 ^ j ≤ (Frankl.WitnessChains.Ext H A K).card ∧ j * 2 ^ (j - 1) ≤ ∑ X ∈ Frankl.WitnessChains.Ext H A K, X.card
+Frankl.ExternalPairs.from_singles.{u_1} {α : Type u_1} [DecidableEq α] {A : Finset α} {H : Finset (Finset α)}
+  (hp : Frankl.LocalWeights.Joined H) (ha : A ∈ H) (K : Finset α) (b : ℕ) :
+  (Frankl.WitnessChains.singles H A K).card.choose b ≤ {X ∈ Frankl.WitnessChains.Ext H A K | X.card = b}.card
+Frankl.ExternalPairs.external_singles.{u_1} {α : Type u_1} [DecidableEq α] {H : Finset (Finset α)}
+  (hp : Frankl.LocalWeights.Joined H) (L : Finset α) (one : ∀ i ∈ L, {i} ∈ H) {b : ℕ} (pos : 0 < b) :
+  L.card.choose b ≤ {X ∈ H | X.card = b}.card
+Frankl.ExternalPairs.uniform_singletons.{u_1} {α : Type u_1} [DecidableEq α] {V A K B : Finset α}
+  {P H : Finset (Finset α)} (hp : Frankl.LocalWeights.Stable P H) (ha : A ∈ H) (sub : P ⊆ V.powerset)
+  (inside : Frankl.Transversal.Cover (Frankl.Transversal.internal P A) B) {d : ℕ}
+  (atLeast : ∀ (Z : Finset α), Frankl.Transversal.Cover P Z → d ≤ Z.card) (cost : (V \ (A ∪ K)).card + B.card < d)
+  (large : 2 ≤ K.card) (same : K ⊆ Frankl.WitnessChains.singles H A K ∨ Frankl.WitnessChains.singles H A K = ∅) :
+  ∃ X ∈ Frankl.WitnessChains.Ext H A K, 2 ≤ X.card
+Frankl.ExternalPairs.within.{u_1} {α : Type u_1} [DecidableEq α] (H : Finset (Finset α)) (a b : ℕ) (i : α) :
+  Frankl.ExternalPairs.pairs (Frankl.ExternalPairs.kept H i) a b = {p ∈ Frankl.ExternalPairs.pairs H a b | i ∉ p.2}
+Frankl.ExternalPairs.deletion_sum.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {H : Finset (Finset α)}
+  (sub : H ⊆ V.powerset) (a b : ℕ) :
+  ∑ i ∈ V, (Frankl.ExternalPairs.pairs (Frankl.ExternalPairs.kept H i) a b).card =
+    (Frankl.ExternalPairs.pairs H a b).card * (V.card - b)
+Frankl.ExternalPairs.deletion_split.{u_1} {α : Type u_1} [DecidableEq α] (H : Finset (Finset α)) (V : Finset α)
+  (a b : ℕ) :
+  ∑ i ∈ V, (Frankl.ExternalPairs.pairs (Frankl.ExternalPairs.kept H i) a b).card =
+    ∑ i ∈ V,
+      if (Frankl.ExternalPairs.kept H i).Nonempty then
+        (Frankl.ExternalPairs.pairs (Frankl.ExternalPairs.kept H i) a b).card
+      else 0
+Frankl.ExternalPairs.singleton_cap.{u_1} {α : Type u_1} [DecidableEq α] (H : Finset (Finset α)) (b : ℕ) :
+  (Frankl.ExternalPairs.pairs H 1 b).card ≤ {X ∈ H | X.card = 1}.card * {X ∈ H | X.card = b}.card
+Frankl.ExternalPairs.total_score.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (F : Finset (Finset α)) (q p : ℤ) :
+  ∑ X ∈ F, Frankl.ExternalPairs.score q p (X ∩ V) = ∑ i ∈ V, q * ↑{X ∈ F | i ∈ X}.card - ↑F.card * p
+Frankl.ExternalPairs.bottom.{u_1} {α : Type u_1} [DecidableEq α] (F : Finset (Finset α)) (V : Finset α) :
+  Frankl.LocalWeights.fibre F V ∅ = Frankl.Transversal.internal F V
+Frankl.ExternalPairs.exterior.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (F : Finset (Finset α)) (q p : ℤ)
+  (pos :
+    ∀ Z ∈ Finset.image (fun X => X \ V) F,
+      Z ≠ ∅ → 0 ≤ ∑ X ∈ Frankl.LocalWeights.fibre F V Z, Frankl.ExternalPairs.score q p X) :
+  ∑ X ∈ Frankl.Transversal.internal F V, Frankl.ExternalPairs.score q p X ≤
+    ∑ X ∈ F, Frankl.ExternalPairs.score q p (X ∩ V)
+Frankl.ExternalPairs.with_empty.{u_1} {α : Type u_1} [DecidableEq α] (q p : ℤ) (nonneg : 0 ≤ p)
+  (H : Finset (Finset α)) :
+  ∑ X ∈ H.erase ∅, Frankl.ExternalPairs.score q p X - p ≤ ∑ X ∈ H, Frankl.ExternalPairs.score q p X
+Frankl.ExternalPairs.contradiction.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {F : Finset (Finset α)}
+  {q p B : ℤ} {D : ℕ} (qpos : 0 ≤ q) (ppos : 0 ≤ p)
+  (low : B ≤ ∑ X ∈ (Frankl.Transversal.internal F V).erase ∅, Frankl.ExternalPairs.score q p X)
+  (pos :
+    ∀ Z ∈ Finset.image (fun X => X \ V) F,
+      Z ≠ ∅ → 0 ≤ ∑ X ∈ Frankl.LocalWeights.fibre F V Z, Frankl.ExternalPairs.score q p X)
+  (rare : ∀ i ∈ V, {X ∈ F | i ∈ X}.card ≤ D) (gap : ↑V.card * (q * ↑D) < B - p + ↑F.card * p) : False
+Frankl.ExternalPairs.twelve_gap (m D : ℕ) (small : m ≤ 750) (half : 2 * D < m) :
+  12 * (200 * ↑D) < 90850 - 1079 + ↑m * 1079
+Frankl.ExternalPairs.thirteen_gap (m D : ℕ) (small : m ≤ 2478) (half : 2 * D < m) :
+  13 * (100 * ↑D) < 126330 - 599 + ↑m * 599
+Frankl.ExternalPairs.fourteen_gap (m D : ℕ) (small : m ≤ 800) (half : 2 * D < m) :
+  14 * (50 * ↑D) < 48768 - 289 + ↑m * 289
+Frankl.ExternalPairs.sixteen_gap (m D : ℕ) (small : m ≤ 1168) (half : 2 * D < m) : 16 * (10 * ↑D) < 26826 - 57 + ↑m * 57
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
@@ -4246,6 +4383,7 @@ replaying Frankl.Clipped
 replaying Frankl.SignalChain
 replaying Frankl.TriangleSupport
 replaying Frankl.Transversal
+replaying Frankl.ExternalPairs
 replaying Frankl.SignalFamily
 replaying Frankl.Cut
 replaying Frankl.Facets

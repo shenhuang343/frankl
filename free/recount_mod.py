@@ -23,7 +23,10 @@ def free(s):
 
 def supplement(n, d, add, take):
     caps_only(n, d, add, take)
+    return residue_part(n, d, add, take, free)
 
+
+def residue_part(n, d, add, take, free):
     def walk(path, t):
         s = path[-1]
         for a in range(s):

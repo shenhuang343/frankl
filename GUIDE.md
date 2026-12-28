@@ -4,7 +4,7 @@
 
 ## Scope and dependencies
 
-These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [1024 separately checked statements](formal/README.md) cover the quantitative binary entropy bound, the two reductions from pointwise tests to bounds for column distances, selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
+These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [1055 separately checked statements](formal/README.md) cover the quantitative binary entropy bound, the two reductions from pointwise tests to bounds for column distances, selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
 
 ## Counterexample size and ground sets
 
@@ -17,6 +17,8 @@ These research drafts give partial results on Frankl’s union-closed sets conje
 - The [conditional 641-member lower bound](rows/range.md) now starts with the fourteen-point theorem. It proves the 601-member bound before using the conditional fifteen-point exclusion. See the [checker](rows/range.cjs) and [upstream audit](rows/upstream.md).
 
 ## Entropy and local restrictions
+
+- The [nested pair calculation](free/pairs.md) gives a free seven among twelve through 750 rows, a free seven among thirteen through 2,478, a free eight among fourteen through 800 and a free nine among sixteen through 1,168. [Two exact calculations](free/verification.md#nested-pairs-in-exterior-fibres) use probabilities and expected pair counts. [Lean](formal/Frankl/ExternalPairs.lean) covers the underlying deletion counts, extensions and scoring.
 
 - The [polynomial projection theorem](free/polynomial.md) bounds the number of distinct traces of nonzero rows on each transversal. Its [parity and residue consequences](formal/Frankl/RankPolynomial.lean) give [internal row counts](free/residues.md) on 12, 13 and 14 columns, with no cap on family size.
 - The [seven- and eleven-column theorem](free/seven.md) gives a free five in every seven columns and a free six in every eleven, without a size restriction. Two programs check the seven-point covering and charge data. The implication from seven to eleven is proved in [Lean](formal/Frankl/Eleven.lean).

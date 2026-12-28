@@ -18,7 +18,7 @@ def available(s):
     return balance.free(13, min(13, s))
 
 
-def cuts(n, d):
+def cuts(n, d, available=available, limits=LIMIT):
     def visit(path, t):
         s = path[-1]
         for a in [0, *range(3, s)]:
@@ -41,7 +41,7 @@ def cuts(n, d):
                     yield line(count(0, need*comb(r, k)),
                                *[count(i, -comb(r-i, k-i)) for i in keep])
         if t >= 2:
-            for h in range(LIMIT[t-1], s):
+            for h in range(limits[t-1], s):
                 yield from visit(path+(h,), t-1)
 
     yield from visit((n,), d)

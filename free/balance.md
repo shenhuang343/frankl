@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](balance-zh.md) · [Integer log](balance.txt) · [Reproduction](verification.md#free-sets-through-2084-rows) · [Formal scope](../formal/README.md)
 
+The [nested pair calculation](pairs.md) gives a free seven among twelve through 750 rows, a free seven among thirteen through 2,478, a free eight among fourteen through 800 and a free nine among sixteen through 1,168.
+
 Let $\mathcal F$ be a union-closed family of $m$ distinct finite sets with nonempty union. Assume each element occurs in strictly fewer than half the members. Call members rows and elements columns. A set of columns is **free** if it contains no complete nonempty row.
 
 **Theorem.** For $m\le2084$, every finite choice $V$ of columns contains a free set of size at least $\lceil|V|/2\rceil$. In addition,
