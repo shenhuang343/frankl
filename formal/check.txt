@@ -8154,6 +8154,238 @@ Frankl.SplitLimit.unrounded {a b : ℕ} (p : 0 < a) (g : 0 < b) :
   ∃ r, Frankl.SplitLimit.envelope (a + b) ≤ Frankl.SplitLimit.envelope a + Frankl.SplitLimit.cost a b r
 Frankl.SplitLimit.lifted : Frankl.SplitLimit.Test Frankl.SplitLimit.envelope
 Frankl.SplitLimit.optimal : IsGreatest Frankl.SplitLimit.possible (53 / 48)
+'Frankl.ClassAverage.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.upper_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.small_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.individual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.by_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.dual_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.one_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.low_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.top_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.binary_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.omitted_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.total_omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.integer_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.split_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.face_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.tiny_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.price_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.paid_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.no_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.strict_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.integer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.strict_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.abundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.abundant_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.abundant_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.enlarged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.High.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.High.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.all_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.empty_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.High.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.mass_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.Model.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.strict_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.Model.approach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ClassAverage.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.ClassAverage.volume.{u_1} {α : Type u_1} [DecidableEq α] (A : Frankl.CubeFamily α) :
+  ∑ X ∈ A, (Frankl.gens A X).card = (Frankl.ClassAverage.domain A).card
+Frankl.ClassAverage.inside.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) : Frankl.ClassAverage.domain A ⊆ V.powerset
+Frankl.ClassAverage.opposite.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (cl : Frankl.LocalWeights.Joined P) :
+  (Frankl.ClassAverage.domain (Frankl.StopEvents.dual V P)).card = (Frankl.UnionImage.cone V P).card
+Frankl.ClassAverage.decreasing.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X Y : Finset α}
+  (c : Frankl.Closed A) (s : X ⊆ Y) : Frankl.Classes.w A Y ≤ Frankl.Classes.w A X
+Frankl.ClassAverage.bounded.{u_1} {α : Type u_1} [DecidableEq α] (A : Frankl.CubeFamily α) (X : Finset α) :
+  Frankl.Classes.w A X ≤ 1
+Frankl.ClassAverage.upper_level.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  (c : Frankl.Closed A) {t : ℝ} (s : 0 < t) :
+  Frankl.IsIdeal V ({X ∈ V.powerset | t ≤ Frankl.Classes.w A X}) ∧
+    {X ∈ V.powerset | t ≤ Frankl.Classes.w A X} ⊆ Frankl.ClassAverage.domain A
+Frankl.ClassAverage.levels.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {k : ℕ}
+  (c : Frankl.Closed A) (p : Frankl.ClassAverage.Expansion V.card (Frankl.ClassAverage.domain A).card k) :
+  ∑ Y ∈ V.powerset, Frankl.Classes.w A Y * (↑k + 2 * ↑Y.card - ↑V.card) ≤ 0
+Frankl.ClassAverage.small_levels {n h : ℕ} (s : 3 * h ≤ 2 ^ n) : Frankl.ClassAverage.Expansion n h 2
+Frankl.ClassAverage.holes.{u_1} {α : Type u_1} [DecidableEq α] (A : Frankl.CubeFamily α) (X : Finset α) :
+  ∑ y ∈ Frankl.gens A X, (X \ y).card ≤ Frankl.F (Frankl.gens A X).card
+Frankl.ClassAverage.individual.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X : Finset α} (x : X ∈ A)
+  (k n : ℕ) :
+  ↑k + 2 * ↑X.card - ↑n - Frankl.ClassAverage.omissions (Frankl.gens A X).card ≤
+    ∑ y ∈ Frankl.gens A X, Frankl.Classes.w A y * (↑k + 2 * ↑y.card - ↑n)
+Frankl.ClassAverage.by_classes.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {k : ℕ}
+  (a : A ⊆ V.powerset) (c : Frankl.Closed A)
+  (p : Frankl.ClassAverage.Expansion V.card (Frankl.ClassAverage.domain A).card k) :
+  ∑ X ∈ A, (↑k + 2 * ↑X.card - ↑V.card - Frankl.ClassAverage.omissions (Frankl.gens A X).card) ≤ 0
+Frankl.ClassAverage.dual_size.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) : (Frankl.StopEvents.dual V P).card = Finset.card P
+Frankl.ClassAverage.aggregate.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {k : ℕ}
+  (p : P ⊆ V.powerset) (c : Frankl.LocalWeights.Joined P)
+  (s : Frankl.ClassAverage.Expansion V.card (Frankl.UnionImage.cone V P).card k) :
+  ↑(Finset.card P) * (↑V.card + ↑k) ≤
+    2 * Frankl.AverageGap.mass P +
+      ∑ X ∈ Frankl.StopEvents.dual V P, Frankl.ClassAverage.omissions (Frankl.gens (Frankl.StopEvents.dual V P) X).card
+Frankl.ClassAverage.tangent (j n q : ℕ) (h : 0 < j) (p : 0 < q) :
+  Frankl.ClassAverage.omissions j * Real.log 2 + Real.log ↑q ≤ ↑n * Real.log 2 + ↑q * ↑j / 2 ^ n - 1
+Frankl.ClassAverage.estimate.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {k q : ℕ}
+  (p : P ⊆ V.powerset) (c : Frankl.LocalWeights.Joined P)
+  (s : Frankl.ClassAverage.Expansion V.card (Frankl.UnionImage.cone V P).card k) (qp : 0 < q)
+  (limit : q * (Frankl.UnionImage.cone V P).card ≤ Finset.card P * 2 ^ V.card) :
+  ↑(Finset.card P) * (Frankl.AverageGap.lg ↑q + ↑k) ≤ 2 * Frankl.AverageGap.mass P
+Frankl.ClassAverage.one_third.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {q : ℕ}
+  (p : P ⊆ V.powerset) (c : Frankl.LocalWeights.Joined P) (s : 3 * (Frankl.UnionImage.cone V P).card ≤ 2 ^ V.card)
+  (qp : 0 < q) (limit : q * (Frankl.UnionImage.cone V P).card ≤ Finset.card P * 2 ^ V.card) :
+  ↑(Finset.card P) * (Frankl.AverageGap.lg ↑q + 2) ≤ 2 * Frankl.AverageGap.mass P
+Frankl.ClassAverage.direct.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (c : Frankl.LocalWeights.Joined P) (s : 3 * (Frankl.UnionImage.cone V P).card ≤ 2 ^ V.card)
+  (pos : 0 < Finset.card P) :
+  ↑(Finset.card P) * (Frankl.AverageGap.lg ↑(Finset.card P) / 2 + 1 + Frankl.AverageGap.lg 3 / 2) ≤
+    Frankl.AverageGap.mass P
+Frankl.ClassAverage.low_half {j n : ℕ} (s : j ≤ 2 ^ n)
+  (ih : (2 * Frankl.F j + 2 * j) * 2 ^ n ≤ n * j * 2 ^ n + 2 * j * j) :
+  (2 * Frankl.F j + 2 * j) * 2 ^ (n + 1) ≤ (n + 1) * j * 2 ^ (n + 1) + 2 * j * j
+Frankl.ClassAverage.variance (n j : ℕ) (s : j ≤ 2 ^ n) : (2 * Frankl.F j + 2 * j) * 2 ^ n ≤ n * j * 2 ^ n + 2 * j * j
+Frankl.ClassAverage.top_rank (n j : ℕ) (s : j ≤ 2 ^ n) : (2 * Frankl.F j + j) * 2 ^ n ≤ n * j * 2 ^ n + j * j
+Frankl.ClassAverage.binary_line (n j r : ℕ) (s : j ≤ 2 ^ n) (p : 0 < j) :
+  (2 * Frankl.F j + (r + 1) * j) * 2 ^ n ≤ n * j * 2 ^ n + j * j * 2 ^ r
+Frankl.ClassAverage.omitted_line (n j r : ℕ) (s : j ≤ 2 ^ n) (p : 0 < j) :
+  Frankl.ClassAverage.omissions j + ↑r + 1 ≤ ↑n + ↑j * 2 ^ r / 2 ^ n
+Frankl.ClassAverage.total_omitted.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) (r : ℕ) :
+  ∑ X ∈ A, Frankl.ClassAverage.omissions (Frankl.gens A X).card + ↑(Finset.card A) * ↑r + ↑(Finset.card A) ≤
+    ↑(Finset.card A) * ↑V.card + ↑(Frankl.ClassAverage.domain A).card * 2 ^ r / 2 ^ V.card
+Frankl.ClassAverage.linear.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {k : ℕ}
+  (p : P ⊆ V.powerset) (c : Frankl.LocalWeights.Joined P)
+  (s : Frankl.ClassAverage.Expansion V.card (Frankl.UnionImage.cone V P).card k) (r : ℕ) :
+  ↑(Finset.card P) * (↑k + ↑r + 1) ≤
+    2 * Frankl.AverageGap.mass P + ↑(Frankl.UnionImage.cone V P).card * 2 ^ r / 2 ^ V.card
+Frankl.ClassAverage.integer_line.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {q : ℕ}
+  (p : P ⊆ V.powerset) (c : Frankl.LocalWeights.Joined P) (s : 3 * (Frankl.UnionImage.cone V P).card ≤ 2 ^ V.card)
+  (limit : q * (Frankl.UnionImage.cone V P).card ≤ Finset.card P * 2 ^ V.card) (r : ℕ) :
+  Finset.card P * (r + 3) * q ≤ (2 * ∑ X ∈ P, X.card) * q + Finset.card P * 2 ^ r
+Frankl.ClassAverage.split_line.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) (p : P ⊆ V.powerset) (h : Frankl.LocalWeights.Stable A P)
+  (small : 3 * (Frankl.UnionImage.cone V P).card ≤ 2 ^ V.card) (r : ℕ) :
+  Finset.card P * (r + 5) * max (Finset.card A) (3 * Finset.card P) ≤
+    2 * (∑ X ∈ P, X.card + Finset.card P) * max (Finset.card A) (3 * Finset.card P) + Finset.card P * 2 ^ r
+Frankl.ClassAverage.ranges :
+  7 / 6 ≤ Frankl.ClassAverage.gain ∧
+    Frankl.ClassAverage.gain ≤ 6 / 5 ∧ 1 ≤ Frankl.ClassAverage.correction ∧ Frankl.ClassAverage.correction ≤ 9 / 8
+Frankl.ClassAverage.face_step.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) (p : P ⊆ V.powerset) (h : Frankl.LocalWeights.Stable A P) (pos : 0 < Finset.card P)
+  (small : 3 * (Frankl.UnionImage.cone V P).card ≤ 2 ^ V.card) :
+  ((↑(Finset.card A) + ↑(Finset.card P)) * Frankl.AverageGap.lg (↑(Finset.card A) + ↑(Finset.card P)) -
+          ↑(Finset.card A) * Frankl.AverageGap.lg ↑(Finset.card A)) /
+        2 +
+      Frankl.ClassAverage.gain * ↑(Finset.card P) ≤
+    Frankl.AverageGap.mass P + ↑(Finset.card P)
+Frankl.ClassAverage.initial.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined A) (r : Frankl.ConeGap.Reduces P) (s : A ⊆ P) (lo : 3 ≤ Finset.card A)
+  (hi : Finset.card A ≤ 4) : Frankl.ClassAverage.target ↑(Finset.card A) ≤ Frankl.AverageGap.mass A
+Frankl.ClassAverage.tiny_step {a b w t : ℝ} (u : a ≤ 2) (v : 5 ≤ a + b)
+  (cost : a * Frankl.AverageGap.lg a / 2 + 2 * (a - 1) ≤ w) (price : b * Frankl.AverageGap.lg b / 2 + 5 * b / 3 ≤ t) :
+  Frankl.ClassAverage.target (a + b) ≤ w + t + b
+Frankl.ClassAverage.combine.{u_1} {α : Type u_1} [DecidableEq α] {A B P : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) (h : Frankl.LocalWeights.Stable A B) (r : Frankl.ConeGap.Reduces P)
+  (s : A ⊆ P) (small : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) (size : 5 ≤ Finset.card A + Finset.card B)
+  (ind : 3 ≤ Finset.card A → Frankl.ClassAverage.target ↑(Finset.card A) ≤ Frankl.AverageGap.mass A) :
+  Frankl.ClassAverage.target (↑(Finset.card A) + ↑(Finset.card B)) ≤
+    Frankl.AverageGap.mass A + Frankl.AverageGap.mass B + ↑(Finset.card B)
+Frankl.ClassAverage.internal.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (V : Finset α) (lo : 3 ≤ (P ∩ V.powerset).card) :
+  Frankl.ClassAverage.target ↑(P ∩ V.powerset).card ≤ Frankl.AverageGap.mass (P ∩ V.powerset)
+Frankl.ClassAverage.total.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (m : 3 ≤ Finset.card P) (r : Frankl.ConeGap.Reduces P) :
+  Frankl.ClassAverage.target ↑(Finset.card P) ≤ Frankl.AverageGap.mass P
+Frankl.ClassAverage.price_log {m : ℕ} (s : 5 ≤ m) :
+  Real.log (2 ^ 26 * ↑m ^ m * 3 ^ (4 * m - 15)) = (2 * Frankl.ClassAverage.target ↑m + 4 * ↑m) * Real.log 2
+Frankl.ClassAverage.paid_log (m w : ℕ) : Real.log (2 ^ (2 * w + 4 * m)) = (2 * ↑w + 4 * ↑m) * Real.log 2
+Frankl.ClassAverage.no_tie {m w : ℕ} (s : 5 ≤ m) (t : Frankl.ClassAverage.target ↑m ≤ ↑w) :
+  2 ^ 26 * m ^ m * 3 ^ (4 * m - 15) < 2 ^ (2 * w + 4 * m)
+Frankl.ClassAverage.strict_price {m w : ℕ} (s : 5 ≤ m) (e : 2 ^ 26 * m ^ m * 3 ^ (4 * m - 15) < 2 ^ (2 * w + 4 * m)) :
+  Frankl.ClassAverage.target ↑m < ↑w
+Frankl.ClassAverage.integer_gap.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty) (r : Frankl.AverageGap.Strict P) :
+  2 ^ 26 * Finset.card P ^ Finset.card P * 3 ^ (4 * Finset.card P - 15) < 2 ^ (2 * ∑ X ∈ P, X.card + 4 * Finset.card P)
+Frankl.ClassAverage.strict_average.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (r : ∀ (i : α), 2 * Frankl.WeakBias.degree P i < Finset.card P) :
+  Real.log ↑(Finset.card P) / (2 * Real.log 2) + Frankl.ClassAverage.gain +
+      Frankl.ClassAverage.correction / ↑(Finset.card P) <
+    (∑ X ∈ P, ↑X.card) / ↑(Finset.card P)
+Frankl.ClassAverage.abundant.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low :
+    (∑ X ∈ P, ↑X.card) / ↑(Finset.card P) ≤
+      Real.log ↑(Finset.card P) / (2 * Real.log 2) + (2 * (Real.log 3 / Real.log 2) - 2) +
+        (13 - 15 * (Real.log 3 / Real.log 2) / 2) / ↑(Finset.card P)) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.ClassAverage.abundant_integer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low :
+    2 ^ (2 * ∑ X ∈ P, X.card + 4 * Finset.card P) ≤
+      2 ^ 26 * Finset.card P ^ Finset.card P * 3 ^ (4 * Finset.card P - 15)) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.ClassAverage.abundant_uniform.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : (∑ X ∈ P, ↑X.card) / ↑(Finset.card P) ≤ Real.log ↑(Finset.card P) / (2 * Real.log 2) + 7 / 6) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.ClassAverage.enlarged.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty) (r : Frankl.AverageGap.Strict P) :
+  2 ^ 26 * (insert ∅ P).card ^ (insert ∅ P).card * 3 ^ (4 * (insert ∅ P).card - 15) <
+    2 ^ (2 * ∑ X ∈ P, X.card + 4 * (insert ∅ P).card)
+Frankl.ClassAverage.High.closed.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (h : Frankl.ClassAverage.High V P) : Frankl.LocalWeights.Joined P
+Frankl.ClassAverage.High.full.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (h : Frankl.ClassAverage.High V P) : Frankl.UnionImage.cone V P = P
+Frankl.ClassAverage.all_high.{u_1} {α : Type u_1} (V : Finset α) : Frankl.ClassAverage.High V V.powerset
+Frankl.ClassAverage.empty_high.{u_1} {α : Type u_1} (V : Finset α) : Frankl.ClassAverage.High V ∅
+Frankl.ClassAverage.High.build.{u_1} {α : Type u_1} [DecidableEq α] {P Q : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∉ V) (p : Frankl.ClassAverage.High V P) (q : Frankl.ClassAverage.High V Q) (s : P ⊆ Q) :
+  Frankl.ClassAverage.High (insert i V) (Frankl.EdgeStability.stack i P Q)
+Frankl.ClassAverage.mass_full.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) :
+  2 * Frankl.AverageGap.mass V.powerset = ↑V.card * 2 ^ V.card
+Frankl.ClassAverage.Model.extend.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i j : α}
+  (h : Frankl.ClassAverage.Model V P) (hi : i ∉ V) (hj : j ∉ insert i V) :
+  Frankl.ClassAverage.Model (insert j (insert i V))
+    (Frankl.EdgeStability.stack j ∅ (Frankl.EdgeStability.stack i P V.powerset))
+Frankl.ClassAverage.models (t : ℕ) : ∃ P, Frankl.ClassAverage.Model (Finset.range (2 * t)) P
+Frankl.ClassAverage.strict_third {m w : ℕ} (p : 0 < m)
+  (l : ↑m * (Frankl.AverageGap.lg ↑m / 2 + 1 + Frankl.AverageGap.lg 3 / 2) ≤ ↑w) :
+  Frankl.ClassAverage.thirdRate < ↑w / ↑m - Frankl.AverageGap.lg ↑m / 2
+Frankl.ClassAverage.strict.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (c : Frankl.LocalWeights.Joined P) (s : 3 * (Frankl.UnionImage.cone V P).card ≤ 2 ^ V.card)
+  (pos : 0 < Finset.card P) : Frankl.ClassAverage.thirdRate < Frankl.ClassAverage.gap P
+Frankl.ClassAverage.Model.approach.{u_1} {α : Type u_1} {P : Frankl.CubeFamily α} {V : Finset α}
+  (h : Frankl.ClassAverage.Model V P) (m : 0 < Finset.card P) :
+  Frankl.ClassAverage.gap P ≤ Frankl.ClassAverage.thirdRate + 1 / 2 ^ V.card
+Frankl.ClassAverage.approximate {ε : ℝ} (e : 0 < ε) :
+  ∃ x ∈ Frankl.ClassAverage.gaps, x < Frankl.ClassAverage.thirdRate + ε
+Frankl.ClassAverage.infimum : IsGLB Frankl.ClassAverage.gaps Frankl.ClassAverage.thirdRate
+Frankl.ClassAverage.sharp : sInf Frankl.ClassAverage.gaps = 1 + Frankl.AverageGap.lg 3 / 2
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.LimitRates
@@ -8180,6 +8412,7 @@ replaying Frankl.SignalCap
 replaying Frankl.ZeroEvent
 replaying Frankl.EarlyProjection
 replaying Frankl.CommonParabola
+replaying Frankl.BinaryVariance
 replaying Frankl.CouplingVariation
 replaying Frankl.Dozen
 replaying Frankl.CommonKL
@@ -8206,11 +8439,13 @@ replaying Frankl.SignalTree
 replaying Frankl.Subcubes
 replaying Frankl.TrianglePrice
 replaying Frankl.RankBoundary
+replaying Frankl.ClassLines
 replaying Frankl.BinaryAverage
 replaying Frankl.SuffixFeedback
 replaying Frankl.EightFaces
 replaying Frankl.SidePair
 replaying Frankl.BoundarySum
+replaying Frankl.ThirdSharp
 replaying Frankl.MinimumProjection
 replaying Frankl.RankLoss
 replaying Frankl.FiveBottom
@@ -8230,6 +8465,7 @@ replaying Frankl.Facets
 replaying Frankl.MarkedArrow
 replaying Frankl.MarkedWeight
 replaying Frankl.BlockRate
+replaying Frankl.ClassCriterion
 replaying Frankl.UpperProfile
 replaying Frankl.SignalLog
 replaying Frankl.StopEvents
@@ -8237,6 +8473,7 @@ replaying Frankl.CommonMean
 replaying Frankl.LabelledMatch
 replaying Frankl.PowerGap
 replaying Frankl.Harris
+replaying Frankl.ClassInduction
 replaying Frankl.CommonCoarse
 replaying Frankl.Transfer
 replaying Frankl.Intrinsic
@@ -8267,6 +8504,7 @@ replaying Frankl.HalfCube
 replaying Frankl.CommonFamily
 replaying Frankl.TriangleCondition
 replaying Frankl.IntervalBudget
+replaying Frankl.GeneratorMean
 replaying Frankl.DeletionLists
 replaying Frankl.Stabilize
 replaying Frankl.UpperRanks
@@ -8317,6 +8555,7 @@ replaying Frankl.Collision
 replaying Frankl.NearAverage
 replaying Frankl.PeelColumn
 replaying Frankl.BasePattern
+replaying Frankl.GeneratorLevels
 replaying Frankl.Tilt
 replaying Frankl.Pairing
 replaying Frankl.ClassWeights
@@ -8337,6 +8576,7 @@ replaying Frankl.TriangleBits
 replaying Frankl.CommonThreshold
 replaying Frankl.RelativeSize
 replaying Frankl.CubeApprox
+replaying Frankl.GeneratorSum
 replaying Frankl.LineCosts
 replaying Frankl.EmptyTilt
 replaying Frankl.SignalSharp
@@ -8366,6 +8606,7 @@ replaying Frankl.WeightedMatch
 replaying Frankl.Envelope
 replaying Frankl.LabelExtension
 replaying Frankl.ZeroPrefix
+replaying Frankl.ThirdModel
 replaying Frankl.CubeBoundary
 replaying Frankl.TraceAccounting
 replaying Frankl.PrefixReserve

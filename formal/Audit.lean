@@ -3895,3 +3895,118 @@ import Frankl
 #check Frankl.SplitLimit.unrounded
 #check Frankl.SplitLimit.lifted
 #check Frankl.SplitLimit.optimal
+
+#print axioms Frankl.ClassAverage.volume
+#print axioms Frankl.ClassAverage.inside
+#print axioms Frankl.ClassAverage.opposite
+#print axioms Frankl.ClassAverage.decreasing
+#print axioms Frankl.ClassAverage.bounded
+#print axioms Frankl.ClassAverage.upper_level
+#print axioms Frankl.ClassAverage.levels
+#print axioms Frankl.ClassAverage.small_levels
+#print axioms Frankl.ClassAverage.holes
+#print axioms Frankl.ClassAverage.individual
+#print axioms Frankl.ClassAverage.by_classes
+#print axioms Frankl.ClassAverage.dual_size
+#print axioms Frankl.ClassAverage.aggregate
+#print axioms Frankl.ClassAverage.tangent
+#print axioms Frankl.ClassAverage.estimate
+#print axioms Frankl.ClassAverage.one_third
+#print axioms Frankl.ClassAverage.direct
+#print axioms Frankl.ClassAverage.low_half
+#print axioms Frankl.ClassAverage.variance
+#print axioms Frankl.ClassAverage.top_rank
+#print axioms Frankl.ClassAverage.binary_line
+#print axioms Frankl.ClassAverage.omitted_line
+#print axioms Frankl.ClassAverage.total_omitted
+#print axioms Frankl.ClassAverage.linear
+#print axioms Frankl.ClassAverage.integer_line
+#print axioms Frankl.ClassAverage.split_line
+#print axioms Frankl.ClassAverage.ranges
+#print axioms Frankl.ClassAverage.face_step
+#print axioms Frankl.ClassAverage.initial
+#print axioms Frankl.ClassAverage.tiny_step
+#print axioms Frankl.ClassAverage.combine
+#print axioms Frankl.ClassAverage.internal
+#print axioms Frankl.ClassAverage.total
+#print axioms Frankl.ClassAverage.price_log
+#print axioms Frankl.ClassAverage.paid_log
+#print axioms Frankl.ClassAverage.no_tie
+#print axioms Frankl.ClassAverage.strict_price
+#print axioms Frankl.ClassAverage.integer_gap
+#print axioms Frankl.ClassAverage.strict_average
+#print axioms Frankl.ClassAverage.abundant
+#print axioms Frankl.ClassAverage.abundant_integer
+#print axioms Frankl.ClassAverage.abundant_uniform
+#print axioms Frankl.ClassAverage.enlarged
+#print axioms Frankl.ClassAverage.High.closed
+#print axioms Frankl.ClassAverage.High.full
+#print axioms Frankl.ClassAverage.all_high
+#print axioms Frankl.ClassAverage.empty_high
+#print axioms Frankl.ClassAverage.High.build
+#print axioms Frankl.ClassAverage.mass_full
+#print axioms Frankl.ClassAverage.Model.extend
+#print axioms Frankl.ClassAverage.models
+#print axioms Frankl.ClassAverage.strict_third
+#print axioms Frankl.ClassAverage.strict
+#print axioms Frankl.ClassAverage.Model.approach
+#print axioms Frankl.ClassAverage.approximate
+#print axioms Frankl.ClassAverage.infimum
+#print axioms Frankl.ClassAverage.sharp
+#check Frankl.ClassAverage.volume
+#check Frankl.ClassAverage.inside
+#check Frankl.ClassAverage.opposite
+#check Frankl.ClassAverage.decreasing
+#check Frankl.ClassAverage.bounded
+#check Frankl.ClassAverage.upper_level
+#check Frankl.ClassAverage.levels
+#check Frankl.ClassAverage.small_levels
+#check Frankl.ClassAverage.holes
+#check Frankl.ClassAverage.individual
+#check Frankl.ClassAverage.by_classes
+#check Frankl.ClassAverage.dual_size
+#check Frankl.ClassAverage.aggregate
+#check Frankl.ClassAverage.tangent
+#check Frankl.ClassAverage.estimate
+#check Frankl.ClassAverage.one_third
+#check Frankl.ClassAverage.direct
+#check Frankl.ClassAverage.low_half
+#check Frankl.ClassAverage.variance
+#check Frankl.ClassAverage.top_rank
+#check Frankl.ClassAverage.binary_line
+#check Frankl.ClassAverage.omitted_line
+#check Frankl.ClassAverage.total_omitted
+#check Frankl.ClassAverage.linear
+#check Frankl.ClassAverage.integer_line
+#check Frankl.ClassAverage.split_line
+#check Frankl.ClassAverage.ranges
+#check Frankl.ClassAverage.face_step
+#check Frankl.ClassAverage.initial
+#check Frankl.ClassAverage.tiny_step
+#check Frankl.ClassAverage.combine
+#check Frankl.ClassAverage.internal
+#check Frankl.ClassAverage.total
+#check Frankl.ClassAverage.price_log
+#check Frankl.ClassAverage.paid_log
+#check Frankl.ClassAverage.no_tie
+#check Frankl.ClassAverage.strict_price
+#check Frankl.ClassAverage.integer_gap
+#check Frankl.ClassAverage.strict_average
+#check Frankl.ClassAverage.abundant
+#check Frankl.ClassAverage.abundant_integer
+#check Frankl.ClassAverage.abundant_uniform
+#check Frankl.ClassAverage.enlarged
+#check Frankl.ClassAverage.High.closed
+#check Frankl.ClassAverage.High.full
+#check Frankl.ClassAverage.all_high
+#check Frankl.ClassAverage.empty_high
+#check Frankl.ClassAverage.High.build
+#check Frankl.ClassAverage.mass_full
+#check Frankl.ClassAverage.Model.extend
+#check Frankl.ClassAverage.models
+#check Frankl.ClassAverage.strict_third
+#check Frankl.ClassAverage.strict
+#check Frankl.ClassAverage.Model.approach
+#check Frankl.ClassAverage.approximate
+#check Frankl.ClassAverage.infimum
+#check Frankl.ClassAverage.sharp

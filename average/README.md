@@ -2,7 +2,7 @@
 
 **AI research draft without independent human peer review.** [中文证明](relative-zh.md) · [Verification](verification.md) · [Lean theorem](../formal/Frankl/RelativeSize.lean)
 
-**Follow-up.** The [one-fifth gap](gap.md), [gap above one](cone.md) and [53/48 gap](lines.md) give low-average cases of Frankl's conjecture. [Lean theorem](../formal/Frankl/BinaryAverage.lean)
+**Follow-up.** The [one-fifth gap](gap.md), [gap above one](cone.md), [53/48 gap](lines.md) and [generator bound](classes.md) give low-average cases of Frankl's conjecture. [Latest Lean theorem](../formal/Frankl/ClassCriterion.lean)
 
 Let $P,Q\subseteq 2^V$ be nonempty with $V$ finite. Assume $P$ is union-closed and
 $$

@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](lines-zh.md) · [Lean theorem](../formal/Frankl/BinaryAverage.lean) · [Verification](verification.md#two-lines)
 
+The [generator argument](classes.md) gives a larger constant by changing the cost of a split. The limits in Section 6 concern the earlier cost specified here.
+
 Let $\mathcal F$ be a finite union-closed family of distinct finite sets with at least one nonempty member. Write $m=|\mathcal F|$ and $w=w(\mathcal F)=\sum_{X\in\mathcal F}|X|$. Call the members rows. Use binary logarithms and put $J(x)=x\log x$, $J(0)=0$.
 
 **Theorem 1.** If

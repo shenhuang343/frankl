@@ -137,3 +137,39 @@ The 22 additional statements cover Section 6 of the [two-line proof](lines.md#6-
 * [SharpSplit](../formal/Frankl/SharpSplit.lean) uses the least real number majorizing the two lines with the additive correction at every scale. This function satisfies the test even with zero rounding allowance. `SplitLimit.optimal` states that $53/48$ is the greatest achievable convex rate.
 
 The upper bounds concern only this specified recurrence. A proof using different information from either face need not satisfy its test. No optimality assertion is made for the unrestricted rate $281/252$.
+
+## Generator classes
+
+[Proof](classes.md) · [中文证明](classes-zh.md)
+
+The 57 additional audited statements use the same finite set representation as the previous notes. All inputs to the low-average criterion and to the sharp constant for up-closure density at most one third are proved in Lean. Neither result assumes a lower bound on the size of counterexamples.
+
+* [GeneratorLevels](../formal/Frankl/GeneratorLevels.lean) counts the classes and proves the estimate for all positive levels. [GeneratorSum](../formal/Frankl/GeneratorSum.lean) proves (6), bounding omissions separately in each class. [GeneratorMean](../formal/Frankl/GeneratorMean.lean) proves (4), with a natural number $k$ and a positive integer $q$. Its direct proof uses the tangent bound for the logarithm on each class.
+* [ClassInduction](../formal/Frankl/ClassInduction.lean) proves (8) on every internal family of size at least three under condition (7). [ClassCriterion](../formal/Frankl/ClassCriterion.lean) derives (1), (2), a simpler uniform $7/6$ version, and the comparison after adjoining the empty set. In the integer criterion the exponent $4m-15$ uses natural subtraction. The theorem is valid also for $m<5$, where abundance follows independently.
+* [BinaryVariance](../formal/Frankl/BinaryVariance.lean) proves the quadratic inequality and its affine consequences for every rank. [ClassLines](../formal/Frankl/ClassLines.lean) uses them on the actual upper face, proving the bound (10) for **every** nonnegative integer $r$. The displayed maximizing rank follows from the sign of $1-2^r/q$.
+* [ThirdModel](../formal/Frankl/ThirdModel.lean) builds an increasing family in each even dimension. [ThirdSharp](../formal/Frankl/ThirdSharp.lean) proves nonattainment and the exact infimum, quantifying over all finite grounds of natural numbers. This representation allows any finite dimension by relabeling. The lower bound applies to any type with decidable equality.
+
+For related generator estimates see [Aguilera, Section 7.3](https://hexagonmath.org/pdf/2612.08211v1) for the edges inside each class and [Long, version 2, Proposition 6](https://hexagonmath.org/pdf/2612.08301v2) for the level-set sum. The [local rank proof](../rows/boolean.md) uses the transfer step for (7). The files here derive the estimates from definitions. They do not import numerical tables or assume those papers as axioms.
+
+Run in Bash with C++20 and Python 3.10 or newer. Omit `-mpopcnt` where unsupported.
+
+```bash
+set -eo pipefail
+d=$(mktemp -d)
+g++ -std=c++20 -O3 -Wall -Wextra -Werror -mpopcnt -fsanitize=undefined -fno-sanitize-recover=all average/classes.cpp -o "$d/classes"
+"$d/classes" | diff -u average/classes.txt -
+g++ -std=c++20 -O3 -Wall -Wextra -Werror -mpopcnt -fsanitize=undefined -fno-sanitize-recover=all average/class_cost.cpp -o "$d/cost"
+"$d/cost" | diff -u average/class-cost.txt -
+python3 -IBS average/classes.py --table | diff -u <(sed -n '2,1021p' average/class-cost.txt) -
+python3 -IBS average/classes.py | diff -u average/classes-check.txt -
+diff -u <(head -7 average/classes.txt) <(head -7 average/classes-check.txt)
+echo 'Generator checks agree.'
+```
+
+[classes.cpp](classes.cpp) enumerates nonempty union-closed families on each labelled ground through six elements, subject to $3|\uparrow P|\le2^n$. The search visits possible rows in descending binary order. It tests all unions with previously selected rows. It prunes a branch if the up-closure already exceeds one third of the cube. For each shadow point, the first selected subset in descending order is the largest selected subset by inclusion, since the union of all such subsets is selected. These assignments give the classes in the original coordinates.
+
+For each size $h$ the program uses the exact rational $\min_{1\le j\le h}(n-2F(j)/j)$ in place of $k$. This is valid by the written proof. It checks the omission bound in each class, (6), and the best integer linear bound with the actual shadow size. The [output](classes.txt) counts families with all class sizes equal and families with equality in each of the last two tests. In dimension six alone the run checks **42,471,810 families and 630,369,664 classes**. The largest support size is 21 and all denominators divide $\operatorname{lcm}(1,\ldots,21)=232792560$.
+
+[classes.py](classes.py) instead constructs every up-set on at most five points by nested faces. For each sufficiently small nonempty up-set it keeps its minimal members and tries all subsets of its other members. It tests union closure and finds each largest subset by taking an explicit union. The counts agree through dimension five. It also verifies the strict one-third estimate by integer powers, the general binary inequality for ranks through $2n+2$ in these dimensions, and the examples through dimension 18. [Output](classes-check.txt).
+
+[class_cost.cpp](class_cost.cpp) evaluates the three recurrences through 16,384 rows by integer arithmetic over **134,225,910 splits**. Taking both increments improves on the class increment alone at 6,681 row counts. Its [table](class-cost.txt) records every entry from 5 to 1,024 and then powers of two. The last two columns are the least minimizing sizes of the lower face. The Python code checks the first 1,020 entries of the table, trying all relevant ranks and using the [earlier table](rounded.txt) for the comparison column. These numerical results use the written recurrence with the two formalized increments. They are separate from the Lean proof of the dimension-free theorems.

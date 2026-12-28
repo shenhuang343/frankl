@@ -2,6 +2,8 @@
 
 **AI 研究稿，未经独立人工同行评审。** [English](lines.md) · [Lean 主定理](../formal/Frankl/BinaryAverage.lean) · [核验范围](verification.md#two-lines)
 
+[生成元类方法](classes-zh.md)改变了每次拆分的增量，提高了常数。第 6 节的方法上界只针对本文指定的增量。
+
 设 $\mathcal F$ 是有限个互异有限集组成的并封闭族，至少含一个非空成员。记 $m=|\mathcal F|$、$w=w(\mathcal F)=\sum_{X\in\mathcal F}|X|$，称成员为行。对数以 2 为底，$J(x)=x\log x$，$J(0)=0$。
 
 **定理 1。** 若

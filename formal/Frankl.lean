@@ -91,3 +91,6 @@ public import Frankl.PowerGap
 public import Frankl.LargeGap
 public import Frankl.BinaryAverage
 public import Frankl.SharpSplit
+public import Frankl.ClassCriterion
+public import Frankl.ClassLines
+public import Frankl.ThirdSharp
