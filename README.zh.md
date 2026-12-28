@@ -29,6 +29,7 @@
 | 全局极小反例若有恰含五条完整边的方向，则五个基行至少共有八点，两列在遗漏该方向的行上一致 | [五条边的结构](rows/bottom-zh.md) | [Five complete edges](rows/bottom.md) | [八点证明](formal/Frankl/FiveBottom.lean) · [两列证明](formal/Frankl/SidePair.lean) |
 | 每个坐标可单独选择上影测试的面，配对可保留所有一步扩张，未覆盖缺位至多各损失一个单位 | [局部配对](rows/matching-zh.md) | [Labelled matchings](rows/matching.md) | [Lean](formal/Frankl/LabelExtension.lean) · [枚举](rows/verification.md#labelled-matchings) |
 | 十六列全局极小反例中，删去任意两列至少损失 17 行 | [两次投影](rows/double-zh.md) | [Two deleted columns](rows/double.md) | [复算](rows/verification.md#two-deleted-columns) |
+| 平均行大小严格小于 $\tfrac12\log_2 m+\tfrac15$ 时有高频点，行列数不限 | [五分之一间隔](average/gap-zh.md) | [One-fifth gap](average/gap.md) | [完整 Lean 证明](formal/Frankl/NearAverage.lean) · [复核](average/verification.md#one-fifth-gap) |
 | 对另一族取并保持稳定的平均大小下界 | [相对平均大小](average/relative-zh.md) | [Relative size](average/README.md) | [Lean](formal/Frankl/RelativeSize.lean) · [复算](average/verification.md) |
 | 反例至少有 **731** 个成员，第三大度数至少为 **365** | [投影还原与保留散度](rows/band-zh.md) | [731-member proof](rows/band.md) | [复算](rows/verification.md#extension-to-731) · [行函数复核](rows/band-audit.txt) |
 | 反例至少有 701 个成员，第三大度数至少为 350，不调用十五点排除定理 | [简化证明](rows/bridge-zh.md) · [701 行](rows/ten-zh.md) · [十五条边](rows/orders-zh.md) · [各层比较](rows/boolean-zh.md) | [Shorter proof](rows/bridge.md) · [701-member proof](rows/ten.md) · [Fifteen edges](rows/orders.md) · [Rank tails](rows/boolean.md) | [复算](rows/verification.md#rank-tails-and-fifteen-edges) |
@@ -40,7 +41,7 @@
 | 横截数为 $t$，空行处非零的 $d$ 次多项式，其非零行在任一横截集上至少留下 $2^{t-d}$ 个互异投影 | [多项式定理](free/polynomial-zh.md) · [内部计数](free/residues-zh.md) | [Trace polynomials](free/polynomial.md) · [Internal row counts](free/residues.md) | [Lean](formal/Frankl/TracePolynomial.lean) · [四份证书](free/residues.txt) |
 | 十列取六列自由至 1,094 行 | [十列取六](free/six_in_ten-zh.md) | [Six free among ten](free/six_in_ten.md) | [整数和有理数核算](free/six_in_ten.txt) |
 | 十二列取七列自由至 750 行，十四列取八列至 800 行，另有十三及十六列结论 | [外部行对](free/pairs-zh.md) | [Nested pairs](free/pairs.md) | [两次核算](free/pairs.txt) |
-| 1666 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [1666 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
+| 1714 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [1714 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
 
 <details>
 <summary>更多中文证明与核验入口</summary>
@@ -49,7 +50,7 @@
 
 </details>
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 1666 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 1714 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -408,6 +409,12 @@ $$
 [中文证明](average/relative-zh.md) · [English](average/README.md) · [复算](average/verification.md) · [Lean](formal/Frankl/RelativeSize.lean)
 
 非空并封闭族 $P$ 的每一行与非空族 $Q$ 的每一行取并后都留在 $P$ 中，则 $P$ 的平均行大小至少为 $\log_2|Q|-\tfrac12\log_2|P|$。取 $Q=P$ 可得 Reimer 定理。用在全局极小反例时，若某个方向有十五条完整边，基行大小之和至少为 102。若有十五列且某方向至多有 26 条完整边，则删去该列后的最小上影排序一定提前停止。
+
+## 36. 平均行大小接近 Reimer 下界时的 Frankl 猜想
+
+[中文证明](average/gap-zh.md) · [English](average/gap.md) · [完整 Lean 证明](formal/Frankl/NearAverage.lean) · [核验范围](average/verification.md#one-fifth-gap)
+
+若并封闭族有非空成员，且平均行大小严格小于 $\tfrac12\log_2 m+\tfrac15$，则有点出现在至少一半的成员中。证明先限制每组列内能容纳的原始行数，再用上移映射所得下集与子立方体之间的距离控制短区间的数量。这个结论没有行数或列数限制，也不依赖先前的反例行数证书。
 
 <a name="reproduction"></a>
 

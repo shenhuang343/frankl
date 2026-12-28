@@ -2,6 +2,8 @@
 
 **AI 研究稿，未经独立人工同行评审。** [English](README.md) · [复算](verification.md) · [Lean 定理](../formal/Frankl/RelativeSize.lean)
 
+**后续结果。** [五分之一间隔](gap-zh.md)给出 Frankl 猜想成立的一个充分条件，附[完整 Lean 证明](../formal/Frankl/NearAverage.lean)。
+
 在有限底集 $V$ 上取两个非空集合族 $P,Q$。假设 $P$ 并封闭，并且
 $$
  X\in P,\quad Y\in Q\quad\Longrightarrow\quad X\cup Y\in P.

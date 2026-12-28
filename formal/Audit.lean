@@ -3336,3 +3336,100 @@ import Frankl
 #check Frankl.UnionImage.fifteen
 #check Frankl.UnionImage.small_cost
 #check Frankl.UnionImage.score
+
+#print axioms Frankl.AverageGap.fails_stop
+#print axioms Frankl.AverageGap.remove
+#print axioms Frankl.AverageGap.inside_card
+#print axioms Frankl.AverageGap.sparse
+#print axioms Frankl.AverageGap.five
+#print axioms Frankl.AverageGap.pivot
+#print axioms Frankl.AverageGap.lower_chord
+#print axioms Frankl.AverageGap.upper_chord
+#print axioms Frankl.AverageGap.scaled_h
+#print axioms Frankl.AverageGap.split_price
+#print axioms Frankl.AverageGap.price
+#print axioms Frankl.AverageGap.between
+#print axioms Frankl.AverageGap.mass_split
+#print axioms Frankl.AverageGap.restrict_low
+#print axioms Frankl.AverageGap.partial_cost
+#print axioms Frankl.AverageGap.duplicate_cost
+#print axioms Frankl.AverageGap.split_allowance
+#print axioms Frankl.AverageGap.cube
+#print axioms Frankl.AverageGap.turned_size
+#print axioms Frankl.AverageGap.stray_le
+#print axioms Frankl.AverageGap.smaller
+#print axioms Frankl.AverageGap.projected
+#print axioms Frankl.AverageGap.extra_le
+#print axioms Frankl.AverageGap.short_of_equal
+#print axioms Frankl.AverageGap.four_parts
+#print axioms Frankl.AverageGap.short_bound
+#print axioms Frankl.AverageGap.doubled
+#print axioms Frankl.AverageGap.charge_short
+#print axioms Frankl.AverageGap.allotted
+#print axioms Frankl.AverageGap.reserve
+#print axioms Frankl.AverageGap.twice
+#print axioms Frankl.AverageGap.log_mid
+#print axioms Frankl.AverageGap.log_low
+#print axioms Frankl.AverageGap.log_start
+#print axioms Frankl.AverageGap.log_end
+#print axioms Frankl.AverageGap.log_one'
+#print axioms Frankl.AverageGap.secant
+#print axioms Frankl.AverageGap.line_bound
+#print axioms Frankl.AverageGap.turned_mass
+#print axioms Frankl.AverageGap.jensen
+#print axioms Frankl.AverageGap.log_width
+#print axioms Frankl.AverageGap.long_line
+#print axioms Frankl.AverageGap.short_line
+#print axioms Frankl.AverageGap.missing_line
+#print axioms Frankl.AverageGap.wide
+#print axioms Frankl.AverageGap.sparse_gap
+#print axioms Frankl.AverageGap.strict_gap
+#print axioms Frankl.AverageGap.abundant
+#check Frankl.AverageGap.fails_stop
+#check Frankl.AverageGap.remove
+#check Frankl.AverageGap.inside_card
+#check Frankl.AverageGap.sparse
+#check Frankl.AverageGap.five
+#check Frankl.AverageGap.pivot
+#check Frankl.AverageGap.lower_chord
+#check Frankl.AverageGap.upper_chord
+#check Frankl.AverageGap.scaled_h
+#check Frankl.AverageGap.split_price
+#check Frankl.AverageGap.price
+#check Frankl.AverageGap.between
+#check Frankl.AverageGap.mass_split
+#check Frankl.AverageGap.restrict_low
+#check Frankl.AverageGap.partial_cost
+#check Frankl.AverageGap.duplicate_cost
+#check Frankl.AverageGap.split_allowance
+#check Frankl.AverageGap.cube
+#check Frankl.AverageGap.turned_size
+#check Frankl.AverageGap.stray_le
+#check Frankl.AverageGap.smaller
+#check Frankl.AverageGap.projected
+#check Frankl.AverageGap.extra_le
+#check Frankl.AverageGap.short_of_equal
+#check Frankl.AverageGap.four_parts
+#check Frankl.AverageGap.short_bound
+#check Frankl.AverageGap.doubled
+#check Frankl.AverageGap.charge_short
+#check Frankl.AverageGap.allotted
+#check Frankl.AverageGap.reserve
+#check Frankl.AverageGap.twice
+#check Frankl.AverageGap.log_mid
+#check Frankl.AverageGap.log_low
+#check Frankl.AverageGap.log_start
+#check Frankl.AverageGap.log_end
+#check Frankl.AverageGap.log_one'
+#check Frankl.AverageGap.secant
+#check Frankl.AverageGap.line_bound
+#check Frankl.AverageGap.turned_mass
+#check Frankl.AverageGap.jensen
+#check Frankl.AverageGap.log_width
+#check Frankl.AverageGap.long_line
+#check Frankl.AverageGap.short_line
+#check Frankl.AverageGap.missing_line
+#check Frankl.AverageGap.wide
+#check Frankl.AverageGap.sparse_gap
+#check Frankl.AverageGap.strict_gap
+#check Frankl.AverageGap.abundant

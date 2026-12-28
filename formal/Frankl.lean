@@ -85,3 +85,4 @@ public import Frankl.TwoBases
 public import Frankl.LiftEdges
 public import Frankl.RetainedLoss
 public import Frankl.RelativeRows
+public import Frankl.NearAverage
