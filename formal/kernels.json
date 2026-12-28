@@ -10,22 +10,22 @@
    {"output":
     {"proc":
      {"stdout":
-      "[anonymous]:thmDecl _private.Frankl.HalfProfile.0.Frankl.EdgeStability.charge_profile._proof_1_3: lean4lean took 1084\n[anonymous]:thmDecl Frankl.SignalSign.polynomial_identity: lean4lean took 17512\n[anonymous]:thmDecl _private.Frankl.SixBlocks.0.Frankl.Restricted.negative_table._proof_1_1: lean4lean took 5087\n[anonymous]:thmDecl Frankl.PairSign.expansion: lean4lean took 1133\n[anonymous]:thmDecl _private.Frankl.Vaughan.0.Frankl.Restricted.equal_table._proof_1_1: lean4lean took 5356\n[anonymous]:thmDecl _private.Frankl.Shortfall.0.Frankl.bend_bound._proof_1_8: lean4lean took 1915\n[anonymous]:thmDecl _private.Frankl.SixBlocks.0.Frankl.Restricted.positive_table._proof_1_1: lean4lean took 4701\nchecked 41563 declarations\n",
+      "[anonymous]:thmDecl Frankl.SignalSign.polynomial_identity: lean4lean took 16181\n[anonymous]:thmDecl _private.Frankl.ReadP4.0.Frankl.RepeatedBlocks.read_P4._proof_1_1: lean4lean took 17141\n[anonymous]:thmDecl _private.Frankl.SixBlocks.0.Frankl.Restricted.negative_table._proof_1_1: lean4lean took 6520\n[anonymous]:thmDecl _private.Frankl.TripleP4.0.Frankl.RepeatedBlocks.small_P4._proof_1_1: lean4lean took 1686\n[anonymous]:thmDecl _private.Frankl.TripleP3.0.Frankl.RepeatedBlocks.small_P3._proof_1_1: lean4lean took 1778\n[anonymous]:thmDecl _private.Frankl.ReadP3.0.Frankl.RepeatedBlocks.read_P3._proof_1_1: lean4lean took 3368\n[anonymous]:thmDecl _private.Frankl.ReadD4.0.Frankl.RepeatedBlocks.read_D4._proof_1_1: lean4lean took 7836\n[anonymous]:thmDecl _private.Frankl.TripleD4.0.Frankl.RepeatedBlocks.small_D4._proof_1_1: lean4lean took 1371\n[anonymous]:thmDecl _private.Frankl.ReadD3.0.Frankl.RepeatedBlocks.read_D3._proof_1_1: lean4lean took 1580\n[anonymous]:thmDecl _private.Frankl.Vaughan.0.Frankl.Restricted.equal_table._proof_1_1: lean4lean took 4601\n[anonymous]:thmDecl _private.Frankl.Shortfall.0.Frankl.bend_bound._proof_1_8: lean4lean took 1239\n[anonymous]:thmDecl _private.Frankl.SixBlocks.0.Frankl.Restricted.positive_table._proof_1_1: lean4lean took 4621\nchecked 41897 declarations\n",
       "stderr": ""}},
     "judgement": "success"},
    "con-ron":
    {"output":
     {"proc":
-     {"stdout": "con-ron: accepted 41566 declarations (--verified)\n",
+     {"stdout": "con-ron: accepted 41900 declarations (--verified)\n",
       "stderr":
       "con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\n"}},
     "judgement": "success"},
    "con-leche":
    {"output":
     {"proc":
-     {"stdout": "con-leche: accepted 41566 declarations (--verified)\n",
+     {"stdout": "con-leche: accepted 41900 declarations (--verified)\n",
       "stderr":
-      "con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\ncon-leche: stats: phases: parse 3.0s (index 0.0s), check 68.9s\ncon-leche: stats: check pool: 68.994s wall, 5 workers, 41566 records, busy 199.231s (57.7%); tail 36.385s after the last start, 5 busy then, 36.393s worker-time in it (20.0%)\ncon-leche: stats: slowest checks: 56.835s theorem Frankl.SignalSign.polynomial_identity (#29793)\ncon-leche: stats: peak RSS 1.33 GiB\n"}},
+      "con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\ncon-leche: stats: phases: parse 2.8s (index 0.0s), check 61.5s\ncon-leche: stats: check pool: 61.591s wall, 5 workers, 41900 records, busy 179.323s (58.2%); tail 36.349s after the last start, 5 busy then, 53.202s worker-time in it (29.2%)\ncon-leche: stats: slowest checks: 53.733s theorem Frankl.SignalSign.polynomial_identity (#29793); 11.971s theorem _private.Frankl.ReadP4.0.Frankl.RepeatedBlocks.read_P4._proof_1_1 (#41864)\ncon-leche: stats: peak RSS 1.61 GiB\n"}},
     "judgement": "success"},
    "Lean paranoid":
    {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},

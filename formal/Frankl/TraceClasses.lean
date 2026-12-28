@@ -11,12 +11,13 @@ namespace Frankl.SmallExtension
 open Finset LocalWeights StopEvents Classes SingleFace Restricted
 
 variable {α : Type*} [DecidableEq α] {A B C H K P Q : CubeFamily α}
-  {X Y Z U V S W : Finset α} {i j : α}
+  {X Y Z U V W : Finset α} {i j : α}
+  {β : Type*} {S : Finset β}
 
 
-variable {T D : α → CubeFamily α} {G : CubeFamily α}
+variable {T D : β → CubeFamily α} {G : CubeFamily α}
 
-structure Traces (S W : Finset α) (D : α → CubeFamily α) (G : CubeFamily α) : Prop where
+structure Traces (S : Finset β) (W : Finset α) (D : β → CubeFamily α) (G : CubeFamily α) : Prop where
   fit : G ⊆ W.powerset
   out : ∅ ∉ G
   high : Rising W G
@@ -26,7 +27,7 @@ structure Traces (S W : Finset α) (D : α → CubeFamily α) (G : CubeFamily α
   closed : ∀ i ∈ S, Joined (D i)
   mixed : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → ∀ X ∈ D i, ∀ Y ∈ D j, X ∪ Y ∈ G
 
-def mergeRows (U S : Finset α) (A G : CubeFamily α) (T D : α → CubeFamily α) :=
+def mergeRows (U : Finset α) (S : Finset β) (A G : CubeFamily α) (T D : β → CubeFamily α) :=
   A ∪ S.biUnion (fun i => box (T i) (D i)) ∪ box U.powerset G
 
 lemma merge_fit (g : Traces S W D G) (a : A ⊆ U.powerset) (b : ∀ i ∈ S, T i ⊆ U.powerset) :

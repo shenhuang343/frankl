@@ -11,17 +11,20 @@ namespace Frankl.SmallExtension
 open Finset LocalWeights StopEvents Classes SingleFace Restricted
 
 variable {α : Type*} [DecidableEq α] {A B C H K P Q : CubeFamily α}
-  {X Y Z U V S W : Finset α} {i j : α}
+  {X Y Z U V W : Finset α} {i j : α}
+  {β : Type*} {S : Finset β}
 
 
-variable {r : ℕ} {D : α → CubeFamily α}
+variable {r : ℕ} {D : β → CubeFamily α}
 
+omit [DecidableEq α] in
 lemma tag_names (h : #S ≤ (#W).choose r) :
-    ∃ f : α → Finset α, (∀ i ∈ S, f i ⊆ W ∧ #(f i) = r) ∧ Set.InjOn f S := by
+    ∃ f : β → Finset α, (∀ i ∈ S, f i ⊆ W ∧ #(f i) = r) ∧ Set.InjOn f S := by
+  classical
   have l : Fintype.card ↥S ≤ Fintype.card ↥(powersetCard r W) := by
     simpa only [Fintype.card_coe,card_powersetCard] using h
   obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le l
-  let f (i : α) := if u : i ∈ S then (e ⟨i,u⟩).val else ∅
+  let f (i : β) := if u : i ∈ S then (e ⟨i,u⟩).val else ∅
   refine ⟨f,fun i hi => ?_,fun i hi j hj eq => ?_⟩
   · rw [← mem_powersetCard]
     simpa only [f,dite_eq_left hi] using (e ⟨i,hi⟩).property
@@ -36,7 +39,7 @@ lemma heavy_rising (W : Finset α) (r : ℕ) : Rising W (W.powerset.filter (r < 
     b.trans_le (card_le_card (subset_insert i X))⟩
 
 theorem middle_tags (p : 0 < r) (h : #S ≤ (#W).choose r) :
-    ∃ (D : α → CubeFamily α) (G : CubeFamily α), Traces S W D G ∧ ∀ i ∈ S, #(D i) = 1 := by
+    ∃ (D : β → CubeFamily α) (G : CubeFamily α), Traces S W D G ∧ ∀ i ∈ S, #(D i) = 1 := by
   obtain ⟨f,b,t⟩ := tag_names h
   let D := fun i => ({f i} : CubeFamily α)
   let G := W.powerset.filter (r < #·)

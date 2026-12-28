@@ -1,0 +1,10 @@
+non-FC connected types 7
+minimal FC types 17
+one-step tests 471
+123 non-FC, FC 9 0
+123 345 non-FC, FC 8 25
+123 345 567 non-FC, FC 8 73
+123 345 567 789 non-FC, FC 0 161
+123 124 non-FC, FC 2 16
+123 124 356 non-FC, FC 2 51
+123 124 356 678 non-FC, FC 0 116

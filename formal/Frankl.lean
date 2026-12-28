@@ -105,3 +105,4 @@ public import Frankl.RegularThreshold
 public import Frankl.SlotTotals
 public import Frankl.MixedCounts
 public import Frankl.LeastCopies
+public import Frankl.TwelvePoints

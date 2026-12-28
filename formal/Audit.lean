@@ -5444,3 +5444,230 @@ import Frankl
 #check Frankl.SmallExtension.middle_tags
 #check Frankl.SmallExtension.encode
 #check Frankl.SmallExtension.encode_on
+
+#print axioms Frankl.RepeatedBlocks.ListOn.positive
+#print axioms Frankl.RepeatedBlocks.pair_list
+#print axioms Frankl.RepeatedBlocks.wins_transfer
+#print axioms Frankl.RepeatedBlocks.box_mark_right
+#print axioms Frankl.RepeatedBlocks.pair_wins
+#print axioms Frankl.RepeatedBlocks.unit_list
+#print axioms Frankl.RepeatedBlocks.parallel
+#print axioms Frankl.RepeatedBlocks.scaled
+#print axioms Frankl.RepeatedBlocks.product_lists
+#print axioms Frankl.RepeatedBlocks.Products.total
+#print axioms Frankl.RepeatedBlocks.base_strict
+#print axioms Frankl.RepeatedBlocks.equal_size
+#print axioms Frankl.RepeatedBlocks.total_nonpos
+#print axioms Frankl.RepeatedBlocks.two_sizes
+#print axioms Frankl.RepeatedBlocks.ListOn.reindex
+#print axioms Frankl.RepeatedBlocks.Products.reindex
+#print axioms Frankl.RepeatedBlocks.turned_list
+#print axioms Frankl.RepeatedBlocks.turned_size
+#print axioms Frankl.RepeatedBlocks.turned_total
+#print axioms Frankl.RepeatedBlocks.one_rotation
+#print axioms Frankl.RepeatedBlocks.two_rotations
+#print axioms Frankl.RepeatedBlocks.on_tags
+#print axioms Frankl.RepeatedBlocks.twelve
+#print axioms Frankl.RepeatedBlocks.Fits.more
+#print axioms Frankl.RepeatedBlocks.Fits.add
+#print axioms Frankl.RepeatedBlocks.Fits.extension
+#print axioms Frankl.RepeatedBlocks.Cover.more
+#print axioms Frankl.RepeatedBlocks.Cover.add
+#print axioms Frankl.RepeatedBlocks.adjacent
+#print axioms Frankl.RepeatedBlocks.divide
+#print axioms Frankl.RepeatedBlocks.reserve
+#print axioms Frankl.RepeatedBlocks.simple_count
+#print axioms Frankl.RepeatedBlocks.reserve_cost
+#print axioms Frankl.RepeatedBlocks.wide_count
+#print axioms Frankl.RepeatedBlocks.grid
+#print axioms Frankl.RepeatedBlocks.multiply_bound
+#print axioms Frankl.RepeatedBlocks.relative_bound
+#print axioms Frankl.RepeatedBlocks.use_grid
+#print axioms Frankl.RepeatedBlocks.append_list
+#print axioms Frankl.RepeatedBlocks.append_total
+#print axioms Frankl.RepeatedBlocks.Rotation.apply
+#print axioms Frankl.RepeatedBlocks.Rotation.padded
+#print axioms Frankl.RepeatedBlocks.Rotation.periodic
+#print axioms Frankl.RepeatedBlocks.append_sizes
+#print axioms Frankl.RepeatedBlocks.pad_mul
+#print axioms Frankl.RepeatedBlocks.Pair.padded
+#print axioms Frankl.RepeatedBlocks.Pair.apply
+#print axioms Frankl.RepeatedBlocks.Pair.extend
+#print axioms Frankl.RepeatedBlocks.zero_cover
+#print axioms Frankl.RepeatedBlocks.scale_term
+#print axioms Frankl.RepeatedBlocks.Power.apply
+#print axioms Frankl.RepeatedBlocks.Short.all
+#print axioms Frankl.RepeatedBlocks.no_components
+#print axioms Frankl.RepeatedBlocks.ordinary
+#print axioms Frankl.RepeatedBlocks.long_path
+#print axioms Frankl.RepeatedBlocks.slot_sum
+#print axioms Frankl.RepeatedBlocks.slot_prod
+#print axioms Frankl.RepeatedBlocks.Matches.charge
+#print axioms Frankl.RepeatedBlocks.Matches.power
+#print axioms Frankl.RepeatedBlocks.Matches.rotation
+#print axioms Frankl.RepeatedBlocks.Matches.pair
+#print axioms Frankl.RepeatedBlocks.Matches.longList
+#print axioms Frankl.RepeatedBlocks.Matches.shortPair
+#print axioms Frankl.RepeatedBlocks.Matches.prefix
+#print axioms Frankl.RepeatedBlocks.Matches.single
+#print axioms Frankl.RepeatedBlocks.use_P1
+#print axioms Frankl.RepeatedBlocks.long_P2
+#print axioms Frankl.RepeatedBlocks.small_P2
+#print axioms Frankl.RepeatedBlocks.use_P2
+#print axioms Frankl.RepeatedBlocks.long_P3
+#print axioms Frankl.RepeatedBlocks.small_P3
+#print axioms Frankl.RepeatedBlocks.use_P3
+#print axioms Frankl.RepeatedBlocks.long_P4
+#print axioms Frankl.RepeatedBlocks.small_P4
+#print axioms Frankl.RepeatedBlocks.pair_P4
+#print axioms Frankl.RepeatedBlocks.first_P4
+#print axioms Frankl.RepeatedBlocks.use_P4
+#print axioms Frankl.RepeatedBlocks.long_D2
+#print axioms Frankl.RepeatedBlocks.small_D2
+#print axioms Frankl.RepeatedBlocks.use_D2
+#print axioms Frankl.RepeatedBlocks.long_D3
+#print axioms Frankl.RepeatedBlocks.small_D3
+#print axioms Frankl.RepeatedBlocks.use_D3
+#print axioms Frankl.RepeatedBlocks.long_D4
+#print axioms Frankl.RepeatedBlocks.small_D4
+#print axioms Frankl.RepeatedBlocks.pair_D4
+#print axioms Frankl.RepeatedBlocks.first_D4
+#print axioms Frankl.RepeatedBlocks.use_D4
+#print axioms Frankl.RepeatedBlocks.has_empty
+#print axioms Frankl.RepeatedBlocks.subset_unions
+#print axioms Frankl.RepeatedBlocks.joins_unions
+#print axioms Frankl.RepeatedBlocks.usual_sub
+#print axioms Frankl.RepeatedBlocks.usual_list
+#print axioms Frankl.RepeatedBlocks.read_P1
+#print axioms Frankl.RepeatedBlocks.read_P2
+#print axioms Frankl.RepeatedBlocks.read_P3
+#print axioms Frankl.RepeatedBlocks.read_P4
+#print axioms Frankl.RepeatedBlocks.read_D2
+#print axioms Frankl.RepeatedBlocks.read_D3
+#print axioms Frankl.RepeatedBlocks.read_D4
+#print axioms Frankl.RepeatedBlocks.rename_card
+#print axioms Frankl.RepeatedBlocks.rename_mark
+#print axioms Frankl.RepeatedBlocks.rename_closed
+#print axioms Frankl.RepeatedBlocks.rename_fit
+#print axioms Frankl.RepeatedBlocks.rename_list
+#print axioms Frankl.RepeatedBlocks.from_rows
+#print axioms Frankl.RepeatedBlocks.Bound.add
+#print axioms Frankl.RepeatedBlocks.Fits.sub
+#print axioms Frankl.RepeatedBlocks.copies_bound
+#print axioms Frankl.RepeatedBlocks.tags_bound
+#print axioms Frankl.RepeatedBlocks.twelve_points
+#print axioms Frankl.RepeatedBlocks.unused
+#print axioms Frankl.RepeatedBlocks.twelve_with_unused
+#check Frankl.RepeatedBlocks.ListOn.positive
+#check Frankl.RepeatedBlocks.pair_list
+#check Frankl.RepeatedBlocks.wins_transfer
+#check Frankl.RepeatedBlocks.box_mark_right
+#check Frankl.RepeatedBlocks.pair_wins
+#check Frankl.RepeatedBlocks.unit_list
+#check Frankl.RepeatedBlocks.parallel
+#check Frankl.RepeatedBlocks.scaled
+#check Frankl.RepeatedBlocks.product_lists
+#check Frankl.RepeatedBlocks.Products.total
+#check Frankl.RepeatedBlocks.base_strict
+#check Frankl.RepeatedBlocks.equal_size
+#check Frankl.RepeatedBlocks.total_nonpos
+#check Frankl.RepeatedBlocks.two_sizes
+#check Frankl.RepeatedBlocks.ListOn.reindex
+#check Frankl.RepeatedBlocks.Products.reindex
+#check Frankl.RepeatedBlocks.turned_list
+#check Frankl.RepeatedBlocks.turned_size
+#check Frankl.RepeatedBlocks.turned_total
+#check Frankl.RepeatedBlocks.one_rotation
+#check Frankl.RepeatedBlocks.two_rotations
+#check Frankl.RepeatedBlocks.on_tags
+#check Frankl.RepeatedBlocks.twelve
+#check Frankl.RepeatedBlocks.Fits.more
+#check Frankl.RepeatedBlocks.Fits.add
+#check Frankl.RepeatedBlocks.Fits.extension
+#check Frankl.RepeatedBlocks.Cover.more
+#check Frankl.RepeatedBlocks.Cover.add
+#check Frankl.RepeatedBlocks.adjacent
+#check Frankl.RepeatedBlocks.divide
+#check Frankl.RepeatedBlocks.reserve
+#check Frankl.RepeatedBlocks.simple_count
+#check Frankl.RepeatedBlocks.reserve_cost
+#check Frankl.RepeatedBlocks.wide_count
+#check Frankl.RepeatedBlocks.grid
+#check Frankl.RepeatedBlocks.multiply_bound
+#check Frankl.RepeatedBlocks.relative_bound
+#check Frankl.RepeatedBlocks.use_grid
+#check Frankl.RepeatedBlocks.append_list
+#check Frankl.RepeatedBlocks.append_total
+#check Frankl.RepeatedBlocks.Rotation.apply
+#check Frankl.RepeatedBlocks.Rotation.padded
+#check Frankl.RepeatedBlocks.Rotation.periodic
+#check Frankl.RepeatedBlocks.append_sizes
+#check Frankl.RepeatedBlocks.pad_mul
+#check Frankl.RepeatedBlocks.Pair.padded
+#check Frankl.RepeatedBlocks.Pair.apply
+#check Frankl.RepeatedBlocks.Pair.extend
+#check Frankl.RepeatedBlocks.zero_cover
+#check Frankl.RepeatedBlocks.scale_term
+#check Frankl.RepeatedBlocks.Power.apply
+#check Frankl.RepeatedBlocks.Short.all
+#check Frankl.RepeatedBlocks.no_components
+#check Frankl.RepeatedBlocks.ordinary
+#check Frankl.RepeatedBlocks.long_path
+#check Frankl.RepeatedBlocks.slot_sum
+#check Frankl.RepeatedBlocks.slot_prod
+#check Frankl.RepeatedBlocks.Matches.charge
+#check Frankl.RepeatedBlocks.Matches.power
+#check Frankl.RepeatedBlocks.Matches.rotation
+#check Frankl.RepeatedBlocks.Matches.pair
+#check Frankl.RepeatedBlocks.Matches.longList
+#check Frankl.RepeatedBlocks.Matches.shortPair
+#check Frankl.RepeatedBlocks.Matches.prefix
+#check Frankl.RepeatedBlocks.Matches.single
+#check Frankl.RepeatedBlocks.use_P1
+#check Frankl.RepeatedBlocks.long_P2
+#check Frankl.RepeatedBlocks.small_P2
+#check Frankl.RepeatedBlocks.use_P2
+#check Frankl.RepeatedBlocks.long_P3
+#check Frankl.RepeatedBlocks.small_P3
+#check Frankl.RepeatedBlocks.use_P3
+#check Frankl.RepeatedBlocks.long_P4
+#check Frankl.RepeatedBlocks.small_P4
+#check Frankl.RepeatedBlocks.pair_P4
+#check Frankl.RepeatedBlocks.first_P4
+#check Frankl.RepeatedBlocks.use_P4
+#check Frankl.RepeatedBlocks.long_D2
+#check Frankl.RepeatedBlocks.small_D2
+#check Frankl.RepeatedBlocks.use_D2
+#check Frankl.RepeatedBlocks.long_D3
+#check Frankl.RepeatedBlocks.small_D3
+#check Frankl.RepeatedBlocks.use_D3
+#check Frankl.RepeatedBlocks.long_D4
+#check Frankl.RepeatedBlocks.small_D4
+#check Frankl.RepeatedBlocks.pair_D4
+#check Frankl.RepeatedBlocks.first_D4
+#check Frankl.RepeatedBlocks.use_D4
+#check Frankl.RepeatedBlocks.has_empty
+#check Frankl.RepeatedBlocks.subset_unions
+#check Frankl.RepeatedBlocks.joins_unions
+#check Frankl.RepeatedBlocks.usual_sub
+#check Frankl.RepeatedBlocks.usual_list
+#check Frankl.RepeatedBlocks.read_P1
+#check Frankl.RepeatedBlocks.read_P2
+#check Frankl.RepeatedBlocks.read_P3
+#check Frankl.RepeatedBlocks.read_P4
+#check Frankl.RepeatedBlocks.read_D2
+#check Frankl.RepeatedBlocks.read_D3
+#check Frankl.RepeatedBlocks.read_D4
+#check Frankl.RepeatedBlocks.rename_card
+#check Frankl.RepeatedBlocks.rename_mark
+#check Frankl.RepeatedBlocks.rename_closed
+#check Frankl.RepeatedBlocks.rename_fit
+#check Frankl.RepeatedBlocks.rename_list
+#check Frankl.RepeatedBlocks.from_rows
+#check Frankl.RepeatedBlocks.Bound.add
+#check Frankl.RepeatedBlocks.Fits.sub
+#check Frankl.RepeatedBlocks.copies_bound
+#check Frankl.RepeatedBlocks.tags_bound
+#check Frankl.RepeatedBlocks.twelve_points
+#check Frankl.RepeatedBlocks.unused
+#check Frankl.RepeatedBlocks.twelve_with_unused

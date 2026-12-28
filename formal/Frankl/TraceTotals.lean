@@ -11,10 +11,11 @@ namespace Frankl.SmallExtension
 open Finset LocalWeights StopEvents Classes SingleFace Restricted
 
 variable {α : Type*} [DecidableEq α] {A B C H K P Q : CubeFamily α}
-  {X Y Z U V S W : Finset α} {i j : α}
+  {X Y Z U V W : Finset α} {i j : α}
+  {β : Type*} {S : Finset β}
 
 
-variable {T D : α → CubeFamily α} {G : CubeFamily α}
+variable {T D : β → CubeFamily α} {G : CubeFamily α}
 
 lemma read_trace (d : Disjoint U W) (a : A ⊆ U.powerset) (b : B ⊆ W.powerset)
     (x : X ∈ box A B) : X ∩ W ∈ B := by
@@ -38,7 +39,7 @@ theorem merge_mark (g : Traces S W D G) (d : Disjoint U W) (a : A ⊆ U.powerset
     (b : ∀ i ∈ S, T i ⊆ U.powerset) (hj : j ∈ U) :
     mark j (mergeRows U S A G T D) = mark j A + ∑ i ∈ S, (#(D i):ℝ)*mark j (T i) := by
   let f := fun i => box (T i) (D i)
-  have p : (S : Set α).PairwiseDisjoint f := by
+  have p : (S : Set β).PairwiseDisjoint f := by
     intro u hu v hv e
     refine box_disjoint d (b _ hu) (g.sub _ hu) (b _ hv) (g.sub _ hv) ?_
     refine disjoint_left.mpr fun X x y => disjoint_left.mp (g.apart _ hu) x ?_

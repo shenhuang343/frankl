@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](proof-zh.md) · [Lean criterion](../formal/Frankl/FaceNetwork.lean) · [Algorithm](algorithm.md) · [Verification](verification.md)
 
+**[Twelve new points for triples](triples.md).** Every non-FC triple system has such a witness regardless of the number of components. [中文证明](triples-zh.md) · [Lean construction](../formal/Frankl/TwelvePoints.lean) · [Classification check](verification.md#triple-extensions)
+
 **[Finite witnesses](witness.md).** Failure of FC can always be realized on at most $n^2+1$ points in total. The [constructor](extension.py) uses common new points to realize multiple copies of each test. [中文证明](witness-zh.md) · [Verification](verification.md#finite-extensions)
 
 **[The two restricted tests at optimal degree](degree.md).** They can fail strictly even on linear systems of the smallest admissible maximum degree and arbitrarily large incidence girth. [中文证明](degree-zh.md) · [Verification](verification.md#degree-counterexamples)

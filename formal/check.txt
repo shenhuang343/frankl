@@ -11180,19 +11180,20 @@ Frankl.SmallExtension.reduce_columns.{u_1} {ι : Type u_1} [Fintype ι] [Decidab
   ∃ n, |M.det| = 2 ^ S.card * ↑n
 Frankl.SmallExtension.det_multiple.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℝ} (k : ι)
   (p : ∀ (i : ι), Frankl.SmallExtension.ParityRow (M i)) : ∃ n, |M.det| = 2 ^ (Fintype.card ι - 1) * ↑n
-Frankl.SmallExtension.merge_fit.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {U S W : Finset α}
-  {T D : α → Frankl.CubeFamily α} {G : Frankl.CubeFamily α} (g : Frankl.SmallExtension.Traces S W D G)
-  (a : A ⊆ U.powerset) (b : ∀ i ∈ S, T i ⊆ U.powerset) : Frankl.SmallExtension.mergeRows U S A G T D ⊆ (U ∪ W).powerset
-Frankl.SmallExtension.outer_union.{u_1} {α : Type u_1} [DecidableEq α] {X Y U S W : Finset α}
-  {D : α → Frankl.CubeFamily α} {G : Frankl.CubeFamily α} (g : Frankl.SmallExtension.Traces S W D G)
+Frankl.SmallExtension.merge_fit.{u_1, u_2} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {U W : Finset α}
+  {β : Type u_2} {S : Finset β} {T D : β → Frankl.CubeFamily α} {G : Frankl.CubeFamily α}
+  (g : Frankl.SmallExtension.Traces S W D G) (a : A ⊆ U.powerset) (b : ∀ i ∈ S, T i ⊆ U.powerset) :
+  Frankl.SmallExtension.mergeRows U S A G T D ⊆ (U ∪ W).powerset
+Frankl.SmallExtension.outer_union.{u_1, u_2} {α : Type u_1} [DecidableEq α] {X Y U W : Finset α} {β : Type u_2}
+  {S : Finset β} {D : β → Frankl.CubeFamily α} {G : Frankl.CubeFamily α} (g : Frankl.SmallExtension.Traces S W D G)
   (x : X ∈ Frankl.Restricted.box U.powerset G) (y : Y ⊆ U ∪ W) : X ∪ Y ∈ Frankl.Restricted.box U.powerset G
 Frankl.SmallExtension.stable_product.{u_1} {α : Type u_1} [DecidableEq α] {A B C : Frankl.CubeFamily α} {X Y : Finset α}
   (t : Frankl.LocalWeights.Stable A B) (x : X ∈ Frankl.Restricted.box B C) (y : Y ∈ A) :
   X ∪ Y ∈ Frankl.Restricted.box B C
-Frankl.SmallExtension.merge_joined.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {U S W : Finset α}
-  {T D : α → Frankl.CubeFamily α} {G : Frankl.CubeFamily α} (g : Frankl.SmallExtension.Traces S W D G)
-  (a : A ⊆ U.powerset) (k : Frankl.LocalWeights.Joined A) (b : ∀ i ∈ S, T i ⊆ U.powerset)
-  (t : ∀ i ∈ S, Frankl.LocalWeights.Stable A (T i)) :
+Frankl.SmallExtension.merge_joined.{u_1, u_2} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {U W : Finset α}
+  {β : Type u_2} {S : Finset β} {T D : β → Frankl.CubeFamily α} {G : Frankl.CubeFamily α}
+  (g : Frankl.SmallExtension.Traces S W D G) (a : A ⊆ U.powerset) (k : Frankl.LocalWeights.Joined A)
+  (b : ∀ i ∈ S, T i ⊆ U.powerset) (t : ∀ i ∈ S, Frankl.LocalWeights.Stable A (T i)) :
   Frankl.LocalWeights.Joined (Frankl.SmallExtension.mergeRows U S A G T D)
 Frankl.SmallExtension.read_trace.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {X U W : Finset α}
   (d : Disjoint U W) (a : A ⊆ U.powerset) (b : B ⊆ W.powerset) (x : X ∈ Frankl.Restricted.box A B) : X ∩ W ∈ B
@@ -11202,17 +11203,19 @@ Frankl.SmallExtension.box_disjoint.{u_1} {α : Type u_1} [DecidableEq α] {A B H
 Frankl.SmallExtension.empty_disjoint.{u_1} {α : Type u_1} [DecidableEq α] {A H K : Frankl.CubeFamily α} {U W : Finset α}
   (d : Disjoint U W) (a : A ⊆ U.powerset) (h : H ⊆ U.powerset) (k : K ⊆ W.powerset) (s : ∅ ∉ K) :
   Disjoint A (Frankl.Restricted.box H K)
-Frankl.SmallExtension.merge_mark.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {U S W : Finset α}
-  {j : α} {T D : α → Frankl.CubeFamily α} {G : Frankl.CubeFamily α} (g : Frankl.SmallExtension.Traces S W D G)
-  (d : Disjoint U W) (a : A ⊆ U.powerset) (b : ∀ i ∈ S, T i ⊆ U.powerset) (hj : j ∈ U) :
+Frankl.SmallExtension.merge_mark.{u_1, u_2} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {U W : Finset α}
+  {j : α} {β : Type u_2} {S : Finset β} {T D : β → Frankl.CubeFamily α} {G : Frankl.CubeFamily α}
+  (g : Frankl.SmallExtension.Traces S W D G) (d : Disjoint U W) (a : A ⊆ U.powerset) (b : ∀ i ∈ S, T i ⊆ U.powerset)
+  (hj : j ∈ U) :
   Frankl.SingleFace.mark j (Frankl.SmallExtension.mergeRows U S A G T D) =
     Frankl.SingleFace.mark j A + ∑ i ∈ S, ↑(Finset.card (D i)) * Frankl.SingleFace.mark j (T i)
-Frankl.SmallExtension.tag_names.{u_1} {α : Type u_1} [DecidableEq α] {S W : Finset α} {r : ℕ}
+Frankl.SmallExtension.tag_names.{u_1, u_2} {α : Type u_1} {W : Finset α} {β : Type u_2} {S : Finset β} {r : ℕ}
   (h : S.card ≤ W.card.choose r) : ∃ f, (∀ i ∈ S, f i ⊆ W ∧ (f i).card = r) ∧ Set.InjOn f ↑S
 Frankl.SmallExtension.heavy_rising.{u_1} {α : Type u_1} [DecidableEq α] (W : Finset α) (r : ℕ) :
   Frankl.Rising W ({x ∈ W.powerset | r < x.card})
-Frankl.SmallExtension.middle_tags.{u_1} {α : Type u_1} [DecidableEq α] {S W : Finset α} {r : ℕ} (p : 0 < r)
-  (h : S.card ≤ W.card.choose r) : ∃ D G, Frankl.SmallExtension.Traces S W D G ∧ ∀ i ∈ S, Finset.card (D i) = 1
+Frankl.SmallExtension.middle_tags.{u_1, u_2} {α : Type u_1} [DecidableEq α] {W : Finset α} {β : Type u_2} {S : Finset β}
+  {r : ℕ} (p : 0 < r) (h : S.card ≤ W.card.choose r) :
+  ∃ D G, Frankl.SmallExtension.Traces S W D G ∧ ∀ i ∈ S, Finset.card (D i) = 1
 Frankl.SmallExtension.encode.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {V W : Finset α}
   {T : α → Frankl.CubeFamily α} {c : α → ℕ} {M : Finset α} {r : ℕ} (t : ∀ i ∈ V, Frankl.SingleFace.Simple V P i (T i))
   (a : A ⊆ V.powerset) (k : Frankl.LocalWeights.Joined A) (u : ∀ i ∈ V, A ⊆ T i) (d : Disjoint V W)
@@ -11232,11 +11235,494 @@ Frankl.SmallExtension.encode_on.{u_1} {α : Type u_1} [DecidableEq α] {A P : Fr
       A ⊆ F ∧
         ∀ j ∈ V,
           Frankl.SingleFace.mark j F = Frankl.SingleFace.mark j A + ∑ i ∈ V, ↑(c i) * Frankl.SingleFace.mark j (T i)
+'Frankl.RepeatedBlocks.ListOn.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.pair_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.wins_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.box_mark_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.pair_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.unit_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.product_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Products.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.base_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.equal_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.total_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.two_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.ListOn.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Products.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.turned_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.turned_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.turned_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.one_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.two_rotations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.on_tags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Fits.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Fits.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Fits.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Cover.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Cover.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.simple_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.reserve_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.wide_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.multiply_bound' depends on axioms: [propext]
+'Frankl.RepeatedBlocks.relative_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.use_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.append_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.append_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Rotation.apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Rotation.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Rotation.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.append_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.pad_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Pair.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Pair.apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Pair.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.zero_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.scale_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Power.apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Short.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.no_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.long_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.slot_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.slot_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Matches.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Matches.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Matches.rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Matches.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Matches.longList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Matches.shortPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Matches.prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Matches.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.use_P1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.long_P2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.small_P2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.use_P2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.long_P3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.small_P3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.use_P3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.long_P4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.small_P4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.pair_P4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.first_P4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.use_P4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.long_D2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.small_D2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.use_D2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.long_D3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.small_D3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.use_D3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.long_D4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.small_D4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.pair_D4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.first_D4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.use_D4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.has_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.subset_unions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.joins_unions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.usual_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.usual_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.read_P1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.read_P2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.read_P3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.read_P4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.read_D2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.read_D3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.read_D4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.rename_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.rename_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.rename_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.rename_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.rename_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.from_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Bound.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.Fits.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.copies_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.tags_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.twelve_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.unused' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RepeatedBlocks.twelve_with_unused' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.RepeatedBlocks.ListOn.positive.{u_1, u_2} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {V : Finset α}
+  {β : Type u_2} {R : β → Frankl.CubeFamily α} (p : Frankl.RepeatedBlocks.ListOn V B R) (u : β) : 0 < Finset.card (R u)
+Frankl.RepeatedBlocks.pair_list.{u_1, u_2, u_3} {α : Type u_1} [DecidableEq α] {B C : Frankl.CubeFamily α}
+  {V W : Finset α} {β : Type u_2} {γ : Type u_3} {R : β → Frankl.CubeFamily α} {D : γ → Frankl.CubeFamily α}
+  (p : Frankl.RepeatedBlocks.ListOn V B R) (q : Frankl.RepeatedBlocks.ListOn W C D) :
+  Frankl.RepeatedBlocks.ListOn (V ∪ W) (Frankl.Restricted.box B C) fun u =>
+    Sum.elim (fun v => Frankl.Restricted.box (R v) W.powerset) (fun v => Frankl.Restricted.box V.powerset (D v)) u
+Frankl.RepeatedBlocks.wins_transfer {a b x y : ℝ} (p : 0 < a) (d : a ≤ b) (t : y ≤ 0) (u : x + y < 0) :
+  b * y ≤ 0 ∧ a * x + b * y < 0
+Frankl.RepeatedBlocks.box_mark_right.{u_1} {α : Type u_1} [DecidableEq α] {B C : Frankl.CubeFamily α} {V W : Finset α}
+  {j : α} (d : Disjoint V W) (b : B ⊆ V.powerset) (c : C ⊆ W.powerset) (u : j ∈ W) :
+  Frankl.SingleFace.mark j (Frankl.Restricted.box B C) = ↑(Finset.card B) * Frankl.SingleFace.mark j C
+Frankl.RepeatedBlocks.pair_wins.{u_1, u_2, u_3} {α : Type u_1} [DecidableEq α] {B C : Frankl.CubeFamily α}
+  {V W : Finset α} {β : Type u_2} {γ : Type u_3} {R : β → Frankl.CubeFamily α} {D : γ → Frankl.CubeFamily α} [Fintype β]
+  [Fintype γ] (p : Frankl.RepeatedBlocks.ListOn V B R) (q : Frankl.RepeatedBlocks.ListOn W C D) (d : Disjoint V W)
+  (w : Frankl.RepeatedBlocks.Wins V B R) (z : Frankl.RepeatedBlocks.Wins W C D) :
+  Frankl.RepeatedBlocks.Wins (V ∪ W) (Frankl.Restricted.box B C) fun u =>
+    Sum.elim (fun v => Frankl.Restricted.box (R v) W.powerset) (fun v => Frankl.Restricted.box V.powerset (D v)) u
+Frankl.RepeatedBlocks.unit_list.{u_1, u_4} {α : Type u_1} [DecidableEq α] (β : Type u_4) :
+  Frankl.RepeatedBlocks.ListOn ∅ {∅} fun x => {∅}
+Frankl.RepeatedBlocks.parallel.{u_1, u_2} {α : Type u_1} [DecidableEq α] {B C : Frankl.CubeFamily α} {U W : Finset α}
+  {β : Type u_2} {R : β → Frankl.CubeFamily α} (k : Frankl.RepeatedBlocks.ListOn U B R) {D : β → Frankl.CubeFamily α}
+  (l : Frankl.RepeatedBlocks.ListOn W C D) :
+  Frankl.RepeatedBlocks.ListOn (U ∪ W) (Frankl.Restricted.box B C) fun u => Frankl.Restricted.box (R u) (D u)
+Frankl.RepeatedBlocks.scaled {x y : ℝ} {a b c : ℕ} (h : x * ↑a = ↑b * y) : ↑c * x * ↑a = ↑(c * b) * y
+Frankl.RepeatedBlocks.product_lists.{u_1, u_2, u_3} {α : Type u_1} [DecidableEq α] {β : Type u_2} {ι : Type u_3}
+  {I : Finset ι} {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {h : ι → β → Frankl.CubeFamily α}
+  (d : (↑I).PairwiseDisjoint v) (p : ∀ i ∈ I, Frankl.RepeatedBlocks.ListOn (v i) (b i) (h i)) :
+  ∃ B R, Frankl.RepeatedBlocks.Products I v b h B R
+Frankl.RepeatedBlocks.Products.total.{u_1, u_2, u_3} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {j : α}
+  {β : Type u_2} {ι : Type u_3} {I : Finset ι} {v : ι → Finset α} {b : ι → Frankl.CubeFamily α}
+  {h : ι → β → Frankl.CubeFamily α} {R : β → Frankl.CubeFamily α} [Fintype β]
+  (g : Frankl.RepeatedBlocks.Products I v b h B R) (p : ∀ i ∈ I, Frankl.RepeatedBlocks.ListOn (v i) (b i) (h i)) {i : ι}
+  (u : i ∈ I) (e : j ∈ v i) {K : ℕ} (z : ∀ (w : β), Finset.card (R w) = K) :
+  ∑ w, Frankl.SingleFace.mark j (R w) = ↑K * ∑ w, Frankl.RepeatedBlocks.relative j (h i w)
+Frankl.RepeatedBlocks.base_strict.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} (x : ∅ ∈ B) (j : α) :
+  Frankl.SingleFace.mark j B < ↑(Finset.card B)
+Frankl.RepeatedBlocks.equal_size.{u_1, u_2, u_3} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {β : Type u_2}
+  {ι : Type u_3} {I : Finset ι} {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {h : ι → β → Frankl.CubeFamily α}
+  {R : β → Frankl.CubeFamily α} [Fintype β] (g : Frankl.RepeatedBlocks.Products I v b h B R)
+  (p : ∀ i ∈ I, Frankl.RepeatedBlocks.ListOn (v i) (b i) (h i)) {K : ℕ}
+  (z : ∀ (w : β), ∏ i ∈ I, Finset.card (h i w) = K)
+  (l : ∀ i ∈ I, ∀ j ∈ v i, ↑K * ∑ w, Frankl.RepeatedBlocks.relative j (h i w) ≤ -↑(Finset.card B)) :
+  Frankl.RepeatedBlocks.Wins (I.biUnion v) B R
+Frankl.RepeatedBlocks.total_nonpos.{u_1, u_2, u_3} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α}
+  {β : Type u_2} {ι : Type u_3} {I : Finset ι} {v : ι → Finset α} {b : ι → Frankl.CubeFamily α}
+  {h : ι → β → Frankl.CubeFamily α} {R : β → Frankl.CubeFamily α} [Fintype β]
+  (g : Frankl.RepeatedBlocks.Products I v b h B R) (p : ∀ i ∈ I, Frankl.RepeatedBlocks.ListOn (v i) (b i) (h i)) {K : ℕ}
+  (z : ∀ (w : β), ∏ i ∈ I, Finset.card (h i w) = K)
+  (l : ∀ i ∈ I, ∀ j ∈ v i, ∑ w, Frankl.RepeatedBlocks.relative j (h i w) ≤ -1) [Nonempty β] :
+  Frankl.RepeatedBlocks.Wins (I.biUnion v) B R
+Frankl.RepeatedBlocks.two_sizes.{u_1, u_2, u_3} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {β : Type u_2}
+  {ι : Type u_3} {I : Finset ι} {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {h : ι → β → Frankl.CubeFamily α}
+  {R : β → Frankl.CubeFamily α} [Fintype β] (g : Frankl.RepeatedBlocks.Products I v b h B R)
+  (p : ∀ i ∈ I, Frankl.RepeatedBlocks.ListOn (v i) (b i) (h i)) {K : ℕ}
+  (z : ∀ (w : β), ∏ i ∈ I, Finset.card (h i w) = K) {D : β → Frankl.CubeFamily α} {f : ι → β → Frankl.CubeFamily α}
+  (g' : Frankl.RepeatedBlocks.Products I v b f B D) (p' : ∀ i ∈ I, Frankl.RepeatedBlocks.ListOn (v i) (b i) (f i))
+  {N : ℕ} (z' : ∀ (w : β), ∏ i ∈ I, Finset.card (f i w) = N)
+  (l :
+    ∀ i ∈ I,
+      ∀ j ∈ v i,
+        ↑K * ∑ w, Frankl.RepeatedBlocks.relative j (h i w) + ↑N * ∑ w, Frankl.RepeatedBlocks.relative j (f i w) ≤
+          -↑(Finset.card B)) :
+  Frankl.RepeatedBlocks.Wins (I.biUnion v) B fun u => Sum.elim R D u
+Frankl.RepeatedBlocks.ListOn.reindex.{u_1, u_2, u_3} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α}
+  {V : Finset α} {β : Type u_2} {γ : Type u_3} {R : β → Frankl.CubeFamily α} (l : Frankl.RepeatedBlocks.ListOn V B R)
+  (f : γ → β) : Frankl.RepeatedBlocks.ListOn V B (R ∘ f)
+Frankl.RepeatedBlocks.Products.reindex.{u_1, u_2, u_3, u_4} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α}
+  {β : Type u_2} {γ : Type u_3} {ι : Type u_4} {I : Finset ι} {v : ι → Finset α} {b : ι → Frankl.CubeFamily α}
+  {h : ι → β → Frankl.CubeFamily α} {R : β → Frankl.CubeFamily α} (g : Frankl.RepeatedBlocks.Products I v b h B R)
+  (f : γ → β) : Frankl.RepeatedBlocks.Products I v b (fun i => h i ∘ f) B (R ∘ f)
+Frankl.RepeatedBlocks.turned_list.{u_1, u_2} {α : Type u_1} [DecidableEq α] {β : Type u_2} [AddGroup β]
+  {a : β → Finset α} {E : β → Frankl.CubeFamily α} {T : β → β → Frankl.CubeFamily α}
+  (p : ∀ (i : β), Frankl.RepeatedBlocks.ListOn (a i) (E i) (T i)) (i : β) :
+  Frankl.RepeatedBlocks.ListOn (a i) (E i) (Frankl.RepeatedBlocks.turn T i)
+Frankl.RepeatedBlocks.turned_size.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype β] [AddGroup β]
+  {T : β → β → Frankl.CubeFamily α} {s : β → ℕ} (y : ∀ (i w : β), Finset.card (T i w) = s w) (w : β) :
+  ∏ i, Finset.card (Frankl.RepeatedBlocks.turn T i w) = ∏ i, s i
+Frankl.RepeatedBlocks.turned_total.{u_1, u_2} {α : Type u_1} [DecidableEq α] {β : Type u_2} [Fintype β] [AddGroup β]
+  (T : β → β → Frankl.CubeFamily α) (i : β) (j : α) :
+  ∑ w, Frankl.RepeatedBlocks.relative j (Frankl.RepeatedBlocks.turn T i w) =
+    ∑ w, Frankl.RepeatedBlocks.relative j (T i w)
+Frankl.RepeatedBlocks.one_rotation.{u_1, u_2} {α : Type u_1} [DecidableEq α] {β : Type u_2} [Fintype β] [AddGroup β]
+  {a : β → Finset α} {E : β → Frankl.CubeFamily α} {T : β → β → Frankl.CubeFamily α} {s : β → ℕ}
+  (d : Set.univ.PairwiseDisjoint a) (p : ∀ (i : β), Frankl.RepeatedBlocks.ListOn (a i) (E i) (T i))
+  (y : ∀ (i w : β), Finset.card (T i w) = s w)
+  (l : ∀ (i : β), ∀ j ∈ a i, ∑ w, Frankl.RepeatedBlocks.relative j (T i w) ≤ -1) :
+  ∃ B R,
+    Frankl.RepeatedBlocks.Products Finset.univ a E (Frankl.RepeatedBlocks.turn T) B R ∧
+      Frankl.RepeatedBlocks.Wins (Finset.univ.biUnion a) B R
+Frankl.RepeatedBlocks.two_rotations.{u_1, u_2} {α : Type u_1} [DecidableEq α] {β : Type u_2} [Fintype β] [AddGroup β]
+  {a : β → Finset α} {E : β → Frankl.CubeFamily α} {T D : β → β → Frankl.CubeFamily α} {s t : β → ℕ}
+  (d : Set.univ.PairwiseDisjoint a) (p : ∀ (i : β), Frankl.RepeatedBlocks.ListOn (a i) (E i) (T i))
+  (q : ∀ (i : β), Frankl.RepeatedBlocks.ListOn (a i) (E i) (D i)) (y : ∀ (i w : β), Finset.card (T i w) = s w)
+  (z : ∀ (i w : β), Finset.card (D i w) = t w)
+  (l :
+    ∀ (i : β),
+      ∀ j ∈ a i,
+        ↑(∏ w, s w) * ∑ w, Frankl.RepeatedBlocks.relative j (T i w) +
+            ↑(∏ w, t w) * ∑ w, Frankl.RepeatedBlocks.relative j (D i w) ≤
+          -↑(∏ k, Finset.card (E k))) :
+  ∃ B R,
+    Frankl.RepeatedBlocks.ListOn (Finset.univ.biUnion a) B R ∧
+      (∀ (i : β), E i ⊆ B) ∧ Frankl.RepeatedBlocks.Wins (Finset.univ.biUnion a) B R
+Frankl.RepeatedBlocks.on_tags.{u_1, u_2} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {V W : Finset α}
+  {β : Type u_2} [Fintype β] {R : β → Frankl.CubeFamily α} {r : ℕ} (p : Frankl.RepeatedBlocks.ListOn V B R)
+  (w : Frankl.RepeatedBlocks.Wins V B R) (d : Disjoint V W) (h : 0 < r) (c : Fintype.card β ≤ W.card.choose r) :
+  ∃ F ⊆ (V ∪ W).powerset, Frankl.LocalWeights.Joined F ∧ B ⊆ F ∧ ∀ j ∈ V, 2 * {x ∈ F | j ∈ x}.card < F.card
+Frankl.RepeatedBlocks.twelve.{u_1, u_2} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {V W : Finset α}
+  {β : Type u_2} [Fintype β] {R : β → Frankl.CubeFamily α} (p : Frankl.RepeatedBlocks.ListOn V B R)
+  (w : Frankl.RepeatedBlocks.Wins V B R) (d : Disjoint V W) (s : W.card = 12) (c : Fintype.card β ≤ 924) :
+  ∃ F ⊆ (V ∪ W).powerset, Frankl.LocalWeights.Joined F ∧ B ⊆ F ∧ ∀ j ∈ V, 2 * {x ∈ F | j ∈ x}.card < F.card
+Frankl.RepeatedBlocks.Fits.more.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {m n : ℕ}
+  (f : Frankl.RepeatedBlocks.Fits V P m) (e : m ≤ n) : Frankl.RepeatedBlocks.Fits V P n
+Frankl.RepeatedBlocks.Fits.add.{u_1} {α : Type u_1} [DecidableEq α] {P Q : Frankl.CubeFamily α} {V W : Finset α}
+  {m n : ℕ} (f : Frankl.RepeatedBlocks.Fits V P m) (g : Frankl.RepeatedBlocks.Fits W Q n) (d : Disjoint V W) :
+  Frankl.RepeatedBlocks.Fits (V ∪ W) (P ∪ Q) (m + n)
+Frankl.RepeatedBlocks.Fits.extension.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V W : Finset α}
+  (f : Frankl.RepeatedBlocks.Fits V P 924) (d : Disjoint V W) (e : W.card = 12) :
+  ∃ F ⊆ (V ∪ W).powerset, Frankl.LocalWeights.Joined F ∧ P ⊆ F ∧ ∀ j ∈ V, 2 * {x ∈ F | j ∈ x}.card < F.card
+Frankl.RepeatedBlocks.Cover.more.{u_1, u_2} {α : Type u_1} [DecidableEq α] {m k l : ℕ} {ι : Type u_2} {I : Finset ι}
+  {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} (p : Frankl.RepeatedBlocks.Cover I v b m k) (e : k ≤ l) :
+  Frankl.RepeatedBlocks.Cover I v b m l
+Frankl.RepeatedBlocks.Cover.add.{u_1, u_2} {α : Type u_1} [DecidableEq α] {m n k l : ℕ} {ι : Type u_2} {I : Finset ι}
+  {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} (d : (↑I).PairwiseDisjoint v)
+  (p : Frankl.RepeatedBlocks.Cover I v b m k) (q : Frankl.RepeatedBlocks.Cover I v b n l) :
+  Frankl.RepeatedBlocks.Cover I v b (m + n) (k + l)
+Frankl.RepeatedBlocks.adjacent.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} {I : Finset ι}
+  {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {t g q r : ℕ} (d : (↑I).PairwiseDisjoint v)
+  (p : Frankl.RepeatedBlocks.Periodic I v b t) (gt : t ≤ g) (rq : r ≤ q) :
+  Frankl.RepeatedBlocks.Cover I v b (q * g + r) (2 * g + 1)
+Frankl.RepeatedBlocks.divide.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} {I : Finset ι} {v : ι → Finset α}
+  {b : ι → Frankl.CubeFamily α} {t q : ℕ} (d : (↑I).PairwiseDisjoint v) (p : Frankl.RepeatedBlocks.Periodic I v b t)
+  (u : 0 < q) (r : ℕ) : Frankl.RepeatedBlocks.Cover I v b (q * t + r) (2 * (t + r / q) + 1)
+Frankl.RepeatedBlocks.reserve.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} {I : Finset ι} {v : ι → Finset α}
+  {b : ι → Frankl.CubeFamily α} {k l t q r : ℕ} (d : (↑I).PairwiseDisjoint v)
+  (p : Frankl.RepeatedBlocks.Periodic I v b t) (z : k ≤ r) (a : Frankl.RepeatedBlocks.Cover I v b (k + (r - k) % q) l) :
+  Frankl.RepeatedBlocks.Cover I v b (q * t + r) (t + (r - k) / q + l)
+Frankl.RepeatedBlocks.simple_count.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} {I : Finset ι}
+  {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {t : ℕ} (d : (↑I).PairwiseDisjoint v)
+  (p : Frankl.RepeatedBlocks.Periodic I v b t) (h : 0 < t) (z : ∀ r < t, Frankl.RepeatedBlocks.Cover I v b r (3 * t))
+  (m : ℕ) : Frankl.RepeatedBlocks.Cover I v b m (3 * t)
+Frankl.RepeatedBlocks.reserve_cost {n k l t q r : ℕ} (a : Frankl.RepeatedBlocks.Parameters t k n l) (x : r < t)
+  (y : 2 ≤ q) (h : 4 * q ≤ r) : t + (r - k) / q + 2 * (k + (r - k) % q) ≤ n
+Frankl.RepeatedBlocks.wide_count.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} {I : Finset ι}
+  {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {n k l t : ℕ} (d : (↑I).PairwiseDisjoint v)
+  (p : Frankl.RepeatedBlocks.Periodic I v b t) (a : Frankl.RepeatedBlocks.Parameters t k n l)
+  (z : ∀ r < k, Frankl.RepeatedBlocks.Cover I v b r n)
+  (s : ∀ (r : ℕ), 4 * r + 4 < k → Frankl.RepeatedBlocks.Cover I v b r l)
+  (x : ∀ r ≥ k, Frankl.RepeatedBlocks.Cover I v b r (2 * r)) (m : ℕ) : Frankl.RepeatedBlocks.Cover I v b m n
+Frankl.RepeatedBlocks.grid.{u_2} {β γ : Type} [Fintype β] [Fintype γ] [AddGroup β] {ι : Type u_2} {I : Finset ι}
+  (e : I.card = Fintype.card γ * Fintype.card β) (s : β → ℕ) :
+  ∃ f, ∀ (w : β), ∏ i ∈ I, s (f i + w) = (∏ j, s j) ^ Fintype.card γ
+Frankl.RepeatedBlocks.multiply_bound {a D h k : ℕ} (d : D * a ^ k ≤ h) (m : ℕ) (p : 0 < m) : D * a ^ (m * k) ≤ h ^ m
+Frankl.RepeatedBlocks.relative_bound {a D h : ℕ} {x : ℝ} (p : 0 < D) (d : D * a ≤ h) (x0 : ↑D * x ≤ -1) : ↑h * x ≤ -↑a
+Frankl.RepeatedBlocks.use_grid.{u_1, u_2} {α : Type u_1} [DecidableEq α] {β γ : Type} [Fintype β] [Fintype γ]
+  [AddGroup β] {ι : Type u_2} {I : Finset ι} {v : ι → Finset α} {b : ι → Frankl.CubeFamily α}
+  {t : ι → β → Frankl.CubeFamily α} {s : β → ℕ} {a D : ℕ} (e : I.card = Fintype.card γ * Fintype.card β)
+  (d : (↑I).PairwiseDisjoint v) (p : ∀ i ∈ I, Frankl.RepeatedBlocks.ListOn (v i) (b i) (t i))
+  (z : ∀ i ∈ I, Finset.card (b i) = a) (y : ∀ i ∈ I, ∀ (u : β), Finset.card (t i u) = s u) (u : 0 < D)
+  (l : D * a ^ Fintype.card β ≤ ∏ j, s j)
+  (r : ∀ i ∈ I, ∀ j ∈ v i, ↑D * ∑ w, Frankl.RepeatedBlocks.relative j (t i w) ≤ -1) :
+  Frankl.RepeatedBlocks.Fits (I.biUnion v) (I.biUnion b) (Fintype.card β)
+Frankl.RepeatedBlocks.append_list.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {V : Finset α} {m : ℕ}
+  {t : Fin m → Frankl.CubeFamily α} (l : Frankl.RepeatedBlocks.ListOn V B t) (k : ℕ) :
+  Frankl.RepeatedBlocks.ListOn V B (Frankl.RepeatedBlocks.appendCube k V t)
+Frankl.RepeatedBlocks.append_total.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {j : α} {m : ℕ} (k : ℕ)
+  (e : j ∈ V) (t : Fin m → Frankl.CubeFamily α) :
+  ∑ w, Frankl.RepeatedBlocks.relative j (Frankl.RepeatedBlocks.appendCube k V t w) =
+    ∑ w, Frankl.RepeatedBlocks.relative j (t w)
+Frankl.RepeatedBlocks.Rotation.apply.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} {I : Finset ι}
+  {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {m : ℕ} (d : (↑I).PairwiseDisjoint v)
+  (z : Frankl.RepeatedBlocks.Rotation I v b m) (h : 0 < m) (q : ℕ) : Frankl.RepeatedBlocks.Cover I v b (q * m) m
+Frankl.RepeatedBlocks.Rotation.padded.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} {I : Finset ι}
+  {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {n m : ℕ} (z : Frankl.RepeatedBlocks.Rotation I v b m)
+  (f : ∀ i ∈ I, (v i).card = n) (k : ℕ) (y : I.Nonempty) : Frankl.RepeatedBlocks.Rotation I v b (m + k)
+Frankl.RepeatedBlocks.Rotation.periodic.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} {I : Finset ι}
+  {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {n m : ℕ} (z : Frankl.RepeatedBlocks.Rotation I v b m)
+  (d : (↑I).PairwiseDisjoint v) (f : ∀ i ∈ I, (v i).card = n) (h : 0 < m) (y : I.Nonempty) :
+  Frankl.RepeatedBlocks.Periodic I v b m
+Frankl.RepeatedBlocks.append_sizes.{u_1} {α : Type u_1} {V : Finset α} {n m : ℕ} {s : Fin m → ℕ}
+  {t : Fin m → Frankl.CubeFamily α} (k : ℕ) (p : V.card = n) (z : ∀ (u : Fin m), Finset.card (t u) = s u)
+  (u : Fin (m + k)) : Finset.card (Frankl.RepeatedBlocks.appendCube k V t u) = Frankl.RepeatedBlocks.padSizes n k s u
+Frankl.RepeatedBlocks.pad_mul {m : ℕ} (n k : ℕ) (s : Fin m → ℕ) :
+  ∏ u, Frankl.RepeatedBlocks.padSizes n k s u = (∏ u, s u) * (2 ^ n) ^ k
+Frankl.RepeatedBlocks.Pair.padded.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} {I : Finset ι}
+  {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {n m : ℕ} (z : Frankl.RepeatedBlocks.Pair I v b m)
+  (f : ∀ i ∈ I, (v i).card = n) (k : ℕ) : Frankl.RepeatedBlocks.Pair I v b (m + k)
+Frankl.RepeatedBlocks.Pair.apply.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} {I : Finset ι}
+  {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {m : ℕ} (z : Frankl.RepeatedBlocks.Pair I v b m)
+  (d : (↑I).PairwiseDisjoint v) (h : 0 < m) : Frankl.RepeatedBlocks.Cover I v b m (2 * m)
+Frankl.RepeatedBlocks.Pair.extend.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} {I : Finset ι}
+  {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {n m k : ℕ} (z : Frankl.RepeatedBlocks.Pair I v b m)
+  (d : (↑I).PairwiseDisjoint v) (f : ∀ i ∈ I, (v i).card = n) (h : 0 < m) (u : m ≤ k) :
+  Frankl.RepeatedBlocks.Cover I v b k (2 * k)
+Frankl.RepeatedBlocks.zero_cover.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} (I : Finset ι)
+  (v : ι → Finset α) (b : ι → Frankl.CubeFamily α) (k : ℕ) : Frankl.RepeatedBlocks.Cover I v b 0 k
+Frankl.RepeatedBlocks.scale_term {m : ℕ} {x y : ℝ} {a : ℕ} (e : x * ↑a = ↑(a ^ m) * y) (u : 0 < a) (p : 0 < m) :
+  x = ↑a ^ (m - 1) * y
+Frankl.RepeatedBlocks.Power.apply.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} {I : Finset ι}
+  {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {m k : ℕ} (t : Frankl.RepeatedBlocks.Power I v b m k)
+  (d : (↑I).PairwiseDisjoint v) : Frankl.RepeatedBlocks.Cover I v b m k
+Frankl.RepeatedBlocks.Short.all.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} {I : Finset ι}
+  {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {k M : ℕ} (d : (↑I).PairwiseDisjoint v)
+  (s : Frankl.RepeatedBlocks.Short I v b k M) (r : ℕ) (h : r < k) : Frankl.RepeatedBlocks.Cover I v b r M
+Frankl.RepeatedBlocks.no_components.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} (v : ι → Finset α)
+  (b : ι → Frankl.CubeFamily α) (M : ℕ) : Frankl.RepeatedBlocks.Fits (∅.biUnion v) (∅.biUnion b) M
+Frankl.RepeatedBlocks.ordinary.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} {I : Finset ι}
+  {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {n t : ℕ} (d : (↑I).PairwiseDisjoint v) (f : ∀ i ∈ I, (v i).card = n)
+  (z : Frankl.RepeatedBlocks.Rotation I v b t) (h : 0 < t) (s : Frankl.RepeatedBlocks.Short I v b t (3 * t)) :
+  Frankl.RepeatedBlocks.Fits (I.biUnion v) (I.biUnion b) (3 * t)
+Frankl.RepeatedBlocks.long_path.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} {I : Finset ι}
+  {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {n t k M N : ℕ} (d : (↑I).PairwiseDisjoint v)
+  (f : ∀ i ∈ I, (v i).card = n) (z : Frankl.RepeatedBlocks.Rotation I v b t) (p : Frankl.RepeatedBlocks.Pair I v b k)
+  (a : Frankl.RepeatedBlocks.Parameters t k M N)
+  (s : Frankl.RepeatedBlocks.Short I v b k M ∨ k ≤ 34 ∧ Frankl.RepeatedBlocks.Short I v b 18 (M / 2))
+  (u : Frankl.RepeatedBlocks.Short I v b ((k - 1) / 4) N) : Frankl.RepeatedBlocks.Fits (I.biUnion v) (I.biUnion b) M
+Frankl.RepeatedBlocks.slot_sum {n m : ℕ} {c : Fin n → ℕ} (h : ∑ j, c j = m) (f : Fin n → ℝ) :
+  ∑ i, f (Frankl.RepeatedBlocks.slot h i) = ∑ j, ↑(c j) * f j
+Frankl.RepeatedBlocks.slot_prod {n m : ℕ} {c : Fin n → ℕ} (h : ∑ j, c j = m) (f : Fin n → ℕ) :
+  ∏ i, f (Frankl.RepeatedBlocks.slot h i) = ∏ j, f j ^ c j
+Frankl.RepeatedBlocks.Matches.charge.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} {I : Finset ι}
+  {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {n m l : ℕ} {A' : Frankl.RepeatedBlocks.Table n l} {c : Fin n → ℕ}
+  {t : ι → Fin n → Frankl.CubeFamily α} (p : Frankl.RepeatedBlocks.Matches I v b A' t)
+  (z : ∀ (i : Fin n), A'.den / A'.size i * A'.size i = A'.den) {j : α} {i : ι} (hi : i ∈ I) {w : Fin l}
+  (x : ∀ (k : Fin n), Frankl.SingleFace.mark j (t i k) = ↑(A'.row k w)) (h : ∑ j, c j = m) :
+  ↑A'.den * ∑ q, Frankl.RepeatedBlocks.relative j (t i (Frankl.RepeatedBlocks.slot h q)) = ↑(A'.total c w)
+Frankl.RepeatedBlocks.Matches.power.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} {I : Finset ι}
+  {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {n m l : ℕ} {A' : Frankl.RepeatedBlocks.Table n l} {c : Fin n → ℕ}
+  {t : ι → Fin n → Frankl.CubeFamily α} (p : Frankl.RepeatedBlocks.Matches I v b A' t)
+  (h : ∀ (j : Fin l), A'.synchronous c m j < 0) : Frankl.RepeatedBlocks.Power I v b m (∑ i, c i)
+Frankl.RepeatedBlocks.Matches.rotation.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} {I : Finset ι}
+  {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {n m l : ℕ} {A' : Frankl.RepeatedBlocks.Table n l} {c : Fin n → ℕ}
+  {t : ι → Fin n → Frankl.CubeFamily α} (p : Frankl.RepeatedBlocks.Matches I v b A' t) (d : 0 < A'.den)
+  (z : ∀ (i : Fin n), A'.den / A'.size i * A'.size i = A'.den) (h : ∑ j, c j = m) (r : A'.den * A'.a ^ m ≤ A'.mass c) :
+  (∀ (j : Fin l), A'.total c j ≤ -1) → Frankl.RepeatedBlocks.Rotation I v b m
+Frankl.RepeatedBlocks.Matches.pair.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} {I : Finset ι}
+  {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {n m l : ℕ} {A' : Frankl.RepeatedBlocks.Table n l} {c u : Fin n → ℕ}
+  {t : ι → Fin n → Frankl.CubeFamily α} (p : Frankl.RepeatedBlocks.Matches I v b A' t) (d : 0 < A'.den)
+  (z : ∀ (i : Fin n), A'.den / A'.size i * A'.size i = A'.den) (h : ∑ j, c j = m) (k : ∑ j, u j = m) :
+  (∀ (j : Fin l), ↑(A'.mass c) * A'.total c j + ↑(A'.mass u) * A'.total u j ≤ -↑A'.den * ↑A'.a ^ m) →
+    Frankl.RepeatedBlocks.Pair I v b m
+Frankl.RepeatedBlocks.Matches.longList.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} {I : Finset ι}
+  {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {n m l : ℕ} {A' : Frankl.RepeatedBlocks.Table n l} {c : Fin n → ℕ}
+  {t : ι → Fin n → Frankl.CubeFamily α} (p : Frankl.RepeatedBlocks.Matches I v b A' t) (h : A'.rotationOK c m) :
+  Frankl.RepeatedBlocks.Rotation I v b m
+Frankl.RepeatedBlocks.Matches.shortPair.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} {I : Finset ι}
+  {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {n m l : ℕ} {A' : Frankl.RepeatedBlocks.Table n l} {c u : Fin n → ℕ}
+  {t : ι → Fin n → Frankl.CubeFamily α} (p : Frankl.RepeatedBlocks.Matches I v b A' t) (h : A'.pairOK c u m) :
+  Frankl.RepeatedBlocks.Pair I v b m
+Frankl.RepeatedBlocks.Matches.prefix.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} {I : Finset ι}
+  {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {n k l r : ℕ} {A' : Frankl.RepeatedBlocks.Table n l}
+  {t : ι → Fin n → Frankl.CubeFamily α} (p : Frankl.RepeatedBlocks.Matches I v b A' t) {f : Fin r → Fin n → ℕ}
+  (h : A'.powersOK f k) : Frankl.RepeatedBlocks.Short I v b (r + 1) k
+Frankl.RepeatedBlocks.Matches.single.{u_1, u_2} {α : Type u_1} [DecidableEq α] {ι : Type u_2} {I : Finset ι}
+  {v : ι → Finset α} {b : ι → Frankl.CubeFamily α} {n l : ℕ} {A' : Frankl.RepeatedBlocks.Table n l}
+  {t : ι → Fin n → Frankl.CubeFamily α} (p : Frankl.RepeatedBlocks.Matches I v b A' t) (d : (↑I).PairwiseDisjoint v)
+  (h : ∀ (j : Fin l), A'.base j = 0) {a : ℕ} (w : ∀ (i : Fin n), A'.size i = a) (g : 0 < a)
+  (s : ∀ (j : Fin l), ∑ w, A'.row w j < 0) : Frankl.RepeatedBlocks.Fits (I.biUnion v) (I.biUnion b) n
+Frankl.RepeatedBlocks.use_P1.{u_1, u_2} {α : Type u_1} {ι : Type u_2} [DecidableEq α] {I : Finset ι} {v : ι → Finset α}
+  {b : ι → Frankl.CubeFamily α} {t : ι → Fin 3 → Frankl.CubeFamily α}
+  (p : Frankl.RepeatedBlocks.Matches I v b Frankl.RepeatedBlocks.P1 t) (d : (↑I).PairwiseDisjoint v) :
+  Frankl.RepeatedBlocks.Fits (I.biUnion v) (I.biUnion b) 3
+Frankl.RepeatedBlocks.long_P2 : Frankl.RepeatedBlocks.P2.rotationOK Frankl.RepeatedBlocks.countsP2 7
+Frankl.RepeatedBlocks.small_P2 : Frankl.RepeatedBlocks.P2.powersOK Frankl.RepeatedBlocks.powersP2 21
+Frankl.RepeatedBlocks.use_P2.{u_1, u_2} {α : Type u_1} {ι : Type u_2} [DecidableEq α] {I : Finset ι} {v : ι → Finset α}
+  {b : ι → Frankl.CubeFamily α} {t : ι → Fin 5 → Frankl.CubeFamily α}
+  (p : Frankl.RepeatedBlocks.Matches I v b Frankl.RepeatedBlocks.P2 t) (d : (↑I).PairwiseDisjoint v) :
+  Frankl.RepeatedBlocks.Fits (I.biUnion v) (I.biUnion b) 21
+Frankl.RepeatedBlocks.long_P3 : Frankl.RepeatedBlocks.P3.rotationOK Frankl.RepeatedBlocks.countsP3 23
+Frankl.RepeatedBlocks.small_P3 : Frankl.RepeatedBlocks.P3.powersOK Frankl.RepeatedBlocks.powersP3 69
+Frankl.RepeatedBlocks.use_P3.{u_1, u_2} {α : Type u_1} {ι : Type u_2} [DecidableEq α] {I : Finset ι} {v : ι → Finset α}
+  {b : ι → Frankl.CubeFamily α} {t : ι → Fin 7 → Frankl.CubeFamily α}
+  (p : Frankl.RepeatedBlocks.Matches I v b Frankl.RepeatedBlocks.P3 t) (d : (↑I).PairwiseDisjoint v) :
+  Frankl.RepeatedBlocks.Fits (I.biUnion v) (I.biUnion b) 69
+Frankl.RepeatedBlocks.long_P4 : Frankl.RepeatedBlocks.P4.rotationOK Frankl.RepeatedBlocks.countsP4 127
+Frankl.RepeatedBlocks.small_P4 : Frankl.RepeatedBlocks.P4.powersOK Frankl.RepeatedBlocks.powersP4 261
+Frankl.RepeatedBlocks.pair_P4 :
+  Frankl.RepeatedBlocks.P4.pairOK Frankl.RepeatedBlocks.pairOneP4 Frankl.RepeatedBlocks.pairTwoP4 17
+Frankl.RepeatedBlocks.first_P4 :
+  Frankl.RepeatedBlocks.P4.powersOK
+    (fun i => Frankl.RepeatedBlocks.powersP4 (Fin.castLE Frankl.RepeatedBlocks.first_P4._proof_1 i)) 107
+Frankl.RepeatedBlocks.use_P4.{u_1, u_2} {α : Type u_1} {ι : Type u_2} [DecidableEq α] {I : Finset ι} {v : ι → Finset α}
+  {b : ι → Frankl.CubeFamily α} {t : ι → Fin 10 → Frankl.CubeFamily α}
+  (p : Frankl.RepeatedBlocks.Matches I v b Frankl.RepeatedBlocks.P4 t) (d : (↑I).PairwiseDisjoint v) :
+  Frankl.RepeatedBlocks.Fits (I.biUnion v) (I.biUnion b) 261
+Frankl.RepeatedBlocks.long_D2 : Frankl.RepeatedBlocks.D2.rotationOK Frankl.RepeatedBlocks.countsD2 8
+Frankl.RepeatedBlocks.small_D2 : Frankl.RepeatedBlocks.D2.powersOK Frankl.RepeatedBlocks.powersD2 24
+Frankl.RepeatedBlocks.use_D2.{u_1, u_2} {α : Type u_1} {ι : Type u_2} [DecidableEq α] {I : Finset ι} {v : ι → Finset α}
+  {b : ι → Frankl.CubeFamily α} {t : ι → Fin 4 → Frankl.CubeFamily α}
+  (p : Frankl.RepeatedBlocks.Matches I v b Frankl.RepeatedBlocks.D2 t) (d : (↑I).PairwiseDisjoint v) :
+  Frankl.RepeatedBlocks.Fits (I.biUnion v) (I.biUnion b) 24
+Frankl.RepeatedBlocks.long_D3 : Frankl.RepeatedBlocks.D3.rotationOK Frankl.RepeatedBlocks.countsD3 23
+Frankl.RepeatedBlocks.small_D3 : Frankl.RepeatedBlocks.D3.powersOK Frankl.RepeatedBlocks.powersD3 69
+Frankl.RepeatedBlocks.use_D3.{u_1, u_2} {α : Type u_1} {ι : Type u_2} [DecidableEq α] {I : Finset ι} {v : ι → Finset α}
+  {b : ι → Frankl.CubeFamily α} {t : ι → Fin 6 → Frankl.CubeFamily α}
+  (p : Frankl.RepeatedBlocks.Matches I v b Frankl.RepeatedBlocks.D3 t) (d : (↑I).PairwiseDisjoint v) :
+  Frankl.RepeatedBlocks.Fits (I.biUnion v) (I.biUnion b) 69
+Frankl.RepeatedBlocks.long_D4 : Frankl.RepeatedBlocks.D4.rotationOK Frankl.RepeatedBlocks.countsD4 224
+Frankl.RepeatedBlocks.small_D4 : Frankl.RepeatedBlocks.D4.powersOK Frankl.RepeatedBlocks.powersD4 238
+Frankl.RepeatedBlocks.pair_D4 :
+  Frankl.RepeatedBlocks.D4.pairOK Frankl.RepeatedBlocks.pairOneD4 Frankl.RepeatedBlocks.pairTwoD4 31
+Frankl.RepeatedBlocks.first_D4 :
+  Frankl.RepeatedBlocks.D4.powersOK
+    (fun i => Frankl.RepeatedBlocks.powersD4 (Fin.castLE Frankl.RepeatedBlocks.first_D4._proof_1 i)) 238
+Frankl.RepeatedBlocks.use_D4.{u_1, u_2} {α : Type u_1} {ι : Type u_2} [DecidableEq α] {I : Finset ι} {v : ι → Finset α}
+  {b : ι → Frankl.CubeFamily α} {t : ι → Fin 9 → Frankl.CubeFamily α}
+  (p : Frankl.RepeatedBlocks.Matches I v b Frankl.RepeatedBlocks.D4 t) (d : (↑I).PairwiseDisjoint v) :
+  Frankl.RepeatedBlocks.Fits (I.biUnion v) (I.biUnion b) 477
+Frankl.RepeatedBlocks.has_empty.{u_1} {α : Type u_1} [DecidableEq α] (P : Frankl.CubeFamily α) :
+  ∅ ∈ Frankl.RepeatedBlocks.unions P
+Frankl.RepeatedBlocks.subset_unions.{u_1} {α : Type u_1} [DecidableEq α] (P : Frankl.CubeFamily α) :
+  P ⊆ Frankl.RepeatedBlocks.unions P
+Frankl.RepeatedBlocks.joins_unions.{u_1} {α : Type u_1} [DecidableEq α] (P : Frankl.CubeFamily α) :
+  Frankl.LocalWeights.Joined (Frankl.RepeatedBlocks.unions P)
+Frankl.RepeatedBlocks.usual_sub {n l : ℕ} (P : Frankl.CubeFamily (Fin l)) (w : Fin n) :
+  Frankl.RepeatedBlocks.unions P ⊆ Frankl.RepeatedBlocks.usual P w
+Frankl.RepeatedBlocks.usual_list {l : ℕ} (P : Frankl.CubeFamily (Fin l)) (n : ℕ) :
+  Frankl.RepeatedBlocks.ListOn Finset.univ (Frankl.RepeatedBlocks.unions P) fun w => Frankl.RepeatedBlocks.usual P w
+Frankl.RepeatedBlocks.read_P1 : Frankl.RepeatedBlocks.reads Frankl.RepeatedBlocks.P1 Frankl.RepeatedBlocks.rowsP1
+Frankl.RepeatedBlocks.read_P2 : Frankl.RepeatedBlocks.reads Frankl.RepeatedBlocks.P2 Frankl.RepeatedBlocks.rowsP2
+Frankl.RepeatedBlocks.read_P3 : Frankl.RepeatedBlocks.reads Frankl.RepeatedBlocks.P3 Frankl.RepeatedBlocks.rowsP3
+Frankl.RepeatedBlocks.read_P4 : Frankl.RepeatedBlocks.reads Frankl.RepeatedBlocks.P4 Frankl.RepeatedBlocks.rowsP4
+Frankl.RepeatedBlocks.read_D2 : Frankl.RepeatedBlocks.reads Frankl.RepeatedBlocks.D2 Frankl.RepeatedBlocks.rowsD2
+Frankl.RepeatedBlocks.read_D3 : Frankl.RepeatedBlocks.reads Frankl.RepeatedBlocks.D3 Frankl.RepeatedBlocks.rowsD3
+Frankl.RepeatedBlocks.read_D4 : Frankl.RepeatedBlocks.reads Frankl.RepeatedBlocks.D4 Frankl.RepeatedBlocks.rowsD4
+Frankl.RepeatedBlocks.rename_card.{u_1} {α : Type u_1} [DecidableEq α] {l : ℕ} (e : Fin l ↪ α)
+  (P : Frankl.CubeFamily (Fin l)) : (Frankl.RepeatedBlocks.rename e P).card = Finset.card P
+Frankl.RepeatedBlocks.rename_mark.{u_1} {α : Type u_1} [DecidableEq α] {l : ℕ} (e : Fin l ↪ α)
+  (P : Frankl.CubeFamily (Fin l)) (i : Fin l) :
+  Frankl.SingleFace.mark (e i) (Frankl.RepeatedBlocks.rename e P) = ↑(Frankl.RepeatedBlocks.countMark P i)
+Frankl.RepeatedBlocks.rename_closed.{u_1} {α : Type u_1} [DecidableEq α] {l : ℕ} (e : Fin l ↪ α)
+  {P : Frankl.CubeFamily (Fin l)} (k : Frankl.LocalWeights.Joined P) :
+  Frankl.LocalWeights.Joined (Frankl.RepeatedBlocks.rename e P)
+Frankl.RepeatedBlocks.rename_fit.{u_1} {α : Type u_1} [DecidableEq α] {l : ℕ} (e : Fin l ↪ α)
+  (P : Frankl.CubeFamily (Fin l)) : Frankl.RepeatedBlocks.rename e P ⊆ (Frankl.RepeatedBlocks.points e).powerset
+Frankl.RepeatedBlocks.rename_list.{u_1} {α : Type u_1} [DecidableEq α] {l : ℕ} (e : Fin l ↪ α)
+  (P : Frankl.CubeFamily (Fin l)) (n : ℕ) :
+  Frankl.RepeatedBlocks.ListOn (Frankl.RepeatedBlocks.points e)
+    (Frankl.RepeatedBlocks.rename e (Frankl.RepeatedBlocks.unions P)) fun w =>
+    Frankl.RepeatedBlocks.rename e (Frankl.RepeatedBlocks.usual P w)
+Frankl.RepeatedBlocks.from_rows.{u_1, u_2} {α : Type u_1} [DecidableEq α] {n l : ℕ}
+  {L : Frankl.RepeatedBlocks.Table n l} {P : Frankl.CubeFamily (Fin l)} (p : Frankl.RepeatedBlocks.reads L P)
+  {ι : Type u_2} (I : Finset ι) (e : ι → Fin l ↪ α) :
+  Frankl.RepeatedBlocks.Matches I (fun i => Frankl.RepeatedBlocks.points (e i))
+    (fun i => Frankl.RepeatedBlocks.rename (e i) (Frankl.RepeatedBlocks.unions P)) L fun i w =>
+    Frankl.RepeatedBlocks.rename (e i) (Frankl.RepeatedBlocks.usual P w)
+Frankl.RepeatedBlocks.Bound.add.{u_1} {α : Type u_1} [DecidableEq α] {r s : ℕ}
+  {D E : Finset α → Frankl.CubeFamily α → Prop} (d : Frankl.RepeatedBlocks.Bound D r)
+  (e : Frankl.RepeatedBlocks.Bound E s) : Frankl.RepeatedBlocks.Bound (Frankl.RepeatedBlocks.Split D E) (r + s)
+Frankl.RepeatedBlocks.Fits.sub.{u_1} {α : Type u_1} [DecidableEq α] {P Q : Frankl.CubeFamily α} {V : Finset α} {r : ℕ}
+  (f : Frankl.RepeatedBlocks.Fits V P r) (q : Q ⊆ P) : Frankl.RepeatedBlocks.Fits V Q r
+Frankl.RepeatedBlocks.copies_bound.{u_1} {α : Type u_1} [DecidableEq α] {l n r : ℕ}
+  {L : Frankl.RepeatedBlocks.Table n l} {R : Frankl.CubeFamily (Fin l)} (p : Frankl.RepeatedBlocks.reads L R)
+  (q :
+    ∀ {k : ℕ} {I : Finset (Fin k)} {v : Fin k → Finset α} {b : Fin k → Frankl.CubeFamily α}
+      {t : Fin k → Fin n → Frankl.CubeFamily α},
+      Frankl.RepeatedBlocks.Matches I v b L t →
+        (↑I).PairwiseDisjoint v → Frankl.RepeatedBlocks.Fits (I.biUnion v) (I.biUnion b) r) :
+  Frankl.RepeatedBlocks.Bound (Frankl.RepeatedBlocks.Copies R) r
+Frankl.RepeatedBlocks.tags_bound.{u_1} {α : Type u_1} [DecidableEq α] :
+  Frankl.RepeatedBlocks.Bound Frankl.RepeatedBlocks.Paths 924
+Frankl.RepeatedBlocks.twelve_points.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V W : Finset α}
+  (p : Frankl.RepeatedBlocks.Paths V P) (d : Disjoint V W) (e : W.card = 12) :
+  ∃ F ⊆ (V ∪ W).powerset, Frankl.LocalWeights.Joined F ∧ P ⊆ F ∧ ∀ j ∈ V, 2 * {x ∈ F | j ∈ x}.card < F.card
+Frankl.RepeatedBlocks.unused.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) : Frankl.RepeatedBlocks.Fits V ∅ 0
+Frankl.RepeatedBlocks.twelve_with_unused.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  {U V W : Finset α} (p : Frankl.RepeatedBlocks.Paths U P) (h : U ⊆ V) (d : Disjoint V W) (e : W.card = 12) :
+  ∃ F ⊆ (V ∪ W).powerset, Frankl.LocalWeights.Joined F ∧ P ⊆ F ∧ ∀ j ∈ V, 2 * {x ∈ F | j ∈ x}.card < F.card
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.LimitRates
 replaying Frankl.FaceAlternative
 replaying Frankl.IntegerScores
+replaying Frankl.ReadD3
 replaying Frankl.RoundedScores
 replaying Frankl.MassLines
 replaying Frankl.CouplingCost
@@ -11248,12 +11734,17 @@ replaying Frankl.PetalPay
 replaying Frankl.RepeatedMark
 replaying Frankl.GapLines
 replaying Frankl.LeafLoss
+replaying Frankl.TestRotation
+replaying Frankl.ReadD4
 replaying Frankl.SplitLines
+replaying Frankl.TripleD3
 replaying Frankl.Slice
 replaying Frankl.ForkBases
 replaying Frankl.CouplingGain
 replaying Frankl.Loss
 replaying Frankl.MarkScore
+replaying Frankl.ReadD2
+replaying Frankl.TestLists
 replaying Frankl.SignatureBands
 replaying Frankl.Hidden
 replaying Frankl.SignalGram
@@ -11265,6 +11756,7 @@ replaying Frankl.TriangleSort
 replaying Frankl.SignalCap
 replaying Frankl.ZeroEvent
 replaying Frankl.EarlyProjection
+replaying Frankl.RotationCounts
 replaying Frankl.PairEnergy
 replaying Frankl.FreshBlock
 replaying Frankl.CommonParabola
@@ -11275,6 +11767,7 @@ replaying Frankl.CouplingVariation
 replaying Frankl.LevelSegments
 replaying Frankl.Dozen
 replaying Frankl.FullCriterion
+replaying Frankl.ReadP1
 replaying Frankl.CutWeights
 replaying Frankl.CommonKL
 replaying Frankl.LevelTable
@@ -11283,11 +11776,13 @@ replaying Frankl.SparseEnergy
 replaying Frankl.Tent
 replaying Frankl.CommonLoss
 replaying Frankl.StoppedFibre
+replaying Frankl.ReadP2
 replaying Frankl.SharpSplit
 replaying Frankl.SevenRolle
 replaying Frankl.SplitLimit
 replaying Frankl.ZeroTrace
 replaying Frankl.RowPower
+replaying Frankl.PathTables
 replaying Frankl.Window
 replaying Frankl.TracePolynomial
 replaying Frankl.RelativeRows
@@ -11305,6 +11800,7 @@ replaying Frankl.RealExpansion
 replaying Frankl.StopRanks
 replaying Frankl.SparseBound
 replaying Frankl.SignalTree
+replaying Frankl.ShortRotations
 replaying Frankl.Subcubes
 replaying Frankl.BlockMinimum
 replaying Frankl.SparseVaughan
@@ -11324,6 +11820,7 @@ replaying Frankl.TightCriterion
 replaying Frankl.SuffixFeedback
 replaying Frankl.EightFaces
 replaying Frankl.SidePair
+replaying Frankl.TemplateBudget
 replaying Frankl.BoundarySum
 replaying Frankl.ThirdSharp
 replaying Frankl.MinimumProjection
@@ -11342,8 +11839,10 @@ replaying Frankl.SingletonLift
 replaying Frankl.FibreBudget
 replaying Frankl.Cut
 replaying Frankl.Facets
+replaying Frankl.ReadP3
 replaying Frankl.MarkedArrow
 replaying Frankl.LayerCases
+replaying Frankl.RotationPadding
 replaying Frankl.MarkedWeight
 replaying Frankl.TestMatrix
 replaying Frankl.BlockRate
@@ -11352,6 +11851,7 @@ replaying Frankl.ClassCriterion
 replaying Frankl.OrthogonalDet
 replaying Frankl.PriceInterpolation
 replaying Frankl.UpperProfile
+replaying Frankl.TripleP2
 replaying Frankl.SliceCosts
 replaying Frankl.SignalLog
 replaying Frankl.SixInternal
@@ -11367,6 +11867,7 @@ replaying Frankl.MixedRoles
 replaying Frankl.Harris
 replaying Frankl.ClassInduction
 replaying Frankl.CommonCoarse
+replaying Frankl.ReadP4
 replaying Frankl.Transfer
 replaying Frankl.Intrinsic
 replaying Frankl.DyadicWitness
@@ -11385,6 +11886,7 @@ replaying Frankl.FullRows
 replaying Frankl.FractionalEntry
 replaying Frankl.BinaryGrowth
 replaying Frankl.LocalWeights
+replaying Frankl.ListWitness
 replaying Frankl.MarkedEntry
 replaying Frankl.SignalRoot
 replaying Frankl.CubeStability
@@ -11394,6 +11896,8 @@ replaying Frankl.TriangleAverage
 replaying Frankl.BlockTrace
 replaying Frankl.CubeMetric
 replaying Frankl.WeakBias
+replaying Frankl.TableCriteria
+replaying Frankl.RelabelTests
 replaying Frankl.CubeSigns
 replaying Frankl.FullPrice
 replaying Frankl.CutTransfer
@@ -11419,12 +11923,14 @@ replaying Frankl.DeficitEnergy
 replaying Frankl.CommonCount
 replaying Frankl.SignalSplit
 replaying Frankl.WitnessChains
+replaying Frankl.GroupProducts
 replaying Frankl.LocalLabels
 replaying Frankl.TriangleFrame
 replaying Frankl.RankDefect
 replaying Frankl.Vaughan
 replaying Frankl.Arrows
 replaying Frankl.MiddleWidth
+replaying Frankl.TripleP1
 replaying Frankl.TraceReduction
 replaying Frankl.ShadowBudget
 replaying Frankl.ExitFlow
@@ -11435,6 +11941,7 @@ replaying Frankl.DyadicCube
 replaying Frankl.Multiple
 replaying Frankl.SingleTests
 replaying Frankl.SmallColumns
+replaying Frankl.TripleP4
 replaying Frankl.ShadowCriterion
 replaying Frankl.TraceAffine
 replaying Frankl.TraceClasses
@@ -11455,11 +11962,13 @@ replaying Frankl.Reserve
 replaying Frankl.PairCurve
 replaying Frankl.MissingRow
 replaying Frankl.StopScore
+replaying Frankl.TwelvePoints
 replaying Frankl.UniformMargins
 replaying Frankl.SparseShadow
 replaying Frankl.Credit
 replaying Frankl.TraceFC
 replaying Frankl.ShadowScores
+replaying Frankl.TripleD4
 replaying Frankl.Grouping
 replaying Frankl.BiasStep
 replaying Frankl.RankMatching
@@ -11474,6 +11983,7 @@ replaying Frankl.CriticalSystem
 replaying Frankl.SparseCharge
 replaying Frankl.RankTransfer
 replaying Frankl.DirectionCuts
+replaying Frankl.BalanceTable
 replaying Frankl.WeightSecants
 replaying Frankl.HalfProfile
 replaying Frankl.CutBudget
@@ -11487,6 +11997,7 @@ replaying Frankl.OneFace
 replaying Frankl.StopProfile
 replaying Frankl.SmallInternal
 replaying Frankl.InsideBound
+replaying Frankl.TestBudget
 replaying Frankl.CutEntry
 replaying Frankl.Support
 replaying Frankl.Collision
@@ -11511,11 +12022,13 @@ replaying Frankl.LinkSplit
 replaying Frankl.SignalRolle
 replaying Frankl.Allocation
 replaying Frankl.TraceTransform
+replaying Frankl.TripleD2
 replaying Frankl.CubeStack
 replaying Frankl.CommonMixture
 replaying Frankl.LinearMorris
 replaying Frankl.IdealDistance
 replaying Frankl.BlockKernel
+replaying Frankl.TripleP3
 replaying Frankl.RankPolynomial
 replaying Frankl.RepeatEnergy
 replaying Frankl.LayerCaps
@@ -11534,6 +12047,7 @@ replaying Frankl.FaceTransfer
 replaying Frankl.LineCosts
 replaying Frankl.EmptyTilt
 replaying Frankl.SignalSharp
+replaying Frankl.CyclicGrid
 replaying Frankl.Discount
 replaying Frankl.PairSign
 replaying Frankl.EnoughChoices
@@ -11578,10 +12092,12 @@ replaying Frankl.ZeroPrefix
 replaying Frankl.SixBlocks
 replaying Frankl.ThirdModel
 replaying Frankl.CubeBoundary
+replaying Frankl.ParallelCopies
 replaying Frankl.ShadowProduct
 replaying Frankl.TraceAccounting
 replaying Frankl.PrefixReserve
 replaying Frankl.TraceMasks
+replaying Frankl.ProductBalance
 replaying Frankl.TriangleDiameter
 replaying Frankl.CommonBudget
 replaying Frankl.DirectMatch

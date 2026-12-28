@@ -185,3 +185,28 @@ The first script compares the [constructor](extension.py) with the saved reports
 For $1\le n\le5$ the script enumerates all systems of incomparable generators of size at least three, including empty systems. Across these 1,472 inputs it verifies 163 negative cases in both input formats and materializes all 163 of the extensions from the block solver. It checks certificates of FC on the remaining inputs. The least-count procedure is tested with forward and reverse initial queues.
 
 The second script constructs the [17-point family](seventeen.py) directly and recovers all 42,201 rows under unions of 210 generators. It checks all frequencies and inclusion of the six quadruples. No optimization output is needed to replay this example. These are finite tests of the programs, which have not been verified in Lean.
+
+## Triple extensions
+
+[English proof](triples.md) · [中文证明](triples-zh.md) · [Lean theorem](../formal/Frankl/TwelvePoints.lean)
+
+The 113 additional audited declarations prove the twelve-point construction for any disjoint union of copies of the seven patterns, including zero multiplicities and additional unused marks. [TwelvePoints](../formal/Frankl/TwelvePoints.lean) states the premise explicitly by embeddings of the triples. It has no upper bound on the number of copies. The formalization includes the following steps.
+
+* [TestLists](../formal/Frankl/TestLists.lean), [ProductBalance](../formal/Frankl/ProductBalance.lean) and [ListWitness](../formal/Frankl/ListWitness.lean) handle products, signs and the exterior traces. The shared trace lemmas now accept an arbitrary finite index type.
+* [TestRotation](../formal/Frankl/TestRotation.lean), [RotationPadding](../formal/Frankl/RotationPadding.lean), [ShortRotations](../formal/Frankl/ShortRotations.lean) and [ParallelCopies](../formal/Frankl/ParallelCopies.lean) justify the three types of lists. [RotationCounts](../formal/Frankl/RotationCounts.lean) proves the uniform bounds by arithmetic on arbitrary natural numbers.
+* [TableCriteria](../formal/Frankl/TableCriteria.lean) clears the denominators and [RelabelTests](../formal/Frankl/RelabelTests.lean) transports the counts. Each of the seven patterns has both a table and a calculation from generators. For example [TripleD4](../formal/Frankl/TripleD4.lean) checks the integer inequalities and [ReadD4](../formal/Frankl/ReadD4.lean) verifies the table by computing the base and tests. The calculation uses `decide +kernel`.
+
+The classification step is separate. We use the list of connected non-FC components in [Long, Theorem 1](https://hexagonmath.org/pdf/2612.06648v2) and check it independently. The paper's sharp infima are not used. The extension to any fixed finite list of non-FC systems in Section 5 is a written argument.
+
+Run from the repository root with Python 3.10 or later.
+
+```sh
+python3 -IBS fc/triple_class.py | diff -u fc/triple_class.txt -
+python3 -IBS fc/triple_schedules.py | diff -u fc/triple_schedules.txt -
+```
+
+The [classification check](triple_class.py) starts with one triple. On all 471 one-step extensions it runs the component solver and verifies its exact certificate. The queue stores one representative per isomorphism class of connected negative systems. Only after the search does the program compare the seven negative and seventeen minimal positive types to the two tables. [Counts](triple_class.txt)
+
+The [second check](triple_schedules.py) enumerates subsets on at most nine points to compute all sizes and balances. It reconstructs the [short lists](triple_powers.json) by increasing the count at a mark with largest remaining balance, starting from the positive part of each base balance scaled by the other base factors. It compares those lists with the saved file, checks the synchronous, single and paired inequalities and gives a supplementary bound of 851 tests. The [output](triple_schedules.txt) gives the type, $T$, first size beyond the synchronous table, largest cost in that table, number of positive sizes checked separately, maximum cost after splitting for these sizes (three for P1), and final budget.
+
+Here is the argument for the supplementary bound. P1 always costs at most three. For each other type and $m\ge T(T-1)$, writing $m=qT+r$ gives $q\ge r$, so $m=(q-r)T+r(T+1)$ costs at most $2T+1$. Below that threshold, initialize a cost of zero at zero and allow all positive multiples of any $g\ge T$ at cost $g$ up to the stated budget. Then for each $1\le r<T$ and in increasing order of $m\ge r$, allow the cost for $m-r$ plus the cost for $r$ from (2) or (4). Each update concatenates valid lists. An initial sentinel exceeds the budget and cannot create a successful bound. All 67,058 positive sizes below the six thresholds meet their budgets. These scripts are outside the Lean proofs.
