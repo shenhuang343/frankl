@@ -8,6 +8,8 @@
 
 If a finite family of finite sets is closed under unions and has nonempty union, must some element belong to at least half its sets? An element meeting this threshold is called an *abundant element*. **The general conjecture remains open.** These AI-assisted drafts in extremal set theory have not undergone independent human peer review.
 
+**[A flow criterion and finite witnesses for Frankl-completeness](docs/frankl-flow-v1.pdf)** · [12-page research draft](docs/frankl-flow-v1.pdf) · [TeX source](docs/frankl-flow-v1.tex) · [Proofs and code at the cited revision](https://github.com/shenhuang343/frankl/tree/015caef9fbef80fe93170ea751bf0346d97194d76c3f5e2019fd632631970c64) · [Reproduction](fc/verification.md#flow-preprint)
+
 **[A network criterion for Frankl-completeness](fc/README.md)** reduces arbitrary prescribed sets on $n$ marks to a linear program with $O(n^2 2^n)$ variables and constraints. The fixed-weight version preserves each feasible vector. [Lean equivalences](formal/Frankl/FaceNetwork.lean) · [中文证明](fc/proof-zh.md) · [Exact solver and certificates](fc/algorithm.md) · [Checks](fc/verification.md)
 
 **[Average degree in linear systems](fc/threshold.md)** suffices at $34/15$ for quadruples and at an improved threshold for every $k\ge5$. The gap to the construction is $O(k^2 4^{-k})$. [Lean criterion](formal/Frankl/RayleighPrice.lean) · [Upper bound](formal/Frankl/OptimalShift.lean) · [中文](fc/threshold-zh.md) · [Checks](fc/verification.md#average-degree)

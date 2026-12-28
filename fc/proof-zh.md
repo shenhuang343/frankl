@@ -2,6 +2,8 @@
 
 **未经独立人工同行评审的 AI 研究稿。** [English](README.md) · [Lean 等价定理](../formal/Frankl/FaceNetwork.lean) · [求解器与证书](algorithm.md) · [核验范围](verification.md)
 
+[流判据与有限见证（12 页英文稿）](../docs/frankl-flow-v1.pdf) · [TeX 源码](../docs/frankl-flow-v1.tex) · [复编与表格复算](verification.md#flow-preprint)
+
 指定一些集合后，能否保证每个包含它们的有限并封闭族中，都有一个**原底集内的元素**至少出现一半？下面把这个问题化为共用同一组元素权重的 $n$ 个网络流问题。指定集合之间的交集不受限制。若事先固定权重，化简前后这组权重的可行性也完全相同。
 
 设 $V$ 是有 $n\ge1$ 个标记元素的有限集，$P\subseteq2^V$ 是任意指定的集合族。称包含 $P$ 的有限并封闭族 $F$ 为扩张，各行都是有限集，允许引入任意多个新元素。若每个扩张中都有某个标记元素至少出现一半，则称 $P$ 在 $V$ 上 **Frankl 完备**，简称 FC。常取 $V=\bigcup P$。不完备的配置仍允许新元素有高频率，因而不能由此得到 Frankl 猜想的反例。

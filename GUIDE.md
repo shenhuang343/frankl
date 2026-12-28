@@ -8,6 +8,8 @@ These research drafts give partial results on Frankl’s union-closed sets conje
 
 ## Frankl-completeness
 
+The [12-page flow draft](docs/frankl-flow-v1.pdf) ([TeX](docs/frankl-flow-v1.tex)) proves the criterion for general prescriptions, gives the finite bounds, and explains a seven-point example. The twelve-point bound uses the connected triple classification. [Table checks and rebuilding](fc/verification.md#flow-preprint)
+
 [The face criterion](fc/README.md) applies to arbitrary prescribed sets. At fixed nonnegative weights it replaces the stable tests in Poonen's criterion by $n$ flow problems. The [formal proof](formal/Frankl/FaceNetwork.lean) includes necessity of common weights for all extensions and the exact equivalence with flows. [Algorithms and examples](fc/algorithm.md) · [Scope and reproduction](fc/verification.md) · [中文证明](fc/proof-zh.md)
 
 [The average degree of a non-FC linear system](fc/threshold.md) has an improved upper bound at every uniformity $k\ge4$. For quadruples the sufficient average is $34/15$. [Mixed sizes in Lean](formal/Frankl/RayleighPrice.lean) · [Uniform bound](formal/Frankl/OptimalShift.lean) · [Scope](fc/verification.md#average-degree)

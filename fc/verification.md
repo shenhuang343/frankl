@@ -2,6 +2,32 @@
 
 **AI research draft without independent human peer review.** [Proof](README.md) · [中文](proof-zh.md) · [Algorithms](algorithm.md) · [Lean replay](../formal/README.md)
 
+## Flow preprint
+
+The [12-page draft](../docs/frankl-flow-v1.pdf) and [TeX source](../docs/frankl-flow-v1.tex) point to [revision 015caef9](https://github.com/shenhuang343/frankl/tree/015caef9fbef80fe93170ea751bf0346d97194d76c3f5e2019fd632631970c64). Its count of 2824 statements refers to the project audit at that revision. The independent [table check](check_flow_preprint.py) reads the TeX file in this revision. It verifies the introduction's 49-row construction and recomputes the face matrices, scores, numbers of copies and seven balances in Section 7. For Section 9 it computes local counts directly from the displayed triples. It checks the long rotation bounds, the maximum synchronous costs, the paired rotations and the numerical budgets. It does not parse or validate the mathematical prose.
+
+Run from the repository root. The PDF build uses pdfTeX 1.40.26 and TeX Live 2025/dev/Debian with the source date fixed. With other distributions the bytes may differ.
+
+```sh
+set -eo pipefail
+python3 -IBS fc/check_flow_preprint.py
+p=frankl-flow-v1
+d=$(mktemp -d)
+cp "docs/$p.tex" "$d"
+(
+  cd "$d"
+  export SOURCE_DATE_EPOCH=1798416000 FORCE_SOURCE_DATE=1
+  for i in 1 2 3
+  do
+    pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -file-line-error "$p.tex"
+  done
+)
+cmp "$d/$p.pdf" "docs/$p.pdf"
+sha256sum "docs/$p.pdf"
+```
+
+The SHA-256 digest of the PDF is `c2c467db73ffee77fbf11f2a8b293693adf19ca77fee43500a3798746af5ca5c`. See [finite extensions](#finite-extensions) for the direct reconstruction of all 42,201 rows and [triple extensions](#triple-extensions) for the separate classification check.
+
 ## Formal statements
 
 The twelve modules below add 82 audited statements. The main theorems are about arbitrary finite sets of marks $V$ and prescribed rows $P\subseteq2^V$. A test is allowed to be empty. The support may include unused marks. Neither $P$ nor an extension has to contain the empty set. The equivalences concerning existence of weights assume $V$ is nonempty and use an infinite type for labels to allow arbitrarily many new points. Every individual extension is finite.

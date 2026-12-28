@@ -217,8 +217,36 @@
     <p class="note">Know an earlier bound with these correction terms? <a href="https://github.com/shenhuang343/frankl/issues/new?title=Chase%E2%80%93Lovett%20remainder%20%E2%80%94%20">Share a reference or a reproducible example</a>.</p>
   </div>
 </section>
+<section id="average">
+  <div class="label"><span>04</span> Average size</div>
+  <div>
+    <h2><a href="frankl-average-v1.pdf">When the average set size is close to Reimer’s bound</a></h2>
+    <p>Let <i>m</i> be the number of sets in a finite union-closed family containing a nonempty set. If the average set size is at most ½ log₂ <i>m</i> + 8/5, some point belongs to at least half the sets. Both quantities can also be computed after adjoining the empty set. The main implication has a Lean proof.</p>
+    <div class="links">
+      <a href="frankl-average-v1.pdf">Average size (15-page draft)</a>
+      <a href="frankl-average-v1.tex">TeX source</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/formal/Frankl/MeanCriterion.lean">Lean theorem</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/average/verification.md">Verification</a>
+    </div>
+  </div>
+</section>
+<section id="completeness">
+  <div class="label"><span>05</span> Completeness</div>
+  <div>
+    <h2><a href="frankl-flow-v1.pdf">Which prescribed sets force an abundant point?</a></h2>
+    <p>Mark <i>n</i> points. Require an abundant mark in every union-closed extension, even if the extension uses new points. One linear program decides this property for arbitrary prescriptions on the marks. When the property fails, a witness exists on at most <i>n</i>² + 1 points. For triples, twelve new points suffice.</p>
+    <p>The flow equivalence and the quadratic bound have Lean proofs. The triple bound uses Long’s classification together with a formal proof for the seven connected types. These research drafts await independent human peer review.</p>
+    <div class="links">
+      <a href="frankl-flow-v1.pdf">Flows and witnesses (12-page draft)</a>
+      <a href="frankl-flow-v1.tex">TeX source</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/fc/algorithm.md">Solver and certificates</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/fc/threshold.md">Average degree in linear systems</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/fc/verification.md">Verification</a>
+    </div>
+  </div>
+</section>
 <section id="verification">
-  <div class="label"><span>04</span> Verification</div>
+  <div class="label"><span>06</span> Verification</div>
   <div>
     <h2>Which results have Lean proofs?</h2>
     <p>The <a href="https://github.com/shenhuang343/frankl/blob/main/formal/README.md">Lean 4 and Mathlib guide</a> lists completed proofs, including the entropy remainder and <a href="https://github.com/shenhuang343/frankl/blob/main/formal/Frankl/SignalFamily.lean#L173-L184">frequency bounds</a>. The recorded audit covers 2928 statements and six kernel checks. The density and size proofs also rely on written arguments and computational certificates.</p>

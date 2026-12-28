@@ -8,6 +8,8 @@
 
 给定有限个互不相同的有限集，其中至少一个非空，且任意两个集合的并仍在其中。是否总有一个元素出现在至少一半的集合中？这就是 Frankl 猜想（弗兰克尔猜想），也称并封闭集猜想、并闭集猜想或并封闭集族猜想。**一般情形仍未解决。** 这些由 AI 辅助撰写的研究稿尚未经独立人工同行评审。
 
+**Frankl 完备性的流判据与有限见证** · [12 页英文研究稿](docs/frankl-flow-v1.pdf) · [TeX 源码](docs/frankl-flow-v1.tex) · [稿件对应的证明与代码](https://github.com/shenhuang343/frankl/tree/015caef9fbef80fe93170ea751bf0346d97194d76c3f5e2019fd632631970c64) · [复算说明](fc/verification.md#flow-preprint)
+
 **任意指定集合族的 Frankl 完备性判据** · [中文证明](fc/proof-zh.md) · [英文证明](fc/README.md) · [Lean 等价定理](formal/Frankl/FaceNetwork.lean) · [算法和整数证书](fc/algorithm.md) · [核验范围](fc/verification.md)
 
 **线性四元族的平均度达到 $34/15$ 就完备，每个 $k\ge5$ 的平均度条件也有改进** · [中文证明](fc/threshold-zh.md) · [Lean 二次型判据](formal/Frankl/RayleighPrice.lean) · [一般上界](formal/Frankl/OptimalShift.lean) · [核验范围](fc/verification.md#average-degree)

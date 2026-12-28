@@ -1,0 +1,1035 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=25mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{pine}{HTML}{006453}
+\definecolor{ink}{HTML}{122F35}
+\usepackage[colorlinks=true,allcolors=pine,pdfencoding=auto,
+ pdftitle={A flow criterion and finite witnesses for Frankl-completeness},
+ pdfauthor={Shenhao Huang},pdfsubject={Research draft, version 1. Primarily AI-generated, without independent human peer review.},
+ pdfkeywords={Frankl-completeness, union-closed sets, maximum flow, Poonen, finite witnesses, Lean}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Union-closed sets \enspace / \enspace Frankl-completeness}
+\fancyhead[R]{\sffamily\small Shenhao Huang}
+\fancyfoot[L]{\small\sffamily\color{pine}Research draft v1 \enspace / \enspace 28 December 2026 \enspace / \enspace No independent human peer review}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rev}{015caef9fbef80fe93170ea751bf0346d97194d76c3f5e2019fd632631970c64}
+\newcommand{\src}[2]{\href{https://github.com/shenhuang343/frankl/blob/\rev/#1}{#2}}
+\newcommand{\tree}{\href{https://github.com/shenhuang343/frankl/tree/\rev}{source tree}}
+
+\newcommand{\F}{\mathcal F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\G}{\mathcal G}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\ep}{\varnothing}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\FC}{\mathrm{FC}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pow}[1]{2^{#1}}
+\newcommand{\inn}[1]{\left\langle #1\right\rangle}
+\newcommand{\join}{\mathbin{\Box}}
+\newcommand{\sid}[1]{\src{formal/Frankl/#1.lean}{\texttt{#1}}}
+\newcommand{\comb}[1]{\textsf{#1}}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{8pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 3pt minus 3pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\noindent{\sffamily\small\bfseries\color{pine} EXTREMAL SET THEORY \quad / \quad RESEARCH PREPRINT \quad / \quad v1}
+\par\medskip
+\noindent{\color{ink}\LARGE\bfseries A flow criterion and finite witnesses\\[3pt]for Frankl-completeness}\par\medskip
+\noindent\href{https://orcid.org/0009-0009-0442-9959}{\textbf{Shenhao Huang}}
+\hfill 28 December 2026\par\medskip
+\hrule\medskip
+\noindent\textbf{Abstract.}
+
+Which prescribed sets guarantee a point of their own ground in at
+least half the members of every union-closed extension? For arbitrary
+intersections among the prescribed sets on $n$ marked points, we
+give an equivalent linear program with $O(n^2 2^n)$ variables and
+constraints. For fixed weights, it consists of $n$ separate flows.
+We prove that every failure of Frankl-completeness can be witnessed
+on at most $n^2+1$ points in total. For triples, twelve new points
+suffice independently of the number of components. We also give a
+system of six quadruples on seven points passing the restricted
+tests of Morris and Vaughan strictly and failing the full criterion.
+
+\medskip
+\noindent{\small\textbf{Status.} Primarily AI-generated research draft.
+No independent human peer review. The general union-closed sets conjecture remains open.}
+\par\medskip\hrule
+
+\section{The question and the results}
+All sets and families are finite and the sets in a family are distinct.
+Let $V$ be a set of $n\ge1$ marked points and $P\subseteq 2^V$ a
+prescribed family. An \emph{extension} of $P$ is any family $\F$
+containing $P$ with $X\cup Y\in\F$ for all $X,Y\in\F$.
+Its rows may use new points. We call $P$ \emph{Frankl-complete}
+(FC) on $V$ if every extension has some $i\in V$ in at least half
+its rows. Usually $V=\bigcup P$. A witness of non-completeness can
+have many abundant new points.
+
+For example a pair $\{i,j\}$ in $P$ forces FC. Adjoining the pair
+injects the rows missing both points into the rows containing both.
+Their two proportions sum to at least one. A single triple
+behaves differently. On marks $1,2,3$ take $\ep$ and $123$.
+For each $i$ use a distinct new point $a_i$ and adjoin it to each
+of the five sets that either omit $i$ or equal $123$. At every
+exterior trace of size at least two use all eight marked subsets.
+There are $2+15+32=49$ rows. Each mark appears
+$1+(1+3+3)+16=24$ times. The family is union-closed.
+
+Write
+\[
+ b_i(H)=2|\{X\in H:i\in X\}|-|H|,\qquad
+ L_q(H)=\sum_{i\in V}q_i b_i(H).
+\]
+Here $q\ge0$ is a real vector on $V$. A \emph{stable test} is a
+union-closed $H\subseteq 2^V$ with $X\cup Y\in H$ whenever
+$X\in H$ and $Y\in P$. It may be empty.
+
+For $i\in V$, put $S_i=V\setminus\{i\}$. A \emph{face test at $i$}
+is a union-closed family between $P\cup 2^{S_i}$ and $2^V$.
+In the cube $2^{S_i}$ put
+\begin{equation}\label{eq:event}
+ E_i=\{Y\subseteq S_i:Y\cap X\ne\ep
+             \text{ for every }X\in P\text{ containing }i\}.
+\end{equation}
+Put a directed arc $Y\to Y\cup\{j\}$ of capacity $q_j$ for
+$j\in S_i\setminus Y$. A flow assigns a value between zero and
+capacity to every arc. Require inflow minus outflow at least $q_i$
+at every vertex of $E_i$, with no demand elsewhere. Call this
+the flow at $i$.
+
+\begin{theorem}[Fixed weights]\label{th:fixed}
+For any $P$ and $q\ge0$ the following are equivalent.
+\begin{enumerate}
+\item $L_q(\F)\ge0$ for every extension $\F$.
+\item $L_q(H)\ge0$ for every stable test.
+\item $L_q(H)\ge0$ for every face test at every $i\in V$.
+\item The flow at $i$ is feasible for every $i\in V$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Decision and witnesses]\label{th:main}
+The system $P$ is FC on $V$ if and only if the flows are feasible
+for some common $q\ge0$ of sum one. If they are infeasible,
+there is a positive vector $u$ and, for each $i$, a face test $H_i$
+at $i$ such that $L_u(H_i)<0$ for all $i$. Conversely these data
+imply non-completeness.
+
+Let $a(n)$ be the least positive $s$ with
+$\binom{s}{\lceil s/2\rceil}\ge n$.
+Every non-FC system has a witnessing extension using at most
+$(n-1)^2+a(n)$ new points, hence at most $n^2+1$ points in total.
+\end{theorem}
+
+\begin{theorem}[Triples]\label{th:triple}
+Every non-FC system of triples has a witnessing extension on its
+marked ground and at most twelve new points.
+\end{theorem}
+
+The first two theorems give a linear program with $n$ weights
+and $n(n-1)2^{n-2}$ flow variables for $n\ge2$, plus their bounds
+and at most $n2^{n-1}$ local demands. The $n=1$ case has no arcs.
+Section~\ref{sec:links} reduces this size when individual links split.
+The bound on the number of new points does not imply a polynomial
+bound on the number of rows.
+
+\paragraph{Context.}
+Poonen's criterion~\cite{poonen,errata} characterizes FC by the
+existence of weights for stable tests. We allow only stability
+under adjoining the prescribed rows, in agreement with the
+correction to his Theorem~1. Pulaj~\cite{pulaj} used cutting planes
+for this criterion. A smaller test proposed by Morris, using just
+the least face test at each point, can miss a failure even on
+seven points~\cite{pulaj}. We allow every increasing choice on
+the upper face and give a flow separation procedure.
+Long~\cite{linear} obtained a polynomial-size characterization for
+linear systems in the incidence-list model. Our general size bound
+is polynomial in the size of the full cube.
+
+\section{Directed cuts on a face}\label{sec:cuts}
+Fix $i$ and write $S=S_i$. For $D\subseteq 2^S$ let $c_q(D)$
+denote the total capacity of the arcs entering $D$ from outside.
+A set of cube vertices is increasing if it contains all supersets
+in the cube of each of its members.
+
+\begin{lemma}\label{lem:cut}
+The flow at $i$ exists if and only if
+\begin{equation}\label{eq:cut}
+ c_q(D)\ge q_i|D|\qquad(D\subseteq E_i).
+\end{equation}
+It suffices to check the increasing $D$ in this inequality.
+\end{lemma}
+\begin{proof}
+Summing demands over $D$ proves necessity. For sufficiency,
+minimize the sum of the squares of the positive shortfalls in $E_i$
+over the compact box of allowable arc values. Let $D$ consist of
+the vertices with strictly positive shortfall. Every arc entering
+$D$ is saturated. Otherwise increase its value by some $\delta>0$
+smaller than both its unused capacity and the target shortfall $a$.
+One squared shortfall decreases by $2a\delta-\delta^2$, and at
+the other endpoint the cost increases by at most $\delta^2$.
+Similarly every arc leaving $D$ has zero flow. Thus net inflow
+on $D$ is $c_q(D)$, which would violate~\eqref{eq:cut} if
+$D\ne\ep$.
+
+For the reduction, minimize $c_q(D)-q_i|D|$ over all $D\subseteq E_i$
+and take a largest minimizer. In any coordinate $k\in S$ write the
+lower and upper sections as $(A,B)$. Replace them in two ways by
+\[
+ (A,A\cup B),\qquad (A\cap B,B).
+\]
+Both replacements stay in $E_i$ by monotonicity. The two sizes sum
+to $2|D|$. The incoming arcs in direction $k$ have lower endpoints
+indexed by $B\setminus A$ in both replacements. For the remaining
+directions, the two costs sum to at most twice the original cost
+by submodularity of the cut function in the smaller cube. Indeed
+each directed edge contributes a multiple of the indicator that its
+head is inside and its tail outside, which is submodular. The two
+replacements must both be minimizers. Maximal size gives
+$A\subseteq B$. Applying this to each coordinate proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:face}
+Face tests at $i$ are in bijection with increasing $D\subseteq E_i$
+via
+\[
+ H_i(D)=2^V\setminus\{V\setminus Y:Y\in D\}.
+\]
+They satisfy $L_q(H_i(D))=c_q(D)-q_i|D|$.
+\end{lemma}
+\begin{proof}
+A face test contains the entire lower face, so its upper section is
+increasing by union with lower rows. Conversely an increasing upper
+section and a full lower section are closed under union. The
+complements of missing rows therefore form an increasing family
+on $S$. For a prescribed $X$ through $i$ to survive, $V\setminus X$
+must be outside that family. By monotonicity every member must
+then meet $X$. This is exactly~\eqref{eq:event}.
+
+The balance of a full cube is zero at every mark.
+Deleting the indicated rows gives
+\[
+ b_i(H_i(D))=-|D|,\qquad
+ b_j(H_i(D))=\sum_{Y\in D}(2\,\ind_{\{j\in Y\}}-1)
+     \quad(j\ne i).
+\]
+The second sum is the number of arcs entering $D$ in direction $j$,
+by pairing subsets that differ in $j$ and using monotonicity.
+\end{proof}
+
+The lemmas prove the equivalence of items 3 and 4 in
+Theorem~\ref{th:fixed}. Item 1 implies item 3. For item 2 implying
+item 1, group the rows of $\F$ by their \emph{exterior trace}
+$X\setminus V$. In each group the marked parts form a stable
+test. The balances add over these groups. It remains to pass from
+the cuts to arbitrary stable tests.
+
+\section{Transferring the cuts to arbitrary tests}\label{sec:transfer}
+This section uses the generator method of
+Aguilera~\cite[Lemma~7]{ag} and Long~\cite[Lemmas~3--4]{density}.
+We track the weight of each direction and the contribution of
+arcs leaving the domain of the generators.
+
+\begin{proposition}\label{prop:retain}
+Assume all the flows are feasible. For every stable test $H$,
+\begin{equation}\label{eq:retained}
+ L_q(H)\ge \sum_{T\in H}\sum_{j\in I_H(T)}q_j,
+ \qquad I_H(T)=\bigcap_{\substack{R\in H\\R\subseteq T}} R .
+\end{equation}
+\end{proposition}
+\begin{proof}
+We may suppose $H$ nonempty. Take complements in $V$ to obtain
+the intersection-closed family $\C=\{V\setminus T:T\in H\}$.
+Let $K$ be its down-closure. For $y\in K$ let $x(y)$ be the
+intersection of the members of $\C$ containing $y$. It is the
+least such member. For $X\in\C$ put
+\[
+ G_X=\{y\in K:x(y)=X\},\qquad
+ J_X=|G_X|,\qquad
+ v(y)=\begin{cases}1/J_{x(y)}&y\in K,\\0&y\notin K.\end{cases}
+\]
+Each $X$ generates itself. Each class $G_X$ has mass one.
+If $X\subseteq Z$ in $\C$, adding $Z\setminus X$ injects $G_X$
+into $G_Z$. Indeed any closed set containing the image contains
+$X$ and $Z\setminus X$, and intersection with $X$ recovers the
+generator. Thus $v$ is decreasing on the entire cube.
+
+\paragraph{Charging a missing point.}
+Let $B_i$ be the event~\eqref{eq:event} with $P\cup H$ in place of
+$P$. It lies inside $E_i$. For every $y\in K$,
+\begin{equation}\label{eq:forced}
+ y\in B_i\quad\Longleftrightarrow\quad i\in x(y)\setminus y .
+\end{equation}
+In fact $V\setminus x(y)$ is the largest row of $H$ disjoint from
+$y$. Any prescribed row disjoint from $y$ can be united with that
+largest row by stability, and so is already contained in it.
+This proves~\eqref{eq:forced}, including the restriction $i\notin y$
+from the definition of the cube for $B_i$.
+
+For $j\ne i$ write $a_{ji}$ for the sum of $v$ at the upper
+endpoints of the arcs in direction $j$ entering $B_i$, and put
+$a_{ii}=0$. In~\eqref{eq:cut} take the sets of vertices where
+$v\,\ind_{B_i}$ is at least $t$, for $t>0$. Integrating in $t$ is
+a finite sum over intervals. An arc contributes its capacity times
+the positive part of the increment of the function. Since $v$ is
+decreasing this increment is positive only on entry to $B_i$, where
+the increment equals the value at the target. Thus
+\begin{equation}\label{eq:intake}
+ q_i\sum_{y\in B_i}v(y)\le\sum_j q_j a_{ji}.
+\end{equation}
+Here we need cuts for arbitrary subsets, which explains the last
+assertion of Lemma~\ref{lem:cut}.
+
+\paragraph{What one direction can pay.}
+For $j\in V$ let
+\[
+ \Delta_j=\sum_{y\subseteq V\setminus\{j\}}
+              (v(y)-v(y\cup\{j\})).
+\]
+We show that
+\begin{equation}\label{eq:transfer}
+ \Delta_j\ge 2\sum_i a_{ji}+
+                   |\{T\in H:j\in I_H(T)\}|.
+\end{equation}
+An arc with source outside $K$ has both values zero. For a generator
+$y$ of $X$ with $j\notin y$, the arc leaves $K$ precisely when
+every row of $H$ disjoint from $y$ contains $j$. Those rows are
+exactly the subrows in $H$ of $T=V\setminus X$. When $j\in I_H(T)$,
+every generator of $X$ omits $j$ and gives an exit. The unit mass
+of the class pays the last term. Within one class neither $v$ nor
+membership of any $B_i$ with $i\ne j$ changes.
+
+Group the remaining arcs by the distinct classes $X\to Z$ at their
+ends. Necessarily $j\notin X$ and $Z=x(X\cup\{j\})$. Every
+generator of $X$ gives an arc in this group, because the closed
+sets containing $y\cup\{j\}$ are precisely the ones containing
+$X\cup\{j\}$. Set
+\[
+ u=J_X/J_Z,\qquad h=|Z\setminus(X\cup\{j\})|.
+\]
+The group contributes $1-u$ to $\Delta_j$. By~\eqref{eq:forced}
+it contributes $2hu$ to $2\sum_i a_{ji}$. Adjoining any subset of
+the $h$ extra coordinates to an upper endpoint preserves its
+closure. All $2^hJ_X$ results are distinct, since intersection
+with $X$ recovers the source and the extra coordinates record the
+choice. Thus $2^hu\le1$.
+
+If $Z\setminus\{j\}\notin\C$, adjoin all $h$ extra coordinates
+directly to the source, omitting $j$. The closure contains
+$Z\setminus\{j\}$ and is contained in $Z$, so it equals $Z$.
+This gives another $J_X$ generators of $Z$. Consequently
+$(2^h+1)u\le1$, whence $2hu\le 1-u$.
+
+If $Z\setminus\{j\}\in\C$, sum over the $p$ groups ending at $Z$
+in direction $j$. Their upper endpoints are disjoint, so
+$\sum u\le1$. One group starts from $Z\setminus\{j\}$ and has
+$h=0$. For every other group $2hu\le1$ since $2h\le 2^h$.
+Hence $\sum 2hu\le p-1\le\sum (1-u)$. This proves~\eqref{eq:transfer}.
+
+\paragraph{Recovering the balance.}
+Pair the cube in direction $j$. A generator $y$ of $X$ has sign
+$1-2\,\ind_{\{j\in y\}}$, while $T=V\setminus X$ has sign
+$1-2\,\ind_{\{j\in X\}}$. These differ by two exactly on $B_j$.
+Each class has unit mass, giving
+\[
+ b_j(H)=\Delta_j-2\sum_{y\in B_j}v(y).
+\]
+Multiplication by $q_j$, summation, and~\eqref{eq:intake}
+and~\eqref{eq:transfer} prove~\eqref{eq:retained}.
+\end{proof}
+
+This proves item 2 of Theorem~\ref{th:fixed} from item 4 and
+completes the equivalence. In an extension, the same argument on
+each exterior trace gives the corresponding sum of retained terms.
+
+\section{A negative test in every direction}\label{sec:alternative}
+If a common probability vector works, Theorem~\ref{th:fixed}
+and averaging give FC. For the converse we will build a bounded
+extension. First consider the finite family $\Tt$ of all face tests
+at all marked points. The full cube belongs to it.
+
+\begin{lemma}\label{lem:negative}
+If no common probability vector works, there are a positive
+probability vector $u$ and face tests $H_i$ at $i$ such that
+$L_u(H_i)<0$ simultaneously for every $i\in V$.
+\end{lemma}
+\begin{proof}
+Choose $u$ maximizing $t=\min_{H\in\Tt}L_u(H)$ on the probability
+simplex. A maximum exists by continuity. By hypothesis $t<0$.
+For each $i$, perturb $u$ a small distance toward the $i$th unit
+vector $e_i$. More precisely put $\delta=-t/(2\cdot 2^n)>0$ and set
+\[
+ u'=(u+\delta e_i)/(1+\delta).
+\]
+Choose a face test $H_i\in\Tt$ minimizing $L_{u'}$.
+By maximality of $t$ we have $L_{u'}(H_i)\le t$.
+The factor $2^n$ in the choice of $\delta$ bounds the change in
+score due to a unit change of one coordinate in the weight vector.
+Consequently
+\[
+ L_u(H_i)+\delta b_i(H_i)\le (1+\delta)t<t\le L_u(H_i),
+ \qquad L_u(H_i)\le t+\delta 2^n=t/2 .
+\]
+The first inequality forces $b_i(H_i)<0$. By Lemma~\ref{lem:face}
+the distinguished direction of $H_i$ must be $i$, so all the other
+balances are nonnegative. The bound $L_u(H_i)<0$ then forces $u_i>0$.
+\end{proof}
+
+In fact any vector and tests satisfying this conclusion rule out a
+common probability vector. With
+\[
+ M_{ij}=-b_j(H_i)
+\]
+we have $Mu>0$ and $M_{ij}\le0$ off the diagonal. If $Mv\ge0$,
+then $v\ge0$. Otherwise let $\gamma=\min_j v_j/u_j<0$, achieved
+at $i$. Then $(Mv)_i\le\gamma(Mu)_i<0$. Applying the implication
+to both signs of a kernel vector shows that $M$ is invertible.
+Its inverse is entrywise nonnegative by the same implication.
+A common vector $q$ would have $M(-q)\ge0$, which forces $q\le0$.
+
+\section{Realizing a witness on a bounded ground}\label{sec:witness}
+Let $B$ be the union closure of $P$ including the empty union.
+Each $H_i$ contains $B$. To construct a finite extension, we
+first find nonnegative integer numbers of copies of the $H_i$.
+Then we realize them without repeating any row.
+
+\begin{lemma}\label{lem:cramer}
+Under the hypotheses on $M$ above there are integers
+$0\le c_i\le 2^{(n-1)^2}$ such that
+\begin{equation}\label{eq:pay}
+ b_j(B)+\sum_i c_i b_j(H_i)\le-1\qquad(j\in V).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $K=2^{n-1}$. Every family $H\subseteq 2^V$ satisfies
+\begin{equation}\label{eq:norm}
+ \sum_j b_j(H)^2\le K^2 .
+\end{equation}
+Indeed the functions $2\,\ind_{\{j\in X\}}-1$ are orthonormal
+on the uniform cube. Their inner products with $2\,\ind_H-1$ are
+$b_j(H)/K$. Apply Bessel's inequality.
+
+Set $z_j=|b_j(B)+1|=|b_j(B\setminus\{\ep\})|$.
+Replace row $i$ of $M$ by $z^\top$ to obtain $M_i$.
+In each row of $M$ or $M_i$ all entries have the same parity.
+Subtracting the first column from all the others gives
+$K\mid\det M$ and $K\mid\det M_i$. The row norms are at most
+$K$ by~\eqref{eq:norm}, including the replacement row. Hadamard's
+inequality gives $|\det M_i|\le K^n$.
+
+Since $M^{-\top}z\ge0$, Cramer's rule yields
+\[
+ c_i=\frac{|\det M_i|}{K}\in\mathbb Z_{\ge0},\qquad
+ c_i\le K^{n-1},\qquad
+ M^\top c=\frac{|\det M|}{K}z\ge z .
+\]
+The inequality $z_j\ge b_j(B)+1$ gives~\eqref{eq:pay}.
+\end{proof}
+
+\begin{lemma}[Separate traces]\label{lem:tags}
+Suppose~\eqref{eq:pay} holds with $0\le c_i\le 2^\ell$, and
+$\binom{s}{p}\ge n$ for some $p>0$. There is a witness using
+at most $\ell+s$ new points.
+\end{lemma}
+\begin{proof}
+Take disjoint fresh sets $W,L$ of sizes $\ell,s$.
+Give each $i$ a different $p$-element subset $L_i$ of $L$.
+Choose an increasing $C_i\subseteq2^W$ of size $c_i$.
+For example order the subsets by their binary masks and take the
+last $c_i$ of them. Use the following rows.
+\begin{enumerate}
+ \item Include all rows of $B$ without new points.
+ \item For each $i$ include $X\cup Y\cup L_i$ for
+       $X\in H_i$ and $Y\in C_i$.
+ \item For every subset of $L$ of size greater than $p$, include
+       its unions with all subsets of $V\cup W$.
+\end{enumerate}
+The first two parts are compatible since $B\subseteq H_i$.
+Within one tag both factors are union-closed. Two distinct tags
+unite to a larger one and then every row is allowed. The third
+part is closed under adjoining any row and contributes zero
+balance at every mark. All displayed rows are distinct and
+\eqref{eq:pay} gives the desired strict deficits.
+\end{proof}
+
+Take $\ell=(n-1)^2$, $s=a(n)$ and $p=\lceil s/2\rceil$.
+Since $a(n)\le n$ by the maximality of the middle layer, the
+total number of points is at most $n^2+1$. This proves the
+remaining assertions of Theorem~\ref{th:main}.
+
+\paragraph{Least multiplicities.}
+For fixed $B,H_i$ start with all $c_i=0$. Whenever the balance
+on the left of~\eqref{eq:pay} is nonnegative at $j$, increase
+$c_j$ by one. Given any solution $d$, the process maintains
+$c\le d$. Indeed if $c_j=d_j$, all other contributions at $j$
+have nonnegative coefficients, so the current balance is at most
+the one for $d$. Thus $j$ cannot be chosen. There are at most
+$\sum_i d_i$ moves, and the resulting vector is the componentwise
+least solution, independent of order. For a smaller ground one may
+split $c_i$ into chunks of size at most $2^\ell$, giving each chunk
+its own tag. The required condition becomes
+$\binom{s}{p}\ge\sum_i\lceil c_i/2^\ell\rceil$.
+
+\section{Splitting a flow by link components}\label{sec:links}
+
+For an increasing nonempty $E\subseteq2^S$ let
+\[
+ \lambda_S(E)=
+ \min_{\substack{\ep\ne D\subseteq E\\D\text{ increasing}}}
+       c_q(D)/|D|.
+\]
+This notation suppresses the nonnegative weights. The cut condition
+in Lemma~\ref{lem:cut} reads $q_i\le\lambda_{S_i}(E_i)$ whenever
+$E_i\ne\ep$. An empty $E_i$ means that $\{i\}\in P$ and the
+condition at $i$ is vacuous. Such a singleton forces FC by
+adjoining it to rows that omit $i$.
+
+\begin{proposition}\label{prop:product}
+On disjoint $S,T$, let $E\subseteq2^S$ and $F\subseteq2^T$ be
+nonempty increasing families. Identify $(X,Y)$ with $X\cup Y$.
+Then
+\[
+ \lambda_{S\cup T}(E\times F)=\lambda_S(E)+\lambda_T(F).
+\]
+\end{proposition}
+\begin{proof}
+For an increasing $D\subseteq E\times F$ fix each $T$-trace in
+turn. Its $S$-slice has cost at least $\lambda_S(E)$ times its
+size, including the case of an empty slice. Summing counts all
+incoming capacity in $S$-directions. Counting the $T$-directions
+in the same way proves the lower bound. For equality take the
+product of two minimizers. In each direction class the cost
+multiplies by the size of the other minimizer.
+\end{proof}
+
+\paragraph{Local linear program.}
+The link at $i$ consists of the sets $X\setminus\{i\}$ for
+$i\in X\in P$. Delete any link member properly containing
+another. Split the remainder into connected components by
+intersection and use $C$ for the support of one component.
+For a fixed $i$ these supports are disjoint. Let $E_C$ be the
+subsets of $C$ that meet every link member of this component.
+Then $E_i$ is the product of the $E_C$ and a free cube, which
+has minimum zero. The requirement becomes
+\begin{equation}\label{eq:split}
+ q_i\le\sum_C\lambda_C(E_C).
+\end{equation}
+An empty link gives the empty sum and forces $q_i=0$.
+
+For each $i,C$ use a separate flow on $2^C$ with capacities
+$q_j$ and a common demand $t_{iC}\ge0$ on $E_C$.
+Require $\sum_C t_{iC}\ge q_i$. The cut lemma, with this
+demand, proves equivalence to~\eqref{eq:split}. The resulting
+number of variables and constraints is
+\[
+ O\left(n+\sum_i\sum_C |C|\,2^{|C|}\right).
+\]
+In particular, a largest component size $O(\log n)$ gives a
+polynomial-size linear program in the incidence-list model.
+The component sizes are taken inside each \emph{single link}.
+For linear systems each component consists of one link member,
+and the more economical description of Long~\cite{linear}
+applies even to large edges.
+
+\paragraph{A witness bound in terms of links.}
+Let $s_i$ be the total number of points used in the reduced link
+at $i$, zero for an empty link. If the system is non-FC,
+fix $u$ as in Lemma~\ref{lem:negative}. Each local minimum at $u$
+is strictly less than $u_i$ by Lemma~\ref{lem:face}. Choose the
+product of minimizers on the components and the full free cube as
+the deleted event. This gives a new matrix $M$ with $Mu>0$.
+
+Put $g_i=n-1-s_i$. Every entry in row $i$ is divisible by $2^{g_i}$,
+since free coordinates have zero balance and each configuration
+on the other coordinates is repeated $2^{g_i}$ times.
+Divide by this factor to obtain the integer matrix $R$.
+It has a nonnegative inverse by the same argument as $M$.
+The norm of row $i$ is at most $2^{s_i}$.
+Let $R_i$ be $R$ with row $i$ replaced by ones. Then
+\[
+ c_i=2^{s_i}|\det R_i|\le\sqrt n\,2^{\sum_j s_j},\qquad
+ M^\top c=2^{n-1}|\det R|\ind\ge 2^{n-1}\ind .
+\]
+Here $\ind$ denotes the all-ones vector. Since $B$ contains
+$\ep$, its balances are at most $2^{n-1}-1$. Thus~\eqref{eq:pay}
+holds and the number of new points can be bounded by
+\[
+ \sum_i s_i+\lceil\tfrac12\log_2 n\rceil+a(n).
+\]
+For rank at most $k$, $\sum_i s_i\le k(k-1)|P|$. When $k$ is
+fixed and $|P|=O(n)$ this bound is linear.
+
+\section{Six quadruples on seven points}\label{sec:six}
+
+The least face test $H_i^0$ at $i$ consists of all sets missing $i$
+and the supersets of prescribed sets through $i$. This is
+$H_i(E_i)$ from Lemma~\ref{lem:face}. Taking unions of prescribed
+sets, including the empty union, leaves these tests unchanged.
+Put $Q_{ij}=b_j(H_i^0)$ and $h_i=|H_i^0|$.
+
+Two questions recorded by Pulaj~\cite[Questions~1--2]{pulaj}
+ask whether the following conditions suffice for FC. Morris's
+test asks for nonzero nonnegative integral $w$ with $Qw\ge0$.
+Vaughan's test asks for $y\ge0$ of sum at most one with
+\[
+ \sum_j y_j|\{X\in H_i^0:j\in X\}|=h_i/2
+ \quad(i\in V),\qquad
+ \text{equivalently}\quad Qy=(1-\textstyle\sum_j y_j)h .
+\]
+Pulaj~\cite[Corollaries~6--7]{pulaj} gave counterexamples of mixed
+sizes. Long~\cite[Section~4]{linear} gave a Morris counterexample
+with twelve quadruples through a common point. For systems of
+triples the Morris test suffices~\cite[Proposition~3]{triples}.
+
+\begin{proposition}\label{prop:six}
+The six quadruples
+\[
+ P=\{1245,1356,2356,3456,1237,1247\}
+\]
+on $V=[7]$ pass both tests with $Qw>0$, $y>0$ and $\sum_j y_j<1$.
+They are non-FC.
+\end{proposition}
+\begin{proof}
+Each string lists the elements of a set. The following counts
+can be obtained by checking for each of the $128$ subsets $X$
+whether $i\notin X$ or $i\in U\subseteq X$ for some $U\in P$.
+\[
+ [Q\mid h]=
+ \left(\begin{array}{rrrrrrr|r}
+ -43&13&9&7&9&5&7&85\\
+ 13&-43&9&7&9&5&7&85\\
+ 8&8&-44&2&12&12&6&84\\
+ 10&10&6&-46&10&6&4&82\\
+ 8&8&12&8&-44&12&0&84\\
+ 2&2&14&2&14&-50&0&78\\
+ 12&12&4&4&0&0&-52&76
+ \end{array}\right).
+\]
+Take $w=(62,62,56,55,58,39,37)^\top$.
+Then $Qw=(5,5,24,8,20,4,8)^\top$. For Vaughan take $y=v/431846570$,
+where
+\[
+ v^\top=(72376046,72376046,65818647,64264016,
+              68078427,45597843,43172736).
+\]
+Then $Qv=162809h$ and $\sum_j v_j+162809=431846570$.
+
+Enlarge the prescription to $P^+=P\cup\{356\}$. Its least face
+tests are still valid face tests for $P$. Their balance matrix
+$R$ agrees with $Q$ except in rows $3,5,6$, which become
+\[
+ \begin{pmatrix}
+ 6&6&-42&0&14&14&6\\
+ 6&6&14&6&-42&14&0\\
+ 0&0&16&0&16&-48&0
+ \end{pmatrix}.
+\]
+For instance the upper face at 6 now consists of the sixteen
+supersets of $356$. With $u=(36,36,32,32,33,22,22)^\top$ we get
+$Ru=(-7,-7,-10,-10,-6,-16,-24)^\top$. Apply
+Theorem~\ref{th:main}.
+\end{proof}
+
+\paragraph{An extension with one row of slack.}
+For this example the following construction gives equal deficits at
+all seven marks. Start with the union closure $B$ of $P^+$
+including $\ep$. It has seventeen members. Denote the least face
+tests of $P^+$ by $H_i$. Use ten new points, five for tags and
+five for copy masks as in Lemma~\ref{lem:tags}. Use
+\[
+ (29,29,44,16,44,34,14)
+\]
+copies of the respective tests. Split each count over 32 into a
+first chunk of 32 and the remainder. Give each of the ten chunks
+a different three-element tag. Use the last masks in binary order
+for the copies in each chunk. At the maximum mask of the last
+chunk of each of directions $1,4,5$, enlarge its test by adding
+all supersets of the two sets in the following table.
+
+\begin{center}
+\begin{tabular}{clrr}
+\toprule
+Direction & Additional generators & Old size & New size\\
+\midrule
+1 & $136,\ 1246$ & 85 & 92\\
+4 & $1246,\ 2345$ & 82 & 86\\
+5 & $12567,\ 2456$ & 86 & 89\\
+\bottomrule
+\end{tabular}
+\end{center}
+The enlarged tests remain union-closed. A union with a row
+at the maximum mask stays there within its tag, and all smaller
+masks use the original test. Use full cubes on $V$ and the five
+copy points at each larger tag. The union argument in
+Lemma~\ref{lem:tags} still applies. Direct addition of the balances
+gives $-1$ in all seven coordinates. There are
+\[
+ 17+17608+6\cdot 32\cdot128=42201
+\]
+rows. Each mark occurs $21100$ times. The
+\src{fc/seventeen.py}{reconstruction} checks these counts and
+recovers the family by adjoining generators one at a time.
+
+\section{Sharing the same new points across components}
+\label{sec:rotations}
+Theorem~\ref{th:main} bounds the number of new points using the
+total number of marks. To obtain a bound independent of that
+number we will put many disjoint components through the same
+list of tests. The main issue is that the sizes of those tests
+can be different.
+
+On a fixed marked ground use a union-closed base $B$ containing
+$\ep$ and all prescribed sets. Say that a finite list of
+union-closed families $H$ on that ground, each containing $B$,
+\emph{works} if, for every mark $j$,
+\begin{equation}\label{eq:list}
+ S_j=\sum_{H\text{ in the list}} b_j(H)\le0,\qquad b_j(B)+S_j<0 .
+\end{equation}
+Repetitions count. A list with at most $\binom{s}{p}$ entries,
+$p>0$, gives a witness on $s$ new points. As in Lemma~\ref{lem:tags},
+use $B$ without new points, the entries on distinct $p$-sets of
+new points, and full marked cubes on all larger traces.
+
+On disjoint grounds, write $A\join B$ for the product consisting
+of $X\cup Y$ with $X\in A$, $Y\in B$. Its size is $|A||B|$.
+When nonempty, the ratio of balance to size at a point of one
+factor is unchanged from that factor.
+
+\begin{lemma}[Concatenation]\label{lem:concat}
+If two systems on disjoint supports have working lists of
+lengths $m,n$, their union has a working list of length $m+n$.
+\end{lemma}
+\begin{proof}
+Take the product of the bases. Each prescription survives by
+using the empty row in the other base. Multiply each entry in
+either list by the full cube on the other support and concatenate.
+At a mark on the first side, the base balance is multiplied by
+the size of the second base. Its $S_j$ is multiplied by the size
+of the second cube, since tests coming from the second side
+contribute zero to that mark. The latter factor is at least the
+former. Since $S_j\le0$, both conditions in~\eqref{eq:list} hold.
+The other side is identical.
+\end{proof}
+
+For a single type of component on $l$ marks take a base $B$ and
+tests $H_i\supseteq B$, all union-closed. Use $a=|B|$,
+$h_i=|H_i|$ and $b_{ij}=b_j(H_i)$. A full cube, with $h_i=2^l$
+and zero balance, can also be included. For a vector $c$ of
+nonnegative integers set
+\[
+ T=\sum_i c_i,\qquad
+ Z(c)=\prod_i h_i^{c_i},\qquad
+ R_j(c)=\sum_i c_i b_{ij}/h_i .
+\]
+The base for $m$ disjoint copies is $B^m$ with independent
+relabellings. For $m>0$ its balance at any copy of $j$ is
+$a^{m-1}b_j(B)$. With no copies an empty list works.
+
+\begin{lemma}[Rotation]\label{lem:rotate}
+Suppose $T>0$, $D\ge1$, and
+\begin{equation}\label{eq:rotate}
+ D R_j(c)\le-1\quad\text{for every }j,\qquad Z(c)\ge D a^T .
+\end{equation}
+Then for every $g\ge T$ any multiple of $g$ copies has a working
+list of length at most $g$.
+\end{lemma}
+\begin{proof}
+Take $m=qg$ with $q\ge1$. Arrange $c_i$ copies of $H_i$ and
+$g-T$ full cubes in a list of length $g$. Partition the components
+into $q$ blocks of $g$. For each of the $g$ cyclic shifts, assign
+the shifted list to every block and take the product of the
+resulting $m$ factors. Each product has the same size
+\[
+ U=\big(Z(c)2^{l(g-T)}\big)^q\ge D a^m .
+\]
+Every copy of mark $j$ runs through all the positions once,
+so its total balance over the list is $UR_j(c)\le-a^m$.
+Since $\ep\in B^m$, the base balance is strictly below $a^m$.
+\end{proof}
+
+\begin{corollary}\label{cor:finite}
+For any fixed finite list of non-FC systems, all disjoint unions
+of arbitrarily many copies of the listed systems have witnesses
+using a bounded number of new points.
+\end{corollary}
+\begin{proof}
+For each type with nonempty ground, take the tests from
+Lemma~\ref{lem:negative}. Nonnegativity of $M^{-\top}$ and
+clearing denominators in $M^{-\top}\ind$ give nonnegative integers
+$d_i$ with $\sum_i d_i b_{ij}\le-1$ for all $j$. Use the base
+consisting of all unions including $\ep$.
+Set $c_i=d_i h_i$. This gives~\eqref{eq:rotate} with $D=1$,
+since every $h_i\ge a$. For any number of copies use one
+rotation on a multiple of $T$, and leave fewer than $T$ copies.
+Each remaining copy can use $(a+1)d_i$ tests of type $i$.
+Concatenate by Lemma~\ref{lem:concat}. Summing over finitely many
+types gives a uniform length, which fits in some middle layer.
+An empty ground contributes no condition.
+\end{proof}
+
+
+\section{Twelve new points for triples}\label{sec:triples}
+
+Join two triples when they intersect. By
+Long~\cite[Theorem~1]{triples}, each connected component of a
+non-FC triple system has one of the seven forms in
+Table~\ref{tab:triples}. We need only this direction of the
+classification. We give a separate check of the list in
+Section~\ref{sec:checks}. Unused marks can be omitted from all rows.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llllr}
+\toprule
+Type & Prescribed triples & $c$ in point order & $T$ & Budget $M$\\
+\midrule
+P1 & 123 & $1,1,1$ & 3 & 3\\
+P2 & 123 345 & $1,1,3,1,1$ & 7 & 21\\
+P3 & 123 345 567 & $2,2,6,3,6,2,2$ & 23 & 69\\
+P4 & 123 345 567 789 & $8,8,23,11,27,11,23,8,8$ & 127 & 261\\
+D2 & 123 124 & $3,3,1,1$ & 8 & 24\\
+D3 & 123 124 356 & $6,6,5,2,2,2$ & 23 & 69\\
+D4 & 123 124 356 678 & $46,46,42,14,17,35,12,12$ & 224 & 477\\
+\bottomrule
+\end{tabular}
+\caption{One list of length at most $M$ will serve any number
+of copies of the given type. The totals $T$ refer to the vector $c$.}
+\label{tab:triples}
+\end{table}
+
+For each pattern use the base $B$ of all unions of triples,
+including the empty union. Use the least face tests $H_i^0$
+of Section~\ref{sec:six}, with the notation of
+Section~\ref{sec:rotations}. All local counts below can be
+computed by iterating over at most $512$ subsets $X$. Count $X$
+in $B$ if the union of triples contained in $X$ equals $X$.
+Count it in test $i$ if $i\notin X$ or the union just computed
+contains $i$. For each accepted $X$ add one to the size and
+$2\,\ind_{\{j\in X\}}-1$ to the balance at $j$.
+
+\paragraph{Long rotations.}
+In the order of Table~\ref{tab:triples} we have
+\[
+\begin{array}{r|rrrrrrr}
+ &\mathrm{P1}&\mathrm{P2}&\mathrm{P3}&\mathrm{P4}
+ &\mathrm{D2}&\mathrm{D3}&\mathrm{D4}\\
+\hline
+ a&2&4&8&16&4&7&14\\
+ \min_i h_i&5&20&80&320&10&40&160\\
+ D=\operatorname{lcm}_i h_i&5&460&1840&7360&110&10120&40480\\
+ \max_j D R_j(c)&-1&-4&-32&-576&-6&-392&-704
+\end{array}
+\]
+In every column $(\min_i h_i)^T\ge D a^T$. Thus
+Lemma~\ref{lem:rotate} applies.
+
+\paragraph{Synchronous choices for small multiplicities.}
+Give all $m>0$ copies the same test at each step.
+Taking $u_i$ copies of the product $(H_i^0)^m$ suffices if
+\begin{equation}\label{eq:synch}
+ a^{m-1}\max\{0,b_j(B)\}+\sum_i u_i h_i^{m-1}b_{ij}<0
+ \qquad\text{for all }j.
+\end{equation}
+Indeed the positive part ensures both signs in~\eqref{eq:list}.
+For P1, $u_i=1$ works for every $m$, since $b_j(B)=0$, every
+$h_i=5$ and $\sum_i b_{ij}=-1$.
+
+For the other six patterns the following finite calculation
+gives the maximum number of steps in each displayed range.
+Start with $u=0$ and set $L_j=a^{m-1}\max\{0,b_j(B)\}$.
+While $\max_j L_j\ge0$, let $i$ be the first index where
+the maximum is attained, increase $u_i$ by one and replace
+every $L_j$ by $L_j+h_i^{m-1}b_{ij}$. Stop and report failure
+if the tabulated step bound would be exceeded.
+\[
+\begin{array}{r|rrrrrrr}
+ &\mathrm{P2}&\mathrm{P3}&\mathrm{D2}&\mathrm{D3}
+ &\mathrm{P4}&\mathrm{P4}&\mathrm{D4}\\
+ \hline
+ 1\le m\le &6&22&7&22&3&16&17\\
+ \max\sum_i u_i&12&44&22&49&107&153&238
+\end{array}
+\]
+The final entries of $L$ are the left sides of~\eqref{eq:synch}.
+
+\paragraph{Paired rotations.}
+For P4 and D4 use the following additional choices, padding each
+vector to length $K$ with full cubes.
+\[
+\begin{array}{c|r|l|l}
+ & K & u & v\\
+\hline
+ \mathrm{P4} & 17 & 0,0,3,1,3,3,5,1,1 & 2,2,3,2,4,0,1,1,1\\
+ \mathrm{D4} & 31 & 8,8,0,2,5,8,0,0 & 5,5,11,2,0,2,3,3
+\end{array}
+\]
+Direct substitution gives
+\begin{equation}\label{eq:paired}
+ Z(u)R_j(u)+Z(v)R_j(v)\le-a^K \qquad\text{for all }j.
+\end{equation}
+In evaluating $Z(v)$ for P4 include one full cube.
+For $m\ge K$ pad each list with $m-K$ more full cubes and use
+all $m$ shifts of both lists on the same $m$ copies.
+The sum of balances at each copy of $j$ is the left side
+of~\eqref{eq:paired} multiplied by $2^{l(m-K)}$, hence at most
+$-a^m$. This gives a list of length $2m$.
+
+\begin{proof}[Proof of Theorem~\ref{th:triple}]
+We verify the budgets of Table~\ref{tab:triples} for arbitrary
+multiplicities $m$ of the seven types. Disjoint groups of copies may
+always be handled separately and their costs added by
+Lemma~\ref{lem:concat}. Zero copies cost nothing. P1 has already
+been handled. For P2, P3, D2 and D3 we can spend $3T$. For P4
+and D4 use respectively
+\[
+ (T,K,M,N)=(127,17,261,107),\qquad (224,31,477,238).
+\]
+
+Suppose $0<m<T$. For the four types with budget $3T$,
+use~\eqref{eq:synch}. For P4 and D4 use paired rotations if
+$m\ge K$, costing $2m\le M$. Below $K$, P4 costs at most 153.
+For D4 split into two groups of sizes differing by at most one,
+each of size at most 15, costing at most $2\cdot238\le M$.
+In either type if $4m+4<K$ then~\eqref{eq:synch} alone costs
+at most $N$.
+
+Now let $m=qT+r$ with $q\ge1$ and $0\le r<T$.
+For $q=1$ use one rotation with $g=m$. If $q\ge2$ set
+$g=T+\lfloor r/q\rfloor$ and $s=r\bmod q$. The decomposition
+\[
+ m=(q-s)g+s(g+1)
+\]
+costs at most $2g+1\le3T$ by Lemma~\ref{lem:rotate}.
+This handles P2, P3, D2 and D3. For P4 and D4 it also suffices
+when $r<4q$, since $2g+1\le2T+7\le M$.
+
+Suppose $r\ge4q$. If $r<K$ take one rotation on $qg$ copies
+and reserve $s$ copies. Since $4s+4\le4q<K$, the total cost
+is at most $T+\lfloor(K-1)/2\rfloor+N\le M$.
+If $r\ge K$, put
+\[
+ g'=T+\lfloor(r-K)/q\rfloor,\qquad s'=K+((r-K)\bmod q).
+\]
+The $qg'$ copies and the $s'$ reserved copies together cost at
+most $g'+2s'$ by using paired rotations on the latter.
+When $q=2$ this is at most
+$T+\lfloor(T-1-K)/2\rfloor+2(K+1)$.
+For $q\ge3$ use $g'\le T+\lfloor(T-1-K)/3\rfloor$ and
+$s'\le K+\lfloor(T-1)/4\rfloor-1$.
+Both bounds are at most $M$ in each type.
+
+Concatenating across the seven types uses at most
+\[
+ 3+21+69+261+24+69+477=924=\binom{12}{6}
+\]
+entries. Assign distinct six-element tags on twelve new points
+as in Section~\ref{sec:rotations}.
+\end{proof}
+
+
+\section{Verification and dependencies}\label{sec:checks}
+
+The accompanying \tree\ is fixed at revision
+\texttt{015caef9}. See the \src{fc/verification.md}{verification notes}
+for commands, statement names and the scope of the checks.
+
+\paragraph{The flow criterion.}
+In Lean, \sid{DirectionCuts} proves the cut lemmas used in the
+transfer. The retained term and the fixed-weight reduction are in
+\sid{FaceTransfer} and \sid{FaceExtensions}. Flow feasibility is in
+\sid{DeficitEnergy} and the final equivalences are in \sid{FaceNetwork}.
+For existence of weights the formal statement uses an infinite type
+of available labels. Each extension is finite. The product formula
+and removal of free coordinates are in \sid{BlockMinimum} and
+\sid{LinkSplit}. The software includes a
+\src{fc/solve.py}{full solver}, a
+\src{fc/components.py}{solver by components} and separate
+\src{fc/verify.py}{full} and \src{fc/check_blocks.py}{local}
+certificate checkers. On four points a separate
+\src{fc/exhaust.cpp}{comparison} considers all $65{,}536$ prescriptions
+and $6^4$ weight vectors from $\{0,\ldots,5\}^4$. It compares
+violation by stable tests among $4{,}960$ union-closed families
+with violation among the 77 having a full lower face.
+The flags agree in all $84{,}934{,}656$ cases.
+
+\paragraph{Witnesses.}
+The finite bound is in \sid{SmallWitness}, using \sid{IntegerCopies}
+and \sid{CodedWitness}. The formal statement accepts any tag layer
+of positive index with at least $n$ entries. The proof of
+Proposition~\ref{prop:six} is in \sid{SixBlocks} and \sid{Vaughan}.
+The 17-point construction, the link-dependent witness bound and
+Corollary~\ref{cor:finite} are outside these formal checks.
+
+\paragraph{Triples.}
+The file \sid{TwelvePoints} proves the construction from the seven
+types for arbitrary multiplicities. The calculations include both
+the extraction of the tables from sets and the rotation inequalities,
+for instance \sid{ReadD4} and \sid{TripleD4}. The
+\src{fc/triple_schedules.py}{list calculation} is also available
+separately. The \src{formal/Audit.lean}{repository audit} lists
+2824 statements across the project. The
+\src{formal/kernels.json}{kernel report} covers these and their dependencies.
+
+The classification is external. Here is a separate
+\src{fc/triple_class.py}{enumeration} of the required types.
+Begin with one triple. From a connected non-FC system on $n$
+points try every new triple on $[n+2]$. Each meets the old support
+and this allows up to two new points. Solve the local flow problem,
+check the certificate, then continue once from each new non-FC type.
+The lexicographically least sorted list of incidence columns over
+all row orders distinguishes types up to isomorphism. Any connected
+system can be built in this order and an FC prefix forces FC.
+The search ends after 471 additions with just the seven negative
+types above. The optimal frequencies in~\cite{triples} are not
+needed. These programs and the complexity estimates are outside
+the Lean proofs.
+
+\paragraph{Provenance.}
+OpenAI Codex developed the arguments and generated most of the text,
+formal proofs and computational checks in the project of Shenhao
+Huang. This research draft has not undergone independent human peer review.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{ag}
+A.~Aguilera, \emph{Frankl's conjecture at cube density $5/48$ and with
+bounded numbers of generators},
+\href{https://hexagonmath.org/2612.08211v1}{Hexagon 2612.08211v1} (2026).
+\bibitem{linear}
+C.~D.~Long, \emph{Frankl-completeness of linear set systems},
+\href{https://hexagonmath.org/2612.01186v1}{Hexagon 2612.01186v1} (2026).
+\bibitem{triples}
+C.~D.~Long, \emph{Frankl-complete triple systems and sharp marked
+frequencies},
+\href{https://hexagonmath.org/2612.06648v2}{Hexagon 2612.06648v2} (2026).
+\bibitem{density}
+C.~D.~Long, \emph{Frankl's conjecture at cube density $3/50$},
+\href{https://hexagonmath.org/2612.08301v2}{Hexagon 2612.08301v2} (2026).
+\bibitem{poonen}
+B.~Poonen, \emph{Union-closed families}, J. Combin. Theory Ser. A
+\textbf{59} (1992), 253--268.
+\href{https://doi.org/10.1016/0097-3165(92)90068-6}{doi:10.1016/0097-3165(92)90068-6}.
+\bibitem{errata}
+B.~Poonen, \emph{Remarks and errata},
+\href{https://math.mit.edu/~poonen/papers/errata.pdf\#page=2}{correction to
+\emph{Union-closed families}}, Theorem~1, condition 2.
+\bibitem{pulaj}
+J.~Pulaj, \emph{Cutting planes for families implying Frankl's conjecture},
+\href{https://arxiv.org/abs/1702.05947v2}{arXiv:1702.05947v2} (2018).
+\end{thebibliography}
+\endgroup
+\end{document}
