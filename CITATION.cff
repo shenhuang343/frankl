@@ -30,24 +30,32 @@ preferred-citation:
   url: "https://doi.org/10.5281/zenodo.25703331"
   notes: "Technical note. Shenhao Huang with Codex. Research drafts without independent human peer review."
 repository-code: "https://github.com/shenhuang343/frankl"
-url: "https://github.com/shenhuang343/frankl"
+url: "https://shenhuang343.github.io/frankl/"
 abstract: >-
   Shenhao Huang with Codex. These English and Chinese research drafts study
-  finite union-closed families of sets. Topics include a sufficient density
-  threshold below 4%, a quantitative remainder for the Chase–Lovett binary
-  entropy inequality, and bounds on the size of a hypothetical counterexample.
-  The repository includes numerical certificates and Lean 4 proofs of selected
-  results. The general conjecture remains open. The drafts have not undergone
-  independent human peer review.
+  finite union-closed families of sets. They give a sufficient cube density
+  threshold of 0.0399834375 and an alternative proof through 14 points.
+  A counterexample would need at least 653 sets. The bound of 701 sets
+  requires the 15-point exclusion and additional local inputs. The Lean 4
+  proofs include a quantitative remainder for the Chase–Lovett binary
+  entropy inequality. The density and size arguments also use written
+  proofs and numerical certificates. The general conjecture remains open.
+  The drafts have not undergone independent human peer review.
 keywords:
   - Frankl's conjecture
   - union-closed sets conjecture
   - union-closed families
+  - dense union-closed families
+  - cube density
+  - counterexample size
+  - 并封闭集猜想
   - 并闭集猜想
   - extremal set theory
   - combinatorics
   - Chase–Lovett inequality
   - binary entropy
+  - entropy method
+  - computer-assisted proof
   - formal verification
   - Lean 4
   - Mathlib

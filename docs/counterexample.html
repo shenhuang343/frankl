@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frankl’s conjecture | 14 points, 653 sets and a conditional bound of 701</title>
+<meta name="description" content="Minimal counterexamples to the union-closed sets conjecture. See why the 653-set argument avoids the 15-point exclusion, which the conditional 701-set argument uses.">
+<meta name="author" content="Shenhao Huang">
+<link rel="canonical" href="https://shenhuang343.github.io/frankl/counterexample.html">
+<link rel="alternate" type="application/x-bibtex" href="Frankl-Zenodo.bib" title="BibTeX citation">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shenhuang343.github.io/frankl/counterexample.html">
+<meta property="og:title" content="Frankl’s conjecture | 14 points, 653 sets and a conditional bound of 701">
+<meta property="og:description" content="Minimal counterexamples to the union-closed sets conjecture. See why the 653-set argument avoids the 15-point exclusion, which the conditional 701-set argument uses.">
+<meta property="og:image" content="https://shenhuang343.github.io/frankl/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Frankl’s union-closed sets conjecture — research drafts by Shenhao Huang with Codex">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header>
+<a class="brand" lang="en" href="./"><span aria-hidden="true">∪</span>Frankl notes</a>
+<nav aria-label="Research guides">
+<a href="./">Overview</a>
+<a href="density.html">Density</a>
+<a aria-current="page" href="counterexample.html">Size bounds</a>
+<a href="entropy.html">Entropy</a>
+<a lang="zh" href="zh.html">中文</a>
+</nav>
+<a class="source" href="https://github.com/shenhuang343/frankl">GitHub</a>
+</header>
+<main class="article">
+<div class="hero">
+  <div class="kicker">Research guide 02 · Counterexample size</div>
+  <h1>How small could a counterexample to Frankl’s conjecture be?</h1>
+  <p class="lead">The drafts derive a lower bound of <strong>653 sets</strong> without using the full 15-point exclusion theorem. Reaching <strong>701 sets</strong> requires that theorem and additional local inputs.</p>
+  <div class="actions"><a class="primary" href="https://github.com/shenhuang343/frankl/blob/main/rows/fifteen.md">Read the 653-set proof</a>
+    <a href="https://github.com/shenhuang343/frankl/blob/main/rows/lift.md">Conditional 701</a>
+    <a href="https://github.com/shenhuang343/frankl/blob/main/rows/upstream.md">External inputs</a>
+    <a lang="zh" href="https://github.com/shenhuang343/frankl/blob/main/rows/fifteen-zh.md">中文证明</a></div>
+</div>
+<p class="status note">A guide to <a href="./">Shenhao Huang’s technical note with Codex</a>. These AI-assisted drafts await independent human peer review. The general conjecture remains open.</p>
+
+<section id="setup">
+  <div class="label">Definitions</div>
+  <div>
+    <h2>Ground set size and family size</h2>
+    <p>A counterexample would be a finite union-closed family of finite sets with nonempty union in which every element belongs to strictly fewer than half the sets. Write each set as a row of zeros and ones. Each column records the sets containing one element.</p>
+    <p>Identify identical columns and discard zero columns. Write <i>n</i> for the number of remaining columns and <i>m</i> for the number of distinct sets. The <a href="https://github.com/shenhuang343/frankl/blob/main/rows/README.md">minimal counterexample argument</a> first minimizes <i>m</i>, then <i>n</i>. In this reduction the family contains the empty set and <i>m</i> is odd.</p>
+    <p><a href="https://ajc.maths.uq.edu.au/pdf/47/ajc_v47_p265.pdf">Roberts and Simpson</a> relate the two parameters. If <i>q</i> is the minimum union size across all counterexamples, every counterexample has at least 4<i>q</i> − 1 sets.</p>
+  </div>
+</section>
+<section id="fourteen">
+  <div class="label">14 points</div>
+  <div>
+    <h2>What happens on fourteen points?</h2>
+    <p><a href="https://ipsitransactions.org/journals/papers/tir/2017jan/p9.pdf">Vučković and Živković</a> proved the case of at most 12 elements by computer. The <a href="https://github.com/shenhuang343/frankl/blob/main/rows/small.md">alternative argument through 13 points</a> avoids the historical case analysis.</p>
+    <p>Next, the draft considers a smallest counterexample with at most 14 columns. A <a href="density.html">density estimate</a> sharpened by 120 patterns on the last six columns caps its size at 601. A column inequality gives <i>m</i> &gt; 169.</p>
+    <p>Exactly 216 odd sizes remain, from 171 through 601. The entropy calculation excludes them. The 601 here is an <em>upper</em> bound for the 14-column minimum, obtained before the later lower bound.</p>
+    <div class="links">
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/fourteen.md">14-point proof</a>
+      <a href="Frankl-union-closed-sets.pdf#page=12">Part D (PDF)</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/six.json">120 patterns</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/fourteen.md#reproduction">Replay</a>
+    </div>
+  </div>
+</section>
+<section id="sizes">
+  <div class="label">653 sets</div>
+  <div>
+    <h2>Why a finite interval on 15 columns suffices</h2>
+    <p>Suppose a counterexample with at most 652 sets exists. The preceding reduction leaves only odd sizes up to 651. Here is how the proof divides the remaining cases.</p>
+    <table>
+      <caption>Candidate sizes after minimizing and merging identical columns</caption>
+      <thead><tr><th scope="col">Columns</th><th scope="col">Odd sizes</th><th scope="col">Argument</th></tr></thead>
+      <tbody>
+        <tr><td>15</td><td>31–599</td><td><a href="https://github.com/shenhuang343/frankl/blob/main/rows/range.md">Range checks</a>, stages 0–1</td></tr>
+        <tr><td>16 or more</td><td>33–639</td><td><a href="https://github.com/shenhuang343/frankl/blob/main/rows/range.md">Range checks</a>, stages 2–3</td></tr>
+        <tr><td>16 or more</td><td>641–651</td><td><a href="https://github.com/shenhuang343/frankl/blob/main/rows/weighted.md">Weighted estimate</a></td></tr>
+        <tr><td>15</td><td>601–651</td><td><a href="https://github.com/shenhuang343/frankl/blob/main/rows/fifteen.md">Updated entropy ceilings</a></td></tr>
+      </tbody>
+    </table>
+    <p>The last row contains only 26 sizes. Checking these rules out the proposed minimum and gives the 653-set bound. At least three distinct nonzero columns must each contain at least 326 ones. Larger families on 15 columns remain outside this argument.</p>
+    <div class="links">
+      <a href="Frankl-union-closed-sets.pdf#page=22">Part G (PDF)</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/verification.md#the-fifteen-column-interval">Run the checks</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/fifteen-suffix.txt">Calculation log</a>
+    </div>
+  </div>
+</section>
+<section id="conditional">
+  <div class="label">Conditional 701</div>
+  <div>
+    <h2>What changes for the larger bound?</h2>
+    <p><a href="https://hexagonmath.org/2612.01184v10">Long’s 601-set paper</a> also excludes counterexamples on 15 points. The route to 701 uses that exclusion and the <a href="https://github.com/shenhuang343/frankl/blob/main/rows/upstream.md">listed local inputs</a> after obtaining 601. The subsequent bounds are <a href="https://github.com/shenhuang343/frankl/blob/main/rows/range.md">641</a>, <a href="https://github.com/shenhuang343/frankl/blob/main/rows/weighted.md">653</a>, <a href="https://github.com/shenhuang343/frankl/blob/main/rows/eighth.md">685</a> and <a href="https://github.com/shenhuang343/frankl/blob/main/rows/lift.md">701</a>. The last step increases the sampling weight of the empty row.</p>
+    <p>Lean checks <a href="https://github.com/shenhuang343/frankl/blob/main/formal/Frankl/FeedbackEntropy.lean">entropy updates under stated hypotheses</a> and other selected steps. The full size arguments still need independent review of the combinatorics, assumptions and computations.</p>
+    <div class="links">
+      <a href="Frankl-union-closed-sets.pdf#page=18">Part F (PDF)</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/verification.md#extension-to-701">Verify the 701 step</a>
+      <a lang="zh" href="https://github.com/shenhuang343/frankl/blob/main/rows/lift-zh.md">701 行条件下界</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+<a href="https://github.com/shenhuang343/frankl">shenhuang343/frankl</a>
+<a href="./#citation">Citation and downloads</a>
+<a href="https://github.com/shenhuang343/frankl/tree/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460">Archived revision 33c3f9a86779</a>
+</footer>
+</body>
+</html>

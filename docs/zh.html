@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frankl 并封闭集猜想（并闭集猜想）｜密度、反例规模与 Lean 4 证明</title>
+<meta name="description" content="Frankl 并封闭集猜想的中文导读。查阅低于 4% 的立方体密度充分条件、十四点另证、反例至少 653 个集合的推导、701 个集合的附加前提，以及二元熵余项的 Lean 4 证明。">
+<meta name="author" content="Shenhao Huang">
+<link rel="canonical" href="https://shenhuang343.github.io/frankl/zh.html">
+<link rel="alternate" hreflang="en" href="https://shenhuang343.github.io/frankl/">
+<link rel="alternate" hreflang="zh" href="https://shenhuang343.github.io/frankl/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://shenhuang343.github.io/frankl/">
+<link rel="alternate" type="application/x-bibtex" href="Frankl-Zenodo.bib" title="BibTeX citation">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shenhuang343.github.io/frankl/zh.html">
+<meta property="og:title" content="Frankl 并封闭集猜想（并闭集猜想）｜密度、反例规模与 Lean 4 证明">
+<meta property="og:description" content="Frankl 并封闭集猜想的中文导读。查阅低于 4% 的立方体密度充分条件、十四点另证、反例至少 653 个集合的推导、701 个集合的附加前提，以及二元熵余项的 Lean 4 证明。">
+<meta property="og:image" content="https://shenhuang343.github.io/frankl/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Frankl’s union-closed sets conjecture — research drafts by Shenhao Huang with Codex">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header>
+<a class="brand" lang="en" href="./"><span aria-hidden="true">∪</span>Frankl notes</a>
+<nav aria-label="研究导读">
+<a lang="en" href="./">English</a>
+<a href="density.html" hreflang="en">密度</a>
+<a href="counterexample.html" hreflang="en">反例规模</a>
+<a href="entropy.html" hreflang="en">二元熵</a>
+<a lang="zh" aria-current="page" href="zh.html">中文</a>
+</nav>
+<a class="source" href="https://github.com/shenhuang343/frankl">GitHub</a>
+</header>
+<main class="overview">
+<div class="hero">
+  <div>
+    <div class="kicker">极值集合论 · 中文研究导读</div>
+    <h1>Frankl 并封闭集猜想的部分结果</h1>
+    <p class="by"><strong>Shenhao Huang with Codex</strong> <time datetime="2026-12-28">2026 年 12 月 28 日</time></p>
+    <p class="lead">给定一个由有限集组成的有限集族，至少有一个成员非空，任意两个成员的并仍在族中。是否一定有某个元素出现在至少一半的成员中？</p>
+    <div class="actions">
+      <a class="primary" href="https://github.com/shenhuang343/frankl/blob/main/README.zh.md">阅读全部 20 节中文说明</a>
+      <a href="Frankl-union-closed-sets.pdf">英文技术说明（24 页）</a>
+      <a href="#citation">引用</a>
+    </div>
+  </div>
+  <figure>
+    <img src="subsets.svg" width="300" height="260" alt="集合 {1, 2, 3} 的八个子集，其中包含 1 的四个子集用绿色标出。">
+    <figcaption>在幂集中，每个元素恰好出现在一半的成员中。</figcaption>
+  </figure>
+</div>
+<p class="status note">这就是 Frankl 猜想（并闭集猜想、并封闭集族猜想）。一般情形仍未解决。这里的研究稿由 AI 辅助完成，尚未经独立人工同行评审。</p>
+<section id="density">
+  <div class="label">01　立方体密度</div>
+  <div>
+    <h2>什么条件能保证严格过半？</h2>
+    <p>设 <i>n</i> 是所有成员的并集大小。把空集计入一次，将所得成员数除以 2<sup><i>n</i></sup>。当这个密度至少为 127947/3200000 = 0.0399834375 时，除分划代数外，必有一个元素出现在原族严格过半的成员中。这个充分条件略低于 4%。</p>
+    <p>例如，将底集分成 {1, 2} 和 {3} 两块，取所有可能的块的并，得到 ∅、{1, 2}、{3} 和 {1, 2, 3}。每个元素都出现两次。这解释了为什么要单列分划代数这个例外。</p>
+    <div class="links">
+      <a href="https://github.com/shenhuang343/frankl/blob/main/envelope/proof-zh.md">密度证明</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/envelope/lines-zh.md">两个下集的估计</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/audit/density-zh.md">前提核验</a>
+      <a href="density.html" lang="en">English guide</a>
+    </div>
+  </div>
+</section>
+<section id="size">
+  <div class="label">02　极小反例</div>
+  <div>
+    <h2>为什么 653 与 701 需要分开读？</h2>
+    <p>把每个集合写成一行，元素写成列，合并相同的列。十四点的另一证明先用最后六列上的 120 个模式，把极小反例的候选范围缩到 171 至 601 的 216 个奇数，再用熵估计逐段排除。</p>
+    <p><strong>至少 653 个集合。</strong> 在已有的行数估计之后，对十五列只需另行排除 601 至 651 的 26 个奇数。这条路线不调用完整的十五点排除定理，也没有排除十五列上更大的反例。</p>
+    <p><strong>在附加前提下，至少有 701 个集合。</strong> 这条推导还使用 Long 的十五点排除和所列的局部前提。引用时请同时列出这些假设。</p>
+    <div class="links">
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/fourteen-zh.md">十四点另证</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/fifteen-zh.md">653 行</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/lift-zh.md">701 行条件下界</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/upstream.md">外部前提</a>
+      <a href="counterexample.html" lang="en">English guide</a>
+    </div>
+  </div>
+</section>
+<section id="entropy">
+  <div class="label">03　二元熵</div>
+  <div>
+    <h2>Chase–Lovett 不等式能加强多少？</h2>
+    <p>在香农熵方法中，两个独立样本不含某元素的概率若分别为 <i>x</i> 和 <i>y</i>，则它们的并不含该元素的概率为 <i>xy</i>。研究稿给出二元熵函数在乘积处的定量下界。取 <i>x</i> = <i>y</i>，可得到 Boppana 不等式的加强形式。</p>
+    <p>取自然对数，固定文中所列余项形式，最优系数落在 [0.891549285189268902, 0.891549285189268903) 内。区间宽度为 10<sup>−18</sup>。反例行数推导仅使用原不等式。</p>
+    <div class="links">
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/golden-zh.md">二元熵证明</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/formal/Frankl/GoldenPair.lean#L121-L126">Lean 系数区间</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/signals/proof-zh.md">短标签与频率下界</a>
+      <a href="entropy.html" lang="en">English guide</a>
+    </div>
+  </div>
+</section>
+<section id="verification">
+  <div class="label">04　核验范围</div>
+  <div>
+    <h2>哪些部分已经形式化？</h2>
+    <p>Lean 4 与 Mathlib 证明覆盖了二元熵余项、系数区间、部分频率定理及若干中间引理。仓库记录了 909 条命题的公理清单和六项内核检查。密度、十四点及反例规模的完整推导仍需结合书面论证与数值证书核验。</p>
+    <p>使用 Python 3.10 或更新版本，在仓库根目录运行以下命令，可先检查二元熵切线证书、密度汇总和六列枚举。</p>
+    <pre><code>python3 rows/check_golden.py
+python3 -IBS envelope/verify.py --totals
+python3 -IBS rows/six.py</code></pre>
+    <div class="links">
+      <a href="https://github.com/shenhuang343/frankl/blob/main/README.zh.md#reproduction">详细复算命令</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/formal/README.md">Lean 核验范围</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/formal/kernels.json">内核报告</a>
+    </div>
+  </div>
+</section>
+<section id="citation">
+  <div class="label">引用</div>
+  <div>
+    <h2>引用技术说明与具体结论</h2>
+    <p lang="en">Huang, S. (2026). <cite>Partial results on Frankl’s union-closed sets conjecture</cite> (Version snapshot-2026-12-28) [Technical note]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25703331">10.5281/zenodo.25703331</a></p>
+    <p>引用具体结果时，请补充章节、所用前提与对应版本的永久链接。</p>
+    <div class="links">
+      <a href="Frankl-Zenodo.bib" download>下载 BibTeX</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/CITATION.cff">CITATION.cff</a>
+      <a href="https://doi.org/10.5281/zenodo.25703330">全部版本 DOI</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+<a href="https://github.com/shenhuang343/frankl">shenhuang343/frankl</a>
+<a href="./#citation">引用与下载</a>
+<a href="https://github.com/shenhuang343/frankl/tree/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460">存档版本 33c3f9a86779</a>
+</footer>
+</body>
+</html>

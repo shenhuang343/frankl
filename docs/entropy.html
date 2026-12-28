@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chase–Lovett binary entropy inequality | A quantitative remainder in Lean 4</title>
+<meta name="description" content="From Boppana’s diagonal inequality to a two-variable remainder. Find the coefficient interval of width 10⁻¹⁸, the Lean 4 and Mathlib declarations and a rational checker.">
+<meta name="author" content="Shenhao Huang">
+<link rel="canonical" href="https://shenhuang343.github.io/frankl/entropy.html">
+<link rel="alternate" type="application/x-bibtex" href="Frankl-Zenodo.bib" title="BibTeX citation">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shenhuang343.github.io/frankl/entropy.html">
+<meta property="og:title" content="Chase–Lovett binary entropy inequality | A quantitative remainder in Lean 4">
+<meta property="og:description" content="From Boppana’s diagonal inequality to a two-variable remainder. Find the coefficient interval of width 10⁻¹⁸, the Lean 4 and Mathlib declarations and a rational checker.">
+<meta property="og:image" content="https://shenhuang343.github.io/frankl/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Frankl’s union-closed sets conjecture — research drafts by Shenhao Huang with Codex">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header>
+<a class="brand" lang="en" href="./"><span aria-hidden="true">∪</span>Frankl notes</a>
+<nav aria-label="Research guides">
+<a href="./">Overview</a>
+<a href="density.html">Density</a>
+<a href="counterexample.html">Size bounds</a>
+<a aria-current="page" href="entropy.html">Entropy</a>
+<a lang="zh" href="zh.html">中文</a>
+</nav>
+<a class="source" href="https://github.com/shenhuang343/frankl">GitHub</a>
+</header>
+<main class="article">
+<div class="hero">
+  <div class="kicker">Research guide 03 · Lean 4 and Mathlib</div>
+  <h1>A quantitative remainder for the Chase–Lovett binary entropy inequality</h1>
+  <p class="lead">How much can be added to the original lower bound? For the two correction terms below, the Lean proof places the optimal coefficient in an interval of width <strong>10⁻¹⁸</strong>.</p>
+  <div class="actions"><a class="primary" href="https://github.com/shenhuang343/frankl/blob/main/formal/Frankl/GoldenPair.lean">Open the Lean proof</a>
+    <a href="https://github.com/shenhuang343/frankl/blob/main/rows/golden.md">Derivation</a>
+    <a href="Frankl-union-closed-sets.pdf#page=6">Part B (PDF)</a>
+    <a lang="zh" href="https://github.com/shenhuang343/frankl/blob/main/rows/golden-zh.md">中文证明</a></div>
+</div>
+<p class="status note">A guide to <a href="./">Shenhao Huang’s technical note with Codex</a>. These AI-assisted drafts await independent human peer review. The general conjecture remains open.</p>
+
+<section id="inequality">
+  <div class="label">Inequality</div>
+  <div>
+    <h2>The two correction terms</h2>
+    <p>Use natural logarithms and write <i>h</i>(<i>x</i>) = −<i>x</i> log <i>x</i> − (1 − <i>x</i>) log(1 − <i>x</i>), with 0 log 0 = 0. Put <i>r</i> = (√5 − 1)/2 and <i>C</i>(<i>x</i>) = <i>x</i>(1 − <i>x</i>)(<i>x</i> − <i>r</i>)². For <i>x</i> and <i>y</i> in [0, 1], the draft proves</p>
+    <div class="equation">
+      <span>h(xy) ≥ ((1 + r)/2)[xh(y) + yh(x)]</span>
+      <span>+ (c/2)[yC(x) + xC(y)]</span>
+      <span>+ (xy/4)(x − y)²</span>
+    </div>
+    <p>The coefficient <i>c</i> = 0.891549285189268902 works throughout the square. With the final term fixed, the supremum <i>c</i><sub>∗</sub> of all admissible coefficients satisfies</p>
+    <div class="equation"><span>0.891549285189268902 ≤ <i>c</i><sub>∗</sub></span> <span>&lt; 0.891549285189268903.</span></div>
+    <p>The endpoints depend on the choice of correction terms and the units of entropy.</p>
+  </div>
+</section>
+<section id="diagonal">
+  <div class="label">Earlier work</div>
+  <div>
+    <h2>Where Boppana’s inequality enters</h2>
+    <p>Dropping the corrections gives <a href="https://arxiv.org/abs/2211.11689">Chase and Lovett, Corollary 3.2</a>. Setting <i>y</i> = <i>x</i> then gives <a href="https://arxiv.org/abs/2301.09664">Boppana’s inequality</a>, <i>h</i>(<i>x</i>²) ≥ (1 + <i>r</i>)<i>xh</i>(<i>x</i>). On this diagonal the new correction is <i>cxC</i>(<i>x</i>), strictly positive for 0 &lt; <i>x</i> &lt; 1 except at <i>r</i>.</p>
+    <p>The draft bounds a quotient on the diagonal by a supporting line and then uses a <a href="https://github.com/shenhuang343/frankl/blob/main/formal/Frankl/SignalGram.lean">series of squares</a> to pass to two variables. Equality in the original two-variable bound holds precisely when <i>xy</i> = 0, <i>x</i> = <i>y</i> = <i>r</i>, or <i>x</i> = <i>y</i> = 1.</p>
+    <p>In <a href="https://arxiv.org/abs/2211.09055">Gilmer’s entropy method</a> for the union-closed sets conjecture, two independent inputs omit an element with probabilities <i>x</i> and <i>y</i>. Their union omits it with probability <i>xy</i>. The <a href="counterexample.html">counterexample size calculation</a> uses the original inequality alone.</p>
+  </div>
+</section>
+<section id="lean">
+  <div class="label">Lean 4</div>
+  <div>
+    <h2>Find the exact Lean statements</h2>
+    <p>In <code>GoldenPair.lean</code>, the declarations are in the namespace <code>Frankl.Golden</code>. Mathlib’s <code>Real.binEntropy</code> uses natural logarithms.</p>
+    <table>
+      <thead><tr><th scope="col">Declaration</th><th scope="col">What it checks</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://github.com/shenhuang343/frankl/blob/main/formal/Frankl/GoldenPair.lean#L50-L54"><code>pair_bound</code></a></td><td>Both correction terms with the stated lower endpoint</td></tr>
+        <tr><td><a href="https://github.com/shenhuang343/frankl/blob/main/formal/Frankl/GoldenPair.lean#L121-L126"><code>best_interval</code></a></td><td>The half-open interval containing the supremum</td></tr>
+        <tr><td><a href="https://github.com/shenhuang343/frankl/blob/main/formal/Frankl/GoldenPair.lean#L83-L85"><code>equality</code></a></td><td>All equality cases for the original inequality</td></tr>
+      </tbody>
+    </table>
+    <p>The same project also treats <a href="https://github.com/shenhuang343/frankl/blob/main/signals/README.md">short signals</a>. See <a href="https://github.com/shenhuang343/frankl/blob/main/formal/Frankl/SignalFamily.lean#L173-L184"><code>Frankl.SignalFamily.frequency</code> and <code>label_frequency</code></a> for the distinction between an unconditional bound and a bound with a hypothesis on the label.</p>
+  </div>
+</section>
+<section id="reproduce">
+  <div class="label">Verification</div>
+  <div>
+    <h2>Check the numerical certificate</h2>
+    <p>From the repository root, use Python 3.10 or later. No additional packages are needed.</p>
+    <pre><code>python3 rows/check_golden.py</code></pre>
+    <p>The <a href="https://github.com/shenhuang343/frankl/blob/main/rows/check_golden.py">checker</a> bounds the quotient, slope and intercept by rational arithmetic at <i>t</i> = 0.440962734457241552. It checks only the numerical step. To review the analytic proof, follow the <a href="https://github.com/shenhuang343/frankl/blob/main/formal/README.md">Lean build and replay instructions</a>.</p>
+    <div class="links">
+      <a href="https://github.com/shenhuang343/frankl/blob/main/formal/Audit.lean">Audit declarations</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/formal/kernels.json">Kernel report</a>
+      <a href="https://github.com/shenhuang343/frankl/issues/new?title=Chase%E2%80%93Lovett%20remainder%20%E2%80%94%20">Suggest a reference or report a discrepancy</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+<a href="https://github.com/shenhuang343/frankl">shenhuang343/frankl</a>
+<a href="./#citation">Citation and downloads</a>
+<a href="https://github.com/shenhuang343/frankl/tree/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460">Archived revision 33c3f9a86779</a>
+</footer>
+</body>
+</html>

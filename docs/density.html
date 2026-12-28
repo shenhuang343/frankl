@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dense union-closed families | Frankl’s conjecture at a threshold below 4%</title>
+<meta name="description" content="How augmented cube density of at least 127947/3200000 yields a strict majority, with the partition algebra exception, certificate checks and the Lean proof scope.">
+<meta name="author" content="Shenhao Huang">
+<link rel="canonical" href="https://shenhuang343.github.io/frankl/density.html">
+<link rel="alternate" type="application/x-bibtex" href="Frankl-Zenodo.bib" title="BibTeX citation">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shenhuang343.github.io/frankl/density.html">
+<meta property="og:title" content="Dense union-closed families | Frankl’s conjecture at a threshold below 4%">
+<meta property="og:description" content="How augmented cube density of at least 127947/3200000 yields a strict majority, with the partition algebra exception, certificate checks and the Lean proof scope.">
+<meta property="og:image" content="https://shenhuang343.github.io/frankl/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Frankl’s union-closed sets conjecture — research drafts by Shenhao Huang with Codex">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header>
+<a class="brand" lang="en" href="./"><span aria-hidden="true">∪</span>Frankl notes</a>
+<nav aria-label="Research guides">
+<a href="./">Overview</a>
+<a aria-current="page" href="density.html">Density</a>
+<a href="counterexample.html">Size bounds</a>
+<a href="entropy.html">Entropy</a>
+<a lang="zh" href="zh.html">中文</a>
+</nav>
+<a class="source" href="https://github.com/shenhuang343/frankl">GitHub</a>
+</header>
+<main class="article">
+<div class="hero">
+  <div class="kicker">Research guide 01 · Dense union-closed families</div>
+  <h1>A cube density threshold below 4% for Frankl’s conjecture</h1>
+  <p class="lead">At augmented density at least <strong>0.0399834375</strong>, some element occurs in strictly more than half the sets, unless the family consists of all unions of blocks of a partition.</p>
+  <div class="actions"><a class="primary" href="https://github.com/shenhuang343/frankl/blob/main/envelope/README.md">Read the proof</a>
+    <a href="Frankl-union-closed-sets.pdf#page=2">Part A (PDF)</a>
+    <a lang="zh" href="https://github.com/shenhuang343/frankl/blob/main/envelope/proof-zh.md">中文证明</a></div>
+</div>
+<p class="status note">A guide to <a href="./">Shenhao Huang’s technical note with Codex</a>. These AI-assisted drafts await independent human peer review. The general conjecture remains open.</p>
+
+<section id="threshold">
+  <div class="label">Definition</div>
+  <div>
+    <h2>Which sets count toward the density?</h2>
+    <p>Take a finite union-closed family <i>F</i> of finite sets. Its ground set is the union of its members and has size <i>n</i> ≥ 1. Count the empty set exactly once for the density test, adjoining it if necessary.</p>
+    <div class="equation"><span>|<i>F</i> ∪ {∅}| / 2<sup><i>n</i></sup> ≥ 127947 / 3200000</span> <span>= 0.0399834375 &lt; 1/25</span></div>
+    <p>Measure the majority in the original family. For example, on 14 points the test starts at 656 sets after adjoining ∅. This follows by rounding 0.0399834375 × 16384 up to the next integer. A family of 655 sets already meets the test if it omits ∅.</p>
+    <p>The density test by itself leaves smaller families to consider. The <a href="counterexample.html#fourteen">14-point argument</a> uses extra constraints to deal with them.</p>
+  </div>
+</section>
+<section id="equality">
+  <div class="label">Equality case</div>
+  <div>
+    <h2>Why can the majority fail to be strict?</h2>
+    <p>Partition {1, 2, 3} into {1, 2} and {3}. Taking all unions of these two blocks gives the four members ∅, {1, 2}, {3} and {1, 2, 3}. Every element occurs exactly twice.</p>
+    <p>In any partition algebra, exactly half of all choices of blocks include a given block. The draft shows that this is the only equality case above the stated threshold, including the threshold itself.</p>
+    <p>There is also a <a href="https://github.com/shenhuang343/frankl/blob/main/envelope/README.md#theorem">weighted form</a> for positive weights nondecreasing under inclusion, normalized to 1 on the full ground set. The exceptional partition algebra must have constant weights.</p>
+  </div>
+</section>
+<section id="literature">
+  <div class="label">Earlier work</div>
+  <div>
+    <h2>From shadow bounds to two downsets</h2>
+    <p><a href="https://doi.org/10.1016/j.jcta.2012.10.005">Balla, Bollobás and Eccles</a> proved the conjecture for density at least 2/3. <a href="https://arxiv.org/abs/1708.01434">Karpas</a> gives a sufficient density of 1/2 − <i>c</i> for an absolute positive constant <i>c</i>. The draft follows the ordering used by <a href="https://hexagonmath.org/2612.08211v1">Aguilera (5/48)</a> and <a href="https://hexagonmath.org/2612.08301v2">Long (3/50)</a>. Taking complements turns unions into intersections.</p>
+    <p>The <a href="https://github.com/shenhuang343/frankl/blob/main/projection/README.md">preceding version</a> uses two downsets in a later section to constrain earlier ones. The <a href="https://github.com/shenhuang343/frankl/blob/main/envelope/lines.md">two-downset estimate</a> now also bounds contributions from sections six to eight directly.</p>
+  </div>
+</section>
+<section id="checks">
+  <div class="label">Verification</div>
+  <div>
+    <h2>Reproduce the threshold</h2>
+    <p>Run this short check from the repository root with Python 3.10 or newer. It aggregates the supplied bounds over 25,920 boxes.</p>
+    <pre><code>python3 -IBS envelope/verify.py --totals</code></pre>
+    <p>Look for <code>threshold 127947/3200000</code>. For the full table checks and rejection tests, follow the <a href="https://github.com/shenhuang343/frankl/blob/main/envelope/README.md#5-verification">verification instructions</a>. The forward and reverse checkers use different partitions and share input files.</p>
+    <p>Lean covers the <a href="https://github.com/shenhuang343/frankl/blob/main/formal/Frankl/Envelope.lean">score bound</a> and <a href="https://github.com/shenhuang343/frankl/blob/main/formal/Frankl/SectionCaps.lean">nine rational consequences</a>. The complete theorem also depends on written arguments and finite calculations.</p>
+    <div class="links">
+      <a href="https://github.com/shenhuang343/frankl/tree/main/envelope/tables">Certificate tables</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/envelope/verify.txt">Forward log</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/envelope/exact.txt">Reverse log</a>
+      <a lang="zh" href="https://github.com/shenhuang343/frankl/blob/main/audit/density-zh.md">几何前提核验</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+<a href="https://github.com/shenhuang343/frankl">shenhuang343/frankl</a>
+<a href="./#citation">Citation and downloads</a>
+<a href="https://github.com/shenhuang343/frankl/tree/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460">Archived revision 33c3f9a86779</a>
+</footer>
+</body>
+</html>
