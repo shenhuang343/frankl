@@ -101,9 +101,10 @@ function elevate(E,coef){
     E.nFee=Math.max(0,exact(mj-mk-M*fee));
     E.Hlower=exact(ll(first*h0*U)+1780*p0*(U/1000)+3270*w0*(U/1000)-up(loss,S,first*h0*U));
 }
-function evaluate(i,{box,m,c,id},r){
+function evaluate(i,{box,m,c,id},r,interval=[M,first]){
+    const [upper,lower,n,b]=interval;
     const rule=r?{...policy,rate:()=>r}:policy;
-    const E=env([box,[m,c]],M,first,rule);
+    const E=env([box,[m,c]],upper,lower,rule,n,b);
     elevate(E,c);
     let H=reserveFor(E),charge=-1;
     if(id!==null){
@@ -115,7 +116,7 @@ function evaluate(i,{box,m,c,id},r){
             H=930;charge=0;
         }else{
             check(m===0&&E.p0>=476&&E.p1<=500&&E.B<=10*S&&E.p0>=E.w1);
-            const saved=M*down(E.B,(E.p1-465)*(E.p0-E.w1)*(S/1000000));
+            const saved=upper*down(E.B,(E.p1-465)*(E.p0-E.w1)*(S/1000000));
             E.goal=exact(E.goal-saved);
             E.before=exact(E.before-saved);
             check(E.goal<0);
@@ -178,4 +179,4 @@ function main(args){
     else if(!ledger)process.stdout.write("complete\n");
 }
 if(require.main===module)main(process.argv.slice(2).filter(a=>a!=="--exact"&&a!=="--split"));
-module.exports={coverage,parts,comparison,controls,elevate,evaluate};
+module.exports={coverage,parts,comparison,controls,elevate,evaluate,match};

@@ -4,9 +4,9 @@
 
 含中英文证明和可复核的数值证书。一般情形仍未解决。本文未经人工同行评审。
 
-[十四点的另一证明](rows/fourteen-zh.md) · [701 行条件下界](rows/lift-zh.md) · [685 行的全零事件估计](rows/eighth-zh.md) · [653 行的加权估计](rows/weighted-zh.md) · [十三点的另一种证明](rows/small-zh.md) · [二元熵不等式的定量余项](rows/golden-zh.md) · [900 行内的自由集](free/proof-zh.md) · [共用阈值与列数](common/columns-zh.md) · [混合模型](common/proof-zh.md) · [短标签与精确系数](signals/proof-zh.md) · [四列分组与频率](coupling/transfer-zh.md) · [极大列数与行数](blocks/proof-zh.md) · [全规模列数上界](columns/proof-zh.md) · [有限规模列数上界](dozen/proof-zh.md) · [有限规模频率下界](hidden/proof-zh.md) · [隐藏标签的熵估计](hidden/labels-zh.md) · [数值复核](hidden/verification.md)
+[653 行的另一证明](rows/fifteen-zh.md) · [十四点的另一证明](rows/fourteen-zh.md) · [701 行条件下界](rows/lift-zh.md) · [685 行的全零事件估计](rows/eighth-zh.md) · [653 行的加权估计](rows/weighted-zh.md) · [十三点的另一种证明](rows/small-zh.md) · [二元熵不等式的定量余项](rows/golden-zh.md) · [900 行内的自由集](free/proof-zh.md) · [共用阈值与列数](common/columns-zh.md) · [混合模型](common/proof-zh.md) · [短标签与精确系数](signals/proof-zh.md) · [四列分组与频率](coupling/transfer-zh.md) · [极大列数与行数](blocks/proof-zh.md) · [全规模列数上界](columns/proof-zh.md) · [有限规模列数上界](dozen/proof-zh.md) · [有限规模频率下界](hidden/proof-zh.md) · [隐藏标签的熵估计](hidden/labels-zh.md) · [数值复核](hidden/verification.md)
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 899 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 909 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -254,7 +254,17 @@ $$
 
 六列限制还适用于更多列的严格反例。计入空行，在 16 列时，奇数行至多 **2,545**，偶数行至多 **2,532**。本节的局部权重原理和部分算术有 [Lean 证明](formal/Frankl/LocalWeights.lean)。枚举、熵估计及完整推导仍需人工核验。
 
+## 20. 不调用十五点定理推出 653 行
+
+[中文证明](rows/fifteen-zh.md) · [English proof](rows/fifteen.md) · [计算记录](rows/fifteen-suffix.txt) · [有理数复算](rows/fifteen-audit.txt) · [核验范围](rows/verification.md#the-fifteen-column-interval)
+
+继续使用第 19 节的十四点结论。在十五列上单独排除 601 至 651 的 26 个奇数行数。由此可在调用 Long 的十五点条件证明之前得到 **653 行** 和第三大度数至少 **326**。这条路线未排除十五列中更大的行数，第 18 节的 701 行结论仍用到外部输入。
+
+关键步骤是把逐位收紧后的熵上界再次代入总熵不等式。共检验 1,815 个盒、674 项全零事件和 14,003 项末位情形。76 项末位情形至少一次用到更新后的总熵比较。[Lean 推导](formal/Frankl/FeedbackEntropy.lean)在联合估计等假设下核对更新和迭代逻辑，完整论证仍待独立核验。
+
 ## 核验方法 · Reproduction
+
+第 20 节的[复算命令](rows/verification.md#the-fifteen-column-interval)覆盖八条新增或调整的三列比较、两种算法产生的行数据、独立的有理数复算和末位检验。
 
 第 19 节用[六列程序](rows/six.py)和[保留全部标号的程序](rows/six_audit.py)验证同一份整数证书，再核对[前两段](rows/fourteen-early.txt)、[最后一段](rows/fourteen-suffix.txt)以及[空行修正](rows/fourteen-audit.txt)。
 
@@ -377,8 +387,9 @@ g++ -std=c++20 -O3 paired/exhaustive.cpp -o /tmp/paired-check
 
 ## English guide
 
-These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [899 separately checked statements](formal/README.md) cover the quantitative binary entropy bound, the two reductions from pointwise tests to bounds for column distances, selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
+These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [909 separately checked statements](formal/README.md) cover the quantitative binary entropy bound, the two reductions from pointwise tests to bounds for column distances, selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
 
+- A [653-member lower bound without a fifteen-point exclusion](rows/fifteen.md) revisits the total entropy bound after individual ceilings decrease. This argument excludes sizes through 651 on fifteen columns and does not address larger sizes on that ground.
 - An [alternative proof through fourteen points](rows/fourteen.md) uses 120 patterns on the last six columns and excludes all 216 remaining odd sizes by entropy. It also gives size ceilings of 2,545 for odd and 2,532 for even strict counterexamples on sixteen points, counting the empty row.
 - The [conditional 701-member bound](rows/lift.md) raises the third-largest degree to 350. It increases the sampling weight of the empty row and uses contributions from other positions to bound one conditional entropy at a time. See the [rational audit](rows/lift-audit.txt) and [verification guide](rows/verification.md#extension-to-701).
 - The [conditional 685-member bound](rows/eighth.md) rules out 16 more odd sizes and gives third-largest degree at least 342. It uses the probability of an all-zero prefix to choose between seven and eight free positions. See the [triple](rows/eighth-exact.txt) and [suffix](rows/eighth-suffix.txt) transcripts.

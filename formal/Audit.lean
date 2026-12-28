@@ -1785,3 +1785,24 @@ import Frankl
 #check Frankl.SixTail.lower_bias
 #check Frankl.SixTail.parities
 #check Frankl.SixTail.fourteen_range
+
+#print axioms Frankl.FeedbackEntropy.total
+#print axioms Frankl.FeedbackEntropy.one_cell
+#print axioms Frankl.FeedbackEntropy.excluded_cell
+#print axioms Frankl.FeedbackEntropy.update
+#print axioms Frankl.FeedbackEntropy.iterate
+#print axioms Frankl.FeedbackEntropy.final_test
+#print axioms Frankl.FeedbackEntropy.larger_dimension
+#print axioms Frankl.FeedbackEntropy.branch
+#print axioms Frankl.FeedbackEntropy.range653
+#print axioms Frankl.FeedbackEntropy.degree326
+#check Frankl.FeedbackEntropy.total
+#check Frankl.FeedbackEntropy.one_cell
+#check Frankl.FeedbackEntropy.excluded_cell
+#check Frankl.FeedbackEntropy.update
+#check Frankl.FeedbackEntropy.iterate
+#check Frankl.FeedbackEntropy.final_test
+#check Frankl.FeedbackEntropy.larger_dimension
+#check Frankl.FeedbackEntropy.branch
+#check Frankl.FeedbackEntropy.range653
+#check Frankl.FeedbackEntropy.degree326

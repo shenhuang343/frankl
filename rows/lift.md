@@ -4,6 +4,8 @@
 
 **Conditional theorem.** Assume the [fourteen-point theorem, the conditional exclusion at fifteen points and the stated local inputs](range.md). A finite union-closed family with nonempty union and all degrees strictly below half its size has at least **701 distinct members**. At least three distinct nonzero incidence columns have degree at least **350**. The unrestricted conjecture remains open.
 
+A [separate proof through 653 members](fifteen.md) uses estimates below without invoking the fifteen-point exclusion.
+
 Suppose there is such a family with at most 700 members. Minimize its size and then the number of columns. By the [685-member bound](eighth.md) and [minimality reduction](README.md) we can include the empty row, merge identical columns and restrict to
 $$
  685=m_0\le m\le M=699,\qquad m\text{ odd},\qquad 16\le n\le(m-1)/2 .

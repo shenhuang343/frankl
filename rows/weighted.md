@@ -4,6 +4,8 @@
 
 **Statement.** With the inputs specified in [the proof starting from fourteen points](range.md), every finite union-closed family with nonempty union in which all degrees are strictly below half the family size has at least **653 members**. At least three distinct nonzero incidence columns have degree at least **326**. The unrestricted conjecture remains open.
 
+The [fixed fifteen-column argument](fifteen.md) uses the weighted estimates here to reach 653 without the external fifteen-point theorem.
+
 The previous step gives at least 641 rows and at least 16 distinct nonzero columns. The [upstream assumptions](upstream.md) include the fourteen-point theorem, the conditional fifteen-point calculation and their local inputs. We use the [row estimate and parity reduction](README.md), [triangle comparison](triples-zh.md), [structure of complete edges](directions-zh.md) and [high-entropy estimates](advance.md) from the preceding stages. The entropy product inequality follows from the [formalized quantitative version](golden.md).
 
 Assume there is a strict counterexample with at most 652 members. Minimize the number of rows, then the number of columns, and normalize to include the empty row. It remains to exclude

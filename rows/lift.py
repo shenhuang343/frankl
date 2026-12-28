@@ -2,7 +2,7 @@
 
 Usage: node rows/lift.cjs --ledger | python3 -IBS rows/lift.py boxes
 Here boxes is the complete stream produced separately with --stream.
-For the fourteen-column run add --fourteen before boxes and use fourteen.cjs.
+For 14 or 15 fixed columns use the matching generator and --fourteen or --fifteen.
 The pre-change target, the arrays and the selected comparison remain inputs.
 """
 from fractions import Fraction as Q
@@ -65,6 +65,8 @@ def verify(record):
     assert (m, n) == (M, N)
     if n == 14:
         assert header[1:3] == [0, -1] and fee == 0
+    if n == 15:
+        assert fee == 0 and (header[2] == 0) == (mode < 2)
     assert [p0, p1, h1, w1] == [box[j] for j in (0, 1, 3, 5)]
     assert [t, r] == [c[j]*1000 for j in (3, 7)]
     assert 0 <= mode <= 553 and 0 <= i < 1797
@@ -123,6 +125,8 @@ def main(filename):
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--fourteen":
         F, M, N, COUNT = 581, 601, 14, 1801
+    elif len(sys.argv) == 3 and sys.argv[1] == "--fifteen":
+        F, M, N, COUNT = 601, 651, 15, 1815
     else:
         assert len(sys.argv) == 2
     main(sys.argv[-1])

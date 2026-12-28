@@ -1,4 +1,4 @@
-// Independent evaluation of the suffix inequalities in weighted.md, eighth.md, lift.md and fourteen.md.
+// Independent evaluation of the suffix inequalities in weighted.md, eighth.md, lift.md, fourteen.md and fifteen.md.
 // Compile with signed overflow checks enabled, as in eighth.md. All divisions are directed.
 #include <algorithm>
 #include <array>
@@ -15,7 +15,8 @@ using I=long long;
 using Wide=__int128_t;
 using Vec=vector<I>;
 constexpr I S=100000000000LL, u=S/1000, phi=161803398875LL;
-bool lift=false,fixed14=false;
+bool lift=false,fixed14=false,fixed15=false;
+int feedbackHits=0;
 I L0=S; // empty-row numerator, fixed for the entire run
 constexpr I infinity=9000000000000000LL;
 constexpr int N=4000;
@@ -510,6 +511,7 @@ struct Cell {
         }
         return result;
     }
+    bool feedback=false;
     I tighten(const Vec& th,int r,I base,I right,I price,I goal){
         I sum=base;
         Vec low(r),y(r);
@@ -529,6 +531,12 @@ struct Cell {
                 // Prices can be negative. Complete the first pass in full.
                 if(stopWithinPass(pass,sum,goal))break;
             }
+            // When sum is still insufficient, the entire pass ran.
+            // Compare the new ceilings with the same total entropy floor.
+            if(fixed15&&sum<=goal){
+                I delta=E.lowEntropy-((E.n-r)*E.capEntropy+past);
+                if(delta>0){feedback=true;return goal+delta;}
+            }
             if(!changed||sum>goal)break;
         }
         return sum;
@@ -536,6 +544,7 @@ struct Cell {
     I refined(const Vec& th,int r,int floorH,I level,I goal,I offset){
         int k=int(th.size());
         demand(r>0 && r<=k);
+        feedback=false;
         I x=infinity,left=0;
         for(I right:{500,560,610,660,720,780,860,1000}){
             I price=(left?600*u-(left-500)*4*u:(r<5?300:650)*u)+offset;
@@ -590,9 +599,9 @@ struct Suite {
         if(lift){
             I sum=0;
             for(int j=0;j<r;++j)sum+=th[j]*u;
-            if(fixed14){
-                demand(E.n==14&&E.nFee==0);
-                I delta=E.lowEntropy-((14-r)*E.capEntropy+sum);
+            if(fixed14||fixed15){
+                demand(E.n==(fixed14?14:15)&&E.nFee==0);
+                I delta=E.lowEntropy-((E.n-r)*E.capEntropy+sum);
                 if(delta>0){excess=delta;return size(runs)+4;}
             }else{
                 E.n=16;
@@ -611,9 +620,13 @@ struct Suite {
         if(lift&&r>0)for(int T:{800,900,850,775}){
             ++which;
             for(I offset:{0,-250,250}){
-                I got=cells(500,T).refined(th,r,floorH,level,goal,u*offset);
+                auto& c=cells(500,T);
+                I got=c.refined(th,r,floorH,level,goal,u*offset);
                 excess=max(excess,got-goal);
-                if(excess>0)return which;
+                if(excess>0){
+                    if(c.feedback)++feedbackHits;
+                    return which;
+                }
             }
         }
         return -1;
@@ -658,16 +671,17 @@ int main(int argc,char**argv){
         else if(arg=="--legacy")legacy=true;
         else if(arg=="--lift")lift=true;
         else if(arg=="--fourteen")fixed14=true;
-        else throw runtime_error("options are --legacy, --lift, --fourteen and --scan");
+        else if(arg=="--fifteen")fixed15=true;
+        else throw runtime_error("options are --legacy, --lift, --fourteen, --fifteen and --scan");
     }
-    demand(int(legacy)+int(lift)+int(fixed14)<=1);
-    if(fixed14)lift=true;
+    demand(int(legacy)+int(lift)+int(fixed14)+int(fixed15)<=1);
+    if(fixed14||fixed15)lift=true;
     if(lift)L0=1460*u;
     controls();
     const Vec seven={37,37,37,36,35,32,26},eight={36,35,34,33,32,31,30,26};
     const Vec six={38,37,36,35,32,27};
     ordered(six);ordered(seven);ordered(eight);
-    const int M=fixed14?601:legacy?651:lift?699:683;
+    const int M=fixed14?601:(legacy||fixed15)?651:lift?699:683;
     int count=0,tests=0,active=0,basic=0,aux=0,dual=0,pairs=0,noEight=0;
     I least=infinity,leastEvent=infinity;
     array<int,size(runs)+5> chosen{};
@@ -679,7 +693,8 @@ int main(int argc,char**argv){
         }
         for(int it=0;it<times;++it){
             Box E;
-            demand(E.read()&&E.index==i&&E.M==M&&E.n==(fixed14?14:16),"box order or size");
+            demand(E.read()&&E.index==i&&E.M==M&&E.n==(fixed14?14:fixed15?15:16),"box order or size");
+            if(fixed15)demand(E.nFee==0,"fifteen-column settings");
             if(fixed14)demand(E.charge==-1&&E.reserve==0&&E.nFee==0,"fourteen-column settings");
             ++count;
             if(E.goal<0){least=min(least,-E.goal);continue;}
@@ -705,11 +720,11 @@ int main(int argc,char**argv){
             };
             if(E.charge==-1){
                 ++basic;
-                test(fixed14?six:seven,E.goal);
+                test((fixed14||fixed15)?six:seven,E.goal);
                 continue;
             }
             demand(!legacy&&0<=E.charge&&E.charge<=5000);
-            // For a nonempty prefix, a missing free eight forces many zero outputs.
+            // A missing free suffix forces many rows internal to a set of columns.
             auto &C=engine.cells(200,900);
             auto trace=[&](int rows,I probability){
                 I v=C.zeros(rows,probability);
@@ -718,6 +733,18 @@ int main(int argc,char**argv){
                 leastEvent=min(leastEvent,v-E.goal);
                 ++noEight;
             };
+            if(fixed15){
+                if(!E.charge){
+                    demand(E.mode==0||E.mode==1);++pairs;
+                }else{
+                    demand(E.mode>=2&&(H==1500||H==1650));
+                    ++dual;
+                    trace(186,200*u);
+                    test(six,E.goal-E.charge*(u/1000)*M);
+                }
+                test(seven,E.goal);
+                continue;
+            }
             if(!E.charge){
                 demand(E.mode==1&&H==930);++pairs;
                 trace(364,420*u);
@@ -734,12 +761,15 @@ int main(int argc,char**argv){
     string end;
     demand(bool(cin>>end)&&end=="complete"&&!(cin>>end),"incomplete or extra input");
     demand(count==((legacy||fixed14)?1801:lift?1815:1804)&&active==basic+dual+pairs&&least>0);
-    demand(noEight==dual+aux+pairs);
+    demand(noEight==(fixed15?dual:dual+aux+pairs));
     cout<<"Upper odd size "<<M<<"\n";
     cout<<"Boxes "<<count<<", direct "<<count-active<<", suffix "<<active<<"\n";
     if(fixed14){
         demand(basic==active&&noEight==0&&tests==7*active);
         cout<<"Six free columns, ruled out by total entropy "<<chosen.back()<<"\n";
+    }else if(fixed15){
+        cout<<"Six only "<<basic<<", seven only "<<pairs<<", both "<<dual<<"\n";
+        cout<<"Total entropy exclusions "<<chosen.back()<<", accepted using updated ceilings "<<feedbackHits<<"\n";
     }else cout<<"Seven only "<<basic<<", pair "<<pairs<<", triple "<<dual<<", including "<<aux<<" with a pair option\n";
     if(!legacy&&!fixed14){
         demand(leastEvent>0&&noEight>0);

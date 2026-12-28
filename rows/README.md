@@ -1,6 +1,6 @@
 # A conditional 619-member lower bound
 
-[Proof through fourteen points](fourteen.md) · [十四点的另一证明](fourteen-zh.md) · [Extension to 701](lift.md) · [中文证明](lift-zh.md) · [Extension to 685](eighth.md) · [中文证明](eighth-zh.md) · [Extension to 653](weighted.md) · [From the fourteen-point theorem to 641](range.md) · [Increment to 641](advance.md) · [中文增量证明](advance-zh.md) · [Certificate output](advanced.txt)
+[A 653-member proof avoiding the fifteen-point theorem](fifteen.md) · [中文证明](fifteen-zh.md) · [Proof through fourteen points](fourteen.md) · [十四点的另一证明](fourteen-zh.md) · [Extension to 701](lift.md) · [中文证明](lift-zh.md) · [Extension to 685](eighth.md) · [中文证明](eighth-zh.md) · [Extension to 653](weighted.md) · [From the fourteen-point theorem to 641](range.md) · [Increment to 641](advance.md) · [中文增量证明](advance-zh.md) · [Certificate output](advanced.txt)
 
 **AI research draft without independent human peer review.** [Full proof in Chinese](proof-zh.md) · [Verification details](verification.md) · [Checker](check.cjs) · [Run output](checked.txt)
 

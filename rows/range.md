@@ -6,6 +6,8 @@
 
 This route no longer assumes the 601-member theorem. The binary entropy inequality now also has a [proof with an explicit remainder](golden.md) and a [Lean theorem](../formal/Frankl/GoldenPair.lean).
 
+A [separate fifteen-column calculation](fifteen.md) combines the four stages here with the weighted estimates to reach 653 members before invoking the fifteen-point theorem.
+
 ## Which results are used when
 
 The argument uses two small-ground results. Their historical sources are described in the [replay notes](upstream.md).

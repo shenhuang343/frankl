@@ -249,3 +249,31 @@ The SHA-256 of the LF row stream is `a6b5b2bc443e3eb2eb4644e1f6ff061ef44a80fc320
 The ledger records the stream header, the parameter box, its coefficient vector, the old algebraic target before subtracting any empty-row loss and the reference lower bound at zero. This target already includes the extreme-diameter improvement when applicable. `lift.py` uses these inputs and the original term table. It checks all headers against the stream, the reference at zero, the inequality for the corrected target, the entropy floor and the credit per additional column. For an exponential it uses the degree 23 Taylor polynomial at $x/1024$ as a lower bound by the sign of the remainder. It checks positivity before ten downward-rounded squarings. For a logarithm it uses exact fractions in the series in $w=(x-1)/(x+1)$ through exponent 65, bounding the tail by $2w^{67}/(67(1-w^2))$. The 120 nonzero tangent choices for the empty-row loss can then be checked with rational arithmetic. Both signs in the normalization correction occur. The checks reject deliberate changes to a target, an entropy floor and a column credit. They share the box selection and the uncorrected row estimate with the generator. They do not rebuild the entire pair of score arrays.
 
 The suffix check validates the input order and the number of subdivisions. The seven newly divided indices add eleven cells. For negative prices it minimizes the signed linear term at the upper endpoint, and the first pass with such prices must include every position. Changing either rule in a test build triggered the corresponding startup control. The final four method counts in [the transcript](lift-suffix.txt) refer to the four refined exponents. In this range the smallest recorded margin is $0.00007264860$ at scale $M=699$. All checks require strict positivity. A full run of the direct price scan gave the same counts and minimum as the lower-envelope method. Joint merging, combinatorial reductions and the complete implication for a minimum counterexample still rely on written proofs. The [kernel checks](../formal/README.md) cover selected lemmas.
+
+## The fifteen-column interval
+
+**AI research draft without independent human peer review.** [Proof](fifteen.md) · [中文证明](fifteen-zh.md)
+
+Retain the inequality checks described above, including the original and modified triple comparisons, the zero-event calculation, scalar and weighted tables, [local rank bounds](../free/trace.md), [fourteen-point calculation](fourteen.md#reproduction) and stages in the [range check](range.md). The external fifteen-point certificate is unnecessary for this interval. Run from the repository root using the same tools.
+
+~~~sh
+set -euo pipefail
+work=$(mktemp -d)
+node rows/fifteen.cjs --test
+node rows/fifteen.cjs --comparisons --exact | diff -u rows/fifteen-exact.txt -
+node rows/fifteen.cjs --comparisons --split | diff -u rows/fifteen-split.txt -
+node rows/fifteen.cjs --stream --exact > "$work/boxes"
+node rows/fifteen.cjs --stream --split | cmp "$work/boxes" -
+sha256sum "$work/boxes"
+node rows/fifteen.cjs --ledger | python3 -IBS rows/lift.py --fifteen "$work/boxes" \
+    | diff -u rows/fifteen-audit.txt -
+g++ -std=c++20 -O3 -Wall -Wextra -Werror \
+    -fsanitize=signed-integer-overflow,integer-divide-by-zero \
+    -fno-sanitize-recover=all rows/suffix.cpp -o "$work/suffix"
+"$work/suffix" --fifteen < "$work/boxes" | diff -u rows/fifteen-suffix.txt -
+"$work/suffix" --fifteen --scan < "$work/boxes" | diff -u rows/fifteen-suffix.txt -
+~~~
+
+The LF row stream has SHA-256 `2eb88d9493f94d24de9724bdd9d23409ee936f9769509a7f9d5c00f36050cb3f`. Both generators produce identical bytes. In triple comparison mode their directed product bounds can trigger subdivisions at different nodes. They certify all eight comparisons on 1,414,608 and 1,414,660 nodes respectively. The four reused comparisons in the table are in the [685](eighth-exact.txt) and [701](lift-exact.txt) records. The `--test` mode checks the cover, scalar tables and twelve revised boxes. Use the full commands to check all rows.
+
+The ledger uses the same rational audit with the size interval 601 to 651 and dimension 15. It verifies a zero credit for additional dimensions. The suffix reader also rejected tests with a changed box number, dimension, size limit or dimension credit. A test build disabling the second total entropy check failed on box 185 at length six with six low positions. All excesses in the fixed-dimension test are certificates of strict positivity. Initial and updated entropy tests return a gap in nats, while payment tests use the objective scaled by $M$. The smallest printed excess is affected by the search cap. A full direct scan returned the same transcript as the lower envelope for all 14,003 cases. The two evaluations share the row functions and suffix inequalities. Their different methods of evaluating affine minima do not verify the written arguments.

@@ -1,0 +1,8 @@
+Upper odd size 651
+Boxes 1815, direct 579, suffix 1236
+Six only 554, seven only 8, both 674
+Total entropy exclusions 682, accepted using updated ceilings 76
+Zero-event checks 674, least excess 8888645444057 / 100000000000
+Low-count cases 14003, methods 12532 257 281 28 4 4 3 210 0 0 2
+Least certified excess 10000000 / 100000000000
+All suffix checks passed

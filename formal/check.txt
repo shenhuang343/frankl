@@ -3687,6 +3687,48 @@ Frankl.SixTail.parities (m n cap o e : ℤ) (odd : 8 * m + (8 * n - 13) ≤ cap)
   (m % 2 = 1 → m ≤ o) ∧ (m % 2 = 0 → m ≤ e)
 Frankl.SixTail.fourteen_range (m front last : ℤ) (h : m % 2 = 1) (col : m ≤ 4096 → 1 + 12 * 14 < m) (a : front ≤ 4316)
   (b : last ≤ 602) (deficit : 8 * m + 99 ≤ front + last) : 171 ≤ m ∧ m ≤ 539 ∨ 541 ≤ m ∧ m ≤ 579 ∨ 581 ≤ m ∧ m ≤ 601
+'Frankl.FeedbackEntropy.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FeedbackEntropy.one_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FeedbackEntropy.excluded_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FeedbackEntropy.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FeedbackEntropy.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FeedbackEntropy.final_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FeedbackEntropy.larger_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FeedbackEntropy.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FeedbackEntropy.range653' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FeedbackEntropy.degree326' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.FeedbackEntropy.total.{u_1} {ι : Type u_1} [Fintype ι] {b y : ι → ℝ} {H P : ℝ} (hH : H ≤ P + ∑ i, b i)
+  (h : ∀ (i : ι), b i ≤ y i) : H ≤ P + ∑ i, y i
+Frankl.FeedbackEntropy.one_cell.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {D f b y : ι → ℝ} {pay : ι → ℝ → Prop}
+  {U A B : ℝ} (hj : Frankl.SuffixFeedback.Joint D pay U) (hf : Frankl.SuffixFeedback.Valid D pay f) (hB : A + U ≤ B)
+  (j : ι) {v M s t budget : ℝ} (hb : b j ≤ y j) (ht : B - A - ∑ i, f i + f j ≤ budget) (hs : 0 < M * s)
+  (hl : v + M * s * b j ≤ D j) (hu : min (y j) ((budget - v) / (M * s)) ≤ t) : b j ≤ t
+Frankl.FeedbackEntropy.excluded_cell.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {D f : ι → ℝ} {pay : ι → ℝ → Prop}
+  {U A B : ℝ} (hj : Frankl.SuffixFeedback.Joint D pay U) (hf : Frankl.SuffixFeedback.Valid D pay f) (hB : A + U ≤ B)
+  (j : ι) {v budget : ℝ} (ht : B - A - ∑ i, f i + f j ≤ budget) (hl : v ≤ D j) (h : budget < v) : False
+Frankl.FeedbackEntropy.update.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {D f b y : ι → ℝ} {pay : ι → ℝ → Prop}
+  {U A B : ℝ} (hj : Frankl.SuffixFeedback.Joint D pay U) (hf : Frankl.SuffixFeedback.Valid D pay f) (hB : A + U ≤ B)
+  (hy : ∀ (i : ι), b i ≤ y i) (j : ι) {t budget : ℝ} (ht : B - A - ∑ i, f i + f j ≤ budget)
+  (localStep : (∀ (i : ι), b i ≤ y i) → D j ≤ budget → b j ≤ t) (i : ι) : b i ≤ if i = j then min (y j) t else y i
+Frankl.FeedbackEntropy.iterate.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {D b : ι → ℝ} {pay : ι → ℝ → Prop}
+  {U A B : ℝ} (hj : Frankl.SuffixFeedback.Joint D pay U) (hB : A + U ≤ B) (t z : ℕ → ι → ℝ) (budget : ℕ → ℝ)
+  (focus : ℕ → ι) (h₀ : ∀ (i : ι), b i ≤ t 0 i)
+  (hv : ∀ (k : ℕ), (∀ (i : ι), b i ≤ t k i) → Frankl.SuffixFeedback.Valid D pay (z k))
+  (hc : ∀ (k : ℕ), B - A - ∑ i, z k i + z k (focus k) ≤ budget k)
+  (hl : ∀ (k : ℕ), (∀ (i : ι), b i ≤ t k i) → D (focus k) ≤ budget k → b (focus k) ≤ t (k + 1) (focus k))
+  (ho : ∀ (k : ℕ) (i : ι), i ≠ focus k → t k i ≤ t (k + 1) i) (k : ℕ) (i : ι) : b i ≤ t k i
+Frankl.FeedbackEntropy.final_test.{u_1} {ι : Type u_1} [Fintype ι] {b y : ι → ℝ} {U A B H cap n r : ℝ}
+  (hH : H ≤ (n - r) * cap + ∑ i, b i) (hy : A + U ≤ B → ∀ (i : ι), b i ≤ y i) (ht : (n - r) * cap + ∑ i, y i < H) :
+  B < A + U
+Frankl.FeedbackEntropy.larger_dimension.{u_1} {ι : Type u_1} [Fintype ι] {b y : ι → ℝ} {H cap n r k : ℝ} (hc : 0 ≤ cap)
+  (hh : H ≤ (n - r) * cap + ∑ i, b i) (hy : ∀ (i : ι), b i ≤ y i) (ht : (k - r) * cap + ∑ i, y i < H) : k < n
+Frankl.FeedbackEntropy.branch {x Z B c M H : ℝ} (seven : Prop) (h₇ : seven → B < Z) (count : ¬seven → x < 1 / 5 → B < H)
+  (zero : ¬seven → x < 1 / 5 → H ≤ Z) (six : 1 / 5 ≤ x → B - M * c < Z - M * c) : B < Z
+Frankl.FeedbackEntropy.range653 {m n : ℕ} (odd : m % 2 = 1) (hn : 15 ≤ n) (hm : 2 * n + 1 ≤ m)
+  (a : n = 15 → 31 ≤ m → m ≤ 559 → False) (b : n = 15 → 561 ≤ m → m ≤ 599 → False)
+  (c : n = 15 → 601 ≤ m → m ≤ 651 → False) (d : 16 ≤ n → 33 ≤ m → m ≤ 617 → False)
+  (e : 16 ≤ n → 619 ≤ m → m ≤ 639 → False) (f : 16 ≤ n → 641 ≤ m → m ≤ 651 → False) : 653 ≤ m
+Frankl.FeedbackEntropy.degree326 {d : ℕ} (h : 653 ≤ 2 * d + 1) : 326 ≤ d
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
@@ -3776,6 +3818,7 @@ replaying Frankl.BasePattern
 replaying Frankl.Tilt
 replaying Frankl.Pairing
 replaying Frankl.Distances
+replaying Frankl.FeedbackEntropy
 replaying Frankl.SignalRolle
 replaying Frankl.Allocation
 replaying Frankl.CommonMixture
