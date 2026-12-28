@@ -3850,3 +3850,48 @@ import Frankl
 #check Frankl.BinaryGap.integer
 #check Frankl.BinaryGap.linear
 #check Frankl.BinaryGap.augmented
+
+#print axioms Frankl.SplitLimit.double
+#print axioms Frankl.SplitLimit.scale
+#print axioms Frankl.SplitLimit.best_rank
+#print axioms Frankl.SplitLimit.Test.step
+#print axioms Frankl.SplitLimit.costs
+#print axioms Frankl.SplitLimit.Test.three_steps
+#print axioms Frankl.SplitLimit.Test.five_steps
+#print axioms Frankl.SplitLimit.Lower.test
+#print axioms Frankl.SplitLimit.Test.convex_sum
+#print axioms Frankl.SplitLimit.Test.general_sum
+#print axioms Frankl.SplitLimit.growth
+#print axioms Frankl.SplitLimit.rate_limit
+#print axioms Frankl.SplitLimit.convex_cap
+#print axioms Frankl.SplitLimit.general_cap
+#print axioms Frankl.SplitLimit.minimal
+#print axioms Frankl.SplitLimit.feasible
+#print axioms Frankl.SplitLimit.lower
+#print axioms Frankl.SplitLimit.convex
+#print axioms Frankl.SplitLimit.best_budget
+#print axioms Frankl.SplitLimit.unrounded
+#print axioms Frankl.SplitLimit.lifted
+#print axioms Frankl.SplitLimit.optimal
+#check Frankl.SplitLimit.double
+#check Frankl.SplitLimit.scale
+#check Frankl.SplitLimit.best_rank
+#check Frankl.SplitLimit.Test.step
+#check Frankl.SplitLimit.costs
+#check Frankl.SplitLimit.Test.three_steps
+#check Frankl.SplitLimit.Test.five_steps
+#check Frankl.SplitLimit.Lower.test
+#check Frankl.SplitLimit.Test.convex_sum
+#check Frankl.SplitLimit.Test.general_sum
+#check Frankl.SplitLimit.growth
+#check Frankl.SplitLimit.rate_limit
+#check Frankl.SplitLimit.convex_cap
+#check Frankl.SplitLimit.general_cap
+#check Frankl.SplitLimit.minimal
+#check Frankl.SplitLimit.feasible
+#check Frankl.SplitLimit.lower
+#check Frankl.SplitLimit.convex
+#check Frankl.SplitLimit.best_budget
+#check Frankl.SplitLimit.unrounded
+#check Frankl.SplitLimit.lifted
+#check Frankl.SplitLimit.optimal

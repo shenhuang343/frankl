@@ -156,7 +156,7 @@ $$
  C(a,b)=(r+2)b-2^r b/q-F(b)
  \tag{7}
 $$
-其中 $q=\max(a,3b),r=\lceil\log q\rceil$。这里额外允许一整单位，包含取整产生的误差。设 $D(m)\ge J(m)/2+c m-O(1)$。若 $D$ 还满足离散凸性，则 **$c\le53/48$**。即使不要求凸性，也有 **$c\le281/252$**。
+其中 $q=\max(a,3b),r=\lceil\log q\rceil$。这里额外允许一整单位，包含取整产生的误差。每次拆分可以独立选取参数。参数从 $i$ 增至 $i+1$ 时，代价的增量为 $b(1-2^i/q)$，所以上述 $r$ 使代价最大。设 $D(m)\ge J(m)/2+c m-O(1)$。若 $D$ 还满足离散凸性，则 **$c\le53/48$**。即使不要求凸性，也有 **$c\le281/252$**。
 
 令 $u=2^k$。由 $F(bu)=uF(b)+kbu/2$，
 $$
@@ -178,4 +178,4 @@ $$
 $$
 这次按 $u=1,4,16,\ldots$ 相加，得到第二个限制。这正是同时允许各种拆分造成的限制。把两面的具体结构纳入条件可能改变它。
 
-**核验说明。** 定理 1、定理 2 及线性检验已有完整 Lean 证明。第 6 节为书面推导，另有[多尺度算术复核](verification.md#two-lines)。关于 Reimer 与 Rodaro 的上移论证及本文采用的相对大小估计，见[相对平均大小稿](README.md#5-sources-and-verification)。
+**核验说明。** 定理 1、定理 2、线性检验、第 6 节的[两个方法上界](../formal/Frankl/LimitRates.lean)和[凸情形的取等构造](../formal/Frankl/SharpSplit.lean)均有完整 Lean 证明。[核验记录](verification.md#limits-of-the-recurrence)列出了递推的精确假设。关于 Reimer 与 Rodaro 的上移论证及本文采用的相对大小估计，见[相对平均大小稿](README.md#5-sources-and-verification)。

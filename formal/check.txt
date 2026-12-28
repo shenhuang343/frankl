@@ -8088,8 +8088,75 @@ Frankl.BinaryGap.augmented.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.Cu
   (low :
     2 ^ (48 * ∑ X ∈ P, X.card) ≤ (insert ∅ P).card ^ (24 * (insert ∅ P).card) * 2 ^ (53 * (insert ∅ P).card + 60)) :
   ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+'Frankl.SplitLimit.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SplitLimit.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SplitLimit.best_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SplitLimit.Test.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SplitLimit.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SplitLimit.Test.three_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SplitLimit.Test.five_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SplitLimit.Lower.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SplitLimit.Test.convex_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SplitLimit.Test.general_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SplitLimit.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SplitLimit.rate_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SplitLimit.convex_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SplitLimit.general_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SplitLimit.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SplitLimit.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SplitLimit.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SplitLimit.convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SplitLimit.best_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SplitLimit.unrounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SplitLimit.lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SplitLimit.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.SplitLimit.double (a b r : ℕ) :
+  Frankl.SplitLimit.cost (a * 2) (b * 2) (r + 1) = 2 * Frankl.SplitLimit.cost a b r + ↑b
+Frankl.SplitLimit.scale (a b r k : ℕ) :
+  Frankl.SplitLimit.cost (a * 2 ^ k) (b * 2 ^ k) (r + k) = 2 ^ k * (Frankl.SplitLimit.cost a b r + ↑k * ↑b / 2)
+Frankl.SplitLimit.best_rank {a b r : ℕ} (bp : 0 < b) (lo : max a (3 * b) ≤ 2 ^ r) (hi : 2 ^ r ≤ 2 * max a (3 * b))
+  (i : ℕ) : Frankl.SplitLimit.cost a b i ≤ Frankl.SplitLimit.cost a b r
+Frankl.SplitLimit.Test.step {D : ℕ → ℝ} (p : Frankl.SplitLimit.Test D) {a b d r : ℕ} (k : ℕ) (h : 3 ≤ a) (g : 0 < b)
+  (add : a + b = d) {v : ℝ} (value : Frankl.SplitLimit.cost a b r = v) (lo : max a (3 * b) ≤ 2 ^ r)
+  (hi : 2 ^ r ≤ 2 * max a (3 * b)) : D (d * 2 ^ k) ≤ D (a * 2 ^ k) + 2 ^ k * (v + ↑k * ↑b / 2) + 1
+Frankl.SplitLimit.costs :
+  Frankl.SplitLimit.cost 8 2 3 = 7 ∧
+    Frankl.SplitLimit.cost 9 3 4 = 32 / 3 ∧
+      Frankl.SplitLimit.cost 12 4 4 = 44 / 3 ∧
+        Frankl.SplitLimit.cost 16 5 4 = 20 ∧
+          Frankl.SplitLimit.cost 21 7 5 = 88 / 3 ∧
+            Frankl.SplitLimit.cost 28 8 5 = 244 / 7 ∧
+              Frankl.SplitLimit.cost 36 12 6 = 164 / 3 ∧ Frankl.SplitLimit.cost 48 16 6 = 224 / 3
+Frankl.SplitLimit.Test.three_steps {D : ℕ → ℝ} (p : Frankl.SplitLimit.Test D) (conv : Frankl.SplitLimit.Midpoints D)
+  (k : ℕ) : D (16 * 2 ^ k) ≤ D (8 * 2 ^ k) + 2 ^ k * (4 * ↑k + 173 / 6) + 5 / 2
+Frankl.SplitLimit.Test.five_steps {D : ℕ → ℝ} (p : Frankl.SplitLimit.Test D) (k : ℕ) :
+  D (64 * 2 ^ k) ≤ D (16 * 2 ^ k) + 2 ^ k * (24 * ↑k + 4484 / 21) + 5
+Frankl.SplitLimit.Lower.test {D : ℕ → ℝ} {c z : ℝ} (s : Frankl.SplitLimit.Lower D c z) (r : ℝ) {k : ℕ} (p : 2 ≤ k) :
+  (c - r) * 2 ^ k - z ≤ Frankl.SplitLimit.excess D r k
+Frankl.SplitLimit.Test.convex_sum {D : ℕ → ℝ} (p : Frankl.SplitLimit.Test D) (s : Frankl.SplitLimit.Midpoints D)
+  (n : ℕ) : Frankl.SplitLimit.excess D (53 / 48) (n + 3) ≤ Frankl.SplitLimit.excess D (53 / 48) 3 + 5 * ↑n / 2
+Frankl.SplitLimit.Test.general_sum {D : ℕ → ℝ} (p : Frankl.SplitLimit.Test D) (n : ℕ) :
+  Frankl.SplitLimit.excess D (281 / 252) (2 * n + 4) ≤ Frankl.SplitLimit.excess D (281 / 252) 4 + 5 * ↑n
+Frankl.SplitLimit.growth (n : ℕ) : ↑n ^ 2 ≤ 2 * 2 ^ n
+Frankl.SplitLimit.rate_limit {f : ℕ → ℕ} {x B : ℝ} (d : ∀ (n : ℕ), n ≤ f n) (q : ∀ (n : ℕ), x * 2 ^ f n ≤ B + 5 * ↑n) :
+  x ≤ 0
+Frankl.SplitLimit.convex_cap {D : ℕ → ℝ} {c z : ℝ} (p : Frankl.SplitLimit.Test D) (s : Frankl.SplitLimit.Midpoints D)
+  (l : Frankl.SplitLimit.Lower D c z) : c ≤ 53 / 48
+Frankl.SplitLimit.general_cap {D : ℕ → ℝ} {c z : ℝ} (p : Frankl.SplitLimit.Test D) (l : Frankl.SplitLimit.Lower D c z) :
+  c ≤ 281 / 252
+Frankl.SplitLimit.minimal {m : ℕ} {w : ℝ} (h : Frankl.BinaryGap.Lines (↑m) w) : Frankl.SplitLimit.envelope m ≤ w
+Frankl.SplitLimit.feasible {m : ℕ} (p : 0 < m) : Frankl.BinaryGap.Lines (↑m) (Frankl.SplitLimit.envelope m)
+Frankl.SplitLimit.lower : Frankl.SplitLimit.Lower Frankl.SplitLimit.envelope (53 / 48) 0
+Frankl.SplitLimit.convex : Frankl.SplitLimit.Midpoints Frankl.SplitLimit.envelope
+Frankl.SplitLimit.best_budget {a b r : ℕ} (bp : 0 < b) (lo : max a (3 * b) ≤ 2 ^ r) (hi : 2 ^ r ≤ 2 * max a (3 * b)) :
+  Frankl.BinaryGap.Budget b (max a (3 * b)) (Frankl.SplitLimit.cost a b r)
+Frankl.SplitLimit.unrounded {a b : ℕ} (p : 0 < a) (g : 0 < b) :
+  ∃ r, Frankl.SplitLimit.envelope (a + b) ≤ Frankl.SplitLimit.envelope a + Frankl.SplitLimit.cost a b r
+Frankl.SplitLimit.lifted : Frankl.SplitLimit.Test Frankl.SplitLimit.envelope
+Frankl.SplitLimit.optimal : IsGreatest Frankl.SplitLimit.possible (53 / 48)
 replaying Frankl
 replaying Frankl.SignalSign
+replaying Frankl.LimitRates
 replaying Frankl.MassLines
 replaying Frankl.CouplingCost
 replaying Frankl.CommonSlope
@@ -8120,7 +8187,9 @@ replaying Frankl.Moments
 replaying Frankl.Tent
 replaying Frankl.CommonLoss
 replaying Frankl.StoppedFibre
+replaying Frankl.SharpSplit
 replaying Frankl.SevenRolle
+replaying Frankl.SplitLimit
 replaying Frankl.ZeroTrace
 replaying Frankl.RowPower
 replaying Frankl.Window

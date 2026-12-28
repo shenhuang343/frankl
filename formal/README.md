@@ -174,10 +174,12 @@ The 46 statements for the [53/48 gap](../average/lines.md) include the [inductio
 
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 1921 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps` and `Frankl.EarlyProjection.usual` list only `propext`. The other 1919 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `71739fe6e8a3073ca4a54790bd058579d7623a69c94ef5a9899b0b1e04182924`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 1943 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps` and `Frankl.EarlyProjection.usual` list only `propext`. The other 1941 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `4230cc936e28532a67f527862856a01d9b54ee7dd8730dc0979f79cf3d4c3437`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 
 ```sh
 COMPARATOR_BWRAP="$PWD/sandbox.py" bash replay.sh
 ```
+
+Another 22 statements give the [two rate bounds](Frankl/LimitRates.lean) and the [greatest convex rate for the specified cost](Frankl/SharpSplit.lean). The [test](Frankl/SplitLimit.lean) allows the rank to depend on both face sizes. See the [hypotheses](../average/verification.md#limits-of-the-recurrence).

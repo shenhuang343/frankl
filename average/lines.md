@@ -152,7 +152,7 @@ $$
  C(a,b)=(r+2)b-2^r b/q-F(b),
  \tag{7}
 $$
-where $q=\max(a,3b)$ and $r=\lceil\log q\rceil$. Suppose $D(m)\ge J(m)/2+cm-O(1)$. Then **$c\le53/48$ if $D$ is discretely convex**. Even without convexity, **$c\le281/252$**.
+where $q=\max(a,3b)$ and $r=\lceil\log q\rceil$. The rank can be chosen independently at each split. The change in the cost between consecutive ranks $i,i+1$ is $b(1-2^i/q)$, giving the displayed maximizing choice. Suppose $D(m)\ge J(m)/2+cm-O(1)$. Then **$c\le53/48$ if $D$ is discretely convex**. Even without convexity, **$c\le281/252$**.
 
 For $u=2^k$, splitting off the lowest $k$ bits gives $F(bu)=uF(b)+kbu/2$, so
 $$
@@ -174,4 +174,4 @@ $$
 $$
 Sum over $u=1,4,16,\ldots$ to get the second bound. Both restrictions come from allowing all cardinality splits. Information on the structure of the two faces may change the conclusion.
 
-**Verification.** Both theorems and the linear test have full Lean proofs. Section 6 has a written proof and [supplementary arithmetic checks](verification.md#two-lines). For Reimer's and Rodaro's work on rising, and the relative inequality used here, see the [previous note](README.md#5-sources-and-verification).
+**Verification.** Both theorems, the linear test, the [two rate bounds](../formal/Frankl/LimitRates.lean) and [attainment in the convex class](../formal/Frankl/SharpSplit.lean) have full Lean proofs. See the [verification record](verification.md#limits-of-the-recurrence) for the exact formal hypotheses. For Reimer's and Rodaro's work on rising, and the relative inequality used here, see the [previous note](README.md#5-sources-and-verification).

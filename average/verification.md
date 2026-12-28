@@ -126,4 +126,14 @@ echo 'Both two-line checks agree.'
 
 [lines.cpp](lines.cpp) checks the unrounded cost at **134,225,910 splits** with $5\le a+b\le16,384$ and $b>0$. For $a=0,1,2$ it starts with weights $0,0,3$. It compares the optimal rank with the required increase in the upper envelope of the two lines by clearing all denominators. There are 2,142 equalities in this arithmetic comparison. These are counts of parameters. They do not imply existence of a family realizing a split. The [output](lines.txt) also gives the integer recurrence, rounded at every step.
 
-[lines.py](lines.py) compares the unrounded logarithmic expression to the two-line expression by exact powers from $m=5$ to $1,024$, checks the entries of the [previous table](rounded.txt) against the lines and evaluates the three-step and five-step comparisons at 15 scales using rational arithmetic. [Output](lines-check.txt). The limits of the recurrence in Section 6 are proved in writing. None of these finite enumerations is an input to either theorem.
+[lines.py](lines.py) compares the unrounded logarithmic expression to the two-line expression by exact powers from $m=5$ to $1,024$, checks the entries of the [previous table](rounded.txt) against the lines and evaluates the three-step and five-step comparisons at 15 scales using rational arithmetic. [Output](lines-check.txt). None of these finite enumerations is an input to either theorem.
+
+## Limits of the recurrence
+
+The 22 additional statements cover Section 6 of the [two-line proof](lines.md#6-limits-of-this-recurrence).
+
+* [SplitLimit](../formal/Frankl/SplitLimit.lean) defines `Test D` by quantifying over $a\ge3,b>0$ and allowing **some** rank at each split. `best_rank` proves that any rank $r$ with $q\le2^r\le2q$ gives the maximum. The test permits a full unit of slack at every step. The file also checks the scaling identity, the eight exact costs and both finite sums.
+* [LimitRates](../formal/Frankl/LimitRates.lean) takes a real $c$ and any real additive allowance $z$. The hypothesis is $D(m)\ge m\log_2(m)/2+cm-z$ for all integers $m\ge3$. The proof bounds $c$ by $281/252$ for every function satisfying the test, and by $53/48$ under the additional midpoint inequalities $2D(a+b)\le D(a)+D(a+2b)$.
+* [SharpSplit](../formal/Frankl/SharpSplit.lean) uses the least real number majorizing the two lines with the additive correction at every scale. This function satisfies the test even with zero rounding allowance. `SplitLimit.optimal` states that $53/48$ is the greatest achievable convex rate.
+
+The upper bounds concern only this specified recurrence. A proof using different information from either face need not satisfy its test. No optimality assertion is made for the unrestricted rate $281/252$.
