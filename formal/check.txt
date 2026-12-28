@@ -9525,6 +9525,165 @@ Frankl.LevelGap.augmented_integer.{u_1} {α : Type u_1} [DecidableEq α] {P : Fr
   (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
   (low : 2 ^ (10 * ∑ X ∈ P, X.card) ≤ (insert ∅ P).card ^ (5 * (insert ∅ P).card) * 2 ^ (16 * (insert ∅ P).card)) :
   ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+'Frankl.FullRows.mem_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.doubles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.stack_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.stack_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.stacked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.upper_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.nonempty_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.Good.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.Good.adjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.Block.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.propagate_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.six_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.six_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.six_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FullRows.six_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.FullRows.mem_inside.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X V : Finset α} :
+  X ∈ Frankl.FullRows.inside V P ↔ X ⊆ V ∧ ∀ Y ⊆ V, X ⊆ Y → Y ∈ P
+Frankl.FullRows.sub.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} :
+  Frankl.FullRows.inside V P ⊆ P
+Frankl.FullRows.high.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (P : Frankl.CubeFamily α) :
+  Frankl.ClassAverage.High V (Frankl.FullRows.inside V P)
+Frankl.FullRows.complete.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : Frankl.ClassAverage.High V P) : Frankl.FullRows.inside V P = P
+Frankl.FullRows.missing.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {X V : Finset α}
+  (b : B ⊆ V.powerset) (c : Frankl.LocalWeights.Joined B) (x : X ∈ B) (h : X ∉ Frankl.FullRows.inside V B) :
+  ∃ i ∈ V, insert i X ∉ B
+Frankl.FullRows.recover.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {X : Finset α} {i : α}
+  (c : Frankl.LocalWeights.Joined B) (x : X ∈ B) (a : insert i X ∉ B) : Frankl.FullRows.lastRow B (insert i X) = X
+Frankl.FullRows.doubles.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {V : Finset α}
+  (b : B ⊆ V.powerset) (c : Frankl.LocalWeights.Joined B) :
+  2 * Finset.card B ≤ (Frankl.UnionImage.cone V B).card + Finset.card (Frankl.FullRows.inside V B)
+Frankl.FullRows.bridge.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (s : Frankl.LocalWeights.Stable A B) :
+  Frankl.FullRows.inside V A ∩ Frankl.UnionImage.cone V B = Frankl.FullRows.inside V A ∩ Frankl.FullRows.inside V B
+Frankl.FullRows.stack_lower.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {X V : Finset α} {i : α}
+  (hi : i ∉ V) (d : X ⊆ V) : X ∈ Frankl.EdgeStability.stack i A B ↔ X ∈ A
+Frankl.FullRows.stack_upper.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {X V : Finset α} {i : α}
+  (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) (hi : i ∉ V) (d : X ⊆ V) :
+  insert i X ∈ Frankl.EdgeStability.stack i A B ↔ X ∈ B
+Frankl.FullRows.stacked.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) (hi : i ∉ V) :
+  Frankl.FullRows.inside (insert i V) (Frankl.EdgeStability.stack i A B) =
+    Frankl.EdgeStability.stack i (Frankl.FullRows.inside V A ∩ Frankl.FullRows.inside V B) (Frankl.FullRows.inside V B)
+Frankl.FullRows.correlation.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (b : B ⊆ V.powerset) :
+  Finset.card (Frankl.FullRows.inside V A) * (Frankl.UnionImage.cone V B).card ≤
+    (Frankl.FullRows.inside V A ∩ Frankl.UnionImage.cone V B).card * 2 ^ V.card
+Frankl.FullRows.joint.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (s : Frankl.LocalWeights.Stable A B) (b : B ⊆ V.powerset) :
+  Finset.card (Frankl.FullRows.inside V A) * (Frankl.UnionImage.cone V B).card ≤
+    Finset.card (Frankl.FullRows.inside V B) * 2 ^ V.card
+Frankl.FullRows.compare {N h x z : ℕ} (u : 3 * h ≤ N) (v : x * h ≤ z * N) (w : x ≤ N) : 3 * h + x ≤ N + 3 * z
+Frankl.FullRows.step {N a b h x y z : ℕ} (s : Frankl.FullRows.Bound N a x) (p : 3 * h ≤ N) (d : 2 * b ≤ h + y)
+  (e : b ≤ h) (t : x * h ≤ z * N) (m : z ≤ y) (q : x ≤ a) : Frankl.FullRows.Bound (N * 2) (a + b) (z + y)
+Frankl.FullRows.base.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (p : P ⊆ V.powerset) (n : V.card = 3) :
+  Frankl.FullRows.Bound (2 ^ V.card) (Finset.card P) (Finset.card (Frankl.FullRows.inside V P))
+Frankl.FullRows.build.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∉ V) (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) (s : Frankl.LocalWeights.Stable A B)
+  (u : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card)
+  (ih : Frankl.FullRows.Bound (2 ^ V.card) (Finset.card A) (Finset.card (Frankl.FullRows.inside V A))) :
+  Frankl.FullRows.Bound (2 ^ (insert i V).card) (Finset.card (Frankl.EdgeStability.stack i A B))
+    (Finset.card (Frankl.FullRows.inside (insert i V) (Frankl.EdgeStability.stack i A B)))
+Frankl.FullRows.bound.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (p : P ⊆ V.powerset) (n : 3 ≤ V.card) :
+  Frankl.FullRows.Bound (2 ^ V.card) (Finset.card P) (Finset.card (Frankl.FullRows.inside V P))
+Frankl.FullRows.upper_compare.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V S : Finset α} {i j : α}
+  (hi : i ∉ V) (a : A ⊆ V.powerset) (h : i ∉ S) (v : j ∈ S) :
+  (Frankl.SixTail.upper (Frankl.EdgeStability.stack i A A) (insert i S) j).card ≤ 2 * (Frankl.SixTail.upper A S j).card
+Frankl.FullRows.free.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α} (hi : i ∉ V)
+  (a : A ⊆ V.powerset) (r : Frankl.ConeGap.Reduces A) (e : ∅ ∉ A) :
+  Frankl.ConeGap.Reduces (Frankl.EdgeStability.stack i A A)
+Frankl.FullRows.support.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} (i : α)
+  (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) : Frankl.EdgeStability.stack i A B ⊆ (insert i V).powerset
+Frankl.FullRows.joined.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} (i : α)
+  (c : Frankl.LocalWeights.Joined A) (s : Frankl.LocalWeights.Stable A B) :
+  Frankl.LocalWeights.Joined (Frankl.EdgeStability.stack i A B)
+Frankl.FullRows.nonempty_row.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} (i : α)
+  (B : Frankl.CubeFamily α) (e : ∅ ∉ A) : ∅ ∉ Frankl.EdgeStability.stack i A B
+Frankl.FullRows.Good.free.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (a : Frankl.FullRows.Good V A) (hi : i ∉ V) : Frankl.FullRows.Good (insert i V) (Frankl.EdgeStability.stack i A A)
+Frankl.FullRows.Good.adjoin.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (a : Frankl.FullRows.Good V A) (hi : i ∉ V) (b : Frankl.ClassAverage.High V B) (h : 3 * Finset.card B < 2 ^ V.card) :
+  Frankl.FullRows.Good (insert i V) (Frankl.EdgeStability.stack i A B)
+Frankl.FullRows.increase.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {i j : α}
+  (hi : i ∉ V) (hj : j ∉ insert i V) (a : Frankl.FullRows.Good V A) (b : Frankl.ClassAverage.High V B) :
+  have J := insert j (insert i V);
+  have D := Frankl.EdgeStability.stack j (Frankl.EdgeStability.stack i A A) (Frankl.EdgeStability.stack i A A);
+  have L := Frankl.EdgeStability.stack j ∅ (Frankl.EdgeStability.stack i B V.powerset);
+  Frankl.FullRows.Good J D ∧
+    Frankl.ClassAverage.High J L ∧
+      Finset.card D = 4 * Finset.card A ∧
+        Finset.card (Frankl.FullRows.inside J D) = 4 * Finset.card (Frankl.FullRows.inside V A) ∧
+          Finset.card L = Finset.card B + 2 ^ V.card ∧
+            (Frankl.FullRows.inside J D ∩ L).card =
+              (Frankl.FullRows.inside V A ∩ B).card + Finset.card (Frankl.FullRows.inside V A)
+Frankl.FullRows.capacity (r t : ℕ) : 2 ^ (Finset.range (r + 2 * t)).card = 4 ^ t * 2 ^ r
+Frankl.FullRows.Block.next {r t a x : ℕ} {D L : Frankl.CubeFamily ℕ} (d : Frankl.FullRows.Block r t a x D L) :
+  ∃ U W, Frankl.FullRows.Block r (t + 1) a x U W
+Frankl.FullRows.blocks {r : ℕ} {D : Frankl.CubeFamily ℕ} (p : Frankl.FullRows.Good (Finset.range r) D) (t : ℕ) :
+  ∃ U W, Frankl.FullRows.Block r t (Finset.card D) (Finset.card (Frankl.FullRows.inside (Finset.range r) D)) U W
+Frankl.FullRows.advance {r : ℕ} {D : Frankl.CubeFamily ℕ} (p : Frankl.FullRows.Good (Finset.range r) D)
+  (limit : 5 * Finset.card (Frankl.FullRows.inside (Finset.range r) D) ≤ 2 ^ r) (t : ℕ) :
+  ∃ k P,
+    r ≤ k ∧
+      Frankl.FullRows.Good (Finset.range k) P ∧
+        2 ^ k = 2 * 4 ^ t * 2 ^ r ∧
+          3 * Finset.card P + 2 ^ r = 3 * 4 ^ t * Finset.card D + 4 ^ t * 2 ^ r ∧
+            5 * Finset.card (Frankl.FullRows.inside (Finset.range k) P) ≤ 2 ^ k
+Frankl.FullRows.propagate_count {q z a b N M : ℕ} (c : M = 2 * q * N) (s : 3 * b + N = 3 * q * a + q * N)
+  (w : q * z * N ≤ 3 * q * z * a + (q + z) * N) : q * (z * 2) * M ≤ 3 * q * (z * 2) * b + (q + z * 2) * M
+Frankl.FullRows.iteration (u t k : ℕ) :
+  ∃ r D,
+    u ≤ r ∧
+      Frankl.FullRows.Good (Finset.range r) D ∧
+        5 * Finset.card (Frankl.FullRows.inside (Finset.range r) D) ≤ 2 ^ r ∧
+          4 ^ t * 2 ^ k * 2 ^ r ≤ 3 * 4 ^ t * 2 ^ k * Finset.card D + (4 ^ t + 2 ^ k) * 2 ^ r
+Frankl.FullRows.diagonal {q z a N : ℕ} (p : 0 < q) (e : z ≤ q) (d : q * z * N ≤ 3 * q * z * a + (q + z) * N) :
+  z * N ≤ 3 * z * a + 2 * N
+Frankl.FullRows.many {z a N m : ℕ} (l : 6 * m ≤ N) (q : 4 ≤ z) (w : z * N ≤ 3 * z * a + 2 * N) : m ≤ a
+Frankl.FullRows.close {z a x N : ℝ} (p : 0 < N) (q : 0 < z) (u : 5 * x ≤ N) (w : z * N ≤ 3 * z * a + 2 * N) :
+  7 / 15 - 2 / z < (2 * a - x) / N
+Frankl.FullRows.near (m : ℕ) {ε : ℝ} (e : 0 < ε) : ∃ y ∈ Frankl.FullRows.values m, 7 / 15 - ε < y
+Frankl.FullRows.supremum (m : ℕ) : IsLUB (Frankl.FullRows.values m) (7 / 15)
+Frankl.FullRows.sharp (m : ℕ) : sSup (Frankl.FullRows.values m) = 7 / 15
+Frankl.FullRows.six_closed : Frankl.LocalWeights.Joined Frankl.FullRows.six
+Frankl.FullRows.six_pass : Frankl.ConeGap.Reduces Frankl.FullRows.six
+Frankl.FullRows.six_weight :
+  Finset.card Frankl.FullRows.six = 6 ∧
+    ∑ X ∈ Frankl.FullRows.six, X.card = 18 ∧
+      ∃ i, Finset.card Frankl.FullRows.six ≤ 2 * {x ∈ Frankl.FullRows.six | i ∈ x}.card
+Frankl.FullRows.six_gap : Frankl.ClassAverage.gap Frankl.FullRows.six = 3 - Frankl.AverageGap.lg 6 / 2
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.LimitRates
@@ -9553,6 +9712,7 @@ replaying Frankl.TriangleSort
 replaying Frankl.SignalCap
 replaying Frankl.ZeroEvent
 replaying Frankl.EarlyProjection
+replaying Frankl.FreshBlock
 replaying Frankl.CommonParabola
 replaying Frankl.LevelInduction
 replaying Frankl.BinaryVariance
@@ -9625,6 +9785,7 @@ replaying Frankl.ClassCriterion
 replaying Frankl.PriceInterpolation
 replaying Frankl.UpperProfile
 replaying Frankl.SignalLog
+replaying Frankl.SixInternal
 replaying Frankl.SmallLevel
 replaying Frankl.StopEvents
 replaying Frankl.CommonMean
@@ -9696,6 +9857,7 @@ replaying Frankl.TraceAffine
 replaying Frankl.WeightedBit
 replaying Frankl.RetainedLoss
 replaying Frankl.LayerMix
+replaying Frankl.FreeDirection
 replaying Frankl.InsideDensity
 replaying Frankl.StabilityRate
 replaying Frankl.CutTables
@@ -9729,6 +9891,7 @@ replaying Frankl.ThreeMarks
 replaying Frankl.Fibre
 replaying Frankl.StopProfile
 replaying Frankl.SmallInternal
+replaying Frankl.InsideBound
 replaying Frankl.CutEntry
 replaying Frankl.Support
 replaying Frankl.Collision
@@ -9772,6 +9935,7 @@ replaying Frankl.ExitRule
 replaying Frankl.TwoMarks
 replaying Frankl.Geometry
 replaying Frankl.EdgeSignature
+replaying Frankl.InsideSharp
 replaying Frankl.TriangleOrder
 replaying Frankl.TriangleMean
 replaying Frankl.CutMix

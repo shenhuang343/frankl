@@ -4615,3 +4615,88 @@ import Frankl
 #check Frankl.LevelGap.augmented_gap
 #check Frankl.LevelGap.augmented
 #check Frankl.LevelGap.augmented_integer
+
+#print axioms Frankl.FullRows.mem_inside
+#print axioms Frankl.FullRows.sub
+#print axioms Frankl.FullRows.high
+#print axioms Frankl.FullRows.complete
+#print axioms Frankl.FullRows.missing
+#print axioms Frankl.FullRows.recover
+#print axioms Frankl.FullRows.doubles
+#print axioms Frankl.FullRows.bridge
+#print axioms Frankl.FullRows.stack_lower
+#print axioms Frankl.FullRows.stack_upper
+#print axioms Frankl.FullRows.stacked
+#print axioms Frankl.FullRows.correlation
+#print axioms Frankl.FullRows.joint
+#print axioms Frankl.FullRows.compare
+#print axioms Frankl.FullRows.step
+#print axioms Frankl.FullRows.base
+#print axioms Frankl.FullRows.build
+#print axioms Frankl.FullRows.bound
+#print axioms Frankl.FullRows.upper_compare
+#print axioms Frankl.FullRows.free
+#print axioms Frankl.FullRows.support
+#print axioms Frankl.FullRows.joined
+#print axioms Frankl.FullRows.nonempty_row
+#print axioms Frankl.FullRows.Good.free
+#print axioms Frankl.FullRows.Good.adjoin
+#print axioms Frankl.FullRows.increase
+#print axioms Frankl.FullRows.capacity
+#print axioms Frankl.FullRows.Block.next
+#print axioms Frankl.FullRows.blocks
+#print axioms Frankl.FullRows.advance
+#print axioms Frankl.FullRows.propagate_count
+#print axioms Frankl.FullRows.iteration
+#print axioms Frankl.FullRows.diagonal
+#print axioms Frankl.FullRows.many
+#print axioms Frankl.FullRows.close
+#print axioms Frankl.FullRows.near
+#print axioms Frankl.FullRows.supremum
+#print axioms Frankl.FullRows.sharp
+#print axioms Frankl.FullRows.six_closed
+#print axioms Frankl.FullRows.six_pass
+#print axioms Frankl.FullRows.six_weight
+#print axioms Frankl.FullRows.six_gap
+#check Frankl.FullRows.mem_inside
+#check Frankl.FullRows.sub
+#check Frankl.FullRows.high
+#check Frankl.FullRows.complete
+#check Frankl.FullRows.missing
+#check Frankl.FullRows.recover
+#check Frankl.FullRows.doubles
+#check Frankl.FullRows.bridge
+#check Frankl.FullRows.stack_lower
+#check Frankl.FullRows.stack_upper
+#check Frankl.FullRows.stacked
+#check Frankl.FullRows.correlation
+#check Frankl.FullRows.joint
+#check Frankl.FullRows.compare
+#check Frankl.FullRows.step
+#check Frankl.FullRows.base
+#check Frankl.FullRows.build
+#check Frankl.FullRows.bound
+#check Frankl.FullRows.upper_compare
+#check Frankl.FullRows.free
+#check Frankl.FullRows.support
+#check Frankl.FullRows.joined
+#check Frankl.FullRows.nonempty_row
+#check Frankl.FullRows.Good.free
+#check Frankl.FullRows.Good.adjoin
+#check Frankl.FullRows.increase
+#check Frankl.FullRows.capacity
+#check Frankl.FullRows.Block.next
+#check Frankl.FullRows.blocks
+#check Frankl.FullRows.advance
+#check Frankl.FullRows.propagate_count
+#check Frankl.FullRows.iteration
+#check Frankl.FullRows.diagonal
+#check Frankl.FullRows.many
+#check Frankl.FullRows.close
+#check Frankl.FullRows.near
+#check Frankl.FullRows.supremum
+#check Frankl.FullRows.sharp
+#check Frankl.FullRows.six_closed
+#check Frankl.FullRows.six_pass
+#check Frankl.FullRows.six_weight
+#check Frankl.FullRows.six_gap

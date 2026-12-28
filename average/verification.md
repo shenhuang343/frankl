@@ -280,3 +280,21 @@ cmp "$d/$p.pdf" "docs/$p.pdf"
 ```
 
 Byte comparison depends on the TeX engine, packages and fonts. The archived PDF has SHA-256 `a353ab3b4eb35ba294e6228ed5a9a846b10e566d15548dce515a39e1a29b0d80`.
+
+## Largest increasing subfamily
+
+[English](inside.md) · [中文](inside-zh.md) · [Bound](../formal/Frankl/InsideBound.lean) · [Supremum](../formal/Frankl/InsideSharp.lean)
+
+The 42 statements in `Frankl.FullRows` cover the following steps.
+
+* [FullRows](../formal/Frankl/FullRows.lean) recovers a row from an immediate missing superset, identifies both faces of the increasing part and proves the product lower bound. [InsideBound](../formal/Frankl/InsideBound.lean) proves both integer bounds in all dimensions at least three.
+* [FreeDirection](../formal/Frankl/FreeDirection.lean) proves preservation of the internal test without the empty row. [FreshBlock](../formal/Frankl/FreshBlock.lean) builds the two faces and counts their overlap. [InsideSharp](../formal/Frankl/InsideSharp.lean) uses integer bounds on the iteration to prove that the supremum is $7/15$ above any fixed row cutoff. The prose uses closed forms for the same iteration. The Lean statement uses natural numbers as labels for the examples. Condition (1) in Lean quantifies over all finite grounds, equivalently over all subgrounds of the support since an unused point has empty shadow.
+* [SixInternal](../formal/Frankl/SixInternal.lean) proves closure, the internal condition, the counts, existence of an abundant element and the exact mean gap of the six-row family. This gives an upper limit for an induction with these assumptions starting at five rows.
+
+In addition to the [minimum shadow commands](#minimum-shadow), run
+
+```sh
+python3 -IBS average/inside.py | diff -u average/inside.txt -
+```
+
+[Python](inside.py) independently enumerates the families in dimensions three through five including those containing the empty row, and tests all 21,870 splits, including nonminimal ones. It checks both global counts, the overlap and injection identities, the minima of total size at five through nine rows on five points and 256 instances of the exact recurrence. It constructs the families explicitly when the cube has at most 1,024 points. The [C++ search](minimum.cpp) verifies both integer bounds for nonempty families of nonempty rows through six points after adjoining the empty row. This stronger check covers the original count too, since that row does not belong to the increasing part. These finite computations are separate from the formal proof.

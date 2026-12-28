@@ -44,7 +44,7 @@
 | 横截数为 $t$，空行处非零的 $d$ 次多项式，其非零行在任一横截集上至少留下 $2^{t-d}$ 个互异投影 | [多项式定理](free/polynomial-zh.md) · [内部计数](free/residues-zh.md) | [Trace polynomials](free/polynomial.md) · [Internal row counts](free/residues.md) | [Lean](formal/Frankl/TracePolynomial.lean) · [四份证书](free/residues.txt) |
 | 十列取六列自由至 1,094 行 | [十列取六](free/six_in_ten-zh.md) | [Six free among ten](free/six_in_ten.md) | [整数和有理数核算](free/six_in_ten.txt) |
 | 十二列取七列自由至 750 行，十四列取八列至 800 行，另有十三及十六列结论 | [外部行对](free/pairs-zh.md) | [Nested pairs](free/pairs.md) | [两次核算](free/pairs.txt) |
-| 2300 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [2300 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
+| 2342 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [2342 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
 
 <details>
 <summary>更多中文证明与核验入口</summary>
@@ -53,7 +53,7 @@
 
 </details>
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 2300 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 2342 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -460,6 +460,12 @@ $$
 [中文证明](average/levels-zh.md) · [English](average/levels.md) · [Lean 主定理](formal/Frankl/MeanCriterion.lean) · [核验记录](average/verification.md#level-sets-and-parity)
 
 沿用第 42 节的两种计数方式，平均大小判据改进为 $w/m\le\tfrac12\log_2 m+8/5$，等价于 $2^{10w}\le m^{5m}2^{16m}$。证明按等高集大小是否超过立方体的六分之一分别估计边界，并在每次归纳时利用奇偶性。假定有 731 行的严格反例，若含空集则总大小至少为 4,647，若缺空集则至少为 4,654。独立程序复算了 414 个有理数余量，Lean 证明覆盖所有有限维数。
+
+## 44. 最大递增子族的大小
+
+[中文证明](average/inside-zh.md) · [English](average/inside.md) · [Lean 最优性](formal/Frankl/InsideSharp.lean) · [核验范围](average/verification.md#largest-increasing-subfamily)
+
+满足内部条件的并封闭族在 $s\ge3$ 个元素上有 $a$ 行，其中 $x$ 行的所有超集都在族中。则 $2a-x\le(7/15)2^s$，$a-x\le2^s/5$。任意预先指定行数下限，第一个常数仍然最优。另有六行例子表明，若只用内部条件和并封闭性，要求平均大小判据对至少五行的族给出统一的下界，附加常数至多为 $3-\tfrac12\log_2 6$。这个例子有高频元素。
 
 <a name="reproduction"></a>
 

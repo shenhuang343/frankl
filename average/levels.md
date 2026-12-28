@@ -216,3 +216,5 @@ Here are necessary lower bounds on total size for a hypothetical strict countere
 | 1024 | 6667 | 6675 | 6759 | 6766 |
 
 The [formal proof](../formal/Frankl/MeanCriterion.lean) does not use the [731-row bound](../rows/band.md). Union closure and (2) alone cannot give a constant greater than $1+\tfrac12\log3$, by [arbitrarily large increasing examples](minimum.md#7-exact-infimum-for-increasing-families) approaching that value. Those examples have abundant elements.
+
+For inductions starting at five rows, a [six-row obstruction](inside.md#4-a-separate-obstruction-at-six-rows) lowers that upper limit to $3-\tfrac12\log_2 6$.

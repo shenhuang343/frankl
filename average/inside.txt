@@ -1,0 +1,6 @@
+s families all_splits max_2a_minus_x max_a_minus_x
+3 4 12 3 1
+4 32 128 5 2
+5 4346 21730 11 4
+minimum total size [(5, 15), (6, 18), (7, 22), (8, 26), (9, 30)]
+256 exact recurrences checked

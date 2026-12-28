@@ -174,7 +174,7 @@ The 46 statements for the [53/48 gap](../average/lines.md) include the [inductio
 
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 2300 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps` and `Frankl.EarlyProjection.usual` list only `propext`. The other 2298 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `975960dd5c375283897107be0ed5e3c70b6cd828d837e2839b36ae67115913fd`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 2342 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps` and `Frankl.EarlyProjection.usual` list only `propext`. The other 2340 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `b2438fff1fdf92e5592b621c21a426ce35274494bdd4d4fcb7509eabd40c0ad0`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 
@@ -193,3 +193,5 @@ The [truncation proof](../average/truncation.md) adds 105 statements. [FullCrite
 The [recursive deletion test](Frankl/ShadowLift.lean) and [product construction](Frankl/ShadowProduct.lean) lead to the [exact infimum for increasing families](Frankl/ShadowBarrier.lean). These 23 statements include the construction above every fixed size threshold. [Scope and independent checks](../average/verification.md#increasing-families).
 
 The [level set argument](../average/levels.md) adds 111 statements. [MeanCriterion](Frankl/MeanCriterion.lean) gives the $8/5$ result with both original and augmented row counts, each in mean and integer forms. [Scope and independent checks](../average/verification.md#level-sets-and-parity).
+
+[FullRows](Frankl/FullRows.lean) through [SixInternal](Frankl/SixInternal.lean) add 42 statements on the [largest increasing subfamily](../average/inside.md). [InsideSharp](Frankl/InsideSharp.lean) gives the exact supremum with an arbitrary lower cutoff on the number of rows. [Scope and checks](../average/verification.md#largest-increasing-subfamily).

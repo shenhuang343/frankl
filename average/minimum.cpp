@@ -191,6 +191,13 @@ struct Run {
         ++families;
         max_size=std::max(max_size,m);
         check(w>=limit[m]);
+        // A row from the increasing part has every immediate extension
+        // present. Use the whole up-set for this independent count.
+        int full=0;
+        for (Mask z=p;z;z&=z-1) full+=!(up[std::countr_zero(z)]&~p);
+        // The absent singleton rows keep the empty row out of this part.
+        // Use the larger count m+1, which tests both versions.
+        check(n>=3 && 30*(m+1)<=7*N+15*full && 5*(m+1)<=N+5*full);
         // The original family and the family obtained by adjoining the empty set.
         check(m<64 && w>=cut_floor[m]);
         if (m+1>=5) check(w>=cut_floor[m+1]);
