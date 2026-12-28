@@ -5230,3 +5230,104 @@ import Frankl
 #check Frankl.Critical.low_slots
 #check Frankl.Critical.high_slots
 #check Frankl.Critical.match_mixed
+
+#print axioms Frankl.SparseFailure.dpos
+#print axioms Frankl.SparseFailure.one_block_hit
+#print axioms Frankl.SparseFailure.hit_block_card
+#print axioms Frankl.SparseFailure.block_score
+#print axioms Frankl.SparseFailure.split_assignment
+#print axioms Frankl.SparseFailure.hit_values
+#print axioms Frankl.SparseFailure.link_apart
+#print axioms Frankl.SparseFailure.link_size
+#print axioms Frankl.SparseFailure.size_and_score
+#print axioms Frankl.SparseFailure.original_iff
+#print axioms Frankl.SparseFailure.rhs_pos
+#print axioms Frankl.SparseFailure.rhs_leaf
+#print axioms Frankl.SparseFailure.equalities_of_system
+#print axioms Frankl.SparseFailure.value_pos
+#print axioms Frankl.SparseFailure.neighbours_eq
+#print axioms Frankl.SparseFailure.Params.den_eq
+#print axioms Frankl.SparseFailure.Params.amin
+#print axioms Frankl.SparseFailure.Params.xpos
+#print axioms Frankl.SparseFailure.margins
+#print axioms Frankl.SparseFailure.Params.shift
+#print axioms Frankl.SparseFailure.Params.apos
+#print axioms Frankl.SparseFailure.Params.gpos
+#print axioms Frankl.SparseFailure.morris_witness
+#print axioms Frankl.SparseFailure.restricted_passes
+#print axioms Frankl.SparseFailure.least_degree
+#print axioms Frankl.SparseFailure.Params.greal
+#print axioms Frankl.SparseFailure.three_positive
+#print axioms Frankl.SparseFailure.three_eq
+#print axioms Frankl.SparseFailure.vaughan_passes
+#print axioms Frankl.SparseFailure.leaf_prices
+#print axioms Frankl.SparseFailure.leaf_growth
+#print axioms Frankl.SparseFailure.no_largest_leaf
+#print axioms Frankl.SparseFailure.no_leaf_weight
+#print axioms Frankl.SparseFailure.trial_pos
+#print axioms Frankl.SparseFailure.trial_loss
+#print axioms Frankl.SparseFailure.potential_incomplete
+#print axioms Frankl.SparseFailure.pattern_incomplete
+#print axioms Frankl.SparseFailure.failures
+#print axioms Frankl.SparseFailure.mix_pos
+#print axioms Frankl.SparseFailure.mixed_margins
+#print axioms Frankl.SparseFailure.mixed_incomplete
+#print axioms Frankl.SparseFailure.mixed_passes
+#print axioms Frankl.SparseFailure.five_pos
+#print axioms Frankl.SparseFailure.five_eq
+#print axioms Frankl.SparseFailure.mixed_strict
+#print axioms Frankl.SparseFailure.mixed_failures
+#print axioms Frankl.SparseFailure.doubling
+#print axioms Frankl.SparseFailure.Params.at_boundary
+#print axioms Frankl.SparseFailure.Params.low_count
+#print axioms Frankl.SparseFailure.strict_at_minimum
+#check Frankl.SparseFailure.dpos
+#check Frankl.SparseFailure.one_block_hit
+#check Frankl.SparseFailure.hit_block_card
+#check Frankl.SparseFailure.block_score
+#check Frankl.SparseFailure.split_assignment
+#check Frankl.SparseFailure.hit_values
+#check Frankl.SparseFailure.link_apart
+#check Frankl.SparseFailure.link_size
+#check Frankl.SparseFailure.size_and_score
+#check Frankl.SparseFailure.original_iff
+#check Frankl.SparseFailure.rhs_pos
+#check Frankl.SparseFailure.rhs_leaf
+#check Frankl.SparseFailure.equalities_of_system
+#check Frankl.SparseFailure.value_pos
+#check Frankl.SparseFailure.neighbours_eq
+#check Frankl.SparseFailure.Params.den_eq
+#check Frankl.SparseFailure.Params.amin
+#check Frankl.SparseFailure.Params.xpos
+#check Frankl.SparseFailure.margins
+#check Frankl.SparseFailure.Params.shift
+#check Frankl.SparseFailure.Params.apos
+#check Frankl.SparseFailure.Params.gpos
+#check Frankl.SparseFailure.morris_witness
+#check Frankl.SparseFailure.restricted_passes
+#check Frankl.SparseFailure.least_degree
+#check Frankl.SparseFailure.Params.greal
+#check Frankl.SparseFailure.three_positive
+#check Frankl.SparseFailure.three_eq
+#check Frankl.SparseFailure.vaughan_passes
+#check Frankl.SparseFailure.leaf_prices
+#check Frankl.SparseFailure.leaf_growth
+#check Frankl.SparseFailure.no_largest_leaf
+#check Frankl.SparseFailure.no_leaf_weight
+#check Frankl.SparseFailure.trial_pos
+#check Frankl.SparseFailure.trial_loss
+#check Frankl.SparseFailure.potential_incomplete
+#check Frankl.SparseFailure.pattern_incomplete
+#check Frankl.SparseFailure.failures
+#check Frankl.SparseFailure.mix_pos
+#check Frankl.SparseFailure.mixed_margins
+#check Frankl.SparseFailure.mixed_incomplete
+#check Frankl.SparseFailure.mixed_passes
+#check Frankl.SparseFailure.five_pos
+#check Frankl.SparseFailure.five_eq
+#check Frankl.SparseFailure.mixed_strict
+#check Frankl.SparseFailure.mixed_failures
+#check Frankl.SparseFailure.doubling
+#check Frankl.SparseFailure.Params.at_boundary
+#check Frankl.SparseFailure.Params.low_count
+#check Frankl.SparseFailure.strict_at_minimum

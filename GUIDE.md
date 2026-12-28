@@ -4,11 +4,13 @@
 
 ## Scope and dependencies
 
-These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [2605 separately checked statements](formal/README.md) cover the quantitative binary entropy bound, the two reductions from pointwise tests to bounds for column distances, selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
+These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [2655 separately checked statements](formal/README.md) cover the quantitative binary entropy bound, the two reductions from pointwise tests to bounds for column distances, selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
 
 ## Frankl-completeness
 
 [The face criterion](fc/README.md) applies to arbitrary prescribed sets. At fixed nonnegative weights it replaces the stable tests in Poonen's criterion by $n$ flow problems. The [formal proof](formal/Frankl/FaceNetwork.lean) includes necessity of common weights for all extensions and the exact equivalence with flows. [Algorithms and examples](fc/algorithm.md) · [Scope and reproduction](fc/verification.md) · [中文证明](fc/proof-zh.md)
+
+[Strict counterexamples to both restricted tests](fc/degree.md) attain the smallest possible maximum degree. They use two degree values even when the incidence graph is required to have arbitrarily large girth. [Lean theorem with local counts](formal/Frankl/MixedCounts.lean) · [Computations and scope](fc/verification.md#degree-counterexamples) · [中文](fc/degree-zh.md)
 
 [Minimal FC systems at every rank from four onward](fc/critical.md) use two adjacent degrees and allow arbitrary incidence girth. [Classification at equality](formal/Frankl/TightCriterion.lean) · [Constructing the examples](fc/critical.py) · [Checks and scope](fc/verification.md#minimal-systems) · [中文](fc/critical-zh.md)
 

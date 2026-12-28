@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](proof-zh.md) · [Lean criterion](../formal/Frankl/FaceNetwork.lean) · [Algorithm](algorithm.md) · [Verification](verification.md)
 
+**[The two restricted tests at optimal degree](degree.md).** They can fail strictly even on linear systems of the smallest admissible maximum degree and arbitrarily large incidence girth. [中文证明](degree-zh.md) · [Verification](verification.md#degree-counterexamples)
+
 **[Minimal FC systems](critical.md).** For every $k\ge4$ we give arbitrarily large linear $k$-partite examples at the smallest possible maximum degree. Deleting any one edge destroys FC. [中文证明](critical-zh.md) · [Verification](verification.md#minimal-systems)
 
 **[Sparse systems](sparse.md).** For $k\ge4$ there are large linear regular FC systems with no FC subsystem up to a positive fraction of their size. The [local algorithm](components.md) needs only the components of individual links. [中文证明](sparse-zh.md) · [中文算法](components-zh.md) · [Verification](verification.md#sparse-systems)

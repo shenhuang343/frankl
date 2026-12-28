@@ -1,0 +1,10 @@
+slot counts and two RHS coefficients 4 256
+exact RHS 4 16
+example 4 4 24 100 39 max degree 3 slack 98 non-FC 156 3
+Morris 15 10 2
+Vaughan 33135 22317 4287 divisor 976910
+potential 16 10 1
+example 4 112 672 2800 1092 max degree 3 slack 98 non-FC 4368 3
+example 5 650 325 2275 1040 max degree 4 slack 0 non-FC 5200 4
+core lift 6 31 156240 27900 188790
+core lift 7 61 394548 346724 1108492

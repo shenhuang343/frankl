@@ -1,0 +1,5 @@
+slot counts and RHS coefficients 4 256 powers of two
+exact RHS 4 8 16
+five-sets 605 280 non-FC 1400 4
+Vaughan 520514336 399900960 388593456 32407080 31464788 slack 648000 divisor 138024767040
+potential 185 140 135 1 1

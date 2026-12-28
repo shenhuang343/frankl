@@ -10,6 +10,8 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 
 **[A network criterion for Frankl-completeness](fc/README.md)** reduces arbitrary prescribed sets on $n$ marks to a linear program with $O(n^2 2^n)$ variables and constraints. The fixed-weight version preserves each feasible vector. [Lean equivalences](formal/Frankl/FaceNetwork.lean) · [中文证明](fc/proof-zh.md) · [Exact solver and certificates](fc/algorithm.md) · [Checks](fc/verification.md)
 
+**[Strict counterexamples at the smallest possible maximum degree](fc/degree.md)** pass both restricted tests at every uniformity $k\ge4$. They can be linear and $k$-partite with arbitrarily large incidence girth. [Lean result given local counts](formal/Frankl/MixedCounts.lean) · [中文证明](fc/degree-zh.md) · [Examples and scope](fc/verification.md#degree-counterexamples)
+
 **[Arbitrarily large minimal FC systems](fc/critical.md)** exist at each fixed uniformity from four onward, with the optimal maximum degree, linearity, partiteness and arbitrarily large incidence girth. [Classification at equality](formal/Frankl/TightCriterion.lean) · [Lean minimality from the local counts](formal/Frankl/TwoDegrees.lean) · [中文证明](fc/critical-zh.md) · [Verification](fc/verification.md#minimal-systems)
 
 **[Complete systems with no small complete subfamily](fc/sparse.md)** exist for every fixed uniformity $k\ge4$, even among linear systems of the smallest possible maximum degree. [Lean obstruction](formal/Frankl/RegularThreshold.lean) · [中文证明](fc/sparse-zh.md) · [Checks and scope](fc/verification.md#sparse-systems) · [Smaller networks by link components](fc/components.md)
@@ -58,7 +60,7 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 
 ## Lean 4 and Mathlib
 
-The [audit](formal/Audit.lean) lists 2605 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
+The [audit](formal/Audit.lean) lists 2655 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
 
 | Lean declaration | Scope |
 | --- | --- |

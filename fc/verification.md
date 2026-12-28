@@ -125,3 +125,30 @@ python3 -IBS fc/critical.py | diff -u fc/critical.txt -
 The script checks the parameters at $\delta=0$ for $4\le k\le256$. For $4\le k\le9$ it builds a partite template and chooses shifts. It checks the zero-shift connected layer, the unit shift, all part indices, degrees, neighbor counts and the uniqueness of each neighbor of every point of index zero. Translation of indices covers the other layers. The `lift` lines give $k$, the layer count, low and high point counts, and edge count. For $4\le k\le6$ it also expands all edges explicitly and reconstructs the degree and incidence conditions from the resulting lists.
 
 The separate direct construction of quadruples is checked at seven values of $t$ through $t=1000$. In the 16-point example, the [local solver](components.py) produces one positive certificate for the system and nine negative ones for its single-edge deletions. All ten are checked with the [independent verifier](check_blocks.py). Each point originally had degree at least two, so none is lost in these single deletions. The field after the classification is the number of blocks verified, followed by the largest block size.
+
+## Degree counterexamples
+
+[Strict solutions at minimum maximum degree](degree.md) · [中文](degree-zh.md) · [100 points](examples/hundred.json) · [605 points](examples/strict.json)
+
+The ten modules below add 50 audited statements.
+
+* [DisjointEvent](../formal/Frankl/DisjointEvent.lean) computes the size and score of a product of punctured cubes with possible unused coordinates. [LinearMorris](../formal/Frankl/LinearMorris.lean) derives the two restricted tests, including the normalization when the slack vanishes. `Vaughan` permits sum one and `Equalities` requires sum strictly below one.
+* [ThreeRoles](../formal/Frankl/ThreeRoles.lean), [SparseMorris](../formal/Frankl/SparseMorris.lean) and [SparseVaughan](../formal/Frankl/SparseVaughan.lean) give the local counts and the two solutions for the three-class construction. [LeafLoss](../formal/Frankl/LeafLoss.lean) shows that every common weighting must vanish at every leaf. [SparseFailure](../formal/Frankl/SparseFailure.lean) excludes the remaining weights by a maximum ratio. This yields `failures`, with strict budget slack guaranteed if $h+1<r$.
+* [MixedRoles](../formal/Frankl/MixedRoles.lean) encodes the five neighbor counts through a linear form with arbitrary input values, gives a second comparison vector and proves an integer solution to the Morris inequalities. [StrictBudget](../formal/Frankl/StrictBudget.lean) proves positivity, all five equations and the strict budget statement. [MixedCounts](../formal/Frankl/MixedCounts.lean) proves the divisibility for the extra class and the combined theorem `strict_at_minimum`.
+
+The formal conclusions take a linear uniform family with the prescribed local counts as input. Existence of arbitrarily large such families, the handling of all girths, and the claims about concrete files use the additional written and computational proofs. The Lean conclusion `Pass` gives nonnegative integer scores with a nonzero nonnegative integer vector. Strictly positive integer scores in the paper follow by clearing denominators in the explicit rational solution. The formal conclusion `Equalities` is over nonnegative reals and requires a strict budget. No classification of all degree-optimal examples is used.
+
+[degree.py](degree.py) checks the incidence parameters for $\delta=1$ and the coefficients of $C,E$ separately for $4\le k\le256$. It uses the exact large powers for $4\le k\le16$. It constructs the 100-point example and two explicit lifts on 2,800 and 2,275 points. It also checks core lifts at $k=6,7$ by translation. [Output](degree.txt). The [extra class script](strict_degree.py) checks the two coefficients for $r$ a power of two from 4 through 256, and the exact powers at $r=4,8,16$. It constructs the example on 605 points and verifies all entries of its five-by-five neighbor count matrix. [Output](strict_degree.txt).
+
+For each of the four fully expanded examples, both the restricted size and the full weighted score are calculated at **every** mark by inclusion-exclusion on the generators, independently of the local margin identities. Simplicity of the links and the local counts are checked from the edge lists. The [negative verifier](check_blocks.py) reconstructs the local cuts and checks 156, 4,368, 5,200 and 1,400 blocks respectively. These computations use Python integers and fractions.
+
+```sh
+set -eo pipefail
+for name in degree strict_degree; do
+    python3 -IBS "fc/$name.py" | diff -u "fc/$name.txt" -
+done
+for name in hundred strict; do
+    f=fc/examples/$name
+    python3 -IBS fc/check_blocks.py "$f.json" "$f.blocks.json"
+done
+```

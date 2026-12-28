@@ -10733,6 +10733,259 @@ Frankl.Critical.match_mixed (D B H X Z U : ℚ) (d : D ≠ 0) (b : 0 < B) (x : X
   have R := X / (D * B);
   have E := Z * D * H / ((B + 1) * X);
   H * Z = (B + 1) * R * (B * E) ∧ (H + 1) * U = B * R * (D - (B + 1) * E)
+'Frankl.SparseFailure.dpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.one_block_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.hit_block_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.block_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.split_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.hit_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.link_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.link_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.size_and_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.original_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.rhs_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.rhs_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.equalities_of_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.value_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.neighbours_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.Params.den_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.Params.amin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.Params.xpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.Params.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.Params.apos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.Params.gpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.morris_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.restricted_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.least_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.Params.greal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.three_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.three_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.vaughan_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.leaf_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.leaf_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.no_largest_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.no_leaf_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.trial_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.trial_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.potential_incomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.pattern_incomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.mix_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.mixed_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.mixed_incomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.mixed_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.five_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.five_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.mixed_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.mixed_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.Params.at_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.Params.low_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SparseFailure.strict_at_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.SparseFailure.dpos {r : ℕ} (z : 0 < r) : 0 < Frankl.SparseFailure.den r
+Frankl.SparseFailure.one_block_hit.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) :
+  Frankl.FactorCosts.hit V {V} = V.powerset.erase ∅
+Frankl.SparseFailure.hit_block_card.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {r : ℕ} (x : X.card = r) :
+  ↑(Frankl.FactorCosts.hit X {X}).card = Frankl.SparseFailure.den r
+Frankl.SparseFailure.block_score.{u_1} {α : Type u_1} [DecidableEq α] (X : Finset α) (q : α → ℝ) :
+  Frankl.SingleFace.score X q (Frankl.FactorCosts.hit X {X}) = ∑ j ∈ X, q j
+Frankl.SparseFailure.split_assignment.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X V : Finset α}
+  (a : insert X P ⊆ V.powerset) (b : Frankl.SparseFailure.Apart (insert X P)) (e : X ∉ P) :
+  X ⊆ V ∧ P ⊆ (V \ X).powerset ∧ Frankl.SparseFailure.Apart P
+Frankl.SparseFailure.hit_values.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {r : ℕ}
+  (a : P ⊆ V.powerset) (b : Frankl.SparseFailure.Apart P) (x : ∀ W ∈ P, W.card = r) (z : 0 < r) (q : α → ℝ) :
+  Frankl.SparseFailure.scale r ^ Finset.card P * ↑(Frankl.FactorCosts.hit V P).card = 2 ^ V.card ∧
+    Frankl.SparseFailure.den r * Frankl.SingleFace.score V q (Frankl.FactorCosts.hit V P) =
+      ↑(Frankl.FactorCosts.hit V P).card * ∑ W ∈ P, ∑ j ∈ W, q j
+Frankl.SparseFailure.link_apart.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (f : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P) (hi : i ∈ V) :
+  Frankl.SparseFailure.Apart (Frankl.FactorCosts.link P i)
+Frankl.SparseFailure.link_size.{u_1} {α : Type u_1} [DecidableEq α] (P : Frankl.CubeFamily α) (i : α) :
+  Finset.card (Frankl.FactorCosts.link P i) = Frankl.SparseFailure.deg P i
+Frankl.SparseFailure.size_and_score.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {i : α} {r : ℕ} (f : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P) (hi : i ∈ V)
+  (u : Frankl.FactorCosts.Uniform P r) (z : 0 < r) (q : α → ℝ) :
+  Frankl.SparseFailure.den r * ↑(Finset.card (Frankl.SingleFace.model V (Frankl.Restricted.event V P i))) =
+      ↑(Frankl.Restricted.event V P i).card * Frankl.SparseFailure.rhs r (Frankl.SparseFailure.deg P i) ∧
+    Frankl.SparseFailure.den r *
+        Frankl.SingleFace.score V q (Frankl.SingleFace.model V (Frankl.Restricted.event V P i)) =
+      ↑(Frankl.Restricted.event V P i).card * (Frankl.Critical.neighbours P q i - Frankl.SparseFailure.den r * q i)
+Frankl.SparseFailure.original_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {r : ℕ}
+  {q : α → ℝ} (f : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P) (u : Frankl.FactorCosts.Uniform P r)
+  (z : 0 < r) (w : 0 ≤ q) :
+  Frankl.FactorCosts.Original V P q ↔ ∀ i ∈ V, Frankl.SparseFailure.den r * q i ≤ Frankl.Critical.neighbours P q i
+Frankl.SparseFailure.rhs_pos {r : ℕ} (z : 0 < r) (d : ℕ) : 0 < Frankl.SparseFailure.rhs r d
+Frankl.SparseFailure.rhs_leaf {r : ℕ} (z : 0 < r) : Frankl.SparseFailure.rhs r 1 = Frankl.SparseFailure.den r + 2
+Frankl.SparseFailure.equalities_of_system.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {r : ℕ} {q : α → ℝ} (f : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P) (u : Frankl.FactorCosts.Uniform P r)
+  (z : 0 < r) (w : 0 ≤ q) (m : 0 < ∑ i ∈ V, q i) {a : ℝ} (p : 0 ≤ a)
+  (h :
+    ∀ i ∈ V,
+      Frankl.Critical.neighbours P q i - Frankl.SparseFailure.den r * q i =
+        a * Frankl.SparseFailure.rhs r (Frankl.SparseFailure.deg P i)) :
+  Frankl.SparseFailure.Vaughan V P ∧ (0 < a → Frankl.Restricted.Equalities V P)
+Frankl.SparseFailure.value_pos.{u_1} {α : Type u_1} {U L F : ℝ} (g : α → Frankl.SparseFailure.Role) (p : 0 < U)
+  (y : 0 < L) (x : 0 < F) (i : α) : 0 < Frankl.SparseFailure.assign g U L F i
+Frankl.SparseFailure.neighbours_eq.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {r : ℕ}
+  (u : Frankl.FactorCosts.Uniform P r) (g : α → Frankl.SparseFailure.Role) (U L F : ℝ) (i : α) :
+  Frankl.Critical.neighbours P (Frankl.SparseFailure.assign g U L F) i =
+    ↑(Frankl.SparseFailure.deg P i) * ↑r * L +
+        ↑(Frankl.SparseFailure.countRole P g Frankl.SparseFailure.Role.high i) * (U - L) +
+      ↑(Frankl.SparseFailure.countRole P g Frankl.SparseFailure.Role.leaf i) * (F - L)
+Frankl.SparseFailure.Params.den_eq {r a h : ℕ} (p : Frankl.SparseFailure.Params r a h) :
+  Frankl.SparseFailure.den r = ↑r * ↑a + ↑h
+Frankl.SparseFailure.Params.amin {r a h : ℕ} (p : Frankl.SparseFailure.Params r a h) : 2 ≤ a
+Frankl.SparseFailure.Params.xpos {r a h : ℕ} (p : Frankl.SparseFailure.Params r a h) : 1 ≤ a * h
+Frankl.SparseFailure.margins.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {r a h : ℕ} {g : α → Frankl.SparseFailure.Role} (p : Frankl.SparseFailure.Params r a h)
+  (u : Frankl.FactorCosts.Uniform P r) (b : Frankl.SparseFailure.Pattern V P r a h g) (hi : i ∈ V) (U L F : ℝ) :
+  Frankl.Critical.neighbours P (Frankl.SparseFailure.assign g U L F) i -
+      Frankl.SparseFailure.den r * Frankl.SparseFailure.assign g U L F i =
+    Frankl.SparseFailure.assign g ((↑r - ↑h) * ((↑a + 1) * L - ↑a * U)) ((↑a * ↑h - 1) * (U - L) - ↑h * L + ↑r * F)
+      (L - (↑r * ↑a - (↑r - ↑h - 1)) * F) i
+Frankl.SparseFailure.Params.shift {r a h : ℕ} (p : Frankl.SparseFailure.Params r a h) : 0 ≤ ↑r - ↑h - 1
+Frankl.SparseFailure.Params.apos {r a h : ℕ} (p : Frankl.SparseFailure.Params r a h) : 0 < ↑a
+Frankl.SparseFailure.Params.gpos {r a h : ℕ} (p : Frankl.SparseFailure.Params r a h) : 1 ≤ r * a - (r - h - 1)
+Frankl.SparseFailure.morris_witness.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {i : α} {r a h : ℕ} {g : α → Frankl.SparseFailure.Role} (p : Frankl.SparseFailure.Params r a h)
+  (u : Frankl.FactorCosts.Uniform P r) (b : Frankl.SparseFailure.Pattern V P r a h g) (f : P ⊆ V.powerset)
+  (l : Frankl.FactorCosts.SimpleLinks V P) (hi : i ∈ V) :
+  have G := r * a - (r - h - 1);
+  have w := Frankl.SparseFailure.assign g ((a + 1) * G) (a * G) a;
+  0 ≤ Frankl.Restricted.netScore V P w i
+Frankl.SparseFailure.restricted_passes.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {r a h : ℕ} {g : α → Frankl.SparseFailure.Role} (v : V.Nonempty) (p : Frankl.SparseFailure.Params r a h)
+  (u : Frankl.FactorCosts.Uniform P r) (b : Frankl.SparseFailure.Pattern V P r a h g) (f : P ⊆ V.powerset)
+  (l : Frankl.FactorCosts.SimpleLinks V P) : Frankl.Restricted.Pass V P
+Frankl.SparseFailure.least_degree.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {r a h : ℕ} {g : α → Frankl.SparseFailure.Role} (v : V.Nonempty) (p : Frankl.SparseFailure.Params r a h)
+  (u : Frankl.FactorCosts.Uniform P r) (b : Frankl.SparseFailure.Pattern V P r a h g) (f : P ⊆ V.powerset)
+  (l : Frankl.FactorCosts.SimpleLinks V P) : Frankl.FactorCosts.AtMost V P (a + 1) ∧ ¬Frankl.FactorCosts.AtMost V P a
+Frankl.SparseFailure.Params.greal {r a h : ℕ} (p : Frankl.SparseFailure.Params r a h) : 1 ≤ ↑r * ↑a - (↑r - ↑h - 1)
+Frankl.SparseFailure.three_positive {A R B C E : ℝ} (p : 0 < A) (q : 1 ≤ B) (s : 1 ≤ R * A - (B - 1)) (c : 0 < C)
+  (e : 0 < E) :
+  have F := (R * A - 1) * C + B * E;
+  have L := (R * A - (B - 1)) * F + B * (B - 1) * E;
+  0 < (A + 1) * L - (B - 1) * C ∧ 0 < A * L ∧ 0 < A * F
+Frankl.SparseFailure.three_eq (A R H C E : ℝ) :
+  have B := R - H;
+  have T := B - 1;
+  have F := (R * A - 1) * C + B * E;
+  have L := (R * A - T) * F + B * T * E;
+  have U := (A + 1) * L - T * C;
+  B * ((A + 1) * (A * L) - A * U) = A * B * T * C ∧
+    (A * H - 1) * (U - A * L) - H * (A * L) + R * (A * F) = A * B * T * C ∧
+      A * L - (R * A - T) * (A * F) = A * B * T * E
+Frankl.SparseFailure.vaughan_passes.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {r a h : ℕ} {g : α → Frankl.SparseFailure.Role} (v : V.Nonempty) (p : Frankl.SparseFailure.Params r a h)
+  (u : Frankl.FactorCosts.Uniform P r) (b : Frankl.SparseFailure.Pattern V P r a h g) (f : P ⊆ V.powerset)
+  (l : Frankl.FactorCosts.SimpleLinks V P) :
+  Frankl.SparseFailure.Vaughan V P ∧ (h + 1 < r → Frankl.Restricted.Equalities V P)
+Frankl.SparseFailure.leaf_prices.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {r a h : ℕ} {g : α → Frankl.SparseFailure.Role} {q : α → ℝ} (p : Frankl.SparseFailure.Params r a h)
+  (b : Frankl.SparseFailure.Private V P r a g) (o : Frankl.FactorCosts.Priced V P q) (hi : i ∈ V)
+  (s : g i = Frankl.SparseFailure.Role.leaf) :
+  ∃ T ∈ Frankl.FactorCosts.link P i,
+    {j ∈ T | g j = Frankl.SparseFailure.Role.leaf}.card = r - 1 ∧
+      q i ≤ Frankl.FactorCosts.price q ({j ∈ T | g j = Frankl.SparseFailure.Role.leaf})
+Frankl.SparseFailure.leaf_growth {n : ℕ} (h : 2 ≤ n) : n + 1 < 2 ^ n
+Frankl.SparseFailure.no_largest_leaf.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {i : α} {r a h : ℕ} {g : α → Frankl.SparseFailure.Role} {q : α → ℝ} (f : P ⊆ V.powerset)
+  (p : Frankl.SparseFailure.Params r a h) (b : Frankl.SparseFailure.Private V P r a g)
+  (o : Frankl.FactorCosts.Priced V P q) (hi : i ∈ V) (s : g i = Frankl.SparseFailure.Role.leaf) (x : 0 < q i)
+  (y : ∀ j ∈ V, g j = Frankl.SparseFailure.Role.leaf → q j ≤ q i) : False
+Frankl.SparseFailure.no_leaf_weight.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {i : α} {r a h : ℕ} {g : α → Frankl.SparseFailure.Role} {q : α → ℝ} (f : P ⊆ V.powerset)
+  (p : Frankl.SparseFailure.Params r a h) (b : Frankl.SparseFailure.Private V P r a g)
+  (o : Frankl.FactorCosts.Priced V P q) (w : 0 ≤ q) (hi : i ∈ V) (s : g i = Frankl.SparseFailure.Role.leaf) : q i = 0
+Frankl.SparseFailure.trial_pos.{u_1} {α : Type u_1} {r a h : ℕ} (p : Frankl.SparseFailure.Params r a h)
+  (g : α → Frankl.SparseFailure.Role) (i : α) : 0 < Frankl.SparseFailure.trial g r a h i
+Frankl.SparseFailure.trial_loss.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {r a h : ℕ} {g : α → Frankl.SparseFailure.Role} (p : Frankl.SparseFailure.Params r a h)
+  (u : Frankl.FactorCosts.Uniform P r) (b : Frankl.SparseFailure.Pattern V P r a h g) (hi : i ∈ V)
+  (e : g i ≠ Frankl.SparseFailure.Role.leaf) :
+  Frankl.Critical.neighbours P (Frankl.SparseFailure.trial g r a h) i <
+    Frankl.SparseFailure.den r * Frankl.SparseFailure.trial g r a h i
+Frankl.SparseFailure.potential_incomplete.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {r a h : ℕ} {g : α → Frankl.SparseFailure.Role} [Infinite α] (v : V.Nonempty) (p : Frankl.SparseFailure.Params r a h)
+  (u : Frankl.FactorCosts.Uniform P r) (b : Frankl.SparseFailure.Private V P r a g) (f : P ⊆ V.powerset) {w : α → ℝ}
+  (wp : ∀ (i : α), 0 < w i)
+  (loss :
+    ∀ i ∈ V,
+      g i ≠ Frankl.SparseFailure.Role.leaf → Frankl.Critical.neighbours P w i < Frankl.SparseFailure.den r * w i) :
+  ¬Frankl.SingleFace.FC V P
+Frankl.SparseFailure.pattern_incomplete.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {r a h : ℕ} {g : α → Frankl.SparseFailure.Role} [Infinite α] (v : V.Nonempty) (p : Frankl.SparseFailure.Params r a h)
+  (u : Frankl.FactorCosts.Uniform P r) (b : Frankl.SparseFailure.Pattern V P r a h g) (f : P ⊆ V.powerset) :
+  ¬Frankl.SingleFace.FC V P
+Frankl.SparseFailure.failures.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {r a h : ℕ}
+  {g : α → Frankl.SparseFailure.Role} [Infinite α] (v : V.Nonempty) (p : Frankl.SparseFailure.Params r a h)
+  (u : Frankl.FactorCosts.Uniform P r) (b : Frankl.SparseFailure.Pattern V P r a h g) (f : P ⊆ V.powerset)
+  (l : Frankl.FactorCosts.SimpleLinks V P) :
+  (Frankl.FactorCosts.AtMost V P (a + 1) ∧ ¬Frankl.FactorCosts.AtMost V P a) ∧
+    Frankl.Restricted.Pass V P ∧
+      Frankl.SparseFailure.Vaughan V P ∧ (h + 1 < r → Frankl.Restricted.Equalities V P) ∧ ¬Frankl.SingleFace.FC V P
+Frankl.SparseFailure.mix_pos.{u_1} {α : Type u_1} [DecidableEq α] {U Y L W F : ℝ} (S : Finset α)
+  (g : α → Frankl.SparseFailure.Role) (p : 0 < U) (q : 0 < Y) (t : 0 < L) (u : 0 < W) (v : 0 < F) (i : α) :
+  0 < Frankl.SparseFailure.five S g U Y L W F i
+Frankl.SparseFailure.mixed_margins.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V S : Finset α}
+  {i : α} {r a h : ℕ} {g : α → Frankl.SparseFailure.Role} (p : Frankl.SparseFailure.Params r a h)
+  (b : Frankl.SparseFailure.Mixed V S P r a h g) (j : r = h + 1) (hi : i ∈ V) (U Y L W F : ℝ) :
+  Frankl.Critical.neighbours P (Frankl.SparseFailure.five S g U Y L W F) i -
+      Frankl.SparseFailure.den r * Frankl.SparseFailure.five S g U Y L W F i =
+    Frankl.SparseFailure.five S g (2 * Y + (↑a - 1) * L - ↑a * U) (↑a * ↑h * (U - Y) - ↑h * Y + ↑r * W)
+      ((↑a * ↑h - 1) * (U - L) - ↑h * L + ↑r * F) (Y - ↑r * ↑a * W) (L - ↑r * ↑a * F) i
+Frankl.SparseFailure.mixed_incomplete.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V S : Finset α}
+  {r a h : ℕ} {g : α → Frankl.SparseFailure.Role} [Infinite α] (v : V.Nonempty) (p : Frankl.SparseFailure.Params r a h)
+  (u : Frankl.FactorCosts.Uniform P r) (b : Frankl.SparseFailure.Mixed V S P r a h g) (j : r = h + 1) (y : 3 ≤ a)
+  (f : P ⊆ V.powerset) : ¬Frankl.SingleFace.FC V P
+Frankl.SparseFailure.mixed_passes.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V S : Finset α}
+  {r a h : ℕ} {g : α → Frankl.SparseFailure.Role} (v : V.Nonempty) (p : Frankl.SparseFailure.Params r a h)
+  (u : Frankl.FactorCosts.Uniform P r) (b : Frankl.SparseFailure.Mixed V S P r a h g) (j : r = h + 1)
+  (f : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P) : Frankl.Restricted.Pass V P
+Frankl.SparseFailure.five_pos {A R X C E : ℝ} (y : 3 ≤ A) (z : 0 < R) (u : 0 < X) (c : 0 < C) (e : 0 < E) :
+  have Y := A * C + E;
+  have T := X * C + Y;
+  have V := (A + 1) * (X + 1) * T - 2 * Y;
+  have L := V - T;
+  0 < R * ((A + 1) * L + 2 * Y) ∧ 0 < R * A * V ∧ 0 < R * A * L ∧ 0 < V - 2 * X * E ∧ 0 < L - 2 * X * E
+Frankl.SparseFailure.five_eq (A R H C E : ℝ) :
+  have X := A * H - 1;
+  have Y := A * C + E;
+  have T := X * C + Y;
+  have V := (A + 1) * (X + 1) * T - 2 * Y;
+  have L := V - T;
+  have U := R * ((A + 1) * L + 2 * Y);
+  have J := R * A;
+  have W := V - 2 * X * E;
+  have F := L - 2 * X * E;
+  have B := 2 * X * J;
+  2 * (J * V) + (A - 1) * (J * L) - A * U = B * C ∧
+    A * H * (U - J * V) - H * (J * V) + R * W = B * C ∧
+      X * (U - J * L) - H * (J * L) + R * F = B * C ∧ J * V - R * A * W = B * E ∧ J * L - R * A * F = B * E
+Frankl.SparseFailure.mixed_strict.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V S : Finset α}
+  {r a h : ℕ} {g : α → Frankl.SparseFailure.Role} (v : V.Nonempty) (p : Frankl.SparseFailure.Params r a h)
+  (u : Frankl.FactorCosts.Uniform P r) (b : Frankl.SparseFailure.Mixed V S P r a h g) (j : r = h + 1) (y : 3 ≤ a)
+  (f : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P) : Frankl.Restricted.Equalities V P
+Frankl.SparseFailure.mixed_failures.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V S : Finset α}
+  {r a h : ℕ} {g : α → Frankl.SparseFailure.Role} [Infinite α] (v : V.Nonempty) (p : Frankl.SparseFailure.Params r a h)
+  (u : Frankl.FactorCosts.Uniform P r) (b : Frankl.SparseFailure.Mixed V S P r a h g) (j : r = h + 1) (y : 3 ≤ a)
+  (f : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P) :
+  Frankl.FactorCosts.AtMost V P (a + 1) ∧
+    Frankl.Restricted.Pass V P ∧ Frankl.Restricted.Equalities V P ∧ ¬Frankl.SingleFace.FC V P
+Frankl.SparseFailure.doubling (n : ℕ) : n + n ≤ 2 ^ n
+Frankl.SparseFailure.Params.at_boundary {r a h : ℕ} (p : Frankl.SparseFailure.Params r a h) (j : r = h + 1) :
+  3 ≤ a ∧ (∃ n, r = 2 ^ n) ∧ r ∣ a + 1
+Frankl.SparseFailure.Params.low_count {r a h : ℕ} (p : Frankl.SparseFailure.Params r a h) (j : r = h + 1) :
+  ∃ c u, c + u = a ∧ r * u = a * h - 1 ∧ 0 < u
+Frankl.SparseFailure.strict_at_minimum.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {r a h : ℕ} [Infinite α] (v : V.Nonempty) (p : Frankl.SparseFailure.Params r a h) (u : Frankl.FactorCosts.Uniform P r)
+  (f : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P) {g : α → Frankl.SparseFailure.Role}
+  (t :
+    h + 1 < r ∧ Frankl.SparseFailure.Pattern V P r a h g ∨ r = h + 1 ∧ ∃ S, Frankl.SparseFailure.Mixed V S P r a h g) :
+  (Frankl.FactorCosts.AtMost V P (a + 1) ∧ ¬Frankl.FactorCosts.AtMost V P a) ∧
+    Frankl.Restricted.Pass V P ∧ Frankl.Restricted.Equalities V P ∧ ¬Frankl.SingleFace.FC V P
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.LimitRates
@@ -10748,6 +11001,7 @@ replaying Frankl.LiftEdges
 replaying Frankl.PetalPay
 replaying Frankl.RepeatedMark
 replaying Frankl.GapLines
+replaying Frankl.LeafLoss
 replaying Frankl.SplitLines
 replaying Frankl.Slice
 replaying Frankl.ForkBases
@@ -10791,6 +11045,7 @@ replaying Frankl.Window
 replaying Frankl.TracePolynomial
 replaying Frankl.RelativeRows
 replaying Frankl.MeanCriterion
+replaying Frankl.SparseFailure
 replaying Frankl.SignalHistory
 replaying Frankl.BlockLift
 replaying Frankl.Finite
@@ -10804,6 +11059,7 @@ replaying Frankl.SparseBound
 replaying Frankl.SignalTree
 replaying Frankl.Subcubes
 replaying Frankl.BlockMinimum
+replaying Frankl.SparseVaughan
 replaying Frankl.InitialRows
 replaying Frankl.TrianglePrice
 replaying Frankl.ShadowLift
@@ -10813,6 +11069,7 @@ replaying Frankl.BinaryAverage
 replaying Frankl.LevelIncrement
 replaying Frankl.AvoidLoss
 replaying Frankl.LayerZero
+replaying Frankl.DisjointEvent
 replaying Frankl.DirectionalBalance
 replaying Frankl.TightCriterion
 replaying Frankl.SuffixFeedback
@@ -10851,9 +11108,11 @@ replaying Frankl.SmallLevel
 replaying Frankl.StopEvents
 replaying Frankl.CommonMean
 replaying Frankl.Intake
+replaying Frankl.ThreeRoles
 replaying Frankl.LabelledMatch
 replaying Frankl.PowerGap
 replaying Frankl.CutInduction
+replaying Frankl.MixedRoles
 replaying Frankl.Harris
 replaying Frankl.ClassInduction
 replaying Frankl.CommonCoarse
@@ -10861,6 +11120,7 @@ replaying Frankl.Transfer
 replaying Frankl.Intrinsic
 replaying Frankl.DyadicWitness
 replaying Frankl.CutCost
+replaying Frankl.MixedCounts
 replaying Frankl.GoldenRemainder
 replaying Frankl.SixTail
 replaying Frankl.SlotTotals
@@ -10915,6 +11175,7 @@ replaying Frankl.MiddleWidth
 replaying Frankl.TraceReduction
 replaying Frankl.ShadowBudget
 replaying Frankl.ExitFlow
+replaying Frankl.StrictBudget
 replaying Frankl.DegreeRemainder
 replaying Frankl.CubeOutside
 replaying Frankl.DyadicCube
@@ -10996,6 +11257,7 @@ replaying Frankl.Allocation
 replaying Frankl.TraceTransform
 replaying Frankl.CubeStack
 replaying Frankl.CommonMixture
+replaying Frankl.LinearMorris
 replaying Frankl.IdealDistance
 replaying Frankl.BlockKernel
 replaying Frankl.RankPolynomial
@@ -11031,6 +11293,7 @@ replaying Frankl.TriangleMean
 replaying Frankl.CutMix
 replaying Frankl.SignalDiagonal
 replaying Frankl.SignalKernel
+replaying Frankl.SparseMorris
 replaying Frankl.DenseShadow
 replaying Frankl.Flexible
 replaying Frankl.Majorant
