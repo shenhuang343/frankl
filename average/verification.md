@@ -173,3 +173,31 @@ For each size $h$ the program uses the exact rational $\min_{1\le j\le h}(n-2F(j
 [classes.py](classes.py) instead constructs every up-set on at most five points by nested faces. For each sufficiently small nonempty up-set it keeps its minimal members and tries all subsets of its other members. It tests union closure and finds each largest subset by taking an explicit union. The counts agree through dimension five. It also verifies the strict one-third estimate by integer powers, the general binary inequality for ranks through $2n+2$ in these dimensions, and the examples through dimension 18. [Output](classes-check.txt).
 
 [class_cost.cpp](class_cost.cpp) evaluates the three recurrences through 16,384 rows by integer arithmetic over **134,225,910 splits**. Taking both increments improves on the class increment alone at 6,681 row counts. Its [table](class-cost.txt) records every entry from 5 to 1,024 and then powers of two. The last two columns are the least minimizing sizes of the lower face. The Python code checks the first 1,020 entries of the table, trying all relevant ranks and using the [earlier table](rounded.txt) for the comparison column. These numerical results use the written recurrence with the two formalized increments. They are separate from the Lean proof of the dimension-free theorems.
+
+## Minimum shadow
+
+[Proof](minimum.md) · [中文证明](minimum-zh.md) · [Lean conclusion](../formal/Frankl/ShadowCriterion.lean)
+
+The 61 added declarations checked in `Audit.lean` cover the following steps.
+
+* [FractionalEntry](../formal/Frankl/FractionalEntry.lean) uses the earlier formal directed cut and class transfer lemmas with rational rates. [ShadowEntry](../formal/Frankl/ShadowEntry.lean) derives both rates of (5). [MinimumColumn](../formal/Frankl/MinimumColumn.lean) checks that choosing a minimum in (2) supplies the needed projected bounds.
+* [OmissionCost](../formal/Frankl/OmissionCost.lean) proves (3) for the indicated expansion constants and positive integer $q$, the only values of $q$ needed here. [ShadowBudget](../formal/Frankl/ShadowBudget.lean) derives (6), including the quadratic comparison and the transitions between the four ranges. [ShadowScores](../formal/Frankl/ShadowScores.lean) carries out the simultaneous induction (7).
+* [DenseShadow](../formal/Frankl/DenseShadow.lean) checks all logarithm bounds by integer or rational powers and uses concavity. [SparseCharge](../formal/Frankl/SparseCharge.lean) checks the real-variable estimate (9). [SparseShadow](../formal/Frankl/SparseShadow.lean) proves the stronger sparse increment (8) and the unrounded result for families without the empty set.
+* [ShadowCriterion](../formal/Frankl/ShadowCriterion.lean) proves preservation under deletion of the empty set, excludes ties and applies [the internal condition](../formal/Frankl/InsideDensity.lean). The Lean conclusions `Frankl.MinimumShadow.abundant` and `abundant_integer` require only union closure and a nonempty member in addition to the displayed size hypothesis. The denominator in the conclusion is the original row count. Neither the finite enumeration nor any numerical certificate is required for this theorem.
+
+From the root run
+
+```sh
+d=$(mktemp -d)
+g++ -std=c++20 -O3 -Wall -Wextra -Werror -mpopcnt -fsanitize=undefined \
+  -fno-sanitize-recover=all average/minimum.cpp -o "$d/minimum"
+"$d/minimum" > "$d/results"
+diff -u average/minimum.txt "$d/results"
+python3 -IBS average/minimum.py > "$d/recheck"
+diff -u average/minimum-check.txt "$d/recheck"
+diff -u <(head -7 "$d/results") <(head -7 "$d/recheck")
+```
+
+These commands use Bash and an x86 CPU with POPCNT. One may omit `-mpopcnt`. The [C++ enumeration](minimum.cpp) visits all nonempty labelled union-closed families of nonempty rows satisfying (2), including those with unused coordinates. A row of size one or two would violate (2) on itself. Rows are considered in descending binary order. Each union required upon insertion is already decided, and failure of (2) persists on adding rows. For each nonzero least shadow the program checks the projection count, (3) for $0\le d\le5$ and the applicable expansion constants, (5) when applicable and (6). Here $h\le10$, so 2520 clears the class denominators. It checks the five scores and integer conclusion for the full family. The [output](minimum.txt) at six points records 18,081,127 families and 20,235,462 choices of a least shadow. As a count check, putting back the optional empty set and the family consisting of that set alone gives 36,162,255 as in [the earlier enumeration](cone.txt).
+
+The [Python check](minimum.py) on up to five points takes combinations of sets, tests closure directly, computes classes by intersection and uses exact fractions. The [counts](minimum-check.txt) agree through five points. It separately checks the six margins and the representative row counts by integer arithmetic. The last column in the two enumerations is a diagnostic for the stronger gap 2. The [nine-point construction](minimum.md#6-a-limit-of-the-internal-condition) violates that stronger inequality, as verified by checking all 511 nonempty subgrounds, every union and the integer power comparison. The limiting construction there is a written argument. A family passing (2) need not be a counterexample to Frankl's conjecture.

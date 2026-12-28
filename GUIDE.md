@@ -4,7 +4,7 @@
 
 ## Scope and dependencies
 
-These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [2000 separately checked statements](formal/README.md) cover the quantitative binary entropy bound, the two reductions from pointwise tests to bounds for column distances, selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
+These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [2061 separately checked statements](formal/README.md) cover the quantitative binary entropy bound, the two reductions from pointwise tests to bounds for column distances, selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
 
 ## Counterexample size and ground sets
 
@@ -17,6 +17,7 @@ for i in 1 2 3; do
 done
 ```
 
+- [Minimum shadow](average/minimum.md) gives the additive constant $7/5$ when the mean counts only nonempty rows. The [Lean theorem](formal/Frankl/ShadowCriterion.lean) tests half the original family. [Scope](average/verification.md#minimum-shadow).
 - [Generator classes](average/classes.md) raise the unrestricted additive constant to $2\log_2(3/2)$ and determine the sharp gap under an up-closure density condition. [Lean theorem](formal/Frankl/ClassCriterion.lean) · [Infimum](formal/Frankl/ThirdSharp.lean).
 - The [53/48 gap](average/lines.md) gives a sufficient threshold $\tfrac12\log_2 m+\tfrac{53}{48}+\tfrac{5}{4m}$ and two linear tests at each scale. The [Lean theorem](formal/Frankl/BinaryAverage.lean) includes the endpoint. The [formal comparison](formal/Frankl/SharpSplit.lean) shows that the constant is optimal for the convex recurrence specified there.
 - The [gap above one](average/cone.md) proves abundance through mean $\tfrac12\log_2 m+\tfrac32\log_2 3-\tfrac43+(11-6\log_2 3)/m$. It uses an [internal induction](formal/Frankl/PeelColumn.lean), with [real and integer criteria](formal/Frankl/LargeGap.lean). The [integer recursion](average/rounded.txt) has a separate [written proof and two checks](average/verification.md#cone-gap).

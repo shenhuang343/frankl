@@ -94,3 +94,4 @@ public import Frankl.SharpSplit
 public import Frankl.ClassCriterion
 public import Frankl.ClassLines
 public import Frankl.ThirdSharp
+public import Frankl.ShadowCriterion

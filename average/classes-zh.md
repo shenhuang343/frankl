@@ -2,6 +2,8 @@
 
 **AI 研究稿，未经独立人工同行评审。** [English](classes.md) · [Lean 主定理](../formal/Frankl/ClassCriterion.lean) · [局部最优常数](../formal/Frankl/ThirdSharp.lean) · [核验范围](verification.md#generator-classes)
 
+后续的[最小上影证明](minimum-zh.md)对非空成员的平均大小给出 $7/5$ 判据。
+
 设 $\mathcal F$ 是有限个互异有限集组成的并封闭族，至少含一个非空成员。称成员为行。令 $m=|\mathcal F|$，$w(\mathcal F)=\sum_{X\in\mathcal F}|X|$，所有对数以 2 为底，$0\log 0=0$。记
 $$
  c=2\log(3/2)=1.1699250014\ldots,\qquad

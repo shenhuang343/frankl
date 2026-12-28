@@ -4010,3 +4010,126 @@ import Frankl
 #check Frankl.ClassAverage.approximate
 #check Frankl.ClassAverage.infimum
 #check Frankl.ClassAverage.sharp
+
+#print axioms Frankl.MinimumShadow.each_entry
+#print axioms Frankl.MinimumShadow.total_entry
+#print axioms Frankl.MinimumShadow.charge_control
+#print axioms Frankl.MinimumShadow.transfer_bound
+#print axioms Frankl.MinimumShadow.lower_by_entry
+#print axioms Frankl.MinimumShadow.cut_fraction
+#print axioms Frankl.MinimumShadow.rates
+#print axioms Frankl.MinimumShadow.controls_entry
+#print axioms Frankl.MinimumShadow.erased_mem
+#print axioms Frankl.MinimumShadow.projected
+#print axioms Frankl.MinimumShadow.double_avoid
+#print axioms Frankl.MinimumShadow.minimum
+#print axioms Frankl.MinimumShadow.positive_cost
+#print axioms Frankl.MinimumShadow.line
+#print axioms Frankl.MinimumShadow.cost_linear
+#print axioms Frankl.MinimumShadow.cost_log
+#print axioms Frankl.MinimumShadow.lower_two
+#print axioms Frankl.MinimumShadow.lower_three
+#print axioms Frankl.MinimumShadow.fifth
+#print axioms Frankl.MinimumShadow.fifth_levels
+#print axioms Frankl.MinimumShadow.by_fifths
+#print axioms Frankl.MinimumShadow.lower_fifth
+#print axioms Frankl.MinimumShadow.budget
+#print axioms Frankl.MinimumShadow.Facts.five_rate
+#print axioms Frankl.MinimumShadow.Facts.four_rate
+#print axioms Frankl.MinimumShadow.Facts.high_rate
+#print axioms Frankl.MinimumShadow.Facts.zero
+#print axioms Frankl.MinimumShadow.Facts.middle
+#print axioms Frankl.MinimumShadow.Facts.neg_one
+#print axioms Frankl.MinimumShadow.Facts.one
+#print axioms Frankl.MinimumShadow.Facts.two
+#print axioms Frankl.MinimumShadow.Facts.three
+#print axioms Frankl.MinimumShadow.Scores.extend
+#print axioms Frankl.MinimumShadow.scores
+#print axioms Frankl.MinimumShadow.log_three
+#print axioms Frankl.MinimumShadow.log_ten
+#print axioms Frankl.MinimumShadow.log_switch
+#print axioms Frankl.MinimumShadow.log_twentyfive
+#print axioms Frankl.MinimumShadow.dense
+#print axioms Frankl.MinimumShadow.log_short
+#print axioms Frankl.MinimumShadow.scaled
+#print axioms Frankl.MinimumShadow.shift_ratio
+#print axioms Frankl.MinimumShadow.partial_charge
+#print axioms Frankl.MinimumShadow.thin
+#print axioms Frankl.MinimumShadow.upper_cost
+#print axioms Frankl.MinimumShadow.sparse_increment
+#print axioms Frankl.MinimumShadow.total_part
+#print axioms Frankl.MinimumShadow.total
+#print axioms Frankl.MinimumShadow.downward
+#print axioms Frankl.MinimumShadow.without_empty
+#print axioms Frankl.MinimumShadow.positive_rows
+#print axioms Frankl.MinimumShadow.erase_zero
+#print axioms Frankl.MinimumShadow.unrounded
+#print axioms Frankl.MinimumShadow.no_integer_tie
+#print axioms Frankl.MinimumShadow.log_price
+#print axioms Frankl.MinimumShadow.exact_test
+#print axioms Frankl.MinimumShadow.strict_test
+#print axioms Frankl.MinimumShadow.integer_gap
+#print axioms Frankl.MinimumShadow.strict_average
+#print axioms Frankl.MinimumShadow.abundant
+#print axioms Frankl.MinimumShadow.abundant_integer
+#check Frankl.MinimumShadow.each_entry
+#check Frankl.MinimumShadow.total_entry
+#check Frankl.MinimumShadow.charge_control
+#check Frankl.MinimumShadow.transfer_bound
+#check Frankl.MinimumShadow.lower_by_entry
+#check Frankl.MinimumShadow.cut_fraction
+#check Frankl.MinimumShadow.rates
+#check Frankl.MinimumShadow.controls_entry
+#check Frankl.MinimumShadow.erased_mem
+#check Frankl.MinimumShadow.projected
+#check Frankl.MinimumShadow.double_avoid
+#check Frankl.MinimumShadow.minimum
+#check Frankl.MinimumShadow.positive_cost
+#check Frankl.MinimumShadow.line
+#check Frankl.MinimumShadow.cost_linear
+#check Frankl.MinimumShadow.cost_log
+#check Frankl.MinimumShadow.lower_two
+#check Frankl.MinimumShadow.lower_three
+#check Frankl.MinimumShadow.fifth
+#check Frankl.MinimumShadow.fifth_levels
+#check Frankl.MinimumShadow.by_fifths
+#check Frankl.MinimumShadow.lower_fifth
+#check Frankl.MinimumShadow.budget
+#check Frankl.MinimumShadow.Facts.five_rate
+#check Frankl.MinimumShadow.Facts.four_rate
+#check Frankl.MinimumShadow.Facts.high_rate
+#check Frankl.MinimumShadow.Facts.zero
+#check Frankl.MinimumShadow.Facts.middle
+#check Frankl.MinimumShadow.Facts.neg_one
+#check Frankl.MinimumShadow.Facts.one
+#check Frankl.MinimumShadow.Facts.two
+#check Frankl.MinimumShadow.Facts.three
+#check Frankl.MinimumShadow.Scores.extend
+#check Frankl.MinimumShadow.scores
+#check Frankl.MinimumShadow.log_three
+#check Frankl.MinimumShadow.log_ten
+#check Frankl.MinimumShadow.log_switch
+#check Frankl.MinimumShadow.log_twentyfive
+#check Frankl.MinimumShadow.dense
+#check Frankl.MinimumShadow.log_short
+#check Frankl.MinimumShadow.scaled
+#check Frankl.MinimumShadow.shift_ratio
+#check Frankl.MinimumShadow.partial_charge
+#check Frankl.MinimumShadow.thin
+#check Frankl.MinimumShadow.upper_cost
+#check Frankl.MinimumShadow.sparse_increment
+#check Frankl.MinimumShadow.total_part
+#check Frankl.MinimumShadow.total
+#check Frankl.MinimumShadow.downward
+#check Frankl.MinimumShadow.without_empty
+#check Frankl.MinimumShadow.positive_rows
+#check Frankl.MinimumShadow.erase_zero
+#check Frankl.MinimumShadow.unrounded
+#check Frankl.MinimumShadow.no_integer_tie
+#check Frankl.MinimumShadow.log_price
+#check Frankl.MinimumShadow.exact_test
+#check Frankl.MinimumShadow.strict_test
+#check Frankl.MinimumShadow.integer_gap
+#check Frankl.MinimumShadow.strict_average
+#check Frankl.MinimumShadow.abundant
+#check Frankl.MinimumShadow.abundant_integer

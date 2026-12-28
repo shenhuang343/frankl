@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](classes-zh.md) · [Lean theorem](../formal/Frankl/ClassCriterion.lean) · [Sharp local bound](../formal/Frankl/ThirdSharp.lean) · [Verification](verification.md#generator-classes)
 
+The [minimum-shadow proof](minimum.md) gives a later $7/5$ criterion with the mean taken over nonempty rows.
+
 Let $\mathcal F$ be a finite union-closed family of distinct finite sets, including at least one nonempty set. Call its members rows. Write $m=|\mathcal F|$ and $w(\mathcal F)=\sum_{X\in\mathcal F}|X|$. All logarithms are binary, with $0\log0=0$. Set
 $$
  c=2\log(3/2)=1.1699250014\ldots,\qquad

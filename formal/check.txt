@@ -8386,6 +8386,245 @@ Frankl.ClassAverage.approximate {ε : ℝ} (e : 0 < ε) :
   ∃ x ∈ Frankl.ClassAverage.gaps, x < Frankl.ClassAverage.thirdRate + ε
 Frankl.ClassAverage.infimum : IsGLB Frankl.ClassAverage.gaps Frankl.ClassAverage.thirdRate
 Frankl.ClassAverage.sharp : sInf Frankl.ClassAverage.gaps = 1 + Frankl.AverageGap.lg 3 / 2
+'Frankl.MinimumShadow.each_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.total_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.charge_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.transfer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.lower_by_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.cut_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.controls_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.erased_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.double_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.positive_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.cost_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.cost_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.lower_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.lower_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.fifth_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.by_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.lower_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.Facts.five_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.Facts.four_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.Facts.high_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.Facts.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.Facts.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.Facts.neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.Facts.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.Facts.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.Facts.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.Scores.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.log_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.log_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.log_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.log_twentyfive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.log_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.shift_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.partial_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.upper_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.sparse_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.total_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.downward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.without_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.positive_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.erase_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.unrounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.no_integer_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.log_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.strict_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.integer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.strict_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.abundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MinimumShadow.abundant_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.MinimumShadow.each_entry.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {j : α}
+  {E : α → Frankl.CubeFamily α} {u v : ℕ} (c : Frankl.Closed A) (s : Frankl.MinimumShadow.Admits V E u v) (hj : j ∈ V) :
+  (↑u * ∑ y ∈ V.powerset, if y ∈ E j then Frankl.Classes.w A y else 0) ≤
+    ↑v * ∑ i ∈ V, ∑ y ∈ V.powerset, ↑(Frankl.enter (E j) y i) * Frankl.Classes.w A (insert i y)
+Frankl.MinimumShadow.total_entry.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {E : α → Frankl.CubeFamily α} {u v : ℕ} (c : Frankl.Closed A) (s : Frankl.MinimumShadow.Admits V E u v) :
+  ↑u * ∑ y ∈ V.powerset, Frankl.Classes.missing V A E y ≤ ↑v * ∑ i ∈ V, ∑ y ∈ V.powerset, Frankl.Classes.early V A E y i
+Frankl.MinimumShadow.charge_control.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {E : α → Frankl.CubeFamily α} (m : Frankl.Classes.Matches V A E) (a : A ⊆ V.powerset) :
+  2 * ∑ y ∈ V.powerset, Frankl.Classes.missing V A E y ≤ Frankl.MinimumShadow.cost A
+Frankl.MinimumShadow.transfer_bound.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {E : α → Frankl.CubeFamily α} {u v : ℕ} (c : Frankl.Closed A) (m : Frankl.Classes.Matches V A E)
+  (s : Frankl.MinimumShadow.Admits V E u v) (a : A ⊆ V.powerset) (uv : u ≤ v) :
+  (↑u - ↑v) * Frankl.MinimumShadow.cost A ≤ ↑v * ∑ X ∈ A, (↑V.card - 2 * ↑X.card)
+Frankl.MinimumShadow.lower_by_entry.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  {u v : ℕ} (p : B ⊆ V.powerset) (h : Frankl.LocalWeights.Stable A B)
+  (s : Frankl.MinimumShadow.Admits V (Frankl.StopEvents.avoid V A B) u v) (uv : u ≤ v) :
+  (↑u - ↑v) * Frankl.MinimumShadow.cost (Frankl.StopEvents.dual V B) ≤ ↑v * Frankl.MinimumShadow.surplus V B
+Frankl.MinimumShadow.cut_fraction {u v N h r k : ℕ} (dim : N = 2 * 2 ^ r) (low : N ≤ 6 * h) (bound : 2 * k + h ≤ N)
+  (uv : u ≤ v) (rate : u = N ∧ v = 2 * (N - h) ∨ u = 2 * h ∧ v = N - h) :
+  u * k + v * (2 * Frankl.F (2 ^ r - k)) ≤ v * (r * (2 ^ r - k))
+Frankl.MinimumShadow.rates.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (d : Frankl.MinimumShadow.Controls V A B) (low : 2 ^ V.card ≤ 6 * (Frankl.UnionImage.cone V B).card)
+  (small : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) :
+  Frankl.MinimumShadow.Admits V (Frankl.StopEvents.avoid V A B) (2 ^ V.card)
+      (2 * (2 ^ V.card - (Frankl.UnionImage.cone V B).card)) ∧
+    Frankl.MinimumShadow.Admits V (Frankl.StopEvents.avoid V A B) (2 * (Frankl.UnionImage.cone V B).card)
+      (2 ^ V.card - (Frankl.UnionImage.cone V B).card)
+Frankl.MinimumShadow.controls_entry.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (st : Frankl.LocalWeights.Stable A B) (d : Frankl.MinimumShadow.Controls V A B)
+  (low : 2 ^ V.card ≤ 6 * (Frankl.UnionImage.cone V B).card)
+  (small : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) :
+  have M := 2 ^ V.card;
+  have t := ↑(Frankl.UnionImage.cone V B).card;
+  (2 * t - M) * Frankl.MinimumShadow.cost (Frankl.StopEvents.dual V B) ≤
+      2 * (M - t) * Frankl.MinimumShadow.surplus V B ∧
+    (3 * t - M) * Frankl.MinimumShadow.cost (Frankl.StopEvents.dual V B) ≤ (M - t) * Frankl.MinimumShadow.surplus V B
+Frankl.MinimumShadow.erased_mem.{u_1} {α : Type u_1} [DecidableEq α] {X S : Finset α} {P : Frankl.CubeFamily α}
+  (x : X ∈ P ∩ S.powerset) (i : α) : X.erase i ∈ P ∩ (S.erase i).powerset ∪ Frankl.face₁ i (S.erase i) P
+Frankl.MinimumShadow.projected.{u_1} {α : Type u_1} [DecidableEq α] {S : Finset α} {i j : α} (P : Frankl.CubeFamily α)
+  (jv : j ∈ S.erase i) :
+  (Frankl.SixTail.upper (P ∩ S.powerset) S j).card ≤
+    2 * (Frankl.SixTail.upper (P ∩ (S.erase i).powerset ∪ Frankl.face₁ i (S.erase i) P) (S.erase i) j).card
+Frankl.MinimumShadow.double_avoid.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {j : α}
+  (A B : Frankl.CubeFamily α) (jv : j ∈ V) :
+  2 * (Frankl.SixTail.upper (A ∪ B) V j).card + 2 * (Frankl.StopEvents.avoid V A B j).card ≤ 2 ^ V.card
+Frankl.MinimumShadow.minimum.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (r : Frankl.ConeGap.Reduces P) (s : V.Nonempty) :
+  ∃ i ∈ V,
+    3 * (Frankl.UnionImage.cone (V.erase i) (Frankl.face₁ i (V.erase i) P)).card < 2 ^ (V.erase i).card ∧
+      Frankl.MinimumShadow.Controls (V.erase i) (P ∩ (V.erase i).powerset) (Frankl.face₁ i (V.erase i) P)
+Frankl.MinimumShadow.positive_cost.{u_1} {α : Type u_1} [DecidableEq α] (A : Frankl.CubeFamily α) :
+  0 ≤ Frankl.MinimumShadow.cost A
+Frankl.MinimumShadow.line (n j d : ℕ) (s : j ≤ 2 ^ n) (p : 0 < j) :
+  Frankl.ClassAverage.omissions j ≤ ↑d - 1 + ↑j / 2 ^ d
+Frankl.MinimumShadow.cost_linear.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (c : Frankl.LocalWeights.Joined B) (d : ℕ) :
+  Frankl.MinimumShadow.cost (Frankl.StopEvents.dual V B) ≤
+    (↑d - 1) * ↑(Finset.card B) + ↑(Frankl.UnionImage.cone V B).card / 2 ^ d
+Frankl.MinimumShadow.cost_log.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {q : ℕ}
+  (p : P ⊆ V.powerset) (c : Frankl.LocalWeights.Joined P) (qp : 0 < q)
+  (limit : q * (Frankl.UnionImage.cone V P).card ≤ Finset.card P * 2 ^ V.card) :
+  Frankl.MinimumShadow.cost (Frankl.StopEvents.dual V P) ≤ ↑(Finset.card P) * (↑V.card - Frankl.AverageGap.lg ↑q)
+Frankl.MinimumShadow.lower_two.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (c : Frankl.LocalWeights.Joined B) (s : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) :
+  2 * ↑(Finset.card B) - Frankl.MinimumShadow.cost (Frankl.StopEvents.dual V B) ≤ Frankl.MinimumShadow.surplus V B
+Frankl.MinimumShadow.lower_three.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (c : Frankl.LocalWeights.Joined B) (s : 6 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) :
+  3 * ↑(Finset.card B) - Frankl.MinimumShadow.cost (Frankl.StopEvents.dual V B) ≤ Frankl.MinimumShadow.surplus V B
+Frankl.MinimumShadow.fifth (n j : ℕ) (g : 5 * j ≤ 2 ^ n) : 5 * j + 4 * Frankl.F j ≤ 2 * (n * j)
+Frankl.MinimumShadow.fifth_levels.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  (c : Frankl.Closed A) (s : 5 * (Frankl.ClassAverage.domain A).card ≤ 2 ^ V.card) :
+  ∑ Y ∈ V.powerset, Frankl.Classes.w A Y * (5 / 2 + 2 * ↑Y.card - ↑V.card) ≤ 0
+Frankl.MinimumShadow.by_fifths.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X : Finset α} (x : X ∈ A)
+  (n : ℕ) :
+  5 / 2 + 2 * ↑X.card - ↑n - Frankl.ClassAverage.omissions (Frankl.gens A X).card ≤
+    ∑ Y ∈ Frankl.gens A X, Frankl.Classes.w A Y * (5 / 2 + 2 * ↑Y.card - ↑n)
+Frankl.MinimumShadow.lower_fifth.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (c : Frankl.LocalWeights.Joined P) (s : 5 * (Frankl.UnionImage.cone V P).card ≤ 2 ^ V.card) :
+  5 / 2 * ↑(Finset.card P) - Frankl.MinimumShadow.cost (Frankl.StopEvents.dual V P) ≤ Frankl.MinimumShadow.surplus V P
+Frankl.MinimumShadow.budget.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (s : Frankl.LocalWeights.Stable A B) (d : Frankl.MinimumShadow.Controls V A B)
+  (small : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) :
+  Frankl.MinimumShadow.Facts (2 ^ V.card) (↑(Frankl.UnionImage.cone V B).card) (↑(Finset.card B))
+    (Frankl.MinimumShadow.cost (Frankl.StopEvents.dual V B)) (Frankl.MinimumShadow.surplus V B)
+Frankl.MinimumShadow.Facts.five_rate {N h b o T : ℝ} (f : Frankl.MinimumShadow.Facts N h b o T) (large : N ≤ 5 * h) :
+  -(3 / 8) * o ≤ T
+Frankl.MinimumShadow.Facts.four_rate {N h b o T : ℝ} (f : Frankl.MinimumShadow.Facts N h b o T) (large : N ≤ 4 * h) :
+  -(1 / 3) * o ≤ T
+Frankl.MinimumShadow.Facts.high_rate {N h b o T : ℝ} (f : Frankl.MinimumShadow.Facts N h b o T)
+  (large : 3 * N ≤ 10 * h) : -(1 / 4) * o ≤ T
+Frankl.MinimumShadow.Facts.zero {N h b o T : ℝ} (f : Frankl.MinimumShadow.Facts N h b o T) : -T ≤ N / 32
+Frankl.MinimumShadow.Facts.middle {N h b o T : ℝ} (f : Frankl.MinimumShadow.Facts N h b o T) (lb : N ≤ 6 * h)
+  (ub : 4 * h ≤ N) : -b - T ≤ N / 156
+Frankl.MinimumShadow.Facts.neg_one {N h b o T : ℝ} (f : Frankl.MinimumShadow.Facts N h b o T) : -b - T ≤ N / 156
+Frankl.MinimumShadow.Facts.one {N h b o T : ℝ} (f : Frankl.MinimumShadow.Facts N h b o T) : b - T ≤ N / 12
+Frankl.MinimumShadow.Facts.two {N h b o T : ℝ} (f : Frankl.MinimumShadow.Facts N h b o T) : 2 * b - T ≤ N / 6
+Frankl.MinimumShadow.Facts.three {N h b o T : ℝ} (f : Frankl.MinimumShadow.Facts N h b o T) : 3 * b - T ≤ N / 3
+Frankl.MinimumShadow.Scores.extend {N n h a b o x y : ℝ} (s : Frankl.MinimumShadow.Scores N n a x)
+  (f : Frankl.MinimumShadow.Facts N h b o (2 * y - n * b)) (t : b ≤ h) :
+  Frankl.MinimumShadow.Scores (N * 2) (n + 1) (a + b) (x + y + b)
+Frankl.MinimumShadow.scores.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (e : ∅ ∉ P) (V : Finset α) :
+  Frankl.MinimumShadow.Scores (2 ^ V.card) (↑V.card) (↑(P ∩ V.powerset).card) (Frankl.AverageGap.mass (P ∩ V.powerset))
+Frankl.MinimumShadow.log_three : 19 / 12 ≤ Frankl.AverageGap.lg 3
+Frankl.MinimumShadow.log_ten : 33 / 10 ≤ Frankl.AverageGap.lg 10
+Frankl.MinimumShadow.log_switch : 113 / 29 ≤ Frankl.AverageGap.lg (149 / 10)
+Frankl.MinimumShadow.log_twentyfive : 65 / 14 ≤ Frankl.AverageGap.lg 25
+Frankl.MinimumShadow.dense {n : ℕ} {m w : ℝ} (s : Frankl.MinimumShadow.Scores (2 ^ n) (↑n) m w)
+  (size : 2 ^ n ≤ 25 * m) : m * Frankl.AverageGap.lg m + 14 / 5 * m ≤ 2 * w
+Frankl.MinimumShadow.log_short {t : ℝ} (h : 0 ≤ t) (u : 3 * t ≤ 1) : (1 + 3 * t / 8) * Real.log (1 + t) ≤ t
+Frankl.MinimumShadow.scaled {b q : ℝ} (p : 0 < b) (s : 3 * b ≤ q) :
+  (q + 3 * b / 8) * (Frankl.AverageGap.lg (q + b) - Frankl.AverageGap.lg q) ≤ 13 / 9 * b
+Frankl.MinimumShadow.shift_ratio {a b q : ℝ} (h : 0 ≤ a) (p : 0 < b) (s : a ≤ q) (v : 0 < q) :
+  a * (Frankl.AverageGap.lg (a + b) - Frankl.AverageGap.lg a) ≤
+    q * (Frankl.AverageGap.lg (q + b) - Frankl.AverageGap.lg q)
+Frankl.MinimumShadow.partial_charge {a b q : ℝ} (h : 0 ≤ a) (p : 0 < b) (s : a ≤ q) (v : 3 * b ≤ q) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a ≤
+    b * (3 / 8 * Frankl.AverageGap.lg q + 5 / 8 * Frankl.AverageGap.lg (a + b) + 13 / 9)
+Frankl.MinimumShadow.thin (n : ℕ) (m : ℝ) (h : 0 < m) (s : 25 * m ≤ 2 ^ n * 2) : Frankl.AverageGap.lg m + 51 / 14 ≤ ↑n
+Frankl.MinimumShadow.upper_cost.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (a : A ⊆ V.powerset) (j : Frankl.LocalWeights.Stable A B) (pos : 0 < Finset.card B) (d : ℕ)
+  (dp : 0 < d) (s : d * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) :
+  ∃ q,
+    ↑(Finset.card A) ≤ q ∧
+      ↑d * ↑(Finset.card B) ≤ q ∧
+        Frankl.MinimumShadow.cost (Frankl.StopEvents.dual V B) ≤ ↑(Finset.card B) * (↑V.card - Frankl.AverageGap.lg q)
+Frankl.MinimumShadow.sparse_increment.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) (p : B ⊆ V.powerset) (j : Frankl.LocalWeights.Stable A B)
+  (small : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) (d : Frankl.MinimumShadow.Controls V A B)
+  (size : 25 * (↑(Finset.card A) + ↑(Finset.card B)) ≤ 2 ^ V.card * 2) :
+  (↑(Finset.card A) + ↑(Finset.card B)) * Frankl.AverageGap.lg (↑(Finset.card A) + ↑(Finset.card B)) -
+        ↑(Finset.card A) * Frankl.AverageGap.lg ↑(Finset.card A) +
+      283 / 100 * ↑(Finset.card B) ≤
+    2 * (Frankl.AverageGap.mass B + ↑(Finset.card B))
+Frankl.MinimumShadow.total_part.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (e : ∅ ∉ P) (V : Finset α) :
+  ↑(P ∩ V.powerset).card * Frankl.AverageGap.lg ↑(P ∩ V.powerset).card + 14 / 5 * ↑(P ∩ V.powerset).card ≤
+    2 * Frankl.AverageGap.mass (P ∩ V.powerset)
+Frankl.MinimumShadow.total.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (e : ∅ ∉ P) :
+  ↑(Finset.card P) * Frankl.AverageGap.lg ↑(Finset.card P) + 14 / 5 * ↑(Finset.card P) ≤ 2 * Frankl.AverageGap.mass P
+Frankl.MinimumShadow.downward.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α}
+  (r : Frankl.ConeGap.Reduces P) (u : A ⊆ P) : Frankl.ConeGap.Reduces A
+Frankl.MinimumShadow.without_empty.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) : Frankl.LocalWeights.Joined (Finset.erase P ∅)
+Frankl.MinimumShadow.positive_rows.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (z : ∃ X ∈ P, X.Nonempty) : 0 < (Finset.erase P ∅).card
+Frankl.MinimumShadow.erase_zero.{u_1} {α : Type u_1} [DecidableEq α] (P : Frankl.CubeFamily α) :
+  Frankl.AverageGap.mass (Finset.erase P ∅) = Frankl.AverageGap.mass P
+Frankl.MinimumShadow.unrounded.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) :
+  ↑(Finset.erase P ∅).card * Frankl.AverageGap.lg ↑(Finset.erase P ∅).card + 14 / 5 * ↑(Finset.erase P ∅).card ≤
+    2 * Frankl.AverageGap.mass P
+Frankl.MinimumShadow.no_integer_tie {m w : ℕ} (p : 0 < m) : m ^ (5 * m) * 2 ^ (14 * m) ≠ 2 ^ (10 * w)
+Frankl.MinimumShadow.log_price {m : ℕ} (p : 0 < m) :
+  Real.log (↑m ^ (5 * m) * 2 ^ (14 * m)) = 5 * (↑m * Frankl.AverageGap.lg ↑m + 14 / 5 * ↑m) * Real.log 2
+Frankl.MinimumShadow.exact_test {m w : ℕ} (p : 0 < m) :
+  ↑m * Frankl.AverageGap.lg ↑m + 14 / 5 * ↑m ≤ 2 * ↑w ↔ m ^ (5 * m) * 2 ^ (14 * m) < 2 ^ (10 * w)
+Frankl.MinimumShadow.strict_test {m w : ℕ} (p : 0 < m) (s : m ^ (5 * m) * 2 ^ (14 * m) < 2 ^ (10 * w)) :
+  ↑m * Frankl.AverageGap.lg ↑m + 14 / 5 * ↑m < 2 * ↑w
+Frankl.MinimumShadow.integer_gap.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty) (r : Frankl.ConeGap.Reduces P) :
+  (Finset.erase P ∅).card ^ (5 * (Finset.erase P ∅).card) * 2 ^ (14 * (Finset.erase P ∅).card) <
+    2 ^ (10 * ∑ X ∈ P, X.card)
+Frankl.MinimumShadow.strict_average.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty) (r : Frankl.ConeGap.Reduces P) :
+  Real.log ↑(Finset.erase P ∅).card / (2 * Real.log 2) + 7 / 5 < (∑ X ∈ P, ↑X.card) / ↑(Finset.erase P ∅).card
+Frankl.MinimumShadow.abundant.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : (∑ X ∈ P, ↑X.card) / ↑(Finset.erase P ∅).card ≤ Real.log ↑(Finset.erase P ∅).card / (2 * Real.log 2) + 7 / 5) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.MinimumShadow.abundant_integer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low :
+    2 ^ (10 * ∑ X ∈ P, X.card) ≤
+      (Finset.erase P ∅).card ^ (5 * (Finset.erase P ∅).card) * 2 ^ (14 * (Finset.erase P ∅).card)) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.LimitRates
@@ -8483,6 +8722,7 @@ replaying Frankl.SixTail
 replaying Frankl.RareBlock
 replaying Frankl.Prefix
 replaying Frankl.SignalMean
+replaying Frankl.FractionalEntry
 replaying Frankl.BinaryGrowth
 replaying Frankl.LocalWeights
 replaying Frankl.MarkedEntry
@@ -8516,11 +8756,13 @@ replaying Frankl.TriangleFrame
 replaying Frankl.RankDefect
 replaying Frankl.Arrows
 replaying Frankl.TraceReduction
+replaying Frankl.ShadowBudget
 replaying Frankl.ExitFlow
 replaying Frankl.CubeOutside
 replaying Frankl.DyadicCube
 replaying Frankl.Multiple
 replaying Frankl.SmallColumns
+replaying Frankl.ShadowCriterion
 replaying Frankl.TraceAffine
 replaying Frankl.WeightedBit
 replaying Frankl.RetainedLoss
@@ -8532,7 +8774,9 @@ replaying Frankl.Reserve
 replaying Frankl.PairCurve
 replaying Frankl.MissingRow
 replaying Frankl.StopScore
+replaying Frankl.SparseShadow
 replaying Frankl.Credit
+replaying Frankl.ShadowScores
 replaying Frankl.Grouping
 replaying Frankl.RankMatching
 replaying Frankl.GoldenCurve
@@ -8540,6 +8784,7 @@ replaying Frankl.StopTail
 replaying Frankl.DoubleBudget
 replaying Frankl.Shortfall
 replaying Frankl.TriangleWedge
+replaying Frankl.SparseCharge
 replaying Frankl.RankTransfer
 replaying Frankl.WeightSecants
 replaying Frankl.HalfProfile
@@ -8571,6 +8816,7 @@ replaying Frankl.IdealDistance
 replaying Frankl.BlockKernel
 replaying Frankl.RankPolynomial
 replaying Frankl.UnionImage
+replaying Frankl.MinimumColumn
 replaying Frankl.LaterTrace
 replaying Frankl.TriangleBits
 replaying Frankl.CommonThreshold
@@ -8591,12 +8837,14 @@ replaying Frankl.TriangleOrder
 replaying Frankl.TriangleMean
 replaying Frankl.SignalDiagonal
 replaying Frankl.SignalKernel
+replaying Frankl.DenseShadow
 replaying Frankl.Flexible
 replaying Frankl.Majorant
 replaying Frankl.TwoBases
 replaying Frankl.WeightedRanks
 replaying Frankl.Faces
 replaying Frankl.TriangleSigned
+replaying Frankl.ShadowEntry
 replaying Frankl.Atoms
 replaying Frankl.BareThree
 replaying Frankl.SignalFifth
@@ -8605,6 +8853,7 @@ replaying Frankl.SignedSupport
 replaying Frankl.WeightedMatch
 replaying Frankl.Envelope
 replaying Frankl.LabelExtension
+replaying Frankl.OmissionCost
 replaying Frankl.ZeroPrefix
 replaying Frankl.ThirdModel
 replaying Frankl.CubeBoundary

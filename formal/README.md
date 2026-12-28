@@ -174,7 +174,7 @@ The 46 statements for the [53/48 gap](../average/lines.md) include the [inductio
 
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 2000 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps` and `Frankl.EarlyProjection.usual` list only `propext`. The other 1998 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `dfb5256ac58567e7332874963c6f2707c2cbdbf0e1c5075bd2ba5319a803b214`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 2061 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps` and `Frankl.EarlyProjection.usual` list only `propext`. The other 2059 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `07114b4f4f6ba62b62b5e8e92384ba55ec32b6d811d343d3a78d281fa131d8e8`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 
@@ -185,3 +185,5 @@ COMPARATOR_BWRAP="$PWD/sandbox.py" bash replay.sh
 Another 22 statements give the [two rate bounds](Frankl/LimitRates.lean) and the [greatest convex rate for the specified cost](Frankl/SharpSplit.lean). The [test](Frankl/SplitLimit.lean) allows the rank to depend on both face sizes. See the [hypotheses](../average/verification.md#limits-of-the-recurrence).
 
 The [generator argument](../average/classes.md) adds 57 statements, including the [low-average criterion](Frankl/ClassCriterion.lean), the [sharp infimum under an up-closure condition](Frankl/ThirdSharp.lean) and an [integer increment](Frankl/ClassLines.lean). See the [scope of verification](../average/verification.md#generator-classes).
+
+The [minimum-shadow proof](../average/minimum.md) adds 61 statements. [ShadowCriterion](Frankl/ShadowCriterion.lean) proves the $7/5$ bound with the mean taken over nonempty rows and the majority threshold over the original family. [Verification and finite checks](../average/verification.md#minimum-shadow).
