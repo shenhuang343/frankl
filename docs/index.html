@@ -2,9 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="google-site-verification" content="YINlD3e1B54TW7Qll-np2Xn1ckqZDaqGQkp31aN4AHs" />
+<link rel="canonical" href="https://shenhuang343.github.io/frankl/">
+<meta property="og:url" content="https://shenhuang343.github.io/frankl/">
+<meta name="citation_abstract_html_url" content="https://shenhuang343.github.io/frankl/">
+<meta name="citation_pdf_url" content="https://shenhuang343.github.io/frankl/Frankl-union-closed-sets.pdf">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Partial results on Frankl’s union-closed sets conjecture | Shenhao Huang with Codex</title>
-<meta name="author" content="Shenhao Huang with Codex">
+<meta name="author" content="Shenhao Huang">
 <meta name="citation_title" content="Partial results on Frankl's union-closed sets conjecture">
 <meta name="citation_author" content="Huang, Shenhao">
 <meta name="citation_publication_date" content="2026/12/28">
@@ -25,6 +30,8 @@
   "datePublished": "2026-12-28",
   "publisher": {"@type":"Organization","name":"Zenodo"},
   "genre": "Technical note",
+  "url": "https://shenhuang343.github.io/frankl/",
+  "abstract": "This technical note studies Frankl’s conjecture for finite union-closed families. It gives a sufficient density threshold below 4% and a quantitative remainder for the Chase–Lovett binary entropy inequality. It derives a lower bound of 653 sets for a counterexample without invoking the fifteen-point exclusion theorem. A stronger bound of 701 sets depends on that theorem and further local inputs. The general conjecture remains open.",
   "isPartOf": {"@type":"CreativeWork","@id":"https://doi.org/10.5281/zenodo.25703330"},
   "name": "Partial results on Frankl’s union-closed sets conjecture",
   "alternateName": "Frankl 并闭集猜想的部分结果",
@@ -33,26 +40,29 @@
   "inLanguage": ["en","zh"],
   "keywords": ["union-closed sets conjecture","extremal set theory","Chase–Lovett inequality","Lean 4","并封闭集族猜想"],
   "isBasedOn": "https://github.com/shenhuang343/frankl",
-  "encoding": {"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"Frankl-Shenhao-Huang.pdf"}
+  "encoding": {"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://shenhuang343.github.io/frankl/Frankl-union-closed-sets.pdf"}
 }
 </script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fdfdf9;color:#112e3b;font:18px/1.55 Georgia,serif}
-main{width:min(900px,90%);margin:0 auto;padding:34px 0 44px}
+main{width:min(900px,90%);margin:0 auto;padding:23px 0 44px}
 header,nav,.links,footer,.label,small{font:600 14px/1.6 system-ui,sans-serif}
 header,nav,.links,footer{display:flex;align-items:baseline;gap:10px 22px;flex-wrap:wrap}
 header,footer{justify-content:space-between;border-bottom:2px solid #00685c;padding-bottom:13px}
 a{color:#00685c;text-underline-offset:4px;text-decoration-thickness:1px}
 a:hover,a:focus-visible{color:#a23f1d}
 h1,h2,p{margin:0}
-h1{font-size:clamp(34px,6.1vw,66px);letter-spacing:-.038em;line-height:1.04;margin:36px 0 18px;max-width:27ch;text-wrap:balance}
+h1{font-size:clamp(30px,5.6vw,58px);letter-spacing:-.038em;line-height:1.04;margin:24px 0 14px;max-width:27ch;text-wrap:balance}
 h2{font-size:clamp(24px,3.6vw,32px);line-height:1.16;letter-spacing:-.02em;margin:0 0 10px}
-.by{font:600 16px/1.6 system-ui,sans-serif;margin:10px 0 22px}
-.lead{font-size:clamp(19px,2.3vw,23px);line-height:1.42;max-width:73ch}
+.by{font:600 16px/1.6 system-ui,sans-serif;margin:10px 0 14px;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.3em}
+time{font-size:14px;color:#44575e;font-weight:400;margin-left:auto}
+.status{font-size:17px;color:#3f5661}
+main>p:lang(zh){margin-bottom:22px}
+.lead{font-size:clamp(17px,2.1vw,21px);line-height:1.42;max-width:73ch}
 :lang(zh){font-family:system-ui,sans-serif}
 p:lang(zh){font-size:16px;line-height:1.75;color:#3f5661;margin-top:10px}
-nav{margin:22px 0 34px}
+nav{margin:18px 0;gap:10px 17px}
 nav a:first-child{background:#00685c;color:white;padding:9px 16px;text-decoration:none;border-radius:3px}
 nav a:first-child:hover{background:#10403b}
 section{display:grid;grid-template-columns:19% 1fr;padding:26px 0 30px;border-top:1px solid #bfccc8;gap:14px}
@@ -62,23 +72,25 @@ section{display:grid;grid-template-columns:19% 1fr;padding:26px 0 30px;border-to
 .equation{background:#eaf3ee;text-align:center;padding:13px 4px;font-size:clamp(14px,2vw,19px);margin:14px 0;font-variant-numeric:tabular-nums}
 .equation span{display:inline-block}
 footer{border-top:2px solid #00685c;border-bottom:none;padding-top:17px;font-weight:400;color:#44575e}
-@media(max-width:660px){section{display:block}.label{margin-bottom:9px}header{gap:5px 15px}nav,.links{gap:11px 16px}main{padding-top:20px}body{font-size:17px}}
+@media(max-width:660px){section{display:block}.label{margin-bottom:9px}header{gap:5px 15px}nav,.links{gap:11px 16px}main{padding-top:12px}time{margin-left:0;width:100%}h1{margin:16px 0 10px}header{padding-bottom:8px}nav a:first-child{padding:10px 12px}body{font-size:17px}}
 </style>
 </head>
 <body>
 <main>
 <header><small>Extremal set theory</small><a href="https://github.com/shenhuang343/frankl">GitHub · shenhuang343/frankl</a></header>
 <h1>Partial results on Frankl’s <span style="white-space:nowrap">union-closed</span> sets conjecture</h1>
-<p class="by">Shenhao Huang with Codex <span style="white-space:nowrap"> · 28 December 2026</span></p>
-<p class="lead">In a finite union-closed family of finite sets with nonempty union, must some element occur in at least half the sets? The conjecture remains open. These research drafts have not undergone independent human peer review.</p>
-<p lang="zh">Frankl 并闭集猜想（并封闭集族猜想）的一般情形仍未解决。这里汇集部分结果、中英文证明、数值证书和部分命题的 Lean 4 形式化证明。研究稿尚未经人工同行评审。</p>
+<p class="by"><span class="citation_author">Shenhao Huang</span> with Codex <time datetime="2026-12-28">28 December 2026</time></p>
+<p class="lead"><strong>Abstract.</strong> This technical note studies Frankl’s conjecture for finite union-closed families. It gives a sufficient density threshold below 4% and a quantitative remainder for the Chase–Lovett binary entropy inequality. It derives a lower bound of 653 sets for a counterexample without invoking the fifteen-point exclusion theorem. A stronger bound of 701 sets depends on that theorem and further local inputs. The general conjecture remains open.</p>
 <nav aria-label="Research materials">
+<a href="Frankl-union-closed-sets.pdf">Read technical note (PDF, 24 pages)</a>
 <a href="Frankl-Shenhao-Huang.pdf">One-page summary (PDF)</a>
 <a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/README.md#english-guide">English guide</a>
 <a lang="zh" href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/README.md">中文全文</a>
 <a href="https://doi.org/10.5281/zenodo.25703331">Zenodo DOI</a>
 <a href="#citation">Cite / 引用</a>
 </nav>
+<p class="status">This reading edition brings together the main arguments from the Zenodo archive. The AI-assisted drafts have not undergone independent human peer review.</p>
+<p lang="zh">Frankl 并闭集猜想（并封闭集族猜想）的一般情形仍未解决。这里汇集部分结果、中英文证明、数值证书和部分命题的 Lean 4 形式化证明。研究稿尚未经人工同行评审。</p>
 <section>
 <div class="label">01 &nbsp; Density</div>
 <div><h2>A strict majority at 4% density</h2>
