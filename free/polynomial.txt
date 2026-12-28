@@ -1,0 +1,7 @@
+n families minimum-transversals coefficients residue-tests  | by size
+1 2 2 6 0  | 1 1
+2 7 8 68 7  | 1 6 1
+3 61 83 2040 308  | 1 39 42 1
+4 2480 4364 294416 30496  | 1 484 3402 476 1
+5 1385552 3112197 598355936 32514469  | 1 24795 1536810 1538460 12130 1
+All trace polynomial tests passed

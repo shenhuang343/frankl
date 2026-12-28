@@ -77,3 +77,24 @@ set -eo pipefail
 [rebalance.py](rebalance.py) extends the [earlier recount](recount.py) using exact fractions. It counts choices of the row $A$, then pairs $(A,K)$, then triples $(A,K,U)$ with $U$ a $g$-subset of the selected witnesses. The corresponding upper bounds are $\binom na$, $\binom na\binom rk$ and $\binom na\binom rk\binom hg$. The expected number of extensions of rank $i$ within $K$ comes from counting the $\binom{r-i}{k-i}$ choices of $K$ containing each extension. The exterior recount uses the expected number of sets of each rank at a state or transition. It applies survival fraction $(s-i)/s$ and keeps the parent size on the incoming counts. The two programs check the same multipliers with different coordinates.
 
 [balance_tests.py](balance_tests.py) constructs witness chains on actual extension families, including all eligible families with bottom and top on four positions. It checks the exterior system by explicit deletion on 97 layers, with branches that lose more than one point and branches that stop. It tests malformed and empty certificates for all ten objectives. These controls supplement the proof. The [Lean files](../formal/README.md) cover the large-order argument and the combinatorial construction of the chains. They leave the LP construction, the numerical data and the complete small-order assertions to the written and executable checks.
+
+## Trace polynomials and residues
+
+Read the [trace theorem](polynomial.md) and [internal row application](residues.md). For the local inputs and the shared recount routines, first run the preceding free-set checks. The extra checks require Python 3.10+ with the standard library and a C++17 compiler.
+
+~~~sh
+set -eo pipefail
+work=$(mktemp -d)
+c++ -std=c++17 -O3 -Wall -Wextra -pedantic free/polynomial.cpp -o "$work/polynomial"
+"$work/polynomial" | diff -u free/polynomial.txt -
+(
+    python3 -IBS free/residues.py
+    python3 -IBS free/recount_mod.py
+) | diff -u free/residues.txt -
+~~~
+
+The [C++ program](polynomial.cpp) visits labelled families on up to five points. It groups the recursively computed weights by trace. For an absence monomial on $S$, summing these masses over traces contained in $U$ must give the indicator that $S\cup(T\setminus U)$ is a transversal. The program verifies this for every $S$ and every $U\subseteq T$, including the vanishing beyond degree $|S|$. It also checks the common intersection description, rank transform and parity lift for every trace. The [counts](polynomial.txt) include checks for nonempty forbidden residue sets in the three prime fields of orders two, three and five whenever the number of forbidden residues is smaller than the transversal number.
+
+[residues.py](residues.py) uses the same index and multiplier format as the balance check. Files named `n-mod6.json` and `n-mod7.json` correspond to transversal lower bounds six and seven. The shared rank caps use only minimum support sizes for deletion targets below the initial one. The script checks those sizes against the list obtained without a size-dependent free set assumption. The calculation also removes the extra inequalities from the three strengthened certificates to check that the remaining multipliers alone fall short. [recount_mod.py](recount_mod.py) reconstructs the counts in rationals. In a path on $s$ columns with a base row of size $a$, a nested count of ranks $a,a+i$ divided by $\binom sa$ counts extensions per choice of base, including zero contributions from absent bases. The residue comparisons use masks of forbidden nonzero residues. The [four scaled results](residues.txt) agree before rounding.
+
+The Lean files prove the general algebraic statements. The finite enumeration and the specific linear combinations for the internal counts run separately.

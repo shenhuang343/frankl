@@ -2,6 +2,8 @@
 
 **Research draft without independent human peer review.** [中文证明](proof-zh.md) · [Verification](verification.md) · [Integer replay](checked.txt) · [Second calculation](recounted.txt)
 
+The [polynomial projection theorem](polynomial.md) gives [internal row lower bounds](residues.md) of 209, 146 and 399 on 12, 13 and 14 columns respectively when the specified free set is absent. These counts include the empty row and have no upper limit on family size.
+
 The [proof through 2,084 members](balance.md) extends the free half to that range. It gives a free nine among sixteen through 1,128 members and a free ten among eighteen through 1,754.
 
 The [seven- and eleven-point theorem](seven.md) gives a free five among seven columns and a free six among eleven, with no limit on the number of rows.

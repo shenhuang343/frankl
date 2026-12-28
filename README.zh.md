@@ -23,7 +23,8 @@
 | 依赖十五点排除等外部前提，反例至少有 701 个成员 | [701 行](rows/lift-zh.md) | [Conditional 701-member lower bound](rows/lift.md) | [前提](rows/upstream.md) |
 | 不限行数，任意七列中有五列自由，任意十一列中有六列自由 | [自由集](free/seven-zh.md) | [Seven and eleven columns](free/seven.md) | [整数证书](free/seven.txt) · [Lean](formal/Frankl/Eleven.lean) |
 | 至多 2,084 行时任意列集中至少一半可以保留为自由列 | [横截集与见证行](free/balance-zh.md) | [A free half through 2,084 members](free/balance.md) | [两套核算](free/balance.txt) · [大列数的 Lean 证明](formal/Frankl/Transversal.lean) |
-| 981 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [981 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
+| 横截数为 $t$，空行处非零的 $d$ 次多项式，其非零行在任一横截集上至少留下 $2^{t-d}$ 个互异投影 | [多项式定理](free/polynomial-zh.md) · [内部计数](free/residues-zh.md) | [Trace polynomials](free/polynomial.md) · [Internal row counts](free/residues.md) | [Lean](formal/Frankl/TracePolynomial.lean) · [四份证书](free/residues.txt) |
+| 1024 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [1024 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
 
 <details>
 <summary>更多中文证明与核验入口</summary>
@@ -32,7 +33,7 @@
 
 </details>
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 981 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 1024 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -304,9 +305,19 @@ $$
 
 若选择的列数至少为 21，只要族并封闭、每个非空行至少有三个元素且全族至多 2,814 行，就可取出一半自由列。[Lean 证明](formal/Frankl/Transversal.lean)用最小横截集的见证行取并，再删去一个被多条见证行共用的点补计。小列数的证明还使用[扩充族的见证行](formal/Frankl/WitnessChains.lean)及十份整数乘数表。表格和线性组合在 Lean 之外核验。
 
+## 23. 并封闭族上的多项式与横截集
+
+[中文证明](free/polynomial-zh.md) · [English proof](free/polynomial.md) · [行数应用](free/residues-zh.md) · [形式化命题](formal/README.md) · [五点穷举](free/polynomial.txt)
+
+设含空集的有限并封闭族的最小横截集大小为 $t$。在空行处非零的 $d$ 次多项式，其非零行投影到任意横截集上，至少留下 $2^{\max(t-d,0)}$ 个互异模式。特别地，至少有 $2^{\max(t-1,0)}$ 行大小为偶数。这里无需假设列频率。
+
+对含空行的严格反例，把完全落在选定列中的行称作内部行。十二列若选不出七列自由，至少有 209 个内部行。十三、十四列若选不出八列自由，分别至少有 146、399 个内部行。这些数计入空行，不限制全族大小。
+
 <a name="reproduction"></a>
 
 ## 核验方法 · Reproduction
+
+第 23 节的[复算命令](free/verification.md#trace-polynomials-and-residues)包括五点穷举和两种内部行数计算，需要 C++17 编译器和 Python 标准库。
 
 第 22 节的[复算命令](free/verification.md#free-sets-through-2084-rows)在七列、十一列核验之后运行，使用 Python 标准库。
 

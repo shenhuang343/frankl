@@ -1952,3 +1952,90 @@ import Frankl
 #check Frankl.WitnessChains.shift_lower
 #check Frankl.WitnessChains.shift_upper
 #check Frankl.WitnessChains.row_size
+
+#print axioms Frankl.SignedSupport.split
+#print axioms Frankl.SignedSupport.varied
+#print axioms Frankl.SignedSupport.count
+#print axioms Frankl.TracePolynomial.Degree.const
+#print axioms Frankl.TracePolynomial.Degree.raise
+#print axioms Frankl.TracePolynomial.Degree.mul
+#print axioms Frankl.TracePolynomial.Degree.neg
+#print axioms Frankl.TracePolynomial.Degree.indicator
+#print axioms Frankl.TracePolynomial.Degree.sum
+#print axioms Frankl.TracePolynomial.Degree.rank
+#print axioms Frankl.TracePolynomial.merge_mem
+#print axioms Frankl.TracePolynomial.cancel_term
+#print axioms Frankl.TracePolynomial.annihilate
+#print axioms Frankl.TracePolynomial.mass_empty
+#print axioms Frankl.TracePolynomial.aggregate
+#print axioms Frankl.TracePolynomial.mass_visible
+#print axioms Frankl.TracePolynomial.patterns
+#print axioms Frankl.TracePolynomial.support
+#print axioms Frankl.TracePolynomial.dual_insert
+#print axioms Frankl.TracePolynomial.dual_involutive
+#print axioms Frankl.TracePolynomial.push_empty
+#print axioms Frankl.TracePolynomial.push_visible
+#print axioms Frankl.TracePolynomial.coefficient
+#print axioms Frankl.TracePolynomial.vanish
+#print axioms Frankl.TracePolynomial.represent
+#print axioms Frankl.TracePolynomial.constant_of_vanish
+#print axioms Frankl.TracePolynomial.affine
+#print axioms Frankl.TracePolynomial.score_term
+#print axioms Frankl.TracePolynomial.exchange_iff
+#print axioms Frankl.TracePolynomial.single_term
+#print axioms Frankl.TracePolynomial.missing_linear
+#print axioms Frankl.TracePolynomial.Degree.product
+#print axioms Frankl.TracePolynomial.avoid_values
+#print axioms Frankl.TracePolynomial.even_rows
+#print axioms Frankl.TracePolynomial.push_sub
+#print axioms Frankl.TracePolynomial.push_const
+#print axioms Frankl.TracePolynomial.push_sum
+#print axioms Frankl.TracePolynomial.push_indicator
+#print axioms Frankl.TracePolynomial.push_rank
+#print axioms Frankl.TracePolynomial.visible_case
+#print axioms Frankl.TracePolynomial.Degree.required
+#print axioms Frankl.TracePolynomial.polynomial_degree
+#print axioms Frankl.TracePolynomial.parity_trace
+#check Frankl.SignedSupport.split
+#check Frankl.SignedSupport.varied
+#check Frankl.SignedSupport.count
+#check Frankl.TracePolynomial.Degree.const
+#check Frankl.TracePolynomial.Degree.raise
+#check Frankl.TracePolynomial.Degree.mul
+#check Frankl.TracePolynomial.Degree.neg
+#check Frankl.TracePolynomial.Degree.indicator
+#check Frankl.TracePolynomial.Degree.sum
+#check Frankl.TracePolynomial.Degree.rank
+#check Frankl.TracePolynomial.merge_mem
+#check Frankl.TracePolynomial.cancel_term
+#check Frankl.TracePolynomial.annihilate
+#check Frankl.TracePolynomial.mass_empty
+#check Frankl.TracePolynomial.aggregate
+#check Frankl.TracePolynomial.mass_visible
+#check Frankl.TracePolynomial.patterns
+#check Frankl.TracePolynomial.support
+#check Frankl.TracePolynomial.dual_insert
+#check Frankl.TracePolynomial.dual_involutive
+#check Frankl.TracePolynomial.push_empty
+#check Frankl.TracePolynomial.push_visible
+#check Frankl.TracePolynomial.coefficient
+#check Frankl.TracePolynomial.vanish
+#check Frankl.TracePolynomial.represent
+#check Frankl.TracePolynomial.constant_of_vanish
+#check Frankl.TracePolynomial.affine
+#check Frankl.TracePolynomial.score_term
+#check Frankl.TracePolynomial.exchange_iff
+#check Frankl.TracePolynomial.single_term
+#check Frankl.TracePolynomial.missing_linear
+#check Frankl.TracePolynomial.Degree.product
+#check Frankl.TracePolynomial.avoid_values
+#check Frankl.TracePolynomial.even_rows
+#check Frankl.TracePolynomial.push_sub
+#check Frankl.TracePolynomial.push_const
+#check Frankl.TracePolynomial.push_sum
+#check Frankl.TracePolynomial.push_indicator
+#check Frankl.TracePolynomial.push_rank
+#check Frankl.TracePolynomial.visible_case
+#check Frankl.TracePolynomial.Degree.required
+#check Frankl.TracePolynomial.polynomial_degree
+#check Frankl.TracePolynomial.parity_trace

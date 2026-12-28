@@ -45,3 +45,4 @@ public import Frankl.SixTail
 public import Frankl.FeedbackEntropy
 public import Frankl.Eleven
 public import Frankl.WitnessChains
+public import Frankl.RankPolynomial

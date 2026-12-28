@@ -4025,6 +4025,184 @@ Frankl.WitnessChains.shift_upper.{u_1} {α : Type u_1} [DecidableEq α] {A K L T
 Frankl.WitnessChains.row_size.{u_1} {α : Type u_1} [DecidableEq α] {A K L T U B : Finset α} {P : Finset (Finset α)}
   {w : α → Finset α} (hw : Frankl.Transversal.Private (Frankl.WitnessChains.Ext P A (K \ L)) T w) (su : U ⊆ T)
   (sb : B ⊆ L) : (U.biUnion w ∪ B).card = U.card + Frankl.WitnessChains.shift w T U + B.card
+'Frankl.SignedSupport.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedSupport.varied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedSupport.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.Degree.const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.Degree.raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.Degree.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.Degree.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.Degree.indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.Degree.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.Degree.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.merge_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.cancel_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.annihilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.mass_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.mass_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.dual_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.dual_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.push_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.push_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.constant_of_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.score_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.exchange_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.single_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.missing_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.Degree.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.avoid_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.even_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.push_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.push_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.push_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.push_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.push_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.visible_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.Degree.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.polynomial_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TracePolynomial.parity_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.SignedSupport.split.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [AddCommGroup R] {T : Finset α}
+  {D : Finset (Finset α)} {g : Finset α → R} {k : ℕ} (h : Frankl.SignedSupport.Cancel D T g (k + 1)) {i : α}
+  (hi : i ∈ T) :
+  Frankl.SignedSupport.Cancel ({X ∈ D | i ∉ X}) T g k ∧ Frankl.SignedSupport.Cancel ({X ∈ D | i ∈ X}) T g k
+Frankl.SignedSupport.varied.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [AddCommGroup R] {T : Finset α}
+  {D : Finset (Finset α)} {g : Finset α → R} {k : ℕ} (sub : D ⊆ T.powerset) (ne : D.Nonempty) (nz : ∀ X ∈ D, g X ≠ 0)
+  (h : Frankl.SignedSupport.Cancel D T g (k + 1)) : ∃ i ∈ T, {X ∈ D | i ∉ X}.Nonempty ∧ {X ∈ D | i ∈ X}.Nonempty
+Frankl.SignedSupport.count.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [AddCommGroup R] {T : Finset α}
+  {D : Finset (Finset α)} {g : Finset α → R} {k : ℕ} (sub : D ⊆ T.powerset) (ne : D.Nonempty) (nz : ∀ X ∈ D, g X ≠ 0)
+  (h : Frankl.SignedSupport.Cancel D T g k) : 2 ^ k ≤ D.card
+Frankl.TracePolynomial.Degree.const.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R] {d : ℕ}
+  (c : R) : Frankl.TracePolynomial.Degree d fun x => c
+Frankl.TracePolynomial.Degree.raise.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R] {d e : ℕ}
+  {f : Finset α → R} (h : Frankl.TracePolynomial.Degree d f) (le : d ≤ e) : Frankl.TracePolynomial.Degree e f
+Frankl.TracePolynomial.Degree.mul.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R] {d e : ℕ}
+  {f g : Finset α → R} (hf : Frankl.TracePolynomial.Degree d f) (hg : Frankl.TracePolynomial.Degree e g) :
+  Frankl.TracePolynomial.Degree (d + e) fun X => f X * g X
+Frankl.TracePolynomial.Degree.neg.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R] {d : ℕ}
+  {f : Finset α → R} (h : Frankl.TracePolynomial.Degree d f) : Frankl.TracePolynomial.Degree d fun X => -f X
+Frankl.TracePolynomial.Degree.indicator.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R] (i : α) :
+  Frankl.TracePolynomial.Degree 1 fun X => if i ∈ X then 1 else 0
+Frankl.TracePolynomial.Degree.sum.{u_1, u_2, u_3} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R] {d : ℕ}
+  {β : Type u_3} (I : Finset β) (F : β → Finset α → R) (h : ∀ i ∈ I, Frankl.TracePolynomial.Degree d (F i)) :
+  Frankl.TracePolynomial.Degree d fun X => ∑ i ∈ I, F i X
+Frankl.TracePolynomial.Degree.rank.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R]
+  (V : Finset α) : Frankl.TracePolynomial.Degree 1 fun X => ↑(V ∩ X).card
+Frankl.TracePolynomial.merge_mem.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)}
+  (hp : Frankl.LocalWeights.Joined P) (zero : ∅ ∈ P) {B : Finset (Finset α)} (hb : B ⊆ P.erase ∅) :
+  Frankl.TracePolynomial.merge B ∈ P
+Frankl.TracePolynomial.cancel_term.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R]
+  {P : Finset (Finset α)} {S : Finset α} (miss : ¬Frankl.Transversal.Cover P S) (c : R) :
+  Frankl.TracePolynomial.score P (Frankl.TracePolynomial.term S c) = 0
+Frankl.TracePolynomial.annihilate.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R] {d t : ℕ}
+  {P : Finset (Finset α)} {f : Finset α → R} (ht : ∀ (Z : Finset α), Frankl.Transversal.Cover P Z → t ≤ Z.card)
+  (hf : Frankl.TracePolynomial.Degree d f) (small : d < t) : Frankl.TracePolynomial.score P f = 0
+Frankl.TracePolynomial.mass_empty.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R]
+  {P : Finset (Finset α)} {T : Finset α} (cov : Frankl.Transversal.Cover P T) (f : Finset α → R) :
+  Frankl.TracePolynomial.mass P T f ∅ = f ∅
+Frankl.TracePolynomial.aggregate.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R] {T S : Finset α}
+  (P : Finset (Finset α)) (f : Finset α → R) (sub : S ⊆ T) :
+  ∑ Y ∈ T.powerset with Disjoint Y S, Frankl.TracePolynomial.mass P T f Y =
+    Frankl.TracePolynomial.score P fun X => f X * Frankl.TracePolynomial.term S 1 X
+Frankl.TracePolynomial.mass_visible.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R]
+  {P : Finset (Finset α)} {A T : Finset α} {f : Finset α → R} (hp : Frankl.LocalWeights.Joined P) (zero : ∅ ∈ P)
+  (nz : Frankl.TracePolynomial.mass P T f A ≠ 0) : A ∈ Frankl.TracePolynomial.visible P T f
+Frankl.TracePolynomial.patterns.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R] {d t : ℕ}
+  {P : Finset (Finset α)} {T : Finset α} {f : Finset α → R} (hp : Frankl.LocalWeights.Joined P) (zero : ∅ ∈ P)
+  (cov : Frankl.Transversal.Cover P T) (ht : ∀ (Z : Finset α), Frankl.Transversal.Cover P Z → t ≤ Z.card)
+  (hf : Frankl.TracePolynomial.Degree d f) (nz : f ∅ ≠ 0) : 2 ^ (t - d) ≤ (Frankl.TracePolynomial.visible P T f).card
+Frankl.TracePolynomial.support.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R] {d t : ℕ}
+  {P : Finset (Finset α)} {T : Finset α} {f : Finset α → R} [DecidableEq R] (hp : Frankl.LocalWeights.Joined P)
+  (zero : ∅ ∈ P) (cov : Frankl.Transversal.Cover P T) (ht : ∀ (Z : Finset α), Frankl.Transversal.Cover P Z → t ≤ Z.card)
+  (hf : Frankl.TracePolynomial.Degree d f) (nz : f ∅ ≠ 0) : 2 ^ (t - d) ≤ {X ∈ P | f X ≠ 0}.card
+Frankl.TracePolynomial.dual_insert.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R] {Y : Finset α}
+  {i : α} (hi : i ∉ Y) (f : Finset α → R) :
+  Frankl.TracePolynomial.dual f (insert i Y) =
+    Frankl.TracePolynomial.dual f Y - Frankl.TracePolynomial.dual (fun U => f (insert i U)) Y
+Frankl.TracePolynomial.dual_involutive.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R]
+  (f : Finset α → R) (Y : Finset α) : Frankl.TracePolynomial.dual (Frankl.TracePolynomial.dual f) Y = f Y
+Frankl.TracePolynomial.push_empty.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R]
+  {P : Finset (Finset α)} {T : Finset α} (cov : Frankl.Transversal.Cover P T) (f : Finset α → R) :
+  Frankl.TracePolynomial.push P T f ∅ = f ∅
+Frankl.TracePolynomial.push_visible.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R]
+  {P : Finset (Finset α)} {T Y : Finset α} {f : Finset α → R} (hp : Frankl.LocalWeights.Joined P) (zero : ∅ ∈ P)
+  (nz : Frankl.TracePolynomial.push P T f Y ≠ 0) : Y ∈ Frankl.TracePolynomial.visible P T f
+Frankl.TracePolynomial.coefficient.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R]
+  {T U : Finset α} (P : Finset (Finset α)) (f : Finset α → R) (su : U ⊆ T) :
+  Frankl.TracePolynomial.dual (Frankl.TracePolynomial.push P T f) U =
+    Frankl.TracePolynomial.score P fun X => f X * Frankl.TracePolynomial.term (T \ U) 1 X
+Frankl.TracePolynomial.vanish.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R]
+  {P : Finset (Finset α)} {T U : Finset α} {f : Finset α → R} {d : ℕ} (h : Frankl.Transversal.Least P T)
+  (hf : Frankl.TracePolynomial.Degree d f) (su : U ⊆ T) (big : d < U.card) :
+  Frankl.TracePolynomial.dual (Frankl.TracePolynomial.push P T f) U = 0
+Frankl.TracePolynomial.represent.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R]
+  {P : Finset (Finset α)} {T Y : Finset α} {f : Finset α → R} {d : ℕ} (h : Frankl.Transversal.Least P T)
+  (hf : Frankl.TracePolynomial.Degree d f) (sy : Y ⊆ T) :
+  Frankl.TracePolynomial.push P T f Y = Frankl.TracePolynomial.polynomial P T f d Y
+Frankl.TracePolynomial.constant_of_vanish.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R]
+  {Y : Finset α} (g : Finset α → R) (h : ∀ U ⊆ Y, U.Nonempty → Frankl.TracePolynomial.dual g U = 0) : g Y = g ∅
+Frankl.TracePolynomial.affine.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R] {Y : Finset α}
+  (g : Finset α → R) (h : ∀ U ⊆ Y, 1 < U.card → Frankl.TracePolynomial.dual g U = 0) :
+  g Y = g ∅ - ∑ i ∈ Y, Frankl.TracePolynomial.dual g {i}
+Frankl.TracePolynomial.score_term.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R]
+  {P : Finset (Finset α)} {S : Finset α} (h : Frankl.Transversal.Cover P S) (c : R) :
+  Frankl.TracePolynomial.score P (Frankl.TracePolynomial.term S c) = c
+Frankl.TracePolynomial.exchange_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {T : Finset α}
+  {i x : α} : Frankl.TracePolynomial.exchange P T i x ↔ ∀ A ∈ P, A ≠ ∅ → (∀ j ∈ A, j ∈ T → j = i) → x ∈ A
+Frankl.TracePolynomial.single_term.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R] {T : Finset α}
+  {i : α} (hi : i ∈ T) (P : Finset (Finset α)) (x : α) (c : R) :
+  Frankl.TracePolynomial.dual (Frankl.TracePolynomial.push P T (Frankl.TracePolynomial.term {x} c)) {i} =
+    if Frankl.TracePolynomial.exchange P T i x then c else 0
+Frankl.TracePolynomial.missing_linear.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R]
+  {P : Finset (Finset α)} {T Y : Finset α} (h : Frankl.Transversal.Least P T) (sy : Y ⊆ T) (x : α) (c : R) :
+  Frankl.TracePolynomial.push P T (Frankl.TracePolynomial.term {x} c) Y =
+    c - ∑ i ∈ Y, if Frankl.TracePolynomial.exchange P T i x then c else 0
+Frankl.TracePolynomial.Degree.product.{u_1, u_2, u_3} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R]
+  {β : Type u_3} (I : Finset β) (F : β → Finset α → R) (h : ∀ i ∈ I, Frankl.TracePolynomial.Degree 1 (F i)) :
+  Frankl.TracePolynomial.Degree I.card fun X => ∏ i ∈ I, F i X
+Frankl.TracePolynomial.avoid_values.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R] {t : ℕ}
+  {P : Finset (Finset α)} {V T : Finset α} [DecidableEq R] [Nontrivial R] [NoZeroDivisors R]
+  (hp : Frankl.LocalWeights.Joined P) (zero : ∅ ∈ P) (cov : Frankl.Transversal.Cover P T)
+  (ht : ∀ (Z : Finset α), Frankl.Transversal.Cover P Z → t ≤ Z.card) (s : P ⊆ V.powerset) (D : Finset R) (nz : 0 ∉ D) :
+  2 ^ (t - D.card) ≤ {X ∈ P | ↑X.card ∉ D}.card
+Frankl.TracePolynomial.even_rows.{u_1} {α : Type u_1} [DecidableEq α] {t : ℕ} {P : Finset (Finset α)} {V T : Finset α}
+  (hp : Frankl.LocalWeights.Joined P) (zero : ∅ ∈ P) (cov : Frankl.Transversal.Cover P T)
+  (ht : ∀ (Z : Finset α), Frankl.Transversal.Cover P Z → t ≤ Z.card) (s : P ⊆ V.powerset) :
+  2 ^ (t - 1) ≤ {X ∈ P | Even X.card}.card
+Frankl.TracePolynomial.push_sub.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R]
+  (P : Finset (Finset α)) (T Y : Finset α) (f g : Finset α → R) :
+  Frankl.TracePolynomial.push P T (fun X => f X - g X) Y =
+    Frankl.TracePolynomial.push P T f Y - Frankl.TracePolynomial.push P T g Y
+Frankl.TracePolynomial.push_const.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R]
+  {P : Finset (Finset α)} {T Y : Finset α} (h : Frankl.Transversal.Least P T) (sy : Y ⊆ T) (c : R) :
+  Frankl.TracePolynomial.push P T (fun x => c) Y = c
+Frankl.TracePolynomial.push_sum.{u_1, u_2, u_3} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R]
+  {β : Type u_3} (P : Finset (Finset α)) (T Y : Finset α) (V : Finset β) (F : β → Finset α → R) :
+  Frankl.TracePolynomial.push P T (fun X => ∑ x ∈ V, F x X) Y = ∑ x ∈ V, Frankl.TracePolynomial.push P T (F x) Y
+Frankl.TracePolynomial.push_indicator.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R]
+  {P : Finset (Finset α)} {T Y : Finset α} (h : Frankl.Transversal.Least P T) (sy : Y ⊆ T) (x : α) :
+  Frankl.TracePolynomial.push P T (fun X => if x ∈ X then 1 else 0) Y =
+    ∑ i ∈ Y, if Frankl.TracePolynomial.exchange P T i x then 1 else 0
+Frankl.TracePolynomial.push_rank.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R]
+  {P : Finset (Finset α)} {T Y : Finset α} (h : Frankl.Transversal.Least P T) (sy : Y ⊆ T) (V : Finset α) :
+  Frankl.TracePolynomial.push P T (fun X => ↑(V ∩ X).card) Y = ∑ i ∈ Y, ↑(Frankl.TracePolynomial.exchanges P V T i).card
+Frankl.TracePolynomial.visible_case.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R]
+  {P : Finset (Finset α)} {T Y : Finset α} {f : Finset α → R} (h : Y ∈ Frankl.TracePolynomial.visible P T f) :
+  ∃ X ∈ P, f X ≠ 0 ∧ X ∩ T = Y
+Frankl.TracePolynomial.Degree.required.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R]
+  (U : Finset α) (c : R) : Frankl.TracePolynomial.Degree U.card fun X => if U ⊆ X then c else 0
+Frankl.TracePolynomial.polynomial_degree.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommRing R]
+  (P : Finset (Finset α)) (T : Finset α) (f : Finset α → R) (d : ℕ) :
+  Frankl.TracePolynomial.Degree d (Frankl.TracePolynomial.polynomial P T f d)
+Frankl.TracePolynomial.parity_trace.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {V T Y : Finset α}
+  (hp : Frankl.LocalWeights.Joined P) (zero : ∅ ∈ P) (s : P ⊆ V.powerset) (h : Frankl.Transversal.Least P T)
+  (sy : Y ⊆ T) : ∃ X ∈ P, X ∩ T = Y ∧ ↑X.card = ∑ i ∈ Y, ↑(Frankl.TracePolynomial.exchanges P V T i).card
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
@@ -4051,6 +4229,7 @@ replaying Frankl.SevenRolle
 replaying Frankl.ZeroTrace
 replaying Frankl.RowPower
 replaying Frankl.Window
+replaying Frankl.TracePolynomial
 replaying Frankl.SignalHistory
 replaying Frankl.BlockLift
 replaying Frankl.Finite
@@ -4102,6 +4281,7 @@ replaying Frankl.TriangleFrame
 replaying Frankl.Arrows
 replaying Frankl.Multiple
 replaying Frankl.SmallColumns
+replaying Frankl.TraceAffine
 replaying Frankl.WeightedBit
 replaying Frankl.Profile
 replaying Frankl.Reserve
@@ -4123,8 +4303,10 @@ replaying Frankl.Distances
 replaying Frankl.FeedbackEntropy
 replaying Frankl.SignalRolle
 replaying Frankl.Allocation
+replaying Frankl.TraceTransform
 replaying Frankl.CommonMixture
 replaying Frankl.BlockKernel
+replaying Frankl.RankPolynomial
 replaying Frankl.TriangleBits
 replaying Frankl.CommonThreshold
 replaying Frankl.EmptyTilt
@@ -4144,6 +4326,7 @@ replaying Frankl.TriangleSigned
 replaying Frankl.Atoms
 replaying Frankl.SignalFifth
 replaying Frankl.Branches
+replaying Frankl.SignedSupport
 replaying Frankl.Envelope
 replaying Frankl.ZeroPrefix
 replaying Frankl.PrefixReserve

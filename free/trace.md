@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [Rank argument](README.md) · [中文证明](proof-zh.md) · [Checker](trace.py) · [Integer certificate](trace.txt)
 
+[多项式证明](residues-zh.md)把下面十二至十四列的内部行数下界分别提高到 209、146 和 399，并去掉全族行数上限。[English version](residues.md)
+
 ## 结论与证明
 
 设 $\mathcal F$ 是有非空并集的有限并封闭族，含空集，每个元素的度数都严格小于总行数的一半。对列集 $V$ 限制到完全包含在 $V$ 内的行，记所得族为 $\mathcal A$。记 $s=|\bigcup\mathcal A|$，$\tau$ 为碰到其每个非空行所需的最少点数。这里 $\mathcal A$ 包含空行。

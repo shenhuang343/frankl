@@ -1,0 +1,11 @@
+support transversal constraints multipliers scaled-nonempty including-empty
+12 6 3278 165 2070766936799 209
+13 6 7380 386 1440166698712 146
+13 7 799 75 5380142855453 540
+14 7 11473 563 3975292786096 399
+Internal row certificates passed
+12 6 expected counts reproduce 2070766936799
+13 6 expected counts reproduce 1440166698712
+13 7 expected counts reproduce 5380142855453
+14 7 expected counts reproduce 3975292786096
+Internal row recounts passed

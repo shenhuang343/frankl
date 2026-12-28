@@ -53,8 +53,7 @@ def minimum(n, t):
     return min(s for s in range(n+1) if s-available(n, s) >= t)
 
 
-def caps_and_chains(n, d, add, take):
-    path = (n,)
+def caps_only(n, d, add, take):
     # Bounds are computed up one layer at a time.
     cap = {}
     for i in range(3, n+1):
@@ -87,7 +86,12 @@ def caps_and_chains(n, d, add, take):
             for h in range(minimum(n, t-1), m):
                 descend(p+(h,), t-1)
 
-    descend(path, d)
+    descend((n,), d)
+
+
+def caps_and_chains(n, d, add, take):
+    path = (n,)
+    caps_only(n, d, add, take)
     # D counts rows, L counts pairs of rows and sets of k positions.
     # G also counts the choices of g witnesses from the h available.
     extra = defaultdict(Q)
