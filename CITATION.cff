@@ -8,6 +8,7 @@ title: "Partial results on Frankl's union-closed sets conjecture"
 authors:
   - family-names: Huang
     given-names: Shenhao
+    orcid: "https://orcid.org/0009-0009-0442-9959"
 version: "snapshot-2026-12-28"
 date-released: "2026-12-28"
 doi: "10.5281/zenodo.25703331"
@@ -20,6 +21,7 @@ preferred-citation:
   authors:
     - family-names: Huang
       given-names: Shenhao
+      orcid: "https://orcid.org/0009-0009-0442-9959"
   title: "Partial results on Frankl's union-closed sets conjecture"
   publisher:
     name: Zenodo

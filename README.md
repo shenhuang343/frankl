@@ -2,7 +2,7 @@
 
 [中文全文 · 并封闭集猜想（并闭集猜想）](README.zh.md) · [Project page](https://shenhuang343.github.io/frankl/) · [Technical note (24-page PDF)](https://shenhuang343.github.io/frankl/Frankl-union-closed-sets.pdf) · [One-page summary](https://shenhuang343.github.io/frankl/Frankl-Shenhao-Huang.pdf) · [Reproduction](#reproduction) · [Cite](#citation)
 
-**Shenhao Huang with Codex** · Research drafts, December 2026 · [DOI 10.5281/zenodo.25703331](https://doi.org/10.5281/zenodo.25703331)
+**Shenhao Huang with Codex** · [ORCID 0009-0009-0442-9959](https://orcid.org/0009-0009-0442-9959) · Research drafts, December 2026 · [DOI 10.5281/zenodo.25703331](https://doi.org/10.5281/zenodo.25703331)
 
 If a finite family of finite sets is closed under unions and has nonempty union, must some element belong to at least half its sets? An element meeting this threshold is called an *abundant element*. **The general conjecture remains open.** These AI-assisted drafts in extremal set theory have not undergone independent human peer review.
 
