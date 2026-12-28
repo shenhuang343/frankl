@@ -17,6 +17,8 @@ for i in 1 2 3; do
 done
 ```
 
+The [15-page average size draft](docs/frankl-average-v1.pdf) ([TeX](docs/frankl-average-v1.tex)) gives a self-contained proof of the $8/5$ criterion and an exact infimum for increasing families. [Rebuild and compare the tables](average/verification.md#average-size-preprint).
+
 - [Level sets and parity](average/levels.md) give the $8/5$ criterion for the whole family or after adjoining the empty set. [Lean theorem](formal/Frankl/MeanCriterion.lean) · [Independent checks](average/verification.md#level-sets-and-parity).
 - [Truncation and integer scores](average/truncation.md) give the $71/47$ criterion with the mean taken over the whole family. One may also add the empty set first. [Lean proof](formal/Frankl/FullCriterion.lean) · [Verification](average/verification.md#truncation-and-integer-scores).
 - [Minimum shadow](average/minimum.md) gives the additive constant $7/5$ when the mean counts only nonempty rows. The [Lean theorem](formal/Frankl/ShadowCriterion.lean) tests half the original family. [Scope](average/verification.md#minimum-shadow).

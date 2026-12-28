@@ -1,0 +1,932 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=25mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{pine}{HTML}{006453}
+\definecolor{ink}{HTML}{122F35}
+\usepackage[colorlinks=true,allcolors=pine,pdfencoding=auto,
+ pdftitle={Frankl's conjecture near Reimer's average set size bound},
+ pdfauthor={Shenhao Huang},pdfsubject={Research draft, version 1. Primarily AI-generated, without independent human peer review.},
+ pdfkeywords={union-closed sets, Frankl conjecture, Reimer, average set size, cube boundary, Lean}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Union-closed sets \enspace / \enspace Average set size}
+\fancyhead[R]{\sffamily\small Shenhao Huang}
+\fancyfoot[L]{\small\sffamily\color{pine}Research draft v1 \enspace / \enspace 28 December 2026 \enspace / \enspace No independent human peer review}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rev}{b9f114a64c9e790c19724d04522aef0ea55107f3b2d584a020aedac24547c4bf}
+\newcommand{\src}[2]{\href{https://github.com/shenhuang343/frankl/blob/\rev/#1}{#2}}
+\newcommand{\tree}{\href{https://github.com/shenhuang343/frankl/tree/\rev}{source tree}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\U}{\mathcal U}
+\newcommand{\ep}{\varnothing}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\lev}[1]{\{v\ge #1\}}
+\newcommand{\sid}[1]{\src{formal/Frankl/#1.lean}{\texttt{#1}}}
+\newcommand{\comb}[1]{\textsf{#1}}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{8pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 3pt minus 3pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\noindent{\sffamily\small\bfseries\color{pine} EXTREMAL SET THEORY \quad / \quad RESEARCH PREPRINT \quad / \quad v1}
+\par\medskip
+\noindent{\color{ink}\LARGE\bfseries Frankl's conjecture near Reimer's\\[3pt]average set size bound}\par\medskip
+\noindent\href{https://orcid.org/0009-0009-0442-9959}{\textbf{Shenhao Huang}}
+\hfill 28 December 2026\par\medskip
+\hrule\medskip
+\noindent\textbf{Abstract.}
+A finite union-closed family with a nonempty member has an element
+in at least half its members if the mean set size is at most
+$\frac12\log_2 m+8/5$, where $m$ is the number of members.
+One may adjoin the empty set before testing this condition.
+The proof first reduces strict failure to a small upper shadow on
+every nonempty subset of the ground set. We estimate the mean on
+one face by tracking where the level sets of the reciprocal
+generator counts cross one sixth of the cube. Thirteen rational
+mixtures give linear bounds in all dimensions. For increasing families
+satisfying the shadow condition the exact infimum of the excess over
+Reimer's bound is $1+\frac12\log_2 3$, even with an arbitrary lower
+cutoff on family size. Lean proofs cover both results.
+
+\medskip
+\noindent{\small\textbf{Status.} Primarily AI-generated research draft.
+No independent human peer review. The general union-closed sets conjecture remains open.}
+\par\medskip\hrule
+\section{Results}
+All families consist of distinct finite sets and are finite.
+A family $\F$ is union-closed if $X\cup Y\in\F$ whenever $X,Y\in\F$.
+We call its members rows. A point is \emph{abundant} if it occurs in at least
+half the rows. Frankl's conjecture asserts the existence of an abundant
+point whenever a union-closed family has a nonempty row~\cite{survey}.
+Write
+\[
+ w(\F)=\sum_{X\in\F}|X|,\qquad
+ J(x)=x\log x,\quad J(0)=0 ,
+\]
+with all logarithms to base two except $\ln$.
+Reimer's theorem~\cite{reimer} gives $2w(\F)\ge J(|\F|)$ for all
+union-closed families. We prove the following sufficient condition.
+\begin{theorem}\label{main}
+Let $\F$ be union-closed with a nonempty row. Put $w=w(\F)$.
+For either $m=|\F|$ or $m=|\F\cup\{\ep\}|$, the condition
+\begin{equation}\label{mean}
+ \frac wm\le \frac12\log m+\frac85
+ \quad\Longleftrightarrow\quad
+ 2^{10w}\le m^{5m}2^{16m}
+\end{equation}
+implies that a point is abundant in $\F$.
+\end{theorem}
+There is no restriction on the number of rows or points.
+For example, if $|\F|=731$ and there is no abundant point, then
+$w\ge4647$, or $w\ge4654$ if $\ep\notin\F$. The proof uses no
+external lower bound on the size of a counterexample.
+\clearpage
+\subsection{An internal condition}
+For every nonempty finite ground $S$ and $i\in S$ let
+\[
+ U_i(S)=\{Y\subseteq S:\ \exists X\in\F,\ i\in X\subseteq Y\}.
+\]
+Consider the condition
+\begin{equation}\label{avoid}
+ 6\min_{i\in S}|U_i(S)|<2^{|S|}\qquad\text{for every nonempty finite }S .
+\end{equation}
+A point outside the union of $\F$ gives an empty shadow.
+In particular it suffices to test subsets of the union.
+Condition~\eqref{avoid} passes to any subfamily and is unchanged
+by insertion or deletion of the empty set. It also implies that
+every nonempty row has size at least three, as is seen by taking
+the row itself for $S$.
+\begin{theorem}\label{internal}
+If $\F$ is union-closed, satisfies~\eqref{avoid} and has $m\ge5$ rows,
+then
+\[
+ \frac{w(\F)}m-\frac12\log m>\frac85 .
+\]
+\end{theorem}
+The hypothesis on the number of rows is useful when the empty set is
+present. For instance $\{\ep,\{1,2,3\}\}$ satisfies~\eqref{avoid}
+and has excess $1$. At the other extreme we can determine a limit
+on this method using arbitrarily large families.
+A family on $V$ is increasing if it contains all supersets of each
+of its members within $V$.
+\begin{theorem}\label{barrier}
+For every nonnegative integer $M$, over increasing families on finite
+nonempty grounds satisfying~\eqref{avoid} with $m=|\F|>M$,
+\[
+ \inf_{\F}\left(\frac{w(\F)}m-\frac12\log m\right)
+   =1+\frac12\log3=1.79248\ldots .
+\]
+The infimum is unattained.
+\end{theorem}
+These increasing families have abundant points. They show that
+union closure and~\eqref{avoid} alone cannot give an additive
+constant larger than the displayed infimum.
+
+\subsection{Method and relation to earlier work}
+The proof develops the generator method of Aguilera~\cite[Sections 3
+and 7.3]{ag} and the truncation and ordering arguments of
+Long~\cite[Lemmas 3--5 and Proposition 6]{long}.
+We give the needed arguments below, including the local estimate
+which implies~\eqref{avoid} in a strict counterexample. In particular,
+the truncation comparison will be made after grouping edges by
+their upper closure. For the resulting level sets we use different
+boundary estimates above and below a specified density.
+A second ingredient is an image inequality for unions, used when
+the two faces in the induction have very different sizes.
+Both arguments use union closure itself. Lu and Raz~\cite{luraz}
+give examples where conditions from Reimer's interval method alone
+do not force abundance.
+The finite arithmetic in this proof consists of rational inequalities
+and elementary power comparisons. The last section describes the
+formal proofs and supplementary checks.
+\clearpage
+\section{Edge bounds in the cube}\label{edge}
+In a cube of dimension $d$, identify vertices with subsets and orient
+each edge from the smaller endpoint to the larger. Each edge counts
+once. Let $F(j)$ be the number of ones in the binary expansions of
+$0,\ldots,j-1$, with $F(0)=0$. For dyadic $z=j/2^d$ put
+\[
+ \phi(z)=2^{-d}(dj-2F(j)).
+\]
+We recall the binary estimates used in the argument.
+\begin{lemma}\label{profile}
+A set of $j$ vertices spans at most $F(j)$ edges. The least edge
+boundary divided by $2^d$ is $\phi(z)$. Moreover
+\begin{align}
+ \phi(z)&\ge z\quad(z\le 2/3),&
+ \phi(z)&\ge 2z\quad(z\le1/3),&
+ \phi(z)&\ge3z\quad(z\le1/6),\label{rates}\\
+ \phi(z)&\ge1/2\quad(1/6\le z\le1/3),&
+ \phi(z)&\ge 2z(1-z)\quad(0\le z\le1).\label{plateau}
+\end{align}
+For $j\ge1$ and integers $k\ge0$,
+\begin{equation}\label{chord}
+ o(j):=\frac{2F(j)}j\le \min\{\log j,\ k-1+j/2^k\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Parity gives $F(2u)=2F(u)+u$ and $F(2u+1)=F(u)+F(u+1)+u$.
+It follows by induction on $a+b$ that
+$F(a+b)\ge F(a)+F(b)+\min(a,b)$.
+For even arguments halve both. For $(2u,2v+1)$ use the pairs
+$(u,v),(u,v+1)$ whose minima add to $\min(2u,2v+1)$.
+For $(2u+1,2v+1)$ use $(u+1,v),(u,v+1)$, with one extra unit from
+parity. A zero argument is immediate. Splitting a set into faces
+of sizes $a,b$ gives at most $\min(a,b)$ cross edges, proving the
+edge bound by induction. The binary initial segment attains it,
+since each deletion of a one gives an internal edge.
+The first parity formula shows that $\phi$ is well defined.
+
+Taking complements and placing the initial segment in a half cube give
+\[
+ \phi(z)=\phi(1-z),\qquad
+ \phi(z)=z+\tfrac12\phi(2z)\quad(0\le z\le1/2).
+\]
+Prove the first two bounds of~\eqref{rates} simultaneously by induction
+on the dyadic denominator. Up to $1/2$ the first is immediate.
+On $[1/2,2/3]$ use $1-z+\phi(2z-1)/2$ and the second bound.
+The second follows from the first at $2z$. Another doubling gives
+the third. For $1/6\le z\le1/4$ use $\phi(2z)=\phi(1-2z)\ge1-2z$,
+and for $1/4\le z\le1/3$ use $2z$. For the quadratic bound reduce
+to $z\le1/2$ by symmetry and use induction to get
+$z+2z(1-2z)\ge2z(1-z)$.
+
+The logarithmic edge bound follows by splitting the initial segment
+into two faces. The induction step is the binary entropy inequality
+$H_2(p)\ge2\min(p,1-p)$ at $p=a/(a+b)$, by concavity.
+For $j\le2^k$ the quadratic bound in dimension $k$ gives
+$o(j)\le k-2+2j/2^k\le k-1+j/2^k$.
+For $j\ge2^k$ choose $r\ge k$ with $2^r\le j\le2^{r+1}$.
+The quadratic bound in dimension $r+1$ gives $o(j)\le r-1+j/2^r$.
+For each $k\le i<r$ we have $j\ge2^{i+1}$ and hence
+$i+j/2^{i+1}\le i-1+j/2^i$. This proves~\eqref{chord}.
+\end{proof}
+\clearpage
+\section{Two estimates for families on a face}
+\subsection{An image inequality for unions}
+For families $A,B\subseteq2^V$, let $A\vee B=\{X\cup Y:X\in A,\ Y\in B\}$
+and let $\uparrow B$ be the family of all supersets of rows of $B$
+in $V$.
+\begin{lemma}\label{image}
+If $A\vee B\subseteq C\subseteq 2^V$, then
+$|A|\,|\uparrow B|\le 2^{|V|}|C|$.
+\end{lemma}
+\begin{proof}
+Use induction on $n=|V|$, the case $n=0$ being immediate.
+Write $A_0,A_1$ for the faces at an arbitrary coordinate, erasing it,
+and similarly for $B,C$. We have
+\[
+ (A_0\cap A_1)\vee B_0\subseteq C_0\cap C_1,\quad
+ (A_0\cup A_1)\vee(B_0\cup B_1)\subseteq C_0\cup C_1 .
+\]
+Let $a,b$ be the sizes of $A_0\cap A_1,A_0\cup A_1$ and let $u,v$
+be the sizes of the up-closures of $B_0,B_0\cup B_1$ in the smaller
+cube. The latter are the two faces of $\uparrow B$. Adding the
+induction inequalities gives $2^{n-1}|C|\ge au+bv\ge(a+b)(u+v)/2$
+since $(b-a)(v-u)\ge0$.
+\end{proof}
+
+\subsection{Classes of generators}
+Let $B\subseteq 2^V$ be nonempty and union-closed. Set
+$n=|V|$, $N=2^n$, $b=|B|$, $h=|\uparrow B|$ and
+$T=2w(B)-nb$. Complement its rows in $V$ to form the
+intersection-closed family $\C$. Its down-closure $K$ has size $h$.
+For $y\in K$ let $x(y)$ be the intersection of the rows in $\C$
+containing $y$. Put
+\[
+ G_X=\{y:x(y)=X\},\quad j_X=|G_X|,\quad O(y)=x(y)\setminus y,
+ \quad v(y)=1/j_{x(y)} .
+\]
+Each $X$ lies in $G_X$. Set $v=0$ off $K$. For $X\subseteq Z$ in
+$\C$, the map $y\mapsto y\cup(Z\setminus X)$ sends $G_X$ into
+$G_Z$ by monotonicity of closure. Intersecting with $X$ recovers
+$y$. Thus $v$ is decreasing.
+
+Write $D(f)=\sum_{y\subseteq V}(n-2|y|)f(y)$ and
+$M(f)=\sum_{y\in K}f(y)|O(y)|$.
+For a decreasing $f$, $D(f)$ is the sum of absolute differences
+over all cube edges, by collecting coefficients. As each class
+has mass one, replacing $y$ by its closure gives
+\begin{equation}\label{bias}
+ T=D(v)-2M(v).
+\end{equation}
+Within $G_X$ the omissions $X\setminus y$ form a downset, since
+increasing $y$ inside $X$ preserves its closure. Their total size
+counts internal edges and is at most $F(j_X)$.
+\begin{lemma}\label{plain}
+If $\phi(p)\ge\beta p$ through $p=h/N$, put
+$O_*=\sum_Xo(j_X)$. For integers $k\ge0$, $q>0$ with $qh\le bN$,
+\begin{equation}\label{ordinary}
+ T\ge\beta b-O_*,\qquad
+ O_*\le(k-1)b+h/2^k,\qquad O_*\le b(n-\log q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every positive level set of $v$ is a downset of size at most $h$.
+Integrate its boundary over the height to get $D(v)\ge\beta b$.
+Use $2M(v)\le O_*$ in~\eqref{bias}. For the last two estimates use
+\eqref{chord}, $\sum_X j_X=h$ and $\sum_X\log j_X\le b\log(h/b)$.
+\end{proof}
+\clearpage
+\section{Truncated transfer and entry}\label{transfer}
+Keep the setup of Section~3. For $t\ge0$ put
+\[
+ u_t=(v-t)_+,\qquad f_t=\min(v,t),\qquad
+ p_t=\min(v,(2v-t)_+),\qquad \tau(r)=\min(1,(2-r)_+).
+\]
+All three functions are decreasing, $u_t+f_t=v$ and
+$p_t=v\tau(tj_X)$ in $G_X$. The next comparison is the
+unit-weight form of Long's truncated transfer~\cite[Lemma 4]{long}.
+
+\begin{lemma}\label{transferlemma}
+For an edge from $y\setminus\{i\}$ to $y\in K$ with $i\in y$, put
+\[
+ m_i(y)=|\{k\in O(y): k\notin x(y\setminus\{i\})\}|.
+\]
+Then $D(u_t)\ge 2\sum_{y\in K}\sum_{i\in y}m_i(y)p_t(y)$.
+\end{lemma}
+\begin{proof}
+Fix $i$. Edges leaving $K$ have nonnegative cost and zero demand.
+An edge with both endpoints in one class also has zero demand.
+Group the remaining edges by the closures $X,Z$ of their lower
+and upper endpoints. We have $i\notin X$ and $Z=x(X\cup\{i\})$.
+Every generator of $X$ gives such an edge on adding $i$, since the
+new closure contains $X\cup\{i\}$ and lies in $Z$.
+
+Put $a=j_X$, $b'=j_Z$, $u=a/b'$, $r=tb'$ and
+$m'=|Z\setminus(X\cup\{i\})|$. This group contributes respectively
+to the left and right sides
+\[
+ L=(1-ru)_+-u(1-r)_+,\qquad 2m'u\,\tau(r).
+\]
+From any of the $a$ lower generators one can add $i$ and an arbitrary
+subset of the $m'$ extra points to generate $Z$. These choices give
+distinct sets, so $2^{m'}u\le1$. We have $L\ge0$ and
+$L\ge1-\max(1,r)u$.
+
+Fix a destination $Z$. First suppose $Z\setminus\{i\}\notin\C$.
+For each lower generator we may also add all $m'$ extra points
+without adding $i$. The new closure lies between $Z\setminus\{i\}$
+and $Z$, so is $Z$. This gives $a$ further distinct generators.
+Thus $(2^{m'}+1)u\le1$ and $2m'u\le1-u$. If $m'=0$ the claim is
+immediate. Otherwise $u\le1/2$, and $r\le1$ gives $L=1-u$.
+For $1\le r\le2$ use
+\[
+ 1-ru=(2-r)(1-u)+(r-1)(1-2u)\ge2m'u(2-r).
+\]
+For $r\ge2$ the right side of the comparison vanishes.
+
+Now suppose $Z\setminus\{i\}\in\C$. Of the $k$ groups ending at $Z$,
+one has $m'=0$. Their sets of upper endpoints are disjoint, so
+$\sum u\le1$. Each group has $2m'u\le1$ by $2m'\le2^{m'}$.
+If $k=1$ there is no demand. For $k\ge2$ we have
+\[
+ \sum L\ge\max(0,k-\max(1,r))\ge(k-1)\tau(r)
+       \ge\sum 2m'u\,\tau(r).
+\]
+In the middle comparison on $[1,2]$ the difference is
+$(k-2)(r-1)$. Summing first over destinations and then directions
+proves the lemma.
+\end{proof}
+\clearpage
+\subsection{Entering an increasing event}
+The following form of the directed boundary estimate
+of~\cite{ag,long} will allow us to pay for omissions.
+\begin{lemma}\label{entry}
+Let $E$ be increasing in a cube of size $L$.
+Suppose $\phi(z)\ge\gamma z$ for every dyadic $0\le z\le|E|/L$.
+For any nonnegative $g$ supported in $E$, the sum of its positive
+increments on directed edges is at least $\gamma\sum g$.
+\end{lemma}
+\begin{proof}
+For $H\subseteq E$ let $e(H)$ count directed edges entering $H$.
+Minimize $e(H)-\gamma|H|$, breaking ties by largest size.
+If in some direction the lower face $A$ is not contained in the
+upper face $B$, consider the two replacements
+\[
+ (A,A\cup B),\qquad(A\cap B,B).
+\]
+Both stay in $E$. Each has $|B\setminus A|$ entering edges in the
+given direction. For the other directions use
+$e(A\cap B)+e(A\cup B)\le e(A)+e(B)$ on the smaller cube,
+by checking each edge. The two sizes sum to twice the old size.
+Thus both replacements minimize and the first has larger size,
+a contradiction. The minimizer is increasing, so all its boundary
+edges enter it, and the objective is nonnegative. Apply this to
+each positive level of $g$ and integrate over the height.
+\end{proof}
+
+Suppose $B$ is stable under unions with $A\subseteq2^V$,
+meaning $A\vee B\subseteq B$. For $k\in V$ consider the increasing
+event on the $k$-absent face
+\[
+ E_k=\{y\subseteq V\setminus\{k\}:
+ \text{no row of } A\cup B \text{ containing }k
+       \text{ is disjoint from }y\}.
+\]
+For $y\in K$ in this face we have $y\in E_k$ precisely when
+$k\in O(y)$. In fact $V\setminus x(y)$ is the union of the rows
+of $B$ disjoint from $y$. A disjoint witness containing $k$ in
+$A$ can be united with any such row of $B$.
+
+\begin{proposition}\label{paid}
+Suppose $0\le\gamma\le1$ and Lemma~\ref{entry} applies with rate
+$\gamma$ on every $E_k$. For every $t\ge0$,
+\begin{equation}\label{debit}
+ T\ge D(f_t)-\sum_{X\in\C}(1-\gamma\tau(tj_X))o(j_X).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Apply the lemma on the $k$-absent face to $p_t\ind_{E_k}$.
+Since $p_t$ is decreasing, positive increments occur only when
+entering the event and equal the upper weight. A positive upper
+weight puts both endpoints in $K$. Thus the sum of these increments
+over all $k$ is precisely the sum in Lemma~\ref{transferlemma}
+before multiplication by two, and it is at least $\gamma M(p_t)$.
+This proves $D(u_t)\ge2\gamma M(p_t)$. Use~\eqref{bias} with
+$D(v)=D(u_t)+D(f_t)$. In each class the remaining cost of omissions
+is at most $(1-\gamma\tau(tj_X))o(j_X)$ by nonnegativity of the
+coefficient and the internal edge bound.
+\end{proof}
+\clearpage
+\section{The minimum shadow and its two faces}
+\begin{lemma}\label{necessary}
+A union-closed family with a nonempty row and no abundant point
+satisfies~\eqref{avoid}.
+\end{lemma}
+\begin{proof}
+If a nonempty $S$ violates~\eqref{avoid}, let $A=\F\cap2^S$.
+Group the rows by their parts outside $S$. In each nonempty group,
+the set $B$ of traces in $S$ is union-closed and stable under unions
+with $A$. Use Proposition~\ref{paid} on the ground $V=S$.
+For each $k$, complementation maps the $k$-absent face to the
+$k$-present face, where $U_k(S)$ has relative size at least $1/3$.
+Hence $E_k$ has relative size at most $2/3$. By~\eqref{rates} we may
+take $\gamma=1$. At $t=0$ formula~\eqref{debit} gives $T\ge0$, so
+the mean trace size in each group is at least $|S|/2$.
+Summing gives an abundant point of $S$.
+\end{proof}
+
+Now assume~\eqref{avoid}. Work with the rows of $\F$ contained in
+a finite nonempty $S$, and let $m,w$ be their count and total size.
+Choose $i$ minimizing $|U_i(S)|$, put $V=S\setminus\{i\}$,
+$n=|V|$, $N=2^n$ and set
+\[
+ A=\F\cap2^V,\qquad B=\{X\subseteq V:X\cup\{i\}\in\F\}.
+\]
+Then $A,B$ are union-closed and $A\vee B\subseteq B$. Write
+$a=|A|$, $b=|B|$, $h=|\uparrow B|=|U_i(S)|$ and $T=2w(B)-nb$.
+By~\eqref{avoid} and Lemma~\ref{image},
+\begin{equation}\label{faces}
+ m=a+b,\quad w=w(A)+w(B)+b,\quad 3h<N,\quad ah\le bN.
+\end{equation}
+If $b>0$, put $z=N/h$. Every set in $U_k(S)$ for $k\in V$
+projects on deleting $i$ to a set containing a $k$-row of $A\cup B$.
+Since each image has at most two preimages and $|U_k(S)|\ge h$,
+at least $h/2$ sets in the $k$-present face of $2^V$ contain such a
+row. Thus $E_k$ has relative size at most $1-1/z$.
+
+\begin{lemma}\label{gamma}
+For $3\le z\le6$ we may use in~\eqref{debit} the rate
+\[
+ \gamma=\max\left(\frac z{2(z-1)},\frac2{z-1}\right).
+\]
+For $6\le z\le7$ we may use $\gamma=1/2$.
+\end{lemma}
+\begin{proof}
+It suffices to check $\phi(u)\ge\gamma u$ up to $u=1-1/z$.
+Through $2/3$ use~\eqref{rates}. Beyond that point $1/z\le1-u<1/3$.
+For $z\le6$ use $\phi(1-u)\ge\max(1/2,2/z)$
+by~\eqref{rates}--\eqref{plateau}. For $z\le7$ and $1-u\le1/6$
+use $\phi(1-u)\ge3(1-u)\ge u/2$. Otherwise the bound $1/2$
+suffices for the second assertion.
+\end{proof}
+In~\eqref{ordinary} we may always take $\beta=2$, and we may take
+$\beta=5/2$ if $5h\le N$ or $\beta=3$ if $6h\le N$.
+These choices follow directly from Lemma~\ref{profile}.
+
+\paragraph{A recursive test.}
+There is a converse to the deletion step for the shadow condition
+itself, without a closure hypothesis. For a family on a nonempty
+ground $S$ it suffices to find one $i$ with $6|U_i(S)|<2^{|S|}$
+such that $A$ satisfies~\eqref{avoid}. Indeed, if $i\in S'\subseteq S$,
+each member of $U_i(S')$ extends to $2^{|S|-|S'|}$ distinct members
+of $U_i(S)$, with disjoint sets of extensions. Subgrounds missing
+$i$ use the hypothesis on $A$. Conversely if~\eqref{avoid} holds,
+any such deletion works. The test terminates at the empty ground.
+\clearpage
+\section{Using the size of the level set}\label{mixture}
+\begin{proposition}\label{scores}
+For the upper face in~\eqref{faces} we have
+\begin{equation}\label{caps}
+ \ell b-T\le\psi_\ell N,\qquad
+ (\psi_3,\psi_2,\psi_1,\psi_0)
+ =\left(\frac13,\frac{14}{125},\frac{37}{1000},\frac1{100}\right).
+\end{equation}
+If $5h\le N\le6h$, we also have $-T\le N/125$.
+\end{proposition}
+The proof occupies this section. If $b=0$ all the bounds hold.
+Otherwise use~\eqref{ordinary} with $\beta=2,k=0$ to get
+$3b-T\le h$. For $\ell=1,2$ and $6h\le N$, take $\beta=3$,
+$k=4-\ell$, obtaining $\ell b-T\le h/2^{4-\ell}$.
+When $7h\le N$ the same estimate at $\ell=0$ gives
+$-T\le h/16\le N/112$. In the remaining cases we will use
+Lemma~\ref{gamma} at several truncation heights.
+
+\subsection{The crossing at one sixth}
+Set $c(t,j)=\min(1,tj)$ and $C_t=\sum_X c(t,j_X)$, the integral of
+the size of the level set $\lev{x}$ over $0<x\le t$. Define
+\[
+ P(u):\quad 6|\{v>u\}|\le N,\qquad
+ Q(d):\quad 6|\lev{d}|\ge N .
+\]
+Assume $P(u),Q(d)$ and take numbers satisfying
+\begin{equation}\label{order}
+ 0\le l\le r\le e\le t,\qquad
+ (e=t\ \text{or}\ e\ge u),\qquad(l=r\ \text{or}\ r\le d).
+\end{equation}
+At height $x>0$ the level set has size $k\le h$. Its boundary is
+at least $2k$. On $(e,t]$ we have $k\le N/6$, giving the stronger
+bound $3k$. On $(l,r]$ we have $N/6\le k\le N/3$ and can instead
+use $N/2$. By integration,
+\begin{equation}\label{layers}
+ D(f_t)\ge 2C_t+C_t-C_e-2(C_r-C_l)+N(r-l)/2 .
+\end{equation}
+In particular we replace the full term $2(C_r-C_l)$, even though
+$N/2$ may be smaller than $2k$ at some heights.
+
+For the chosen parameters put
+\begin{align}
+ H(j)={}&\ell-\beta c(t,j)+(1-\gamma\tau(tj))o(j)\notag\\
+ &-c(t,j)+c(e,j)+2(c(r,j)-c(l,j))-\tfrac z2(r-l)j. \label{fee}
+\end{align}
+By~\eqref{debit}, \eqref{layers} and $\sum_Xzj_X=N$, taking
+$\beta=2$ gives
+\begin{equation}\label{account}
+ \ell b-T\le\sum_{X\in\C} H(j_X).
+\end{equation}
+If $e=t$ and $l=r=0$, the global expansion rates following
+Lemma~\ref{gamma} also allow $\beta=5/2$ for $z\ge5$ and $\beta=3$
+for $z\ge6$. We use only ranges where~\eqref{debit} is valid.
+\clearpage
+\subsection{Rational weights}\label{weights}
+Each row below gives a weighted mean $\overline H$ of functions
+in~\eqref{fee}. A height code $p>0$ means $1/p$, and code zero
+means zero. The columns $U,D$ encode the heights in $P(u),Q(d)$.
+Each tuple consists of a positive integer weight followed by the
+four height codes for $t,e,l,r$. Divide by the sum of the weights
+in the row. All tuples satisfy~\eqref{order} with the specified codes.
+The first digit of the label is $\ell$. Use $\psi=\psi_\ell$
+except in rows 0D and 0E where $\psi=1/125$. The fourth column
+is the minimum slack in the finite test of Section~\ref{finite}.
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Case & $U$ & $D$ & Minimum & Tuples\\
+\midrule
+\comb{2A} & 1 & 1 & $43/500$ & $(1,1,1,2,1)$ \\
+\comb{2B} & 2 & 2 & $47/2000$ & $(1,1,2,0,0)\ (1,2,2,4,2)$ \\
+\comb{2C} & 3 & 4 & $33/28000$ & $(6,1,3,0,0)\ (1,1,3,8,4)\ (2,2,3,8,4)$ \\
+       & & & & $(5,4,4,0,0)$ \\
+\comb{2D} & 4 & 0 & $4/375$ & $(9,1,4,0,0)\ (2,2,4,0,0)\ (5,4,4,0,0)$ \\
+       & & & & $(2,8,8,0,0)$ \\
+\midrule
+\comb{1A} & 1 & 4 & $383/5000$ & $(1,1,1,8,4)\ (1,4,4,8,4)$ \\
+\comb{1B} & 4 & 8 & $13/1500$ & $(3,1,4,16,8)\ (1,1,4,32,8)\ (1,2,4,16,8)$ \\
+       & & & & $(3,4,4,16,8)\ (2,8,8,0,0)\ (6,8,8,16,8)$ \\
+\comb{1C} & 8 & 16 & $1/6000$ & $(9,1,8,0,0)\ (3,2,8,32,16)\ (5,4,8,32,16)$ \\
+       & & & & $(6,8,8,0,0)\ (4,8,8,32,16)\ (13,16,16,0,0)$ \\
+\comb{1D} & 16 & 0 & $59/1000$ & $(2,1,16,0,0)\ (1,2,16,0,0)\ (1,4,16,0,0)$ \\
+       & & & & $(1,8,16,0,0)\ (2,16,16,0,0)\ (1,32,32,0,0)$ \\
+\midrule
+\comb{0A} & 1 & 32 & $13/10080$ & $(2,4,4,64,32)\ (3,8,8,64,32)\ (4,16,16,64,32)$ \\
+       & & & & $(9,32,32,64,32)\ (3,64,64,0,0)$ \\
+\comb{0B} & 32 & 64 & $7/5280$ & $(2,4,32,0,64)\ (2,8,32,0,64)\ (3,16,32,0,64)$ \\
+       & & & & $(4,32,32,0,64)\ (10,64,64,0,64)\ (1,0,0,0,0)$ \\
+\comb{0C} & 64 & 0 & $0$ & $(2,4,64,0,0)\ (3,8,64,0,0)\ (3,16,64,0,0)$ \\
+       & & & & $(5,32,64,0,0)\ (6,64,64,0,0)\ (6,0,0,0,0)$ \\
+\midrule
+\comb{0D} & 1 & 0 & $493/17600$ & $(1,4,4,0,0)\ (2,8,8,0,0)\ (2,16,16,0,0)$ \\
+       & & & & $(3,32,32,0,0)\ (3,64,64,0,0)$ \\
+\comb{0E} & 1 & 0 & $9/1000$ & $(1,1,1,0,0)\ (1,32,32,0,0)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first eight rows use $3\le z\le6$, and for 0A--0C use
+$3\le z\le5$, with $\beta=2$ and the rate in Lemma~\ref{gamma}.
+For 0D use $5\le z\le6$ with $(\beta,\gamma)=(5/2,3/5)$.
+For 0E use $6\le z\le7$ with $(\beta,\gamma)=(3,1/2)$.
+The selection rule uses $P(1)$ and $Q(0)$, both automatic.
+At each $x$ we have $P(x)$ or $Q(x)$. Also for positive integers
+$k$, failure of $Q(1/k)$ implies $P(1/(k+1))$ because positive
+weights are reciprocals of integers.
+\begin{itemize}\setlength{\itemsep}{1pt}
+ \item For 2A--2D try $Q(1),Q(1/2),Q(1/4)$ in order. Take A, B or C
+ at the first success, and D if all fail.
+ \item For 1A--1D do the same with $Q(1/4),Q(1/8),Q(1/16)$.
+ \item For 0A--0C try $Q(1/32),Q(1/64)$ and use C if both fail.
+\end{itemize}
+Rows 0D and 0E need no tests on the level sets.
+For example, when $Q(1/2)$ fails but $Q(1/4)$ holds we may use
+row 2C. The improvement to $P(1/3)$ is what permits $e=1/3$ in
+its first three terms.
+\clearpage
+\subsection{Checking the inequalities for all class sizes}\label{finite}
+We verify $\overline H(j)\le\psi z j$ for every positive integer $j$.
+This suffices by averaging~\eqref{account} and using
+$\sum_Xzj_X=N$. First reduce the possible values of $z,\gamma$.
+For the first eleven rows, $H(j)$ is nonincreasing in $\gamma$.
+The rate in Lemma~\ref{gamma} is bounded below by
+\[
+ \max\left\{\frac{16-z}{18},\frac{14-2z}{9},\frac{5-z}{2}\right\}.
+\]
+Indeed the first line is tangent to $z/(2(z-1))$ at 4 and the
+last two to $2/(z-1)$ at 4 and 3. Both functions are convex.
+Substitution gives piecewise affine comparisons in $z$, so test
+\[
+ (z,\gamma)=(3,1),\ (17/5,4/5),\ (4,2/3),\ (6,5/9),
+\]
+replacing the last vertex by $(5,11/18)$ for 0A--0C.
+In rows 0D and 0E the expressions $H(j)$ are independent of $z$.
+Use $z=5,6$ respectively on the right.
+
+At $j=1,2,3$ use $o(j)=0,1,4/3$. For $k\ge2$ and
+$2^k\le j\le2^{k+1}$ replace $o(j)$ by $k-1+j/2^k$
+using~\eqref{chord}. The substitution increases the bound weakly
+and is exact at the endpoints. All the caps and multipliers are
+affine on this interval. In particular $c(1/3,j)$ is constant.
+The product term is convex since both factors are affine with
+nonnegative slopes. Thus endpoint tests suffice. For $j\ge128$
+use $o(j)\le6+j/128$. All caps and $\tau$ terms are constant,
+so the resulting slope is at most $1/128\le\psi z$.
+The full list of sizes to test is therefore
+\[
+ 1,\quad 2,\quad 3,\quad 4,\quad 8,\quad 16,\quad 32,\quad 64,\quad128 .
+\]
+
+Here is a direct recipe for reproducing the last column of the table.
+For each listed vertex and each of these nine sizes subtract
+the sum of the weighted values of~\eqref{fee}, divided by their
+weight sum, from $\psi z j$. Take the minimum over all pairs.
+For example in row 2C at $(3,1)$ and $j=3$ the four terms in
+the weighted sum, before multiplication by the weights, are
+\[
+ \frac43,\qquad \frac43+\frac3{16},\qquad
+ \frac23+\frac3{16},\qquad \frac12 .
+\]
+The weighted mean is $659/672$ and the slack is
+$126/125-659/672=2297/84000$.
+The \src{average/levels.txt}{414 exact margins} are all nonnegative,
+including a zero in 0C. This proves Proposition~\ref{scores}.
+The calculation uses only the displayed rational data and is also
+checked symbolically in Lean. The special comparison at $j=3$ is
+essential to these weights. Using $3/2$ in place of $4/3$ in this
+example would give slack $-1901/28000$.
+\clearpage
+\section{Integer induction and parity}\label{parity}
+In dimension $s$ we bound the row count by $M$ and the four scores
+$(s+L)m-2w$ by $S_L$, for $L=4,3,2,1$. Each is an upper bound for
+every union-closed family satisfying~\eqref{avoid} in that dimension.
+At $s=n+1$ use the split~\eqref{faces}. The score splits as
+\[
+ (s+L)m-2w=(n+L+1)a-2w(A)+(L-1)b-T.
+\]
+By~\eqref{caps}, $b\le h<N/3$ and integrality, the bounds from
+dimension $n$ give the following new bounds, in order.
+\[
+ M+\fl{N/3},\quad S_4+M+\fl{N/3},\quad
+ S_4+\fl{14N/125},\quad S_3+\fl{37N/1000},\quad
+ S_2+\fl{N/100}.
+\]
+After each step, if $s+L$ is even round the new bound $S_L$ down to
+an even integer. Starting in dimension zero with the empty row allowed
+gives the following values.
+\begin{center}
+\begin{tabular}{@{}c|rrrrrrrr@{}}
+\toprule
+$s$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+$M$   & 1 & 1 & 1 & 2 & 4 & 9 &19 &40\\
+$S_4$ & 4 & 5 & 6 & 8 &12 &21 &40 &80\\
+$S_3$ & 3 & 4 & 5 & 6 & 8 &12 &24 &46\\
+$S_2$ & 2 & 3 & 4 & 5 & 6 & 8 &12 &26\\
+$S_1$ & 1 & 2 & 3 & 4 & 5 & 6 & 8 &12\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $s\ge7$ induction gives $3m\le 2^s$ and $S_L\le D_L2^s$ with
+\[
+ (D_4,D_3,D_2,D_1)
+ =\left(\frac23,\frac{146}{375},\frac{1279}{6000},\frac{1339}{12000}\right).
+\]
+Indeed dimension seven supplies the base, and the induction uses
+$(D_4+2/3)/2=D_4$ and $(D_{L+1}+\psi_{L-1})/2=D_L$ for $L<4$.
+
+\subsection{Reciprocal density up to sixteen}
+Set $R=2^s/m$ for $m>0$. We have
+\[
+ \frac{2w}{m}-\log m\ge \log R+L-D_LR.
+\]
+For $s\ge7$ and $R\le16$ use the following three intervals.
+By concavity it suffices to check the endpoints. In order at the four
+knots use $19/12,23/10,33/10,4$ as lower bounds on the logarithms,
+verified by raising to integer powers. The last two columns give
+the resulting margins above $16/5$.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$L$ & Left & Right & Left margin & Right margin\\
+\midrule
+3 & 3 & 5 & $323/1500$ & $23/150$\\
+2 & 5 & $197/20$ & $41/1200$ & $37/120000$\\
+1 & $197/20$ & 16 & $217/240000$ & $11/750$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\clearpage
+\section{Small and sparse families}\label{sparse}
+We prove by induction on the dimension $s$ that for $m\ge5$,
+\begin{equation}\label{need}
+ 2w\ge J(m)+\tfrac{16}5m .
+\end{equation}
+In dimension at most six the table in Section~\ref{parity} gives
+$m\le19$ and $2w\ge\max(8m-12,9m-24)$. On $[5,16]$ use the chord
+of $J$ and $\log5\le7/3$ to get $J(m)+16m/5\le8m-12$.
+On $[16,19]$ use the chord on $[16,32]$ to get
+$J(m)\le6m-32$, so $9m-24$ suffices.
+For $5\le m\le7$ in arbitrary dimension shrink the ground to the
+top row, the union of all rows. If its size is at least seven,
+$w\ge7+3(m-2)\ge4m-6$ since every nonempty row has size at
+least three. Smaller top rows are covered by the dimension bound.
+
+Section~\ref{parity} also proves~\eqref{need} for $s\ge7$ and $R\le16$.
+Assume $s\ge7$, $m\ge8$, $R\ge16$ and split as in~\eqref{faces}.
+When $b=0$ use induction on $A$. When $a\le4$ we have
+\[
+ 2w(A)\ge J(a)+4(a-1),\qquad
+ 2(w(B)+b)\ge J(b)+(4+\log3)b.
+\]
+For the first bound the nontrivial cases $a=2,3,4$ have
+$w(A)\ge3,7,10$, respectively. Two distinct nonempty rows force
+the top to have size at least four. The second bound follows from
+\eqref{ordinary} with $q=3b$. Since $J(m)-J(a)-J(b)\le m$ by
+binary entropy and
+\[
+ 4(a-1)+(4+19/12)b\ge(1+16/5)(a+b)
+ \quad\text{for }a\le4,\ a+b\ge8,
+\]
+this proves~\eqref{need} in these cases.
+
+For the rest assume $a\ge5,b>0$. By the induction hypothesis on $A$
+it suffices to prove
+\begin{equation}\label{increment}
+ 2(w(B)+b)\ge J(a+b)-J(a)+\tfrac{16}5 b .
+\end{equation}
+Put $q=\max(a,3b)$, so $qh\le bN$ by~\eqref{faces}.
+\subsection{Small shadow}
+If $6h\le N$, take $\beta=3$ in~\eqref{ordinary} to obtain
+$2w(B)\ge b(\log q+3)$. By convexity we may shift the increment
+of $J$ to $q$ and then use the chord on $[q,4q/3]$. Hence
+\[
+ J(a+b)-J(a)\le J(q+b)-J(q)
+ \le b(\log q+4\log(4/3)).
+\]
+Using $\log3\ge19/12$ gives~\eqref{increment} with slack at least
+$2b/15$. The other two ranges use the transfer term in
+Proposition~\ref{paid}.
+\clearpage
+\subsection{Reciprocal density at least sixty-four}
+Suppose $6h\ge N$ and $R\ge64$. At $t=0$ use $\gamma\ge3/5$
+in~\eqref{debit} and then apply~\eqref{ordinary}. We obtain
+\[
+ T\ge-\tfrac25 O_*,\qquad
+ 2w(B)\ge b(\tfrac25\log q+\tfrac35 n).
+\]
+Both $J(a+b)-J(a)$ and $a\log(1+b/a)$ increase in $a$, the first
+by convexity and the second by concavity of $\log(1+x)$ and its
+value at zero. Take their weighted mean with weights $2/5,3/5$
+and replace $a$ by $q$. This gives
+\[
+ J(a+b)-J(a)-\tfrac35 b\log(a+b)
+ \le \tfrac25b\log q+(q+2b/5)\log(1+b/q).
+\]
+For $0\le u\le1/3$ we have $\ln(1+u)\le u/(1+3u/8)$, by comparing
+derivatives and using $(1+3u/8)^2\le1+u$. Also $1/\ln2<13/9$,
+for example by integrating the first three terms of the geometric
+series for $2/(1-x^2)$ from zero to $1/3$. As $q\ge3b$,
+\[
+ (q+2b/5)\log(1+b/q)
+ \le\tfrac{30}{29}\tfrac{501}{500}(q+3b/8)\log(1+b/q)
+ \le\tfrac{30}{29}\tfrac{501}{500}\tfrac{13}{9}b
+ \le\tfrac32 b .
+\]
+Since $n-\log m\ge5$, the margin in~\eqref{increment} per upper row
+is at least $2+3-3/2-16/5=3/10$.
+
+\subsection{The remaining interval}
+Suppose $6h\ge N$ and $16\le R\le64$. Take $(c,\psi)=(5,1/100)$
+if $5h\ge N$ and $(6,1/125)$ otherwise. By~\eqref{faces} and
+Proposition~\ref{scores}, $a\le cb$ and $T\ge-\psi N$.
+Thus $N/b\le(c+1)R/2$ and
+\[
+ J(a+b)-J(a)=b\log m+a\log(1+b/a)
+             \le b(\log m+c\log(1+1/c)).
+\]
+From $2(w(B)+b)=T+(n+2)b$ the margin in~\eqref{increment}
+per upper row is at least
+\[
+ 1+\log R-c\log(1+1/c)-\psi(c+1)R/2-16/5 .
+\]
+By concavity use the endpoints and the power comparisons
+$\log(6/5)\le5/19$ and $\log(7/6)\le9/40$.
+\begin{center}
+\begin{tabular}{@{}ccrr@{}}
+\toprule
+$c$ & $\psi$ & Margin at $16$ & Margin at $64$\\
+\midrule
+5 & $1/100$ & $2/475$ & $268/475$\\
+6 & $1/125$ & $1/500$ & $329/500$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves~\eqref{increment} and completes the induction for~\eqref{need}.
+\clearpage
+\section{Conclusion and a limitation of the method}
+\begin{proof}[Proof of Theorems~\ref{internal} and~\ref{main}]
+If~\eqref{need} holds with equality, then
+$m^{5m}2^{16m}=2^{10w}$. Thus $m=2^k$ and $5km+16m=10w$,
+forcing $5\mid m$, a contradiction. This proves Theorem~\ref{internal}.
+
+Suppose $\F$ has a nonempty row and no abundant point.
+Then $|\F|\ge5$. Otherwise every point occurs at most once, and
+the union of all rows is itself a row. Only that row and possibly
+the empty row can occur, giving an abundant point.
+By Lemma~\ref{necessary} and Theorem~\ref{internal}, the hypothesis
+in~\eqref{mean} fails. Adjoining the empty set preserves union
+closure, total size and the absence of an abundant point. The same
+argument therefore applies to the other count.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{barrier}]
+Let $\F$ be increasing on $V$, $n=|V|\ge1$, and satisfy~\eqref{avoid}.
+Adding $i$ injects rows missing it into rows containing it.
+The latter are exactly $U_i(V)$. Therefore $3m<2^n$.
+Since $|\uparrow\F|=m$, Lemma~\ref{plain} with $\beta=2$ and
+$q=3m$ gives
+\[
+ 2w(\F)\ge m(\log m+\log3+2).
+\]
+Equality would give $2^{2w(\F)}=(12m)^m$, impossible by divisibility
+by three.
+
+For the reverse bound begin with the empty family in dimension zero.
+Add two new coordinates, putting the old family in face $10$, the
+whole old cube in face $11$ and no rows in either other face.
+This preserves increasingness. In old dimension $r$ with count $p$
+and total size $w_0$, the new count is $p+2^r$ and total size is
+$w_0+p+(r/2+2)2^r$. Thus after $t$ steps the resulting increasing
+family $P_t$ on $r=2t$ points satisfies
+\[
+ 3p+1=2^r,\qquad 2w(P_t)=(r+2)p .
+\]
+Now form $\F_t$ by taking all unions of a row in $P_t$ with a
+nonempty subset of $t$ further points. This family is increasing.
+If $S$ contains a new point choose it for $i$. The old part of a
+set in $U_i(S)$ must lie in $P_t$. The proportion of allowed old
+parts is at most $p/2^r$ since freely adding the omitted old points
+preserves membership. Thus $|U_i(S)|/2^{|S|}\le p/2^{r+1}<1/6$.
+If $S$ is entirely old it contains no row. This proves~\eqref{avoid}.
+
+The count $m=p(2^t-1)$ is unbounded, and by adding the means on
+the two factors we obtain
+\[
+ \frac{w(\F_t)}m-\frac12\log m
+ =1+\frac12\log3+\frac12\log\frac{2^{2t}}{2^{2t}-1}
+     +\frac{t}{2(2^t-1)}+\frac12\log\frac{2^t}{2^t-1}.
+\]
+For an explicit error bound, note that
+$\tfrac12\log((x+1)/x)\le1/(x+1)$ for $x\ge3$, since
+$\ln(1+1/x)\le1/x$ and $\ln2>2/3$. For integers $t\ge4$ we have
+$t^2\le 2^t$ by induction. Hence the last three terms sum to at most
+$2^{-2t}+t/(2(2^t-1))+2^{-t}\le3/t$. This proves the assertion
+for every cutoff $M$.
+\end{proof}
+\clearpage
+\section{Verification and provenance}
+The accompanying \tree{} is pinned to revision
+\href{https://github.com/shenhuang343/frankl/commit/\rev}{\texttt{b9f114a6}}
+of the \href{https://github.com/shenhuang343/frankl}{Frankl research repository}.
+The \src{formal/README.md}{formalization guide} gives the build procedure.
+The results here have proofs in Lean 4 with Mathlib. The formal proof
+of the main criterion assumes neither the result of an enumeration nor
+the validity of the external papers.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \sid{InsideDensity} proves the necessary condition.
+\sid{UnionImage}, \sid{CutTransfer}, \sid{CutEntry} and \sid{HeightPayment}
+cover the image inequality and the boundary arguments.
+\item \sid{LayerCases} and \sid{LayerCaps} combine the class bounds.
+The individual comparisons are in \sid{LayerTwo}, \sid{LayerOne},
+\sid{LayerZero} and \sid{LayerExtra}. They use affine inequalities
+in $z,\gamma$ and exact rational arithmetic.
+\item \sid{EvenLimits} and \sid{LevelInduction} cover parity and induction.
+In \sid{MeanCriterion}, the namespace
+\texttt{Frankl.LevelGap} contains \texttt{full\_gap} for
+Theorem~\ref{internal}, and \texttt{abundant} and \texttt{augmented}
+for Theorem~\ref{main}. Theorem~\ref{barrier} is
+\texttt{Frankl.Avoidance.limit} in \sid{ShadowBarrier}.
+\end{itemize}
+The \src{formal/Audit.lean}{project audit} lists 2300 statements.
+The \src{formal/kernels.json}{kernel report} covers these and their
+dependencies. The count includes other work in the repository.
+It does not measure how many statements are needed for this paper.
+
+The separate \src{average/levels.py}{Python calculation} checks the
+rational table, parity, logarithm comparisons and sample integer
+thresholds. The \src{average/minimum.cpp}{finite enumeration} checks
+the upper-face inequalities through six points. In dimension six it
+tests $18{,}081{,}127$ labelled nonempty families of nonempty rows
+satisfying union closure and~\eqref{avoid}. The
+\src{average/verification.md}{verification notes} describe the limits
+of these checks.
+
+\paragraph{Provenance.}
+OpenAI Codex developed the arguments and generated most of the text,
+formal proofs and computational checks in the project of Shenhao
+Huang. This research draft has not undergone independent human peer review.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{ag}
+A.~Aguilera, \emph{Frankl's conjecture at cube density $5/48$ and with
+bounded numbers of generators},
+\href{https://hexagonmath.org/2612.08211v1}{Hexagon 2612.08211v1} (2026).
+\bibitem{survey}
+H.~Bruhn and O.~Schaudt, \emph{The journey of the union-closed sets
+conjecture}, Graphs Combin. \textbf{31} (2015), 2043--2074.
+\href{https://arxiv.org/abs/1309.3297}{arXiv:1309.3297}.
+\bibitem{long}
+C.~D.~Long, \emph{Frankl's conjecture at cube density $3/50$},
+\href{https://hexagonmath.org/2612.08301v2}{Hexagon 2612.08301v2} (2026).
+\bibitem{luraz}
+K.~Lu and A.~Raz, \emph{Note on the union-closed sets conjecture
+and Reimer's average set size theorem},
+\href{https://arxiv.org/abs/2405.10639v2}{arXiv:2405.10639v2} (2024).
+\bibitem{reimer}
+D.~Reimer, \emph{An average set size theorem}, Combin. Probab. Comput.
+\textbf{12} (2003), 89--93.
+\end{thebibliography}
+\endgroup
+\end{document}

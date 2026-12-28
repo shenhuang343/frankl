@@ -14,6 +14,8 @@
 
 **反例至少含 701 个集合，十六列极小反例删两列至少损失 17 行** · [19 页英文研究稿](docs/frankl-projections-v1.pdf) · [TeX 源码](docs/frankl-projections-v1.tex) · [论文引用版本的代码和证书](https://github.com/shenhuang343/frankl/tree/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79)
 
+**Frankl 猜想在 Reimer 平均大小下界附近成立，附加常数为 8/5** · [15 页英文研究稿](docs/frankl-average-v1.pdf) · [TeX 源码](docs/frankl-average-v1.tex) · [中文证明](average/levels-zh.md) · [引用版本的代码和形式化证明](https://github.com/shenhuang343/frankl/tree/b9f114a64c9e790c19724d04522aef0ea55107f3b2d584a020aedac24547c4bf)
+
 从极小反例入手，可先读[十四点的另一证明](rows/fourteen-zh.md)、[653 行推导](rows/fifteen-zh.md)、[685 行推导](rows/seventh-zh.md)、[701 行推导](rows/ten-zh.md)和[不调用十五点排除定理的 731 行推导](rows/band-zh.md)。若关注香农熵方法，[二元熵余项](rows/golden-zh.md)有完整的 Lean 证明。[短标签估计](signals/proof-zh.md)给出了另一种带条件的频率下界。
 
 | 主要结果 | 中文 | English | 核验 · Checks |

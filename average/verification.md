@@ -254,3 +254,29 @@ python3 -IBS average/levels.py | diff -u average/levels.txt -
 The [Python program](levels.py) uses rational arithmetic and bit counts. It tests each of nine class sizes at four vertices for each of eleven mixtures and at a single vertex for each of the remaining two. The 414 margins include zero. It also checks all 5,888 combinations through class size 128, verifies the slope bound at infinity, and detects two deliberately invalid modifications. It recomputes the recurrence with parity, the logarithm comparisons by powers, the upper and lower bounds at the interval endpoints and the examples. It compares all 30 data rows of each article with those calculations.
 
 The extended [C++ enumeration](minimum.cpp) checks the integer criterion with each row count of at least five and the low-dimensional inequalities. For each nonzero minimum shadow it verifies the improved upper-face scores. Where $7h\ge N$ in the notation of the proof, it computes the boundary of every prefix of the classes ordered by size, taking equal sizes together. It checks (4) directly at zero and at the reciprocals of $1,2,3,4,8,16,32,64$. The [counts](minimum.txt) include 20,235,462 choices of a minimum on six points across 18,081,127 labelled nonempty families of nonempty rows satisfying the internal condition. These finite checks supplement the arbitrary-dimensional proof.
+
+## Average size preprint
+
+The [15-page preprint](../docs/frankl-average-v1.pdf) ([TeX](../docs/frankl-average-v1.tex)) cites [revision b9f114a6](https://github.com/shenhuang343/frankl/tree/b9f114a64c9e790c19724d04522aef0ea55107f3b2d584a020aedac24547c4bf). Its Theorems 1 and 2 are covered by [Level sets and parity](#level-sets-and-parity), Theorem 3 by [Increasing families](#increasing-families). The [table comparison](check_preprint.py) reads the TeX and compares the four tables, the example for row 2C at class size 3, and the two integer thresholds with the rational program. It does not check the prose.
+
+From the repository root use
+
+```sh
+set -e
+python3 -IBS average/check_preprint.py
+d=$(mktemp -d)
+p=frankl-average-v1
+cp "docs/$p.tex" "$d"
+export SOURCE_DATE_EPOCH=1798416000 FORCE_SOURCE_DATE=1
+(
+  cd "$d"
+  for i in 1 2 3
+  do
+    pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode \
+      -file-line-error "$p.tex" > build.log
+  done
+)
+cmp "$d/$p.pdf" "docs/$p.pdf"
+```
+
+Byte comparison depends on the TeX engine, packages and fonts. The archived PDF has SHA-256 `a353ab3b4eb35ba294e6228ed5a9a846b10e566d15548dce515a39e1a29b0d80`.
