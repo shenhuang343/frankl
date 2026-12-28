@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](golden-zh.md) · [Lean theorem](../formal/Frankl/GoldenPair.lean) · [Application](range.md)
 
+To reproduce the numerical coefficient bounds from the repository root, run [the rational checker](check_golden.py) with `python3 rows/check_golden.py` (Python 3.10+, standard library only). This checks the tangent certificate. The analytic argument and the Lean proof are separate.
+
 Use natural logarithms and $h(x)=-x\log x-(1-x)\log(1-x)$ with $0\log 0=0$. Write
 $$
  r=(\sqrt5-1)/2,\quad \phi=1+r,\qquad C(x)=x(1-x)(x-r)^2.

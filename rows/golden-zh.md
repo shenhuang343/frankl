@@ -2,6 +2,8 @@
 
 **AI 研究稿，未经人工同行评审。** [English](golden.md) · [Lean 主定理](../formal/Frankl/GoldenPair.lean) · [行数证明](range-zh.md)
 
+在仓库根目录运行 `python3 rows/check_golden.py` 可复算系数区间。[复算脚本](check_golden.py) 只用 Python 3.10 及以上版本的标准库，核对切线证书的数值部分。完整证明见下文和 Lean 文件。
+
 设 $h(x)=-x\log x-(1-x)\log(1-x)$，用自然对数，约定 $0\log 0=0$。写
 $$
  r=\frac{\sqrt5-1}2,\qquad \phi=1+r,\qquad

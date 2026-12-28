@@ -98,14 +98,17 @@ footer{border-top:2px solid #00685c;border-bottom:none;padding-top:17px;font-wei
 <p lang="zh">补入空集后，密度达到 4% 的并封闭族中，除分划代数外，总有一个元素出现在原族严格过半的成员中。</p>
 <div class="links"><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/envelope/README.md">Density proof</a><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/envelope/proof-zh.md" lang="zh">中文证明</a><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/envelope/verify.py">Certificate checker</a></div></div>
 </section>
-<section>
+<section id="entropy">
 <div class="label">02 &nbsp; Entropy</div>
 <div><h2>A Chase–Lovett remainder in Lean&nbsp;4</h2>
 <p>Let <i>h</i> be binary entropy in natural units, <i>r</i> = (√5 − 1)/2 and <i>C</i>(<i>x</i>) = <i>x</i>(1 − <i>x</i>)(<i>x</i> − <i>r</i>)². For <i>x</i> and <i>y</i> in [0, 1], the proof strengthens the Chase–Lovett inequality.</p>
 <div class="equation"><span>h(xy) ≥ ((1 + r)/2)[xh(y) + yh(x)]</span> <span>+ (c/2)[yC(x) + xC(y)]</span> <span>+ (xy/4)(x − y)²</span></div>
 <p>With the last term fixed, the supremum of admissible coefficients lies in [0.891549285189268902, 0.891549285189268903). The lower endpoint works for all such pairs.</p>
 <p lang="zh">在固定上述余项形式和对数底数后，最优系数落在宽度为 10<sup>−18</sup> 的区间内。不等式和系数区间均有 Lean 证明。</p>
-<div class="links"><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/rows/golden.md">Entropy proof</a><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/rows/golden-zh.md" lang="zh">中文证明</a><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/formal/Frankl/GoldenPair.lean">GoldenPair.lean</a></div></div>
+<div class="links"><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/rows/golden.md">Entropy proof</a><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/rows/golden-zh.md" lang="zh">中文证明</a><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/formal/Frankl/GoldenPair.lean">GoldenPair.lean</a></div>
+<p><strong>Check the coefficient.</strong> Run <code>python3 rows/check_golden.py</code> from the current repository root with Python 3.10 or later. The script uses exact fractions to check the tangent bounds. The Lean proofs also cover the analytic argument.</p>
+<div class="links"><a href="https://github.com/shenhuang343/frankl/blob/main/rows/check_golden.py">Rational checker</a><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/formal/Frankl/GoldenPair.lean#L50-L54">Lean inequality</a><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/formal/Frankl/GoldenPair.lean#L121-L126">Lean coefficient interval</a></div>
+<p>Know an earlier bound with the same correction terms, or found a discrepancy? Please <a href="https://github.com/shenhuang343/frankl/issues/new?title=Chase%E2%80%93Lovett%20remainder%20%E2%80%94%20">share a reference or a reproducible example</a>.</p></div>
 </section>
 <section>
 <div class="label">03 &nbsp; Size</div>
