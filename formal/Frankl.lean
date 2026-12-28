@@ -84,3 +84,4 @@ public import Frankl.ThreeMarks
 public import Frankl.TwoBases
 public import Frankl.LiftEdges
 public import Frankl.RetainedLoss
+public import Frankl.RelativeRows

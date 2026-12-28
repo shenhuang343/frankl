@@ -3237,3 +3237,102 @@ import Frankl
 #check Frankl.RetainedLoss.lift_budget
 #check Frankl.RetainedLoss.gain_form
 #check Frankl.RetainedLoss.parallel
+
+#print axioms Frankl.UnionImage.cone_mono
+#print axioms Frankl.UnionImage.faces
+#print axioms Frankl.UnionImage.expand
+#print axioms Frankl.UnionImage.cone_faces
+#print axioms Frankl.UnionImage.lower
+#print axioms Frankl.UnionImage.upper
+#print axioms Frankl.UnionImage.product_step
+#print axioms Frankl.UnionImage.product
+#print axioms Frankl.UnionImage.stable
+#print axioms Frankl.UnionImage.grow
+#print axioms Frankl.UnionImage.push
+#print axioms Frankl.UnionImage.retained
+#print axioms Frankl.UnionImage.within
+#print axioms Frankl.UnionImage.no_collision
+#print axioms Frankl.UnionImage.survives
+#print axioms Frankl.UnionImage.reflects
+#print axioms Frankl.UnionImage.more
+#print axioms Frankl.UnionImage.rise
+#print axioms Frankl.UnionImage.Representation.injective
+#print axioms Frankl.UnionImage.Representation.under
+#print axioms Frankl.UnionImage.raised_subset
+#print axioms Frankl.UnionImage.inverse
+#print axioms Frankl.UnionImage.turn
+#print axioms Frankl.UnionImage.reverse_inj
+#print axioms Frankl.UnionImage.Representation.cost
+#print axioms Frankl.UnionImage.bounds
+#print axioms Frankl.UnionImage.separate
+#print axioms Frankl.UnionImage.gap_card
+#print axioms Frankl.UnionImage.Representation.intervals
+#print axioms Frankl.UnionImage.combined
+#print axioms Frankl.UnionImage.supporting_line
+#print axioms Frankl.UnionImage.linear_row
+#print axioms Frankl.UnionImage.rank_bound
+#print axioms Frankl.UnionImage.binary_profile
+#print axioms Frankl.UnionImage.log_profile
+#print axioms Frankl.UnionImage.log_row
+#print axioms Frankl.UnionImage.refined
+#print axioms Frankl.UnionImage.average
+#print axioms Frankl.UnionImage.reimer
+#print axioms Frankl.UnionImage.upper_stable
+#print axioms Frankl.UnionImage.upper_family
+#print axioms Frankl.UnionImage.edge_stable
+#print axioms Frankl.UnionImage.edges
+#print axioms Frankl.UnionImage.edges_at
+#print axioms Frankl.UnionImage.nested_stable
+#print axioms Frankl.UnionImage.fibre_average
+#print axioms Frankl.UnionImage.fifteen
+#print axioms Frankl.UnionImage.small_cost
+#print axioms Frankl.UnionImage.score
+#check Frankl.UnionImage.cone_mono
+#check Frankl.UnionImage.faces
+#check Frankl.UnionImage.expand
+#check Frankl.UnionImage.cone_faces
+#check Frankl.UnionImage.lower
+#check Frankl.UnionImage.upper
+#check Frankl.UnionImage.product_step
+#check Frankl.UnionImage.product
+#check Frankl.UnionImage.stable
+#check Frankl.UnionImage.grow
+#check Frankl.UnionImage.push
+#check Frankl.UnionImage.retained
+#check Frankl.UnionImage.within
+#check Frankl.UnionImage.no_collision
+#check Frankl.UnionImage.survives
+#check Frankl.UnionImage.reflects
+#check Frankl.UnionImage.more
+#check Frankl.UnionImage.rise
+#check Frankl.UnionImage.Representation.injective
+#check Frankl.UnionImage.Representation.under
+#check Frankl.UnionImage.raised_subset
+#check Frankl.UnionImage.inverse
+#check Frankl.UnionImage.turn
+#check Frankl.UnionImage.reverse_inj
+#check Frankl.UnionImage.Representation.cost
+#check Frankl.UnionImage.bounds
+#check Frankl.UnionImage.separate
+#check Frankl.UnionImage.gap_card
+#check Frankl.UnionImage.Representation.intervals
+#check Frankl.UnionImage.combined
+#check Frankl.UnionImage.supporting_line
+#check Frankl.UnionImage.linear_row
+#check Frankl.UnionImage.rank_bound
+#check Frankl.UnionImage.binary_profile
+#check Frankl.UnionImage.log_profile
+#check Frankl.UnionImage.log_row
+#check Frankl.UnionImage.refined
+#check Frankl.UnionImage.average
+#check Frankl.UnionImage.reimer
+#check Frankl.UnionImage.upper_stable
+#check Frankl.UnionImage.upper_family
+#check Frankl.UnionImage.edge_stable
+#check Frankl.UnionImage.edges
+#check Frankl.UnionImage.edges_at
+#check Frankl.UnionImage.nested_stable
+#check Frankl.UnionImage.fibre_average
+#check Frankl.UnionImage.fifteen
+#check Frankl.UnionImage.small_cost
+#check Frankl.UnionImage.score

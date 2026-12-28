@@ -6912,6 +6912,193 @@ Frankl.RetainedLoss.parallel.{u_3, u_4} {J : Type u_3} [Fintype J] {V q : J → 
   (shape : ∀ (i : I), Frankl.RetainedLoss.Shape (Y i) (w i) (b i) η) (hd : ∀ (i : I), 0 ≤ d i)
   (fits : ∀ (j : J), ∑ i, d i * Y i j ≤ V j) :
   ∑ i, d i * Frankl.RetainedLoss.unitGain (Y i) (b i) ≤ Frankl.RetainedLoss.unitGain V a
+'Frankl.UnionImage.cone_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.cone_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.product_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.no_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.Representation.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.Representation.under' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.raised_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.reverse_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.Representation.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.gap_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.Representation.intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.supporting_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.linear_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.binary_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.log_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.log_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.reimer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.upper_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.upper_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.edge_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.edges_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.nested_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.fibre_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.small_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UnionImage.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.UnionImage.cone_mono.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (h : A ⊆ B) : Frankl.UnionImage.cone V A ⊆ Frankl.UnionImage.cone V B
+Frankl.UnionImage.faces.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (h : A ⊆ (insert i V).powerset) (hi : i ∉ V) : Finset.card A = (Frankl.face₀ V A).card + (Frankl.face₁ i V A).card
+Frankl.UnionImage.expand.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {X V : Finset α} {i : α} :
+  X ∈ Frankl.face₀ V B ∪ Frankl.face₁ i V B ↔ X ⊆ V ∧ (X ∈ B ∨ insert i X ∈ B)
+Frankl.UnionImage.cone_faces.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∉ V) :
+  (Frankl.UnionImage.cone (insert i V) B).card =
+    (Frankl.UnionImage.cone V (Frankl.face₀ V B)).card +
+      (Frankl.UnionImage.cone V (Frankl.face₀ V B ∪ Frankl.face₁ i V B)).card
+Frankl.UnionImage.lower.{u_1} {α : Type u_1} [DecidableEq α] {A B C : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (h : Frankl.UnionImage.Covers A B C) :
+  Frankl.UnionImage.Covers (Frankl.face₀ V A ∩ Frankl.face₁ i V A) (Frankl.face₀ V B)
+    (Frankl.face₀ V C ∩ Frankl.face₁ i V C)
+Frankl.UnionImage.upper.{u_1} {α : Type u_1} [DecidableEq α] {A B C : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (h : Frankl.UnionImage.Covers A B C) :
+  Frankl.UnionImage.Covers (Frankl.face₀ V A ∪ Frankl.face₁ i V A) (Frankl.face₀ V B ∪ Frankl.face₁ i V B)
+    (Frankl.face₀ V C ∪ Frankl.face₁ i V C)
+Frankl.UnionImage.product_step {a b c d r s t : ℕ} (a₀ : a ≤ b) (c₀ : c ≤ d) (lo : a * c ≤ r * t) (hi : b * d ≤ s * t) :
+  (a + b) * (c + d) ≤ (r + s) * (t * 2)
+Frankl.UnionImage.product.{u_1} {α : Type u_1} [DecidableEq α] {A B C : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) (c : C ⊆ V.powerset) (h : Frankl.UnionImage.Covers A B C) :
+  Finset.card A * (Frankl.UnionImage.cone V B).card ≤ Finset.card C * 2 ^ V.card
+Frankl.UnionImage.stable.{u_1} {α : Type u_1} [DecidableEq α] {P Q : Frankl.CubeFamily α} {V : Finset α}
+  (h : Frankl.LocalWeights.Stable Q P) (a : Q ⊆ V.powerset) (b : P ⊆ V.powerset) :
+  Finset.card Q * (Frankl.UnionImage.cone V P).card ≤ Finset.card P * 2 ^ V.card
+Frankl.UnionImage.grow.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X : Finset α} {i : α} :
+  X ⊆ Frankl.UnionImage.step A i X
+Frankl.UnionImage.push.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X : Finset α} {i : α}
+  (x : X ∈ A) : insert i X ∈ Frankl.UnionImage.lift A i
+Frankl.UnionImage.retained.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X : Finset α} {i : α}
+  (x : X ∈ A) (y : insert i X ∈ A) : X ∈ Frankl.UnionImage.lift A i
+Frankl.UnionImage.within.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (a : A ⊆ V.powerset) (u : i ∈ V) : Frankl.UnionImage.lift A i ⊆ V.powerset
+Frankl.UnionImage.no_collision.{u_1} {α : Type u_1} [DecidableEq α] (i : α) (A : Frankl.CubeFamily α) :
+  Set.InjOn (Frankl.UnionImage.step A i) ↑A
+Frankl.UnionImage.survives.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α}
+  (h : Frankl.UnionImage.Covers A P A) (i : α) :
+  Frankl.UnionImage.Covers (Frankl.UnionImage.lift A i) P (Frankl.UnionImage.lift A i)
+Frankl.UnionImage.reflects.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {X Y : Finset α} {i : α}
+  (h : Frankl.UnionImage.Covers A P A) (x : X ∈ A) (y : Y ∈ P) (s : Y ⊆ Frankl.UnionImage.step A i X) : Y ⊆ X
+Frankl.UnionImage.more.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {S : Finset α} {i : α}
+  (a : Frankl.UnionImage.Raised A S) : Frankl.UnionImage.Raised (Frankl.UnionImage.lift A i) (insert i S)
+Frankl.UnionImage.rise.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V S : Finset α}
+  (p : P ⊆ V.powerset) (cl : Frankl.LocalWeights.Joined P) (s : S ⊆ V) : ∃ f, Frankl.UnionImage.Representation P V S f
+Frankl.UnionImage.Representation.injective.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  {V S : Finset α} {f : Finset α → Finset α} (a : Frankl.UnionImage.Representation P V S f) : Set.InjOn f ↑P
+Frankl.UnionImage.Representation.under.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X V S : Finset α}
+  {f : Finset α → Finset α} (a : Frankl.UnionImage.Representation P V S f) (x : X ∈ P) : f X ⊆ V
+Frankl.UnionImage.raised_subset.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X V S : Finset α}
+  (r : Frankl.UnionImage.Raised A V) (x : X ∈ A) (s : S ⊆ V) : S ∪ X ∈ A
+Frankl.UnionImage.inverse.{u_1} {α : Type u_1} [DecidableEq α] {Y V : Finset α} (h : Y ⊆ V) : V \ (V \ Y) = Y
+Frankl.UnionImage.turn.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  (r : Frankl.UnionImage.Raised A V) (b : A ⊆ V.powerset) : Frankl.IsIdeal V (Frankl.UnionImage.turned V A)
+Frankl.UnionImage.reverse_inj.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  (b : A ⊆ V.powerset) : Set.InjOn (fun X => V \ X) ↑A
+Frankl.UnionImage.Representation.cost.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {f : Finset α → Finset α} (a : Frankl.UnionImage.Representation P V V f) :
+  ∑ X ∈ P, (V \ f X).card ≤ Frankl.F (Finset.card P)
+Frankl.UnionImage.bounds.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X U V S : Finset α}
+  {f : Finset α → Finset α} (a : Frankl.UnionImage.Representation P V S f) (x : X ∈ P)
+  (u : U ∈ Frankl.UnionImage.gap f X) : X ⊆ U ∧ U ⊆ f X
+Frankl.UnionImage.separate.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V S : Finset α}
+  {f : Finset α → Finset α} (a : Frankl.UnionImage.Representation P V S f) :
+  (↑P).PairwiseDisjoint (Frankl.UnionImage.gap f)
+Frankl.UnionImage.gap_card.{u_1} {α : Type u_1} [DecidableEq α] (X : Finset α) (f : Finset α → Finset α) :
+  (Frankl.UnionImage.gap f X).card = 2 ^ (f X \ X).card
+Frankl.UnionImage.Representation.intervals.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  {V S : Finset α} {f : Finset α → Finset α} (a : Frankl.UnionImage.Representation P V S f) :
+  ∑ X ∈ P, 2 ^ (f X \ X).card ≤ (Frankl.UnionImage.cone V P).card
+Frankl.UnionImage.combined.{u_1} {α : Type u_1} [DecidableEq α] {P Q : Frankl.CubeFamily α} {V : Finset α}
+  (a : Q ⊆ V.powerset) (b : P ⊆ V.powerset) (h : Frankl.LocalWeights.Stable Q P) :
+  ∃ f,
+    Frankl.UnionImage.Representation P V V f ∧
+      ∑ X ∈ P, (V \ f X).card ≤ Frankl.F (Finset.card P) ∧
+        Finset.card Q * ∑ X ∈ P, 2 ^ (f X \ X).card ≤ Finset.card P * 2 ^ V.card
+Frankl.UnionImage.supporting_line (n k : ℕ) : (k + 1) * 2 ^ n ≤ n * 2 ^ n + 2 ^ k
+Frankl.UnionImage.linear_row.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X V S : Finset α}
+  {f : Finset α → Finset α} (a : Frankl.UnionImage.Representation P V S f) (x : X ∈ P) (r : ℕ) :
+  (r + 1) * 2 ^ V.card ≤ X.card * 2 ^ V.card + (V \ f X).card * 2 ^ V.card + 2 ^ r * 2 ^ (f X \ X).card
+Frankl.UnionImage.rank_bound.{u_1} {α : Type u_1} [DecidableEq α] {P Q : Frankl.CubeFamily α} {V : Finset α}
+  (a : Q ⊆ V.powerset) (b : P ⊆ V.powerset) (h : Frankl.LocalWeights.Stable Q P) (r : ℕ) :
+  Finset.card P * (r + 1) * Finset.card Q ≤
+    (∑ X ∈ P, X.card + Frankl.F (Finset.card P)) * Finset.card Q + Finset.card P * 2 ^ r
+Frankl.UnionImage.binary_profile (m : ℕ) : 2 ^ (2 * Frankl.F m) ≤ m ^ m
+Frankl.UnionImage.log_profile (m : ℕ) : 2 * ↑(Frankl.F m) * Real.log 2 ≤ ↑m * Real.log ↑m
+Frankl.UnionImage.log_row.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X V S : Finset α}
+  {f : Finset α → Finset α} (a : Frankl.UnionImage.Representation P V S f) (x : X ∈ P) {q : ℕ} (hq : 0 < q) :
+  Real.log ↑q ≤ (↑X.card + ↑(V \ f X).card) * Real.log 2 + (↑q * 2 ^ (f X \ X).card / 2 ^ V.card - 1)
+Frankl.UnionImage.refined.{u_1} {α : Type u_1} [DecidableEq α] {P Q : Frankl.CubeFamily α} {V : Finset α}
+  (a : Q ⊆ V.powerset) (b : P ⊆ V.powerset) (h : Frankl.LocalWeights.Stable Q P) (z : Finset.Nonempty Q) :
+  ↑(Finset.card P) * Real.log ↑(Finset.card Q) ≤ (∑ X ∈ P, ↑X.card + ↑(Frankl.F (Finset.card P))) * Real.log 2
+Frankl.UnionImage.average.{u_1} {α : Type u_1} [DecidableEq α] {P Q : Frankl.CubeFamily α} {V : Finset α}
+  (a : Q ⊆ V.powerset) (b : P ⊆ V.powerset) (h : Frankl.LocalWeights.Stable Q P) (z : Finset.Nonempty Q)
+  (w : Finset.Nonempty P) :
+  Real.log ↑(Finset.card Q) / Real.log 2 - Real.log ↑(Finset.card P) / (2 * Real.log 2) ≤
+    (∑ X ∈ P, ↑X.card) / ↑(Finset.card P)
+Frankl.UnionImage.reimer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (b : P ⊆ V.powerset) (h : Frankl.LocalWeights.Joined P) (z : Finset.Nonempty P) :
+  Real.log ↑(Finset.card P) / (2 * Real.log 2) ≤ (∑ X ∈ P, ↑X.card) / ↑(Finset.card P)
+Frankl.UnionImage.upper_stable.{u_1} {α : Type u_1} [DecidableEq α] {P Q : Frankl.CubeFamily α}
+  (h : Frankl.LocalWeights.Joined Q) (u : Frankl.RankMatching.Upper Q P) : Frankl.LocalWeights.Stable Q P
+Frankl.UnionImage.upper_family.{u_1} {α : Type u_1} [DecidableEq α] {P Q : Frankl.CubeFamily α} {V : Finset α}
+  (a : Q ⊆ V.powerset) (h : Frankl.LocalWeights.Joined Q) (u : Frankl.RankMatching.Upper Q P) (w : Finset.Nonempty P) :
+  Real.log ↑(Finset.card Q) / Real.log 2 - Real.log ↑(Finset.card P) / (2 * Real.log 2) ≤
+    (∑ X ∈ P, ↑X.card) / ↑(Finset.card P)
+Frankl.UnionImage.edge_stable.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α}
+  (h : Frankl.LocalWeights.Joined A) (i : α) :
+  Frankl.LocalWeights.Stable (Frankl.BasePattern.without A i) (Frankl.BasePattern.bases A i)
+Frankl.UnionImage.edges.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) (h : Frankl.LocalWeights.Joined A) (i : α) (r : ℕ) :
+  (Frankl.BasePattern.bases A i).card * (r + 1) * (Frankl.BasePattern.without A i).card ≤
+    (∑ X ∈ Frankl.BasePattern.bases A i, X.card + Frankl.F (Frankl.BasePattern.bases A i).card) *
+        (Frankl.BasePattern.without A i).card +
+      (Frankl.BasePattern.bases A i).card * 2 ^ r
+Frankl.UnionImage.edges_at.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (a : A ⊆ V.powerset) (h : Frankl.LocalWeights.Joined A) {u : ℕ} (hu : u ≤ (Frankl.BasePattern.without A i).card)
+  (r : ℕ) :
+  (Frankl.BasePattern.bases A i).card * (r + 1) * u ≤
+    (∑ X ∈ Frankl.BasePattern.bases A i, X.card + Frankl.F (Frankl.BasePattern.bases A i).card) * u +
+      (Frankl.BasePattern.bases A i).card * 2 ^ r
+Frankl.UnionImage.nested_stable.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {Z V : Finset α}
+  (h : Frankl.LocalWeights.Joined A) :
+  Frankl.LocalWeights.Stable (Frankl.UnionImage.below A V Z) (Frankl.LocalWeights.fibre A V Z)
+Frankl.UnionImage.fibre_average.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {Z V : Finset α}
+  (h : Frankl.LocalWeights.Joined A) (w : (Frankl.LocalWeights.fibre A V Z).Nonempty) :
+  Real.log ↑(Frankl.UnionImage.below A V Z).card / Real.log 2 -
+      Real.log ↑(Frankl.LocalWeights.fibre A V Z).card / (2 * Real.log 2) ≤
+    (∑ X ∈ Frankl.LocalWeights.fibre A V Z, ↑X.card) / ↑(Frankl.LocalWeights.fibre A V Z).card
+Frankl.UnionImage.fifteen.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (a : A ⊆ V.powerset) (h : Frankl.LocalWeights.Joined A) (hu : 366 ≤ (Frankl.BasePattern.without A i).card)
+  (e : (Frankl.BasePattern.bases A i).card = 15) : 102 ≤ ∑ X ∈ Frankl.BasePattern.bases A i, X.card
+Frankl.UnionImage.small_cost {e : ℕ} (lo : 5 ≤ e) (hi : e ≤ 26) : 5 * Frankl.F e ≤ 11 * e
+Frankl.UnionImage.score.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (a : A ⊆ V.powerset) (h : Frankl.LocalWeights.Joined A) (hu : 366 ≤ (Frankl.BasePattern.without A i).card)
+  (lo : 5 ≤ (Frankl.BasePattern.bases A i).card) (hi : (Frankl.BasePattern.bases A i).card ≤ 26) :
+  5149 + 133 * (Frankl.BasePattern.bases A i).card < 8 * 731 + 99 + 16 * ∑ X ∈ Frankl.BasePattern.bases A i, X.card
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
@@ -6946,11 +7133,13 @@ replaying Frankl.ZeroTrace
 replaying Frankl.RowPower
 replaying Frankl.Window
 replaying Frankl.TracePolynomial
+replaying Frankl.RelativeRows
 replaying Frankl.SignalHistory
 replaying Frankl.BlockLift
 replaying Frankl.Finite
 replaying Frankl.Eleven
 replaying Frankl.CommonBlocks
+replaying Frankl.Rising
 replaying Frankl.StopRanks
 replaying Frankl.SignalTree
 replaying Frankl.TrianglePrice
@@ -7056,9 +7245,11 @@ replaying Frankl.TraceTransform
 replaying Frankl.CommonMixture
 replaying Frankl.BlockKernel
 replaying Frankl.RankPolynomial
+replaying Frankl.UnionImage
 replaying Frankl.LaterTrace
 replaying Frankl.TriangleBits
 replaying Frankl.CommonThreshold
+replaying Frankl.RelativeSize
 replaying Frankl.EmptyTilt
 replaying Frankl.SignalSharp
 replaying Frankl.Discount

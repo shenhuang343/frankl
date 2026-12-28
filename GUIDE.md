@@ -4,7 +4,7 @@
 
 ## Scope and dependencies
 
-These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [1617 separately checked statements](formal/README.md) cover the quantitative binary entropy bound, the two reductions from pointwise tests to bounds for column distances, selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
+These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [1666 separately checked statements](formal/README.md) cover the quantitative binary entropy bound, the two reductions from pointwise tests to bounds for column distances, selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
 
 ## Counterexample size and ground sets
 
@@ -17,6 +17,7 @@ for i in 1 2 3; do
 done
 ```
 
+- [Relative average size](average/README.md) gives the mean size in a union-closed family preserved under unions with another family. The [Lean proof](formal/Frankl/RelativeSize.lean) includes Reimer's theorem. An [application](average/README.md#4-two-applications) bounds the sum of the sizes of fifteen edge bases from below by 102 in a global minimum.
 - The [731-member argument](rows/band.md) lifts projected edges to disjoint pairs on sixteen columns. It also uses middle-position entropy on fifteen columns and retains the divergence after pricing internal rows on larger grounds. The third-largest degree is at least 365. See the [reproduction guide](rows/verification.md#extension-to-731), [pair lifting](formal/Frankl/LiftEdges.lean) and [divergence lemmas](formal/Frankl/RetainedLoss.lean).
 - [Six free among ten](free/six_in_ten.md) holds through 1,094 members. The [two calculations](free/verification.md#six-among-ten) also check the internal bounds in the nine-column alternative.
 - The [two-base theorem](rows/cover.md) applies to every number of complete edges. It bounds the original degree of any other column missed by two selected bases. The [Lean proof](formal/Frankl/TwoBases.lean) includes the score estimate and the equality case.
