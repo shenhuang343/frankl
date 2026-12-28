@@ -1,12 +1,34 @@
 cff-version: 1.2.0
 message: >-
-  Please credit this repository as "Shenhao Huang with Codex".
+  Please cite the archived technical note using its version DOI.
+  Project credit is "Shenhao Huang with Codex".
   For a specific result, cite the note title, theorem or section, assumptions
   and the permanent link to the revision used.
 title: "Partial results on Frankl's union-closed sets conjecture"
 authors:
   - family-names: Huang
     given-names: Shenhao
+version: "snapshot-2026-12-28"
+date-released: "2026-12-28"
+doi: "10.5281/zenodo.25703331"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25703330"
+    description: "Zenodo DOI for all versions"
+preferred-citation:
+  type: report
+  authors:
+    - family-names: Huang
+      given-names: Shenhao
+  title: "Partial results on Frankl's union-closed sets conjecture"
+  publisher:
+    name: Zenodo
+  year: 2026
+  date-released: "2026-12-28"
+  version: "snapshot-2026-12-28"
+  doi: "10.5281/zenodo.25703331"
+  url: "https://doi.org/10.5281/zenodo.25703331"
+  notes: "Technical note. Shenhao Huang with Codex. Research drafts without independent human peer review."
 repository-code: "https://github.com/shenhuang343/frankl"
 url: "https://github.com/shenhuang343/frankl"
 abstract: >-

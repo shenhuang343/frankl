@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Partial results on Frankl’s union-closed sets conjecture | Shenhao Huang with Codex</title>
 <meta name="author" content="Shenhao Huang with Codex">
+<meta name="citation_title" content="Partial results on Frankl's union-closed sets conjecture">
+<meta name="citation_author" content="Huang, Shenhao">
+<meta name="citation_publication_date" content="2026/12/28">
+<meta name="citation_publisher" content="Zenodo">
+<meta name="citation_doi" content="10.5281/zenodo.25703331">
+<link rel="alternate" type="application/x-bibtex" href="Frankl-Zenodo.bib" title="BibTeX citation">
 <meta name="description" content="Research drafts on Frankl’s union-closed sets conjecture, including a 4% density threshold, a Lean 4 proof of a Chase–Lovett remainder and counterexample size bounds.">
 <meta property="og:title" content="Partial results on Frankl’s union-closed sets conjecture">
 <meta property="og:description" content="Bilingual notes, numerical certificates and Lean 4 proofs of selected results. Frankl 并闭集猜想的部分结果。">
@@ -12,7 +18,14 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "CreativeWork",
+  "@type": "Report",
+  "@id": "https://doi.org/10.5281/zenodo.25703331",
+  "identifier": "10.5281/zenodo.25703331",
+  "version": "snapshot-2026-12-28",
+  "datePublished": "2026-12-28",
+  "publisher": {"@type":"Organization","name":"Zenodo"},
+  "genre": "Technical note",
+  "isPartOf": {"@type":"CreativeWork","@id":"https://doi.org/10.5281/zenodo.25703330"},
   "name": "Partial results on Frankl’s union-closed sets conjecture",
   "alternateName": "Frankl 并闭集猜想的部分结果",
   "author": {"@type": "Person", "name": "Shenhao Huang"},
@@ -61,16 +74,17 @@ footer{border-top:2px solid #00685c;border-bottom:none;padding-top:17px;font-wei
 <p lang="zh">Frankl 并闭集猜想（并封闭集族猜想）的一般情形仍未解决。这里汇集部分结果、中英文证明、数值证书和部分命题的 Lean 4 形式化证明。研究稿尚未经人工同行评审。</p>
 <nav aria-label="Research materials">
 <a href="Frankl-Shenhao-Huang.pdf">One-page summary (PDF)</a>
-<a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/README.md#english-guide">English guide</a>
-<a lang="zh" href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/README.md">中文全文</a>
-<a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/CITATION.cff">Citation</a>
+<a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/README.md#english-guide">English guide</a>
+<a lang="zh" href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/README.md">中文全文</a>
+<a href="https://doi.org/10.5281/zenodo.25703331">Zenodo DOI</a>
+<a href="#citation">Cite / 引用</a>
 </nav>
 <section>
 <div class="label">01 &nbsp; Density</div>
 <div><h2>A strict majority at 4% density</h2>
 <p>Count the empty set once, adjoining it if necessary, and divide the resulting family size by 2<sup>n</sup>, where <i>n</i> is the size of the union. At density at least 0.0399834375, the draft gives a strict majority in the original family except when it consists of all unions of blocks of a partition.</p>
 <p lang="zh">补入空集后，密度达到 4% 的并封闭族中，除分划代数外，总有一个元素出现在原族严格过半的成员中。</p>
-<div class="links"><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/envelope/README.md">Density proof</a><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/envelope/proof-zh.md" lang="zh">中文证明</a><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/envelope/verify.py">Certificate checker</a></div></div>
+<div class="links"><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/envelope/README.md">Density proof</a><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/envelope/proof-zh.md" lang="zh">中文证明</a><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/envelope/verify.py">Certificate checker</a></div></div>
 </section>
 <section>
 <div class="label">02 &nbsp; Entropy</div>
@@ -79,23 +93,30 @@ footer{border-top:2px solid #00685c;border-bottom:none;padding-top:17px;font-wei
 <div class="equation"><span>h(xy) ≥ ((1 + r)/2)[xh(y) + yh(x)]</span> <span>+ (c/2)[yC(x) + xC(y)]</span> <span>+ (xy/4)(x − y)²</span></div>
 <p>With the last term fixed, the supremum of admissible coefficients lies in [0.891549285189268902, 0.891549285189268903). The lower endpoint works for all such pairs.</p>
 <p lang="zh">在固定上述余项形式和对数底数后，最优系数落在宽度为 10<sup>−18</sup> 的区间内。不等式和系数区间均有 Lean 证明。</p>
-<div class="links"><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/rows/golden.md">Entropy proof</a><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/rows/golden-zh.md" lang="zh">中文证明</a><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/formal/Frankl/GoldenPair.lean">GoldenPair.lean</a></div></div>
+<div class="links"><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/rows/golden.md">Entropy proof</a><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/rows/golden-zh.md" lang="zh">中文证明</a><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/formal/Frankl/GoldenPair.lean">GoldenPair.lean</a></div></div>
 </section>
 <section>
 <div class="label">03 &nbsp; Size</div>
 <div><h2>How small could a counterexample be?</h2>
 <p>The drafts give an alternative proof through 14 points and derive a minimum of 653 sets without invoking the 15-point exclusion theorem. The 701-member lower bound depends on that exclusion and additional local inputs.</p>
 <p lang="zh">十四点的另一证明可用于推出 653 个成员的下界。更强的 701 个成员下界仍依赖十五点排除等外部前提。</p>
-<div class="links"><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/rows/fourteen.md">14 points</a><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/rows/fifteen.md">653 sets</a><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/rows/lift.md">Conditional 701</a><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/rows/upstream.md">Assumptions</a><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/rows/verification.md">Reproduction</a></div></div>
+<div class="links"><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/rows/fourteen.md">14 points</a><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/rows/fifteen.md">653 sets</a><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/rows/lift.md">Conditional 701</a><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/rows/upstream.md">Assumptions</a><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/rows/verification.md">Reproduction</a></div></div>
 </section>
 <section>
 <div class="label">04 &nbsp; Verification</div>
 <div><h2>909 Lean statements checked by six kernels</h2>
 <p>The audit lists the statements and their axioms. The full density and size arguments also rely on written proofs and numerical checks that need independent review.</p>
 <p lang="zh">六种内核检查覆盖列出的 909 条形式化命题及其依赖。密度与反例规模的完整推导仍有待独立核验。</p>
-<div class="links"><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/formal/README.md">Lean 4 and Mathlib</a><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/formal/Audit.lean">Audit list</a><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/formal/kernels.json">Kernel report</a></div></div>
+<div class="links"><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/formal/README.md">Lean 4 and Mathlib</a><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/formal/Audit.lean">Audit list</a><a href="https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/formal/kernels.json">Kernel report</a></div></div>
 </section>
-<footer><span>Shenhao Huang with Codex · Research drafts</span><a href="https://github.com/shenhuang343/frankl/tree/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23">Source revision 7697a63182f0</a></footer>
+<section id="citation">
+<div class="label">Citation / 引用</div>
+<div><h2>Cite this snapshot</h2>
+<p>Huang, S. (2026). <i>Partial results on Frankl’s union-closed sets conjecture</i> (Version snapshot-2026-12-28) [Technical note]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25703331">https://doi.org/10.5281/zenodo.25703331</a></p>
+<p lang="zh">引用本次快照时请使用上方 DOI。引用整个项目时请选择下方的全部版本 DOI。</p>
+<div class="links"><a href="Frankl-Zenodo.bib" download>Download BibTeX</a><a href="https://github.com/shenhuang343/frankl/blob/main/CITATION.cff">CITATION.cff</a><a href="https://doi.org/10.5281/zenodo.25703330">All versions / 全部版本</a></div></div>
+</section>
+<footer><span>Shenhao Huang with Codex · Research drafts</span><a href="https://github.com/shenhuang343/frankl/tree/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460">Archived revision 33c3f9a86779</a></footer>
 </main>
 </body>
 </html>

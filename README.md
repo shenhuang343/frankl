@@ -4,6 +4,8 @@
 
 **Shenhao Huang with Codex** · 研究稿 / Research drafts · 2026 年 12 月 28 日
 
+[Zenodo DOI · 10.5281/zenodo.25703331](https://doi.org/10.5281/zenodo.25703331) · [BibTeX](docs/Frankl-Zenodo.bib) · [双语介绍 / Project page](https://shenhuang343.github.io/frankl/)
+
 给定有限个互不相同的有限集，其中至少一个非空，且任意两个集合的并仍在其中。是否总有一个元素出现在至少一半的集合中？这就是 Frankl 猜想，也称并封闭集族猜想。一般情形仍未解决。本仓库收录中英文研究稿与可复核的数值证书，尚未经人工同行评审。
 
 **Partial results on the union-closed sets conjecture.** Must some element occur in at least half the sets in every finite union-closed family of finite sets with nonempty union? These drafts study density thresholds, element frequencies and the minimum size of a counterexample. They include a Lean 4 proof of a quantitative remainder for the Chase–Lovett binary entropy inequality. The conjecture remains open. The drafts have not undergone human peer review.
@@ -439,7 +441,13 @@ Run the [50 Python commands above](#reproduction) with Python 3.10 or newer. The
 
 ## Citation
 
-Shenhao Huang with Codex. *Partial results on Frankl's union-closed sets conjecture*. [shenhuang343/frankl](https://github.com/shenhuang343/frankl) · [CITATION.cff](CITATION.cff)
+Huang, S. (2026). *Partial results on Frankl's union-closed sets conjecture* (Version snapshot-2026-12-28) [Technical note]. Zenodo. [https://doi.org/10.5281/zenodo.25703331](https://doi.org/10.5281/zenodo.25703331)
+
+[下载 BibTeX / Download BibTeX](https://shenhuang343.github.io/frankl/Frankl-Zenodo.bib) · [CITATION.cff](CITATION.cff) · [GitHub 快照 / Release](https://github.com/shenhuang343/frankl/releases/tag/snapshot-2026-12-28)
+
+引用这份快照时请使用上面的版本 DOI。引用整个项目时可使用[全部版本的 DOI](https://doi.org/10.5281/zenodo.25703330)。
+
+Use the version DOI above to cite this snapshot. For the project as a whole, use the [DOI for all versions](https://doi.org/10.5281/zenodo.25703330).
 
 引用具体结论时，请注明稿件标题、所用定理或章节及版本。打开证明文件，按 `y` 将当前链接固定到该次提交，再复制地址。引用条件下界时，请同时列明所用前提。
 
