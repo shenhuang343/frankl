@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partial results on Frankl’s union-closed sets conjecture | Shenhao Huang with Codex</title>
+<meta name="author" content="Shenhao Huang with Codex">
+<meta name="description" content="Research drafts on Frankl’s union-closed sets conjecture, including a 4% density threshold, a Lean 4 proof of a Chase–Lovett remainder and counterexample size bounds.">
+<meta property="og:title" content="Partial results on Frankl’s union-closed sets conjecture">
+<meta property="og:description" content="Bilingual notes, numerical certificates and Lean 4 proofs of selected results. Frankl 并闭集猜想的部分结果。">
+<meta property="og:type" content="article">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Partial results on Frankl’s union-closed sets conjecture",
+  "alternateName": "Frankl 并闭集猜想的部分结果",
+  "author": {"@type": "Person", "name": "Shenhao Huang"},
+  "creditText": "Shenhao Huang with Codex",
+  "inLanguage": ["en","zh"],
+  "keywords": ["union-closed sets conjecture","extremal set theory","Chase–Lovett inequality","Lean 4","并封闭集族猜想"],
+  "isBasedOn": "https://github.com/shenhuang343/frankl",
+  "encoding": {"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"Frankl-Shenhao-Huang.pdf"}
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fdfdf9;color:#112e3b;font:18px/1.55 Georgia,serif}
+main{width:min(900px,90%);margin:0 auto;padding:34px 0 44px}
+header,nav,.links,footer,.label,small{font:600 14px/1.6 system-ui,sans-serif}
+header,nav,.links,footer{display:flex;align-items:baseline;gap:10px 22px;flex-wrap:wrap}
+header,footer{justify-content:space-between;border-bottom:2px solid #00685c;padding-bottom:13px}
+a{color:#00685c;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover,a:focus-visible{color:#a23f1d}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,6.1vw,66px);letter-spacing:-.038em;line-height:1.04;margin:36px 0 18px;max-width:27ch;text-wrap:balance}
+h2{font-size:clamp(24px,3.6vw,32px);line-height:1.16;letter-spacing:-.02em;margin:0 0 10px}
+.by{font:600 16px/1.6 system-ui,sans-serif;margin:10px 0 22px}
+.lead{font-size:clamp(19px,2.3vw,23px);line-height:1.42;max-width:73ch}
+:lang(zh){font-family:system-ui,sans-serif}
+p:lang(zh){font-size:16px;line-height:1.75;color:#3f5661;margin-top:10px}
+nav{margin:22px 0 34px}
+nav a:first-child{background:#00685c;color:white;padding:9px 16px;text-decoration:none;border-radius:3px}
+nav a:first-child:hover{background:#10403b}
+section{display:grid;grid-template-columns:19% 1fr;padding:26px 0 30px;border-top:1px solid #bfccc8;gap:14px}
+.label,small{font-size:12px;letter-spacing:.1em;color:#00685c;text-transform:uppercase}
+.label{padding-top:6px}
+.links{margin-top:14px}
+.equation{background:#eaf3ee;text-align:center;padding:13px 4px;font-size:clamp(14px,2vw,19px);margin:14px 0;font-variant-numeric:tabular-nums}
+.equation span{display:inline-block}
+footer{border-top:2px solid #00685c;border-bottom:none;padding-top:17px;font-weight:400;color:#44575e}
+@media(max-width:660px){section{display:block}.label{margin-bottom:9px}header{gap:5px 15px}nav,.links{gap:11px 16px}main{padding-top:20px}body{font-size:17px}}
+</style>
+</head>
+<body>
+<main>
+<header><small>Extremal set theory</small><a href="https://github.com/shenhuang343/frankl">GitHub · shenhuang343/frankl</a></header>
+<h1>Partial results on Frankl’s <span style="white-space:nowrap">union-closed</span> sets conjecture</h1>
+<p class="by">Shenhao Huang with Codex <span style="white-space:nowrap"> · 28 December 2026</span></p>
+<p class="lead">In a finite union-closed family of finite sets with nonempty union, must some element occur in at least half the sets? The conjecture remains open. These research drafts have not undergone independent human peer review.</p>
+<p lang="zh">Frankl 并闭集猜想（并封闭集族猜想）的一般情形仍未解决。这里汇集部分结果、中英文证明、数值证书和部分命题的 Lean 4 形式化证明。研究稿尚未经人工同行评审。</p>
+<nav aria-label="Research materials">
+<a href="Frankl-Shenhao-Huang.pdf">One-page summary (PDF)</a>
+<a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/README.md#english-guide">English guide</a>
+<a lang="zh" href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/README.md">中文全文</a>
+<a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/CITATION.cff">Citation</a>
+</nav>
+<section>
+<div class="label">01 &nbsp; Density</div>
+<div><h2>A strict majority at 4% density</h2>
+<p>Count the empty set once, adjoining it if necessary, and divide the resulting family size by 2<sup>n</sup>, where <i>n</i> is the size of the union. At density at least 0.0399834375, the draft gives a strict majority in the original family except when it consists of all unions of blocks of a partition.</p>
+<p lang="zh">补入空集后，密度达到 4% 的并封闭族中，除分划代数外，总有一个元素出现在原族严格过半的成员中。</p>
+<div class="links"><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/envelope/README.md">Density proof</a><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/envelope/proof-zh.md" lang="zh">中文证明</a><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/envelope/verify.py">Certificate checker</a></div></div>
+</section>
+<section>
+<div class="label">02 &nbsp; Entropy</div>
+<div><h2>A Chase–Lovett remainder in Lean&nbsp;4</h2>
+<p>Let <i>h</i> be binary entropy in natural units, <i>r</i> = (√5 − 1)/2 and <i>C</i>(<i>x</i>) = <i>x</i>(1 − <i>x</i>)(<i>x</i> − <i>r</i>)². For <i>x</i> and <i>y</i> in [0, 1], the proof strengthens the Chase–Lovett inequality.</p>
+<div class="equation"><span>h(xy) ≥ ((1 + r)/2)[xh(y) + yh(x)]</span> <span>+ (c/2)[yC(x) + xC(y)]</span> <span>+ (xy/4)(x − y)²</span></div>
+<p>With the last term fixed, the supremum of admissible coefficients lies in [0.891549285189268902, 0.891549285189268903). The lower endpoint works for all such pairs.</p>
+<p lang="zh">在固定上述余项形式和对数底数后，最优系数落在宽度为 10<sup>−18</sup> 的区间内。不等式和系数区间均有 Lean 证明。</p>
+<div class="links"><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/rows/golden.md">Entropy proof</a><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/rows/golden-zh.md" lang="zh">中文证明</a><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/formal/Frankl/GoldenPair.lean">GoldenPair.lean</a></div></div>
+</section>
+<section>
+<div class="label">03 &nbsp; Size</div>
+<div><h2>How small could a counterexample be?</h2>
+<p>The drafts give an alternative proof through 14 points and derive a minimum of 653 sets without invoking the 15-point exclusion theorem. The 701-member lower bound depends on that exclusion and additional local inputs.</p>
+<p lang="zh">十四点的另一证明可用于推出 653 个成员的下界。更强的 701 个成员下界仍依赖十五点排除等外部前提。</p>
+<div class="links"><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/rows/fourteen.md">14 points</a><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/rows/fifteen.md">653 sets</a><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/rows/lift.md">Conditional 701</a><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/rows/upstream.md">Assumptions</a><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/rows/verification.md">Reproduction</a></div></div>
+</section>
+<section>
+<div class="label">04 &nbsp; Verification</div>
+<div><h2>909 Lean statements checked by six kernels</h2>
+<p>The audit lists the statements and their axioms. The full density and size arguments also rely on written proofs and numerical checks that need independent review.</p>
+<p lang="zh">六种内核检查覆盖列出的 909 条形式化命题及其依赖。密度与反例规模的完整推导仍有待独立核验。</p>
+<div class="links"><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/formal/README.md">Lean 4 and Mathlib</a><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/formal/Audit.lean">Audit list</a><a href="https://github.com/shenhuang343/frankl/blob/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23/formal/kernels.json">Kernel report</a></div></div>
+</section>
+<footer><span>Shenhao Huang with Codex · Research drafts</span><a href="https://github.com/shenhuang343/frankl/tree/7697a63182f0cab4da7b04b0c3d51c91e3586fd69afa529f25b12cb5f5ef5f23">Source revision 7697a63182f0</a></footer>
+</main>
+</body>
+</html>

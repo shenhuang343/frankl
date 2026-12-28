@@ -1,6 +1,6 @@
 # Frankl 猜想的部分结果（并闭集猜想） · Frankl's union-closed sets conjecture
 
-[English guide](#english-guide) · [复算 / Reproduction](#reproduction) · [Lean 4 / Mathlib](formal/README.md) · [引用 / Citation](#citation)
+[English guide](#english-guide) · [一页摘要 / PDF](docs/Frankl-Shenhao-Huang.pdf) · [复算 / Reproduction](#reproduction) · [Lean 4 / Mathlib](formal/README.md) · [引用 / Citation](#citation)
 
 **Shenhao Huang with Codex** · 研究稿 / Research drafts · 2026 年 12 月 28 日
 
