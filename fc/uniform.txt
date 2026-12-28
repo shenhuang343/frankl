@@ -1,0 +1,24 @@
+Q, h
+-43 13 9 7 9 5 7 85
+13 -43 9 7 9 5 7 85
+8 8 -44 2 12 12 6 84
+10 10 6 -46 10 6 4 82
+8 8 12 8 -44 12 0 84
+2 2 14 2 14 -50 0 78
+12 12 4 4 0 0 -52 76
+R, changes
+3 6 6 -42 0 14 14 6
+5 6 6 14 6 -42 14 0
+6 0 0 16 0 16 -48 0
+Qw 5 5 24 8 20 4 8
+Ru -7 -7 -10 -10 -6 -16 -24
+zR -2 -2 -10 -6 -6 -14 -46
+denominator 431846570
+18 points, rows 159822 balances -2 -2 -18 -10 -6 -44 -4
+simultaneous 27 53 54 60 71 75 positive x and strict deficit -2 -2 -10 -6 -6 -14 -46
+simultaneous 29 39 60 71 75 83 positive x and strict deficit -11 -3 -3 -3 -3 -1 -39
+simultaneous 45 51 60 71 75 83 positive x and strict deficit -10 -22 -2 -2 -2 -18 -10
+limit inverse norm 6997175/1302472
+limit solution 72376046/162809 72376046/162809 65818647/162809 64264016/162809 68078427/162809 45597843/162809 43172736/162809 5536663664/16443709
+direct comparisons 27
+peak below 1/8192, displacement at most 304461/3412

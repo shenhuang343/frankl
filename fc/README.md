@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](proof-zh.md) · [Lean criterion](../formal/Frankl/FaceNetwork.lean) · [Algorithm](algorithm.md) · [Verification](verification.md)
 
+**[Uniform generators](uniform.md).** A family of six quadruples on seven points passes the tests of both Morris and Vaughan and fails FC. The construction extends to every uniformity at least four. [中文](uniform-zh.md) · [Lean](../formal/Frankl/UniformFailure.lean) · [Verification](verification.md#uniform-generators)
+
 Which prescribed sets force an element of their own ground to occur in at least half the members of **every** finite union-closed extension? We reduce this question to $n$ networks with common point weights. There is no restriction on intersections among the prescribed sets. For a fixed weight vector, the reduction preserves feasibility of that very vector.
 
 Let $V$ be a nonempty finite set of $n$ marked elements and $P\subseteq2^V$ any system of prescribed rows. Extensions are finite union-closed families $F\supseteq P$ of finite sets, allowed to use arbitrarily many new elements. Call $P$ **Frankl-complete** (FC) on $V$ if every extension has an abundant marked element, meaning one in at least half the rows. Usually $V=\bigcup P$. Failure of FC allows abundant elements outside $V$, so it does not give a counterexample to Frankl's conjecture.

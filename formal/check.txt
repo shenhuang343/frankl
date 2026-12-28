@@ -10018,6 +10018,232 @@ Frankl.SingleFace.network_fixed.{u_1} {α : Type u_1} [DecidableEq α] {P : Fran
 Frankl.SingleFace.network_complete.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
   [Infinite α] (p : P ⊆ V.powerset) (v : V.Nonempty) :
   Frankl.SingleFace.FC V P ↔ ∃ q ∈ Frankl.SingleFace.simplex V, Frankl.SingleFace.Network V P q
+'Frankl.Restricted.real_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.event_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.strict_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.positive_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.negative_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.failed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.quadruples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.box_intro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.box_elim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.box_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.box_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.pair_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.box_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.box_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.box_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.box_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.box_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.cube_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.cube_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.downward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.no_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.omit_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.positive_on_transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.hitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.short_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.enough_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.split_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.event_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.paddings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.padded_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.event_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.split_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.add_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.lower_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.box_old_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.zero_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.exp_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.exp_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.plentiful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.keep_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.completion_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.completion_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.blocks_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.add_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.failure_every_uniformity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.event_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.equality_from_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.equal_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Restricted.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Restricted.real_score.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (P : Frankl.CubeFamily α) (w : α → ℕ)
+  (i : α) :
+  ↑(Frankl.Restricted.netScore V P w i) = Frankl.SingleFace.score V (fun j => ↑(w j)) (Frankl.Restricted.event V P i)
+Frankl.Restricted.event_fit.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} (hi : i ∈ V)
+  (P : Frankl.CubeFamily α) : Frankl.Restricted.event V P i ⊆ V.powerset
+Frankl.Restricted.standard.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} (hi : i ∈ V)
+  (P : Frankl.CubeFamily α) (w : α → ℕ) :
+  ↑(Frankl.Restricted.netScore V P w i) =
+    Frankl.SingleFace.score V (fun j => ↑(w j)) (Frankl.SingleFace.model V (Frankl.Restricted.event V P i))
+Frankl.Restricted.ordinary.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∈ V) (p : P ⊆ V.powerset) :
+  Frankl.SingleFace.model V (Frankl.Restricted.event V P i) = {X ∈ V.powerset | i ∉ X ∨ ∃ Y ∈ P, i ∈ Y ∧ Y ⊆ X}
+Frankl.Restricted.ratio.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} (v : V.Nonempty)
+  {w q : α → ℝ} (a : ∀ j ∈ V, 0 < w j) (u : q ∈ Frankl.SingleFace.simplex V) {G : α → Frankl.CubeFamily α}
+  (m : ∀ i ∈ V, Frankl.SingleFace.Simple V P i (G i)) (h : ∀ i ∈ V, Frankl.SingleFace.score V w (G i) < 0) :
+  ∃ i ∈ V, Frankl.SingleFace.score V q (G i) < 0
+Frankl.Restricted.canonical.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∈ V) (p : P ⊆ V.powerset) :
+  Frankl.SingleFace.Simple V P i (Frankl.SingleFace.model V (Frankl.Restricted.event V P i))
+Frankl.Restricted.strict_negative.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  [Infinite α] (v : V.Nonempty) (p : P ⊆ V.powerset) (w : α → ℕ) (a : ∀ i ∈ V, 0 < w i)
+  (h : ∀ i ∈ V, Frankl.Restricted.netScore V P w i < 0) : ¬Frankl.SingleFace.FC V P
+Frankl.Restricted.four :
+  (∀ X ∈ Frankl.Restricted.blocks, X.card = 4) ∧
+    Finset.card Frankl.Restricted.blocks = 6 ∧
+      Finset.biUnion Frankl.Restricted.blocks id = Frankl.Restricted.seven ∧ Frankl.Restricted.seven.card = 7
+Frankl.Restricted.positive_table (i : ℕ) :
+  i ∈ Frankl.Restricted.seven →
+    0 < Frankl.Restricted.netScore Frankl.Restricted.seven Frankl.Restricted.blocks Frankl.Restricted.witness i ∧
+      64 * ↑(Frankl.Restricted.witness i) ≤
+        1023 * Frankl.Restricted.netScore Frankl.Restricted.seven Frankl.Restricted.blocks Frankl.Restricted.witness i
+Frankl.Restricted.negative_table (i : ℕ) :
+  i ∈ Frankl.Restricted.seven →
+    Frankl.Restricted.netScore Frankl.Restricted.seven Frankl.Restricted.enlarged Frankl.Restricted.potential i < 0
+Frankl.Restricted.passes : Frankl.Restricted.Pass Frankl.Restricted.seven Frankl.Restricted.blocks
+Frankl.Restricted.failed : ¬Frankl.SingleFace.FC Frankl.Restricted.seven Frankl.Restricted.blocks
+Frankl.Restricted.quadruples :
+  ∃ V P,
+    V.card = 7 ∧
+      Finset.card P = 6 ∧
+        Finset.biUnion P id = V ∧ (∀ X ∈ P, X.card = 4) ∧ Frankl.Restricted.Pass V P ∧ ¬Frankl.SingleFace.FC V P
+Frankl.Restricted.box_intro.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {X Y : Finset α}
+  (x : X ∈ A) (y : Y ∈ B) : X ∪ Y ∈ Frankl.Restricted.box A B
+Frankl.Restricted.box_elim.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {Z : Finset α}
+  (z : Z ∈ Frankl.Restricted.box A B) : ∃ X ∈ A, ∃ Y ∈ B, X ∪ Y = Z
+Frankl.Restricted.box_symm.{u_1} {α : Type u_1} [DecidableEq α] (A B : Frankl.CubeFamily α) :
+  Frankl.Restricted.box A B = Frankl.Restricted.box B A
+Frankl.Restricted.box_fit.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V W : Finset α}
+  (a : A ⊆ V.powerset) (b : B ⊆ W.powerset) : Frankl.Restricted.box A B ⊆ (V ∪ W).powerset
+Frankl.Restricted.pair_left.{u_1} {α : Type u_1} [DecidableEq α] {X Y V W : Finset α} (d : Disjoint V W) (x : X ⊆ V)
+  (y : Y ⊆ W) : (X ∪ Y) ∩ V = X
+Frankl.Restricted.box_inj.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V W : Finset α}
+  (d : Disjoint V W) (a : A ⊆ V.powerset) (b : B ⊆ W.powerset) : Set.InjOn (fun z => z.1 ∪ z.2) ↑(A ×ˢ B)
+Frankl.Restricted.box_card.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V W : Finset α}
+  (d : Disjoint V W) (a : A ⊆ V.powerset) (b : B ⊆ W.powerset) :
+  (Frankl.Restricted.box A B).card = Finset.card A * Finset.card B
+Frankl.Restricted.box_mark.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V W : Finset α} {i : α}
+  (d : Disjoint V W) (a : A ⊆ V.powerset) (b : B ⊆ W.powerset) (hi : i ∈ V) :
+  Frankl.SingleFace.mark i (Frankl.Restricted.box A B) = ↑(Finset.card B) * Frankl.SingleFace.mark i A
+Frankl.Restricted.box_score.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V W : Finset α}
+  (d : Disjoint V W) (a : A ⊆ V.powerset) (b : B ⊆ W.powerset) (q : α → ℝ) :
+  Frankl.SingleFace.score (V ∪ W) q (Frankl.Restricted.box A B) =
+    ↑(Finset.card B) * Frankl.SingleFace.score V q A + ↑(Finset.card A) * Frankl.SingleFace.score W q B
+Frankl.Restricted.box_closed.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α}
+  (a : Frankl.LocalWeights.Joined A) (b : Frankl.LocalWeights.Joined B) :
+  Frankl.LocalWeights.Joined (Frankl.Restricted.box A B)
+Frankl.Restricted.cube_score.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (q : α → ℝ) :
+  Frankl.SingleFace.score V q V.powerset = 0
+Frankl.Restricted.cube_joined.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) :
+  Frankl.LocalWeights.Joined V.powerset
+Frankl.Restricted.downward.{u_1} {α : Type u_1} [DecidableEq α] {P Q : Frankl.CubeFamily α} {V W : Finset α} {q : α → ℝ}
+  (d : Disjoint V W) (p : P ⊆ V.powerset) (s : Q ⊆ Frankl.Restricted.box P W.powerset)
+  (h : Frankl.SingleFace.Extensions (V ∪ W) Q q) : Frankl.SingleFace.FaceTest V P q
+Frankl.Restricted.no_empty.{u_1} {α : Type u_1} [DecidableEq α] {V W : Finset α} :
+  ∅ ∉ Frankl.Restricted.box (V.powerset.erase ∅) W.powerset
+Frankl.Restricted.omit_face.{u_1} {α : Type u_1} [DecidableEq α] (V W : Finset α) :
+  Frankl.LocalWeights.Joined (insert ∅ (Frankl.Restricted.box (V.powerset.erase ∅) W.powerset))
+Frankl.Restricted.positive_on_transversal.{u_1} {α : Type u_1} [DecidableEq α] {P Q : Frankl.CubeFamily α}
+  {V W : Finset α} {q : α → ℝ} (d : Disjoint V W) (p : P ⊆ V.powerset) (n : ∅ ∉ P)
+  (s : Q ⊆ Frankl.Restricted.box P W.powerset) (u : q ∈ Frankl.SingleFace.simplex (V ∪ W))
+  (h : Frankl.SingleFace.Extensions (V ∪ W) Q q) : 0 < ∑ i ∈ V, q i
+Frankl.Restricted.hitting.{u_1} {α : Type u_1} [DecidableEq α] {P Q : Frankl.CubeFamily α} {V W : Finset α} [Infinite α]
+  (d : Disjoint V W) (v : V.Nonempty) (p : P ⊆ V.powerset) (n : ∅ ∉ P) (s : Q ⊆ Frankl.Restricted.box P W.powerset)
+  (c : Frankl.SingleFace.FC (V ∪ W) Q) : Frankl.SingleFace.FC V P
+Frankl.Restricted.short_fit.{u_1} {α : Type u_1} [DecidableEq α] {W : Finset α} {s : ℕ} :
+  Frankl.Restricted.short s W ⊆ W.powerset
+Frankl.Restricted.enough_fit.{u_1} {α : Type u_1} [DecidableEq α] {W : Finset α} {s : ℕ} :
+  Frankl.Restricted.enough s W ⊆ W.powerset
+Frankl.Restricted.parts.{u_1} {α : Type u_1} [DecidableEq α] (s : ℕ) (W : Finset α) :
+  (Frankl.Restricted.short s W).card + (Frankl.Restricted.enough s W).card = 2 ^ W.card
+Frankl.Restricted.split_row.{u_1} {α : Type u_1} [DecidableEq α] {Z V W : Finset α} (h : Z ⊆ V ∪ W) : Z ∩ V ∪ Z ∩ W = Z
+Frankl.Restricted.event_mem.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X V : Finset α} {i : α} :
+  X ∈ Frankl.Restricted.event V P i ↔ X ⊆ V ∧ i ∉ X ∧ ¬∃ A ∈ P, i ∈ A ∧ Disjoint X A
+Frankl.Restricted.paddings.{u_1} {α : Type u_1} {W : Finset α} {s : ℕ} : Finset.powersetCard s W ⊆ W.powerset
+Frankl.Restricted.padded_event.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X Y V W : Finset α}
+  {i : α} (h : i ∈ V) (d : Disjoint V W) (p : P ⊆ V.powerset) (s : ℕ) (x : X ⊆ V) (y : Y ⊆ W) :
+  X ∪ Y ∈ Frankl.Restricted.event (V ∪ W) (Frankl.Restricted.box P (Finset.powersetCard s W)) i ↔
+    i ∉ X ∧ ((W \ Y).card < s ∨ X ∈ Frankl.Restricted.event V P i)
+Frankl.Restricted.paired.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {X Y V W : Finset α}
+  (d : Disjoint V W) (a : A ⊆ V.powerset) (b : B ⊆ W.powerset) (x : X ⊆ V) (y : Y ⊆ W) :
+  X ∪ Y ∈ Frankl.Restricted.box A B ↔ X ∈ A ∧ Y ∈ B
+Frankl.Restricted.event_split.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V W : Finset α} {i : α}
+  (h : i ∈ V) (d : Disjoint V W) (p : P ⊆ V.powerset) (s : ℕ) :
+  Frankl.Restricted.event (V ∪ W) (Frankl.Restricted.box P (Finset.powersetCard s W)) i =
+    Frankl.Restricted.box (V.erase i).powerset (Frankl.Restricted.short s W) ∪
+      Frankl.Restricted.box (Frankl.Restricted.event V P i) (Frankl.Restricted.enough s W)
+Frankl.Restricted.split_disjoint.{u_1} {α : Type u_1} [DecidableEq α] {V W : Finset α} {i : α} (h : i ∈ V)
+  (d : Disjoint V W) (P : Frankl.CubeFamily α) (s : ℕ) :
+  Disjoint (Frankl.Restricted.box (V.erase i).powerset (Frankl.Restricted.short s W))
+    (Frankl.Restricted.box (Frankl.Restricted.event V P i) (Frankl.Restricted.enough s W))
+Frankl.Restricted.add_score.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} (d : Disjoint A B)
+  (V : Finset α) (q : α → ℝ) :
+  Frankl.SingleFace.score V q (A ∪ B) = Frankl.SingleFace.score V q A + Frankl.SingleFace.score V q B
+Frankl.Restricted.lower_score.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} (hi : i ∈ V) (q : α → ℝ) :
+  Frankl.SingleFace.score V q (V.erase i).powerset = -q i * 2 ^ (V.card - 1)
+Frankl.Restricted.box_old_score.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V W : Finset α}
+  {q : α → ℝ} (d : Disjoint V W) (a : A ⊆ V.powerset) (b : B ⊆ W.powerset) (z : ∀ i ∈ W, q i = 0) :
+  Frankl.SingleFace.score (V ∪ W) q (Frankl.Restricted.box A B) = ↑(Finset.card B) * Frankl.SingleFace.score V q A
+Frankl.Restricted.margin.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V W : Finset α} {i : α}
+  {w : α → ℕ} (h : i ∈ V) (d : Disjoint V W) (p : P ⊆ V.powerset) (s : ℕ) (z : ∀ j ∈ W, w j = 0) :
+  Frankl.Restricted.netScore (V ∪ W) (Frankl.Restricted.box P (Finset.powersetCard s W)) w i =
+    ↑(Frankl.Restricted.enough s W).card * Frankl.Restricted.netScore V P w i -
+      ↑(Frankl.Restricted.short s W).card * (↑(w i) * 2 ^ (V.card - 1))
+Frankl.Restricted.zero_point.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {w : α → ℕ} (p : P ⊆ V.powerset) (hi : i ∈ V) (e : w i = 0) : 0 ≤ Frankl.Restricted.netScore V P w i
+Frankl.Restricted.exp_sum.{u_1} {α : Type u_1} (W : Finset α) : ∑ Y ∈ W.powerset, 2 ^ Y.card = 3 ^ W.card
+Frankl.Restricted.exp_bound.{u_1} {α : Type u_1} [DecidableEq α] (s : ℕ) (W : Finset α) :
+  (Frankl.Restricted.short s W).card * 2 ^ W.card ≤ 2 ^ s * 3 ^ W.card
+Frankl.Restricted.exp_arithmetic (s : ℕ) : 1024 * (2 ^ s * 3 ^ (3 * s + 25)) ≤ 4 ^ (3 * s + 25)
+Frankl.Restricted.plentiful.{u_1} {α : Type u_1} [DecidableEq α] {W : Finset α} (s : ℕ) (m : W.card = 3 * s + 25) :
+  1023 * (Frankl.Restricted.short s W).card ≤ (Frankl.Restricted.enough s W).card
+Frankl.Restricted.keep_sign {a b : ℤ} (pos : 0 ≤ a) (bnd : b ≤ 1023 * a) {u v : ℕ} (uv : 1023 * u ≤ v) :
+  0 ≤ ↑v * a - ↑u * b
+Frankl.Restricted.completion_cover.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V W : Finset α}
+  (v : Finset.biUnion P id = V) (b : Finset.Nonempty P) {s : ℕ} (hs : 0 < s) (hw : s ≤ W.card) :
+  (Frankl.Restricted.box P (Finset.powersetCard s W)).biUnion id = V ∪ W
+Frankl.Restricted.completion_size.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V W : Finset α}
+  {k s : ℕ} (d : Disjoint V W) (p : P ⊆ V.powerset) (u : ∀ X ∈ P, X.card = k) (X : Finset α) :
+  X ∈ Frankl.Restricted.box P (Finset.powersetCard s W) → X.card = k + s
+Frankl.Restricted.blocks_fit : Frankl.Restricted.blocks ⊆ Frankl.Restricted.seven.powerset
+Frankl.Restricted.add_marks (s : ℕ) {R : Finset ℕ} (m : R.card = 3 * s + 25) (o : ∀ i ∈ R, 8 ≤ i) :
+  Frankl.Restricted.Pass (Frankl.Restricted.seven ∪ R)
+      (Frankl.Restricted.box Frankl.Restricted.blocks (Finset.powersetCard s R)) ∧
+    ¬Frankl.SingleFace.FC (Frankl.Restricted.seven ∪ R)
+        (Frankl.Restricted.box Frankl.Restricted.blocks (Finset.powersetCard s R))
+Frankl.Restricted.failure_every_uniformity (k : ℕ) (hk : 4 ≤ k) :
+  ∃ V P,
+    V.card ≤ 3 * k + 20 ∧
+      Finset.biUnion P id = V ∧ (∀ X ∈ P, X.card = k) ∧ Frankl.Restricted.Pass V P ∧ ¬Frankl.SingleFace.FC V P
+Frankl.Restricted.event_size.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} (hi : i ∈ V)
+  (P : Frankl.CubeFamily α) :
+  Finset.card (Frankl.SingleFace.model V (Frankl.Restricted.event V P i)) + (Frankl.Restricted.event V P i).card =
+    2 ^ V.card
+Frankl.Restricted.equality_from_integer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {v : α → ℕ} {D : ℕ} (d : 0 < D)
+  (e : ∀ i ∈ V, Frankl.Restricted.netScore V P v i = ↑D * (2 ^ V.card - ↑(Frankl.Restricted.event V P i).card)) :
+  Frankl.Restricted.Equalities V P
+Frankl.Restricted.equal_table (i : ℕ) :
+  i ∈ Frankl.Restricted.seven →
+    Frankl.Restricted.netScore Frankl.Restricted.seven Frankl.Restricted.blocks Frankl.Restricted.eqWeights i =
+      162809 *
+        (2 ^ Frankl.Restricted.seven.card -
+          ↑(Frankl.Restricted.event Frankl.Restricted.seven Frankl.Restricted.blocks i).card)
+Frankl.Restricted.simultaneous :
+  Frankl.Restricted.Pass Frankl.Restricted.seven Frankl.Restricted.blocks ∧
+    Frankl.Restricted.Equalities Frankl.Restricted.seven Frankl.Restricted.blocks ∧
+      ¬Frankl.SingleFace.FC Frankl.Restricted.seven Frankl.Restricted.blocks
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.LimitRates
@@ -10140,6 +10366,7 @@ replaying Frankl.GoldenRemainder
 replaying Frankl.SixTail
 replaying Frankl.LayerOne
 replaying Frankl.RareBlock
+replaying Frankl.MorrisTests
 replaying Frankl.Prefix
 replaying Frankl.HeightPayment
 replaying Frankl.SignalMean
@@ -10181,6 +10408,7 @@ replaying Frankl.WitnessChains
 replaying Frankl.LocalLabels
 replaying Frankl.TriangleFrame
 replaying Frankl.RankDefect
+replaying Frankl.Vaughan
 replaying Frankl.Arrows
 replaying Frankl.MiddleWidth
 replaying Frankl.TraceReduction
@@ -10208,8 +10436,10 @@ replaying Frankl.Reserve
 replaying Frankl.PairCurve
 replaying Frankl.MissingRow
 replaying Frankl.StopScore
+replaying Frankl.UniformMargins
 replaying Frankl.SparseShadow
 replaying Frankl.Credit
+replaying Frankl.TraceFC
 replaying Frankl.ShadowScores
 replaying Frankl.Grouping
 replaying Frankl.RankMatching
@@ -10242,11 +10472,13 @@ replaying Frankl.NearAverage
 replaying Frankl.PeelColumn
 replaying Frankl.BasePattern
 replaying Frankl.GeneratorLevels
+replaying Frankl.UniformFailure
 replaying Frankl.Tilt
 replaying Frankl.LayerPrice
 replaying Frankl.Pairing
 replaying Frankl.ClassWeights
 replaying Frankl.Distances
+replaying Frankl.BlockProduct
 replaying Frankl.ShatteredPairs
 replaying Frankl.FeedbackEntropy
 replaying Frankl.SignalRolle
@@ -10274,6 +10506,7 @@ replaying Frankl.EmptyTilt
 replaying Frankl.SignalSharp
 replaying Frankl.Discount
 replaying Frankl.PairSign
+replaying Frankl.EnoughChoices
 replaying Frankl.IntervalLoss
 replaying Frankl.ExitRule
 replaying Frankl.FaceExtensions
@@ -10290,6 +10523,7 @@ replaying Frankl.DenseShadow
 replaying Frankl.Flexible
 replaying Frankl.Majorant
 replaying Frankl.CompleteTest
+replaying Frankl.UniformEvents
 replaying Frankl.TwoBases
 replaying Frankl.WeightedRanks
 replaying Frankl.Faces
@@ -10306,6 +10540,7 @@ replaying Frankl.Envelope
 replaying Frankl.LabelExtension
 replaying Frankl.OmissionCost
 replaying Frankl.ZeroPrefix
+replaying Frankl.SixBlocks
 replaying Frankl.ThirdModel
 replaying Frankl.CubeBoundary
 replaying Frankl.ShadowProduct

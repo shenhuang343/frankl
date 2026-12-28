@@ -46,3 +46,30 @@ done
 ```
 
 For the Lean proofs use [the full replay instructions](../formal/README.md). The integer checker does not import the solver. It reconstructs each negative witness as a family of sets and uses the input labels directly for both kinds of certificates. Finite testing can detect implementation mistakes and does not establish the universal statements by itself.
+
+## Uniform generators
+
+[Restricted tests](uniform.md) · [中文](uniform-zh.md) · [Equations and exact constants](uniform.py) · [Point orbits](seven.py) · [Generator orbits](five.py)
+
+The nine modules add 59 audited statements. The ground for the examples is explicitly a finite subset of the natural numbers. The universal conclusion concerns each integer $k\ge4$.
+
+* [MorrisTests](../formal/Frankl/MorrisTests.lean) identifies the restricted test family in `ordinary`, relates its balance to the integer score and proves rejection by a positive potential. [SixBlocks](../formal/Frankl/SixBlocks.lean) gives the six quadruples, their seven-point support, strict scores and failure of FC. [Vaughan](../formal/Frankl/Vaughan.lean) proves the simultaneous assertion for this base case, with sum strictly below one. Finite equalities are reduced by the kernel.
+* [BlockProduct](../formal/Frankl/BlockProduct.lean) proves the cardinality and score identities. [TraceFC](../formal/Frankl/TraceFC.lean) proves `hitting` for arbitrary disjoint finite blocks. [UniformEvents](../formal/Frankl/UniformEvents.lean) computes the lifted sets, [UniformMargins](../formal/Frankl/UniformMargins.lean) their scores and [EnoughChoices](../formal/Frankl/EnoughChoices.lean) the binomial estimate.
+* [UniformFailure](../formal/Frankl/UniformFailure.lean) proves `Frankl.Restricted.failure_every_uniformity` on at most $3k+20$ marks. The formal conclusion for general $k$ gives a nonzero nonnegative integer vector with all restricted scores nonnegative and no FC. The strict solution and the simultaneous equalities for general $k$ use the separate written argument in [Section 4](uniform.md#4-simultaneous-strict-solutions-for-the-equalities). The 18-point construction, classifications and general necessary inequality in Sections 1, 5 and 6 are outside the Lean checks.
+
+The direct checker [uniform.py](uniform.py) computes lower faces and their translates by the generators. It checks both matrix certificates, the short extension's sizes and balances by trace counts, and positive solutions for all three exceptional orbits. It uses exact fractions to check both products of the alleged inverse with the eight by eight matrix, the solution and the row norms. It compares the eight equations against uncompressed counts for all $1\le s\le m$ with $2\le m\le7$, and checks selected larger sizes. It also checks the two ratios bracketing the maximum in Section 4, the rational bound there, and the displacement estimate. [Output](uniform.txt).
+
+The [point enumeration](seven.py) begins with the empty system. It extends each orbit representative by every possible extra quadruple, computes orbits by all point permutations and retains one representative per orbit. Every system can be reached by deleting and then reattaching one quadruple after relabelling. At each level it also checks the sum of orbit sizes against $\binom{\binom n4}b$. The 859 orbit representatives include systems with unused marks. For each failure it checks a strictly negative integer combination of the original restricted rows. For each pass it verifies the weights and independently checks a flow or negative certificate for the full criterion. [Output](seven.txt).
+
+The [generator enumeration](five.py) uses only connected systems. The columns encode each point by the subset of generators containing it. A multiset of nonzero columns up to row permutation determines the system up to relabelling. Order the rows of a connected system with each after the first meeting the union of earlier ones. Its next row is obtained by choosing one to four old points and adding as many new points as needed. All these choices are tried, up to all permutations of the rows, with repeated rows excluded. This gives 5,463 orbits. The restricted matrices are computed independently by inclusion-exclusion. A nonempty selection of rows with union $U$ contributes $(-1)^{r+1}2^{n-|U|}$ for selection size $r$, in entries $(i,j)$ with $i$ in their intersection and $j\in U$. The lower cube contributes $-2^{n-1}$ on the diagonal. Integer elimination proposes a negative combination checked by multiplication. Remaining systems receive independent positive flow checks. [Output](five.txt).
+
+From the repository root run
+
+```sh
+set -eo pipefail
+for name in uniform seven five; do
+    python3 -IBS "fc/$name.py" | diff -u "fc/$name.txt" -
+done
+```
+
+All enumeration and arithmetic here use the Python standard library. The proof of the all-uniformity minimum also uses [Long's triple implication](https://hexagonmath.org/pdf/2612.06648v2). The explicit six-edge example and its lift are independent of that input.

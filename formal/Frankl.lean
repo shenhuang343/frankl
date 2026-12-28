@@ -100,3 +100,4 @@ public import Frankl.ShadowBarrier
 public import Frankl.MeanCriterion
 public import Frankl.SixInternal
 public import Frankl.FaceNetwork
+public import Frankl.Vaughan

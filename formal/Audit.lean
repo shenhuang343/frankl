@@ -4865,3 +4865,122 @@ import Frankl
 #check Frankl.SingleFace.network_iff
 #check Frankl.SingleFace.network_fixed
 #check Frankl.SingleFace.network_complete
+
+#print axioms Frankl.Restricted.real_score
+#print axioms Frankl.Restricted.event_fit
+#print axioms Frankl.Restricted.standard
+#print axioms Frankl.Restricted.ordinary
+#print axioms Frankl.Restricted.ratio
+#print axioms Frankl.Restricted.canonical
+#print axioms Frankl.Restricted.strict_negative
+#print axioms Frankl.Restricted.four
+#print axioms Frankl.Restricted.positive_table
+#print axioms Frankl.Restricted.negative_table
+#print axioms Frankl.Restricted.passes
+#print axioms Frankl.Restricted.failed
+#print axioms Frankl.Restricted.quadruples
+#print axioms Frankl.Restricted.box_intro
+#print axioms Frankl.Restricted.box_elim
+#print axioms Frankl.Restricted.box_symm
+#print axioms Frankl.Restricted.box_fit
+#print axioms Frankl.Restricted.pair_left
+#print axioms Frankl.Restricted.box_inj
+#print axioms Frankl.Restricted.box_card
+#print axioms Frankl.Restricted.box_mark
+#print axioms Frankl.Restricted.box_score
+#print axioms Frankl.Restricted.box_closed
+#print axioms Frankl.Restricted.cube_score
+#print axioms Frankl.Restricted.cube_joined
+#print axioms Frankl.Restricted.downward
+#print axioms Frankl.Restricted.no_empty
+#print axioms Frankl.Restricted.omit_face
+#print axioms Frankl.Restricted.positive_on_transversal
+#print axioms Frankl.Restricted.hitting
+#print axioms Frankl.Restricted.short_fit
+#print axioms Frankl.Restricted.enough_fit
+#print axioms Frankl.Restricted.parts
+#print axioms Frankl.Restricted.split_row
+#print axioms Frankl.Restricted.event_mem
+#print axioms Frankl.Restricted.paddings
+#print axioms Frankl.Restricted.padded_event
+#print axioms Frankl.Restricted.paired
+#print axioms Frankl.Restricted.event_split
+#print axioms Frankl.Restricted.split_disjoint
+#print axioms Frankl.Restricted.add_score
+#print axioms Frankl.Restricted.lower_score
+#print axioms Frankl.Restricted.box_old_score
+#print axioms Frankl.Restricted.margin
+#print axioms Frankl.Restricted.zero_point
+#print axioms Frankl.Restricted.exp_sum
+#print axioms Frankl.Restricted.exp_bound
+#print axioms Frankl.Restricted.exp_arithmetic
+#print axioms Frankl.Restricted.plentiful
+#print axioms Frankl.Restricted.keep_sign
+#print axioms Frankl.Restricted.completion_cover
+#print axioms Frankl.Restricted.completion_size
+#print axioms Frankl.Restricted.blocks_fit
+#print axioms Frankl.Restricted.add_marks
+#print axioms Frankl.Restricted.failure_every_uniformity
+#print axioms Frankl.Restricted.event_size
+#print axioms Frankl.Restricted.equality_from_integer
+#print axioms Frankl.Restricted.equal_table
+#print axioms Frankl.Restricted.simultaneous
+#check Frankl.Restricted.real_score
+#check Frankl.Restricted.event_fit
+#check Frankl.Restricted.standard
+#check Frankl.Restricted.ordinary
+#check Frankl.Restricted.ratio
+#check Frankl.Restricted.canonical
+#check Frankl.Restricted.strict_negative
+#check Frankl.Restricted.four
+#check Frankl.Restricted.positive_table
+#check Frankl.Restricted.negative_table
+#check Frankl.Restricted.passes
+#check Frankl.Restricted.failed
+#check Frankl.Restricted.quadruples
+#check Frankl.Restricted.box_intro
+#check Frankl.Restricted.box_elim
+#check Frankl.Restricted.box_symm
+#check Frankl.Restricted.box_fit
+#check Frankl.Restricted.pair_left
+#check Frankl.Restricted.box_inj
+#check Frankl.Restricted.box_card
+#check Frankl.Restricted.box_mark
+#check Frankl.Restricted.box_score
+#check Frankl.Restricted.box_closed
+#check Frankl.Restricted.cube_score
+#check Frankl.Restricted.cube_joined
+#check Frankl.Restricted.downward
+#check Frankl.Restricted.no_empty
+#check Frankl.Restricted.omit_face
+#check Frankl.Restricted.positive_on_transversal
+#check Frankl.Restricted.hitting
+#check Frankl.Restricted.short_fit
+#check Frankl.Restricted.enough_fit
+#check Frankl.Restricted.parts
+#check Frankl.Restricted.split_row
+#check Frankl.Restricted.event_mem
+#check Frankl.Restricted.paddings
+#check Frankl.Restricted.padded_event
+#check Frankl.Restricted.paired
+#check Frankl.Restricted.event_split
+#check Frankl.Restricted.split_disjoint
+#check Frankl.Restricted.add_score
+#check Frankl.Restricted.lower_score
+#check Frankl.Restricted.box_old_score
+#check Frankl.Restricted.margin
+#check Frankl.Restricted.zero_point
+#check Frankl.Restricted.exp_sum
+#check Frankl.Restricted.exp_bound
+#check Frankl.Restricted.exp_arithmetic
+#check Frankl.Restricted.plentiful
+#check Frankl.Restricted.keep_sign
+#check Frankl.Restricted.completion_cover
+#check Frankl.Restricted.completion_size
+#check Frankl.Restricted.blocks_fit
+#check Frankl.Restricted.add_marks
+#check Frankl.Restricted.failure_every_uniformity
+#check Frankl.Restricted.event_size
+#check Frankl.Restricted.equality_from_integer
+#check Frankl.Restricted.equal_table
+#check Frankl.Restricted.simultaneous

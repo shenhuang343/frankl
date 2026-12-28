@@ -10,6 +10,8 @@
 
 **任意指定集合族的 Frankl 完备性判据** · [中文证明](fc/proof-zh.md) · [英文证明](fc/README.md) · [Lean 等价定理](formal/Frankl/FaceNetwork.lean) · [算法和整数证书](fc/algorithm.md) · [核验范围](fc/verification.md)
 
+**每个 $k\ge4$ 都有通过 Morris 和 Vaughan 简化测试却不完备的等大小生成族** · [中文证明](fc/uniform-zh.md) · [全体 $k$ 的 Morris 反例](formal/Frankl/UniformFailure.lean) · [七点同时反例](formal/Frankl/Vaughan.lean) · [核验范围](fc/verification.md#uniform-generators)
+
 **密度阈值** · [17 页英文预印本](https://shenhuang343.github.io/frankl/frankl-density-v1.pdf) · [摘要和源码](https://shenhuang343.github.io/frankl/density.html) · [BibTeX](docs/frankl-density-v1.bib) · [RIS](docs/frankl-density-v1.ris)
 
 **反例至少含 653 个集合** · [12 页英文预印本](https://shenhuang343.github.io/frankl/frankl-653-v1.pdf) · [摘要和源码](https://shenhuang343.github.io/frankl/counterexample.html) · [BibTeX](docs/frankl-653-v1.bib) · [RIS](docs/frankl-653-v1.ris)
@@ -46,7 +48,7 @@
 | 横截数为 $t$，空行处非零的 $d$ 次多项式，其非零行在任一横截集上至少留下 $2^{t-d}$ 个互异投影 | [多项式定理](free/polynomial-zh.md) · [内部计数](free/residues-zh.md) | [Trace polynomials](free/polynomial.md) · [Internal row counts](free/residues.md) | [Lean](formal/Frankl/TracePolynomial.lean) · [四份证书](free/residues.txt) |
 | 十列取六列自由至 1,094 行 | [十列取六](free/six_in_ten-zh.md) | [Six free among ten](free/six_in_ten.md) | [整数和有理数核算](free/six_in_ten.txt) |
 | 十二列取七列自由至 750 行，十四列取八列至 800 行，另有十三及十六列结论 | [外部行对](free/pairs-zh.md) | [Nested pairs](free/pairs.md) | [两次核算](free/pairs.txt) |
-| 2424 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [2424 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
+| 2483 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [2483 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
 
 <details>
 <summary>更多中文证明与核验入口</summary>
@@ -55,7 +57,7 @@
 
 </details>
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 2424 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 2483 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -474,6 +476,14 @@ $$
 在 $n$ 个标记点上指定若干集合。允许添入任意多个新点并扩张为有限并封闭族。若每个这样的扩张中总有一个原标记点至少出现一半，就称指定族在这些标记点上 Frankl 完备。新判据把所有扩张化为 $n$ 个共用权重的网络，线性规划只有 $O(n^2 2^n)$ 个变量和约束，允许指定集合任意相交。固定权重时，判据也给出双向等价。不完备时，每个标记点只需一个负分测试。扩张仍可能有出现至少一半的新点。
 
 [完整推导](fc/proof-zh.md) · [核验范围](fc/verification.md) · [Lean 主定理](formal/Frankl/FaceNetwork.lean) · [精确求解器](fc/solve.py) · [独立整数检查器](fc/verify.py) · [七点例子](fc/algorithm.md#pulajs-example)
+
+## 46. 只用六个四元集就能同时通过两个简化测试而不完备
+
+在七点上取 $1245,1356,2356,3456,1237,1247$。Morris 的七个不等式能全部严格成立，Vaughan 的七个等式也有满足总和严格小于 1 的正有理解。补入 $356$ 后的测试却排除了所有共同权重。原七点在一个 18 点扩张里全都低于一半。
+
+对每个 $k\ge4$，有同样性质的 $k$ 元生成族，使用至多 $3k+20$ 个点。全体 $k$ 的 Morris 反例及七点上的两个反例已经形式化。一般等式推广依靠书面推导。最少需要六个等大小生成集的结论还使用有限枚举和 Long 的三元集定理。
+
+[中文证明](fc/uniform-zh.md) · [英文证明](fc/uniform.md) · [全体 $k$](formal/Frankl/UniformFailure.lean) · [七点同时反例](formal/Frankl/Vaughan.lean) · [核验范围](fc/verification.md#uniform-generators)
 
 <a name="reproduction"></a>
 

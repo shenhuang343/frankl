@@ -10,6 +10,8 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 
 **[A network criterion for Frankl-completeness](fc/README.md)** reduces arbitrary prescribed sets on $n$ marks to a linear program with $O(n^2 2^n)$ variables and constraints. The fixed-weight version preserves each feasible vector. [Lean equivalences](formal/Frankl/FaceNetwork.lean) · [中文证明](fc/proof-zh.md) · [Exact solver and certificates](fc/algorithm.md) · [Checks](fc/verification.md)
 
+**[Morris's and Vaughan's restricted tests fail for every uniformity from four onward](fc/uniform.md)**. Six quadruples on seven points suffice. [All ranks for Morris in Lean](formal/Frankl/UniformFailure.lean) · [Both tests at rank four](formal/Frankl/Vaughan.lean) · [中文证明](fc/uniform-zh.md) · [Checks and scope](fc/verification.md#uniform-generators)
+
 **Rank tails, projections and a 701-set bound for Frankl’s conjecture** · [19-page research draft](docs/frankl-projections-v1.pdf) · [TeX source](docs/frankl-projections-v1.tex) · [Code and certificates at the cited revision](https://github.com/shenhuang343/frankl/tree/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79)
 
 **[An additive gap of 8/5 above Reimer's bound](docs/frankl-average-v1.pdf)** gives a low-average case of Frankl's conjecture in every dimension. One may add the empty set before computing the mean. [15-page draft](docs/frankl-average-v1.pdf) · [TeX](docs/frankl-average-v1.tex) · [English proof](average/levels.md) · [Lean proof](formal/Frankl/MeanCriterion.lean) · [中文证明](average/levels-zh.md) · [Verification](average/verification.md#level-sets-and-parity) · [Earlier 71/47 result](average/truncation.md)
@@ -52,7 +54,7 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 
 ## Lean 4 and Mathlib
 
-The [audit](formal/Audit.lean) lists 2424 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
+The [audit](formal/Audit.lean) lists 2483 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
 
 | Lean declaration | Scope |
 | --- | --- |
