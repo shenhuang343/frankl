@@ -1,6 +1,6 @@
 # Frankl 并封闭集猜想的部分结果
 
-[English overview](README.md) · [中文导读](https://shenhuang343.github.io/frankl/zh.html) · [英文技术说明（24 页）](https://shenhuang343.github.io/frankl/Frankl-union-closed-sets.pdf) · [一页摘要](docs/Frankl-Shenhao-Huang.pdf) · [复算](#reproduction) · [Lean 4 / Mathlib](formal/README.md) · [引用](#citation)
+[English overview](README.md) · [中文导读](https://shenhuang343.github.io/frankl/zh.html) · [英文技术说明（24 页）](https://shenhuang343.github.io/frankl/Frankl-union-closed-sets.pdf) · [Hexagon 二元熵预印本](https://hexagonmath.org/2612.10038) · [一页摘要](docs/Frankl-Shenhao-Huang.pdf) · [复算](#reproduction) · [Lean 4 / Mathlib](formal/README.md) · [引用](#citation)
 
 **Shenhao Huang with Codex** · [ORCID 0009-0009-0442-9959](https://orcid.org/0009-0009-0442-9959) · 研究稿 · 2026 年 12 月 28 日 · [Zenodo DOI](https://doi.org/10.5281/zenodo.25703331)
 
@@ -12,7 +12,7 @@
 | --- | --- | --- | --- |
 | 补入空集后密度至少 4%，除分划代数外均有严格多数 | [密度界](envelope/proof-zh.md) | [4% density threshold and the partition algebra exception](envelope/README.md) | [证书](envelope/tables/) |
 | Chase–Lovett 不等式的定量余项，最优系数区间宽度为 $10^{-18}$ | [二元熵](rows/golden-zh.md) | [Chase–Lovett remainder and bounds on the optimal coefficient](rows/golden.md) | [Lean 4](formal/Frankl/GoldenPair.lean) |
-| 后续短稿，唯一非退化对角接触点与宽度为 $10^{-22}$ 的系数区间，尚未形式化或独立审阅 | [中文导读](https://shenhuang343.github.io/frankl/zh.html#entropy) | [Sharp remainder](https://shenhuang343.github.io/frankl/entropy-remainder.html) | [有理数复算](docs/check_contact.py) |
+| 后续预印本，唯一非退化对角接触点与宽度为 $10^{-22}$ 的系数区间，尚未形式化或独立审阅 | [中文导读](https://shenhuang343.github.io/frankl/zh.html#entropy) | [Sharp remainder](https://shenhuang343.github.io/frankl/entropy-remainder.html) | [有理数复算](docs/check_contact.py) |
 | 在所列熵前提下，1,000 个成员中至少 462 个含有同一元素 | [频率下界](hidden/proof-zh.md) | [Finite-size frequency bounds under entropy assumptions](hidden/README.md) | [复算](hidden/verification.md) |
 | 至多 14 个互异非零关联列的另一证明 | [十四点](rows/fourteen-zh.md) | [Alternative proof through 14 points](rows/fourteen.md) | [枚举](rows/fourteen.md#reproduction) |
 | 反例至少有 653 个成员，不调用十五点排除定理 | [653 行](rows/fifteen-zh.md) | [653-member lower bound without the 15-point theorem](rows/fifteen.md) | [复算](rows/verification.md#the-fifteen-column-interval) |
@@ -415,7 +415,9 @@ Huang, S. (2026). *Partial results on Frankl's union-closed sets conjecture* (Ve
 
 [下载 BibTeX / Download BibTeX](https://shenhuang343.github.io/frankl/Frankl-Zenodo.bib) · [CITATION.cff](CITATION.cff) · [GitHub 快照 / Release](https://github.com/shenhuang343/frankl/releases/tag/snapshot-2026-12-28)
 
-引用这份快照时请使用上面的版本 DOI。最优接触点与更窄的系数区间请另引[后续短稿](https://shenhuang343.github.io/frankl/entropy-remainder.html#citation)。引用整个项目时可使用[全部版本的 DOI](https://doi.org/10.5281/zenodo.25703330)。
+引用这份快照时请使用上面的版本 DOI。引用整个项目时可使用[全部版本的 DOI](https://doi.org/10.5281/zenodo.25703330)。
+
+引用最优接触点与更窄的系数区间时，请引用预印本 *A sharp remainder for the Chase–Lovett binary entropy inequality*（[Hexagon 2612.10038v1](https://hexagonmath.org/2612.10038v1)）。[BibTeX](docs/entropy-remainder-v1.bib) · [RIS](docs/entropy-remainder-v1.ris)
 
 Use the version DOI above to cite this snapshot. For the project as a whole, use the [DOI for all versions](https://doi.org/10.5281/zenodo.25703330).
 

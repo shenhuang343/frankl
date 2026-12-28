@@ -4,8 +4,11 @@ TI  - A sharp remainder for the Chase–Lovett binary entropy inequality
 PY  - 2026
 DA  - 2026/12/28
 ET  - v1
+M3  - Preprint
+DB  - Hexagon
+AN  - hexagon:2612.10038v1
 AB  - We determine the largest coefficient of a specified two-term correction to the Chase–Lovett inequality for binary entropy. A sum of squares reduces the problem to the diagonal. There a seventh-derivative argument gives strict supporting lines for a quotient and singles out a unique interior contact point away from the golden-ratio zero. Two rational sign tests locate this point in an interval of width 10⁻¹⁸ and the coefficient in one of width 10⁻²². The contact argument extends an earlier Lean-verified estimate.
 L1  - https://shenhuang343.github.io/frankl/entropy-remainder-v1.pdf
-UR  - https://shenhuang343.github.io/frankl/entropy-remainder.html
-N1  - Research draft v1. AI-assisted with OpenAI Codex. No independent human peer review.
+UR  - https://hexagonmath.org/2612.10038v1
+N1  - Primarily AI-generated text. Some parts checked and understood by a human. No independent human peer review.
 ER  -

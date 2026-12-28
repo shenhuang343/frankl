@@ -1,6 +1,8 @@
 cff-version: 1.2.0
 message: >-
   Please cite the archived technical note using its version DOI.
+  For the sharp Chase–Lovett remainder and contact point, cite the separate
+  Hexagon preprint at https://hexagonmath.org/2612.10038v1.
   Project credit is "Shenhao Huang with Codex".
   For a specific result, cite the note title, theorem or section, assumptions
   and the permanent link to the revision used.
