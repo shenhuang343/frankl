@@ -6,6 +6,8 @@
 
 **Theorem.** In a finite union-closed family with nonempty union, if all degrees are strictly below half the family size then there are at least **653 members** and at least three distinct nonzero incidence columns of degree at least **326**.
 
+A [later proof of 685](seventh.md) uses [seven edges on fifteen columns](stopped.md) to avoid the fifteen-point exclusion.
+
 This gives another route to the [weighted bound](weighted.md). The calculation on fifteen columns only needs to exclude minimum counterexamples through size 651. It leaves larger cases on that ground open. Our [701-member argument](lift.md) still invokes Long's conditional fifteen-point proof. The unrestricted conjecture remains open.
 
 ## 1. Order of the argument

@@ -10,6 +10,8 @@ $$
 $$
 Minimize the number of distinct rows first and the number of columns second. All columns are distinct and nonzero. Use natural logarithms throughout.
 
+A [later proof of 685](seventh.md) uses [seven edges on fifteen columns](stopped.md) to avoid the fifteen-point exclusion.
+
 ## 1. Two mass bounds for the all-zero event
 
 Use the [row inequality](proof-zh.md) with weights supported on inclusion-maximal columns. For a row $A$ with score $s=s(A)$ write $F(s)=\exp(-1.78s-3.27s^2)$. Take independent inputs $X,Y$ with law $\nu(A)=F(s)/(mh)$ and write $\pi$ for the law of $Z=X\cup Y$. All positive-weight columns have input probability $p$. Write $q=1-p$, $W=\mathbb E_\nu s^2$. For a prefix list $I$ of at most three columns put

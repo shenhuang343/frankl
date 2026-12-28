@@ -1,0 +1,6 @@
+Upper odd size 683
+Boxes 1815, direct 549, suffix 1266
+Seven free columns, total entropy exclusions 1587, accepted using updated ceilings 119
+Low-count cases 10128, methods 7950 176 192 0 50 0 1 151 20 0 0 1
+Least certified excess 519206 / 100000000000
+All suffix checks passed

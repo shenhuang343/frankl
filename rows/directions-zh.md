@@ -4,6 +4,8 @@
 
 下文展开 [Long 第 10 版](https://hexagonmath.org/pdf/2612.01184v10) 引理 4、5、11 的推导，核对它们在更大行数上的使用条件。还可参阅原作者的[极小列分拆](https://github.com/long-mathematics/frankl-union-closed-sets/blob/5bacb24ef68849495be2122952ee679bb4f17bf5/research/full-conjecture/projection/five-edges.md)和[六条边情形](https://github.com/long-mathematics/frankl-union-closed-sets/blob/5bacb24ef68849495be2122952ee679bb4f17bf5/research/finite551/sixedges/README.md)。
 
+[十五列上的加强](stopped-zh.md)在全局极小性下给出每个方向至少七条完整边。
+
 ## 投影与删行
 
 按行数、列数依次最小化严格反例，保留空行。记 $m=2D+1$，$\delta_z=D-\deg(z)$。固定方向 $i$，记 $Q$ 为遗漏 $i$ 的行，$P$ 为其中添上 $i$ 仍在族内的行，称为基行。置

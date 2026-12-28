@@ -14,6 +14,8 @@ The [alternative proof through fourteen](fourteen.md) uses some of the estimates
 
 We adjust the sampling distribution. We then assume the available gain falls short of the required strict inequality and use the resulting upper bound on each position after deducting the certified contributions of the others. All logarithms are natural.
 
+A [later proof of 685](seventh.md) uses [seven edges on fifteen columns](stopped.md) to avoid the fifteen-point exclusion.
+
 ## 1. An exceptional numerator
 
 Take the same minimizing column weights as in the [row argument](proof-zh.md), with row score $s(A)$. Set $L=73/50$ and define

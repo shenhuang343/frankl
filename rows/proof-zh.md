@@ -1,5 +1,7 @@
 # 行数下界的增量证明
 
+[不调用十五点排除定理的 685 行证明](seventh-zh.md) · [七条边定理](stopped-zh.md) · [复算说明](verification.md#signed-projections-and-seven-edges)
+
 **AI 研究稿，未经人工同行评审。** [English](README.md) · [算术及复核范围](verification.md) · [检查程序](check.cjs)
 
 设 $\mathcal F$ 为由 $m$ 个互异有限集组成的并封闭族，并集非空。称所有点的度数都小于 $m/2$ 的族为严格反例。行指成员，列指点的非零关联向量。相同的列可以合并。

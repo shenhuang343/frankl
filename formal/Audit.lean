@@ -2102,3 +2102,148 @@ import Frankl
 #check Frankl.ExternalPairs.thirteen_gap
 #check Frankl.ExternalPairs.fourteen_gap
 #check Frankl.ExternalPairs.sixteen_gap
+
+#print axioms Frankl.WeakBias.tail_iff
+#print axioms Frankl.WeakBias.tail_mass
+#print axioms Frankl.WeakBias.full_mass
+#print axioms Frankl.WeakBias.projection_degree
+#print axioms Frankl.WeakBias.tail_size
+#print axioms Frankl.WeakBias.initial
+#print axioms Frankl.WeakBias.again
+#print axioms Frankl.WeakBias.nesting
+#print axioms Frankl.WeakBias.complete
+#print axioms Frankl.WeakBias.outside_zero
+#print axioms Frankl.WeakBias.return_step
+#print axioms Frankl.WeakBias.retain
+#print axioms Frankl.WeakBias.finite_caps
+#print axioms Frankl.WeakBias.mass_outside
+#print axioms Frankl.WeakBias.surplus
+#print axioms Frankl.WeakBias.odd_projection
+#print axioms Frankl.WeakBias.six_projection
+#print axioms Frankl.WeakBias.next_rank
+#print axioms Frankl.WeakBias.maximal
+#print axioms Frankl.WeakBias.ranks
+#print axioms Frankl.WeakBias.odd_ranks
+#print axioms Frankl.SixEdges.bases_sub
+#print axioms Frankl.SixEdges.projected
+#print axioms Frankl.SixEdges.closed
+#print axioms Frankl.SixEdges.upper
+#print axioms Frankl.SixEdges.unique_rep
+#print axioms Frankl.SixEdges.reps
+#print axioms Frankl.SixEdges.count
+#print axioms Frankl.SixEdges.loss
+#print axioms Frankl.SixEdges.under
+#print axioms Frankl.SixEdges.choose_first
+#print axioms Frankl.SixEdges.first_subset
+#print axioms Frankl.SixEdges.remove_first
+#print axioms Frankl.SixEdges.extra_row
+#print axioms Frankl.SixEdges.extra_loss
+#print axioms Frankl.SixEdges.saturate
+#print axioms Frankl.SixEdges.odd_impossible
+#print axioms Frankl.SixEdges.reduced
+#print axioms Frankl.SixEdges.missed_maximum
+#print axioms Frankl.SixEdges.heavy_base
+#print axioms Frankl.ForkBases.covers
+#print axioms Frankl.ForkBases.forward
+#print axioms Frankl.ForkBases.backward
+#print axioms Frankl.ForkBases.low_iff
+#print axioms Frankl.ForkBases.low_size
+#print axioms Frankl.ForkBases.neither
+#print axioms Frankl.ForkBases.low_closed
+#print axioms Frankl.ForkBases.top
+#print axioms Frankl.ForkBases.three
+#print axioms Frankl.ForkBases.size_stair
+#print axioms Frankl.ForkBases.add_indicator
+#print axioms Frankl.ForkBases.twice
+#print axioms Frankl.ForkBases.profile
+#print axioms Frankl.StopScore.from_counts
+#print axioms Frankl.StopScore.profile_max
+#print axioms Frankl.StopScore.profile_sum
+#print axioms Frankl.StopScore.increasing
+#print axioms Frankl.StopScore.six_lower
+#print axioms Frankl.StopScore.seven_left
+#print axioms Frankl.StopScore.one_fibre
+#print axioms Frankl.StopTail.at_five
+#print axioms Frankl.StopTail.at_six
+#print axioms Frankl.StopTail.at_seven
+#print axioms Frankl.StopTail.stop_gap
+#print axioms Frankl.StopTail.impossible
+#print axioms Frankl.StoppedFibre.stop_top
+#print axioms Frankl.StoppedFibre.extension
+#print axioms Frankl.StoppedFibre.upper_set
+#print axioms Frankl.StoppedFibre.positive_stable
+#print axioms Frankl.StoppedFibre.internal
+#print axioms Frankl.StoppedFibre.identity_bill
+#print axioms Frankl.StoppedFibre.local_stop
+#check Frankl.WeakBias.tail_iff
+#check Frankl.WeakBias.tail_mass
+#check Frankl.WeakBias.full_mass
+#check Frankl.WeakBias.projection_degree
+#check Frankl.WeakBias.tail_size
+#check Frankl.WeakBias.initial
+#check Frankl.WeakBias.again
+#check Frankl.WeakBias.nesting
+#check Frankl.WeakBias.complete
+#check Frankl.WeakBias.outside_zero
+#check Frankl.WeakBias.return_step
+#check Frankl.WeakBias.retain
+#check Frankl.WeakBias.finite_caps
+#check Frankl.WeakBias.mass_outside
+#check Frankl.WeakBias.surplus
+#check Frankl.WeakBias.odd_projection
+#check Frankl.WeakBias.six_projection
+#check Frankl.WeakBias.next_rank
+#check Frankl.WeakBias.maximal
+#check Frankl.WeakBias.ranks
+#check Frankl.WeakBias.odd_ranks
+#check Frankl.SixEdges.bases_sub
+#check Frankl.SixEdges.projected
+#check Frankl.SixEdges.closed
+#check Frankl.SixEdges.upper
+#check Frankl.SixEdges.unique_rep
+#check Frankl.SixEdges.reps
+#check Frankl.SixEdges.count
+#check Frankl.SixEdges.loss
+#check Frankl.SixEdges.under
+#check Frankl.SixEdges.choose_first
+#check Frankl.SixEdges.first_subset
+#check Frankl.SixEdges.remove_first
+#check Frankl.SixEdges.extra_row
+#check Frankl.SixEdges.extra_loss
+#check Frankl.SixEdges.saturate
+#check Frankl.SixEdges.odd_impossible
+#check Frankl.SixEdges.reduced
+#check Frankl.SixEdges.missed_maximum
+#check Frankl.SixEdges.heavy_base
+#check Frankl.ForkBases.covers
+#check Frankl.ForkBases.forward
+#check Frankl.ForkBases.backward
+#check Frankl.ForkBases.low_iff
+#check Frankl.ForkBases.low_size
+#check Frankl.ForkBases.neither
+#check Frankl.ForkBases.low_closed
+#check Frankl.ForkBases.top
+#check Frankl.ForkBases.three
+#check Frankl.ForkBases.size_stair
+#check Frankl.ForkBases.add_indicator
+#check Frankl.ForkBases.twice
+#check Frankl.ForkBases.profile
+#check Frankl.StopScore.from_counts
+#check Frankl.StopScore.profile_max
+#check Frankl.StopScore.profile_sum
+#check Frankl.StopScore.increasing
+#check Frankl.StopScore.six_lower
+#check Frankl.StopScore.seven_left
+#check Frankl.StopScore.one_fibre
+#check Frankl.StopTail.at_five
+#check Frankl.StopTail.at_six
+#check Frankl.StopTail.at_seven
+#check Frankl.StopTail.stop_gap
+#check Frankl.StopTail.impossible
+#check Frankl.StoppedFibre.stop_top
+#check Frankl.StoppedFibre.extension
+#check Frankl.StoppedFibre.upper_set
+#check Frankl.StoppedFibre.positive_stable
+#check Frankl.StoppedFibre.internal
+#check Frankl.StoppedFibre.identity_bill
+#check Frankl.StoppedFibre.local_stop

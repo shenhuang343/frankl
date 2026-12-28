@@ -47,3 +47,9 @@ public import Frankl.Eleven
 public import Frankl.WitnessChains
 public import Frankl.RankPolynomial
 public import Frankl.ExternalPairs
+public import Frankl.WeakBias
+public import Frankl.SixEdges
+public import Frankl.ForkBases
+public import Frankl.StopScore
+public import Frankl.StopTail
+public import Frankl.StoppedFibre

@@ -277,3 +277,31 @@ g++ -std=c++20 -O3 -Wall -Wextra -Werror \
 The LF row stream has SHA-256 `2eb88d9493f94d24de9724bdd9d23409ee936f9769509a7f9d5c00f36050cb3f`. Both generators produce identical bytes. In triple comparison mode their directed product bounds can trigger subdivisions at different nodes. They certify all eight comparisons on 1,414,608 and 1,414,660 nodes respectively. The four reused comparisons in the table are in the [685](eighth-exact.txt) and [701](lift-exact.txt) records. The `--test` mode checks the cover, scalar tables and twelve revised boxes. Use the full commands to check all rows.
 
 The ledger uses the same rational audit with the size interval 601 to 651 and dimension 15. It verifies a zero credit for additional dimensions. The suffix reader also rejected tests with a changed box number, dimension, size limit or dimension credit. A test build disabling the second total entropy check failed on box 185 at length six with six low positions. All excesses in the fixed-dimension test are certificates of strict positivity. Initial and updated entropy tests return a gap in nats, while payment tests use the objective scaled by $M$. The smallest printed excess is affected by the search cap. A full direct scan returned the same transcript as the lower envelope for all 14,003 cases. The two evaluations share the row functions and suffix inequalities. Their different methods of evaluating affine minima do not verify the written arguments.
+
+## Signed projections and seven edges
+
+**AI research draft without independent human peer review.** [Structure](stopped.md) · [十五列的结构](stopped-zh.md) · [685 members](seventh.md) · [685 行证明](seventh-zh.md)
+
+Retain the preceding checks for the interval through 651 and the larger-column calculation for 653 through 683, including the triple and scalar comparisons. Use the [density certificates](../envelope/README.md), [small dimensions](../small/README.md), [local restrictions](../free/README.md) and [free-set certificates](../free/verification.md#nested-pairs-in-exterior-fibres). The new commands run from the repository root.
+
+~~~sh
+set -euo pipefail
+work=$(mktemp -d)
+python3 -IBS rows/stopped.py | diff -u rows/stopped.txt -
+python3 -IBS rows/stopped_graph.py | diff -u rows/stopped-graph.txt -
+node rows/seventh.cjs --test
+node rows/seventh.cjs --stream --exact > "$work/boxes"
+node rows/seventh.cjs --stream --split | cmp "$work/boxes" -
+sha256sum "$work/boxes"
+node rows/seventh.cjs --ledger | python3 -IBS rows/lift.py --seven-edges "$work/boxes" \
+    | diff -u rows/seventh-audit.txt -
+g++ -std=c++20 -O3 -Wall -Wextra -Werror \
+    -fsanitize=signed-integer-overflow,integer-divide-by-zero \
+    -fno-sanitize-recover=all rows/suffix.cpp -o "$work/suffix"
+"$work/suffix" --seven-edges < "$work/boxes" | diff -u rows/seventh-suffix.txt -
+"$work/suffix" --seven-edges --scan < "$work/boxes" | diff -u rows/seventh-suffix.txt -
+~~~
+
+The [section sums](stopped.txt) use two existing sets of pricing routines with different partitions. The forward calculation removes the unused tail from the complete score. The reverse calculation accumulates only selected sections. In the seven-column stop, only a lower witness from the eighth parameter is used. Both runs rely on the existing section inequalities. They do not re-prove those inequalities. The first program also checks the arithmetic consequences of the level counts. The [second program](stopped_graph.py) independently excludes a large seven-column tail by enumerating eligible singleton and pair lists and upper bounding clique sizes in the graph of allowed intersections of four-sets.
+
+The LF stream has SHA-256 `81dc54143678e1bdf8cc6edda9de12f6033ad88144fd5115360f56f3112f462c`. The `--test` option checks selected rows only. The [ledger](seventh-audit.txt) uses the earlier rational audit with the stated interval, no extra dimension fee and no extra prefix credit. The [suffix calculation](seventh-suffix.txt) uses exactly seven free positions. Each direction used for the edge bound has either seven edges or at least eight, with a degree credit available only in the former case. The last method uses grid denominator 1,000 and exponent parameter $T=9$. Removing it in a test build left index 981 unresolved at five low positions. Changing the box number, extra credit, size endpoint, dimension or dimension fee was rejected. The standard lower envelope and the direct scan give identical transcripts for all 10,128 checks, including method counts and least excess. These methods share the other formulas. The least printed excess combines strict tests with different units and is affected by search caps. The [formal verification guide](../formal/README.md) records which combinatorial and arithmetic implications are checked in Lean.

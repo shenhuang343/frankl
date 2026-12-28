@@ -4340,12 +4340,326 @@ Frankl.ExternalPairs.thirteen_gap (m D : ℕ) (small : m ≤ 2478) (half : 2 * D
 Frankl.ExternalPairs.fourteen_gap (m D : ℕ) (small : m ≤ 800) (half : 2 * D < m) :
   14 * (50 * ↑D) < 48768 - 289 + ↑m * 289
 Frankl.ExternalPairs.sixteen_gap (m D : ℕ) (small : m ≤ 1168) (half : 2 * D < m) : 16 * (10 * ↑D) < 26826 - 57 + ↑m * 57
+'Frankl.WeakBias.tail_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeakBias.tail_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeakBias.full_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeakBias.projection_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeakBias.tail_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeakBias.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeakBias.again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeakBias.nesting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeakBias.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeakBias.outside_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeakBias.return_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeakBias.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeakBias.finite_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeakBias.mass_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeakBias.surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeakBias.odd_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeakBias.six_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeakBias.next_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeakBias.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeakBias.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.WeakBias.odd_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixEdges.bases_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixEdges.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixEdges.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixEdges.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixEdges.unique_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixEdges.reps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixEdges.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixEdges.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixEdges.under' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixEdges.choose_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixEdges.first_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixEdges.remove_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixEdges.extra_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixEdges.extra_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixEdges.saturate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixEdges.odd_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixEdges.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixEdges.missed_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixEdges.heavy_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ForkBases.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ForkBases.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ForkBases.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ForkBases.low_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ForkBases.low_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ForkBases.neither' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ForkBases.low_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ForkBases.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ForkBases.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ForkBases.size_stair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ForkBases.add_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ForkBases.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ForkBases.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopScore.from_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopScore.profile_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopScore.profile_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopScore.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopScore.six_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopScore.seven_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopScore.one_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopTail.at_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopTail.at_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopTail.at_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopTail.stop_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopTail.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StoppedFibre.stop_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StoppedFibre.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StoppedFibre.upper_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StoppedFibre.positive_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StoppedFibre.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StoppedFibre.identity_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StoppedFibre.local_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.WeakBias.tail_iff.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {A X Y : Finset α} :
+  Y ∈ Frankl.WeakBias.tails F A X ↔ ∃ Z ∈ F, Z ∩ A = X ∧ Z \ A = Y
+Frankl.WeakBias.tail_mass.{u_1} {α : Type u_1} [DecidableEq α] (F : Finset (Finset α)) (A X : Finset α) :
+  (Frankl.WeakBias.tails F A X).card = {Z ∈ F | Z ∩ A = X}.card
+Frankl.WeakBias.full_mass.{u_1} {α : Type u_1} [DecidableEq α] (F : Finset (Finset α)) (A : Finset α) :
+  ∑ X ∈ Frankl.WeakBias.traces F A, (Frankl.WeakBias.tails F A X).card = F.card
+Frankl.WeakBias.projection_degree.{u_1} {α : Type u_1} [DecidableEq α] {A : Finset α} {i : α} (hi : i ∈ A)
+  (F : Finset (Finset α)) :
+  (∑ X ∈ Frankl.WeakBias.traces F A, if i ∈ X then (Frankl.WeakBias.tails F A X).card else 0) =
+    Frankl.WeakBias.degree F i
+Frankl.WeakBias.tail_size.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {V A : Finset α}
+  (sub : F ⊆ V.powerset) (av : A ⊆ V) (X : Finset α) : (Frankl.WeakBias.tails F A X).card ≤ 2 ^ (V.card - A.card)
+Frankl.WeakBias.initial.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {V : Finset α}
+  (sub : F ⊆ V.powerset) : Frankl.WeakBias.Realized F V
+Frankl.WeakBias.again.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {A B : Finset α}
+  (h : Frankl.WeakBias.Realized F A) (ba : B ⊆ A)
+  (sub : Frankl.WeakBias.traces (Frankl.WeakBias.traces F A) B ⊆ Frankl.WeakBias.traces F A) :
+  Frankl.WeakBias.Realized F B
+Frankl.WeakBias.nesting.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {A X Y : Finset α}
+  (hc : Frankl.LocalWeights.Joined F) (h : Frankl.WeakBias.Realized F A) (xy : X ⊆ Y)
+  (hy : Y ∈ Frankl.WeakBias.traces F A) : Frankl.WeakBias.tails F A X ⊆ Frankl.WeakBias.tails F A Y
+Frankl.WeakBias.complete.{u_1} {α : Type u_1} [DecidableEq α] {A : Finset α} {i : α} (m : ℕ) (d : α → ℕ) (hi : i ∈ A)
+  (h : 16 * m + 11 * ∑ z ∈ A.erase i, d z ≤ 16 * 650) : Frankl.WeakBias.allowance m d A
+Frankl.WeakBias.outside_zero.{u_1} {α : Type u_1} [DecidableEq α] {A B : Finset α} {d : α → ℕ} (ba : B ⊆ A)
+  (zero : ∀ j ∈ A, j ∉ B → d j = 0) (i : α) : ∑ z ∈ B.erase i, d z = ∑ z ∈ A.erase i, d z
+Frankl.WeakBias.return_step.{u_1} {α : Type u_1} [DecidableEq α] {A B : Finset α} {m : ℕ} {d : α → ℕ} (ba : B ⊆ A)
+  (zero : ∀ j ∈ A, j ∉ B → d j = 0) (h : Frankl.WeakBias.allowance m d B) : Frankl.WeakBias.allowance m d A
+Frankl.WeakBias.retain.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {V : Finset α} {m : ℕ} {d : α → ℕ}
+  (sub : F ⊆ V.powerset) (pos : ∃ i ∈ V, 0 < d i)
+  (step :
+    ∀ A ⊆ V,
+      Frankl.WeakBias.Realized F A →
+        (∃ i ∈ A, 0 < d i) →
+          Frankl.WeakBias.allowance m d A ∨
+            ∃ B ⊂ A,
+              Frankl.WeakBias.traces (Frankl.WeakBias.traces F A) B ⊆ Frankl.WeakBias.traces F A ∧
+                ∀ j ∈ A, j ∉ B → d j = 0) :
+  Frankl.WeakBias.allowance m d V
+Frankl.WeakBias.finite_caps (n : ℕ) (lo : 7 ≤ n) (hi : n ≤ 14) (value : ℕ)
+  (table :
+    value ≤
+      match n, lo, hi with
+      | 7, lo, hi => 8
+      | 8, lo, hi => 48
+      | 9, lo, hi => 152
+      | 10, lo, hi => 325
+      | 11, lo, hi => 647
+      | 12, lo, hi => 1266
+      | 13, lo, hi => 2560
+      | x, lo, hi => 5149) :
+  2 ^ (14 - n) * value ≤ 8 * 650
+Frankl.WeakBias.mass_outside.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {V : Finset α}
+  (sub : P ⊆ V.powerset) (i : α) : ∑ X ∈ P, X.card ≤ P.card + ∑ j ∈ V.erase i, Frankl.WeakBias.degree P j
+Frankl.WeakBias.surplus.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {V : Finset α} {i : α} (d : α → ℕ)
+  (k : ℕ) (sub : P ⊆ V.powerset) (cost : ∀ j ∈ V, 2 * Frankl.WeakBias.degree P j ≤ 2 * k + d j) (size : V.card = 14)
+  (hi : i ∈ V) : 2 * ∑ X ∈ P, X.card ≤ 2 * P.card + 13 * (2 * k) + ∑ j ∈ V.erase i, d j
+Frankl.WeakBias.odd_projection.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {V : Finset α} (d : α → ℕ)
+  (k m : ℕ) (sub : P ⊆ V.powerset) (cost : ∀ j ∈ V, 2 * Frankl.WeakBias.degree P j ≤ 2 * k + d j) (size : V.card = 14)
+  (large : 653 ≤ m) (cases : P.card = 5 ∧ k = 2 ∧ 38 ≤ ∑ X ∈ P, X.card ∨ P.card = 7 ∧ k = 3 ∧ 50 ≤ ∑ X ∈ P, X.card) :
+  ¬Frankl.WeakBias.allowance (m - P.card) d V
+Frankl.WeakBias.six_projection.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {V A : Finset α} (d : α → ℕ)
+  (m : ℕ) (sub : A ⊆ V) (cost : ∀ j ∈ V, 2 * Frankl.WeakBias.degree P j ≤ 6 + d j)
+  (many : ∀ j ∈ A, 4 ≤ Frankl.WeakBias.degree P j) (size : 6 ≤ A.card) (large : 653 ≤ m) :
+  ¬Frankl.WeakBias.allowance (m - 7) d V
+Frankl.WeakBias.next_rank.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {A : Finset α} {i : α}
+  (hc : Frankl.LocalWeights.Joined F) (ha : A ∈ Frankl.BasePattern.bases F i)
+  (many : 327 ≤ (Frankl.BasePattern.without F i).card) {j : ℕ} (bound : (Frankl.BasePattern.above F i A).card ≤ j + 1)
+  (small : j < 7) : Frankl.WeakBias.sizeFloor (j + 1) ≤ Frankl.WeakBias.sizeFloor j + A.card
+Frankl.WeakBias.maximal.{u_1} {α : Type u_1} [DecidableEq α] {F P : Finset (Finset α)} {A : Finset α} {i : α}
+  (sub : P ⊆ Frankl.BasePattern.bases F i) (largest : ∀ B ∈ P, B.card ≤ A.card) :
+  (Frankl.BasePattern.above F i A).card ≤ (Frankl.BasePattern.bases F i).card - P.card + 1
+Frankl.WeakBias.ranks.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {i : α}
+  (hc : Frankl.LocalWeights.Joined F) (many : 327 ≤ (Frankl.BasePattern.without F i).card)
+  (small : (Frankl.BasePattern.bases F i).card ≤ 7) :
+  Frankl.WeakBias.sizeFloor (Frankl.BasePattern.bases F i).card ≤ ∑ X ∈ Frankl.BasePattern.bases F i, X.card
+Frankl.WeakBias.odd_ranks.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {i : α}
+  (hc : Frankl.LocalWeights.Joined F) (many : 327 ≤ (Frankl.BasePattern.without F i).card)
+  (count : (Frankl.BasePattern.bases F i).card = 5 ∨ (Frankl.BasePattern.bases F i).card = 7) :
+  (Frankl.BasePattern.bases F i).card = 5 ∧ 38 ≤ ∑ X ∈ Frankl.BasePattern.bases F i, X.card ∨
+    (Frankl.BasePattern.bases F i).card = 7 ∧ 50 ≤ ∑ X ∈ Frankl.BasePattern.bases F i, X.card
+Frankl.SixEdges.bases_sub.{u_1} {α : Type u_1} [DecidableEq α] (F : Finset (Finset α)) (i : α) :
+  Frankl.BasePattern.bases F i ⊆ F
+Frankl.SixEdges.projected.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {X : Finset α} {i : α}
+  (hx : X ∈ Frankl.BasePattern.without F i) : X ∈ Frankl.SixEdges.dropCol F i
+Frankl.SixEdges.closed.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} (hc : Frankl.LocalWeights.Joined F)
+  (i : α) : Frankl.LocalWeights.Joined (Frankl.SixEdges.dropCol F i)
+Frankl.SixEdges.upper.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {X Y : Finset α} {i : α}
+  (hx : X ∈ F \ Frankl.BasePattern.bases F i) (hy : Y ∈ F) (eq : X.erase i = Y.erase i) (iy : i ∈ Y) : i ∈ X
+Frankl.SixEdges.unique_rep.{u_1} {α : Type u_1} [DecidableEq α] (F : Finset (Finset α)) (i : α) :
+  Set.InjOn (fun X => X.erase i) ↑(F \ Frankl.BasePattern.bases F i)
+Frankl.SixEdges.reps.{u_1} {α : Type u_1} [DecidableEq α] (F : Finset (Finset α)) (i : α) :
+  Frankl.SixEdges.dropCol F i = Frankl.SixEdges.dropCol (F \ Frankl.BasePattern.bases F i) i
+Frankl.SixEdges.count.{u_1} {α : Type u_1} [DecidableEq α] (F : Finset (Finset α)) (i : α) :
+  (Frankl.SixEdges.dropCol F i).card + (Frankl.BasePattern.bases F i).card = F.card
+Frankl.SixEdges.loss.{u_1} {α : Type u_1} [DecidableEq α] {i z : α} (F : Finset (Finset α)) (ne : z ≠ i) :
+  Frankl.WeakBias.degree (Frankl.SixEdges.dropCol F i) z + Frankl.WeakBias.degree (Frankl.BasePattern.bases F i) z =
+    Frankl.WeakBias.degree F z
+Frankl.SixEdges.under.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {X H : Finset α} {i : α}
+  (hc : Frankl.LocalWeights.Joined F) (hh : H ∈ Frankl.SixEdges.single F i) (hx : X ∈ Frankl.SixEdges.dropCol F i)
+  (sub : X ⊆ H) : X ∈ Frankl.SixEdges.single F i
+Frankl.SixEdges.choose_first.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {i y : α}
+  (existsRow : ∃ X ∈ Frankl.SixEdges.single F i, y ∈ X) : ∃ H, Frankl.SixEdges.First F i y H
+Frankl.SixEdges.first_subset.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {X H : Finset α} {i y : α}
+  (hc : Frankl.LocalWeights.Joined F) (first : Frankl.SixEdges.First F i y H)
+  (hx : X ∈ (Frankl.SixEdges.dropCol F i).erase H) (sub : X ⊆ H) : y ∉ X
+Frankl.SixEdges.remove_first.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {H : Finset α} {i y : α}
+  (hc : Frankl.LocalWeights.Joined F) (first : Frankl.SixEdges.First F i y H) :
+  Frankl.LocalWeights.Joined ((Frankl.SixEdges.dropCol F i).erase H)
+Frankl.SixEdges.extra_row.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {H : Finset α} {i y : α}
+  (first : Frankl.SixEdges.First F i y H) :
+  ((Frankl.SixEdges.dropCol F i).erase H).card + (Frankl.BasePattern.bases F i).card + 1 = F.card
+Frankl.SixEdges.extra_loss.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {H : Finset α} {i y z : α}
+  (first : Frankl.SixEdges.First F i y H) (ne : z ≠ i) :
+  (Frankl.WeakBias.degree ((Frankl.SixEdges.dropCol F i).erase H) z +
+        Frankl.WeakBias.degree (Frankl.BasePattern.bases F i) z +
+      if z ∈ H then 1 else 0) =
+    Frankl.WeakBias.degree F z
+Frankl.SixEdges.saturate.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {V : Finset α}
+  (ok : Frankl.SixEdges.Budget P V) (weak : ∀ z ∈ V, 2 * Frankl.WeakBias.degree P z ≤ P.card) (ne : V.Nonempty) :
+  Frankl.WeakBias.allowance (min P.card 650) (fun z => P.card - 2 * Frankl.WeakBias.degree P z) V
+Frankl.SixEdges.odd_impossible.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {V : Finset α} {i : α}
+  {D k : ℕ} (hc : Frankl.LocalWeights.Joined F) (many : 327 ≤ (Frankl.BasePattern.without F i).card)
+  (size : V.card = 14) (sub : Frankl.BasePattern.bases F i ⊆ V.powerset) (outside : i ∉ V) (large : 653 ≤ F.card)
+  (half : F.card = 2 * D + 1) (strict : ∀ z ∈ V, Frankl.WeakBias.degree F z ≤ D)
+  (e : (Frankl.BasePattern.bases F i).card = 5 ∧ k = 2 ∨ (Frankl.BasePattern.bases F i).card = 7 ∧ k = 3)
+  (weak : ∀ z ∈ V, 2 * Frankl.WeakBias.degree (Frankl.SixEdges.dropCol F i) z ≤ (Frankl.SixEdges.dropCol F i).card)
+  (ok : Frankl.SixEdges.Budget (Frankl.SixEdges.dropCol F i) V) : False
+Frankl.SixEdges.reduced.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {V H : Finset α} {i y : α} {D : ℕ}
+  (first : Frankl.SixEdges.First F i y H) (outside : i ∉ V) (half : F.card = 2 * D + 1)
+  (six : (Frankl.BasePattern.bases F i).card = 6)
+  (cap : ∀ z ∈ V, Frankl.WeakBias.degree (Frankl.SixEdges.dropCol F i) z + 2 ≤ D)
+  (hit : ∀ z ∈ V, Frankl.WeakBias.degree (Frankl.SixEdges.dropCol F i) z + 2 = D → z ∈ H) (z : α) :
+  z ∈ V →
+    2 * Frankl.WeakBias.degree ((Frankl.SixEdges.dropCol F i).erase H) z ≤ ((Frankl.SixEdges.dropCol F i).erase H).card
+Frankl.SixEdges.missed_maximum.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {V H A : Finset α} {i y : α}
+  {D : ℕ} (first : Frankl.SixEdges.First F i y H) (outside : i ∉ V) (large : 653 ≤ F.card) (half : F.card = 2 * D + 1)
+  (six : (Frankl.BasePattern.bases F i).card = 6) (strict : ∀ z ∈ V, Frankl.WeakBias.degree F z ≤ D)
+  (cap : ∀ z ∈ V, Frankl.WeakBias.degree (Frankl.SixEdges.dropCol F i) z + 2 ≤ D) (sub : A ⊆ V) (size : 6 ≤ A.card)
+  (many : ∀ z ∈ A, 4 ≤ Frankl.WeakBias.degree (Frankl.BasePattern.bases F i) z)
+  (ok : Frankl.SixEdges.Budget ((Frankl.SixEdges.dropCol F i).erase H) V) :
+  ∃ z ∈ V, Frankl.WeakBias.degree (Frankl.SixEdges.dropCol F i) z + 2 = D ∧ z ∉ H
+Frankl.SixEdges.heavy_base.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {A : Finset α} {i : α}
+  (hc : Frankl.LocalWeights.Joined F) (many : 327 ≤ (Frankl.BasePattern.without F i).card)
+  (six : (Frankl.BasePattern.bases F i).card = 6) (ha : A ∈ Frankl.BasePattern.bases F i)
+  (four : 4 ≤ (Frankl.BasePattern.above F i A).card) :
+  6 ≤ A.card ∧ ∀ z ∈ A, 4 ≤ Frankl.WeakBias.degree (Frankl.BasePattern.bases F i) z
+Frankl.ForkBases.covers.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {X H B M : Finset α} {i y z : α}
+  (hc : Frankl.LocalWeights.Joined F) (p : Frankl.ForkBases.Peak (Frankl.BasePattern.bases F i) M B y)
+  (hh : H ∈ Frankl.BasePattern.without F i) (yh : y ∈ H) (zh : z ∉ H) (zm : z ∈ M)
+  (hx : X ∈ Frankl.BasePattern.bases F i) (zx : z ∉ X) : H ∪ X = B
+Frankl.ForkBases.forward.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {H B C M : Finset α} {i y z : α}
+  (hc : Frankl.LocalWeights.Joined F) (p : Frankl.ForkBases.Peak (Frankl.BasePattern.bases F i) M B y)
+  (q : Frankl.ForkBases.Peak (Frankl.BasePattern.bases F i) M C z) (hh : H ∈ Frankl.BasePattern.without F i)
+  (yh : y ∈ H) (zh : z ∉ H) (existsX : ∃ X ∈ Frankl.BasePattern.bases F i, X ≠ M ∧ X ≠ C) :
+  Frankl.ForkBases.CoversLow (Frankl.BasePattern.bases F i) M B C
+Frankl.ForkBases.backward.{u_1} {α : Type u_1} {P : Finset (Finset α)} {B C M D : Finset α} {t : α}
+  (p : Frankl.ForkBases.Peak P M D t) (f : Frankl.ForkBases.CoversLow P M B C) (g : Frankl.ForkBases.CoversLow P M C D)
+  (hb : B ∈ P) (bm : B ≠ M) : D = B
+Frankl.ForkBases.low_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {X B C M : Finset α} :
+  X ∈ Frankl.ForkBases.low P M B C ↔ X ≠ C ∧ X ≠ B ∧ X ≠ M ∧ X ∈ P
+Frankl.ForkBases.low_size.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {B C M : Finset α} {y z : α}
+  (p : Frankl.ForkBases.Peak P M B y) (q : Frankl.ForkBases.Peak P M C z) (f : Frankl.ForkBases.CoversLow P M B C) :
+  (Frankl.ForkBases.low P M B C).card = P.card - 3
+Frankl.ForkBases.neither.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {X B C M : Finset α} {y z : α}
+  (p : Frankl.ForkBases.Peak P M B y) (q : Frankl.ForkBases.Peak P M C z) (h : X ∈ Frankl.ForkBases.low P M B C) :
+  y ∉ X ∧ z ∉ X
+Frankl.ForkBases.low_closed.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {B C M : Finset α} {y z : α}
+  (hp : Frankl.LocalWeights.Joined P) (p : Frankl.ForkBases.Peak P M B y) (q : Frankl.ForkBases.Peak P M C z) :
+  Frankl.LocalWeights.Joined (Frankl.ForkBases.low P M B C)
+Frankl.ForkBases.top.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} (hp : Frankl.LocalWeights.Joined P)
+  (ne : P.Nonempty) : ∃ A ∈ P, ∀ X ∈ P, X ⊆ A
+Frankl.ForkBases.three.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} (hp : Frankl.LocalWeights.Joined P)
+  (size : P.card = 3) : ∃ A N L, P = {A, N, L} ∧ L ⊂ A ∧ N ⊂ A ∧ N ≠ L ∧ L.card ≤ N.card
+Frankl.ForkBases.size_stair.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {L N A : Finset α} {i : α}
+  (hc : Frankl.LocalWeights.Joined F) (many : 327 ≤ (Frankl.BasePattern.without F i).card)
+  (six : (Frankl.BasePattern.bases F i).card = 6) (hl : L ∈ Frankl.BasePattern.bases F i)
+  (hn : N ∈ Frankl.BasePattern.bases F i) (na : N ⊂ A) (nl : N ≠ L) (le : L.card ≤ N.card) :
+  6 ≤ L.card ∧ 7 ≤ N.card ∧ 8 ≤ A.card
+Frankl.ForkBases.add_indicator.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {A : Finset α} (x : α)
+  (h : A ∉ P) : Frankl.WeakBias.degree (insert A P) x = Frankl.WeakBias.degree P x + if x ∈ A then 1 else 0
+Frankl.ForkBases.twice.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {A B C M : Finset α}
+  (f : Frankl.ForkBases.CoversLow P M B C) (g : Frankl.ForkBases.CoversLow P M C B)
+  (ha : A ∈ Frankl.ForkBases.low P M B C) : A ⊆ B ∧ A ⊆ C
+Frankl.ForkBases.profile.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {L N A B C M : Finset α} {y z : α}
+  (p : Frankl.ForkBases.Peak P M B y) (q : Frankl.ForkBases.Peak P M C z) (f : Frankl.ForkBases.CoversLow P M B C)
+  (g : Frankl.ForkBases.CoversLow P M C B) (topM : ∀ X ∈ P, X ⊆ M) (lowEq : Frankl.ForkBases.low P M B C = {A, N, L})
+  (na : N ⊂ A) (la : L ⊂ A) (nl : N ≠ L) (a : α → ℕ) (x : α) (two : 2 ≤ a x) (base : Frankl.WeakBias.degree P x ≤ a x) :
+  (((2 + if x ∈ A then 2 else 0) + if x ∈ N then 1 else 0) + if x ∈ L then 1 else 0) ≤ a x
+Frankl.StopScore.from_counts.{u_1} {α : Type u_1} [DecidableEq α] {L N A : Finset α} (x : α) (a : α → ℕ)
+  (bound : (((2 + if x ∈ A then 2 else 0) + if x ∈ N then 1 else 0) + if x ∈ L then 1 else 0) ≤ a x) :
+  Frankl.StopScore.profile A N L x ≤ 2 * ↑(a x) - 5
+Frankl.StopScore.profile_max.{u_1} {α : Type u_1} [DecidableEq α] (A N L : Finset α) (x : α) :
+  Frankl.StopScore.profile A N L x ≤ 7
+Frankl.StopScore.profile_sum.{u_1} {α : Type u_1} [DecidableEq α] (S A N L : Finset α) :
+  ∑ x ∈ S, Frankl.StopScore.profile A N L x = -↑S.card + 4 * ↑(S ∩ A).card + 2 * ↑(S ∩ N).card + 2 * ↑(S ∩ L).card
+Frankl.StopScore.increasing.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {d : α → ℤ} (m : ℕ) {f : α → ℤ}
+  (le : ∀ x ∈ V, f x ≤ d x) {i j k : α} (hi : i ∈ V) (hj : j ∈ V) (hk : k ∈ V) (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
+  Frankl.StopScore.doubled m f V i j k ≤ Frankl.StopScore.doubled m d V i j k
+Frankl.StopScore.six_lower.{u_1} {α : Type u_1} [DecidableEq α] {V L N A : Finset α} {d : α → ℤ} {m : ℕ}
+  (mass : 647 ≤ m) (size : V.card = 14) (av : A ⊆ V) (nv : N ⊆ V) (lv : L ⊆ V) (a : 8 ≤ A.card) (n : 7 ≤ N.card)
+  (l : 6 ≤ L.card) (cost : ∀ x ∈ V, Frankl.StopScore.profile A N L x ≤ d x) {i j k : α} (hi : i ∈ V) (hj : j ∈ V)
+  (hk : k ∈ V) (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) : 2 * 5437 ≤ Frankl.StopScore.doubled m d V i j k
+Frankl.StopScore.seven_left.{u_1} {α : Type u_1} [DecidableEq α] {V L N A S : Finset α} {d : α → ℤ} (size : V.card = 14)
+  (sv : S ⊆ V) (av : A ⊆ V) (nv : N ⊆ V) (a : 8 ≤ A.card) (n : 7 ≤ N.card)
+  (cost : ∀ x ∈ V, Frankl.StopScore.profile A N L x ≤ d x) (stop : ∑ x ∈ S, d x ≤ 0) :
+  S.card ≤ 7 ∧ -∑ x ∈ S, d x ≤ ↑S.card ∧ (S.card = 7 → -∑ x ∈ S, d x ≤ 3)
+Frankl.StopScore.one_fibre.{u_1, u_2} {α : Type u_1} {S : Finset α} {d : α → ℤ} {β : Type u_2} [DecidableEq β]
+  {P : Finset β} {b : β → ℤ} {z : β} (hz : z ∈ P) (ok : ∀ w ∈ P, 0 ≤ b w) (eq : ∑ w ∈ P, b w = -∑ x ∈ S, d x) :
+  0 ≤ b z ∧ b z ≤ -∑ x ∈ S, d x ∧ ∑ x ∈ S, d x ≤ 0
+Frankl.StopTail.at_five {p t q : ℕ} (pairs : p ≤ 2) (cost : t + 3 * q ≤ 5 + p) : 2 + p + t + q ≤ 11
+Frankl.StopTail.at_six {p t q r : ℕ} (pairs : p ≤ 2) (cost : 2 * q + 4 * r ≤ 6 + 2 * p)
+  (unions : t * t ≤ 2 * t + 12 * q + 30 * r) : 2 + p + t + q + r ≤ 18
+Frankl.StopTail.at_seven {p t q r u : ℕ} (pairs : p ≤ 2) (cost : q + 3 * r + 5 * u ≤ 3 + 3 * p + t)
+  (unions : t * t ≤ t + 12 * q + 30 * r + 20 * u) (no_single : u = 0 → (r ≤ 1 → 4 * t ≤ 28 + 12 * r) ∧ (2 ≤ r → t ≤ 7))
+  (one_single : u = 1 → (r ≤ 1 → 3 * t ≤ 24 + 12 * r) ∧ (2 ≤ r → t ≤ 14 ∨ 3 * t ≤ 24 + 6 * r)) :
+  2 + p + t + q + r + u ≤ 33
+Frankl.StopTail.stop_gap (s : ℕ) (few : s ≤ 7) :
+  Frankl.StopTail.prefixCap s + (107 - 8 * ↑s) * Frankl.StopTail.tailCap s < 5437
+Frankl.StopTail.impossible {s : ℕ} {v b n c : ℤ} (few : s ≤ 7) (lower : 2 * 5437 ≤ v)
+  (front : b ≤ Frankl.StopTail.prefixCap s) (last : n ≤ Frankl.StopTail.tailCap s) (cost : 0 ≤ c)
+  (split : v ≤ 2 * (b + (107 - 8 * ↑s) * n - 8 * c)) : False
+Frankl.StoppedFibre.stop_top.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {V : Finset α}
+  (p : Frankl.LocalWeights.Joined P) (e : ∅ ∈ P) (s : Frankl.StoppedFibre.Stops P V) : V ∈ P
+Frankl.StoppedFibre.extension.{u_1} {α : Type u_1} [DecidableEq α] {P H : Finset (Finset α)} {V : Finset α}
+  (s : Frankl.StoppedFibre.Stops P V) (sub : P ⊆ H) : Frankl.StoppedFibre.Stops H V
+Frankl.StoppedFibre.upper_set.{u_1} {α : Type u_1} [DecidableEq α] {P H : Finset (Finset α)} {X Y : Finset α}
+  (stable : Frankl.LocalWeights.Stable P H) (h : X ∈ H) (hy : Y ∈ P ∪ H) (sub : X ⊆ Y) : Y ∈ H
+Frankl.StoppedFibre.positive_stable.{u_1} {α : Type u_1} [DecidableEq α] {P H : Finset (Finset α)} {V : Finset α}
+  (test : Frankl.StoppedFibre.WeightTest V) (p : Frankl.LocalWeights.Joined P) (e : ∅ ∈ P)
+  (s : Frankl.StoppedFibre.Stops P V) (pv : P ⊆ V.powerset) (hv : H ⊆ V.powerset)
+  (stable : Frankl.LocalWeights.Stable P H) : 0 ≤ ∑ X ∈ H, Frankl.StoppedFibre.bill V X
+Frankl.StoppedFibre.internal.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {V : Finset α} :
+  Frankl.LocalWeights.fibre F V ∅ = {X ∈ F | X ⊆ V}
+Frankl.StoppedFibre.identity_bill.{u_1} {α : Type u_1} [DecidableEq α] {V X : Finset α} (sub : X ⊆ V) :
+  Frankl.StoppedFibre.bill V X = Frankl.LocalWeights.charge V (fun x => 1) X
+Frankl.StoppedFibre.local_stop.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {V : Finset α}
+  (test : Frankl.StoppedFibre.WeightTest V) (f : Frankl.LocalWeights.Joined F) (e : ∅ ∈ F)
+  (s : Frankl.StoppedFibre.Stops (Frankl.LocalWeights.fibre F V ∅) V) :
+  0 ≤ ∑ X ∈ Frankl.LocalWeights.fibre F V ∅, Frankl.StoppedFibre.bill V X ∧
+    ∑ X ∈ Frankl.LocalWeights.fibre F V ∅, Frankl.StoppedFibre.bill V X ≤
+      ∑ i ∈ V, (2 * ↑(Frankl.WeakBias.degree F i) - ↑F.card)
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
 replaying Frankl.CommonSlope
 replaying Frankl.First
 replaying Frankl.Slice
+replaying Frankl.ForkBases
 replaying Frankl.CouplingGain
 replaying Frankl.Loss
 replaying Frankl.MarkScore
@@ -4362,6 +4676,7 @@ replaying Frankl.CommonKL
 replaying Frankl.Moments
 replaying Frankl.Tent
 replaying Frankl.CommonLoss
+replaying Frankl.StoppedFibre
 replaying Frankl.SevenRolle
 replaying Frankl.ZeroTrace
 replaying Frankl.RowPower
@@ -4404,6 +4719,7 @@ replaying Frankl.GoldenPair
 replaying Frankl.Projection
 replaying Frankl.TriangleAverage
 replaying Frankl.BlockTrace
+replaying Frankl.WeakBias
 replaying Frankl.CouplingRate
 replaying Frankl.Delayed
 replaying Frankl.CommonTree
@@ -4421,13 +4737,16 @@ replaying Frankl.Multiple
 replaying Frankl.SmallColumns
 replaying Frankl.TraceAffine
 replaying Frankl.WeightedBit
+replaying Frankl.SixEdges
 replaying Frankl.Profile
 replaying Frankl.Reserve
 replaying Frankl.PairCurve
 replaying Frankl.MissingRow
+replaying Frankl.StopScore
 replaying Frankl.Credit
 replaying Frankl.Grouping
 replaying Frankl.GoldenCurve
+replaying Frankl.StopTail
 replaying Frankl.Shortfall
 replaying Frankl.TriangleWedge
 replaying Frankl.Information

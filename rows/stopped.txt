@@ -1,0 +1,20 @@
+Complete sorting, dimensions 10 through 14
+Forward 25920 325/8 647/8 633/4 320 5149/8
+Reverse 23328 325/8 647/8 633/4 320 5149/8
+Scaled to 14 columns 128 384 608 650 647 633 640 5149/8
+Prefixes by number of remaining columns, 2 through 7, in eighths
+Forward 5042 4983 4881 4666 4316 3740
+Reverse 5042 4983 4881 4666 4316 3740
+Base sizes in descending order, lower bounds 9 8 7 7 7 6 6
+Edges 5 extra deletion 0 excess 7 score at least 5261/8
+Edges 6 extra deletion 1 excess 5 score at least 5223/8
+Edges 7 extra deletion 0 excess 4 score at least 1303/2
+Largest counts left by the relaxed level tests 2 4 6 11 17 33
+Six edges, signed lower score in eighths 5437
+Columns left 2 prefix 5042 rows at most 2 total at most 5224
+Columns left 3 prefix 4983 rows at most 5 total at most 5398
+Columns left 4 prefix 4881 rows at most 7 total at most 5406
+Columns left 5 prefix 4666 rows at most 11 total at most 5403
+Columns left 6 prefix 4316 rows at most 18 total at most 5378
+Columns left 7 prefix 3740 rows at most 33 total at most 5423
+All signed projections excluded

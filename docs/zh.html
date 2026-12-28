@@ -73,15 +73,18 @@
 <section id="size">
   <div class="label">02　极小反例</div>
   <div>
-    <h2>为什么 653 与 701 需要分开读？</h2>
+    <h2>685 与 701 两个下界各自使用哪些前提？</h2>
     <p>把每个集合写成一行，元素写成列，合并相同的列。十四点的另一证明先用最后六列上的 120 个模式，把极小反例的候选范围缩到 171 至 601 的 216 个奇数，再用熵估计逐段排除。</p>
     <p><strong>至少 653 个集合。</strong> 在已有的行数估计之后，对十五列只需另行排除 601 至 651 的 26 个奇数。这条路线不调用完整的十五点排除定理，也没有排除十五列上更大的反例。</p>
+    <p><strong>后续研究稿将下界提高到 685 个集合。</strong> 十五列极小反例的每个方向都至少有七条完整边。结合十二列中能取七列自由的结果，排除 653 至 683 的十六个候选奇数。该稿保留了预印本中不调用完整十五点排除定理的做法，尚未经独立人工同行评审。</p>
     <p><strong>在附加前提下，至少有 701 个集合。</strong> 这条推导还使用 Long 的十五点排除和所列的局部前提。引用时请同时列出这些假设。</p>
     <div class="links">
       <a href="https://hexagonmath.org/2612.10096v1">Hexagon 2612.10096v1</a>
       <a href="frankl-653-v1.pdf">653 集英文预印本（12 页 PDF）</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/rows/fourteen-zh.md">十四点另证</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/rows/fifteen-zh.md">653 行</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/stopped-zh.md">七条边定理</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/seventh-zh.md">685 行</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/rows/lift-zh.md">701 行条件下界</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/rows/upstream.md">外部前提</a>
       <a href="counterexample.html">摘要与引用</a>
@@ -107,7 +110,7 @@
   <div class="label">04　核验范围</div>
   <div>
     <h2>哪些部分已经形式化？</h2>
-    <p>Lean 4 与 Mathlib 证明覆盖了二元熵余项、系数区间、部分频率定理及若干中间引理。仓库记录了 1055 条命题的公理清单和六项内核检查。密度、十四点及反例规模的完整推导仍需结合书面论证与数值证书核验。</p>
+    <p>Lean 4 与 Mathlib 证明覆盖了二元熵余项、系数区间、部分频率定理及若干中间引理。仓库记录了 1127 条命题的公理清单和六项内核检查。密度、十四点及反例规模的完整推导仍需结合书面论证与数值证书核验。</p>
     <p>使用 Python 3.10 或更新版本，在仓库根目录运行以下命令，可先检查二元熵切线证书、密度汇总和六列枚举。</p>
     <pre><code>python3 rows/check_golden.py
 python3 -IBS envelope/verify.py --totals
