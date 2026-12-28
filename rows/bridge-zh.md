@@ -59,4 +59,4 @@ $$
 
 这排除了全部候选大小。[第三大度数的删行论证](proof-zh.md#7-结论与度数)给出度数结论。一般猜想仍未解决。
 
-[EarlyProjection](../formal/Frankl/EarlyProjection.lean)验证了分组估计及其求和、(2) 的充分性、短尾情形和给定各前提后的最终分类。边界论证、各截面的证书、偏序搜索与熵计算仍有 Lean 之外的核验步骤。见[复算说明](verification.md#one-interval-on-fifteen-columns)。
+[EarlyProjection](../formal/Frankl/EarlyProjection.lean)验证了分组估计及其求和、(2) 的充分性、短尾情形和给定各前提后的最终分类。[边界论证](../formal/Frankl/StopRanks.lean)已从上影条件导出。各截面的证书、偏序搜索与熵计算仍有 Lean 之外的核验步骤。见[复算说明](verification.md#one-interval-on-fifteen-columns)。

@@ -145,4 +145,4 @@ $$
 
 数量是在 (6) 前保留下的标号数，同构类可以重复。末列把严格比较左边除以 $h$ 后取整数部分。横线表示在此之前已经排除。所有余下的分配都通过 (5) 的两项比较，与 (4) 冲突，证毕。
 
-**核验范围。** [第一份](orders.txt)和[第二份](ideals.txt)记录的各项极值一致，包括每个 $s$ 的单独上界。[TraceMasks](../formal/Frankl/TraceMasks.lean) 验证主理想限制、代表、掩码判别和计数界。[FibreBudget](../formal/Frankl/FibreBudget.lean) 验证各层不等式和截面分数的使用、分组计数和最后的线性比较。[各层证明](boolean-zh.md#3-验证范围)列明边界输入。枚举的完备性、截面估计和整个证明的串联仍须在 Lean 外核验。
+**核验范围。** [第一份](orders.txt)和[第二份](ideals.txt)记录的各项极值一致，包括每个 $s$ 的单独上界。[TraceMasks](../formal/Frankl/TraceMasks.lean) 验证主理想限制、代表、掩码判别和计数界。[FibreBudget](../formal/Frankl/FibreBudget.lean) 验证各层不等式和截面分数的使用、分组计数和最后的线性比较。[各层证明](boolean-zh.md#3-验证范围)包含边界输入的 Lean 证明。枚举的完备性、截面估计和整个证明的串联仍须在 Lean 外核验。

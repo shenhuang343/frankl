@@ -401,3 +401,23 @@ node rows/seventh.cjs --from-653 --ledger | python3 -IBS rows/lift.py --from-653
 The [lower-set enumeration](orders-early.txt) and [second enumeration](ideals-early.txt) cover five through nine edges. They use 653 for the minimum size and try stops of size four in the fibre calculation. They agree on all the extrema, including the largest floor 326. The first count includes 10,024 labellings and the second 9,882. Both allow repeated isomorphism types.
 
 The new stream with LF line endings has SHA-256 `deabaf551fd36920a87c6662e75edb40b8fbccaa0e832ca594933ef09bf9badd`. Both the generator and [rational audit](bridge-audit.txt) must use `--from-653`. The [suffix calculation](bridge-suffix.txt) uses `--ten-edges` because its upper size is unchanged and its lower-end data are read from the stream. In the earlier 685–699 calculation 2,506 cases failed the initial total-entropy test. At 653–699 this falls to 1,605, with 21 cases using the updated ceilings to rule out a possible entropy assignment on at least one interval. These are finite inequalities on the inputs to the checker. The geometric and entropy derivations also require the written arguments.
+
+## Labelled matchings
+
+**AI research draft without independent human peer review.** The [matching theorem](matching.md) and [rank inequality with a defect](../formal/Frankl/RankDefect.lean) have Lean proofs for arbitrary finite ground sets. The checks below test the interpretation on small examples. Use C++20, Python 3.10 or later and the repository root.
+
+~~~sh
+set -euo pipefail
+d=$(mktemp -d)
+g++ -std=c++20 -Wall -Wextra -Werror -O3 -fsanitize=undefined \
+    -fno-sanitize-recover=all rows/matching.cpp -o "$d/matching"
+"$d/matching" | diff -u rows/matching.txt -
+python3 -IBS rows/matching_check.py | diff -u rows/matching-check.txt -
+~~~
+
+Both programs include all labelled union-closed $H$ containing the full set for $1\le s\le5$. In the theorem, if $H$ is nonempty and all coordinates pass the empty-base test, every point is present in a row of $H$ or $P$. Stability and union closure then imply the top row is present. The finite local tests outside the global stop are limited to the top-containing case.
+
+* [matching.cpp](matching.cpp) adds rows in increasing binary order. Unions with earlier rows that are larger than the new row are forced later. The largest stabilising family is $P_{\max}=\{A:\forall X\in H,\ X\cup A\in H\}$. It contains $H$ and every admissible auxiliary family, so using it covers every possible choice of requests. The search reserves the one-step pairs, constructs the rest by augmenting paths and verifies every target against the rows of $H$. For each family outside the global stop and each coordinate, it keeps the inclusion-maximal sets of extra requests arising from one base. It tests every combination across the coordinates. Smaller requests are covered by restriction. In [the record](matching.txt), the weak matching outside the stop omits the requirements on the requested label in the target and the local implication. The last count on each main line concerns families failing even that matching despite $c(H_k)\ge k n_k$ for every $k$.
+* [matching_check.py](matching_check.py) splits on the final coordinate. Its upper face contains the top of the smaller cube, and its lower face is an arbitrary union-closed subfamily of the stabiliser of the upper face. Only the upper face is reduced by permutations, with its exact orbit size as multiplicity. For full coverage at label $j$, the largest available base is the intersection of all rows $Y$ omitting $j$ for which $Y\cup\{j\}\notin H$, with empty intersection convention $V\setminus\{j\}$. This is optimal because conditioning additional coordinates to be present can only increase the probability of the increasing shadow event. The program counts full eligibility directly and checks both examples. It does not construct assignments. In [the output](matching-check.txt), the entries of each dimension line are dimension, number of families, global stops, direct and other requests on those stops, additional families admitting full local coverage, and the last count split by number of rows.
+
+At five points the two counts agree on 2,747,402 families, 2,033,230 stops, 51,302,800 direct and 14,360,410 additional requests on those stops and 6,180 further families with full coverage. The C++ run checks another 1,586,217 combinations of local bases up to domination outside the stops.

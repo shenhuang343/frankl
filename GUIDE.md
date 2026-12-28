@@ -4,7 +4,7 @@
 
 ## Scope and dependencies
 
-These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [1229 separately checked statements](formal/README.md) cover the quantitative binary entropy bound, the two reductions from pointwise tests to bounds for column distances, selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
+These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [1358 separately checked statements](formal/README.md) cover the quantitative binary entropy bound, the two reductions from pointwise tests to bounds for column distances, selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
 
 ## Counterexample size and ground sets
 
@@ -17,6 +17,7 @@ for i in 1 2 3; do
 done
 ```
 
+- The [matching theorem](rows/matching.md) gives a combinatorial consequence of the shadow test. Each requested label can specify its own face. A missing coordinate can be sent to a new incidence only if the requested coordinate forces the assigned one within the destination row. See the [Lean proof](formal/Frankl/LabelExtension.lean), [one unit per uncovered hole](formal/Frankl/RankDefect.lean) and [independent count](rows/verification.md#labelled-matchings).
 - The [shorter proof from 653 to 701](rows/bridge.md) uses one interval on fifteen columns and no separate analysis at six or seven edges. Its [checks](rows/verification.md#one-interval-on-fifteen-columns) need only orders through nine bases.
 - [Two deleted columns](rows/double.md) cost at least seventeen rows on sixteen columns in a globally minimal counterexample. The proof uses the 701-member bound and counts two projections over the same exterior. See the [two enumerations](rows/verification.md#two-deleted-columns).
 - The [701-member argument](rows/ten.md) avoids the fifteen-point exclusion and gives third-largest degree at least 350. A [bound on every rank tail](rows/boolean.md) controls the number of fibres in a stopped projection. Two enumerations give [fifteen complete edges per direction](rows/orders.md) on fifteen columns under global minimality. Ten suffice for the size bound.

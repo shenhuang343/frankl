@@ -59,4 +59,4 @@ Assume $m\le700$. Then $m\le699$ by parity.
 
 No size remains. The [third-degree deletion argument](proof-zh.md#7-结论与度数) gives the stated degree conclusion. The general conjecture remains open.
 
-[EarlyProjection](../formal/Frankl/EarlyProjection.lean) verifies the alternative group bound, its summation, (2) as a sufficient criterion, the short stops and the final case split assuming the indicated inputs. The boundary argument, section certificates, order search and entropy checks require further verification outside these statements. See the [reproduction commands](verification.md#one-interval-on-fifteen-columns).
+[EarlyProjection](../formal/Frankl/EarlyProjection.lean) verifies the alternative group bound, its summation, (2) as a sufficient criterion, the short stops and the final case split assuming the indicated inputs. The [boundary argument](../formal/Frankl/StopRanks.lean) is now checked from the shadow condition. The section certificates, order search and entropy checks require further verification outside these statements. See the [reproduction commands](verification.md#one-interval-on-fifteen-columns).

@@ -5059,6 +5059,564 @@ Frankl.EarlyProjection.short_tail {c s n p score : ℤ} (short : s = 2 ∧ n ≤
 Frankl.EarlyProjection.row_bound {m e n : ℤ} (odd : ∃ D, m = 2 * D + 1) (size : 653 ≤ m) (dim : 15 ≤ n) (edges : 5 ≤ e)
   (orders : n = 15 → 5 ≤ e → e ≤ 9 → False) (fixed : n = 15 → 10 ≤ e → m ≤ 699 → False)
   (first : 16 ≤ n → m ≤ 683 → False) (last : 16 ≤ n → 685 ≤ m → m ≤ 699 → False) : 701 ≤ m
+'Frankl.StopProfile.full_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopProfile.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopProfile.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopProfile.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopProfile.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Classes.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Classes.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Classes.absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Classes.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Classes.decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Classes.by_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Classes.high_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Classes.count_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Classes.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Classes.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Classes.entering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Classes.unsupported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Classes.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Classes.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Classes.arrow_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Classes.class_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Classes.destination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Classes.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Classes.per_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Classes.all_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Classes.missing_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Classes.bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Classes.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopEvents.dual_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopEvents.dual_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopEvents.dual_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopEvents.rising' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopEvents.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopEvents.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopEvents.interpreted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopEvents.records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopRanks.lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopRanks.losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopRanks.dual_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopRanks.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopRanks.exit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopRanks.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.StopRanks.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.option_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.target_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.iff_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.exists_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.cap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.cap_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.cap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.forced_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.all_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.weight_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.local_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.integrate_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.weighted_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.swap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.prescribe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.hole_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankMatching.with_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.StopProfile.full_cube (d : ℕ) : 2 * Frankl.F (2 ^ d) = d * 2 ^ d
+Frankl.StopProfile.weak (d k : ℕ) (h : k ≤ 2 ^ d) : 2 * Frankl.F k ≤ d * k
+Frankl.StopProfile.simultaneous (d k : ℕ) :
+  (3 * k ≤ 2 ^ d → 2 * k + 2 * Frankl.F k ≤ d * k) ∧ (3 * k ≤ 2 * 2 ^ d → k + 2 * Frankl.F k ≤ d * k)
+Frankl.StopProfile.test (d k : ℕ) (h : 3 * k ≤ 2 * 2 ^ d) : k + 2 * Frankl.F (2 ^ d - k) ≤ d * (2 ^ d - k)
+Frankl.StopProfile.entry.{u_1} {α : Type u_1} [DecidableEq α] {s : Finset α} {B : Frankl.CubeFamily α}
+  (hs : B ⊆ s.powerset) (hr : Frankl.Rising s B) (small : 3 * Finset.card B ≤ 2 * 2 ^ s.card) (w : Finset α → ℝ)
+  (lo : ∀ y ∈ s.powerset, 0 ≤ w y) (dec : ∀ y ∈ s.powerset, ∀ i ∈ s, w (insert i y) ≤ w y) :
+  (∑ y ∈ s.powerset, if y ∈ B then w y else 0) ≤ ∑ y ∈ s.powerset, ∑ i ∈ s, ↑(Frankl.enter B y i) * w (insert i y)
+Frankl.Classes.nonneg.{u_1} {α : Type u_1} [DecidableEq α] (A : Frankl.CubeFamily α) (y : Finset α) :
+  0 ≤ Frankl.Classes.w A y
+Frankl.Classes.value.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X y : Finset α} (x : X ∈ A)
+  (g : y ∈ Frankl.gens A X) : Frankl.Classes.w A y = 1 / ↑(Frankl.gens A X).card
+Frankl.Classes.absent.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {y : Finset α}
+  (h : ¬∃ X ∈ A, y ∈ Frankl.gens A X) : Frankl.Classes.w A y = 0
+Frankl.Classes.same.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X y : Finset α} {i : α}
+  (g : y ∈ Frankl.gens A X) (hi : i ∈ X) : insert i y ∈ Frankl.gens A X
+Frankl.Classes.decreases.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} (c : Frankl.Closed A)
+  (y : Finset α) (i : α) : Frankl.Classes.w A (insert i y) ≤ Frankl.Classes.w A y
+Frankl.Classes.by_class.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  (h : A ⊆ V.powerset) (f : Finset α → ℝ) (zero : ∀ (y : Finset α), (¬∃ X ∈ A, y ∈ Frankl.gens A X) → f y = 0) :
+  ∑ y ∈ V.powerset, f y = ∑ X ∈ A, ∑ y ∈ Frankl.gens A X, f y
+Frankl.Classes.high_face.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} (hi : i ∈ V) (f : Finset α → ℝ) :
+  ∑ y ∈ V.powerset, f (insert i y) = 2 * ∑ y ∈ V.powerset, if i ∈ y then f y else 0
+Frankl.Classes.count_mem.{u_1} {α : Type u_1} [DecidableEq α] {y V : Finset α} (sub : y ⊆ V) (a : ℝ) :
+  (∑ j ∈ V, if j ∈ y then a else 0) = ↑y.card * a
+Frankl.Classes.variation.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (f : Finset α → ℝ) :
+  ∑ i ∈ V, ∑ y ∈ V.powerset, (f y - f (insert i y)) = ∑ y ∈ V.powerset, (↑V.card - 2 * ↑y.card) * f y
+Frankl.Classes.mass.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X : Finset α} (x : X ∈ A) :
+  ∑ y ∈ Frankl.gens A X, Frankl.Classes.w A y = 1
+Frankl.Classes.entering.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {X Z y V : Finset α} {i : α} (m : Frankl.Classes.Matches V A B) (h : A ⊆ V.powerset) (x : X ∈ A)
+  (g : y ∈ Frankl.gens A X) (z : Z ∈ A) (u : insert i y ∈ Frankl.gens A Z) :
+  Frankl.Classes.early V A B y i = ↑(Frankl.extra i X Z).card * Frankl.Classes.w A (insert i y)
+Frankl.Classes.unsupported.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {y V : Finset α} {i : α} (c : Frankl.Closed A) (u : ¬∃ X ∈ A, y ∈ Frankl.gens A X) :
+  Frankl.Classes.resid V A B y i = 0
+Frankl.Classes.stationary.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {X y V : Finset α} {i : α} (m : Frankl.Classes.Matches V A B) (h : A ⊆ V.powerset) (x : X ∈ A)
+  (g : y ∈ Frankl.gens A X) (hi : i ∈ X) : Frankl.Classes.resid V A B y i = 0
+Frankl.Classes.exterior.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {X y V : Finset α} {i : α} (x : X ∈ A) (g : y ∈ Frankl.gens A X) (hi : i ∉ X) (out : ¬∃ Z ∈ A, insert i X ⊆ Z) :
+  Frankl.Classes.resid V A B y i = Frankl.Classes.w A y
+Frankl.Classes.arrow_sum.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {X Z V : Finset α} {i : α} (m : Frankl.Classes.Matches V A B) (h : A ⊆ V.powerset) (z : Z ∈ A)
+  (a : X ∈ Frankl.arrows A Z i) :
+  ∑ y ∈ Frankl.gens A X, Frankl.Classes.resid V A B y i = ∑ D ∈ A, Frankl.Classes.profit A i X D
+Frankl.Classes.class_flow.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {X V : Finset α} (c : Frankl.Closed A) (m : Frankl.Classes.Matches V A B) (h : A ⊆ V.powerset) (x : X ∈ A) (i : α) :
+  ∑ y ∈ Frankl.gens A X, Frankl.Classes.resid V A B y i =
+    Frankl.Classes.loss A X i + ∑ Z ∈ A, Frankl.Classes.profit A i X Z
+Frankl.Classes.destination.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {Z : Finset α}
+  (c : Frankl.Closed A) (z : Z ∈ A) (i : α) : 0 ≤ ∑ X ∈ A, Frankl.Classes.profit A i X Z
+Frankl.Classes.direction.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {V : Finset α} (c : Frankl.Closed A) (m : Frankl.Classes.Matches V A B) (h : A ⊆ V.powerset) (i : α) :
+  ∑ X ∈ A, Frankl.Classes.loss A X i ≤ ∑ y ∈ V.powerset, Frankl.Classes.resid V A B y i
+Frankl.Classes.per_event.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {V : Finset α} {j : α} (c : Frankl.Closed A) (s : Frankl.Classes.Small V B) (hj : j ∈ V) :
+  (∑ y ∈ V.powerset, if y ∈ B j then Frankl.Classes.w A y else 0) ≤
+    ∑ i ∈ V, ∑ y ∈ V.powerset, ↑(Frankl.enter (B j) y i) * Frankl.Classes.w A (insert i y)
+Frankl.Classes.all_events.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {V : Finset α} (c : Frankl.Closed A) (s : Frankl.Classes.Small V B) :
+  ∑ y ∈ V.powerset, Frankl.Classes.missing V A B y ≤ ∑ i ∈ V, ∑ y ∈ V.powerset, Frankl.Classes.early V A B y i
+Frankl.Classes.missing_eq.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {V X y : Finset α} (m : Frankl.Classes.Matches V A B) (h : A ⊆ V.powerset) (x : X ∈ A) (g : y ∈ Frankl.gens A X) :
+  Frankl.Classes.missing V A B y = ↑(X \ y).card * Frankl.Classes.w A y
+Frankl.Classes.bias.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {V : Finset α} (m : Frankl.Classes.Matches V A B) (h : A ⊆ V.powerset) :
+  ∑ i ∈ V, ∑ y ∈ V.powerset, (Frankl.Classes.w A y - Frankl.Classes.w A (insert i y)) -
+      2 * ∑ y ∈ V.powerset, Frankl.Classes.missing V A B y =
+    ∑ X ∈ A, (↑V.card - 2 * ↑X.card)
+Frankl.Classes.balance.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {V : Finset α} (c : Frankl.Closed A) (m : Frankl.Classes.Matches V A B) (s : Frankl.Classes.Small V B)
+  (h : A ⊆ V.powerset) : ∑ X ∈ A, ∑ i ∈ V, Frankl.Classes.loss A X i ≤ ∑ X ∈ A, (↑V.card - 2 * ↑X.card)
+Frankl.StopEvents.dual_inj.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (h : H ⊆ V.powerset) : Set.InjOn (fun X => V \ X) ↑H
+Frankl.StopEvents.dual_cube.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (H : Frankl.CubeFamily α) :
+  Frankl.StopEvents.dual V H ⊆ V.powerset
+Frankl.StopEvents.dual_closed.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} (V : Finset α)
+  (h : Frankl.LocalWeights.Joined H) : Frankl.Closed (Frankl.StopEvents.dual V H)
+Frankl.StopEvents.rising.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (P H : Frankl.CubeFamily α) (j : α) :
+  Frankl.Rising (V.erase j) (Frankl.StopEvents.avoid V P H j)
+Frankl.StopEvents.opposite.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (P H : Frankl.CubeFamily α) (j : α) :
+  (Frankl.SixTail.upper P V j).card ≤ ((V.erase j).powerset \ Frankl.StopEvents.avoid V P H j).card
+Frankl.StopEvents.small.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (s : Frankl.StoppedFibre.Stops P V) (H : Frankl.CubeFamily α) : Frankl.Classes.Small V (Frankl.StopEvents.avoid V P H)
+Frankl.StopEvents.interpreted.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V X y : Finset α}
+  (h : H ⊆ V.powerset) (x : X ∈ H) (g : y ∈ Frankl.gens (Frankl.StopEvents.dual V H) (V \ X)) :
+  Frankl.RankBoundary.Generates H y X
+Frankl.StopEvents.records.{u_1} {α : Type u_1} [DecidableEq α] {P H : Frankl.CubeFamily α} {V : Finset α}
+  (h : H ⊆ V.powerset) (st : Frankl.LocalWeights.Stable P H) :
+  Frankl.Classes.Matches V (Frankl.StopEvents.dual V H) (Frankl.StopEvents.avoid V P H)
+Frankl.StopRanks.lost.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V X : Finset α} {j : α}
+  (h : H ⊆ V.powerset) (x : X ∈ H) (hj : j ∈ V) :
+  Frankl.Classes.loss (Frankl.StopEvents.dual V H) (V \ X) j = if j ∈ Frankl.RankBoundary.forced H X then 1 else 0
+Frankl.StopRanks.losses.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V X : Finset α}
+  (h : H ⊆ V.powerset) (x : X ∈ H) :
+  ∑ j ∈ V, Frankl.Classes.loss (Frankl.StopEvents.dual V H) (V \ X) j = ↑(Frankl.RankBoundary.forced H X).card
+Frankl.StopRanks.dual_bill.{u_1} {α : Type u_1} [DecidableEq α] {V X : Finset α} (sub : X ⊆ V) :
+  ↑V.card - 2 * ↑(V \ X).card = ↑(Frankl.StoppedFibre.bill V X)
+Frankl.StopRanks.boundary.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (s : Frankl.StoppedFibre.Stops P V) : Frankl.RankBoundary.BoundaryTest P V
+Frankl.StopRanks.exit_sum.{u_1} {α : Type u_1} [DecidableEq α] {P H : Frankl.CubeFamily α} {V : Finset α}
+  (s : Frankl.StoppedFibre.Stops P V) (h : H ⊆ V.powerset) (st : Frankl.LocalWeights.Stable P H) :
+  ∑ X ∈ H, ↑(Frankl.RankBoundary.forced H X).card ≤ ∑ X ∈ H, (2 * ↑X.card - ↑V.card)
+Frankl.StopRanks.compare.{u_1} {α : Type u_1} [DecidableEq α] {P H : Frankl.CubeFamily α} {V : Finset α}
+  (s : Frankl.StoppedFibre.Stops P V) (h : H ⊆ V.powerset) (st : Frankl.LocalWeights.Stable P H) {k : ℕ}
+  (hk : k ≤ V.card) :
+  ↑k * ↑(V.card.choose k) * ↑(Frankl.RankBoundary.tail H k).card ≤
+    (∑ l ∈ Finset.Icc k V.card, ↑(V.card.choose l)) * ∑ X ∈ Frankl.RankBoundary.tail H k, (2 * ↑X.card - ↑V.card)
+Frankl.StopRanks.missing.{u_1} {α : Type u_1} [DecidableEq α] {P H : Frankl.CubeFamily α} {V : Finset α}
+  (s : Frankl.StoppedFibre.Stops P V) (h : H ⊆ V.powerset) (st : Frankl.LocalWeights.Stable P H) (v : 2 ≤ V.card)
+  (top : V ∈ H) (no : ∅ ∉ H) : 2 ≤ ∑ X ∈ H, (2 * ↑X.card - ↑V.card)
+Frankl.RankMatching.option_iff.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {Y : Finset α}
+  (a : Frankl.RankMatching.Cell α) : a ∈ Frankl.RankMatching.options H Y ↔ a.fst ∈ H ∧ Y ⊆ a.fst ∧ a.snd ∈ a.fst \ Y
+Frankl.RankMatching.target_iff.{u_1} {α : Type u_1} [DecidableEq α] {T : Frankl.CubeFamily α}
+  (a : Frankl.RankMatching.Cell α) :
+  a ∈ Frankl.RankMatching.targets T ↔ a.fst ∈ T ∧ ∃ Y ∈ T, Y ⊆ a.fst ∧ a.snd ∈ a.fst \ Y
+Frankl.RankMatching.count.{u_1} {α : Type u_1} [DecidableEq α] {T : Frankl.CubeFamily α} {V : Finset α}
+  (t : T ⊆ V.powerset) :
+  (Frankl.RankMatching.holes V T).card ≤ (Frankl.RankMatching.targets T).card ↔
+    ∑ X ∈ T, ↑(Frankl.RankBoundary.forced T X).card ≤ ∑ X ∈ T, Frankl.StoppedFibre.bill V X
+Frankl.RankMatching.preserved.{u_1} {α : Type u_1} [DecidableEq α] {P H T : Frankl.CubeFamily α}
+  (st : Frankl.LocalWeights.Stable P H) (up : Frankl.RankMatching.Upper H T) : Frankl.LocalWeights.Stable P T
+Frankl.RankMatching.sufficient.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (h : H ⊆ V.powerset) (test : Frankl.RankMatching.Tests V H) : Frankl.RankMatching.Match V H
+Frankl.RankMatching.necessary.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (h : H ⊆ V.powerset) (m : Frankl.RankMatching.Match V H) : Frankl.RankMatching.Tests V H
+Frankl.RankMatching.iff_tests.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (h : H ⊆ V.powerset) : Frankl.RankMatching.Match V H ↔ Frankl.RankMatching.Tests V H
+Frankl.RankMatching.exists_matching.{u_1} {α : Type u_1} [DecidableEq α] {P H : Frankl.CubeFamily α} {V : Finset α}
+  (s : Frankl.StoppedFibre.Stops P V) (h : H ⊆ V.powerset) (st : Frankl.LocalWeights.Stable P H) :
+  Frankl.RankMatching.Match V H
+Frankl.RankMatching.prices.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (m : Frankl.RankMatching.Match V H) (a b : Finset α → α → ℝ) (lo : ∀ X ∈ H, ∀ i ∈ X, 0 ≤ b X i)
+  (ok : ∀ Y ∈ H, ∀ j ∈ V \ Y, ∀ X ∈ H, Y ⊆ X → ∀ i ∈ X \ Y, a Y j ≤ b X i) :
+  ∑ Y ∈ H, ∑ j ∈ V \ Y, a Y j ≤ ∑ X ∈ H, ∑ i ∈ X, b X i
+Frankl.RankMatching.cap_nonneg.{u_1} {α : Type u_1} [DecidableEq α] (H : Frankl.CubeFamily α) (w : Finset α → ℝ)
+  (X : Finset α) (i : α) : 0 ≤ Frankl.RankMatching.cap H w X i
+Frankl.RankMatching.cap_ge.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {X Y : Finset α} {i : α}
+  (w : Finset α → ℝ) (y : Y ∈ H) (u : Y ⊆ X) (miss : i ∉ Y) : w Y ≤ Frankl.RankMatching.cap H w X i
+Frankl.RankMatching.cap_le.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {X : Finset α}
+  {w : Finset α → ℝ} {i : α} {c : ℝ} (z : 0 ≤ c) (le : ∀ Y ∈ H, Y ⊆ X → i ∉ Y → w Y ≤ c) :
+  Frankl.RankMatching.cap H w X i ≤ c
+Frankl.RankMatching.forced_zero.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {X : Finset α} {i : α}
+  (w : Finset α → ℝ) (u : i ∈ Frankl.RankBoundary.forced H X) : Frankl.RankMatching.cap H w X i = 0
+Frankl.RankMatching.capacity.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (m : Frankl.RankMatching.Match V H) (w : Finset α → ℝ) :
+  ∑ Y ∈ H, ↑(V \ Y).card * w Y ≤ ∑ X ∈ H, ∑ i ∈ X, Frankl.RankMatching.cap H w X i
+Frankl.RankMatching.difference.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (m : Frankl.RankMatching.Match V H) (h : H ⊆ V.powerset) (w : Finset α → ℝ) :
+  ∑ X ∈ H, ∑ i ∈ X, (w X - Frankl.RankMatching.cap H w X i) ≤ ∑ X ∈ H, w X * (2 * ↑X.card - ↑V.card)
+Frankl.RankMatching.all_scores.{u_1} {α : Type u_1} [DecidableEq α] {P H : Frankl.CubeFamily α} {V : Finset α}
+  (s : Frankl.StoppedFibre.Stops P V) (h : H ⊆ V.powerset) (st : Frankl.LocalWeights.Stable P H) (w : Finset α → ℝ) :
+  ∑ X ∈ H, ∑ i ∈ X, (w X - Frankl.RankMatching.cap H w X i) ≤ ∑ X ∈ H, w X * (2 * ↑X.card - ↑V.card)
+Frankl.RankMatching.weighted.{u_1} {α : Type u_1} [DecidableEq α] {P H : Frankl.CubeFamily α} {V : Finset α}
+  {w : Finset α → ℝ} (s : Frankl.StoppedFibre.Stops P V) (h : H ⊆ V.powerset) (st : Frankl.LocalWeights.Stable P H)
+  (lo : ∀ X ∈ H, 0 ≤ w X) (inc : ∀ Y ∈ H, ∀ X ∈ H, Y ⊆ X → w Y ≤ w X) : 0 ≤ ∑ X ∈ H, w X * (2 * ↑X.card - ↑V.card)
+Frankl.RankMatching.weight_test.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) : Frankl.StoppedFibre.WeightTest V
+Frankl.RankMatching.local_sum.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {F : Frankl.CubeFamily α}
+  (f : Frankl.LocalWeights.Joined F) (e : ∅ ∈ F) (s : Frankl.StoppedFibre.Stops (Frankl.LocalWeights.fibre F V ∅) V) :
+  0 ≤ ∑ X ∈ Frankl.LocalWeights.fibre F V ∅, Frankl.StoppedFibre.bill V X ∧
+    ∑ X ∈ Frankl.LocalWeights.fibre F V ∅, Frankl.StoppedFibre.bill V X ≤
+      ∑ i ∈ V, (2 * ↑(Frankl.WeakBias.degree F i) - ↑(Finset.card F))
+Frankl.RankMatching.integrate_upper.{u_1} {α : Type u_1} {H : Frankl.CubeFamily α} {w : Finset α → ℝ}
+  (lo : ∀ X ∈ H, 0 ≤ w X) (inc : ∀ Y ∈ H, ∀ X ∈ H, Y ⊆ X → w Y ≤ w X) (f : Finset α → ℝ)
+  (good : ∀ (T : Frankl.CubeFamily α), Frankl.RankMatching.Upper H T → 0 ≤ ∑ X ∈ T, f X) : 0 ≤ ∑ X ∈ H, w X * f X
+Frankl.RankMatching.weighted_tail.{u_1} {α : Type u_1} [DecidableEq α] {P H : Frankl.CubeFamily α} {V : Finset α}
+  {w : Finset α → ℝ} (s : Frankl.StoppedFibre.Stops P V) (h : H ⊆ V.powerset) (st : Frankl.LocalWeights.Stable P H)
+  (lo : ∀ X ∈ H, 0 ≤ w X) (inc : ∀ Y ∈ H, ∀ X ∈ H, Y ⊆ X → w Y ≤ w X) {k : ℕ} (hk : k ≤ V.card) :
+  ↑k * ↑(V.card.choose k) * ∑ X ∈ Frankl.RankBoundary.tail H k, w X ≤
+    (∑ l ∈ Finset.Icc k V.card, ↑(V.card.choose l)) * ∑ X ∈ Frankl.RankBoundary.tail H k, w X * (2 * ↑X.card - ↑V.card)
+Frankl.RankMatching.swap_injective.{u_1, u_2} {ι : Type u_1} {β : Type u_2} [DecidableEq ι] [DecidableEq β] {f : ι → β}
+  (inj : Function.Injective f) (a : ι) (b : β) : Function.Injective (Frankl.RankMatching.swapImage f a b)
+Frankl.RankMatching.prescribe.{u_1, u_2} {ι : Type u_1} {β : Type u_2} [DecidableEq ι] [DecidableEq β]
+  {r : ι → β → Prop} (f : ι → β) (inj : Function.Injective f) (ok : ∀ (a : ι), r a (f a)) (d : ι → β)
+  (distinct : Function.Injective d) (S : Finset ι) (allow : ∀ a ∈ S, r a (d a))
+  (nested : ∀ a ∈ S, ∀ (p : ι), r p (d a) → ∀ (q : β), r a q → r p q) :
+  ∃ g, Function.Injective g ∧ (∀ (a : ι), r a (g a)) ∧ ∀ a ∈ S, g a = d a
+Frankl.RankMatching.hole_miss.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (a : ↥(Frankl.RankMatching.holes V H)) : (↑a).snd ∉ (↑a).fst
+Frankl.RankMatching.recover.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (a : ↥(Frankl.RankMatching.holes V H)) :
+  (Frankl.RankMatching.direct a).fst.erase (Frankl.RankMatching.direct a).snd = (↑a).fst
+Frankl.RankMatching.distinct.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (H : Frankl.CubeFamily α) :
+  Function.Injective Frankl.RankMatching.direct
+Frankl.RankMatching.earlier.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (a p : ↥(Frankl.RankMatching.holes V H))
+  (hit : Frankl.RankMatching.direct a ∈ Frankl.RankMatching.options H (↑p).fst) : (↑p).fst ⊆ (↑a).fst
+Frankl.RankMatching.preserve.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (m : Frankl.RankMatching.Match V H) :
+  ∃ f,
+    Function.Injective f ∧
+      (∀ (a : ↥(Frankl.RankMatching.holes V H)),
+          (f a).fst ∈ H ∧ (↑a).fst ⊆ (f a).fst ∧ (f a).snd ∈ (f a).fst \ (↑a).fst) ∧
+        ∀ (a : ↥(Frankl.RankMatching.holes V H)), insert (↑a).snd (↑a).fst ∈ H → f a = Frankl.RankMatching.direct a
+Frankl.RankMatching.with_edges.{u_1} {α : Type u_1} [DecidableEq α] {P H : Frankl.CubeFamily α} {V : Finset α}
+  (s : Frankl.StoppedFibre.Stops P V) (h : H ⊆ V.powerset) (st : Frankl.LocalWeights.Stable P H) :
+  ∃ f,
+    Function.Injective f ∧
+      (∀ (a : ↥(Frankl.RankMatching.holes V H)),
+          (f a).fst ∈ H ∧ (↑a).fst ⊆ (f a).fst ∧ (f a).snd ∈ (f a).fst \ (↑a).fst) ∧
+        ∀ (a : ↥(Frankl.RankMatching.holes V H)),
+          insert (↑a).snd (↑a).fst ∈ H → f a = ⟨insert (↑a).snd (↑a).fst, (↑a).snd⟩
+'Frankl.LabelFlow.pay_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.pay_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.self_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.local_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.active_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.per_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.demand_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.marked_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.amount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.one_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.unselected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.can_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.by_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.regroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LabelFlow.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Labelled.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Labelled.downward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Labelled.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Labelled.reverse_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Labelled.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Labelled.targets_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Labelled.hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Labelled.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Labelled.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Labelled.with_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Labelled.opposite_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Labelled.face_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Labelled.face_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Labelled.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Labelled.hall_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Labelled.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Labelled.own_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Labelled.direct_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Labelled.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Labelled.hall_extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Labelled.assign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Labelled.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Labelled.criteria' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankDefect.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankDefect.holes_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankDefect.exits_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankDefect.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankDefect.compare_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankDefect.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.LabelFlow.pay_nonneg.{u_1} {α : Type u_1} [DecidableEq α] (A : Frankl.CubeFamily α) (D : Finset α → Finset α)
+  (j : α) (y : Finset α) : 0 ≤ Frankl.LabelFlow.pay A D j y
+Frankl.LabelFlow.pay_le.{u_1} {α : Type u_1} [DecidableEq α] (A : Frankl.CubeFamily α) (D : Finset α → Finset α) (j : α)
+  (y : Finset α) : Frankl.LabelFlow.pay A D j y ≤ Frankl.Classes.w A y
+Frankl.LabelFlow.dec.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} (c : Frankl.Closed A)
+  (D : Finset α → Finset α) (j : α) (y : Finset α) (i : α) :
+  Frankl.LabelFlow.pay A D j (insert i y) ≤ Frankl.LabelFlow.pay A D j y
+Frankl.LabelFlow.price.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {D : Finset α → Finset α}
+  {X y : Finset α} {j : α} (d : Frankl.LabelFlow.Marks A D) (x : X ∈ A) (g : y ∈ Frankl.gens A X) (t : j ∈ X) :
+  Frankl.LabelFlow.pay A D j y = if j ∈ D X then Frankl.Classes.w A y else 0
+Frankl.LabelFlow.vanish.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {y : Finset α}
+  (u : Frankl.Classes.w A y = 0) (D : Finset α → Finset α) (j : α) : Frankl.LabelFlow.pay A D j y = 0
+Frankl.LabelFlow.self_eq.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {D : Finset α → Finset α} {X y V : Finset α} {j : α} (m : Frankl.Classes.Matches V A B) (hj : j ∈ V) (x : X ∈ A)
+  (g : y ∈ Frankl.gens A X) :
+  Frankl.LabelFlow.self A D B j y = if j ∉ X then Frankl.LabelFlow.pay A D j (insert j y) else 0
+Frankl.LabelFlow.local_split.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α}
+  {B : α → Frankl.CubeFamily α} {D : Finset α → Finset α} {V : Finset α} {j : α} (c : Frankl.Closed A)
+  (m : Frankl.Classes.Matches V A B) (d : Frankl.LabelFlow.Marks A D) (hj : j ∈ V) (y : Finset α) :
+  Frankl.LabelFlow.seen A D j (insert j y) =
+    Frankl.LabelFlow.seen A D j y + Frankl.LabelFlow.rem A D B j y + Frankl.LabelFlow.self A D B j y
+Frankl.LabelFlow.split.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {D : Finset α → Finset α} {V : Finset α} {j : α} (c : Frankl.Closed A) (m : Frankl.Classes.Matches V A B)
+  (d : Frankl.LabelFlow.Marks A D) (hj : j ∈ V) :
+  ∑ y ∈ V.powerset, (Frankl.LabelFlow.seen A D j y + Frankl.LabelFlow.rem A D B j y) =
+    ∑ y ∈ V.powerset, Frankl.LabelFlow.self A D B j y + 2 * ∑ y ∈ V.powerset, Frankl.LabelFlow.rem A D B j y
+Frankl.LabelFlow.one.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {D : Finset α → Finset α} {X y V : Finset α} {j : α} (m : Frankl.Classes.Matches V A B)
+  (d : Frankl.LabelFlow.Marks A D) (hj : j ∈ V) (x : X ∈ A) (g : y ∈ Frankl.gens A X) :
+  Frankl.LabelFlow.seen A D j y + Frankl.LabelFlow.rem A D B j y = if j ∈ D X then Frankl.Classes.w A y else 0
+Frankl.LabelFlow.demand.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {D : Finset α → Finset α} {V : Finset α} (m : Frankl.Classes.Matches V A B) (d : Frankl.LabelFlow.Marks A D)
+  (h : A ⊆ V.powerset) :
+  ∑ X ∈ A, ↑(D X).card = ∑ j ∈ V, ∑ y ∈ V.powerset, (Frankl.LabelFlow.seen A D j y + Frankl.LabelFlow.rem A D B j y)
+Frankl.LabelFlow.active_of_small.{u_1} {α : Type u_1} [DecidableEq α] {B : α → Frankl.CubeFamily α} {V : Finset α}
+  (s : Frankl.Classes.Small V B) (A : Frankl.CubeFamily α) (D : Finset α → Finset α) : Frankl.LabelFlow.Active V A B D
+Frankl.LabelFlow.per_label.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {D : Finset α → Finset α} {V : Finset α} {j : α} (c : Frankl.Closed A) (s : Frankl.LabelFlow.Active V A B D)
+  (hj : j ∈ V) :
+  ∑ y ∈ V.powerset, Frankl.LabelFlow.rem A D B j y ≤
+    ∑ i ∈ V, ∑ y ∈ V.powerset, ↑(Frankl.enter (B j) y i) * Frankl.LabelFlow.pay A D j (insert i y)
+Frankl.LabelFlow.demand_le.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {D : Finset α → Finset α} {V : Finset α} (c : Frankl.Closed A) (m : Frankl.Classes.Matches V A B)
+  (d : Frankl.LabelFlow.Marks A D) (s : Frankl.LabelFlow.Active V A B D) (h : A ⊆ V.powerset) :
+  ∑ X ∈ A, ↑(D X).card ≤ ∑ i ∈ V, ∑ y ∈ V.powerset, Frankl.LabelFlow.cost V A B D i y
+Frankl.LabelFlow.marked_entry.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α}
+  {B : α → Frankl.CubeFamily α} {D : Finset α → Finset α} {X Z y V : Finset α} {i : α}
+  (m : Frankl.Classes.Matches V A B) (d : Frankl.LabelFlow.Marks A D) (h : A ⊆ V.powerset) (x : X ∈ A)
+  (g : y ∈ Frankl.gens A X) (z : Z ∈ A) (u : insert i y ∈ Frankl.gens A Z) :
+  ∑ j ∈ V, ↑(Frankl.enter (B j) y i) * Frankl.LabelFlow.pay A D j (insert i y) =
+    ↑(Frankl.LabelFlow.extras D i X Z).card * Frankl.Classes.w A (insert i y)
+Frankl.LabelFlow.outside.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {D : Finset α → Finset α} {y V : Finset α} {i : α} (n : Frankl.Classes.w A (insert i y) = 0) :
+  Frankl.LabelFlow.cost V A B D i y = 0
+Frankl.LabelFlow.stays.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {D : Finset α → Finset α} {X y V : Finset α} {i : α} (m : Frankl.Classes.Matches V A B)
+  (d : Frankl.LabelFlow.Marks A D) (h : A ⊆ V.powerset) (x : X ∈ A) (g : y ∈ Frankl.gens A X) (hi : i ∈ X) :
+  Frankl.LabelFlow.cost V A B D i y = 0
+Frankl.LabelFlow.amount.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {D : Finset α → Finset α} {X Z V : Finset α} {i : α} (m : Frankl.Classes.Matches V A B)
+  (d : Frankl.LabelFlow.Marks A D) (h : A ⊆ V.powerset) (z : Z ∈ A) (a : X ∈ Frankl.arrows A Z i) :
+  ∑ y ∈ Frankl.gens A X, Frankl.LabelFlow.cost V A B D i y = Frankl.LabelFlow.payment A D i X Z
+Frankl.LabelFlow.scale.{u_1} {α : Type u_1} [DecidableEq α] (A : Frankl.CubeFamily α) (Z X : Finset α) :
+  0 ≤ Frankl.sizeRatio A Z X
+Frankl.LabelFlow.covered.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {D : Finset α → Finset α}
+  {X Z V : Finset α} {i : α} (iv : i ∈ V) (z : Z ∈ A) (a : X ∈ Frankl.arrows A Z i) (active : ¬D Z ⊆ X) :
+  Frankl.LabelFlow.unit V A D i X = 1
+Frankl.LabelFlow.one_arrow.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {D : Finset α → Finset α}
+  {X Z : Finset α} {i : α} (z : Z ∈ A) (a : X ∈ Frankl.arrows A Z i) :
+  2 * ↑(Frankl.LabelFlow.extras D i X Z).card * Frankl.sizeRatio A Z X ≤ 1
+Frankl.LabelFlow.selected.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {D : Finset α → Finset α}
+  {Z V : Finset α} {i : α} (c : Frankl.Closed A) (iv : i ∈ V) (d : Frankl.LabelFlow.Marks A D) (z : Z ∈ A)
+  (on : i ∈ D Z) :
+  ∑ X ∈ Frankl.arrows A Z i, Frankl.LabelFlow.payment A D i X Z ≤
+    ∑ X ∈ Frankl.arrows A Z i, Frankl.LabelFlow.unit V A D i X
+Frankl.LabelFlow.unselected.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {D : Finset α → Finset α}
+  {Z V : Finset α} {i : α} (iv : i ∈ V) (z : Z ∈ A) (off : i ∉ D Z) :
+  ∑ X ∈ Frankl.arrows A Z i, Frankl.LabelFlow.payment A D i X Z ≤
+    ∑ X ∈ Frankl.arrows A Z i, Frankl.LabelFlow.unit V A D i X
+Frankl.LabelFlow.can_pay.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {D : Finset α → Finset α}
+  {Z V : Finset α} {i : α} (c : Frankl.Closed A) (iv : i ∈ V) (d : Frankl.LabelFlow.Marks A D) (z : Z ∈ A) :
+  ∑ X ∈ Frankl.arrows A Z i, Frankl.LabelFlow.payment A D i X Z ≤
+    ∑ X ∈ Frankl.arrows A Z i, Frankl.LabelFlow.unit V A D i X
+Frankl.LabelFlow.by_source.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {D : Finset α → Finset α} {X V : Finset α} (m : Frankl.Classes.Matches V A B) (d : Frankl.LabelFlow.Marks A D)
+  (h : A ⊆ V.powerset) (x : X ∈ A) (i : α) :
+  ∑ y ∈ Frankl.gens A X, Frankl.LabelFlow.cost V A B D i y =
+    ∑ Z ∈ A, if X ∈ Frankl.arrows A Z i then Frankl.LabelFlow.payment A D i X Z else 0
+Frankl.LabelFlow.once.{u_1} {α : Type u_1} [DecidableEq α] (A : Frankl.CubeFamily α) (V : Finset α)
+  (D : Finset α → Finset α) (i : α) (X : Finset α) :
+  (∑ Z ∈ A, if X ∈ Frankl.arrows A Z i then Frankl.LabelFlow.unit V A D i X else 0) ≤ Frankl.LabelFlow.unit V A D i X
+Frankl.LabelFlow.regroup.{u_1} {α : Type u_1} [DecidableEq α] (A : Frankl.CubeFamily α) (i : α)
+  (f : Finset α → Finset α → ℝ) :
+  (∑ X ∈ A, ∑ Z ∈ A, if X ∈ Frankl.arrows A Z i then f X Z else 0) = ∑ Z ∈ A, ∑ X ∈ Frankl.arrows A Z i, f X Z
+Frankl.LabelFlow.bound.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {D : Finset α → Finset α} {V : Finset α} {i : α} (c : Frankl.Closed A) (m : Frankl.Classes.Matches V A B)
+  (d : Frankl.LabelFlow.Marks A D) (h : A ⊆ V.powerset) (iv : i ∈ V) :
+  ∑ y ∈ V.powerset, Frankl.LabelFlow.cost V A B D i y ≤ ∑ X ∈ A, Frankl.LabelFlow.unit V A D i X
+Frankl.LabelFlow.count.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {B : α → Frankl.CubeFamily α}
+  {D : Finset α → Finset α} {V : Finset α} (c : Frankl.Closed A) (m : Frankl.Classes.Matches V A B)
+  (d : Frankl.LabelFlow.Marks A D) (s : Frankl.LabelFlow.Active V A B D) (h : A ⊆ V.powerset) :
+  ∑ X ∈ A, (D X).card ≤ ∑ X ∈ A, (Frankl.LabelFlow.supply V A D X).card
+Frankl.Labelled.fits.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (a : ↥(Frankl.RankMatching.holes V H)) (b : Frankl.RankMatching.Cell α) :
+  b ∈ Frankl.Labelled.choices a ↔ Frankl.Labelled.Fits a b
+Frankl.Labelled.downward.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (S : Finset ↥(Frankl.RankMatching.holes V H)) :
+  Frankl.LabelFlow.Marks (Frankl.StopEvents.dual V H) (Frankl.Labelled.requests S)
+Frankl.Labelled.lift.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α} (h : H ⊆ V.powerset)
+  (S : Finset ↥(Frankl.RankMatching.holes V H)) : S.card ≤ ∑ X ∈ H, (Frankl.Labelled.requests S (V \ X)).card
+Frankl.Labelled.reverse_sub.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V Y X : Finset α}
+  (h : H ⊆ V.powerset) (x : X ∈ H) (y : Y ∈ H) (u : V \ X ⊆ V \ Y) : Y ⊆ X
+Frankl.Labelled.reach.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V X : Finset α}
+  (h : H ⊆ V.powerset) (S : Finset ↥(Frankl.RankMatching.holes V H)) (x : X ∈ H) {i : α}
+  (t : i ∈ Frankl.LabelFlow.supply V (Frankl.StopEvents.dual V H) (Frankl.Labelled.requests S) (V \ X)) :
+  ⟨X, i⟩ ∈ S.biUnion Frankl.Labelled.choices
+Frankl.Labelled.targets_le.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (h : H ⊆ V.powerset) (S : Finset ↥(Frankl.RankMatching.holes V H)) :
+  ∑ X ∈ H, (Frankl.LabelFlow.supply V (Frankl.StopEvents.dual V H) (Frankl.Labelled.requests S) (V \ X)).card ≤
+    (S.biUnion Frankl.Labelled.choices).card
+Frankl.Labelled.hall.{u_1} {α : Type u_1} [DecidableEq α] {P H : Frankl.CubeFamily α} {V : Finset α}
+  (s : Frankl.StoppedFibre.Stops P V) (h : H ⊆ V.powerset) (st : Frankl.LocalWeights.Stable P H)
+  (S : Finset ↥(Frankl.RankMatching.holes V H)) : S.card ≤ (S.biUnion Frankl.Labelled.choices).card
+Frankl.Labelled.matching.{u_1} {α : Type u_1} [DecidableEq α] {P H : Frankl.CubeFamily α} {V : Finset α}
+  (s : Frankl.StoppedFibre.Stops P V) (h : H ⊆ V.powerset) (st : Frankl.LocalWeights.Stable P H) :
+  ∃ f, Function.Injective f ∧ ∀ (a : ↥(Frankl.RankMatching.holes V H)), Frankl.Labelled.Fits a (f a)
+Frankl.Labelled.nested.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (a p : ↥(Frankl.RankMatching.holes V H)) (u : Frankl.Labelled.Fits p (Frankl.RankMatching.direct a))
+  (q : Frankl.RankMatching.Cell α) (v : Frankl.Labelled.Fits a q) : Frankl.Labelled.Fits p q
+Frankl.Labelled.with_edges.{u_1} {α : Type u_1} [DecidableEq α] {P H : Frankl.CubeFamily α} {V : Finset α}
+  (s : Frankl.StoppedFibre.Stops P V) (h : H ⊆ V.powerset) (st : Frankl.LocalWeights.Stable P H) :
+  ∃ f,
+    Function.Injective f ∧
+      (∀ (a : ↥(Frankl.RankMatching.holes V H)),
+          (f a).fst ∈ H ∧
+            (↑a).fst ⊆ (f a).fst ∧
+              (f a).snd ∈ (f a).fst \ (↑a).fst ∧
+                (↑a).snd ∈ (f a).fst \ (↑a).fst ∧ ∀ W ∈ H, W ⊆ (f a).fst → (↑a).snd ∈ W → (f a).snd ∈ W) ∧
+        ∀ (a : ↥(Frankl.RankMatching.holes V H)),
+          insert (↑a).snd (↑a).fst ∈ H → f a = ⟨insert (↑a).snd (↑a).fst, (↑a).snd⟩
+Frankl.Labelled.opposite_face.{u_1} {α : Type u_1} [DecidableEq α] (V R : Finset α) (P H : Frankl.CubeFamily α)
+  (j : α) : (Frankl.Labelled.good P H j R).card ≤ (R.powerset \ (Frankl.StopEvents.avoid V P H j ∩ R.powerset)).card
+Frankl.Labelled.face_rise.{u_1} {α : Type u_1} [DecidableEq α] {V R : Finset α} {j : α} (rv : R ⊆ V.erase j)
+  (P H : Frankl.CubeFamily α) : Frankl.Rising R (Frankl.StopEvents.avoid V P H j ∩ R.powerset)
+Frankl.Labelled.face_size.{u_1} {α : Type u_1} [DecidableEq α] {P H : Frankl.CubeFamily α} {R : Finset α} {j : α}
+  (V : Finset α) (size : 2 ^ R.card ≤ 3 * (Frankl.Labelled.good P H j R).card) :
+  3 * (Frankl.StopEvents.avoid V P H j ∩ R.powerset).card ≤ 2 * 2 ^ R.card
+Frankl.Labelled.active.{u_1} {α : Type u_1} [DecidableEq α] {P H : Frankl.CubeFamily α} {V : Finset α}
+  {r : α → Finset α} {S : Finset ↥(Frankl.RankMatching.holes V H)} (a : ∀ p ∈ S, Frankl.Labelled.Ready P r p) :
+  Frankl.LabelFlow.Active V (Frankl.StopEvents.dual V H) (Frankl.StopEvents.avoid V P H) (Frankl.Labelled.requests S)
+Frankl.Labelled.hall_local.{u_1} {α : Type u_1} [DecidableEq α] {P H : Frankl.CubeFamily α} {V : Finset α}
+  {r : α → Finset α} (h : H ⊆ V.powerset) (st : Frankl.LocalWeights.Stable P H)
+  (S : Finset ↥(Frankl.RankMatching.holes V H)) (a : ∀ p ∈ S, Frankl.Labelled.Ready P r p) :
+  S.card ≤ (S.biUnion Frankl.Labelled.choices).card
+Frankl.Labelled.selected.{u_1} {α : Type u_1} [DecidableEq α] {P H : Frankl.CubeFamily α} {V : Finset α}
+  {r : α → Finset α} (h : H ⊆ V.powerset) (st : Frankl.LocalWeights.Stable P H)
+  (T : Finset ↥(Frankl.RankMatching.holes V H)) (a : ∀ p ∈ T, Frankl.Labelled.Ready P r p) :
+  ∃ f,
+    Function.Injective f ∧
+      (∀ (p : ↥T), Frankl.Labelled.Fits (↑p) (f p)) ∧
+        ∀ (p : ↥T), (Frankl.RankMatching.direct ↑p).fst ∈ H → f p = Frankl.RankMatching.direct ↑p
+Frankl.Labelled.own_label.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  {a p : ↥(Frankl.RankMatching.holes V H)} (u : Frankl.Labelled.Fits p (Frankl.RankMatching.direct a)) :
+  (↑p).snd = (↑a).snd
+Frankl.Labelled.direct_ready.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α}
+  {r : α → Finset α} {a p : ↥(Frankl.RankMatching.holes V H)}
+  (u : Frankl.Labelled.Fits p (Frankl.RankMatching.direct a)) (t : Frankl.Labelled.Ready P r p) :
+  Frankl.Labelled.Ready P r a
+Frankl.Labelled.diagonal.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  {p : ↥(Frankl.RankMatching.holes V H)} (u : (Frankl.RankMatching.direct p).fst ∈ H) :
+  Frankl.Labelled.Fits p (Frankl.RankMatching.direct p)
+Frankl.Labelled.hall_extended.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α}
+  {r : α → Finset α} (h : H ⊆ V.powerset) (st : Frankl.LocalWeights.Stable P H)
+  (S : Finset ↥(Frankl.RankMatching.holes V H)) (a : ∀ p ∈ S, Frankl.Labelled.CanAsk P r p) :
+  S.card ≤ (S.biUnion Frankl.Labelled.choices).card
+Frankl.Labelled.assign.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α}
+  {r : α → Finset α} (h : H ⊆ V.powerset) (st : Frankl.LocalWeights.Stable P H)
+  (T : Finset ↥(Frankl.RankMatching.holes V H)) (a : ∀ p ∈ T, Frankl.Labelled.CanAsk P r p) :
+  ∃ f,
+    Function.Injective f ∧
+      (∀ (p : ↥T), Frankl.Labelled.Fits (↑p) (f p)) ∧
+        ∀ (p : ↥T), (Frankl.RankMatching.direct ↑p).fst ∈ H → f p = Frankl.RankMatching.direct ↑p
+Frankl.Labelled.full.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α} {r : α → Finset α}
+  (h : H ⊆ V.powerset) (st : Frankl.LocalWeights.Stable P H)
+  (a : ∀ (p : ↥(Frankl.RankMatching.holes V H)), (Frankl.RankMatching.direct p).fst ∉ H → Frankl.Labelled.Ready P r p) :
+  ∃ f,
+    Function.Injective f ∧
+      (∀ (p : ↥(Frankl.RankMatching.holes V H)), Frankl.Labelled.Fits p (f p)) ∧
+        ∀ (p : ↥(Frankl.RankMatching.holes V H)),
+          (Frankl.RankMatching.direct p).fst ∈ H → f p = Frankl.RankMatching.direct p
+Frankl.Labelled.criteria.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α}
+  {r : α → Finset α} (h : H ⊆ V.powerset) (st : Frankl.LocalWeights.Stable P H)
+  (a : ∀ (p : ↥(Frankl.RankMatching.holes V H)), (Frankl.RankMatching.direct p).fst ∉ H → Frankl.Labelled.Ready P r p) :
+  Frankl.RankMatching.Tests V H
+Frankl.RankDefect.monotone.{u_1} {α : Type u_1} [DecidableEq α] {H W : Frankl.CubeFamily α} {V : Finset α}
+  {U : Frankl.CubeFamily α} (sub : W ⊆ U) (T : Finset ↥(Frankl.RankMatching.holes V H)) :
+  Frankl.RankDefect.misses W T ≤ Frankl.RankDefect.misses U T
+Frankl.RankDefect.holes_bound.{u_1} {α : Type u_1} [DecidableEq α] {P H W : Frankl.CubeFamily α} {V : Finset α}
+  {r : α → Finset α} {T : Finset ↥(Frankl.RankMatching.holes V H)} (h : H ⊆ V.powerset)
+  (st : Frankl.LocalWeights.Stable P H) (a : ∀ p ∈ T, Frankl.Labelled.CanAsk P r p)
+  (up : Frankl.RankMatching.Upper H W) :
+  (Frankl.RankMatching.holes V W).card ≤ (Frankl.RankMatching.targets W).card + Frankl.RankDefect.misses W T
+Frankl.RankDefect.exits_bound.{u_1} {α : Type u_1} [DecidableEq α] {P H W : Frankl.CubeFamily α} {V : Finset α}
+  {r : α → Finset α} {T : Finset ↥(Frankl.RankMatching.holes V H)} (h : H ⊆ V.powerset)
+  (st : Frankl.LocalWeights.Stable P H) (a : ∀ p ∈ T, Frankl.Labelled.CanAsk P r p)
+  (up : Frankl.RankMatching.Upper H W) :
+  ∑ X ∈ W, ↑(Frankl.RankBoundary.forced W X).card ≤
+    ∑ X ∈ W, Frankl.StoppedFibre.bill V X + ↑(Frankl.RankDefect.misses W T)
+Frankl.RankDefect.rank_bound.{u_1} {α : Type u_1} [DecidableEq α] {P H : Frankl.CubeFamily α} {V : Finset α}
+  {r : α → Finset α} {T : Finset ↥(Frankl.RankMatching.holes V H)} (h : H ⊆ V.powerset)
+  (st : Frankl.LocalWeights.Stable P H) (a : ∀ p ∈ T, Frankl.Labelled.CanAsk P r p) (j : ℕ) :
+  ↑j * Frankl.RankBoundary.level H j ≤
+    Frankl.UpperRanks.cost (Frankl.RankBoundary.level H) V.card j +
+      ↑(Frankl.RankDefect.misses (Frankl.RankBoundary.tail H j) T)
+Frankl.RankDefect.compare_add {s j : ℕ} {f : ℕ → ℤ} {m : ℤ} (h : j ≤ s) (lo : 0 ≤ m)
+  (test : ∀ (k : ℕ), j ≤ k → k ≤ s → ↑k * f k ≤ Frankl.UpperRanks.cost f s k + m) :
+  ↑j * Frankl.UpperRanks.cube s j * Frankl.UpperRanks.mass f s j ≤
+    Frankl.UpperRanks.mass (Frankl.UpperRanks.cube s) s j * (Frankl.UpperRanks.cost f s j + m)
+Frankl.RankDefect.tail_bound.{u_1} {α : Type u_1} [DecidableEq α] {P H : Frankl.CubeFamily α} {V : Finset α}
+  {r : α → Finset α} {T : Finset ↥(Frankl.RankMatching.holes V H)} (h : H ⊆ V.powerset)
+  (st : Frankl.LocalWeights.Stable P H) (a : ∀ p ∈ T, Frankl.Labelled.CanAsk P r p) {j : ℕ} (hj : j ≤ V.card) :
+  ↑j * ↑(V.card.choose j) * ↑(Frankl.RankBoundary.tail H j).card ≤
+    (∑ l ∈ Finset.Icc j V.card, ↑(V.card.choose l)) *
+      (∑ X ∈ Frankl.RankBoundary.tail H j, (2 * ↑X.card - ↑V.card) +
+        ↑(Frankl.RankDefect.misses (Frankl.RankBoundary.tail H j) T))
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
@@ -5095,11 +5653,13 @@ replaying Frankl.BlockLift
 replaying Frankl.Finite
 replaying Frankl.Eleven
 replaying Frankl.CommonBlocks
+replaying Frankl.StopRanks
 replaying Frankl.SignalTree
 replaying Frankl.TrianglePrice
 replaying Frankl.RankBoundary
 replaying Frankl.SuffixFeedback
 replaying Frankl.EightFaces
+replaying Frankl.BoundarySum
 replaying Frankl.RankLoss
 replaying Frankl.GoldenLogs
 replaying Frankl.SectionCaps
@@ -5113,9 +5673,13 @@ replaying Frankl.SingletonLift
 replaying Frankl.FibreBudget
 replaying Frankl.Cut
 replaying Frankl.Facets
+replaying Frankl.MarkedArrow
+replaying Frankl.MarkedWeight
 replaying Frankl.BlockRate
 replaying Frankl.SignalLog
+replaying Frankl.StopEvents
 replaying Frankl.CommonMean
+replaying Frankl.LabelledMatch
 replaying Frankl.Harris
 replaying Frankl.CommonCoarse
 replaying Frankl.Transfer
@@ -5125,6 +5689,7 @@ replaying Frankl.SixTail
 replaying Frankl.Prefix
 replaying Frankl.SignalMean
 replaying Frankl.LocalWeights
+replaying Frankl.MarkedEntry
 replaying Frankl.SignalRoot
 replaying Frankl.GoldenPair
 replaying Frankl.Projection
@@ -5143,8 +5708,11 @@ replaying Frankl.UpperRanks
 replaying Frankl.CommonCount
 replaying Frankl.SignalSplit
 replaying Frankl.WitnessChains
+replaying Frankl.LocalLabels
 replaying Frankl.TriangleFrame
+replaying Frankl.RankDefect
 replaying Frankl.Arrows
+replaying Frankl.ExitFlow
 replaying Frankl.Multiple
 replaying Frankl.SmallColumns
 replaying Frankl.TraceAffine
@@ -5157,6 +5725,7 @@ replaying Frankl.MissingRow
 replaying Frankl.StopScore
 replaying Frankl.Credit
 replaying Frankl.Grouping
+replaying Frankl.RankMatching
 replaying Frankl.GoldenCurve
 replaying Frankl.StopTail
 replaying Frankl.DoubleBudget
@@ -5164,11 +5733,13 @@ replaying Frankl.Shortfall
 replaying Frankl.TriangleWedge
 replaying Frankl.Information
 replaying Frankl.Fibre
+replaying Frankl.StopProfile
 replaying Frankl.Support
 replaying Frankl.Collision
 replaying Frankl.BasePattern
 replaying Frankl.Tilt
 replaying Frankl.Pairing
+replaying Frankl.ClassWeights
 replaying Frankl.Distances
 replaying Frankl.FeedbackEntropy
 replaying Frankl.SignalRolle
@@ -5191,15 +5762,19 @@ replaying Frankl.SignalDiagonal
 replaying Frankl.SignalKernel
 replaying Frankl.Flexible
 replaying Frankl.Majorant
+replaying Frankl.WeightedRanks
 replaying Frankl.Faces
 replaying Frankl.TriangleSigned
 replaying Frankl.Atoms
 replaying Frankl.SignalFifth
 replaying Frankl.Branches
 replaying Frankl.SignedSupport
+replaying Frankl.WeightedMatch
 replaying Frankl.Envelope
+replaying Frankl.LabelExtension
 replaying Frankl.ZeroPrefix
 replaying Frankl.PrefixReserve
 replaying Frankl.TraceMasks
 replaying Frankl.TriangleDiameter
 replaying Frankl.CommonBudget
+replaying Frankl.DirectMatch

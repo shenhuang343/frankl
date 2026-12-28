@@ -2454,3 +2454,263 @@ import Frankl
 #check Frankl.EarlyProjection.impossible
 #check Frankl.EarlyProjection.short_tail
 #check Frankl.EarlyProjection.row_bound
+
+#print axioms Frankl.StopProfile.full_cube
+#print axioms Frankl.StopProfile.weak
+#print axioms Frankl.StopProfile.simultaneous
+#print axioms Frankl.StopProfile.test
+#print axioms Frankl.StopProfile.entry
+#print axioms Frankl.Classes.nonneg
+#print axioms Frankl.Classes.value
+#print axioms Frankl.Classes.absent
+#print axioms Frankl.Classes.same
+#print axioms Frankl.Classes.decreases
+#print axioms Frankl.Classes.by_class
+#print axioms Frankl.Classes.high_face
+#print axioms Frankl.Classes.count_mem
+#print axioms Frankl.Classes.variation
+#print axioms Frankl.Classes.mass
+#print axioms Frankl.Classes.entering
+#print axioms Frankl.Classes.unsupported
+#print axioms Frankl.Classes.stationary
+#print axioms Frankl.Classes.exterior
+#print axioms Frankl.Classes.arrow_sum
+#print axioms Frankl.Classes.class_flow
+#print axioms Frankl.Classes.destination
+#print axioms Frankl.Classes.direction
+#print axioms Frankl.Classes.per_event
+#print axioms Frankl.Classes.all_events
+#print axioms Frankl.Classes.missing_eq
+#print axioms Frankl.Classes.bias
+#print axioms Frankl.Classes.balance
+#print axioms Frankl.StopEvents.dual_inj
+#print axioms Frankl.StopEvents.dual_cube
+#print axioms Frankl.StopEvents.dual_closed
+#print axioms Frankl.StopEvents.rising
+#print axioms Frankl.StopEvents.opposite
+#print axioms Frankl.StopEvents.small
+#print axioms Frankl.StopEvents.interpreted
+#print axioms Frankl.StopEvents.records
+#print axioms Frankl.StopRanks.lost
+#print axioms Frankl.StopRanks.losses
+#print axioms Frankl.StopRanks.dual_bill
+#print axioms Frankl.StopRanks.boundary
+#print axioms Frankl.StopRanks.exit_sum
+#print axioms Frankl.StopRanks.compare
+#print axioms Frankl.StopRanks.missing
+#print axioms Frankl.RankMatching.option_iff
+#print axioms Frankl.RankMatching.target_iff
+#print axioms Frankl.RankMatching.count
+#print axioms Frankl.RankMatching.preserved
+#print axioms Frankl.RankMatching.sufficient
+#print axioms Frankl.RankMatching.necessary
+#print axioms Frankl.RankMatching.iff_tests
+#print axioms Frankl.RankMatching.exists_matching
+#print axioms Frankl.RankMatching.prices
+#print axioms Frankl.RankMatching.cap_nonneg
+#print axioms Frankl.RankMatching.cap_ge
+#print axioms Frankl.RankMatching.cap_le
+#print axioms Frankl.RankMatching.forced_zero
+#print axioms Frankl.RankMatching.capacity
+#print axioms Frankl.RankMatching.difference
+#print axioms Frankl.RankMatching.all_scores
+#print axioms Frankl.RankMatching.weighted
+#print axioms Frankl.RankMatching.weight_test
+#print axioms Frankl.RankMatching.local_sum
+#print axioms Frankl.RankMatching.integrate_upper
+#print axioms Frankl.RankMatching.weighted_tail
+#print axioms Frankl.RankMatching.swap_injective
+#print axioms Frankl.RankMatching.prescribe
+#print axioms Frankl.RankMatching.hole_miss
+#print axioms Frankl.RankMatching.recover
+#print axioms Frankl.RankMatching.distinct
+#print axioms Frankl.RankMatching.earlier
+#print axioms Frankl.RankMatching.preserve
+#print axioms Frankl.RankMatching.with_edges
+#check Frankl.StopProfile.full_cube
+#check Frankl.StopProfile.weak
+#check Frankl.StopProfile.simultaneous
+#check Frankl.StopProfile.test
+#check Frankl.StopProfile.entry
+#check Frankl.Classes.nonneg
+#check Frankl.Classes.value
+#check Frankl.Classes.absent
+#check Frankl.Classes.same
+#check Frankl.Classes.decreases
+#check Frankl.Classes.by_class
+#check Frankl.Classes.high_face
+#check Frankl.Classes.count_mem
+#check Frankl.Classes.variation
+#check Frankl.Classes.mass
+#check Frankl.Classes.entering
+#check Frankl.Classes.unsupported
+#check Frankl.Classes.stationary
+#check Frankl.Classes.exterior
+#check Frankl.Classes.arrow_sum
+#check Frankl.Classes.class_flow
+#check Frankl.Classes.destination
+#check Frankl.Classes.direction
+#check Frankl.Classes.per_event
+#check Frankl.Classes.all_events
+#check Frankl.Classes.missing_eq
+#check Frankl.Classes.bias
+#check Frankl.Classes.balance
+#check Frankl.StopEvents.dual_inj
+#check Frankl.StopEvents.dual_cube
+#check Frankl.StopEvents.dual_closed
+#check Frankl.StopEvents.rising
+#check Frankl.StopEvents.opposite
+#check Frankl.StopEvents.small
+#check Frankl.StopEvents.interpreted
+#check Frankl.StopEvents.records
+#check Frankl.StopRanks.lost
+#check Frankl.StopRanks.losses
+#check Frankl.StopRanks.dual_bill
+#check Frankl.StopRanks.boundary
+#check Frankl.StopRanks.exit_sum
+#check Frankl.StopRanks.compare
+#check Frankl.StopRanks.missing
+#check Frankl.RankMatching.option_iff
+#check Frankl.RankMatching.target_iff
+#check Frankl.RankMatching.count
+#check Frankl.RankMatching.preserved
+#check Frankl.RankMatching.sufficient
+#check Frankl.RankMatching.necessary
+#check Frankl.RankMatching.iff_tests
+#check Frankl.RankMatching.exists_matching
+#check Frankl.RankMatching.prices
+#check Frankl.RankMatching.cap_nonneg
+#check Frankl.RankMatching.cap_ge
+#check Frankl.RankMatching.cap_le
+#check Frankl.RankMatching.forced_zero
+#check Frankl.RankMatching.capacity
+#check Frankl.RankMatching.difference
+#check Frankl.RankMatching.all_scores
+#check Frankl.RankMatching.weighted
+#check Frankl.RankMatching.weight_test
+#check Frankl.RankMatching.local_sum
+#check Frankl.RankMatching.integrate_upper
+#check Frankl.RankMatching.weighted_tail
+#check Frankl.RankMatching.swap_injective
+#check Frankl.RankMatching.prescribe
+#check Frankl.RankMatching.hole_miss
+#check Frankl.RankMatching.recover
+#check Frankl.RankMatching.distinct
+#check Frankl.RankMatching.earlier
+#check Frankl.RankMatching.preserve
+#check Frankl.RankMatching.with_edges
+
+#print axioms Frankl.LabelFlow.pay_nonneg
+#print axioms Frankl.LabelFlow.pay_le
+#print axioms Frankl.LabelFlow.dec
+#print axioms Frankl.LabelFlow.price
+#print axioms Frankl.LabelFlow.vanish
+#print axioms Frankl.LabelFlow.self_eq
+#print axioms Frankl.LabelFlow.local_split
+#print axioms Frankl.LabelFlow.split
+#print axioms Frankl.LabelFlow.one
+#print axioms Frankl.LabelFlow.demand
+#print axioms Frankl.LabelFlow.active_of_small
+#print axioms Frankl.LabelFlow.per_label
+#print axioms Frankl.LabelFlow.demand_le
+#print axioms Frankl.LabelFlow.marked_entry
+#print axioms Frankl.LabelFlow.outside
+#print axioms Frankl.LabelFlow.stays
+#print axioms Frankl.LabelFlow.amount
+#print axioms Frankl.LabelFlow.scale
+#print axioms Frankl.LabelFlow.covered
+#print axioms Frankl.LabelFlow.one_arrow
+#print axioms Frankl.LabelFlow.selected
+#print axioms Frankl.LabelFlow.unselected
+#print axioms Frankl.LabelFlow.can_pay
+#print axioms Frankl.LabelFlow.by_source
+#print axioms Frankl.LabelFlow.once
+#print axioms Frankl.LabelFlow.regroup
+#print axioms Frankl.LabelFlow.bound
+#print axioms Frankl.LabelFlow.count
+#print axioms Frankl.Labelled.fits
+#print axioms Frankl.Labelled.downward
+#print axioms Frankl.Labelled.lift
+#print axioms Frankl.Labelled.reverse_sub
+#print axioms Frankl.Labelled.reach
+#print axioms Frankl.Labelled.targets_le
+#print axioms Frankl.Labelled.hall
+#print axioms Frankl.Labelled.matching
+#print axioms Frankl.Labelled.nested
+#print axioms Frankl.Labelled.with_edges
+#print axioms Frankl.Labelled.opposite_face
+#print axioms Frankl.Labelled.face_rise
+#print axioms Frankl.Labelled.face_size
+#print axioms Frankl.Labelled.active
+#print axioms Frankl.Labelled.hall_local
+#print axioms Frankl.Labelled.selected
+#print axioms Frankl.Labelled.own_label
+#print axioms Frankl.Labelled.direct_ready
+#print axioms Frankl.Labelled.diagonal
+#print axioms Frankl.Labelled.hall_extended
+#print axioms Frankl.Labelled.assign
+#print axioms Frankl.Labelled.full
+#print axioms Frankl.Labelled.criteria
+#print axioms Frankl.RankDefect.monotone
+#print axioms Frankl.RankDefect.holes_bound
+#print axioms Frankl.RankDefect.exits_bound
+#print axioms Frankl.RankDefect.rank_bound
+#print axioms Frankl.RankDefect.compare_add
+#print axioms Frankl.RankDefect.tail_bound
+#check Frankl.LabelFlow.pay_nonneg
+#check Frankl.LabelFlow.pay_le
+#check Frankl.LabelFlow.dec
+#check Frankl.LabelFlow.price
+#check Frankl.LabelFlow.vanish
+#check Frankl.LabelFlow.self_eq
+#check Frankl.LabelFlow.local_split
+#check Frankl.LabelFlow.split
+#check Frankl.LabelFlow.one
+#check Frankl.LabelFlow.demand
+#check Frankl.LabelFlow.active_of_small
+#check Frankl.LabelFlow.per_label
+#check Frankl.LabelFlow.demand_le
+#check Frankl.LabelFlow.marked_entry
+#check Frankl.LabelFlow.outside
+#check Frankl.LabelFlow.stays
+#check Frankl.LabelFlow.amount
+#check Frankl.LabelFlow.scale
+#check Frankl.LabelFlow.covered
+#check Frankl.LabelFlow.one_arrow
+#check Frankl.LabelFlow.selected
+#check Frankl.LabelFlow.unselected
+#check Frankl.LabelFlow.can_pay
+#check Frankl.LabelFlow.by_source
+#check Frankl.LabelFlow.once
+#check Frankl.LabelFlow.regroup
+#check Frankl.LabelFlow.bound
+#check Frankl.LabelFlow.count
+#check Frankl.Labelled.fits
+#check Frankl.Labelled.downward
+#check Frankl.Labelled.lift
+#check Frankl.Labelled.reverse_sub
+#check Frankl.Labelled.reach
+#check Frankl.Labelled.targets_le
+#check Frankl.Labelled.hall
+#check Frankl.Labelled.matching
+#check Frankl.Labelled.nested
+#check Frankl.Labelled.with_edges
+#check Frankl.Labelled.opposite_face
+#check Frankl.Labelled.face_rise
+#check Frankl.Labelled.face_size
+#check Frankl.Labelled.active
+#check Frankl.Labelled.hall_local
+#check Frankl.Labelled.selected
+#check Frankl.Labelled.own_label
+#check Frankl.Labelled.direct_ready
+#check Frankl.Labelled.diagonal
+#check Frankl.Labelled.hall_extended
+#check Frankl.Labelled.assign
+#check Frankl.Labelled.full
+#check Frankl.Labelled.criteria
+#check Frankl.RankDefect.monotone
+#check Frankl.RankDefect.holes_bound
+#check Frankl.RankDefect.exits_bound
+#check Frankl.RankDefect.rank_bound
+#check Frankl.RankDefect.compare_add
+#check Frankl.RankDefect.tail_bound

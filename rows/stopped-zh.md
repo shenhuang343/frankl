@@ -151,4 +151,4 @@ $$
 $$
 表中各总上界严格小于 (4) 的 5437，排除六条边。结合第 2 节，每个方向都有 $e\ge7$。若 $e=7$ 则 $d=2$，投影最大度数为 $D-2=(m-7)/2+1$，证毕。
 
-**验证范围。** [WeakBias](../formal/Frankl/WeakBias.lean) 与 [SixEdges](../formal/Frankl/SixEdges.lean) 核对投影、删行及给定密度预算后的排除步骤。[ForkBases](../formal/Frankl/ForkBases.lean) 与 [StopScore](../formal/Frankl/StopScore.lean) 核对对向基行、大小和逐列下界、任意次序的总分及后缀大小。[StoppedFibre](../formal/Frankl/StoppedFibre.lean) 从空前缀的带权估计推出分组不等式。[StopTail](../formal/Frankl/StopTail.lean) 核对计数不等式的数值推论和最后的严格比较。几何停止、截面证书、若干组合计数及这些步骤的完整串联仍须独立核验。
+**验证范围。** [WeakBias](../formal/Frankl/WeakBias.lean) 与 [SixEdges](../formal/Frankl/SixEdges.lean) 核对投影、删行及给定密度预算后的排除步骤。[ForkBases](../formal/Frankl/ForkBases.lean) 与 [StopScore](../formal/Frankl/StopScore.lean) 核对对向基行、大小和逐列下界、任意次序的总分及后缀大小。[StoppedFibre](../formal/Frankl/StoppedFibre.lean) 从空前缀的带权估计推出分组不等式，所用带权估计已在 [WeightedMatch](../formal/Frankl/WeightedMatch.lean) 中证明。[StopTail](../formal/Frankl/StopTail.lean) 核对计数不等式的数值推论和最后的严格比较。几何停止、截面证书、若干组合计数及这些步骤的完整串联仍须独立核验。

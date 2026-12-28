@@ -80,6 +80,6 @@ $$
 
 ## 3. 验证范围
 
-[RankBoundary](../formal/Frankl/RankBoundary.lean) 验证离开下影的方向刻画、见证转换，以及给定边界不等式后的推论，包含缺空行时的下界 2。[UpperRanks](../formal/Frankl/UpperRanks.lean) 验证二项式求和、倒推和 (4)。边界输入所需的几何转移和入口估计仍用书面论证。
+[RankBoundary](../formal/Frankl/RankBoundary.lean) 验证离开下影的方向刻画、见证转换，以及给定边界不等式后的推论，包含缺空行时的下界 2。[UpperRanks](../formal/Frankl/UpperRanks.lean) 验证二项式求和、倒推和 (4)。现已在 [StopRanks](../formal/Frankl/StopRanks.lean) 从上影条件证明边界不等式，直接得到 (2)、(3)。清掉分母后空的层尾也适用。另见[保留坐标限制的配对](matching-zh.md)及其局部推广。
 
 另用 [rank_check.cpp](rank_check.cpp) 枚举至多五列上含顶行的所有带标号并封闭族 $R$。取 $K_{\max}=\{Y:\forall X\in R,\ X\cup Y\in R\}$。它并封闭，含空行和一切可能的 $K$，故对它检验 (1) 即涵盖全部合格的 $R$。程序对各层以上的族直接检查 (2)、(3)。五列上有 2,033,230 个族达到停止条件。未达到的族中有 13,470 个偏差为负。该枚举只作小维数交叉检查。

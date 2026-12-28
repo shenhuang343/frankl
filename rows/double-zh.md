@@ -181,4 +181,4 @@ $$
 
 两套偏序枚举分别按[主理想](double.cpp)和[代表子集](paired.cpp)建立偏序，和[十五列的两套构造](orders-zh.md#5-两套枚举)一样保留每种偏序的至少一个标号。输出的 3,430 份三元组及 15 行表头逐字节一致。[第一套整数检查](double.py)在 31,756 对记录中余下 86 个需进一步检查组数的分支。[另一套](paired_check.cpp)初筛后检查了 2,469,405 项含行数的分支。两套均未留下可行值，排除了第 1 节的整张表。
 
-[双投影](../formal/Frankl/DoubleProjection.lean)、[单点行](../formal/Frankl/SingletonLift.lean)和[分组不等式](../formal/Frankl/DoubleBudget.lean)包含方块碰撞、单点唯一性、式 (8)、(9) 的求和步骤及给定表中排除结果后的推论。偏序枚举、截面价格、边界输入和整个证明仍有 Lean 以外的步骤。见[复算与范围](verification.md#two-deleted-columns)。
+[双投影](../formal/Frankl/DoubleProjection.lean)、[单点行](../formal/Frankl/SingletonLift.lean)和[分组不等式](../formal/Frankl/DoubleBudget.lean)包含方块碰撞、单点唯一性、式 (8)、(9) 的求和步骤及给定表中排除结果后的推论。[边界输入](../formal/Frankl/StopRanks.lean)已从上影条件导出。偏序枚举、截面价格和整个证明的串联仍有 Lean 以外的步骤。见[复算与范围](verification.md#two-deleted-columns)。

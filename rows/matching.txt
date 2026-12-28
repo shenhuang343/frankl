@@ -1,0 +1,11 @@
+n 1 total 2 stopped 2 matched 2 direct 1 other 0 other families with weak matching 0 rank tests only 0
+   outside stop, local choices 0 full 0 maximum per family 0
+n 2 total 8 stopped 8 matched 8 direct 12 other 4 other families with weak matching 0 rank tests only 0
+   outside stop, local choices 0 full 0 maximum per family 0
+n 3 total 90 stopped 71 matched 71 direct 285 other 99 other families with weak matching 13 rank tests only 0
+   outside stop, local choices 25 full 0 maximum per family 2
+rank tests hold but no unlabelled matching, rows 8 12 15
+n 4 total 4542 stopped 3203 matched 3203 direct 32664 other 11300 other families with weak matching 943 rank tests only 276
+   outside stop, local choices 2151 full 0 maximum per family 4
+n 5 total 2747402 stopped 2033230 matched 2033230 direct 51302800 other 14360410 other families with weak matching 561062 rank tests only 136040
+   outside stop, local choices 1586217 full 6180 maximum per family 9
