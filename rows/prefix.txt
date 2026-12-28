@@ -1,0 +1,11 @@
+Forward 7 left, 8640 cells, maximum 3740
+Forward 8 left, 720 cells, maximum 2980
+Forward 9 left, 24 cells, maximum 2273
+Forward 10 left, 2 cells, maximum 1698
+Forward 11 left, 2 cells, maximum 2122
+Backward 7 left, 7776 cells, maximum 3740
+Backward 8 left, 648 cells, maximum 2980
+Backward 9 left, 24 cells, maximum 2273
+Backward 10 left, 2 cells, maximum 1698
+Backward 11 left, 2 cells, maximum 1541
+All prefix bounds reproduced

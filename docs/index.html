@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frankl's union-closed sets conjecture | Density, size bounds and Lean 4</title>
-<meta name="description" content="Shenhao Huang’s drafts on a cube density threshold below 4%, a 653-set counterexample bound, a conditional 701-set bound and a Chase–Lovett remainder in Lean 4.">
+<meta name="description" content="Shenhao Huang’s drafts on a cube density threshold below 4%, a 701-set bound without a full 15-point exclusion and a Chase–Lovett remainder in Lean 4.">
 <meta name="author" content="Shenhao Huang">
 <link rel="canonical" href="https://shenhuang343.github.io/frankl/">
 <link rel="alternate" hreflang="en" href="https://shenhuang343.github.io/frankl/">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://shenhuang343.github.io/frankl/">
 <meta property="og:title" content="Frankl's union-closed sets conjecture | Density, size bounds and Lean 4">
-<meta property="og:description" content="Shenhao Huang’s drafts on a cube density threshold below 4%, a 653-set counterexample bound, a conditional 701-set bound and a Chase–Lovett remainder in Lean 4.">
+<meta property="og:description" content="Shenhao Huang’s drafts on a cube density threshold below 4%, a 701-set bound without a full 15-point exclusion and a Chase–Lovett remainder in Lean 4.">
 <meta property="og:image" content="https://shenhuang343.github.io/frankl/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -59,7 +59,7 @@
       },
       "url": "https://shenhuang343.github.io/frankl/",
       "image": "https://shenhuang343.github.io/frankl/preview.png",
-      "abstract": "This technical note studies Frankl’s conjecture for finite union-closed families. It gives a sufficient density threshold below 4% and a quantitative remainder for the Chase–Lovett binary entropy inequality. It derives a lower bound of 653 sets for a counterexample without invoking the fifteen-point exclusion theorem. A stronger bound of 701 sets depends on that theorem and further local inputs. The general conjecture remains open.",
+      "abstract": "This technical note studies Frankl’s conjecture for finite union-closed families. It gives a sufficient density threshold below 4% and a quantitative remainder for the Chase–Lovett binary entropy inequality. It derives a lower bound of 653 sets for a counterexample without invoking the fifteen-point exclusion theorem. The older conditional derivation of 701 uses that theorem and further local inputs. The subsequent repository draft reaches 701 without that exclusion. The general conjecture remains open.",
       "inLanguage": [
         "en",
         "zh"
@@ -149,7 +149,7 @@
   </figure>
 </div>
 <div class="status">
-  <p><strong>Abstract.</strong> This technical note studies Frankl’s conjecture for finite union-closed families. It gives a sufficient density threshold below 4% and a quantitative remainder for the Chase–Lovett binary entropy inequality. It derives a lower bound of 653 sets for a counterexample without invoking the fifteen-point exclusion theorem. A stronger bound of 701 sets depends on that theorem and further local inputs. The general conjecture remains open.</p>
+  <p><strong>Abstract.</strong> This technical note studies Frankl’s conjecture for finite union-closed families. It gives a sufficient density threshold below 4% and a quantitative remainder for the Chase–Lovett binary entropy inequality. It derives a lower bound of 653 sets for a counterexample without invoking the fifteen-point exclusion theorem. The older conditional derivation of 701 uses that theorem and further local inputs. The subsequent repository draft reaches 701 without that exclusion. The general conjecture remains open.</p>
   <p class="note">These AI-assisted research drafts have not undergone independent human peer review. The <a href="https://github.com/shenhuang343/frankl/blob/main/GUIDE.md">English research guide</a> links the proofs and their assumptions. <a lang="zh" href="zh.html">Frankl 并封闭集猜想（并闭集猜想）中文导读</a></p>
 </div>
 <section id="density">
@@ -170,15 +170,18 @@
 <section id="size">
   <div class="label"><span>02</span> Size bounds</div>
   <div>
-    <h2><a href="counterexample.html#seven-edges">A counterexample would need at least 685 sets</a></h2>
-    <p>The later draft extends the 653-set preprint by using seven complete edges per direction on 15 columns. Both arguments avoid a full 15-point exclusion. The stronger <strong>conditional bound of 701 sets</strong> uses the full 15-point exclusion and additional local inputs.</p>
+    <h2><a href="counterexample.html#fifteen-edges">A counterexample would need at least 701 sets</a></h2>
+    <p>The new draft extends the 653-set preprint through the next 24 odd sizes. On 15 columns it shows that a minimum counterexample would have at least fifteen complete edges in every direction. Ten suffice for the size calculation. This gives a third-largest degree of at least <strong>350</strong> without a full 15-point exclusion.</p>
     <div class="links">
       <a href="https://hexagonmath.org/2612.10096v1">Hexagon 2612.10096v1</a>
       <a href="frankl-653-v1.pdf">653-set preprint (12-page PDF)</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/rows/fourteen.md">14 points</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/rows/fifteen.md">653 sets</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/rows/seventh.md">685 sets</a>
-      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/lift.md">Conditional 701</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/ten.md">701 sets</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/orders.md">Fifteen edges</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/boolean.md">Rank inequality</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/lift.md">Earlier conditional proof</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/rows/upstream.md">Assumptions</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/rows/verification.md">Reproduction</a>
     </div>
@@ -205,7 +208,7 @@
   <div class="label"><span>04</span> Verification</div>
   <div>
     <h2>Which results have Lean proofs?</h2>
-    <p>The <a href="https://github.com/shenhuang343/frankl/blob/main/formal/README.md">Lean 4 and Mathlib guide</a> lists completed proofs, including the entropy remainder and <a href="https://github.com/shenhuang343/frankl/blob/main/formal/Frankl/SignalFamily.lean#L173-L184">frequency bounds</a>. The recorded audit covers 1127 statements and six kernel checks. The density and size proofs also rely on written arguments and computational certificates.</p>
+    <p>The <a href="https://github.com/shenhuang343/frankl/blob/main/formal/README.md">Lean 4 and Mathlib guide</a> lists completed proofs, including the entropy remainder and <a href="https://github.com/shenhuang343/frankl/blob/main/formal/Frankl/SignalFamily.lean#L173-L184">frequency bounds</a>. The recorded audit covers 1175 statements and six kernel checks. The density and size proofs also rely on written arguments and computational certificates.</p>
     <div class="links">
       <a href="https://github.com/shenhuang343/frankl/blob/main/formal/Audit.lean">Audit list</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/formal/kernels.json">Kernel report</a>

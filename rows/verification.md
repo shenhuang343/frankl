@@ -305,3 +305,42 @@ g++ -std=c++20 -O3 -Wall -Wextra -Werror \
 The [section sums](stopped.txt) use two existing sets of pricing routines with different partitions. The forward calculation removes the unused tail from the complete score. The reverse calculation accumulates only selected sections. In the seven-column stop, only a lower witness from the eighth parameter is used. Both runs rely on the existing section inequalities. They do not re-prove those inequalities. The first program also checks the arithmetic consequences of the level counts. The [second program](stopped_graph.py) independently excludes a large seven-column tail by enumerating eligible singleton and pair lists and upper bounding clique sizes in the graph of allowed intersections of four-sets.
 
 The LF stream has SHA-256 `81dc54143678e1bdf8cc6edda9de12f6033ad88144fd5115360f56f3112f462c`. The `--test` option checks selected rows only. The [ledger](seventh-audit.txt) uses the earlier rational audit with the stated interval, no extra dimension fee and no extra prefix credit. The [suffix calculation](seventh-suffix.txt) uses exactly seven free positions. Each direction used for the edge bound has either seven edges or at least eight, with a degree credit available only in the former case. The last method uses grid denominator 1,000 and exponent parameter $T=9$. Removing it in a test build left index 981 unresolved at five low positions. Changing the box number, extra credit, size endpoint, dimension or dimension fee was rejected. The standard lower envelope and the direct scan give identical transcripts for all 10,128 checks, including method counts and least excess. These methods share the other formulas. The least printed excess combines strict tests with different units and is affected by search caps. The [formal verification guide](../formal/README.md) records which combinatorial and arithmetic implications are checked in Lean.
+
+## Rank tails and fifteen edges
+
+**AI research draft without independent human peer review.** [Rank theorem](boolean.md) · [Fifteen edges](orders.md) · [701 members](ten.md) · [分层不等式](boolean-zh.md) · [十五条边](orders-zh.md) · [701 行证明](ten-zh.md)
+
+Retain the preceding checks through 683, the [larger-column part of the calculation through 699](#extension-to-701) and its underlying comparisons. The following commands use Python with the standard library, a C++20 compiler, Node.js and Bash from the repository root.
+
+~~~sh
+set -euo pipefail
+work=$(mktemp -d)
+python3 -IBS rows/prefix.py | diff -u rows/prefix.txt -
+for p in orders ideals rank_check suffix; do
+    g++ -std=c++20 -O3 -march=native -Wall -Wextra -Werror \
+        -fsanitize=signed-integer-overflow,integer-divide-by-zero \
+        -fno-sanitize-recover=all "rows/$p.cpp" -o "$work/$p"
+done
+"$work/rank_check" | diff -u rows/rank-check.txt -
+"$work/orders" | diff -u rows/orders.txt -
+"$work/ideals" | diff -u rows/ideals.txt -
+node rows/seventh.cjs --ten-edges --test
+node rows/seventh.cjs --ten-edges --stream --exact > "$work/boxes"
+node rows/seventh.cjs --ten-edges --stream --split | cmp "$work/boxes" -
+sha256sum "$work/boxes"
+node rows/seventh.cjs --ten-edges --ledger | python3 -IBS rows/lift.py --ten-edges "$work/boxes" \
+    | diff -u rows/ten-audit.txt -
+"$work/suffix" --ten-edges < "$work/boxes" | diff -u rows/ten-suffix.txt -
+"$work/suffix" --ten-edges --scan < "$work/boxes" | diff -u rows/ten-suffix.txt -
+~~~
+
+To check just the order part required for the size theorem, replace the two full order commands with
+
+~~~sh
+"$work/orders" 9
+"$work/ideals" 9
+~~~
+
+Compare through the sections for nine edges in the [first](orders.txt) and [second](ideals.txt) logs. The first run need only reach 9,953 retained labellings, the second 9,811. The full runs through fourteen edges take longer. All allocations must pass the inequalities. The two traversals use different representations and symmetry reductions. They need not give identical counts. Minimum scores, maximum possible stop sizes and maximum integer parts for each size and edge count agree. The floor is evaluated at $m=685$. The slope comparison is needed for larger $m$. The [prefix calculation](prefix.txt) checks the bounds for seven through eleven remaining columns. The [rank check](rank-check.txt) is a direct small-dimensional test of the written rank inequalities.
+
+For the fifteen-column size interval, the LF stream has SHA-256 `ecc9f0264911234da559ea79f0ed6e4b978779aee6cc81e9af221343b658c793`. The two children at original index 1625 use the same triple comparison as the parent. No other boxes are split in this step. Five separate mutations of the first record, changing the index, prefix credit, upper size, dimension or dimension fee, were rejected by the suffix reader. The [rational audit](ten-audit.txt) retains the uncorrected objective and comparisons as inputs. The two affine minimum methods share the suffix inequalities and return the same [10,272-case transcript](ten-suffix.txt). Strict comparisons in the log involve different units, with search caps on trial values. The smallest printed excess is not a universal lower bound on an entropy gap. The [formal guide](../formal/README.md) describes the additional 48 statements and the remaining assumptions.

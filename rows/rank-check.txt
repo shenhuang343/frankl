@@ -1,0 +1,5 @@
+1 columns, 2 families, 2 passing the stop, 0 with negative charge outside
+2 columns, 8 families, 8 passing the stop, 0 with negative charge outside
+3 columns, 90 families, 71 passing the stop, 6 with negative charge outside
+4 columns, 4542 families, 3203 passing the stop, 98 with negative charge outside
+5 columns, 2747402 families, 2033230 passing the stop, 13470 with negative charge outside

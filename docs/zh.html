@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frankl 并封闭集猜想（并闭集猜想）｜密度、反例规模与 Lean 4 证明</title>
-<meta name="description" content="Frankl 并封闭集猜想的中文导读。查阅低于 4% 的立方体密度充分条件、十四点另证、反例至少 653 个集合的推导、701 个集合的附加前提，以及二元熵余项的 Lean 4 证明。">
+<meta name="description" content="Frankl 并封闭集猜想的中文导读。查阅低于 4% 的立方体密度充分条件、十四点另证、无需十五点排除定理的 701 行下界，以及二元熵余项的 Lean 4 证明。">
 <meta name="author" content="Shenhao Huang">
 <link rel="canonical" href="https://shenhuang343.github.io/frankl/zh.html">
 <link rel="alternate" hreflang="en" href="https://shenhuang343.github.io/frankl/">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://shenhuang343.github.io/frankl/zh.html">
 <meta property="og:title" content="Frankl 并封闭集猜想（并闭集猜想）｜密度、反例规模与 Lean 4 证明">
-<meta property="og:description" content="Frankl 并封闭集猜想的中文导读。查阅低于 4% 的立方体密度充分条件、十四点另证、反例至少 653 个集合的推导、701 个集合的附加前提，以及二元熵余项的 Lean 4 证明。">
+<meta property="og:description" content="Frankl 并封闭集猜想的中文导读。查阅低于 4% 的立方体密度充分条件、十四点另证、无需十五点排除定理的 701 行下界，以及二元熵余项的 Lean 4 证明。">
 <meta property="og:image" content="https://shenhuang343.github.io/frankl/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -73,11 +73,11 @@
 <section id="size">
   <div class="label">02　极小反例</div>
   <div>
-    <h2>685 与 701 两个下界各自使用哪些前提？</h2>
+    <h2>为什么反例至少要有 701 个集合？</h2>
     <p>把每个集合写成一行，元素写成列，合并相同的列。十四点的另一证明先用最后六列上的 120 个模式，把极小反例的候选范围缩到 171 至 601 的 216 个奇数，再用熵估计逐段排除。</p>
     <p><strong>至少 653 个集合。</strong> 在已有的行数估计之后，对十五列只需另行排除 601 至 651 的 26 个奇数。这条路线不调用完整的十五点排除定理，也没有排除十五列上更大的反例。</p>
     <p><strong>后续研究稿将下界提高到 685 个集合。</strong> 十五列极小反例的每个方向都至少有七条完整边。结合十二列中能取七列自由的结果，排除 653 至 683 的十六个候选奇数。该稿保留了预印本中不调用完整十五点排除定理的做法，尚未经独立人工同行评审。</p>
-    <p><strong>在附加前提下，至少有 701 个集合。</strong> 这条推导还使用 Long 的十五点排除和所列的局部前提。引用时请同时列出这些假设。</p>
+    <p><strong>最新研究稿把同一路线推到 701 个集合。</strong> 在排序停止后，对每一层以上的行证明平均大小下界，再对完整边的基行取补、枚举交偏序。十五列极小反例的每个方向至少有十五条完整边。其中十条足以把行数下界提高到 701，第三大度数下界提高到 350。较早的条件证明另用 Long 的十五点排除。两条推导都仍需独立人工同行评审。</p>
     <div class="links">
       <a href="https://hexagonmath.org/2612.10096v1">Hexagon 2612.10096v1</a>
       <a href="frankl-653-v1.pdf">653 集英文预印本（12 页 PDF）</a>
@@ -85,7 +85,11 @@
       <a href="https://github.com/shenhuang343/frankl/blob/main/rows/fifteen-zh.md">653 行</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/rows/stopped-zh.md">七条边定理</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/rows/seventh-zh.md">685 行</a>
-      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/lift-zh.md">701 行条件下界</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/ten-zh.md">701 行证明</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/orders-zh.md">十五条边定理</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/boolean-zh.md">各层比较</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/verification.md#rank-tails-and-fifteen-edges">两套偏序枚举</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/lift-zh.md">早先的条件证明</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/rows/upstream.md">外部前提</a>
       <a href="counterexample.html">摘要与引用</a>
     </div>
@@ -110,7 +114,7 @@
   <div class="label">04　核验范围</div>
   <div>
     <h2>哪些部分已经形式化？</h2>
-    <p>Lean 4 与 Mathlib 证明覆盖了二元熵余项、系数区间、部分频率定理及若干中间引理。仓库记录了 1127 条命题的公理清单和六项内核检查。密度、十四点及反例规模的完整推导仍需结合书面论证与数值证书核验。</p>
+    <p>Lean 4 与 Mathlib 证明覆盖了二元熵余项、系数区间、部分频率定理及若干中间引理。仓库记录了 1175 条命题的公理清单和六项内核检查。密度、十四点及反例规模的完整推导仍需结合书面论证与数值证书核验。</p>
     <p>使用 Python 3.10 或更新版本，在仓库根目录运行以下命令，可先检查二元熵切线证书、密度汇总和六列枚举。</p>
     <pre><code>python3 rows/check_golden.py
 python3 -IBS envelope/verify.py --totals

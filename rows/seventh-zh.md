@@ -1,5 +1,7 @@
 # 不调用十五点排除定理的 685 行证明
 
+[不调用十五点排除定理的 701 行推导](ten-zh.md) · [十五条边](orders-zh.md) · [各层比较](boolean-zh.md) · [复算说明](verification.md#rank-tails-and-fifteen-edges)
+
 **AI 研究稿，未经独立人工同行评审。** [English](seventh.md) · [七条边定理](stopped-zh.md) · [复算说明](verification.md#signed-projections-and-seven-edges) · [行上计算](seventh.cjs) · [末位计算](suffix.cpp)
 
 **定理。** 设有限并封闭族的并集非空。若每个元素的出现次数都严格少于成员数的一半，则该族至少有 **685 个成员**，至少三个互异非零关联列的度数各不低于 **342**。等价地，至多 684 个成员的族满足 Frankl 猜想。一般情形仍未解决。

@@ -4653,6 +4653,182 @@ Frankl.StoppedFibre.local_stop.{u_1} {α : Type u_1} [DecidableEq α] {F : Finse
   0 ≤ ∑ X ∈ Frankl.LocalWeights.fibre F V ∅, Frankl.StoppedFibre.bill V X ∧
     ∑ X ∈ Frankl.LocalWeights.fibre F V ∅, Frankl.StoppedFibre.bill V X ≤
       ∑ i ∈ V, (2 * ↑(Frankl.WeakBias.degree F i) - ↑F.card)
+'Frankl.TraceMasks.dual_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceMasks.dual_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceMasks.missing_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceMasks.dual_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceMasks.mask_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceMasks.principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceMasks.least_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceMasks.rep_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceMasks.rep_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceMasks.has_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceMasks.rep_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceMasks.rep_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceMasks.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceMasks.recover_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceMasks.agreed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceMasks.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceMasks.extend_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.TraceMasks.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UpperRanks.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UpperRanks.peel_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UpperRanks.next_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UpperRanks.cube_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UpperRanks.cube_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UpperRanks.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UpperRanks.compare_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UpperRanks.cube_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UpperRanks.rank_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UpperRanks.cube_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankBoundary.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankBoundary.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankBoundary.exits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankBoundary.keep_exits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankBoundary.stable_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankBoundary.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankBoundary.first_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankBoundary.rank_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankBoundary.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankBoundary.boolean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankBoundary.small_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RankBoundary.missing_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FibreBudget.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FibreBudget.strengthen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FibreBudget.cost_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FibreBudget.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FibreBudget.bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FibreBudget.charge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FibreBudget.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FibreBudget.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.TraceMasks.dual_card.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {M : Finset α} {i : α}
+  (cap : ∀ X ∈ Frankl.BasePattern.without F i, X ⊆ M) :
+  (Frankl.TraceMasks.dual F i M).card = (Frankl.BasePattern.bases F i).card
+Frankl.TraceMasks.dual_bottom.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {M : Finset α} {i : α}
+  (hm : M ∈ Frankl.BasePattern.bases F i) : ∅ ∈ Frankl.TraceMasks.dual F i M
+Frankl.TraceMasks.missing_meets.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {X : Finset α} {i : α}
+  (hc : ∀ A ∈ F, ∀ Z ∈ F, A ∪ Z ∈ F) (h : X ∈ Frankl.BasePattern.without F i) (M : Finset α) :
+  Frankl.TraceMasks.StableMask (Frankl.TraceMasks.dual F i M) (M \ X)
+Frankl.TraceMasks.dual_meets.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {M B : Finset α} {i : α}
+  (hc : ∀ A ∈ F, ∀ Z ∈ F, A ∪ Z ∈ F) (h : B ∈ Frankl.TraceMasks.dual F i M) :
+  Frankl.TraceMasks.StableMask (Frankl.TraceMasks.dual F i M) B
+Frankl.TraceMasks.mask_mem.{u_1} {α : Type u_1} [DecidableEq α] {D : Finset (Finset α)} {A B : Finset α} :
+  A ∈ Frankl.TraceMasks.mask D B ↔ A ∈ D ∧ A ⊆ B
+Frankl.TraceMasks.principal.{u_1} {α : Type u_1} [DecidableEq α] {D : Finset (Finset α)} {A B : Finset α}
+  (h : Frankl.TraceMasks.StableMask D B) (a : A ∈ D) :
+  ∃ Z ∈ D, Frankl.TraceMasks.mask D A ∩ Frankl.TraceMasks.mask D B = Frankl.TraceMasks.mask D Z
+Frankl.TraceMasks.least_member.{u_1} {α : Type u_1} [DecidableEq α] {D : Finset (Finset α)} {Y : Finset α} {x : α}
+  (meets : ∀ A ∈ D, Frankl.TraceMasks.StableMask D A) (y : Y ∈ D) (xy : x ∈ Y) : ∃ A ∈ D, Frankl.TraceMasks.Rep D A x
+Frankl.TraceMasks.rep_iff.{u_1} {α : Type u_1} {D : Finset (Finset α)} {A Z : Finset α} {x : α}
+  (h : Frankl.TraceMasks.Rep D A x) (z : Z ∈ D) : x ∈ Z ↔ A ⊆ Z
+Frankl.TraceMasks.rep_count.{u_1} {α : Type u_1} [DecidableEq α] {D : Finset (Finset α)} {A : Finset α} {x : α}
+  (h : Frankl.TraceMasks.Rep D A x) : {Z ∈ D | x ∈ Z}.card = {Z ∈ D | A ⊆ Z}.card
+Frankl.TraceMasks.has_rep.{u_1} {α : Type u_1} [DecidableEq α] {D : Finset (Finset α)} {A : Finset α}
+  (meets : ∀ Z ∈ D, Frankl.TraceMasks.StableMask D Z) (h : Frankl.TraceMasks.Irred D A) :
+  ∃ x, Frankl.TraceMasks.Rep D A x
+Frankl.TraceMasks.rep_unique.{u_1} {α : Type u_1} {D : Finset (Finset α)} {A Z : Finset α} {x : α} (a : A ∈ D)
+  (z : Z ∈ D) (h : Frankl.TraceMasks.Rep D A x) (g : Frankl.TraceMasks.Rep D Z x) : A = Z
+Frankl.TraceMasks.rep_reads.{u_1} {α : Type u_1} [DecidableEq α] {D : Finset (Finset α)} {A B : Finset α} {x : α}
+  (a : A ∈ D) (h : Frankl.TraceMasks.Rep D A x) (b : Frankl.TraceMasks.StableMask D B) :
+  A ∈ Frankl.TraceMasks.mask D B ↔ x ∈ B
+Frankl.TraceMasks.separate.{u_1} {α : Type u_1} [DecidableEq α] {D : Finset (Finset α)} {B C : Finset α}
+  (c : Frankl.TraceMasks.StableMask D C) (bad : ¬Frankl.TraceMasks.mask D B ⊆ Frankl.TraceMasks.mask D C) :
+  ∃ A, Frankl.TraceMasks.Irred D A ∧ A ∈ Frankl.TraceMasks.mask D B ∧ A ∉ Frankl.TraceMasks.mask D C
+Frankl.TraceMasks.recover_mask.{u_1} {α : Type u_1} [DecidableEq α] {D : Finset (Finset α)} {B C : Finset α}
+  (b : Frankl.TraceMasks.StableMask D B) (c : Frankl.TraceMasks.StableMask D C)
+  (agree :
+    ∀ (A : Finset α), Frankl.TraceMasks.Irred D A → (A ∈ Frankl.TraceMasks.mask D B ↔ A ∈ Frankl.TraceMasks.mask D C)) :
+  Frankl.TraceMasks.mask D B = Frankl.TraceMasks.mask D C
+Frankl.TraceMasks.agreed.{u_1} {α : Type u_1} [DecidableEq α] {D : Finset (Finset α)} {B C : Finset α} {x : α}
+  (meets : ∀ A ∈ D, Frankl.TraceMasks.StableMask D A) (b : Frankl.TraceMasks.StableMask D B)
+  (c : Frankl.TraceMasks.StableMask D C) (same : Frankl.TraceMasks.mask D B = Frankl.TraceMasks.mask D C)
+  (hx : ∃ Y ∈ D, x ∈ Y) : x ∈ B ↔ x ∈ C
+Frankl.TraceMasks.capacity.{u_1} {α : Type u_1} [DecidableEq α] {D : Finset (Finset α)} {M : Finset α}
+  {Q : Finset (Finset α)} {W : Finset α} {L : Finset (Finset (Finset α))}
+  (meets : ∀ A ∈ D, Frankl.TraceMasks.StableMask D A) (valid : ∀ X ∈ Q, Frankl.TraceMasks.StableMask D (M \ X))
+  (sub : ∀ X ∈ Q, X ⊆ M) (list : ∀ X ∈ Q, Frankl.TraceMasks.mask D (M \ X) ∈ L)
+  (fixed : ∀ X ∈ Q, ∀ Y ∈ Q, ∀ x ∈ M, x ∉ W → (¬∃ A ∈ D, x ∈ A) → (x ∈ X ↔ x ∈ Y)) : Q.card ≤ L.card * 2 ^ W.card
+Frankl.TraceMasks.extend_lower.{u_1} {α : Type u_1} [DecidableEq α] {X A : Finset α} {E : Finset (Finset α)}
+  (h : Frankl.TraceMasks.StableMask E X) (a : A ∈ E) : X ∩ A ∈ E
+Frankl.TraceMasks.charge {e j a : ℤ} (inSet : 1 ≤ j) (low : j ≤ a) (unique : j = 1 → 3 ≤ a) :
+  (1 - e + 2 * if j = 1 then 3 else j) ≤ 1 - e + 2 * a ∧ 5 - e ≤ 1 - e + 2 * a
+Frankl.UpperRanks.peel {s j : ℕ} (f : ℕ → ℤ) (h : j ≤ s) :
+  Frankl.UpperRanks.mass f s j = f j + Frankl.UpperRanks.mass f s (j + 1)
+Frankl.UpperRanks.peel_cost {s j : ℕ} (f : ℕ → ℤ) (h : j ≤ s) :
+  Frankl.UpperRanks.cost f s j = Frankl.UpperRanks.coeff s j * f j + Frankl.UpperRanks.cost f s (j + 1)
+Frankl.UpperRanks.next_coeff {s j : ℕ} (h : j ≤ s) :
+  (↑j + 1) * Frankl.UpperRanks.cube s (j + 1) = (↑s - ↑j) * Frankl.UpperRanks.cube s j
+Frankl.UpperRanks.cube_cost {s j : ℕ} (h : j ≤ s) :
+  Frankl.UpperRanks.cost (Frankl.UpperRanks.cube s) s j = ↑j * Frankl.UpperRanks.cube s j
+Frankl.UpperRanks.cube_gap {s j : ℕ} (h : j < s) :
+  0 ≤
+    (↑s - ↑j) * Frankl.UpperRanks.cube s j -
+      Frankl.UpperRanks.coeff s j * Frankl.UpperRanks.mass (Frankl.UpperRanks.cube s) s (j + 1)
+Frankl.UpperRanks.step {r n a b x y u v : ℤ} (pos : 0 < n - r) (nat : 0 ≤ r) (left : r * x ≤ u)
+  (right : (n - r) * a * y ≤ b * v) (gap : 0 ≤ (n - r) * a - (2 * r - n) * b) (rec : u = (2 * r - n) * x + v) :
+  r * a * (x + y) ≤ (a + b) * u
+Frankl.UpperRanks.compare_tail {s j : ℕ} {f : ℕ → ℤ} (h : j ≤ s)
+  (ranks : ∀ (k : ℕ), j ≤ k → k ≤ s → ↑k * f k ≤ Frankl.UpperRanks.cost f s k) :
+  ↑j * Frankl.UpperRanks.cube s j * Frankl.UpperRanks.mass f s j ≤
+    Frankl.UpperRanks.mass (Frankl.UpperRanks.cube s) s j * Frankl.UpperRanks.cost f s j
+Frankl.UpperRanks.cube_mass (s : ℕ) : Frankl.UpperRanks.mass (Frankl.UpperRanks.cube s) s 0 = 2 ^ s
+Frankl.UpperRanks.rank_three {s : ℕ} {f : ℕ → ℤ} (n : 3 ≤ s) (empty : f 0 = 1) (singleton : f 1 = 0) (pairs : f 2 ≤ 2)
+  (ranks : ∀ (k : ℕ), 3 ≤ k → k ≤ s → ↑k * f k ≤ Frankl.UpperRanks.cost f s k) :
+  3 * Frankl.UpperRanks.cube s 3 * (Frankl.UpperRanks.mass f s 0 - 3) ≤
+    Frankl.UpperRanks.mass (Frankl.UpperRanks.cube s) s 3 * (Frankl.UpperRanks.cost f s 0 + ↑s + 2 * (↑s - 4))
+Frankl.UpperRanks.cube_three {s : ℕ} (n : 3 ≤ s) :
+  Frankl.UpperRanks.mass (Frankl.UpperRanks.cube s) s 3 = 2 ^ s - 1 - ↑s - Frankl.UpperRanks.cube s 2
+Frankl.RankBoundary.generated.{u_1} {α : Type u_1} [DecidableEq α] {H : Finset (Finset α)} {y : Finset α}
+  (c : Frankl.LocalWeights.Joined H) (h : ∃ X ∈ H, Disjoint y X) : ∃ X, Frankl.RankBoundary.Generates H y X
+Frankl.RankBoundary.witness.{u_1} {α : Type u_1} [DecidableEq α] {P H : Finset (Finset α)} {X y : Finset α} {i : α}
+  (st : Frankl.LocalWeights.Stable P H) (g : Frankl.RankBoundary.Generates H y X) :
+  i ∈ X ↔ ∃ Y ∈ P ∪ H, i ∈ Y ∧ Disjoint y Y
+Frankl.RankBoundary.exits.{u_1} {α : Type u_1} [DecidableEq α] {H : Finset (Finset α)} {X y : Finset α} {i : α}
+  (g : Frankl.RankBoundary.Generates H y X) : i ∈ Frankl.RankBoundary.forced H X ↔ ¬∃ Y ∈ H, Disjoint (insert i y) Y
+Frankl.RankBoundary.keep_exits {a b e c t : ℚ} (var : 2 * b + e ≤ a) (entry : t ≤ b) (identity : c = a - 2 * t) : e ≤ c
+Frankl.RankBoundary.stable_tail.{u_1} {α : Type u_1} [DecidableEq α] {P H : Finset (Finset α)}
+  (st : Frankl.LocalWeights.Stable P H) (j : ℕ) : Frankl.LocalWeights.Stable P (Frankl.RankBoundary.tail H j)
+Frankl.RankBoundary.minimal.{u_1} {α : Type u_1} [DecidableEq α] {H : Finset (Finset α)} {X : Finset α}
+  (h : ∀ Y ∈ H, Y ⊆ X → X ⊆ Y) : Frankl.RankBoundary.forced H X = X
+Frankl.RankBoundary.first_layer.{u_1} {α : Type u_1} [DecidableEq α] {H : Finset (Finset α)} {X : Finset α} {j : ℕ}
+  (eq : X.card = j) : Frankl.RankBoundary.forced (Frankl.RankBoundary.tail H j) X = X
+Frankl.RankBoundary.rank_split.{u_1} {α : Type u_1} {H : Finset (Finset α)} {V : Finset α} (hv : H ⊆ V.powerset) (j : ℕ)
+  (a : ℕ → ℤ) :
+  ∑ k ∈ Finset.Icc j V.card, a k * Frankl.RankBoundary.level H k = ∑ X ∈ Frankl.RankBoundary.tail H j, a X.card
+Frankl.RankBoundary.ranks.{u_1} {α : Type u_1} [DecidableEq α] {P H : Finset (Finset α)} {V : Finset α}
+  (test : Frankl.RankBoundary.BoundaryTest P V) (hv : H ⊆ V.powerset) (st : Frankl.LocalWeights.Stable P H) (j : ℕ) :
+  ↑j * Frankl.RankBoundary.level H j ≤ Frankl.UpperRanks.cost (Frankl.RankBoundary.level H) V.card j
+Frankl.RankBoundary.boolean.{u_1} {α : Type u_1} [DecidableEq α] {P H : Finset (Finset α)} {V : Finset α} {j : ℕ}
+  (test : Frankl.RankBoundary.BoundaryTest P V) (hv : H ⊆ V.powerset) (st : Frankl.LocalWeights.Stable P H)
+  (h : j ≤ V.card) :
+  ↑j * Frankl.UpperRanks.cube V.card j * ↑(Frankl.RankBoundary.tail H j).card ≤
+    Frankl.UpperRanks.mass (Frankl.UpperRanks.cube V.card) V.card j *
+      ∑ X ∈ Frankl.RankBoundary.tail H j, Frankl.StoppedFibre.bill V X
+Frankl.RankBoundary.small_row.{u_1} {α : Type u_1} [DecidableEq α] {H : Finset (Finset α)} {X : Finset α} (a : X ∈ H) :
+  ∃ A ∈ H, A ⊆ X ∧ Frankl.RankBoundary.forced H A = A
+Frankl.RankBoundary.missing_empty.{u_1} {α : Type u_1} [DecidableEq α] {H : Finset (Finset α)} {V : Finset α}
+  (v : 2 ≤ V.card) (top : V ∈ H) (no : ∅ ∉ H) : 2 ≤ ∑ X ∈ H, ↑(Frankl.RankBoundary.forced H X).card
+Frankl.FibreBudget.cone {q a b d t k n : ℤ} (pos : 0 ≤ q) (u : 0 ≤ a) (rank : a * (n - 3) ≤ b * (k + t))
+  (score : d ≤ q * n - 8 * k) : a * (d - 3 * q) - q * b * t ≤ (q * b - 8 * a) * k
+Frankl.FibreBudget.strengthen {g a b t k n : ℤ} (u : 0 ≤ a) (rank : a * (n - 3) ≤ b * (k + t)) (lower : g ≤ n) :
+  a * (g - 3) - b * t ≤ b * k
+Frankl.FibreBudget.cost_ge {a b x y : ℤ} (p : 0 < b) (h : a ≤ b * x) (test : b * (y - 1) < a) : y ≤ x
+Frankl.FibreBudget.good.{u_1} {α : Type u_1} [DecidableEq α] {P H : Finset (Finset α)} {V : Finset α} {w g c : ℤ}
+  (hp : ∅ ∈ P) (st : Frankl.LocalWeights.Stable P H) (e : ∅ ∈ H) (a : 0 ≤ w) (b : w = ↑V.card - 2) (mass : g ≤ ↑P.card)
+  (cost : c ≤ ∑ X ∈ P, Frankl.StoppedFibre.bill V X) : w * g + c ≤ w * ↑H.card + ∑ X ∈ H, Frankl.StoppedFibre.bill V X
+Frankl.FibreBudget.bad.{u_1} {α : Type u_1} [DecidableEq α] {P H : Finset (Finset α)} {V : Finset α}
+  (test : Frankl.RankBoundary.BoundaryTest P V) (hv : H ⊆ V.powerset) (st : Frankl.LocalWeights.Stable P H)
+  (ne : H.Nonempty) (top : V ∈ P) (v : 2 ≤ V.card) (no : ∅ ∉ H) : 2 ≤ ∑ X ∈ H, Frankl.StoppedFibre.bill V X
+Frankl.FibreBudget.charge_count.{u_1} {α : Type u_1} {c : ℤ} {T : Finset α} {z : α} {A : α → ℤ} {poor : α → Prop}
+  [DecidablePred poor] {C : ℤ} [DecidableEq α] (hz : z ∈ T) (np : ¬poor z) (first : c ≤ A z) (pos : ∀ x ∈ T, 0 ≤ A x)
+  (extra : ∀ x ∈ T, poor x → 2 ≤ A x) (budget : ∑ x ∈ T, A x ≤ C) : 2 * ↑{x ∈ T | poor x}.card ≤ C - c
+Frankl.FibreBudget.total.{u_1} {α : Type u_1} {w : ℤ} {T : Finset α} {A N : α → ℤ} {poor : α → Prop}
+  [DecidablePred poor] {h s C m e b : ℤ} (budget : ∑ x ∈ T, A x ≤ C) (size : ∑ x ∈ T, N x = m - e)
+  (cost : ∀ x ∈ T, if poor x then s ≤ w * N x + A x else h ≤ w * N x + A x) (hs : s ≤ h)
+  (badCount : ↑{x ∈ T | poor x}.card ≤ b) : h * ↑T.card ≤ w * (m - e) + C + (h - s) * b
+Frankl.FibreBudget.impossible {w t m e h b s C L : ℤ} (size : 685 ≤ m) (positive : 0 < h) (patterns : 0 ≤ L)
+  (rows : m + 1 ≤ 2 * L * t) (budget : h * t ≤ w * (m - e) + C + (h - s) * b) (slope : 2 * L * w ≤ h)
+  (initial : L * (w * (685 - e) + C + (h - s) * b) < 343 * h) : False
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
@@ -4689,6 +4865,7 @@ replaying Frankl.Eleven
 replaying Frankl.CommonBlocks
 replaying Frankl.SignalTree
 replaying Frankl.TrianglePrice
+replaying Frankl.RankBoundary
 replaying Frankl.SuffixFeedback
 replaying Frankl.EightFaces
 replaying Frankl.RankLoss
@@ -4700,6 +4877,7 @@ replaying Frankl.TriangleSupport
 replaying Frankl.Transversal
 replaying Frankl.ExternalPairs
 replaying Frankl.SignalFamily
+replaying Frankl.FibreBudget
 replaying Frankl.Cut
 replaying Frankl.Facets
 replaying Frankl.BlockRate
@@ -4728,6 +4906,7 @@ replaying Frankl.CommonBinary
 replaying Frankl.CommonFamily
 replaying Frankl.TriangleCondition
 replaying Frankl.Stabilize
+replaying Frankl.UpperRanks
 replaying Frankl.CommonCount
 replaying Frankl.SignalSplit
 replaying Frankl.WitnessChains
@@ -4787,5 +4966,6 @@ replaying Frankl.SignedSupport
 replaying Frankl.Envelope
 replaying Frankl.ZeroPrefix
 replaying Frankl.PrefixReserve
+replaying Frankl.TraceMasks
 replaying Frankl.TriangleDiameter
 replaying Frankl.CommonBudget

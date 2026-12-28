@@ -1,5 +1,7 @@
 # Changing the empty-row mass and bounding one conditional entropy at a time
 
+[701 without the fifteen-point theorem](ten.md) · [Fifteen edges](orders.md) · [Rank tails](boolean.md) · [Checks](verification.md#rank-tails-and-fifteen-edges)
+
 **AI research draft without independent human peer review.** [中文证明](lift-zh.md) · [Parameters](lift.json) · [Row and triple checks](lift.cjs) · [Rational audit](lift.py) · [Suffix check](suffix.cpp) · [Scope](verification.md#extension-to-701)
 
 **Conditional theorem.** Assume the [fourteen-point theorem, the conditional exclusion at fifteen points and the stated local inputs](range.md). A finite union-closed family with nonempty union and all degrees strictly below half its size has at least **701 distinct members**. At least three distinct nonzero incidence columns have degree at least **350**. The unrestricted conjecture remains open.

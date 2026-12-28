@@ -1,6 +1,6 @@
 # 行数下界的增量证明
 
-[不调用十五点排除定理的 685 行证明](seventh-zh.md) · [七条边定理](stopped-zh.md) · [复算说明](verification.md#signed-projections-and-seven-edges)
+[不调用十五点排除定理的 701 行推导](ten-zh.md) · [十五条边](orders-zh.md) · [各层比较](boolean-zh.md) · [复算说明](verification.md#rank-tails-and-fifteen-edges)
 
 **AI 研究稿，未经人工同行评审。** [English](README.md) · [算术及复核范围](verification.md) · [检查程序](check.cjs)
 

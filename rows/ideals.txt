@@ -1,0 +1,29 @@
+Edges 7, representations 253, viable 253, minimum score 5672, maximum stop 8
+Edges 8, representations 1344, viable 1344, minimum score 5651, maximum stop 9
+Edges 9, representations 8214, viable 8214, minimum score 5614, maximum stop 9
+  size 5, allocations 5, floor 115
+  size 6, allocations 3, floor 93
+Edges 10, representations 56661, viable 56660, minimum score 5577, maximum stop 10
+  size 5, allocations 660, floor 144
+  size 6, allocations 99, floor 112
+Edges 11, representations 434406, viable 434374, minimum score 5524, maximum stop 11
+  size 5, allocations 10182, floor 191
+  size 6, allocations 3247, floor 157
+  size 7, allocations 86, floor 102
+Edges 12, representations 3656187, viable 3598742, minimum score 5519, maximum stop 11
+  size 5, allocations 100034, floor 217
+  size 6, allocations 30205, floor 195
+  size 7, allocations 1048, floor 127
+  size 8, allocations 5, floor 77
+Edges 13, representations 33445483, viable 30606093, minimum score 5514, maximum stop 11
+  size 5, allocations 819747, floor 254
+  size 6, allocations 247379, floor 280
+  size 7, allocations 13782, floor 179
+  size 8, allocations 50, floor 104
+Edges 14, representations 329802896, viable 258652435, minimum score 5493, maximum stop 11
+  size 5, allocations 7277765, floor 286
+  size 6, allocations 2148381, floor 291
+  size 7, allocations 173650, floor 202
+  size 8, allocations 1387, floor 145
+  size 9, allocations 5, floor 90
+Verified through 14 edges

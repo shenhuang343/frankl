@@ -2247,3 +2247,100 @@ import Frankl
 #check Frankl.StoppedFibre.internal
 #check Frankl.StoppedFibre.identity_bill
 #check Frankl.StoppedFibre.local_stop
+
+#print axioms Frankl.TraceMasks.dual_card
+#print axioms Frankl.TraceMasks.dual_bottom
+#print axioms Frankl.TraceMasks.missing_meets
+#print axioms Frankl.TraceMasks.dual_meets
+#print axioms Frankl.TraceMasks.mask_mem
+#print axioms Frankl.TraceMasks.principal
+#print axioms Frankl.TraceMasks.least_member
+#print axioms Frankl.TraceMasks.rep_iff
+#print axioms Frankl.TraceMasks.rep_count
+#print axioms Frankl.TraceMasks.has_rep
+#print axioms Frankl.TraceMasks.rep_unique
+#print axioms Frankl.TraceMasks.rep_reads
+#print axioms Frankl.TraceMasks.separate
+#print axioms Frankl.TraceMasks.recover_mask
+#print axioms Frankl.TraceMasks.agreed
+#print axioms Frankl.TraceMasks.capacity
+#print axioms Frankl.TraceMasks.extend_lower
+#print axioms Frankl.TraceMasks.charge
+#print axioms Frankl.UpperRanks.peel
+#print axioms Frankl.UpperRanks.peel_cost
+#print axioms Frankl.UpperRanks.next_coeff
+#print axioms Frankl.UpperRanks.cube_cost
+#print axioms Frankl.UpperRanks.cube_gap
+#print axioms Frankl.UpperRanks.step
+#print axioms Frankl.UpperRanks.compare_tail
+#print axioms Frankl.UpperRanks.cube_mass
+#print axioms Frankl.UpperRanks.rank_three
+#print axioms Frankl.UpperRanks.cube_three
+#print axioms Frankl.RankBoundary.generated
+#print axioms Frankl.RankBoundary.witness
+#print axioms Frankl.RankBoundary.exits
+#print axioms Frankl.RankBoundary.keep_exits
+#print axioms Frankl.RankBoundary.stable_tail
+#print axioms Frankl.RankBoundary.minimal
+#print axioms Frankl.RankBoundary.first_layer
+#print axioms Frankl.RankBoundary.rank_split
+#print axioms Frankl.RankBoundary.ranks
+#print axioms Frankl.RankBoundary.boolean
+#print axioms Frankl.RankBoundary.small_row
+#print axioms Frankl.RankBoundary.missing_empty
+#print axioms Frankl.FibreBudget.cone
+#print axioms Frankl.FibreBudget.strengthen
+#print axioms Frankl.FibreBudget.cost_ge
+#print axioms Frankl.FibreBudget.good
+#print axioms Frankl.FibreBudget.bad
+#print axioms Frankl.FibreBudget.charge_count
+#print axioms Frankl.FibreBudget.total
+#print axioms Frankl.FibreBudget.impossible
+#check Frankl.TraceMasks.dual_card
+#check Frankl.TraceMasks.dual_bottom
+#check Frankl.TraceMasks.missing_meets
+#check Frankl.TraceMasks.dual_meets
+#check Frankl.TraceMasks.mask_mem
+#check Frankl.TraceMasks.principal
+#check Frankl.TraceMasks.least_member
+#check Frankl.TraceMasks.rep_iff
+#check Frankl.TraceMasks.rep_count
+#check Frankl.TraceMasks.has_rep
+#check Frankl.TraceMasks.rep_unique
+#check Frankl.TraceMasks.rep_reads
+#check Frankl.TraceMasks.separate
+#check Frankl.TraceMasks.recover_mask
+#check Frankl.TraceMasks.agreed
+#check Frankl.TraceMasks.capacity
+#check Frankl.TraceMasks.extend_lower
+#check Frankl.TraceMasks.charge
+#check Frankl.UpperRanks.peel
+#check Frankl.UpperRanks.peel_cost
+#check Frankl.UpperRanks.next_coeff
+#check Frankl.UpperRanks.cube_cost
+#check Frankl.UpperRanks.cube_gap
+#check Frankl.UpperRanks.step
+#check Frankl.UpperRanks.compare_tail
+#check Frankl.UpperRanks.cube_mass
+#check Frankl.UpperRanks.rank_three
+#check Frankl.UpperRanks.cube_three
+#check Frankl.RankBoundary.generated
+#check Frankl.RankBoundary.witness
+#check Frankl.RankBoundary.exits
+#check Frankl.RankBoundary.keep_exits
+#check Frankl.RankBoundary.stable_tail
+#check Frankl.RankBoundary.minimal
+#check Frankl.RankBoundary.first_layer
+#check Frankl.RankBoundary.rank_split
+#check Frankl.RankBoundary.ranks
+#check Frankl.RankBoundary.boolean
+#check Frankl.RankBoundary.small_row
+#check Frankl.RankBoundary.missing_empty
+#check Frankl.FibreBudget.cone
+#check Frankl.FibreBudget.strengthen
+#check Frankl.FibreBudget.cost_ge
+#check Frankl.FibreBudget.good
+#check Frankl.FibreBudget.bad
+#check Frankl.FibreBudget.charge_count
+#check Frankl.FibreBudget.total
+#check Frankl.FibreBudget.impossible

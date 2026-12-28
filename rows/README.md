@@ -1,6 +1,6 @@
 # A conditional 619-member lower bound
 
-[685 without the fifteen-point theorem](seventh.md) · [Seven complete edges](stopped.md) · [中文证明](seventh-zh.md) · [Checks](verification.md#signed-projections-and-seven-edges)
+[701 without the fifteen-point theorem](ten.md) · [Fifteen edges](orders.md) · [Rank tails](boolean.md) · [Checks](verification.md#rank-tails-and-fifteen-edges)
 
 [A 653-member proof avoiding the fifteen-point theorem](fifteen.md) · [中文证明](fifteen-zh.md) · [Proof through fourteen points](fourteen.md) · [十四点的另一证明](fourteen-zh.md) · [Extension to 701](lift.md) · [中文证明](lift-zh.md) · [Extension to 685](eighth.md) · [中文证明](eighth-zh.md) · [Extension to 653](weighted.md) · [From the fourteen-point theorem to 641](range.md) · [Increment to 641](advance.md) · [中文增量证明](advance-zh.md) · [Certificate output](advanced.txt)
 

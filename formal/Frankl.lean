@@ -53,3 +53,7 @@ public import Frankl.ForkBases
 public import Frankl.StopScore
 public import Frankl.StopTail
 public import Frankl.StoppedFibre
+public import Frankl.TraceMasks
+public import Frankl.UpperRanks
+public import Frankl.RankBoundary
+public import Frankl.FibreBudget

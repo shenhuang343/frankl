@@ -1,5 +1,7 @@
 # 调整空行的抽样质量并逐列反推熵上界
 
+[不调用十五点排除定理的 701 行推导](ten-zh.md) · [十五条边](orders-zh.md) · [各层比较](boolean-zh.md) · [复算说明](verification.md#rank-tails-and-fifteen-edges)
+
 **AI 研究稿，未经独立人工同行评审。** [English](lift.md) · [参数](lift.json) · [行与三列](lift.cjs) · [有理数复算](lift.py) · [末位程序](suffix.cpp) · [复核范围](verification.md#extension-to-701)
 
 **条件定理。** 沿用[十四点定理、十五点条件排除及相应的局部输入](range-zh.md)。设有限并封闭族的并集非空。若每个元素的出现次数都严格小于成员数的一半，则该族至少有 **701 个成员**，并有至少三个互异非零关联列各出现至少 **350 次**。一般猜想仍未解决。

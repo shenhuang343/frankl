@@ -1,0 +1,3 @@
+1816 boxes, 1047 negative changes, 769 nonnegative
+Header, reference at zero, correction, entropy and column fee passed
+Three altered entries rejected

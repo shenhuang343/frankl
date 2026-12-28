@@ -1,0 +1,29 @@
+Edges 7, orders 253, capacity 253, minimum score 5672, maximum stop 8
+Edges 8, orders 1351, capacity 1351, minimum score 5651, maximum stop 9
+Edges 9, orders 8349, capacity 8349, minimum score 5614, maximum stop 9
+  size 5, branches 5, floor 115, integer margin 16161
+  size 6, branches 3, floor 93, integer margin 30470
+Edges 10, orders 58510, capacity 58509, minimum score 5577, maximum stop 10
+  size 5, branches 618, floor 144, integer margin 13706
+  size 6, branches 97, floor 112, integer margin 29070
+Edges 11, orders 457377, capacity 457345, minimum score 5524, maximum stop 11
+  size 5, branches 9587, floor 191, integer margin 10020
+  size 6, branches 2895, floor 157, integer margin 21476
+  size 7, branches 83, floor 102, integer margin 54809
+Edges 12, orders 3935879, capacity 3878429, minimum score 5519, maximum stop 11
+  size 5, branches 89522, floor 217, integer margin 7663
+  size 6, branches 26002, floor 195, integer margin 16377
+  size 7, branches 866, floor 127, integer margin 48667
+  size 8, branches 5, floor 77, integer margin 112186
+Edges 13, orders 36891845, capacity 33956752, minimum score 5514, maximum stop 11
+  size 5, branches 692693, floor 254, integer margin 5862
+  size 6, branches 205119, floor 280, integer margin 7292
+  size 7, branches 10486, floor 179, integer margin 37205
+  size 8, branches 42, floor 104, integer margin 100682
+Edges 14, orders 373402189, capacity 296433085, minimum score 5493, maximum stop 11
+  size 5, branches 5834547, floor 286, integer margin 3755
+  size 6, branches 1665616, floor 291, integer margin 5996
+  size 7, branches 124602, floor 202, integer margin 31949
+  size 8, branches 983, floor 145, integer margin 83366
+  size 9, branches 4, floor 90, integer margin 185514
+All orders through 14 excluded

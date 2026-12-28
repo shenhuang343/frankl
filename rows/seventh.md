@@ -1,5 +1,7 @@
 # A 685-member bound without a fifteen-point exclusion theorem
 
+[701 without the fifteen-point theorem](ten.md) · [Fifteen edges](orders.md) · [Rank tails](boolean.md) · [Checks](verification.md#rank-tails-and-fifteen-edges)
+
 **AI research draft without independent human peer review.** [中文证明](seventh-zh.md) · [Seven-edge theorem](stopped.md) · [Reproduction](verification.md#signed-projections-and-seven-edges) · [Row generator](seventh.cjs) · [Suffix computation](suffix.cpp)
 
 **Theorem.** A finite union-closed family with nonempty union in which every element occurs in strictly fewer than half the members has at least **685 members**. At least three distinct nonzero incidence columns have degree at least **342**. In particular the conjecture holds through 684 members. The general case remains open.
