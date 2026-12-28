@@ -1,4 +1,4 @@
-// Independent evaluation of the suffix inequalities in weighted.md, eighth.md and lift.md.
+// Independent evaluation of the suffix inequalities in weighted.md, eighth.md, lift.md and fourteen.md.
 // Compile with signed overflow checks enabled, as in eighth.md. All divisions are directed.
 #include <algorithm>
 #include <array>
@@ -15,7 +15,7 @@ using I=long long;
 using Wide=__int128_t;
 using Vec=vector<I>;
 constexpr I S=100000000000LL, u=S/1000, phi=161803398875LL;
-bool lift=false;
+bool lift=false,fixed14=false;
 I L0=S; // empty-row numerator, fixed for the entire run
 constexpr I infinity=9000000000000000LL;
 constexpr int N=4000;
@@ -590,10 +590,16 @@ struct Suite {
         if(lift){
             I sum=0;
             for(int j=0;j<r;++j)sum+=th[j]*u;
-            E.n=16;
-            while(E.n<=E.M/2 && (E.n-r)*E.capEntropy+sum<E.lowEntropy)++E.n;
-            demand(E.n<=E.M/2,"infeasible dimension");
-            goal-=(E.n-16)*E.nFee;
+            if(fixed14){
+                demand(E.n==14&&E.nFee==0);
+                I delta=E.lowEntropy-((14-r)*E.capEntropy+sum);
+                if(delta>0){excess=delta;return size(runs)+4;}
+            }else{
+                E.n=16;
+                while(E.n<=E.M/2 && (E.n-r)*E.capEntropy+sum<E.lowEntropy)++E.n;
+                demand(E.n<=E.M/2,"infeasible dimension");
+                goal-=(E.n-16)*E.nFee;
+            }
         }
         for(auto [G,T,a,b,c,d,split,eps]:runs){
             ++which;
@@ -651,38 +657,43 @@ int main(int argc,char**argv){
         if(arg=="--scan")scan=true;
         else if(arg=="--legacy")legacy=true;
         else if(arg=="--lift")lift=true;
-        else throw runtime_error("options are --legacy, --lift and --scan");
+        else if(arg=="--fourteen")fixed14=true;
+        else throw runtime_error("options are --legacy, --lift, --fourteen and --scan");
     }
-    demand(!legacy||!lift);
+    demand(int(legacy)+int(lift)+int(fixed14)<=1);
+    if(fixed14)lift=true;
     if(lift)L0=1460*u;
     controls();
     const Vec seven={37,37,37,36,35,32,26},eight={36,35,34,33,32,31,30,26};
-    ordered(seven);ordered(eight);
-    const int M=legacy?651:lift?699:683;
+    const Vec six={38,37,36,35,32,27};
+    ordered(six);ordered(seven);ordered(eight);
+    const int M=fixed14?601:legacy?651:lift?699:683;
     int count=0,tests=0,active=0,basic=0,aux=0,dual=0,pairs=0,noEight=0;
     I least=infinity,leastEvent=infinity;
-    array<int,size(runs)+4> chosen{};
+    array<int,size(runs)+5> chosen{};
     for(int i=0;i<1797;++i){
-        int times=i==368?5:(!legacy&&i==1558)?3:(!legacy&&i==1603)?2:1;
-        if(lift){
+        int times=i==368?5:(!legacy&&!fixed14&&i==1558)?3:(!legacy&&!fixed14&&i==1603)?2:1;
+        if(lift&&!fixed14){
             if(i==790||i==1590)times=4;
             if(i==789||i==824||i==980||i==1234||i==1369)times=2;
         }
         for(int it=0;it<times;++it){
             Box E;
-            demand(E.read()&&E.index==i&&E.M==M&&E.n==16,"box order or size");
+            demand(E.read()&&E.index==i&&E.M==M&&E.n==(fixed14?14:16),"box order or size");
+            if(fixed14)demand(E.charge==-1&&E.reserve==0&&E.nFee==0,"fourteen-column settings");
             ++count;
             if(E.goal<0){least=min(least,-E.goal);continue;}
             ++active;
             auto H=E.reserve;
             demand(H==0||H==930||H==1500||H==1650||H==1700);
-            demand(1320*M>=830*1000);
+            const I level=fixed14?0:830;
+            demand(1320*M>=level*1000);
             Suite engine{E,{}};
             auto test=[&](const Vec& th,I target){
                 if(target<0){least=min(least,-target);return;}
                 for(int r=0;r<=int(th.size());++r){
                     I z=-infinity;
-                    int j=engine.solve(th,r,H,830,target,z);
+                    int j=engine.solve(th,r,H,level,target,z);
                     if(j<0){
                         cerr<<"box "<<i<<" low "<<r<<" length "<<th.size()<<" excess "<<z<<"\n";
                         throw runtime_error("insufficient suffix bound");
@@ -694,7 +705,7 @@ int main(int argc,char**argv){
             };
             if(E.charge==-1){
                 ++basic;
-                test(seven,E.goal);
+                test(fixed14?six:seven,E.goal);
                 continue;
             }
             demand(!legacy&&0<=E.charge&&E.charge<=5000);
@@ -722,12 +733,15 @@ int main(int argc,char**argv){
     }
     string end;
     demand(bool(cin>>end)&&end=="complete"&&!(cin>>end),"incomplete or extra input");
-    demand(count==(legacy?1801:lift?1815:1804)&&active==basic+dual+pairs&&least>0);
+    demand(count==((legacy||fixed14)?1801:lift?1815:1804)&&active==basic+dual+pairs&&least>0);
     demand(noEight==dual+aux+pairs);
     cout<<"Upper odd size "<<M<<"\n";
     cout<<"Boxes "<<count<<", direct "<<count-active<<", suffix "<<active<<"\n";
-    cout<<"Seven only "<<basic<<", pair "<<pairs<<", triple "<<dual<<", including "<<aux<<" with a pair option\n";
-    if(!legacy){
+    if(fixed14){
+        demand(basic==active&&noEight==0&&tests==7*active);
+        cout<<"Six free columns, ruled out by total entropy "<<chosen.back()<<"\n";
+    }else cout<<"Seven only "<<basic<<", pair "<<pairs<<", triple "<<dual<<", including "<<aux<<" with a pair option\n";
+    if(!legacy&&!fixed14){
         demand(leastEvent>0&&noEight>0);
         cout<<"Zero-event checks "<<noEight<<", least excess "<<leastEvent<<" / "<<S<<"\n";
     }

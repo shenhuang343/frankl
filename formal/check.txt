@@ -3594,6 +3594,99 @@ Frankl.SuffixFeedback.lower_dimension {H cap low n r k : ℝ} (hc : 0 ≤ cap) (
 Frankl.SuffixFeedback.extra_fee {m M n a b k c f : ℝ} (hm : 0 < m) (hM : m ≤ M) (hc : 0 ≤ c) (ha : a ≤ k) (hk : k ≤ n)
   (hb : n ≤ b) : (b - a) * min 0 (c - M * f) + (k - a) * max 0 (c - M * f) ≤ (n - a) * (M / m * c - M * f)
 Frankl.SuffixFeedback.signed_cell {l u w ρ : ℝ} (hw : l ≤ w) (hu : w ≤ u) : (ρ * if ρ < 0 then u else l) ≤ ρ * w
+'Frankl.LocalWeights.mem_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LocalWeights.fibre_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LocalWeights.fibre_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LocalWeights.fibres_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LocalWeights.charge_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LocalWeights.frequent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LocalWeights.generated_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LocalWeights.closed_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LocalWeights.mem_adjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LocalWeights.adjoin_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LocalWeights.generated_adjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LocalWeights.generated_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LocalWeights.generated_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LocalWeights.negative_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LocalWeights.local_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixTail.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixTail.full_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixTail.top_if_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixTail.tail_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixTail.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixTail.lower_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixTail.parities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SixTail.fourteen_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.LocalWeights.mem_fibre.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {S X Z : Finset α} :
+  X ∈ Frankl.LocalWeights.fibre F S Z ↔ ∃ x ∈ F, x \ S = Z ∧ x ∩ S = X
+Frankl.LocalWeights.fibre_internal.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {S Z : Finset α} :
+  Frankl.LocalWeights.fibre F S Z ⊆ S.powerset
+Frankl.LocalWeights.fibre_stable.{u_1} {α : Type u_1} [DecidableEq α] {F P : Finset (Finset α)} {S Z : Finset α}
+  (hF : Frankl.LocalWeights.Joined F) (hP : P ⊆ F) (hin : P ⊆ S.powerset) :
+  Frankl.LocalWeights.Stable P (Frankl.LocalWeights.fibre F S Z)
+Frankl.LocalWeights.fibres_sum.{u_1} {α : Type u_1} [DecidableEq α] (F : Finset (Finset α)) (S : Finset α)
+  (g : Finset α → ℤ) :
+  ∑ Z ∈ Finset.image (fun x => x \ S) F, ∑ X ∈ Frankl.LocalWeights.fibre F S Z, g X = ∑ x ∈ F, g (x ∩ S)
+Frankl.LocalWeights.charge_sum.{u_1} {α : Type u_1} [DecidableEq α] (F : Finset (Finset α)) (S : Finset α) (w : α → ℤ) :
+  ∑ x ∈ F, Frankl.LocalWeights.charge S w (x ∩ S) = ∑ i ∈ S, w i * (2 * ↑{x ∈ F | i ∈ x}.card - ↑F.card)
+Frankl.LocalWeights.frequent.{u_1} {α : Type u_1} [DecidableEq α] {F P : Finset (Finset α)} {S : Finset α} {w : α → ℤ}
+  (hF : Frankl.LocalWeights.Joined F) (hP : P ⊆ F) (hin : P ⊆ S.powerset) (hw : ∀ i ∈ S, 0 ≤ w i)
+  (hp : ∃ i ∈ S, 0 < w i)
+  (test : ∀ H ⊆ S.powerset, Frankl.LocalWeights.Stable P H → 0 ≤ ∑ x ∈ H, Frankl.LocalWeights.charge S w x) :
+  ∃ i ∈ S, F.card ≤ 2 * {x ∈ F | i ∈ x}.card
+Frankl.LocalWeights.generated_empty.{u_1} {α : Type u_1} [DecidableEq α] (P : Finset (Finset α)) :
+  Frankl.LocalWeights.Generated P ∅ ∅
+Frankl.LocalWeights.closed_union.{u_1} {α : Type u_1} [DecidableEq α] {P H : Finset (Finset α)}
+  (hp : Frankl.LocalWeights.Joined P) (h : Frankl.LocalWeights.Stable P H) : Frankl.LocalWeights.Joined (P ∪ H)
+Frankl.LocalWeights.mem_adjoin.{u_1} {α : Type u_1} [DecidableEq α] {P H : Finset (Finset α)} {X Z : Finset α} :
+  Z ∈ Frankl.LocalWeights.adjoin P H X ↔ Z ∈ H ∨ ∃ y ∈ P ∪ H, X ∪ y = Z
+Frankl.LocalWeights.adjoin_stable.{u_1} {α : Type u_1} [DecidableEq α] {P H : Finset (Finset α)} {X : Finset α}
+  (hp : Frankl.LocalWeights.Joined P) (h : Frankl.LocalWeights.Stable P H) :
+  Frankl.LocalWeights.Stable P (Frankl.LocalWeights.adjoin P H X)
+Frankl.LocalWeights.generated_adjoin.{u_1} {α : Type u_1} [DecidableEq α] {P H N : Finset (Finset α)}
+  (hp : Frankl.LocalWeights.Joined P) (h0 : ∅ ∈ P) (h : Frankl.LocalWeights.Generated P N H) (x : Finset α) :
+  Frankl.LocalWeights.Generated P (insert x N) (Frankl.LocalWeights.adjoin P H x)
+Frankl.LocalWeights.generated_exists.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)}
+  (hp : Frankl.LocalWeights.Joined P) (h0 : ∅ ∈ P) (N : Finset (Finset α)) : ∃ H, Frankl.LocalWeights.Generated P N H
+Frankl.LocalWeights.generated_unique.{u_1} {α : Type u_1} [DecidableEq α] {P H N K : Finset (Finset α)}
+  (h : Frankl.LocalWeights.Generated P N H) (k : Frankl.LocalWeights.Generated P N K) : H = K
+Frankl.LocalWeights.negative_only.{u_1} {α : Type u_1} [DecidableEq α] {P H : Finset (Finset α)} {S : Finset α}
+  (hp : Frankl.LocalWeights.Joined P) (h0 : ∅ ∈ P) (g : Finset α → ℤ)
+  (test :
+    ∀ N ⊆ S.powerset,
+      (∀ x ∈ N, g x < 0) → ∀ (K : Finset (Finset α)), Frankl.LocalWeights.Generated P N K → 0 ≤ ∑ x ∈ K, g x)
+  (sub : H ⊆ S.powerset) (hh : Frankl.LocalWeights.Stable P H) : 0 ≤ ∑ x ∈ H, g x
+Frankl.LocalWeights.local_test.{u_1} {α : Type u_1} [DecidableEq α] {F P : Finset (Finset α)} {S : Finset α} {w : α → ℤ}
+  (hF : Frankl.LocalWeights.Joined F) (hP : P ⊆ F) (hin : P ⊆ S.powerset) (hp : Frankl.LocalWeights.Joined P)
+  (h0 : ∅ ∈ P) (hw : ∀ i ∈ S, 0 ≤ w i) (pos : ∃ i ∈ S, 0 < w i)
+  (test :
+    ∀ N ⊆ S.powerset,
+      (∀ x ∈ N, Frankl.LocalWeights.charge S w x < 0) →
+        ∀ (K : Finset (Finset α)),
+          Frankl.LocalWeights.Generated P N K → 0 ≤ ∑ x ∈ K, Frankl.LocalWeights.charge S w x) :
+  ∃ i ∈ S, F.card ≤ 2 * {x ∈ F | i ∈ x}.card
+Frankl.SixTail.active.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {V : Finset α} {i : α} :
+  (Frankl.SixTail.upper P V i).Nonempty ↔ ∃ x ∈ P, i ∈ x ∧ x ⊆ V
+Frankl.SixTail.full_union.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {V : Finset α}
+  (h : Frankl.LocalWeights.Joined P) (h₀ : ∅ ∈ P) (cover : ∀ i ∈ V, (Frankl.SixTail.upper P V i).Nonempty) : V ∈ P
+Frankl.SixTail.top_if_nonempty.{u_1} {α : Type u_1} [DecidableEq α] {P : Finset (Finset α)} {V : Finset α} {i : α}
+  (h : Frankl.LocalWeights.Joined P) (h₀ : ∅ ∈ P)
+  (least : ∀ j ∈ V, (Frankl.SixTail.upper P V i).card ≤ (Frankl.SixTail.upper P V j).card)
+  (nonempty : ∃ x ∈ P, i ∈ x ∧ x ⊆ V) : V ∈ P
+Frankl.SixTail.tail_scale.{u_1} {α : Type u_1} (P : Finset (Finset α)) (n : ℤ) :
+  ∑ X ∈ P, Frankl.SixTail.value n X = ∑ X ∈ P, Frankl.SixTail.value 14 X + 8 * (n - 14) * ↑P.card
+Frankl.SixTail.tail_bound.{u_1} {α : Type u_1} {P : Finset (Finset α)} (n : ℤ) (hn : 14 ≤ n) (h : P.card ≤ 15)
+  (a : ∑ X ∈ P, Frankl.SixTail.value 14 X ≤ 602) (b : P.card = 15 → ∑ X ∈ P, Frankl.SixTail.value 14 X ≤ 597) :
+  ∑ X ∈ P, Frankl.SixTail.value n X ≤ max (602 + 112 * (n - 14)) (597 + 120 * (n - 14))
+Frankl.SixTail.lower_bias.{u_1} {α : Type u_1} (R : Finset α) (d : α → ℤ) (n m δ a b : ℤ) (count : ↑R.card = n - 3)
+  (ha : δ ≤ a) (hb : δ ≤ b) (hd : ∀ i ∈ R, δ ≤ d i) :
+  2 * (8 * m + (8 * n - 13) * δ) ≤ 16 * m + 11 * (a + b) + 16 * ∑ i ∈ R, d i
+Frankl.SixTail.parities (m n cap o e : ℤ) (odd : 8 * m + (8 * n - 13) ≤ cap)
+  (even : m % 2 = 0 → 8 * m + 2 * (8 * n - 13) ≤ cap) (po : o % 2 = 1) (pe : e % 2 = 0)
+  (so : cap < 8 * (o + 2) + (8 * n - 13)) (se : cap < 8 * (e + 2) + 2 * (8 * n - 13)) :
+  (m % 2 = 1 → m ≤ o) ∧ (m % 2 = 0 → m ≤ e)
+Frankl.SixTail.fourteen_range (m front last : ℤ) (h : m % 2 = 1) (col : m ≤ 4096 → 1 + 12 * 14 < m) (a : front ≤ 4316)
+  (b : last ≤ 602) (deficit : 8 * m + 99 ≤ front + last) : 171 ≤ m ∧ m ≤ 539 ∨ 541 ≤ m ∧ m ≤ 579 ∨ 581 ≤ m ∧ m ≤ 601
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
@@ -3643,8 +3736,10 @@ replaying Frankl.CommonCoarse
 replaying Frankl.Transfer
 replaying Frankl.Intrinsic
 replaying Frankl.GoldenRemainder
+replaying Frankl.SixTail
 replaying Frankl.Prefix
 replaying Frankl.SignalMean
+replaying Frankl.LocalWeights
 replaying Frankl.SignalRoot
 replaying Frankl.GoldenPair
 replaying Frankl.Projection

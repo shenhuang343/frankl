@@ -1,0 +1,6 @@
+Upper odd size 601
+Boxes 1801, direct 600, suffix 1201
+Six free columns, ruled out by total entropy 1201
+Low-count cases 8407, methods 7045 63 70 5 0 0 0 21 0 0 2
+Least certified excess 7560686 / 100000000000
+All suffix checks passed

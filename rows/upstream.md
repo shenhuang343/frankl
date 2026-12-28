@@ -2,9 +2,9 @@
 
 **AI research draft without independent human peer review.** [中文推导](range-zh.md) · [Verification](verification.md) · [Thirteen-point diagnostics](margins.txt)
 
-The [size calculation](range.cjs) has two external ground-size inputs. The first is the theorem through fourteen points. The second is the exclusion on fifteen points **given** the size lower bound of 601. The numerical lower bound itself can be proved separately here before the second input is used.
+The [size calculation](range.cjs) originally used two external ground-size inputs. The first is the theorem through fourteen points. The second is the exclusion on fifteen points **given** the size lower bound of 601. The numerical lower bound itself can be proved separately here before the second input is used.
 
-The [alternative proof through thirteen points](small.md) now supplies that part of the first input without the earlier case trees or the twelve-point theorem. The diagnostics below describe the historical route. They remain useful for checking the archived package.
+The [alternative proof through thirteen points](small.md) and the [extension through fourteen](fourteen.md) now supply the first input without the earlier case trees or the twelve-point theorem. The diagnostics below describe the historical route. They remain useful for checking the archived package.
 
 ## Through fourteen points
 

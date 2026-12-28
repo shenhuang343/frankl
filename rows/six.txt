@@ -1,0 +1,5 @@
+Patterns, price nodes and largest search 120 413140 15745
+Sections and representatives (1, 2) (4, 5) (88, 31) (8572, 10607)
+High scores covered 3579
+Other candidates at most 15 rows and score at most 602, or 597 at size 15
+Rejected insufficient prices and omission of the pattern list

@@ -268,7 +268,7 @@ function sizeTerm(lam,E){
         let y=logm(m)+(diff<0?300:0);
         v=Math.min(v,down(diff,y)-up(D,1,2*m));
     }
-    // cost already pays for dimension 15. Keep this charge even below 15.
+    // The fixed 14-column proof uses the exact dimension. Other runs pay for 15 or more.
     return v-c0-up(t,1,2)-Math.max(minCols-15,0)*fee+
         (maxCols-minCols)*Math.min(0,down(c0-c2,1,M)-fee);
 }
@@ -335,7 +335,8 @@ function env(leaf,M,first=601,policy=null,minCols=16,maxCols=Math.floor(M/2)){
             let g0=floorQ(2n*BigInt(w)*BigInt(14*a-q),14000);
             let g1=floorQ(2n*BigInt(w)*BigInt(q),14000);
             items.push([w,...f,g0,f[0]],[0,...f,g1,cache.get(b+1)[0]]);
-            cost+=up(w,14*a*a+j*k*k,14000000);
+            if(minCols===14&&maxCols===14)cost+=up(w,196*a*a+13*j*k*k,196000000);
+            else cost+=up(w,14*a*a+j*k*k,14000000);
             per+=up(w,j*k*k,196000000);
             curv+=g0*(80-18*b+b*b)+g1*(80-18*(b+1)+(b+1)**2);
         }

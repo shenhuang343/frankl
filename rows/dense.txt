@@ -1,0 +1,6 @@
+Forward and reverse totals agree for 25920 and 23328 boxes
+14 eighths 4316 + 602 = 4918 odd 601 even 590
+14 columns remaining odd sizes 216 171 601
+15 eighths 9370 + 717 = 10087 odd 1247 even 1234
+16 eighths 19652 + 837 = 20489 odd 2545 even 2532
+17 eighths 40422 + 957 = 41379 odd 5157 even 5140

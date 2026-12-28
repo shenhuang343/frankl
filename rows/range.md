@@ -8,12 +8,12 @@ This route no longer assumes the 601-member theorem. The binary entropy inequali
 
 ## Which results are used when
 
-We retain the following two external inputs from the [small-ground proofs](upstream.md).
+The argument uses two small-ground results. Their historical sources are described in the [replay notes](upstream.md).
 
 1. The theorem on at most fourteen points, including its earlier inputs. This forces every strict counterexample to have at least fifteen distinct nonzero columns.
 2. The [fifteen-point exclusion](https://github.com/long-mathematics/frankl-union-closed-sets/tree/7ceeb46451867e7c180c6c7b59b35041cdd374cb/research/fifteen), conditional on the 601-member lower bound, the fourteen-point theorem and the stated local inputs. Its [dependency note](https://github.com/long-mathematics/frankl-union-closed-sets/blob/7ceeb46451867e7c180c6c7b59b35041cdd374cb/research/fifteen/reductions/README.md) explains that the 601-member bound also supplies all smaller size lower bounds used there.
 
-For the first input one can replace the whole argument through thirteen points by the [density and size proof](small.md). The fourteen-point case analysis and its local inputs still require review.
+For the first input one can use the [density and size proof through thirteen](small.md) followed by the [six-column and entropy proof through fourteen](fourteen.md). It checks the row estimates afresh at fourteen points and needs no prior size bound of 601. The conditional exclusion at fifteen and its local inputs require separate review.
 
 Take a strict counterexample of minimum size $m$, breaking ties by the smallest ground size $n$. By the [first reduction](README.md#1-reduction-to-a-residual-gain) we can keep the empty row, all columns are distinct, $m$ is odd and $m\ge2n+1$. Use the [directional proof](directions-zh.md) for a global minimum. We do not need a minimum restricted to families with a large ground to have these properties.
 

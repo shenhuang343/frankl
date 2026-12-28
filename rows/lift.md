@@ -8,6 +8,8 @@ Suppose there is such a family with at most 700 members. Minimize its size and t
 $$
  685=m_0\le m\le M=699,\qquad m\text{ odd},\qquad 16\le n\le(m-1)/2 .
 $$
+The [alternative proof through fourteen](fourteen.md) uses some of the estimates below with its own calculation. The fifteen-point exclusion and its local inputs still need separate review.
+
 We adjust the sampling distribution. We then assume the available gain falls short of the required strict inequality and use the resulting upper bound on each position after deducting the certified contributions of the others. All logarithms are natural.
 
 ## 1. An exceptional numerator

@@ -2,6 +2,7 @@
 
 Usage: node rows/lift.cjs --ledger | python3 -IBS rows/lift.py boxes
 Here boxes is the complete stream produced separately with --stream.
+For the fourteen-column run add --fourteen before boxes and use fourteen.cjs.
 The pre-change target, the arrays and the selected comparison remain inputs.
 """
 from fractions import Fraction as Q
@@ -13,8 +14,7 @@ import sys
 if not __debug__:
     raise SystemExit("Assertions must be enabled")
 S = 10**11
-F = 685
-M = 699
+F, M, N, COUNT = 685, 699, 16, 1815
 L = Q(73, 50)
 PHI = Q(161803398875, S)
 assert PHI * (PHI - 1) > 1
@@ -62,7 +62,9 @@ PRICES = [(Q(j, 20), 1-1/exp_lower(Q(j, 20))) for j in range(121)]
 def verify(record):
     header, box, c, before, y0 = record
     i, _, _, mode, m, n, goal, p0, p1, h1, w1, t, r, _, mj, mk, lower, fee = header
-    assert (m, n) == (M, 16)
+    assert (m, n) == (M, N)
+    if n == 14:
+        assert header[1:3] == [0, -1] and fee == 0
     assert [p0, p1, h1, w1] == [box[j] for j in (0, 1, 3, 5)]
     assert [t, r] == [c[j]*1000 for j in (3, 7)]
     assert 0 <= mode <= 553 and 0 <= i < 1797
@@ -112,11 +114,15 @@ def main(filename):
             if count == 1:
                 controls(record)
         assert stream.readline() == b"complete\n" and stream.read() == b""
-    assert count == 1815 and 0 < negative < count
+    assert count == COUNT and 0 < negative < count
     print(f"{count} boxes, {negative} negative changes, {count-negative} nonnegative")
     print("Header, reference at zero, correction, entropy and column fee passed")
     print("Three altered entries rejected")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if len(sys.argv) == 3 and sys.argv[1] == "--fourteen":
+        F, M, N, COUNT = 581, 601, 14, 1801
+    else:
+        assert len(sys.argv) == 2
+    main(sys.argv[-1])

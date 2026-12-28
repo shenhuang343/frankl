@@ -80,7 +80,7 @@ function coverage(){
 }
 
 function elevate(E,coef){
-    const {h0,h1,p0,w0,z,Y,mj,mk,fee}=E;
+    const {M,first,h0,h1,p0,w0,z,Y,mj,mk,fee}=E;
     // J_empty = J(0) - (L-1)Z. Build a lower bound on Z.
     let Z=z;
     for(let [j,v] of coef.slice(8).entries())if(v){

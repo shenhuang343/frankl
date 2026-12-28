@@ -1738,3 +1738,50 @@ import Frankl
 #check Frankl.SuffixFeedback.lower_dimension
 #check Frankl.SuffixFeedback.extra_fee
 #check Frankl.SuffixFeedback.signed_cell
+
+#print axioms Frankl.LocalWeights.mem_fibre
+#print axioms Frankl.LocalWeights.fibre_internal
+#print axioms Frankl.LocalWeights.fibre_stable
+#print axioms Frankl.LocalWeights.fibres_sum
+#print axioms Frankl.LocalWeights.charge_sum
+#print axioms Frankl.LocalWeights.frequent
+#print axioms Frankl.LocalWeights.generated_empty
+#print axioms Frankl.LocalWeights.closed_union
+#print axioms Frankl.LocalWeights.mem_adjoin
+#print axioms Frankl.LocalWeights.adjoin_stable
+#print axioms Frankl.LocalWeights.generated_adjoin
+#print axioms Frankl.LocalWeights.generated_exists
+#print axioms Frankl.LocalWeights.generated_unique
+#print axioms Frankl.LocalWeights.negative_only
+#print axioms Frankl.LocalWeights.local_test
+#print axioms Frankl.SixTail.active
+#print axioms Frankl.SixTail.full_union
+#print axioms Frankl.SixTail.top_if_nonempty
+#print axioms Frankl.SixTail.tail_scale
+#print axioms Frankl.SixTail.tail_bound
+#print axioms Frankl.SixTail.lower_bias
+#print axioms Frankl.SixTail.parities
+#print axioms Frankl.SixTail.fourteen_range
+#check Frankl.LocalWeights.mem_fibre
+#check Frankl.LocalWeights.fibre_internal
+#check Frankl.LocalWeights.fibre_stable
+#check Frankl.LocalWeights.fibres_sum
+#check Frankl.LocalWeights.charge_sum
+#check Frankl.LocalWeights.frequent
+#check Frankl.LocalWeights.generated_empty
+#check Frankl.LocalWeights.closed_union
+#check Frankl.LocalWeights.mem_adjoin
+#check Frankl.LocalWeights.adjoin_stable
+#check Frankl.LocalWeights.generated_adjoin
+#check Frankl.LocalWeights.generated_exists
+#check Frankl.LocalWeights.generated_unique
+#check Frankl.LocalWeights.negative_only
+#check Frankl.LocalWeights.local_test
+#check Frankl.SixTail.active
+#check Frankl.SixTail.full_union
+#check Frankl.SixTail.top_if_nonempty
+#check Frankl.SixTail.tail_scale
+#check Frankl.SixTail.tail_bound
+#check Frankl.SixTail.lower_bias
+#check Frankl.SixTail.parities
+#check Frankl.SixTail.fourteen_range

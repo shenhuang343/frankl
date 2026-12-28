@@ -4,7 +4,7 @@
 
 **Theorem.** Suppose a finite union-closed family of finite sets has nonempty union and at most thirteen distinct nonzero incidence columns. Some element occurs in at least half the members.
 
-There is an [earlier computational proof](upstream.md#through-fourteen-points) of the thirteen-point result. The argument here removes the use of the twelve-point theorem, historical lattice enumeration, the thirteen-point case trees and the cited external local completeness tables. The [conditional size proof](range.md) can therefore use this argument through thirteen points. Its remaining fourteen-point cases and conditional fifteen-point input still have outside dependencies.
+There is an [earlier computational proof](upstream.md#through-fourteen-points) of the thirteen-point result. The argument here removes the use of the twelve-point theorem, historical lattice enumeration, the thirteen-point case trees and the cited external local completeness tables. The [conditional size proof](range.md) can therefore use this argument through thirteen points. A [further argument](fourteen.md) extends this route through fourteen points. The conditional fifteen-point input still has outside dependencies.
 
 ## Reduction and upper bounds
 

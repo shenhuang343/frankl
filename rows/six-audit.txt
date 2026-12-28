@@ -1,0 +1,8 @@
+Intersection searches 254368
+Relabelled patterns 52062
+Labelled families 3 2
+Labelled families 4 7
+Labelled families 5 107
+Labelled families 6 129002
+High scores covered 42957
+Remaining maxima by size (1, 107) (2, 166) (3, 209) (4, 268) (5, 295) (6, 338) (7, 381) (8, 424) (9, 451) (10, 478) (11, 521) (12, 564) (13, 591) (14, 602) (15, 597)

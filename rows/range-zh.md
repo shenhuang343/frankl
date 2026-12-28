@@ -8,12 +8,12 @@
 
 ## 1. 依赖顺序
 
-下列两条是外部数学输入。具体版本、程序重放范围和仍需核对的环节见[核验记录](upstream.md)。
+本推导用到两个小底集结论。下面列出原始来源，具体版本、程序重放范围和仍需核对的环节见[核验记录](upstream.md)。
 
 * **十四点定理。** 任何严格反例至少有 15 个互异非零列。使用的是[十四点证明及其先行输入](https://github.com/long-mathematics/frankl-union-closed-sets/tree/18258f3fbf294ec1a6cb84071dc7559620c16998/entropy/finite/universal-frontier/universal151/certificates)中的第一个包，即 `frankl14-certificate-replay.tar.gz`。其中还有十二点定理、局部 Frankl 完备性和枚举方面的输入。
 * **十五点条件推论。** 若已知所有严格反例至少 601 行，在十四点定理及相应局部输入下可排除十五点的严格反例。采用 [Long 的十五点推导](https://github.com/long-mathematics/frankl-union-closed-sets/tree/7ceeb46451867e7c180c6c7b59b35041cdd374cb/research/fifteen)。[依赖说明](https://github.com/long-mathematics/frankl-union-closed-sets/blob/7ceeb46451867e7c180c6c7b59b35041cdd374cb/research/fifteen/reductions/README.md)列明该行数条件在结构推导中的作用。
 
-**十三点部分的替代。** 可以改用[密度和行数证明](small-zh.md)处理至多十三点，避开原归约中十二点定理和十三点分支树。十四点本身的分类和局部输入仍需核验。
+**第一项的替代证明。** [十三点的密度和行数证明](small-zh.md)接上[十四点的六列证书与熵估计](fourteen-zh.md)，可取代第一项的历史分类、格枚举和局部表。这条路线使用同一批行估计的部分不等式，在十四列上单独验算，不依赖下文的 601 行下界。十五点条件推论及其局部输入仍需另验。
 
 另使用本仓库中重证的方向引理、三列比较、自由集定理、二元熵不等式，以及后文列出的手写推导和有限计算。三列参数和行上函数系数来自 Long 的计算包。这里直接检验所需不等式，参数的来源不要求先接受这些包给出的反例规模结论。
 

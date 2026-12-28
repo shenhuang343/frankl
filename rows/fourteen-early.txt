@@ -1,0 +1,16 @@
+Revised comparison 13 passed on 47185 nodes
+Revised comparison 14 passed on 44587 nodes
+Revised comparison 12 passed on 40734 nodes
+Revised comparison 88 passed on 250263 nodes
+Revised comparison 89 passed on 224639 nodes
+Revised comparison 163 passed on 175635 nodes
+All revised comparisons passed on 783043 nodes
+Stage 0   14 to 14 columns   171 to 539 odd rows   free 6
+Boxes 1801, direct 703, suffix 1098, low-count cases 7686
+Refined boxes 0
+Least certified excess scaled by 539   10000000 / 100000000000
+Stage 1   14 to 14 columns   541 to 579 odd rows   free 6
+Boxes 1801, direct 619, suffix 1182, low-count cases 8274
+Refined boxes 0
+Least certified excess scaled by 579   10000000 / 100000000000
+Scalar subintervals  233302

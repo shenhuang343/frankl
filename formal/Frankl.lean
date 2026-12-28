@@ -41,3 +41,4 @@ public import Frankl.ZeroTrace
 public import Frankl.ZeroPrefix
 public import Frankl.EmptyTilt
 public import Frankl.SuffixFeedback
+public import Frankl.SixTail
