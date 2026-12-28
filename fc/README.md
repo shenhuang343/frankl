@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](proof-zh.md) · [Lean criterion](../formal/Frankl/FaceNetwork.lean) · [Algorithm](algorithm.md) · [Verification](verification.md)
 
+**[Sparse systems](sparse.md).** For $k\ge4$ there are large linear regular FC systems with no FC subsystem up to a positive fraction of their size. The [local algorithm](components.md) needs only the components of individual links. [中文证明](sparse-zh.md) · [中文算法](components-zh.md) · [Verification](verification.md#sparse-systems)
+
 **[Uniform generators](uniform.md).** A family of six quadruples on seven points passes the tests of both Morris and Vaughan and fails FC. The construction extends to every uniformity at least four. [中文](uniform-zh.md) · [Lean](../formal/Frankl/UniformFailure.lean) · [Verification](verification.md#uniform-generators)
 
 Which prescribed sets force an element of their own ground to occur in at least half the members of **every** finite union-closed extension? We reduce this question to $n$ networks with common point weights. There is no restriction on intersections among the prescribed sets. For a fixed weight vector, the reduction preserves feasibility of that very vector.

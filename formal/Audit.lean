@@ -4984,3 +4984,172 @@ import Frankl
 #check Frankl.Restricted.equality_from_integer
 #check Frankl.Restricted.equal_table
 #check Frankl.Restricted.simultaneous
+
+#print axioms Frankl.FactorCosts.sections
+#print axioms Frankl.FactorCosts.rising_section
+#print axioms Frankl.FactorCosts.fibre_total
+#print axioms Frankl.FactorCosts.one_block
+#print axioms Frankl.FactorCosts.sum_pays
+#print axioms Frankl.FactorCosts.product_rising
+#print axioms Frankl.FactorCosts.sub_box
+#print axioms Frankl.FactorCosts.exists_minimum
+#print axioms Frankl.FactorCosts.Minimum.bound
+#print axioms Frankl.FactorCosts.product_minimum
+#print axioms Frankl.FactorCosts.split_route
+#print axioms Frankl.FactorCosts.hit_mem
+#print axioms Frankl.FactorCosts.hit_fit
+#print axioms Frankl.FactorCosts.hit_rising
+#print axioms Frankl.FactorCosts.hit_nonempty
+#print axioms Frankl.FactorCosts.refinement
+#print axioms Frankl.FactorCosts.link_hit
+#print axioms Frankl.FactorCosts.hit_product
+#print axioms Frankl.FactorCosts.component_split
+#print axioms Frankl.FactorCosts.free
+#print axioms Frankl.FactorCosts.unused
+#print axioms Frankl.FactorCosts.miss_fit
+#print axioms Frankl.FactorCosts.charge_loss
+#print axioms Frankl.FactorCosts.nonneg_mark
+#print axioms Frankl.FactorCosts.loss_bound
+#print axioms Frankl.FactorCosts.hit_remove
+#print axioms Frankl.FactorCosts.loss_identity
+#print axioms Frankl.FactorCosts.bias_arithmetic
+#print axioms Frankl.FactorCosts.hits_free
+#print axioms Frankl.FactorCosts.step_bias
+#print axioms Frankl.FactorCosts.rate_bound
+#print axioms Frankl.FactorCosts.toll_sum
+#print axioms Frankl.FactorCosts.cost_bound
+#print axioms Frankl.FactorCosts.local_bound
+#print axioms Frankl.FactorCosts.link_fit
+#print axioms Frankl.FactorCosts.necessary_original
+#print axioms Frankl.FactorCosts.original_price
+#print axioms Frankl.FactorCosts.chosen_price
+#print axioms Frankl.FactorCosts.size_on_link
+#print axioms Frankl.FactorCosts.erase_inj
+#print axioms Frankl.FactorCosts.local_energy
+#print axioms Frankl.FactorCosts.incidence
+#print axioms Frankl.FactorCosts.degree_squares
+#print axioms Frankl.FactorCosts.cross_eq
+#print axioms Frankl.FactorCosts.necessary_energy
+#print axioms Frankl.FactorCosts.union_cost
+#print axioms Frankl.FactorCosts.height_term
+#print axioms Frankl.FactorCosts.height_count
+#print axioms Frankl.FactorCosts.weighted_count
+#print axioms Frankl.FactorCosts.repeat_bound
+#print axioms Frankl.FactorCosts.cauchy
+#print axioms Frankl.FactorCosts.children
+#print axioms Frankl.FactorCosts.edge_bound
+#print axioms Frankl.FactorCosts.choose_first
+#print axioms Frankl.FactorCosts.energy_upper
+#print axioms Frankl.FactorCosts.no_solution
+#print axioms Frankl.FactorCosts.growth
+#print axioms Frankl.FactorCosts.range_crit
+#print axioms Frankl.FactorCosts.expansion_fails
+#print axioms Frankl.FactorCosts.expansion_incomplete
+#print axioms Frankl.FactorCosts.degree_needed
+#print axioms Frankl.FactorCosts.degree_fc
+#print axioms Frankl.FactorCosts.positive_change
+#print axioms Frankl.FactorCosts.omit_fit
+#print axioms Frankl.FactorCosts.omit_rising
+#print axioms Frankl.FactorCosts.constant_section
+#print axioms Frankl.FactorCosts.punctured
+#print axioms Frankl.FactorCosts.single_event
+#print axioms Frankl.FactorCosts.share
+#print axioms Frankl.FactorCosts.full_budget
+#print axioms Frankl.FactorCosts.price_nonneg
+#print axioms Frankl.FactorCosts.image_le
+#print axioms Frankl.FactorCosts.choice_price
+#print axioms Frankl.FactorCosts.necessity
+#print axioms Frankl.FactorCosts.linear_suffices
+#print axioms Frankl.FactorCosts.linear_iff
+#print axioms Frankl.FactorCosts.unit_mono
+#print axioms Frankl.FactorCosts.regular_price
+#print axioms Frankl.FactorCosts.regular_fc
+#print axioms Frankl.FactorCosts.regular_iff
+#print axioms Frankl.FactorCosts.local_global
+#print axioms Frankl.FactorCosts.support_mono
+#print axioms Frankl.FactorCosts.subsystem
+#print axioms Frankl.FactorCosts.complete_subfamily
+#check Frankl.FactorCosts.sections
+#check Frankl.FactorCosts.rising_section
+#check Frankl.FactorCosts.fibre_total
+#check Frankl.FactorCosts.one_block
+#check Frankl.FactorCosts.sum_pays
+#check Frankl.FactorCosts.product_rising
+#check Frankl.FactorCosts.sub_box
+#check Frankl.FactorCosts.exists_minimum
+#check Frankl.FactorCosts.Minimum.bound
+#check Frankl.FactorCosts.product_minimum
+#check Frankl.FactorCosts.split_route
+#check Frankl.FactorCosts.hit_mem
+#check Frankl.FactorCosts.hit_fit
+#check Frankl.FactorCosts.hit_rising
+#check Frankl.FactorCosts.hit_nonempty
+#check Frankl.FactorCosts.refinement
+#check Frankl.FactorCosts.link_hit
+#check Frankl.FactorCosts.hit_product
+#check Frankl.FactorCosts.component_split
+#check Frankl.FactorCosts.free
+#check Frankl.FactorCosts.unused
+#check Frankl.FactorCosts.miss_fit
+#check Frankl.FactorCosts.charge_loss
+#check Frankl.FactorCosts.nonneg_mark
+#check Frankl.FactorCosts.loss_bound
+#check Frankl.FactorCosts.hit_remove
+#check Frankl.FactorCosts.loss_identity
+#check Frankl.FactorCosts.bias_arithmetic
+#check Frankl.FactorCosts.hits_free
+#check Frankl.FactorCosts.step_bias
+#check Frankl.FactorCosts.rate_bound
+#check Frankl.FactorCosts.toll_sum
+#check Frankl.FactorCosts.cost_bound
+#check Frankl.FactorCosts.local_bound
+#check Frankl.FactorCosts.link_fit
+#check Frankl.FactorCosts.necessary_original
+#check Frankl.FactorCosts.original_price
+#check Frankl.FactorCosts.chosen_price
+#check Frankl.FactorCosts.size_on_link
+#check Frankl.FactorCosts.erase_inj
+#check Frankl.FactorCosts.local_energy
+#check Frankl.FactorCosts.incidence
+#check Frankl.FactorCosts.degree_squares
+#check Frankl.FactorCosts.cross_eq
+#check Frankl.FactorCosts.necessary_energy
+#check Frankl.FactorCosts.union_cost
+#check Frankl.FactorCosts.height_term
+#check Frankl.FactorCosts.height_count
+#check Frankl.FactorCosts.weighted_count
+#check Frankl.FactorCosts.repeat_bound
+#check Frankl.FactorCosts.cauchy
+#check Frankl.FactorCosts.children
+#check Frankl.FactorCosts.edge_bound
+#check Frankl.FactorCosts.choose_first
+#check Frankl.FactorCosts.energy_upper
+#check Frankl.FactorCosts.no_solution
+#check Frankl.FactorCosts.growth
+#check Frankl.FactorCosts.range_crit
+#check Frankl.FactorCosts.expansion_fails
+#check Frankl.FactorCosts.expansion_incomplete
+#check Frankl.FactorCosts.degree_needed
+#check Frankl.FactorCosts.degree_fc
+#check Frankl.FactorCosts.positive_change
+#check Frankl.FactorCosts.omit_fit
+#check Frankl.FactorCosts.omit_rising
+#check Frankl.FactorCosts.constant_section
+#check Frankl.FactorCosts.punctured
+#check Frankl.FactorCosts.single_event
+#check Frankl.FactorCosts.share
+#check Frankl.FactorCosts.full_budget
+#check Frankl.FactorCosts.price_nonneg
+#check Frankl.FactorCosts.image_le
+#check Frankl.FactorCosts.choice_price
+#check Frankl.FactorCosts.necessity
+#check Frankl.FactorCosts.linear_suffices
+#check Frankl.FactorCosts.linear_iff
+#check Frankl.FactorCosts.unit_mono
+#check Frankl.FactorCosts.regular_price
+#check Frankl.FactorCosts.regular_fc
+#check Frankl.FactorCosts.regular_iff
+#check Frankl.FactorCosts.local_global
+#check Frankl.FactorCosts.support_mono
+#check Frankl.FactorCosts.subsystem
+#check Frankl.FactorCosts.complete_subfamily

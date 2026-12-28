@@ -1,0 +1,16 @@
+pulaj non-FC 8 6
+sunflower FC 5 4
+rejected 8 invalid certificates
+ring 2 600 non-FC 1000 4
+ring 3 600 FC 1200 5
+small 276 268
+sample 4 60 19
+sample 5 60 37
+sample 6 60 35
+sample 7 60 39
+sample 8 60 44
+local 0 1
+local 1 8
+local 2 80
+local 3 1216
+local 4 42752

@@ -73,3 +73,32 @@ done
 ```
 
 All enumeration and arithmetic here use the Python standard library. The proof of the all-uniformity minimum also uses [Long's triple implication](https://hexagonmath.org/pdf/2612.06648v2). The explicit six-edge example and its lift are independent of that input.
+
+## Sparse systems
+
+[Networks by components](components.md) · [Expansion and degree bounds](sparse.md) · [中文算法](components-zh.md) · [中文证明](sparse-zh.md)
+
+The following fifteen modules add 84 audited statements.
+
+* [SliceCosts](../formal/Frankl/SliceCosts.lean), [BlockMinimum](../formal/Frankl/BlockMinimum.lean) and [LinkSplit](../formal/Frankl/LinkSplit.lean) prove the product formula, the two-block split of the network condition, the link and hitting-event identities, and the removal of free coordinates. Repeated application gives the split over all components.
+* [AvoidLoss](../formal/Frankl/AvoidLoss.lean), [BiasStep](../formal/Frankl/BiasStep.lean) and [PetalBound](../formal/Frankl/PetalBound.lean) bound the discarded rows, the increase in relative bias and the resulting price, including chosen subsets of the link members. [PairEnergy](../formal/Frankl/PairEnergy.lean) gives the local and quadratic inequalities.
+* [HeightRepeat](../formal/Frankl/HeightRepeat.lean) and [RepeatEnergy](../formal/Frankl/RepeatEnergy.lean) count repetitions first at a fixed height, then over all heights. [SparseEnergy](../formal/Frankl/SparseEnergy.lean) and [SparseBound](../formal/Frankl/SparseBound.lean) give the contradiction under expansion, and the necessary degree threshold for general uniform systems.
+* [PetalPay](../formal/Frankl/PetalPay.lean) bounds the cost of an increasing event missing the bottom by examining the coordinates on which membership depends. [PackedLinks](../formal/Frankl/PackedLinks.lean) lets several conditions share the directional capacities. [LinearBound](../formal/Frankl/LinearBound.lean) proves necessity of Long's local inequalities in general and the equivalence for linear systems. [RegularThreshold](../formal/Frankl/RegularThreshold.lean) gives the regular linear threshold, the theorem `local_global` **conditional on finite expansion**, and the obstruction on the support of a subfamily. In the code `Uniform P r` means edge size $r+1$.
+
+The probabilistic existence argument in [Section 4](sparse.md#4-existence-with-expansion-on-all-small-subsystems), algorithmic complexity, the examples, solver and independent checker are outside the formal proof.
+
+[component_cases.py](component_cases.py) compares the local minimum against all nonempty increasing subevents in dimensions zero through four. It tests every nonempty increasing event with weights in $\{0,1,2,3\}$, giving 42,752 tests in dimension four and 1,305 in smaller dimensions. It compares the full and local solvers, each with a separate certificate checker, on all 276 prescriptions through three points, 300 seeded samples on four through eight points and two nine-point cycles. It checks the two stored examples, rejects eight invalid certificates and verifies both kinds of certificates on connected systems with 600 points. [Output](component_cases.txt).
+
+From the repository root run
+
+```sh
+set -eo pipefail
+python3 -IBS fc/component_cases.py | diff -u fc/component_cases.txt -
+out=$(mktemp -d)
+for name in sunflower pulaj; do
+    f=fc/examples/$name
+    python3 -IBS fc/components.py "$f.json" > "$out/$name.json"
+    python3 -IBS fc/check_blocks.py "$f.json" "$out/$name.json"
+    cmp "$f.blocks.json" "$out/$name.json"
+done
+```
