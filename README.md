@@ -16,6 +16,7 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 | --- | --- | --- |
 | [How dense is dense enough?](https://shenhuang343.github.io/frankl/density.html) | At augmented cube density **at least 0.0399834375** (just below 4%), some element has a strict majority, except in a partition algebra. | [17-page preprint](https://shenhuang343.github.io/frankl/frankl-density-v1.pdf) · [Proof](envelope/README.md) · [Certificate tables](envelope/tables/) |
 | [What happens on 14 points?](rows/fourteen.md) | An alternative proof covers up to **14 distinct nonzero incidence columns**, even if several elements have the same column. | [Six-column patterns](rows/six.json) · [Two enumerations](rows/fourteen.md#reproduction) |
+| [What if exactly three columns are tight?](rows/signatures.md) | In a global minimum, each of those directions has at least **seven complete edges**, including at least **four** through either other tight point. A general bound uses the pairs shattered by the edge signatures. | [Main Lean statements](formal/Frankl/MinimumProjection.lean) · [Combinatorial proof](formal/Frankl/SignatureBands.lean) · [Checks](rows/verification.md#edge-signatures) |
 | [What does a five-edge direction force?](rows/bottom.md) | The five bases have at least **eight common points**. A column of maximum degree and a second within one of it agree on every row omitting this direction. | [Product bound](formal/Frankl/RareBlock.lean) · [Bottom size](formal/Frankl/FiveBottom.lean) · [Pair](formal/Frankl/SidePair.lean) · [Checks](rows/verification.md#five-complete-edges) |
 | [Which missing incidences can be matched?](rows/matching.md) | A **one-third shadow test** on a separate face for each requested label yields an injection into larger rows, fixing every existing edge. Each uncovered hole costs at most one unit in the rank bound. | [Lean proof](formal/Frankl/LabelExtension.lean) · [Rank bound](formal/Frankl/RankDefect.lean) · [Checks](rows/verification.md#labelled-matchings) |
 | [How small could a counterexample be?](https://shenhuang343.github.io/frankl/counterexample.html) | **At least 701 sets** with three distinct nonzero columns of degree at least **350**. The latest proof avoids the full 15-point exclusion. | [Shorter proof](rows/bridge.md) · [701 proof](rows/ten.md) · [Rank inequality](rows/boolean.md) · [Fifteen edges](rows/orders.md) · [Reproduction](rows/verification.md#one-interval-on-fifteen-columns) · [653 preprint](https://shenhuang343.github.io/frankl/frankl-653-v1.pdf) |
@@ -38,7 +39,7 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 
 ## Lean 4 and Mathlib
 
-The [audit](formal/Audit.lean) lists 1421 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
+The [audit](formal/Audit.lean) lists 1511 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
 
 | Lean declaration | Scope |
 | --- | --- |

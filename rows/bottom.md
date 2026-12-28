@@ -10,6 +10,8 @@ Let $\mathcal F$ be a finite union-closed family with nonempty union and all deg
 2. There are distinct points $y,x$ different from $i$ with $d_y=D$ and $d_x\ge D-1$ that agree on **every** row omitting $i$. All complete edges in either of these two directions lie on the side containing $i$.
 3. If $i$ is tight, there must be **at least four tight points**. In particular, with exactly three tight points each tight direction has at least six complete edges.
 
+The [signature theorem](signatures.md) strengthens the last sentence of assertion 3 to **seven** complete edges, at least four through either specified other tight point.
+
 There is no upper bound on either the number of rows or the number of columns. The theorem constrains a global minimum. The general conjecture remains open.
 
 The order of the bases and the balanced deletion in Section 3 are due to [Long, Sections 2–4](https://github.com/long-mathematics/frankl-union-closed-sets/blob/5bacb24ef68849495be2122952ee679bb4f17bf5/research/full-conjecture/projection/five-edges.md). That note derives a six-point intersection using a 151-member exclusion. With the [653-member bound](fifteen.md), simple counting already gives seven. We bound the second class by combining a transversal with Daykin's inequality. For the second point we apply [Long's two-mark completion theorem](https://github.com/long-mathematics/frankl-union-closed-sets/blob/5bacb24ef68849495be2122952ee679bb4f17bf5/research/full-conjecture/projection/completion.md) **after** deleting one row of each one-sided type. Section 4 proves the special case used here.

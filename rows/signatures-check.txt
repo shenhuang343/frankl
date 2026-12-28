@@ -1,0 +1,6 @@
+d families exterior_equality above_half surviving largest_surviving
+0 2 0 1 0 0
+1 4 0 1 0 0
+2 16 4 5 0 0
+3 256 60 93 24 5
+4 65536 20104 26333 9464 10

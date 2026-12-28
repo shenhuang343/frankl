@@ -2841,3 +2841,184 @@ import Frankl
 #check Frankl.SidePair.side_point
 #check Frankl.SidePair.coincide
 #check Frankl.SidePair.pair
+
+#print axioms Frankl.EdgeSignature.remove
+#print axioms Frankl.EdgeSignature.witness
+#print axioms Frankl.EdgeSignature.below
+#print axioms Frankl.EdgeSignature.avoid
+#print axioms Frankl.EdgeSignature.maximal_of_tight
+#print axioms Frankl.EdgeSignature.distinguish
+#print axioms Frankl.EdgeSignature.injective
+#print axioms Frankl.EdgeSignature.capacity
+#print axioms Frankl.EdgeSignature.choose_top
+#print axioms Frankl.EdgeSignature.three_bases
+#print axioms Frankl.EdgeSignature.joint
+#print axioms Frankl.EdgeSignature.missed_tight
+#print axioms Frankl.EdgeSignature.apart_three
+#print axioms Frankl.EdgeSignature.seven
+#print axioms Frankl.ShatteredPairs.swap
+#print axioms Frankl.ShatteredPairs.split
+#print axioms Frankl.ShatteredPairs.fibre_cap
+#print axioms Frankl.ShatteredPairs.conflict
+#print axioms Frankl.ShatteredPairs.single_fibre
+#print axioms Frankl.ShatteredPairs.blocked_bound
+#print axioms Frankl.ShatteredPairs.good_mem
+#print axioms Frankl.ShatteredPairs.project_shatters
+#print axioms Frankl.ShatteredPairs.remaining
+#print axioms Frankl.ShatteredPairs.exterior_cap
+#print axioms Frankl.ShatteredPairs.exterior_ne_one
+#print axioms Frankl.ShatteredPairs.recover
+#print axioms Frankl.ShatteredPairs.product_bound
+#print axioms Frankl.ShatteredPairs.fixed
+#print axioms Frankl.ShatteredPairs.omissions
+#print axioms Frankl.ShatteredPairs.pow_linear
+#print axioms Frankl.ShatteredPairs.numerical
+#print axioms Frankl.ShatteredPairs.enough
+#print axioms Frankl.ShatteredPairs.many_good
+#print axioms Frankl.ShatteredPairs.reserve
+#print axioms Frankl.DeletionLists.cut_closed
+#print axioms Frankl.DeletionLists.chain
+#print axioms Frankl.DeletionLists.combine
+#print axioms Frankl.DeletionLists.select
+#print axioms Frankl.DeletionLists.obstruction
+#print axioms Frankl.SignatureBands.band_iff
+#print axioms Frankl.SignatureBands.down
+#print axioms Frankl.SignatureBands.vert
+#print axioms Frankl.SignatureBands.act
+#print axioms Frankl.SignatureBands.space
+#print axioms Frankl.SignatureBands.separates
+#print axioms Frankl.SignatureBands.shared
+#print axioms Frankl.SignatureBands.room
+#print axioms Frankl.SignatureBands.top_base
+#print axioms Frankl.SignatureBands.mass
+#print axioms Frankl.SignatureBands.private_base
+#print axioms Frankl.SignatureBands.under_base
+#print axioms Frankl.SignatureBands.force
+#print axioms Frankl.SignatureBands.disjoint_bands
+#print axioms Frankl.SignatureBands.missing_count
+#print axioms Frankl.SignatureBands.degree_cost
+#print axioms Frankl.SignatureBands.enough_rows
+#print axioms Frankl.SignatureBands.exterior
+#print axioms Frankl.SignatureBands.hit
+#print axioms Frankl.SignatureBands.insufficient
+#print axioms Frankl.SignatureBands.dimensions
+#print axioms Frankl.SignatureBands.few_good
+#print axioms Frankl.SignatureBands.half
+#print axioms Frankl.SignatureBands.tiny
+#print axioms Frankl.SignatureBands.small_bound
+#print axioms Frankl.SignatureBands.four_and_nine
+#print axioms Frankl.MinimumProjection.insert_count
+#print axioms Frankl.MinimumProjection.preimage
+#print axioms Frankl.MinimumProjection.unpaired
+#print axioms Frankl.MinimumProjection.lower_rows
+#print axioms Frankl.MinimumProjection.inherit
+#print axioms Frankl.MinimumProjection.no_axis
+#print axioms Frankl.MinimumProjection.peak_of_max
+#print axioms Frankl.MinimumProjection.pick_peak
+#print axioms Frankl.MinimumProjection.edge_le
+#print axioms Frankl.MinimumProjection.balance
+#print axioms Frankl.MinimumProjection.inside
+#print axioms Frankl.MinimumProjection.witness_missed
+#print axioms Frankl.MinimumProjection.two
+#print axioms Frankl.MinimumProjection.five
+#print axioms Frankl.MinimumProjection.low
+#print axioms Frankl.MinimumProjection.signature
+#print axioms Frankl.MinimumProjection.tight_joint
+#print axioms Frankl.MinimumProjection.maximal_near
+#print axioms Frankl.MinimumProjection.near_joint
+#print axioms Frankl.MinimumProjection.three_tight
+#print axioms Frankl.MinimumProjection.four_through
+#print axioms Frankl.MinimumProjection.positive
+#print axioms Frankl.MinimumProjection.every_direction
+#print axioms Frankl.MinimumProjection.top_effect
+#print axioms Frankl.MinimumProjection.triple
+#check Frankl.EdgeSignature.remove
+#check Frankl.EdgeSignature.witness
+#check Frankl.EdgeSignature.below
+#check Frankl.EdgeSignature.avoid
+#check Frankl.EdgeSignature.maximal_of_tight
+#check Frankl.EdgeSignature.distinguish
+#check Frankl.EdgeSignature.injective
+#check Frankl.EdgeSignature.capacity
+#check Frankl.EdgeSignature.choose_top
+#check Frankl.EdgeSignature.three_bases
+#check Frankl.EdgeSignature.joint
+#check Frankl.EdgeSignature.missed_tight
+#check Frankl.EdgeSignature.apart_three
+#check Frankl.EdgeSignature.seven
+#check Frankl.ShatteredPairs.swap
+#check Frankl.ShatteredPairs.split
+#check Frankl.ShatteredPairs.fibre_cap
+#check Frankl.ShatteredPairs.conflict
+#check Frankl.ShatteredPairs.single_fibre
+#check Frankl.ShatteredPairs.blocked_bound
+#check Frankl.ShatteredPairs.good_mem
+#check Frankl.ShatteredPairs.project_shatters
+#check Frankl.ShatteredPairs.remaining
+#check Frankl.ShatteredPairs.exterior_cap
+#check Frankl.ShatteredPairs.exterior_ne_one
+#check Frankl.ShatteredPairs.recover
+#check Frankl.ShatteredPairs.product_bound
+#check Frankl.ShatteredPairs.fixed
+#check Frankl.ShatteredPairs.omissions
+#check Frankl.ShatteredPairs.pow_linear
+#check Frankl.ShatteredPairs.numerical
+#check Frankl.ShatteredPairs.enough
+#check Frankl.ShatteredPairs.many_good
+#check Frankl.ShatteredPairs.reserve
+#check Frankl.DeletionLists.cut_closed
+#check Frankl.DeletionLists.chain
+#check Frankl.DeletionLists.combine
+#check Frankl.DeletionLists.select
+#check Frankl.DeletionLists.obstruction
+#check Frankl.SignatureBands.band_iff
+#check Frankl.SignatureBands.down
+#check Frankl.SignatureBands.vert
+#check Frankl.SignatureBands.act
+#check Frankl.SignatureBands.space
+#check Frankl.SignatureBands.separates
+#check Frankl.SignatureBands.shared
+#check Frankl.SignatureBands.room
+#check Frankl.SignatureBands.top_base
+#check Frankl.SignatureBands.mass
+#check Frankl.SignatureBands.private_base
+#check Frankl.SignatureBands.under_base
+#check Frankl.SignatureBands.force
+#check Frankl.SignatureBands.disjoint_bands
+#check Frankl.SignatureBands.missing_count
+#check Frankl.SignatureBands.degree_cost
+#check Frankl.SignatureBands.enough_rows
+#check Frankl.SignatureBands.exterior
+#check Frankl.SignatureBands.hit
+#check Frankl.SignatureBands.insufficient
+#check Frankl.SignatureBands.dimensions
+#check Frankl.SignatureBands.few_good
+#check Frankl.SignatureBands.half
+#check Frankl.SignatureBands.tiny
+#check Frankl.SignatureBands.small_bound
+#check Frankl.SignatureBands.four_and_nine
+#check Frankl.MinimumProjection.insert_count
+#check Frankl.MinimumProjection.preimage
+#check Frankl.MinimumProjection.unpaired
+#check Frankl.MinimumProjection.lower_rows
+#check Frankl.MinimumProjection.inherit
+#check Frankl.MinimumProjection.no_axis
+#check Frankl.MinimumProjection.peak_of_max
+#check Frankl.MinimumProjection.pick_peak
+#check Frankl.MinimumProjection.edge_le
+#check Frankl.MinimumProjection.balance
+#check Frankl.MinimumProjection.inside
+#check Frankl.MinimumProjection.witness_missed
+#check Frankl.MinimumProjection.two
+#check Frankl.MinimumProjection.five
+#check Frankl.MinimumProjection.low
+#check Frankl.MinimumProjection.signature
+#check Frankl.MinimumProjection.tight_joint
+#check Frankl.MinimumProjection.maximal_near
+#check Frankl.MinimumProjection.near_joint
+#check Frankl.MinimumProjection.three_tight
+#check Frankl.MinimumProjection.four_through
+#check Frankl.MinimumProjection.positive
+#check Frankl.MinimumProjection.every_direction
+#check Frankl.MinimumProjection.top_effect
+#check Frankl.MinimumProjection.triple

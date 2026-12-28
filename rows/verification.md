@@ -437,3 +437,23 @@ python3 -IBS free/quad.py | diff -u <(head -5 free/balance.txt) -
 The last command uses two enumerations of candidate lists of seven quadruples on six points. The [first five lines](../free/balance.txt) include 6,435 lists, 6,165 passing the common-point test and 22 representatives. See the [local verification notes](../free/verification.md#small-exclusions). Section 6 of the proof uses just the five-point tests for the local cap on seven points but requires the stronger [701-member bound](bridge.md). The section gives all seven arithmetic checks.
 
 For the general [product inequality](../formal/Frankl/RareBlock.lean), [joint rows](../formal/Frankl/JointRow.lean), [eight-point bound](../formal/Frankl/FiveBottom.lean), [two-mark completion](../formal/Frankl/TwoMarks.lean) and [second high-degree point](../formal/Frankl/SidePair.lean), see the [Lean replay](../formal/README.md#separate-kernel-checks). The inputs to `Diagram`, in particular the [five-base order](directions-zh.md), and the local cap are explicit. The deductions about generators at the end of Section 5 and the second route in Section 6 are outside the current formalization.
+
+## Edge signatures
+
+**AI research draft without independent human peer review.** For the [two theorems](signatures.md), the main verification is in Lean. From [Global](../formal/Frankl/MinimumProjection.lean) the checks include projection size and degree loss, positivity of every edge count, the basic five-edge bound, recovery of a base, double counting with shattered pairs, simultaneous deletion, the bounds on a projected maximum and the three-tight-point application. Run the [formal replay](../formal/README.md#separate-kernel-checks). The written normalization to odd size and the representation of a global minimum by these hypotheses are separate.
+
+The following checks explore small instances. No assertion in the formal proof relies on this code. Use Bash, C++20 and Python 3.10 or later at the repository root.
+
+~~~sh
+set -eo pipefail
+d=$(mktemp -d)
+g++ -std=c++20 -Wall -Wextra -Werror -O3 -fsanitize=undefined -fno-sanitize-recover=all rows/signatures.cpp -o "$d/signatures"
+"$d/signatures" | diff -u rows/signatures.txt -
+python3 -IBS rows/signatures_check.py | diff -u rows/signatures-check.txt -
+~~~
+
+[signatures.cpp](signatures.cpp) constructs every labelled union-closed base family $P$ on one through five points containing the top. At the visit to row $r$, union constraints imposed by earlier rows have already been collected. If $r$ is used, all its unions with earlier rows are at least $r$ in integer order. Thus inclusion and exclusion are exhaustive except for forced inclusions. Take $Q$ to consist of every $X$ with $X\cup P'\in P$ for all $P'\in P$. This is the largest possible $Q$ for testing the structural rules. For each mark $y$ require that the intersection of rows through $y$ in $Q$ is exactly $\{y\}$. Test base recovery, incomparability and unions at positions shattering every pair, the exact base degree identity, disjointness of lists and forced coordinates on every row above any witness in $Q$. The last necessary test uses $s>j+\sum c_B$, with symbols as in Sections 2–4. It does not assume that any enumerated family comes from a counterexample.
+
+The [record](signatures.txt) counts families, marks, eligible marks, signatures, positions shattering all their pairs, total rows in the lists, cases above half the signature cube, cases passing the last necessary test, and the intersection of the last two classes. On five points there are 2,747,402 base families and 11,739,280 eligible marked families.
+
+[signatures_check.py](signatures_check.py) uses arbitrary binary record families with no closure requirement. For every family on at most four positions it checks the exterior count, omission sum, and consequences of the strict inequality. The [second record](signatures-check.txt) gives dimension, number of families, equality count for the nonempty exterior bound, families above half, those passing the strict test and the largest surviving size (zero if none). For three positions the largest such size is 5 and for four it is 10. These are tests of the counting restrictions only.

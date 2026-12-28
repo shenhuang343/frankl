@@ -10,6 +10,8 @@
 2. 存在不同于 $i$ 的两个不同点 $y,x$，满足 $d_y=D$，$d_x\ge D-1$。在**每一条遗漏 $i$ 的行**上，两列的值相同。因此，方向 $x,y$ 的每条完整边两端都含 $i$。
 3. 若 $i$ 也是满度点，则全族至少有 **4 个满度点**。特别地，若恰有三个满度点，则它们每个方向都至少有六条完整边。
 
+后续的[投影最高度数定理](signatures-zh.md)把第 3 条末句加强到至少**七条**完整边，其中至少四条的两端都含指定的另一个满度点。
+
 对行数、列数均无上限。这是全局极小反例的必要条件。一般猜想仍未解决。
 
 基行次序和第 3 节的平衡删行法来自 [Long 第 2 至 4 节](https://github.com/long-mathematics/frankl-union-closed-sets/blob/5bacb24ef68849495be2122952ee679bb4f17bf5/research/full-conjecture/projection/five-edges.md)。其原稿用 151 行排除结论得到交集至少六点。用[已有的 653 行下界](fifteen-zh.md)，简单计数便给出七点。下面通过横截集与 Daykin 不等式限制第二类的行数。另一个关键步骤是在两个单侧各删一行之后，才用 [Long 的两点补全定理](https://github.com/long-mathematics/frankl-union-closed-sets/blob/5bacb24ef68849495be2122952ee679bb4f17bf5/research/full-conjecture/projection/completion.md)。第 4 节给出所用特例的直接证明。
