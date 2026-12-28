@@ -82,3 +82,5 @@ public import Frankl.SidePair
 public import Frankl.MinimumProjection
 public import Frankl.ThreeMarks
 public import Frankl.TwoBases
+public import Frankl.LiftEdges
+public import Frankl.RetainedLoss

@@ -1,0 +1,4 @@
+six-in 1188 45 20948874308008802
+six-out 2741 195 2439999999475
+Internal score 2094888 through 1094 gap 432
+Integer and rational checks agree. Empty payment tables rejected.

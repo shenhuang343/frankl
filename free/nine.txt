@@ -1,0 +1,3 @@
+14 6 rows 16137 multipliers 1477 numerator 1182955594033 nonempty 119
+15 7 rows 28495 multipliers 2365 numerator 2824520222180 nonempty 283
+Integer and rational checks agree

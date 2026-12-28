@@ -2,6 +2,8 @@
 
 **Research draft without independent human peer review.** [中文证明](proof-zh.md) · [Verification](verification.md) · [Integer replay](checked.txt) · [Second calculation](recounted.txt)
 
+[Six among ten](six_in_ten.md) holds through 1,094 rows. The [nine-column alternative](../rows/band.md#counting-internal-rows) uses two internal counts through 2,084 rows.
+
 The [nested pair calculation](pairs.md) gives a free seven among twelve through 750 rows, a free seven among thirteen through 2,478, a free eight among fourteen through 800 and a free nine among sixteen through 1,168.
 
 The [polynomial projection theorem](polynomial.md) gives [internal row lower bounds](residues.md) of 209, 146 and 399 on 12, 13 and 14 columns respectively when the specified free set is absent. These counts include the empty row and have no upper limit on family size.

@@ -6780,12 +6780,145 @@ Frankl.TwoBases.equal_case.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (F
   (sharp : Frankl.WeakBias.degree F x + 2 = Frankl.WeakBias.degree F y) :
   Frankl.EdgeSignature.Marked (Frankl.BasePattern.bases F i) x =
     (Frankl.EdgeSignature.Marked (Frankl.BasePattern.bases F i) y).erase B
+'Frankl.LiftEdges.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LiftEdges.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LiftEdges.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LiftEdges.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LiftEdges.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LiftEdges.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LiftEdges.same_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LiftEdges.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.LiftEdges.three_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RetainedLoss.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RetainedLoss.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RetainedLoss.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RetainedLoss.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RetainedLoss.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RetainedLoss.norm_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RetainedLoss.rebate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RetainedLoss.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RetainedLoss.obtain_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RetainedLoss.young' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RetainedLoss.root_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RetainedLoss.at_most_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RetainedLoss.dual_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RetainedLoss.partial_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RetainedLoss.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RetainedLoss.lift_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RetainedLoss.gain_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.RetainedLoss.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.LiftEdges.lift.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {X : Finset α} {i j : α}
+  (hc : Frankl.LocalWeights.Joined F) (ne : j ≠ i) (h : X ∈ Frankl.BasePattern.bases (Frankl.SixEdges.dropCol F i) j) :
+  ∃ Y, Frankl.LiftEdges.Usable F i j Y ∧ Y.erase i = X
+Frankl.LiftEdges.endpoints.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {X : Finset α} {i j : α}
+  (ne : j ≠ i) (h : Frankl.LiftEdges.Usable F i j X) :
+  X ∈ F ∧
+    Frankl.LiftEdges.upper F i j X ∈ F ∧
+      j ∉ X ∧ j ∈ Frankl.LiftEdges.upper F i j X ∧ (Frankl.LiftEdges.upper F i j X).erase i = insert j (X.erase i)
+Frankl.LiftEdges.different.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {X Y : Finset α} {i j : α}
+  (ne : j ≠ i) (a : Frankl.LiftEdges.Usable F i j X) (b : Frankl.LiftEdges.Usable F i j Y)
+  (eq : Frankl.LiftEdges.upper F i j X = Frankl.LiftEdges.upper F i j Y) : X = Y
+Frankl.LiftEdges.mark.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {X : Finset α} {i j k : α}
+  (h : Frankl.LiftEdges.Usable F i j X) (e : X ∈ Frankl.BasePattern.bases F k)
+  (top : ∀ Z ∈ Frankl.BasePattern.without F k, Z ⊆ X) : k = j ∧ X ∈ Frankl.BasePattern.bases F j
+Frankl.LiftEdges.nonempty.{u_1} {α : Type u_1} [DecidableEq α] {F : Finset (Finset α)} {X : Finset α} {i j : α}
+  (ne : j ≠ i) (h : Frankl.LiftEdges.Usable F i j X) (small : ∀ Z ∈ F, Z ≠ ∅ → 3 ≤ Z.card) :
+  X ≠ ∅ ∧ Frankl.LiftEdges.upper F i j X ≠ ∅
+Frankl.LiftEdges.extend.{u_1} {α : Type u_1} [DecidableEq α] {F H : Finset (Finset α)} {i j : α} {e : ℕ}
+  (hc : Frankl.LocalWeights.Joined F) (ne : j ≠ i) (sub : H ⊆ Frankl.BasePattern.bases F j)
+  (h : (Frankl.SixEdges.dropCol H i).card ≤ e)
+  (size : e ≤ (Frankl.BasePattern.bases (Frankl.SixEdges.dropCol F i) j).card) :
+  ∃ K,
+    H ⊆ K ∧
+      (∀ X ∈ K, Frankl.LiftEdges.Usable F i j X) ∧
+        (Frankl.SixEdges.dropCol K i).card = e ∧ K.card + (Frankl.SixEdges.dropCol H i).card = H.card + e
+Frankl.LiftEdges.same_block.{u_1} {α : Type u_1} [DecidableEq α] {H K : Finset (Finset α)} {W : Finset α} {i : α}
+  {D : Finset α} (sub : H ⊆ K) (hid : ∀ X ∈ H, X.erase i \ D = W) :
+  H.card ≤ 2 ^ D.card + (Frankl.BasePattern.bases K i).card
+Frankl.LiftEdges.five.{u_1} {α : Type u_1} [DecidableEq α] {F H : Finset (Finset α)} {i j : α} {e : ℕ}
+  (hc : Frankl.LocalWeights.Joined F) (ne : j ≠ i) (sub : H ⊆ Frankl.BasePattern.bases F j) (sizeH : H.card = 5)
+  (floor : 5 ≤ e) (size : e ≤ (Frankl.BasePattern.bases (Frankl.SixEdges.dropCol F i) j).card) :
+  ∃ K,
+    H ⊆ K ∧
+      (∀ X ∈ K, Frankl.LiftEdges.Usable F i j X) ∧
+        (Frankl.SixEdges.dropCol K i).card = e ∧
+          K.card = e + (Frankl.BasePattern.bases H i).card ∧
+            (Frankl.BasePattern.bases K i).card = (Frankl.BasePattern.bases H i).card ∧
+              (Frankl.BasePattern.bases H i).card ≤ 2
+Frankl.LiftEdges.three_actual.{u_1} {α : Type u_1} [DecidableEq α] {H : Finset (Finset α)} {X : Finset α} (h : X ∈ H)
+  (sizeH : H.card = 5) (i : α) : ∃ T ⊆ H, X ∈ T ∧ T.card = 3 ∧ (Frankl.SixEdges.dropCol T i).card = 3
+Frankl.RetainedLoss.factor {y : ℝ} (x v : ℝ) (h : 0 < y) :
+  Frankl.ZeroEvent.loss x (Real.exp (-v) * y) + (1 - Real.exp (-v)) * y - v * x = Frankl.ZeroEvent.loss x y
+Frankl.RetainedLoss.point.{u_2} {ι : Type u_2} [DecidableEq ι] {A R : Finset ι} {p y g f : ι → ℝ} {v z t : ℝ}
+  (hy : ∀ i ∈ R, 0 < y i) (hg : ∀ i ∈ R, 0 ≤ g i) (hz : ∀ i ∈ A, z ≤ (1 - Real.exp (-v)) * y i + g i + t * f i) {i : ι}
+  (hi : i ∈ R) :
+  (Frankl.ZeroEvent.loss (p i) (Frankl.RetainedLoss.change A v y i) + if i ∈ A then z - t * f i - v * p i else 0) ≤
+    Frankl.ZeroEvent.loss (p i) (y i) + g i
+Frankl.RetainedLoss.remaining.{u_2} {ι : Type u_2} [DecidableEq ι] {A R : Finset ι} {p y g f : ι → ℝ} {v t z P B : ℝ}
+  {n : ℕ} (sub : A ⊆ R) (many : n ≤ A.card) (hv : 0 ≤ v) (ht : 0 ≤ t) (hz : 0 ≤ z) (hy : ∀ i ∈ R, 0 < y i)
+  (hg : ∀ i ∈ R, 0 ≤ g i) (b : ∀ i ∈ A, z ≤ (1 - Real.exp (-v)) * y i + g i + t * f i) (out : ∑ i ∈ A, p i ≤ P)
+  (inp : ∑ i ∈ A, f i ≤ B) :
+  ∑ i ∈ R, Frankl.ZeroEvent.loss (p i) (Frankl.RetainedLoss.change A v y i) + (↑n * z - t * B - v * P) ≤
+    ∑ i ∈ R, (Frankl.ZeroEvent.loss (p i) (y i) + g i)
+Frankl.RetainedLoss.certificate.{u_1} {α : Type u_1} [DecidableEq α] {F H : Finset (Finset α)} {ν V G : Finset α → ℝ}
+  {I : Finset α} {m M s v t z L Xcap : ℝ} {n : ℕ} (hc : ∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) (he : ∅ ∈ F)
+  (hν : ∀ A ∈ F, 0 ≤ ν A) (sub : H ⊆ (Frankl.ZeroEvent.avoid F I).erase ∅) (hn : n ≤ H.card) (hm : 0 ≤ m) (hM : m ≤ M)
+  (hs : 0 ≤ s) (hL : s * ν ∅ = L) (hx : ∑ A ∈ Frankl.ZeroEvent.avoid F I, ν A ≤ Xcap) (hv : 0 ≤ v) (ht : 0 ≤ t)
+  (hz : 0 ≤ z) (hV : ∀ A ∈ F.erase ∅, 0 < V A) (hG : ∀ A ∈ F.erase ∅, 0 ≤ G A)
+  (b : ∀ A ∈ H, z ≤ (1 - Real.exp (-v)) * V A + G A + t * (s * ν A)) :
+  ∑ A ∈ F.erase ∅, Frankl.ZeroEvent.loss (m * Frankl.ZeroEvent.output F ν A) (Frankl.RetainedLoss.change H v V A) +
+      (↑n * z - t * (s * Xcap - L) - v * (M * Xcap ^ 2)) ≤
+    ∑ A ∈ F.erase ∅, (Frankl.ZeroEvent.loss (m * Frankl.ZeroEvent.output F ν A) (V A) + G A)
+Frankl.RetainedLoss.merge.{u_3} {J : Type u_3} [Fintype J] {a η : ℝ} {r V q : J → ℝ} (he : η ≤ 1)
+  (hr : ∀ (j : J), 0 ≤ r j) (hq : ∀ (j : J), 0 < q j) (one : ∑ j, q j = 1)
+  (norm : ∀ (j : J), Real.log (V j) = Real.log a + (1 - η) * Real.log (q j)) :
+  ∑ j, V j - a + Frankl.ZeroEvent.loss (∑ j, r j) a ≤
+    ∑ j, Frankl.ZeroEvent.loss (r j) (V j) + η * ((∑ j, r j) * Real.log (∑ j, r j) - ∑ j, r j * Real.log (r j))
+Frankl.RetainedLoss.norm_ready.{u_3} {J : Type u_3} [Fintype J] [Nonempty J] {η : ℝ} {V : J → ℝ} (he : η < 1)
+  (_hv : ∀ (j : J), 0 < V j) :
+  have u := fun j => Real.exp (Real.log (V j) / (1 - η));
+  have b := ∑ j, u j;
+  have q := fun j => u j / b;
+  have a := Real.exp ((1 - η) * Real.log b);
+  (∀ (j : J), 0 < q j) ∧ ∑ j, q j = 1 ∧ ∀ (j : J), Real.log (V j) = Real.log a + (1 - η) * Real.log (q j)
+Frankl.RetainedLoss.rebate {a h t l d : ℝ} (ha : 0 ≤ a) (hd : 0 ≤ d) (hl : l ≤ h) :
+  a * l + min a d * (t - l) ≤ a * h + d * max 0 (t - h)
+Frankl.RetainedLoss.middle {x y a b u v η k ℓ : ℝ} (he : η ≤ 1) (hk : 0 ≤ k) (input : u ≤ x) (output : v ≤ y)
+  (pos : 0 ≤ η) (bound : a * x ≤ y - ℓ * x) : η * v + k * u + ((1 - η) * a - η * ℓ - k + b) * x ≤ y - ℓ * x + b * x
+Frankl.RetainedLoss.obtain_shape.{u_3} {J : Type u_3} [Fintype J] {V : J → ℝ} {η : ℝ} [Nonempty J] (he : η < 1)
+  (hv : ∀ (j : J), 0 < V j) : ∃ a q, Frankl.RetainedLoss.Shape V q a η
+Frankl.RetainedLoss.young {s t u : ℝ} (hs : 0 < s) (ht : 0 < t) (hl : 0 ≤ u) (hu : u ≤ 1) :
+  Real.exp (u * Real.log s + (1 - u) * Real.log t) ≤ u * s + (1 - u) * t
+Frankl.RetainedLoss.root_le_one {η x : ℝ} (hp : 0 < x) (hx : x ≤ 1) (he : 0 ≤ η) : Real.exp (η * Real.log x) ≤ 1
+Frankl.RetainedLoss.at_most_one.{u_3} {J : Type u_3} [Fintype J] {V q : J → ℝ} {a η : ℝ}
+  (h : Frankl.RetainedLoss.Shape V q a η) (i : J) : q i ≤ 1
+Frankl.RetainedLoss.dual_term.{u_3} {J : Type u_3} [Fintype J] {V q : J → ℝ} {a η : ℝ}
+  (h : Frankl.RetainedLoss.Shape V q a η) (hl : 0 ≤ η) (he : η ≤ 1) (j : J) {w : ℝ} (hw : 0 < w) :
+  Real.exp (η * Real.log w) * V j ≤ a * (η * w + (1 - η) * q j)
+Frankl.RetainedLoss.partial_dual.{u_3} {J : Type u_3} [Fintype J] {V q r : J → ℝ} {a η μ : ℝ}
+  (h : Frankl.RetainedLoss.Shape V q a η) (hl : 0 ≤ η) (he : η ≤ 1) (hu : η ≤ μ) {L : Finset J} (hr : ∀ j ∈ L, 0 < r j)
+  (sum : ∑ j ∈ L, r j ≤ 1) : ∑ j ∈ L, Real.exp (μ * Real.log (r j)) * V j ≤ a
+Frankl.RetainedLoss.equality.{u_3} {J : Type u_3} [Fintype J] {V q : J → ℝ} {a η : ℝ}
+  (h : Frankl.RetainedLoss.Shape V q a η) : ∑ j, Real.exp (η * Real.log (q j)) * V j = a
+Frankl.RetainedLoss.lift_budget.{u_3} {J : Type u_3} [Fintype J] {V q r : J → ℝ} {a η μ : ℝ}
+  (h : Frankl.RetainedLoss.Shape V q a η) (hl : 0 ≤ η) (he : η ≤ 1) (hu : η ≤ μ) {L : Finset J} {W : ℝ} (hw : 0 < W)
+  (hr : ∀ j ∈ L, 0 < r j) (sum : ∑ j ∈ L, r j ≤ W) {c : J → ℝ}
+  (cost : ∀ j ∈ L, c j ≤ Real.exp (μ * Real.log (r j)) * V j) : ∑ j ∈ L, c j ≤ Real.exp (μ * Real.log W) * a
+Frankl.RetainedLoss.gain_form.{u_3} {J : Type u_3} [Fintype J] {V q : J → ℝ} {a η : ℝ}
+  (h : Frankl.RetainedLoss.Shape V q a η) :
+  Frankl.RetainedLoss.unitGain V a = ∑ j, (1 - Real.exp (η * Real.log (q j))) * V j
+Frankl.RetainedLoss.parallel.{u_3, u_4} {J : Type u_3} [Fintype J] {V q : J → ℝ} {a η : ℝ} {I : Type u_4} [Fintype I]
+  {Y w : I → J → ℝ} {b d : I → ℝ} (h : Frankl.RetainedLoss.Shape V q a η) (hl : 0 ≤ η) (he : η ≤ 1)
+  (shape : ∀ (i : I), Frankl.RetainedLoss.Shape (Y i) (w i) (b i) η) (hd : ∀ (i : I), 0 ≤ d i)
+  (fits : ∀ (j : J), ∑ i, d i * Y i j ≤ V j) :
+  ∑ i, d i * Frankl.RetainedLoss.unitGain (Y i) (b i) ≤ Frankl.RetainedLoss.unitGain V a
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
 replaying Frankl.CommonSlope
 replaying Frankl.First
 replaying Frankl.PairCuts
+replaying Frankl.LiftEdges
 replaying Frankl.Slice
 replaying Frankl.ForkBases
 replaying Frankl.CouplingGain
@@ -6888,6 +7021,7 @@ replaying Frankl.Multiple
 replaying Frankl.SmallColumns
 replaying Frankl.TraceAffine
 replaying Frankl.WeightedBit
+replaying Frankl.RetainedLoss
 replaying Frankl.SixEdges
 replaying Frankl.Profile
 replaying Frankl.Reserve

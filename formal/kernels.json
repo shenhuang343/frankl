@@ -10,22 +10,22 @@
    {"output":
     {"proc":
      {"stdout":
-      "[anonymous]:thmDecl Frankl.SignalSign.polynomial_identity: lean4lean took 15958\n[anonymous]:thmDecl _private.Frankl.Shortfall.0.Frankl.bend_bound._proof_1_8: lean4lean took 1503\nchecked 34580 declarations\n",
+      "[anonymous]:thmDecl Frankl.SignalSign.polynomial_identity: lean4lean took 20763\n[anonymous]:thmDecl _private.Frankl.Loss.0.Frankl.twoLoss_split._proof_1_7: lean4lean took 1079\n[anonymous]:thmDecl _private.Frankl.Loss.0.Frankl.twoLoss_split._proof_1_6: lean4lean took 1307\n[anonymous]:thmDecl _private.Frankl.Loss.0.Frankl.twoLoss_split._proof_1_5: lean4lean took 2357\n[anonymous]:thmDecl _private.Frankl.Geometry.0.Frankl.IsIdeal.profile._proof_1_9: lean4lean took 2234\n[anonymous]:thmDecl Frankl.PairSign.expansion: lean4lean took 1039\n[anonymous]:thmDecl _private.Frankl.Shortfall.0.Frankl.bend_bound._proof_1_8: lean4lean took 1511\nchecked 34638 declarations\n",
       "stderr": ""}},
     "judgement": "success"},
    "con-ron":
    {"output":
     {"proc":
-     {"stdout": "con-ron: accepted 34583 declarations (--verified)\n",
+     {"stdout": "con-ron: accepted 34641 declarations (--verified)\n",
       "stderr":
       "con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\n"}},
     "judgement": "success"},
    "con-leche":
    {"output":
     {"proc":
-     {"stdout": "con-leche: accepted 34583 declarations (--verified)\n",
+     {"stdout": "con-leche: accepted 34641 declarations (--verified)\n",
       "stderr":
-      "con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\ncon-leche: stats: phases: parse 2.3s (index 0.0s), check 51.2s\ncon-leche: stats: check pool: 51.231s wall, 5 workers, 34584 records, busy 116.022s (45.2%); tail 35.017s after the last start, 5 busy then, 35.090s worker-time in it (20.0%)\ncon-leche: stats: slowest checks: 41.487s theorem Frankl.SignalSign.polynomial_identity (#29793)\ncon-leche: stats: peak RSS 1.10 GiB\n"}},
+      "con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\ncon-leche: stats: phases: parse 4.0s (index 0.0s), check 86.0s\ncon-leche: stats: check pool: 86.068s wall, 5 workers, 34642 records, busy 209.219s (48.6%); tail 55.226s after the last start, 5 busy then, 55.239s worker-time in it (20.0%)\ncon-leche: stats: slowest checks: 68.830s theorem Frankl.SignalSign.polynomial_identity (#29793)\ncon-leche: stats: peak RSS 1.06 GiB\n"}},
     "judgement": "success"},
    "Lean paranoid":
    {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},

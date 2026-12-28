@@ -67,7 +67,7 @@ def verify(record):
         assert header[1:3] == [0, -1] and fee == 0
     if n == 15:
         assert fee == 0
-        if F in (653, 685):
+        if F in (653, 685, 701):
             assert header[2] == -1
         else:
             assert (header[2] == 0) == (mode < 2)

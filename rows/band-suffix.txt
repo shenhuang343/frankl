@@ -1,0 +1,17 @@
+Columns 15, 1827 boxes, direct 520
+Seven schedules 1307 cases 10456 methods 7 0 1 0 2 0 0 0 0 0 0 0 0 0 0 0 2442 7846 158 min 3685374
+Thirteen-column checks 0, nine-position splits 0, direct internal estimates 0
+Passed for every odd size from 701 through 729, scale 100000000000
+Columns 16, 1827 boxes, direct 525
+Seven schedules 1301 cases 83264 methods 63598 795 295 2 74 0 4 135 1 0 0 0 0 0 0 0 18360 0 0 min 2516889
+Eight schedules 657 cases 53217 methods 30759 905 385 0 111 0 0 150 3 0 0 0 0 0 0 0 20904 0 0 min 10000000
+Thirteen-column checks 656, nine-position splits 0, direct internal estimates 0
+Passed for every odd size from 701 through 729, scale 100000000000
+Columns 17 or more, 1827 boxes, direct 532
+Eight schedules 929 cases 8361 methods 7655 214 234 31 17 0 6 141 0 0 0 59 4 0 0 0 0 0 0 min 1467762
+Eight with prefix credit schedules 366 cases 3294 methods 3209 53 31 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 min 10000000
+Nine schedules 366 cases 3660 methods 2993 249 206 1 25 1 14 163 0 0 0 5 3 0 0 0 0 0 0 min 5613813
+Zero prefix, fourteen columns schedules 364 cases 3276 methods 3276 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 min 10000000
+Zero prefix, fifteen columns schedules 1 cases 9 methods 9 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 min 10000000
+Thirteen-column checks 0, nine-position splits 366, direct internal estimates 7
+Passed for every odd size from 701 through 729, scale 100000000000

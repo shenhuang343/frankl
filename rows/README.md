@@ -1,5 +1,7 @@
 # A conditional 619-member lower bound
 
+[From 701 to 731 by lifting pairs and retaining divergence](band.md) · [中文证明](band-zh.md) · [Checks](verification.md#extension-to-731)
+
 [Matching holes to new incidences](matching.md) · [局部配对定理](matching-zh.md) · [Lean](../formal/Frankl/LabelExtension.lean) · [Checks](verification.md#labelled-matchings)
 
 [From 653 to 701 in one interval on fifteen columns](bridge.md) · [十五列只算一个区间](bridge-zh.md) · [Checks](verification.md#one-interval-on-fifteen-columns)

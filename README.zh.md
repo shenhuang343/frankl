@@ -14,7 +14,7 @@
 
 **反例至少含 701 个集合，十六列极小反例删两列至少损失 17 行** · [19 页英文研究稿](docs/frankl-projections-v1.pdf) · [TeX 源码](docs/frankl-projections-v1.tex) · [论文引用版本的代码和证书](https://github.com/shenhuang343/frankl/tree/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79)
 
-从极小反例入手，可先读[十四点的另一证明](rows/fourteen-zh.md)、[653 行推导](rows/fifteen-zh.md)、[685 行推导](rows/seventh-zh.md)和[不调用十五点排除定理的 701 行推导](rows/ten-zh.md)。若关注香农熵方法，[二元熵余项](rows/golden-zh.md)有完整的 Lean 证明。[短标签估计](signals/proof-zh.md)给出了另一种带条件的频率下界。
+从极小反例入手，可先读[十四点的另一证明](rows/fourteen-zh.md)、[653 行推导](rows/fifteen-zh.md)、[685 行推导](rows/seventh-zh.md)、[701 行推导](rows/ten-zh.md)和[不调用十五点排除定理的 731 行推导](rows/band-zh.md)。若关注香农熵方法，[二元熵余项](rows/golden-zh.md)有完整的 Lean 证明。[短标签估计](signals/proof-zh.md)给出了另一种带条件的频率下界。
 
 | 主要结果 | 中文 | English | 核验 · Checks |
 | --- | --- | --- | --- |
@@ -29,6 +29,7 @@
 | 全局极小反例若有恰含五条完整边的方向，则五个基行至少共有八点，两列在遗漏该方向的行上一致 | [五条边的结构](rows/bottom-zh.md) | [Five complete edges](rows/bottom.md) | [八点证明](formal/Frankl/FiveBottom.lean) · [两列证明](formal/Frankl/SidePair.lean) |
 | 每个坐标可单独选择上影测试的面，配对可保留所有一步扩张，未覆盖缺位至多各损失一个单位 | [局部配对](rows/matching-zh.md) | [Labelled matchings](rows/matching.md) | [Lean](formal/Frankl/LabelExtension.lean) · [枚举](rows/verification.md#labelled-matchings) |
 | 十六列全局极小反例中，删去任意两列至少损失 17 行 | [两次投影](rows/double-zh.md) | [Two deleted columns](rows/double.md) | [复算](rows/verification.md#two-deleted-columns) |
+| 反例至少有 **731** 个成员，第三大度数至少为 **365** | [投影还原与保留散度](rows/band-zh.md) | [731-member proof](rows/band.md) | [复算](rows/verification.md#extension-to-731) · [行函数复核](rows/band-audit.txt) |
 | 反例至少有 701 个成员，第三大度数至少为 350，不调用十五点排除定理 | [简化证明](rows/bridge-zh.md) · [701 行](rows/ten-zh.md) · [十五条边](rows/orders-zh.md) · [各层比较](rows/boolean-zh.md) | [Shorter proof](rows/bridge.md) · [701-member proof](rows/ten.md) · [Fifteen edges](rows/orders.md) · [Rank tails](rows/boolean.md) | [复算](rows/verification.md#rank-tails-and-fifteen-edges) |
 | 反例至少有 685 个成员，不调用十五点排除定理 | [685 行](rows/seventh-zh.md) · [七条边](rows/stopped-zh.md) | [685-member bound](rows/seventh.md) · [Seven edges](rows/stopped.md) | [复算](rows/verification.md#signed-projections-and-seven-edges) |
 | 653 个成员的预印本及其证明 | [653 行](rows/fifteen-zh.md) | [653-member lower bound without the 15-point theorem](rows/fifteen.md) | [复算](rows/verification.md#the-fifteen-column-interval) |
@@ -36,8 +37,9 @@
 | 不限行数，任意七列中有五列自由，任意十一列中有六列自由 | [自由集](free/seven-zh.md) | [Seven and eleven columns](free/seven.md) | [整数证书](free/seven.txt) · [Lean](formal/Frankl/Eleven.lean) |
 | 至多 2,084 行时任意列集中至少一半可以保留为自由列 | [横截集与见证行](free/balance-zh.md) | [A free half through 2,084 members](free/balance.md) | [两套核算](free/balance.txt) · [大列数的 Lean 证明](formal/Frankl/Transversal.lean) |
 | 横截数为 $t$，空行处非零的 $d$ 次多项式，其非零行在任一横截集上至少留下 $2^{t-d}$ 个互异投影 | [多项式定理](free/polynomial-zh.md) · [内部计数](free/residues-zh.md) | [Trace polynomials](free/polynomial.md) · [Internal row counts](free/residues.md) | [Lean](formal/Frankl/TracePolynomial.lean) · [四份证书](free/residues.txt) |
+| 十列取六列自由至 1,094 行 | [十列取六](free/six_in_ten-zh.md) | [Six free among ten](free/six_in_ten.md) | [整数和有理数核算](free/six_in_ten.txt) |
 | 十二列取七列自由至 750 行，十四列取八列至 800 行，另有十三及十六列结论 | [外部行对](free/pairs-zh.md) | [Nested pairs](free/pairs.md) | [两次核算](free/pairs.txt) |
-| 1590 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [1590 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
+| 1617 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [1617 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
 
 <details>
 <summary>更多中文证明与核验入口</summary>
@@ -46,7 +48,7 @@
 
 </details>
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 1590 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 1617 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -391,6 +393,14 @@ $$
 [中文证明](rows/cover-zh.md) · [English](rows/cover.md) · [覆盖与加权不等式的 Lean 证明](formal/Frankl/TwoBases.lean) · [核验](rows/verification.md#two-covering-bases)
 
 在全局极小反例中固定任一方向 $i$，在删去 $i$ 后达到最高度数的列中，选基行出现次数最少的 $y$。存在两个严格小于基行顶行的不同基行 $B,C$，它们同时严格包含另外两个不同的基行。除 $i$ 外，$B\cup C$ 漏掉的每一列在原族中的度数都比 $y$ 至少小二。得分估计因而适用于任意完整边数。
+
+## 34. 从 701 行到 731 行
+
+[中文证明](rows/band-zh.md) · [English](rows/band.md) · [完整复算命令](rows/verification.md#extension-to-731) · [还原投影边](formal/Frankl/LiftEdges.lean) · [保留散度](formal/Frankl/RetainedLoss.lean)
+
+对十五列，把完整边用于末位之前的条件熵。十六列用第 27 节的删两列结论，把投影中新增的边还原为原族中端点不相交的行对。至少十七列时选九个自由末位，若不能选出九个，就用内部行数和保留下来的散度再估计八个末位。三种列数范围均排除了 701 至 729 的十五个奇数。由此严格反例至少有 **731 行**，互异非零列中第三大度数至少为 **365**。
+
+另有[任意十列取六列自由](free/six_in_ten-zh.md)的结果，范围至 **1,094 行**。这一结论不依赖 731 行证明，731 行证明也不使用它。
 
 <a name="reproduction"></a>
 

@@ -1,0 +1,3 @@
+Dimension runs 3 negative corrections 1051 1052 1052
+Grid checks 1865 distinct rows by box, 4001 nodes each
+All row functions and targets passed, six altered values rejected per dimension

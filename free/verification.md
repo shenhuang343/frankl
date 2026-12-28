@@ -125,3 +125,15 @@ awk '$2 ~ /^(pair-|balance-out)/ { key=$1 FS $2
 [Pair certificates](weights/) ending in `-pair-in.json` cover the four internal systems. For the twelve-column exterior calculation, `-pair-empty` means that the empty trace occurs, while a numerical suffix gives the lower endpoint of the singleton count interval with the empty trace absent. Thirteen and fourteen columns use `-pair-out`. Sixteen columns reuse `16-balance-out.json`.
 
 [Direct tests](pair_tests.py) construct 70 stable fibres on 8 to 12 columns, 65 of which omit at least one internal row. They evaluate the exterior inequalities at the true rational probabilities. All seven twelve-column branches occur. The test examples have smaller transversal numbers than the certificates. The program also tests duplicate, negative, out-of-range and nonintegral entries and verifies that empty payments are insufficient. These tests supplement the written counting proof.
+
+## Six among ten
+
+**AI research draft without independent human peer review.** Use Bash and Python 3.10 or later from the repository root. The second command checks the [internal counts for the nine-column alternative](../rows/band.md#counting-internal-rows).
+
+~~~sh
+set -eo pipefail
+python3 -IBS free/six_in_ten.py | diff -u free/six_in_ten.txt -
+python3 -IBS free/nine.py | diff -u free/nine.txt -
+~~~
+
+For [six among ten](six_in_ten.md), both systems use the smaller-ground bounds of [pairs.py](pairs.py) and [recount_pairs.py](recount_pairs.py). The main calculation uses integer coefficients for probabilities. The recount uses exact fractions for expected counts. Both recalculate the same lower bounds before taking the ceiling. Removing all payments must fail in both ten-column systems. For [the other two tables](nine.txt), the score of a nonempty internal row is one and no exterior system is used.

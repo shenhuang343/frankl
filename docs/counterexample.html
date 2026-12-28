@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Counterexamples to Frankl's union-closed sets conjecture need at least 653 sets | Shenhao Huang</title>
-<meta name="description" content="Minimal counterexamples to the union-closed sets conjecture. The later 701-set argument uses the intersection order of the bases and avoids a full 15-point exclusion.">
+<meta name="description" content="Minimal counterexamples to the union-closed sets conjecture. The 731-set argument uses pairs lifted from projections and avoids a full 15-point exclusion.">
 <meta name="author" content="Shenhao Huang">
 <link rel="canonical" href="https://shenhuang343.github.io/frankl/counterexample.html">
 <link rel="alternate" type="application/x-bibtex" href="frankl-653-v1.bib" title="BibTeX citation">
@@ -62,7 +62,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://shenhuang343.github.io/frankl/counterexample.html">
 <meta property="og:title" content="Counterexamples to Frankl's union-closed sets conjecture need at least 653 sets">
-<meta property="og:description" content="Minimal counterexamples to the union-closed sets conjecture. The later 701-set argument uses the intersection order of the bases and avoids a full 15-point exclusion.">
+<meta property="og:description" content="Minimal counterexamples to the union-closed sets conjecture. The 731-set argument uses pairs lifted from projections and avoids a full 15-point exclusion.">
 <meta property="og:image" content="https://shenhuang343.github.io/frankl/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -93,6 +93,7 @@
     <a href="frankl-653-v1.bib" download>BibTeX</a>
     <a href="frankl-653-v1.ris" download>RIS</a>
     <a href="https://github.com/shenhuang343/frankl/blob/main/rows/fifteen.md">Proof notes</a>
+    <a href="#lifted-pairs">731 sets</a>
     <a href="#fifteen-edges">701 sets</a>
     <a href="https://github.com/shenhuang343/frankl/blob/main/rows/lift.md">Earlier conditional proof</a>
     <a href="https://github.com/shenhuang343/frankl/blob/main/rows/upstream.md">External inputs</a>
@@ -161,8 +162,22 @@
     </div>
   </div>
 </section>
+<section id="lifted-pairs">
+  <div class="label">731 sets</div>
+  <div>
+    <h2>What survives when a projection creates new edges?</h2>
+    <p>The two rows above a projected edge may differ on the deleted column too. Reading that column later keeps both rows in one input history. On sixteen columns this lets us use the extra pairs guaranteed by the two-deletion theorem.</p>
+    <p>On fifteen columns the proof uses complete edges before the final free positions. On larger grounds it combines internal row counts with a divergence estimate. Together these arguments exclude all fifteen odd sizes from 701 through 729. A counterexample would need at least 731 members and three distinct nonzero columns of degree at least 365.</p>
+    <p>This AI research draft has not undergone independent human peer review. Selected lemmas are in Lean. The bound also uses written proofs and numerical certificates.</p>
+    <div class="links">
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/band.md">731 sets</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/verification.md#extension-to-731">Reproduce the 731 step</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/main/rows/band-zh.md">731 行中文证明</a>
+    </div>
+  </div>
+</section>
 <section id="fifteen-edges">
-  <div class="label">Latest draft</div>
+  <div class="label">701 sets</div>
   <div>
     <h2>Reaching 701 without excluding all sizes on fifteen points</h2>
     <p>At a stop in the projection order, group the rows by their exterior. Among the rows of any group with at least a given number of points inside, the mean number inside is at least that of the corresponding part of the Boolean cube. Keeping the edges leaving the downset gives this inequality.</p>

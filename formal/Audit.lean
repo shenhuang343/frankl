@@ -3182,3 +3182,58 @@ import Frankl
 #check Frankl.TwoBases.implies_both
 #check Frankl.TwoBases.strict_drop
 #check Frankl.TwoBases.equal_case
+
+#print axioms Frankl.LiftEdges.lift
+#print axioms Frankl.LiftEdges.endpoints
+#print axioms Frankl.LiftEdges.different
+#print axioms Frankl.LiftEdges.mark
+#print axioms Frankl.LiftEdges.nonempty
+#print axioms Frankl.LiftEdges.extend
+#print axioms Frankl.LiftEdges.same_block
+#print axioms Frankl.LiftEdges.five
+#print axioms Frankl.LiftEdges.three_actual
+#print axioms Frankl.RetainedLoss.factor
+#print axioms Frankl.RetainedLoss.point
+#print axioms Frankl.RetainedLoss.remaining
+#print axioms Frankl.RetainedLoss.certificate
+#print axioms Frankl.RetainedLoss.merge
+#print axioms Frankl.RetainedLoss.norm_ready
+#print axioms Frankl.RetainedLoss.rebate
+#print axioms Frankl.RetainedLoss.middle
+#print axioms Frankl.RetainedLoss.obtain_shape
+#print axioms Frankl.RetainedLoss.young
+#print axioms Frankl.RetainedLoss.root_le_one
+#print axioms Frankl.RetainedLoss.at_most_one
+#print axioms Frankl.RetainedLoss.dual_term
+#print axioms Frankl.RetainedLoss.partial_dual
+#print axioms Frankl.RetainedLoss.equality
+#print axioms Frankl.RetainedLoss.lift_budget
+#print axioms Frankl.RetainedLoss.gain_form
+#print axioms Frankl.RetainedLoss.parallel
+#check Frankl.LiftEdges.lift
+#check Frankl.LiftEdges.endpoints
+#check Frankl.LiftEdges.different
+#check Frankl.LiftEdges.mark
+#check Frankl.LiftEdges.nonempty
+#check Frankl.LiftEdges.extend
+#check Frankl.LiftEdges.same_block
+#check Frankl.LiftEdges.five
+#check Frankl.LiftEdges.three_actual
+#check Frankl.RetainedLoss.factor
+#check Frankl.RetainedLoss.point
+#check Frankl.RetainedLoss.remaining
+#check Frankl.RetainedLoss.certificate
+#check Frankl.RetainedLoss.merge
+#check Frankl.RetainedLoss.norm_ready
+#check Frankl.RetainedLoss.rebate
+#check Frankl.RetainedLoss.middle
+#check Frankl.RetainedLoss.obtain_shape
+#check Frankl.RetainedLoss.young
+#check Frankl.RetainedLoss.root_le_one
+#check Frankl.RetainedLoss.at_most_one
+#check Frankl.RetainedLoss.dual_term
+#check Frankl.RetainedLoss.partial_dual
+#check Frankl.RetainedLoss.equality
+#check Frankl.RetainedLoss.lift_budget
+#check Frankl.RetainedLoss.gain_form
+#check Frankl.RetainedLoss.parallel

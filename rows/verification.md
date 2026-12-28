@@ -496,3 +496,51 @@ diff -u <(sed -n '2,4p' rows/cover.txt) <(head -3 rows/cover-check.txt)
 The [record](cover.txt) lists dimension, families, eligible pairs $(P,a)$, nested pairs of bases, pairs missing part of the top, missed points attaining the deficit bound, instances attaining the common-row bound, missed points where omitting the tie rule would allow a smaller deficit with $j_x\ge2$, and incomparable pairs missing part of the top. The sixth and eighth columns count individual points with multiplicity across instances.
 
 [cover.py](cover.py) uses subsets of the list of all rows and direct closure checks for every subfamily on at most four points. It checks every eligible pair of lower rows and each allowed deficit at $z$ for the count. Its first three [output lines](cover-check.txt) agree with the C++ run. It also constructs the two examples from Section 5 of the note, checking stability under unions and the available witnesses in $Q\setminus P$. The labels in these tests are local data. They need not come from degrees in a counterexample.
+
+## Extension to 731
+
+**AI research draft without independent human peer review.** The [proof](band.md) starts with the [701-member argument](bridge.md). It uses the preceding comparisons, the [double-deletion result](double.md), the [two covering bases](cover.md) and the [free-set calculations](../free/verification.md#nested-pairs-in-exterior-fibres). Its two additional internal bounds are reproduced below. The [six-in-ten calculation](../free/six_in_ten.md) is separate.
+
+Use Bash with Node.js 18 or later, Python 3.10 or later and a C++20 compiler from the repository root. Allow space for three streams of about 190 MB each. For the earlier signed comparisons and the comparison cases with zero or one pair, see the instructions for the [685-member argument](#extension-to-685) and the [701-member argument](#extension-to-701).
+
+~~~sh
+set -euo pipefail
+work=$(mktemp -d)
+python3 -IBS free/nine.py | diff -u free/nine.txt -
+node rows/band.cjs --test --exact
+node rows/band.cjs --comparisons --exact | diff -u rows/band-triples.txt -
+for n in 15 16 17; do
+    node rows/band.cjs --stream "$n" --exact > "$work/s$n"
+    node rows/band.cjs --stream "$n" --split | cmp "$work/s$n" -
+    node rows/band.cjs --ledger "$n" --split > "$work/l$n"
+done
+(cd "$work" && sha256sum s15 s16 s17)
+python3 -IBS rows/band_audit.py "$work/l15" "$work/s15" \
+    "$work/l16" "$work/s16" "$work/l17" "$work/s17" | diff -u rows/band-audit.txt -
+for method in grid rational; do
+    flags=()
+    if [ "$method" = rational ]; then flags+=(-DRATIONAL_HULL); fi
+    g++ -std=c++20 -O3 -Wall -Wextra -Werror \
+        -fsanitize=signed-integer-overflow,shift,integer-divide-by-zero \
+        -fno-sanitize-recover=all "${flags[@]}" rows/band.cpp -o "$work/$method"
+    for n in 15 16 17; do
+        "$work/$method" "$n" < "$work/s$n"
+    done | diff -u rows/band-suffix.txt -
+done
+~~~
+
+The streams with LF line endings have these SHA-256 values.
+
+~~~text
+63c32b5ca0d1e00c9ffb74eaf1369d51c0f35a0926d10483ac7ae4d588fdccf9  s15
+67fa854078ca7a9ae9cee6ba7b6124b3ae1354db1a75d8d0b8f3b547f4265744  s16
+236b7454b6f70bd1c87159ce9ce16e9b4bd63af5bf63fab8ff1ff6d54a1144bb  s17
+~~~
+
+[band.cjs](band.cjs) checks the cover and the applicability of the comparison parameters. Its five new [comparison trees](band-triples.txt) use 4,957,707 nodes in total. The generator uses the earlier fixed-point arithmetic with BigInt products by default. The `--split` mode replaces eligible products by split integer arithmetic. The streams are identical.
+
+[band_audit.py](band_audit.py) checks all 5,481 records against their ledgers. It reconstructs the reference function and row score on 4,001 grid points for each distinct table at each box index. This gives 1,865 tables, or 7,461,865 grid points. The independent evaluation uses 64-digit correctly rounded decimal logarithms and exponentials with adjacent representable numbers as bounds, rational arithmetic and directed integer operations at scale $10^{36}$. For an exponent interval $[a,b]$ it uses $e^{b-a}\le1+2(b-a)$ for $0\le b-a\le1/2$. It also checks the recorded maxima and curvature term. It evaluates the target by taking a direct minimum over all fifteen odd sizes, using the selected comparison as input. It reuses the [earlier audit](lift.py) for the correction at the empty row, entropy lower bound and fee per extra column. Altering the reference, score, target before correction, final target, entropy lower bound or additional-column fee on the first record must fail in each dimension range. See the [audit log](band-audit.txt).
+
+[band.cpp](band.cpp) computes the suffix bounds with fixed-point arithmetic at scale $10^{11}$. The default affine minimization stores the first integer at which the next line is preferred. The second variant uses exact cross products for intersections and a binary search comparing adjacent lines at the requested argument. The [logs](band-suffix.txt) agree. Other parts of the suffix calculation are shared. The reported minima are in fixed-point units and capped at 10,000,000. A method counter records only the first successful method on each case. The thirteen-column and direct internal estimates are separate tests.
+
+[Lifting projected edges](../formal/Frankl/LiftEdges.lean) and [divergence calculations](../formal/Frankl/RetainedLoss.lean) are included in the [Lean replay](../formal/README.md#separate-kernel-checks). The programs and the full implication from the hypotheses of the theorem to the two numerical conclusions have not been verified end to end in Lean.
