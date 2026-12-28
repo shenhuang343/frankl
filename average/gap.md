@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文](gap-zh.md) · [Lean proof](../formal/Frankl/NearAverage.lean) · [Verification](verification.md#one-fifth-gap)
 
+A [later proof](cone.md) increases the gap to more than one. The argument below also gives an estimate under internal sparsity alone.
+
 Let $P$ be a finite union-closed family of distinct finite sets with at least one nonempty member. Put $m=|P|$ and $w(P)=\sum_{X\in P}|X|$. All logarithms are binary.
 
 **Theorem 1.** If

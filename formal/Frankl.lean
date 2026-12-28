@@ -87,3 +87,5 @@ public import Frankl.RetainedLoss
 public import Frankl.RelativeRows
 public import Frankl.NearAverage
 public import Frankl.DyadicWitness
+public import Frankl.PowerGap
+public import Frankl.LargeGap

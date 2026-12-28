@@ -2,7 +2,7 @@
 
 **AI research draft without independent human peer review.** [中文证明](relative-zh.md) · [Verification](verification.md) · [Lean theorem](../formal/Frankl/RelativeSize.lean)
 
-**Follow-up.** A [one-fifth gap](gap.md) gives a sufficient condition for Frankl's conjecture with a [Lean proof](../formal/Frankl/NearAverage.lean).
+**Follow-up.** The [one-fifth gap](gap.md) and [stronger gap above one](cone.md) give low-average cases of Frankl's conjecture. [Lean theorem](../formal/Frankl/LargeGap.lean)
 
 Let $P,Q\subseteq 2^V$ be nonempty with $V$ finite. Assume $P$ is union-closed and
 $$

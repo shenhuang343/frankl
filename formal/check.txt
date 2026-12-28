@@ -7686,6 +7686,241 @@ Frankl.EdgeStability.sharp_rate {γ : ℝ}
         Finset.Nonempty A →
           ∃ C, Frankl.EdgeStability.Box V C ∧ γ * ↑(Frankl.EdgeStability.dist A C) ≤ Frankl.EdgeStability.excess A) :
   γ ≤ Frankl.EdgeStability.rate
+'Frankl.EdgeStability.ideal_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.straighten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.ideal_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.ideal_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.ideal_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.cover_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.dense_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.gap_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EdgeStability.frequent_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.log_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.log_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.chord_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.power_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.delta_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.add_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.log_tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.cone_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.real_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.low_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.high_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.pair_of_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.one_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.closed_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.all_small_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.big_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.big_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.offset_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.base_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.small_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.tiny_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.stable_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.stack_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.mass_stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.cone_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.combine_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.price_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.paid_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.no_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.strict_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.integer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.strict_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.abundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.abundant_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.abundant_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.insert_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.empty_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.ConeGap.enlarged' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.EdgeStability.ideal_overlap.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (a : Frankl.IsIdeal V H) (S W : Finset α) : (H ∩ Frankl.EdgeStability.tile V S W).card ≤ (H ∩ S.powerset).card
+Frankl.EdgeStability.straighten.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V S : Finset α}
+  (a : Frankl.IsIdeal V H) (s : S ⊆ V) (W : Finset α) :
+  Frankl.EdgeStability.dist H S.powerset ≤ Frankl.EdgeStability.dist H (Frankl.EdgeStability.tile V S W)
+Frankl.EdgeStability.ideal_arcs.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (h : Frankl.IsIdeal V H) : Frankl.EdgeStability.arcs H = 2 * ∑ X ∈ H, X.card
+Frankl.EdgeStability.ideal_excess.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (h : Frankl.IsIdeal V H) : Frankl.EdgeStability.excess H = Frankl.AverageGap.defect H
+Frankl.EdgeStability.ideal_level.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α} {d : ℕ}
+  (a : Frankl.IsIdeal V H) (m : Finset.card H = 2 ^ d) (e : 2 * Frankl.EdgeStability.excess H < ↑(Finset.card H)) :
+  ∃ S ⊆ V, S.card = d ∧ 3 * Frankl.EdgeStability.dist H S.powerset < 2 * Finset.card H
+Frankl.EdgeStability.cover_cost.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α} {d : ℕ}
+  (a : Frankl.IsIdeal V H) (m : Finset.card H = 2 ^ d) (e : 2 * Frankl.EdgeStability.excess H < ↑(Finset.card H)) :
+  ∃ S ⊆ V, S.card = d ∧ 2 * ↑(S.powerset \ H).card ≤ Frankl.EdgeStability.excess H
+Frankl.EdgeStability.dense_case.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {d : ℕ}
+  {f : Finset α → Finset α} (a : Frankl.UnionImage.Representation P V V f) (m : Finset.card P = 2 ^ d)
+  (g : 5 ≤ Finset.card P) (s : Frankl.AverageGap.Sparse P)
+  (l : 2 * Frankl.EdgeStability.excess (Frankl.UnionImage.turned V (Finset.image f P)) < ↑(Finset.card P)) :
+  ↑(Finset.card P) * Frankl.AverageGap.lg ↑(Finset.card P) + 2 * ↑(Finset.card P) / 3 ≤ 2 * Frankl.AverageGap.mass P
+Frankl.EdgeStability.gap_power.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {d : ℕ}
+  (p : P ⊆ V.powerset) (cl : Frankl.LocalWeights.Joined P) (m : Finset.card P = 2 ^ d) (g : 5 ≤ Finset.card P)
+  (s : Frankl.AverageGap.Sparse P) :
+  Real.log ↑(Finset.card P) / (2 * Real.log 2) + 1 / 4 ≤ (∑ X ∈ P, ↑X.card) / ↑(Finset.card P)
+Frankl.EdgeStability.frequent_power.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {d : ℕ}
+  (cl : Frankl.LocalWeights.Joined P) (m : Finset.card P = 2 ^ d) (z : ∃ X ∈ P, X.Nonempty)
+  (low : (∑ X ∈ P, ↑X.card) / ↑(Finset.card P) < Real.log ↑(Finset.card P) / (2 * Real.log 2) + 1 / 4) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.ConeGap.log_prod {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
+  Frankl.AverageGap.lg (x * y) = Frankl.AverageGap.lg x + Frankl.AverageGap.lg y
+Frankl.ConeGap.log_dyadic (k : ℕ) : Frankl.AverageGap.lg (2 ^ k) = ↑k
+Frankl.ConeGap.chord_bound {x y s t m : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hs : 0 ≤ s) (ht : 0 ≤ t) (p : 0 < s + t)
+  (c : s * x + t * y = (s + t) * m) :
+  (s + t) * (m * Frankl.AverageGap.lg m) ≤ s * (x * Frankl.AverageGap.lg x) + t * (y * Frankl.AverageGap.lg y)
+Frankl.ConeGap.power_chord {b : ℝ} {k : ℕ} (lo : 2 ^ k ≤ b) (hi : b ≤ 2 * 2 ^ k) :
+  b * Frankl.AverageGap.lg b ≤ ↑k * b + 2 * (b - 2 ^ k)
+Frankl.ConeGap.shift {a b q : ℝ} (ha : 0 ≤ a) (hb : 0 < b) (hq : a ≤ q) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a ≤
+    (q + b) * Frankl.AverageGap.lg (q + b) - q * Frankl.AverageGap.lg q
+Frankl.ConeGap.charge {a b q : ℝ} (ha : 0 ≤ a) (hb : 0 < b) (hq : a ≤ q) (size : 3 * b ≤ q) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a ≤
+    b * Frankl.AverageGap.lg q + 4 * b * (2 - Frankl.AverageGap.lg 3)
+Frankl.ConeGap.delta_bounds : 25 / 24 ≤ Frankl.ConeGap.delta ∧ Frankl.ConeGap.delta ≤ 7 / 6
+Frankl.ConeGap.add_face {a b q w : ℝ} (ha : 0 ≤ a) (hb : 0 < b) (hq : a ≤ q) (size : 3 * b ≤ q)
+  (cost :
+    b * Frankl.AverageGap.lg b / 2 + 5 * b / 3 + b * (Frankl.AverageGap.lg q - Frankl.AverageGap.lg (3 * b)) / 2 ≤ w) :
+  ((a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a) / 2 + Frankl.ConeGap.delta * b ≤ w + b
+Frankl.ConeGap.log_tick {x : ℝ} (lo : 3 ≤ x) : (Frankl.AverageGap.lg (x + 1) - Frankl.AverageGap.lg x) / 2 ≤ 1 / (x + 1)
+Frankl.ConeGap.tick {x : ℝ} (lo : 3 ≤ x) (r : ℕ) :
+  ∃ s,
+    Frankl.ConeGap.line r x + (Frankl.AverageGap.lg (x + 1) - Frankl.AverageGap.lg x) / 2 ≤
+      Frankl.ConeGap.line s (x + 1)
+Frankl.ConeGap.transfer {w : ℝ} {u v : ℕ} (lo : 3 ≤ u) (ord : u ≤ v) (budget : ∀ (r : ℕ), Frankl.ConeGap.line r ↑v ≤ w)
+  (r : ℕ) : Frankl.ConeGap.line r ↑u + (Frankl.AverageGap.lg ↑v - Frankl.AverageGap.lg ↑u) / 2 ≤ w
+Frankl.ConeGap.cone_rank.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {v : ℕ}
+  (p : P ⊆ V.powerset) (cl : Frankl.LocalWeights.Joined P)
+  (limit : v * (Frankl.UnionImage.cone V P).card ≤ Finset.card P * 2 ^ V.card) (r : ℕ) :
+  Finset.card P * (r + 1) * v ≤ (∑ X ∈ P, X.card + Frankl.F (Finset.card P)) * v + Finset.card P * 2 ^ r
+Frankl.ConeGap.real_rank.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {v : ℕ}
+  (p : P ⊆ V.powerset) (cl : Frankl.LocalWeights.Joined P)
+  (limit : v * (Frankl.UnionImage.cone V P).card ≤ Finset.card P * 2 ^ V.card) (pv : 0 < v) (pos : 0 < Finset.card P)
+  (r : ℕ) : Frankl.ConeGap.line r ↑v ≤ (Frankl.AverageGap.mass P + ↑(Frankl.F (Finset.card P))) / ↑(Finset.card P)
+Frankl.ConeGap.low_profile {b k : ℕ} (lo : 2 ^ k ≤ b) (mid : 3 * b ≤ 4 * 2 ^ k) : 2 * Frankl.F b ≤ k * b
+Frankl.ConeGap.high_profile {b k : ℕ} (mid : 4 * 2 ^ k ≤ 3 * b) (hi : b ≤ 2 * 2 ^ k) :
+  2 * Frankl.F b + 4 * 2 ^ k ≤ k * b + 3 * b
+Frankl.ConeGap.pair_of_lines {b k : ℕ} (p : 0 < b) (lo : 2 ^ k ≤ b) (hi : b ≤ 2 * 2 ^ k) :
+  ∃ r, ↑b * Frankl.AverageGap.lg ↑b / 2 + 5 * ↑b / 3 + ↑(Frankl.F b) ≤ ↑b * Frankl.ConeGap.line r (3 * ↑b)
+Frankl.ConeGap.thirds.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {v : ℕ}
+  (p : P ⊆ V.powerset) (cl : Frankl.LocalWeights.Joined P) (pos : 0 < Finset.card P) (size : 3 * Finset.card P ≤ v)
+  (limit : v * (Frankl.UnionImage.cone V P).card ≤ Finset.card P * 2 ^ V.card) :
+  ↑(Finset.card P) * Frankl.AverageGap.lg ↑(Finset.card P) / 2 + 5 * ↑(Finset.card P) / 3 +
+      ↑(Finset.card P) * (Frankl.AverageGap.lg ↑v - Frankl.AverageGap.lg (3 * ↑(Finset.card P))) / 2 ≤
+    Frankl.AverageGap.mass P
+Frankl.ConeGap.one_third.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (cl : Frankl.LocalWeights.Joined P) (pos : 0 < Finset.card P)
+  (small : 3 * (Frankl.UnionImage.cone V P).card ≤ 2 ^ V.card) :
+  ↑(Finset.card P) * Frankl.AverageGap.lg ↑(Finset.card P) / 2 + 5 * ↑(Finset.card P) / 3 ≤ Frankl.AverageGap.mass P
+Frankl.ConeGap.increment.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) (p : P ⊆ V.powerset) (h : Frankl.LocalWeights.Stable A P) (pos : 0 < Finset.card P)
+  (small : 3 * (Frankl.UnionImage.cone V P).card ≤ 2 ^ V.card) :
+  ((↑(Finset.card A) + ↑(Finset.card P)) * Frankl.AverageGap.lg (↑(Finset.card A) + ↑(Finset.card P)) -
+          ↑(Finset.card A) * Frankl.AverageGap.lg ↑(Finset.card A)) /
+        2 +
+      Frankl.ConeGap.delta * ↑(Finset.card P) ≤
+    Frankl.AverageGap.mass P + ↑(Finset.card P)
+Frankl.ConeGap.three.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X : Finset α}
+  (r : Frankl.ConeGap.Reduces P) (x : X ∈ P) (h : X.Nonempty) : 3 ≤ X.card
+Frankl.ConeGap.closed_part.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (V : Finset α) : Frankl.LocalWeights.Joined (P ∩ V.powerset)
+Frankl.ConeGap.all_small_rows.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α}
+  (r : Frankl.ConeGap.Reduces P) (s : A ⊆ P) : 3 * ↑(Finset.card A) - 3 ≤ Frankl.AverageGap.mass A
+Frankl.ConeGap.big_row.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined A) (r : Frankl.ConeGap.Reduces P) (s : A ⊆ P) (m : 3 ≤ Finset.card A) :
+  ∃ X ∈ A, 4 ≤ X.card
+Frankl.ConeGap.big_mass.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined A) (r : Frankl.ConeGap.Reduces P) (s : A ⊆ P) (m : 3 ≤ Finset.card A) :
+  3 * ↑(Finset.card A) - 2 ≤ Frankl.AverageGap.mass A
+Frankl.ConeGap.precise : 19 / 12 ≤ Frankl.AverageGap.lg 3 ∧ Frankl.AverageGap.lg 3 ≤ 8 / 5
+Frankl.ConeGap.offset_bounds : 7 / 5 ≤ Frankl.ConeGap.offset ∧ Frankl.ConeGap.offset ≤ 3 / 2
+Frankl.ConeGap.base_case.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined A) (r : Frankl.ConeGap.Reduces P) (s : A ⊆ P) (lo : 3 ≤ Finset.card A)
+  (hi : Finset.card A ≤ 4) : Frankl.ConeGap.goal ↑(Finset.card A) ≤ Frankl.AverageGap.mass A
+Frankl.ConeGap.small_face.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α}
+  (r : Frankl.ConeGap.Reduces P) (s : A ⊆ P) (tiny : Finset.card A ≤ 2) :
+  ↑(Finset.card A) * Frankl.AverageGap.lg ↑(Finset.card A) / 2 + 2 * (↑(Finset.card A) - 1) ≤ Frankl.AverageGap.mass A
+Frankl.ConeGap.tiny_increment {a b w t : ℝ} (u : a ≤ 2) (v : 5 ≤ a + b)
+  (cost : a * Frankl.AverageGap.lg a / 2 + 2 * (a - 1) ≤ w) (price : b * Frankl.AverageGap.lg b / 2 + 5 * b / 3 ≤ t) :
+  Frankl.ConeGap.goal (a + b) ≤ w + t + b
+Frankl.ConeGap.stable_face.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (i : α) (V : Finset α) :
+  Frankl.LocalWeights.Stable (P ∩ V.powerset) (Frankl.face₁ i V P)
+Frankl.ConeGap.stack_identity.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} (P : Frankl.CubeFamily α)
+  (hi : i ∉ V) : P ∩ (insert i V).powerset = Frankl.EdgeStability.stack i (P ∩ V.powerset) (Frankl.face₁ i V P)
+Frankl.ConeGap.mass_stack.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∉ V) (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) :
+  Frankl.AverageGap.mass (Frankl.EdgeStability.stack i A B) =
+    Frankl.AverageGap.mass A + Frankl.AverageGap.mass B + ↑(Finset.card B)
+Frankl.ConeGap.cone_upper.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} (P : Frankl.CubeFamily α)
+  (hi : i ∉ V) :
+  (Frankl.UnionImage.cone V (Frankl.face₁ i V P)).card ≤
+    (Frankl.SixTail.upper (P ∩ (insert i V).powerset) (insert i V) i).card
+Frankl.ConeGap.pick.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (r : Frankl.ConeGap.Reduces P) (s : V.Nonempty) :
+  ∃ i ∈ V, 3 * (Frankl.UnionImage.cone (V.erase i) (Frankl.face₁ i (V.erase i) P)).card < 2 ^ (V.erase i).card
+Frankl.ConeGap.combine_faces.{u_1} {α : Type u_1} [DecidableEq α] {A B P : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) (h : Frankl.LocalWeights.Stable A B) (r : Frankl.ConeGap.Reduces P)
+  (s : A ⊆ P) (small : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) (size : 5 ≤ Finset.card A + Finset.card B)
+  (ind : 3 ≤ Finset.card A → Frankl.ConeGap.goal ↑(Finset.card A) ≤ Frankl.AverageGap.mass A) :
+  Frankl.ConeGap.goal (↑(Finset.card A) + ↑(Finset.card B)) ≤
+    Frankl.AverageGap.mass A + Frankl.AverageGap.mass B + ↑(Finset.card B)
+Frankl.ConeGap.internal.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (V : Finset α) (lo : 3 ≤ (P ∩ V.powerset).card) :
+  Frankl.ConeGap.goal ↑(P ∩ V.powerset).card ≤ Frankl.AverageGap.mass (P ∩ V.powerset)
+Frankl.ConeGap.total.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} (cl : Frankl.LocalWeights.Joined P)
+  (m : 3 ≤ Finset.card P) (r : Frankl.ConeGap.Reduces P) :
+  Frankl.ConeGap.goal ↑(Finset.card P) ≤ Frankl.AverageGap.mass P
+Frankl.ConeGap.price_log {m : ℕ} (s : 5 ≤ m) :
+  Real.log (2 ^ 66 * ↑m ^ (3 * m) * 3 ^ (9 * m - 36)) = (6 * Frankl.ConeGap.goal ↑m + 8 * ↑m) * Real.log 2
+Frankl.ConeGap.paid_log (m w : ℕ) : Real.log (2 ^ (6 * w + 8 * m)) = (6 * ↑w + 8 * ↑m) * Real.log 2
+Frankl.ConeGap.no_tie {m w : ℕ} (s : 5 ≤ m) (t : Frankl.ConeGap.goal ↑m ≤ ↑w) :
+  2 ^ 66 * m ^ (3 * m) * 3 ^ (9 * m - 36) < 2 ^ (6 * w + 8 * m)
+Frankl.ConeGap.strict_price {m w : ℕ} (s : 5 ≤ m) (e : 2 ^ 66 * m ^ (3 * m) * 3 ^ (9 * m - 36) < 2 ^ (6 * w + 8 * m)) :
+  Frankl.ConeGap.goal ↑m < ↑w
+Frankl.ConeGap.integer_gap.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty) (r : Frankl.AverageGap.Strict P) :
+  2 ^ 66 * Finset.card P ^ (3 * Finset.card P) * 3 ^ (9 * Finset.card P - 36) <
+    2 ^ (6 * ∑ X ∈ P, X.card + 8 * Finset.card P)
+Frankl.ConeGap.strict_average.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (r : ∀ (i : α), 2 * Frankl.WeakBias.degree P i < Finset.card P) :
+  Real.log ↑(Finset.card P) / (2 * Real.log 2) + Frankl.ConeGap.delta + Frankl.ConeGap.offset / ↑(Finset.card P) <
+    (∑ X ∈ P, ↑X.card) / ↑(Finset.card P)
+Frankl.ConeGap.abundant.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low :
+    (∑ X ∈ P, ↑X.card) / ↑(Finset.card P) ≤
+      Real.log ↑(Finset.card P) / (2 * Real.log 2) + (3 / 2 * (Real.log 3 / Real.log 2) - 4 / 3) +
+        (11 - 6 * (Real.log 3 / Real.log 2)) / ↑(Finset.card P)) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.ConeGap.abundant_integer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low :
+    2 ^ (6 * ∑ X ∈ P, X.card + 8 * Finset.card P) ≤
+      2 ^ 66 * Finset.card P ^ (3 * Finset.card P) * 3 ^ (9 * Finset.card P - 36)) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.ConeGap.abundant_uniform.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : (∑ X ∈ P, ↑X.card) / ↑(Finset.card P) ≤ Real.log ↑(Finset.card P) / (2 * Real.log 2) + 25 / 24) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.ConeGap.insert_empty.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) : Frankl.LocalWeights.Joined (insert ∅ P)
+Frankl.ConeGap.empty_degree.{u_1} {α : Type u_1} [DecidableEq α] (P : Frankl.CubeFamily α) (i : α) :
+  Frankl.WeakBias.degree (insert ∅ P) i = Frankl.WeakBias.degree P i
+Frankl.ConeGap.enlarged.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty) (r : Frankl.AverageGap.Strict P) :
+  2 ^ 66 * (insert ∅ P).card ^ (3 * (insert ∅ P).card) * 3 ^ (9 * (insert ∅ P).card - 36) <
+    2 ^ (6 * ∑ X ∈ P, X.card + 8 * (insert ∅ P).card)
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.CouplingCost
@@ -7760,6 +7995,7 @@ replaying Frankl.SignalLog
 replaying Frankl.StopEvents
 replaying Frankl.CommonMean
 replaying Frankl.LabelledMatch
+replaying Frankl.PowerGap
 replaying Frankl.Harris
 replaying Frankl.CommonCoarse
 replaying Frankl.Transfer
@@ -7783,6 +8019,7 @@ replaying Frankl.WeakBias
 replaying Frankl.CouplingRate
 replaying Frankl.Delayed
 replaying Frankl.CommonTree
+replaying Frankl.LargeGap
 replaying Frankl.Wide
 replaying Frankl.CommonBinary
 replaying Frankl.HalfCube
@@ -7824,15 +8061,20 @@ replaying Frankl.StopTail
 replaying Frankl.DoubleBudget
 replaying Frankl.Shortfall
 replaying Frankl.TriangleWedge
+replaying Frankl.RankTransfer
+replaying Frankl.WeightSecants
 replaying Frankl.HalfProfile
 replaying Frankl.Information
 replaying Frankl.JointRow
+replaying Frankl.ThirdCone
 replaying Frankl.ThreeMarks
 replaying Frankl.Fibre
 replaying Frankl.StopProfile
+replaying Frankl.SmallInternal
 replaying Frankl.Support
 replaying Frankl.Collision
 replaying Frankl.NearAverage
+replaying Frankl.PeelColumn
 replaying Frankl.BasePattern
 replaying Frankl.Tilt
 replaying Frankl.Pairing
@@ -7845,6 +8087,7 @@ replaying Frankl.Allocation
 replaying Frankl.TraceTransform
 replaying Frankl.CubeStack
 replaying Frankl.CommonMixture
+replaying Frankl.IdealDistance
 replaying Frankl.BlockKernel
 replaying Frankl.RankPolynomial
 replaying Frankl.UnionImage

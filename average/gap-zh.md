@@ -2,6 +2,8 @@
 
 **AI 研究稿，未经独立人工同行评审。** [English](gap.md) · [Lean 证明](../formal/Frankl/NearAverage.lean) · [复核范围与命令](verification.md#one-fifth-gap)
 
+[后续证明](cone-zh.md)把间隔提高到一个单位以上。本文同时给出仅要求内部行数稀疏的版本。
+
 设 $P$ 是有限个互异有限集组成的并封闭族，其中至少有一个非空成员。记 $m=|P|$，$w(P)=\sum_{X\in P}|X|$，全文对数以二为底。
 
 **定理 1。** 若

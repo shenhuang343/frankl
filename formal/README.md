@@ -168,9 +168,11 @@ The 48 statements for the [one-fifth gap](../average/gap.md) include the complet
 
 The 103 statements on [subcube stability](../stability/README.md) culminate in [EdgeStability.dyadic_minimum and ellis_eleven](Frankl/DyadicWitness.lean). [Statement audit and finite checks](../stability/verification.md) describe the full proof of the infimum formula for positive indices, the sharp linear coefficient and the treatment of arbitrary orientations.
 
+A further 58 statements cover the [gap above one](../average/cone.md) and the power-of-two version of internal sparsity. The [main file](Frankl/LargeGap.lean) derives abundance directly from closure, a nonempty member and the displayed bound on the mean. It also gives an integer criterion and a form with the empty set adjoined. The [scope and test record](../average/verification.md#cone-gap) distinguishes these results from the supplemental table of integer recurrences.
+
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 1817 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps` and `Frankl.EarlyProjection.usual` list only `propext`. The other 1815 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `a898322a3068b0fa78587a04ca4db35c05a79662c0a9fdb3ad3a7bee0d1da999`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 1875 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps` and `Frankl.EarlyProjection.usual` list only `propext`. The other 1873 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `1d2622bd093eab3a58633b3931d34b46d177f272b6d95969b0f4ee9be43b1816`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 

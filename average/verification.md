@@ -62,3 +62,43 @@ echo 'All gap checks and 32 cutoffs agree.'
 * [Python](gap.py) generates all downsets by pairs of nested faces through dimension five. It checks the minimum over all origin-containing subcubes and compares $2^{7D_*+30w(H)}$ to $m^{15m}$ directly. All 7,580 nonempty downsets in dimension five pass. The script also checks the exact powers for the entropy and logarithm comparisons, the minimizing linear pieces and the five vertices with rational numbers. Its independent computation of the 32 weight cutoffs is compared with the C++ output above. [Output](gap-check.txt)
 
 All enumerations here are supplementary. The formal results hold for arbitrary finite inputs and are independent of those computations.
+
+## Cone gap
+
+[Proof](cone.md) · [中文证明](cone-zh.md)
+
+The next 58 audited statements cover two results. The [main theorem](../formal/Frankl/LargeGap.lean) has a Lean proof from the definitions of union closure, row weight and frequency. The [power-of-two result](../formal/Frankl/PowerGap.lean) covers a weaker hypothesis on internal row counts.
+
+| Part | Modules |
+|---|---|
+| Convexity of the logarithmic weight, constants and cost per split | [WeightSecants](../formal/Frankl/WeightSecants.lean) |
+| Arbitrary cone multiplier and its increase | [RankTransfer](../formal/Frankl/RankTransfer.lean) |
+| Two supporting lines and the gain of $5/3$ | [ThirdCone](../formal/Frankl/ThirdCone.lean) |
+| Three-row origin of the intercept and small lower faces | [SmallInternal](../formal/Frankl/SmallInternal.lean) |
+| Splitting, stability, selection by the upper family and induction | [PeelColumn](../formal/Frankl/PeelColumn.lean) |
+| Real and integer criteria, strictness and adjoining the empty set | [LargeGap](../formal/Frankl/LargeGap.lean) |
+| Power-of-two improvement under internal sparsity | [IdealDistance](../formal/Frankl/IdealDistance.lean), [PowerGap](../formal/Frankl/PowerGap.lean) |
+
+The hypothesis `ConeGap.Reduces` in the internal bound is exactly condition (3). It holds for strict counterexamples by [InsideDensity.fails_stop](../formal/Frankl/InsideDensity.lean), in namespace `Frankl.AverageGap`. The condition quantifies over all finite subsets of columns and includes singleton subsets. The proof of [StopRanks.exit_sum](../formal/Frankl/StopRanks.lean) starts from shadow counts and union closure. No external conjectural assumption enters `ConeGap.abundant`. In particular, the strict inequality for the mean comes from ruling out an integer equality for $m\ge5$. The comparison in the sufficient condition is inclusive.
+
+Run in Bash on x86-64 with POPCNT, a C++20 compiler and Python 3.10 or later. On other platforms the flag `-mpopcnt` can be omitted.
+
+```bash
+set -eo pipefail
+d=$(mktemp -d)
+for f in rounded cone; do
+    g++ -O3 -std=c++20 -Wall -Wextra -Werror -mpopcnt -fsanitize=undefined -fno-sanitize-recover=all average/"$f".cpp -o "$d/$f"
+done
+"$d/rounded" > "$d/table"
+diff -u average/rounded.txt "$d/table"
+python3 -IBS average/cone.py --table | diff -u "$d/table" -
+python3 -IBS average/cone.py | diff -u average/cone-check.txt -
+"$d/cone" | diff -u average/cone.txt -
+diff -u <(tail -2 average/cone.txt) <(tail -2 average/cone-check.txt)
+echo 'All cone and split checks agree.'
+```
+
+* [cone.cpp](cone.cpp) visits rows in descending mask order. At each inclusion it checks all unions with earlier rows. Any of those unions distinct from both operands is larger than both, so its membership is already known. Through five points the program enumerates all nonempty union-closed families. In dimension five it finds 1,845,697 families with $m\ge5$ in the range (1) and counts incidences to verify abundance. There are 9,062 nonempty families with up-closure of density at most a third. For them the independent integer check of (6) at $q=3b$ compares $2^{6w}$ with $2^{10b}b^{3b}$. It also checks the one-quarter result on 11,560 internally sparse families of power-of-two size at least five.
+* On six points the same program **restricts the enumeration to (3)**. Rows of size one and two are impossible. At each inclusion of a nonempty row, violation of (3) on any subground is permanent under additional rows, so the branch can be pruned. The empty row does not affect (3). This visits 36,162,255 nonempty families meeting (3). Among them 60 realize equality in (4) with $m=3$. The program tests 57,234,372 nonempty upper faces selected by a strict shadow inequality, checking the projected multiplier, the rank bound and the one-third estimate. This count concerns splits on the full ground. The [output](cone.txt) keeps the restricted run separate.
+* [cone.py](cone.py) constructs families directly by subsets through four points. At five points it considers all families without rows of size one or two, obtaining the same 4,345 nonempty families satisfying (3) as the unrestricted C++ enumeration. Both implementations agree on the 62 rounded thresholds for (4) at $3\le m\le64$. See the [Python output](cone-check.txt).
+* [rounded.cpp](rounded.cpp) obtains $F$ by splitting at parity and checks all 13 ranks $0,\ldots,12$, sufficient since $q\le3072$. The Python program instead counts bits directly and uses the optimal rank. The programs independently compute the [table](rounded.txt), including the least minimizing $a$. Python also verifies the analytic threshold for every one of the 524,790 integer splits. The recurrence and this finite table in Section 7 are separate from the end-to-end Lean proof of Theorems 1 and 2.

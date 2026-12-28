@@ -3640,3 +3640,120 @@ import Frankl
 #check Frankl.EdgeStability.dyadic_minimum
 #check Frankl.EdgeStability.ellis_eleven
 #check Frankl.EdgeStability.sharp_rate
+
+#print axioms Frankl.EdgeStability.ideal_overlap
+#print axioms Frankl.EdgeStability.straighten
+#print axioms Frankl.EdgeStability.ideal_arcs
+#print axioms Frankl.EdgeStability.ideal_excess
+#print axioms Frankl.EdgeStability.ideal_level
+#print axioms Frankl.EdgeStability.cover_cost
+#print axioms Frankl.EdgeStability.dense_case
+#print axioms Frankl.EdgeStability.gap_power
+#print axioms Frankl.EdgeStability.frequent_power
+#print axioms Frankl.ConeGap.log_prod
+#print axioms Frankl.ConeGap.log_dyadic
+#print axioms Frankl.ConeGap.chord_bound
+#print axioms Frankl.ConeGap.power_chord
+#print axioms Frankl.ConeGap.shift
+#print axioms Frankl.ConeGap.charge
+#print axioms Frankl.ConeGap.delta_bounds
+#print axioms Frankl.ConeGap.add_face
+#print axioms Frankl.ConeGap.log_tick
+#print axioms Frankl.ConeGap.tick
+#print axioms Frankl.ConeGap.transfer
+#print axioms Frankl.ConeGap.cone_rank
+#print axioms Frankl.ConeGap.real_rank
+#print axioms Frankl.ConeGap.low_profile
+#print axioms Frankl.ConeGap.high_profile
+#print axioms Frankl.ConeGap.pair_of_lines
+#print axioms Frankl.ConeGap.thirds
+#print axioms Frankl.ConeGap.one_third
+#print axioms Frankl.ConeGap.increment
+#print axioms Frankl.ConeGap.three
+#print axioms Frankl.ConeGap.closed_part
+#print axioms Frankl.ConeGap.all_small_rows
+#print axioms Frankl.ConeGap.big_row
+#print axioms Frankl.ConeGap.big_mass
+#print axioms Frankl.ConeGap.precise
+#print axioms Frankl.ConeGap.offset_bounds
+#print axioms Frankl.ConeGap.base_case
+#print axioms Frankl.ConeGap.small_face
+#print axioms Frankl.ConeGap.tiny_increment
+#print axioms Frankl.ConeGap.stable_face
+#print axioms Frankl.ConeGap.stack_identity
+#print axioms Frankl.ConeGap.mass_stack
+#print axioms Frankl.ConeGap.cone_upper
+#print axioms Frankl.ConeGap.pick
+#print axioms Frankl.ConeGap.combine_faces
+#print axioms Frankl.ConeGap.internal
+#print axioms Frankl.ConeGap.total
+#print axioms Frankl.ConeGap.price_log
+#print axioms Frankl.ConeGap.paid_log
+#print axioms Frankl.ConeGap.no_tie
+#print axioms Frankl.ConeGap.strict_price
+#print axioms Frankl.ConeGap.integer_gap
+#print axioms Frankl.ConeGap.strict_average
+#print axioms Frankl.ConeGap.abundant
+#print axioms Frankl.ConeGap.abundant_integer
+#print axioms Frankl.ConeGap.abundant_uniform
+#print axioms Frankl.ConeGap.insert_empty
+#print axioms Frankl.ConeGap.empty_degree
+#print axioms Frankl.ConeGap.enlarged
+#check Frankl.EdgeStability.ideal_overlap
+#check Frankl.EdgeStability.straighten
+#check Frankl.EdgeStability.ideal_arcs
+#check Frankl.EdgeStability.ideal_excess
+#check Frankl.EdgeStability.ideal_level
+#check Frankl.EdgeStability.cover_cost
+#check Frankl.EdgeStability.dense_case
+#check Frankl.EdgeStability.gap_power
+#check Frankl.EdgeStability.frequent_power
+#check Frankl.ConeGap.log_prod
+#check Frankl.ConeGap.log_dyadic
+#check Frankl.ConeGap.chord_bound
+#check Frankl.ConeGap.power_chord
+#check Frankl.ConeGap.shift
+#check Frankl.ConeGap.charge
+#check Frankl.ConeGap.delta_bounds
+#check Frankl.ConeGap.add_face
+#check Frankl.ConeGap.log_tick
+#check Frankl.ConeGap.tick
+#check Frankl.ConeGap.transfer
+#check Frankl.ConeGap.cone_rank
+#check Frankl.ConeGap.real_rank
+#check Frankl.ConeGap.low_profile
+#check Frankl.ConeGap.high_profile
+#check Frankl.ConeGap.pair_of_lines
+#check Frankl.ConeGap.thirds
+#check Frankl.ConeGap.one_third
+#check Frankl.ConeGap.increment
+#check Frankl.ConeGap.three
+#check Frankl.ConeGap.closed_part
+#check Frankl.ConeGap.all_small_rows
+#check Frankl.ConeGap.big_row
+#check Frankl.ConeGap.big_mass
+#check Frankl.ConeGap.precise
+#check Frankl.ConeGap.offset_bounds
+#check Frankl.ConeGap.base_case
+#check Frankl.ConeGap.small_face
+#check Frankl.ConeGap.tiny_increment
+#check Frankl.ConeGap.stable_face
+#check Frankl.ConeGap.stack_identity
+#check Frankl.ConeGap.mass_stack
+#check Frankl.ConeGap.cone_upper
+#check Frankl.ConeGap.pick
+#check Frankl.ConeGap.combine_faces
+#check Frankl.ConeGap.internal
+#check Frankl.ConeGap.total
+#check Frankl.ConeGap.price_log
+#check Frankl.ConeGap.paid_log
+#check Frankl.ConeGap.no_tie
+#check Frankl.ConeGap.strict_price
+#check Frankl.ConeGap.integer_gap
+#check Frankl.ConeGap.strict_average
+#check Frankl.ConeGap.abundant
+#check Frankl.ConeGap.abundant_integer
+#check Frankl.ConeGap.abundant_uniform
+#check Frankl.ConeGap.insert_empty
+#check Frankl.ConeGap.empty_degree
+#check Frankl.ConeGap.enlarged
