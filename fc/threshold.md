@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文](threshold-zh.md) · [Quadratic criterion in Lean](../formal/Frankl/RayleighPrice.lean) · [Verification](verification.md#average-degree) · [Code and examples](average_degree.py)
 
+**[The next refinement](integer.md)** identifies the leading error in $U_k$, proves a strictly stronger upper bound at every $k\ge5$ and reduces its gap to the supremum to $O(1/(k8^k))$.
+
 A system $P$ is **linear** if any two distinct edges meet in at most one point. It is **Frankl-complete** (FC) if every finite union-closed extension has a point of $V=\bigcup P$ in at least half its rows. Such an extension must contain all the edges of $P$ and can use new points. We assume $P$ nonempty.
 
 ## 1. The interval

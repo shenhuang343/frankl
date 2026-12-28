@@ -4,6 +4,8 @@
 
 [A flow criterion and finite witnesses for Frankl-completeness](../docs/frankl-flow-v1.pdf) · [Source](../docs/frankl-flow-v1.tex) · [Rebuild and check the tables](verification.md#flow-preprint)
 
+**[The integer correction](integer.md).** A second rounding step determines the leading error in the first average degree bound. The corrected bound is within $O(1/(k8^k))$ of the supremum for non-FC linear systems. [中文证明](integer-zh.md) · [Lean upper bound](../formal/Frankl/OptimalPlan.lean) · [Five finite examples](integer_lifts.txt) · [Checks](verification.md#integer-correction)
+
 **[Average degree in linear systems](threshold.md).** At every uniformity $k\ge4$ the sufficient average improves on $(2^{k-1}-1)/(k-1)$. The gap to the construction is $O(k^2 4^{-k})$. [中文证明](threshold-zh.md) · [Quadratic criterion](../formal/Frankl/RayleighPrice.lean) · [Checks](verification.md#average-degree)
 
 **[Twelve new points for triples](triples.md).** Every non-FC triple system has such a witness regardless of the number of components. [中文证明](triples-zh.md) · [Lean construction](../formal/Frankl/TwelvePoints.lean) · [Classification check](verification.md#triple-extensions)

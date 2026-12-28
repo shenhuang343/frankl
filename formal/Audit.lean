@@ -5880,3 +5880,160 @@ import Frankl
 #check Frankl.DegreeBound.change_mean
 #check Frankl.DegreeBound.from_old
 #check Frankl.DegreeBound.narrow
+
+#print axioms Frankl.DegreeBound.fracVar_range
+#print axioms Frankl.DegreeBound.tilt_abs
+#print axioms Frankl.DegreeBound.stepAt_abs
+#print axioms Frankl.DegreeBound.stepAt_integer
+#print axioms Frankl.DegreeBound.errCoeff_abs
+#print axioms Frankl.DegreeBound.errConst_abs
+#print axioms Frankl.DegreeBound.perturb_abs
+#print axioms Frankl.DegreeBound.perturb_bound
+#print axioms Frankl.DegreeBound.residual_error
+#print axioms Frankl.DegreeBound.star_budget
+#print axioms Frankl.DegreeBound.DegreePlan.test_bounds
+#print axioms Frankl.DegreeBound.DegreePlan.lower_line
+#print axioms Frankl.DegreeBound.DegreePlan.point
+#print axioms Frankl.DegreeBound.DegreePlan.edge
+#print axioms Frankl.DegreeBound.bit_cases
+#print axioms Frankl.DegreeBound.star_integer
+#print axioms Frankl.DegreeBound.point_total
+#print axioms Frankl.DegreeBound.extra_sum
+#print axioms Frankl.DegreeBound.edge_total
+#print axioms Frankl.DegreeBound.rounded_total
+#print axioms Frankl.DegreeBound.rounded_complete
+#print axioms Frankl.DegreeBound.DegreePlan.level_zero
+#print axioms Frankl.DegreeBound.DegreePlan.level_one
+#print axioms Frankl.DegreeBound.DegreePlan.pay_formula
+#print axioms Frankl.DegreeBound.DegreePlan.Range.size_bound
+#print axioms Frankl.DegreeBound.DegreePlan.Range.level_bound
+#print axioms Frankl.DegreeBound.DegreePlan.Range.cost_bound
+#print axioms Frankl.DegreeBound.DegreePlan.Range.gain_bound
+#print axioms Frankl.DegreeBound.DegreePlan.Range.fee_bound
+#print axioms Frankl.DegreeBound.DegreePlan.Range.fee_with
+#print axioms Frankl.DegreeBound.DegreePlan.Range.margins
+#print axioms Frankl.DegreeBound.DegreePlan.Range.valid
+#print axioms Frankl.DegreeBound.DegreePlan.Range.profit_pos
+#print axioms Frankl.DegreeBound.plan_range
+#print axioms Frankl.DegreeBound.integral_average
+#print axioms Frankl.DegreeBound.scaled_root_integral
+#print axioms Frankl.DegreeBound.zero_variance
+#print axioms Frankl.DegreeBound.nonintegral_counts
+#print axioms Frankl.DegreeBound.highShare_range
+#print axioms Frankl.DegreeBound.mean_counts
+#print axioms Frankl.DegreeBound.DegreePlan.adjust
+#print axioms Frankl.DegreeBound.DegreePlan.precise
+#print axioms Frankl.DegreeBound.plan_match
+#print axioms Frankl.DegreeBound.plan_identity
+#print axioms Frankl.DegreeBound.plan_saving
+#print axioms Frankl.DegreeBound.precise_average
+#print axioms Frankl.DegreeBound.pair_diag
+#print axioms Frankl.DegreeBound.quad_sub
+#print axioms Frankl.DegreeBound.sym_pair
+#print axioms Frankl.DegreeBound.residual_line
+#print axioms Frankl.DegreeBound.quadratic_line
+#print axioms Frankl.DegreeBound.cross_square
+#print axioms Frankl.DegreeBound.spectral_line
+#print axioms Frankl.DegreeBound.negative_of_gap
+#print axioms Frankl.DegreeBound.corrected_vector
+#print axioms Frankl.DegreeBound.next_quadratic
+#print axioms Frankl.DegreeBound.next_residual
+#print axioms Frankl.DegreeBound.negative_form
+#print axioms Frankl.DegreeBound.symmetric_edge
+#print axioms Frankl.DegreeBound.symmetric_family
+#print axioms Frankl.DegreeBound.fold_weight
+#print axioms Frankl.DegreeBound.cover_form
+#print axioms Frankl.DegreeBound.cover_nonFC
+#print axioms Frankl.DegreeBound.residual_obstruction
+#print axioms Frankl.DegreeBound.varied
+#print axioms Frankl.DegreeBound.variation_symm
+#print axioms Frankl.DegreeBound.young_cut
+#print axioms Frankl.DegreeBound.weighted_ends
+#print axioms Frankl.DegreeBound.weighted_variation
+#print axioms Frankl.DegreeBound.support_gap
+#print axioms Frankl.DegreeBound.median_exists
+#print axioms Frankl.DegreeBound.median_term
+#print axioms Frankl.DegreeBound.median_gap
+#print axioms Frankl.DegreeBound.centered_term
+#print axioms Frankl.DegreeBound.centered_half
+#print axioms Frankl.DegreeBound.laplace_bound
+#print axioms Frankl.DegreeBound.cut_gap
+#print axioms Frankl.DegreeBound.cut_obstruction
+#check Frankl.DegreeBound.fracVar_range
+#check Frankl.DegreeBound.tilt_abs
+#check Frankl.DegreeBound.stepAt_abs
+#check Frankl.DegreeBound.stepAt_integer
+#check Frankl.DegreeBound.errCoeff_abs
+#check Frankl.DegreeBound.errConst_abs
+#check Frankl.DegreeBound.perturb_abs
+#check Frankl.DegreeBound.perturb_bound
+#check Frankl.DegreeBound.residual_error
+#check Frankl.DegreeBound.star_budget
+#check Frankl.DegreeBound.DegreePlan.test_bounds
+#check Frankl.DegreeBound.DegreePlan.lower_line
+#check Frankl.DegreeBound.DegreePlan.point
+#check Frankl.DegreeBound.DegreePlan.edge
+#check Frankl.DegreeBound.bit_cases
+#check Frankl.DegreeBound.star_integer
+#check Frankl.DegreeBound.point_total
+#check Frankl.DegreeBound.extra_sum
+#check Frankl.DegreeBound.edge_total
+#check Frankl.DegreeBound.rounded_total
+#check Frankl.DegreeBound.rounded_complete
+#check Frankl.DegreeBound.DegreePlan.level_zero
+#check Frankl.DegreeBound.DegreePlan.level_one
+#check Frankl.DegreeBound.DegreePlan.pay_formula
+#check Frankl.DegreeBound.DegreePlan.Range.size_bound
+#check Frankl.DegreeBound.DegreePlan.Range.level_bound
+#check Frankl.DegreeBound.DegreePlan.Range.cost_bound
+#check Frankl.DegreeBound.DegreePlan.Range.gain_bound
+#check Frankl.DegreeBound.DegreePlan.Range.fee_bound
+#check Frankl.DegreeBound.DegreePlan.Range.fee_with
+#check Frankl.DegreeBound.DegreePlan.Range.margins
+#check Frankl.DegreeBound.DegreePlan.Range.valid
+#check Frankl.DegreeBound.DegreePlan.Range.profit_pos
+#check Frankl.DegreeBound.plan_range
+#check Frankl.DegreeBound.integral_average
+#check Frankl.DegreeBound.scaled_root_integral
+#check Frankl.DegreeBound.zero_variance
+#check Frankl.DegreeBound.nonintegral_counts
+#check Frankl.DegreeBound.highShare_range
+#check Frankl.DegreeBound.mean_counts
+#check Frankl.DegreeBound.DegreePlan.adjust
+#check Frankl.DegreeBound.DegreePlan.precise
+#check Frankl.DegreeBound.plan_match
+#check Frankl.DegreeBound.plan_identity
+#check Frankl.DegreeBound.plan_saving
+#check Frankl.DegreeBound.precise_average
+#check Frankl.DegreeBound.pair_diag
+#check Frankl.DegreeBound.quad_sub
+#check Frankl.DegreeBound.sym_pair
+#check Frankl.DegreeBound.residual_line
+#check Frankl.DegreeBound.quadratic_line
+#check Frankl.DegreeBound.cross_square
+#check Frankl.DegreeBound.spectral_line
+#check Frankl.DegreeBound.negative_of_gap
+#check Frankl.DegreeBound.corrected_vector
+#check Frankl.DegreeBound.next_quadratic
+#check Frankl.DegreeBound.next_residual
+#check Frankl.DegreeBound.negative_form
+#check Frankl.DegreeBound.symmetric_edge
+#check Frankl.DegreeBound.symmetric_family
+#check Frankl.DegreeBound.fold_weight
+#check Frankl.DegreeBound.cover_form
+#check Frankl.DegreeBound.cover_nonFC
+#check Frankl.DegreeBound.residual_obstruction
+#check Frankl.DegreeBound.varied
+#check Frankl.DegreeBound.variation_symm
+#check Frankl.DegreeBound.young_cut
+#check Frankl.DegreeBound.weighted_ends
+#check Frankl.DegreeBound.weighted_variation
+#check Frankl.DegreeBound.support_gap
+#check Frankl.DegreeBound.median_exists
+#check Frankl.DegreeBound.median_term
+#check Frankl.DegreeBound.median_gap
+#check Frankl.DegreeBound.centered_term
+#check Frankl.DegreeBound.centered_half
+#check Frankl.DegreeBound.laplace_bound
+#check Frankl.DegreeBound.cut_gap
+#check Frankl.DegreeBound.cut_obstruction

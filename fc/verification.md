@@ -260,3 +260,26 @@ The [first program](average_degree.py) uses exact rational bisection to enclose 
 For edge sizes three through eight, the program takes every nondecreasing tuple of local potentials from $\{1,2,3,5,8,13\}$. It evaluates the prices by testing every nonempty subset of each petal. For the tuples satisfying $B_i<y_i$ throughout, it checks (4) for all choices of local weights in $\{3,4\}$. The `local` lines give edge size, tuple count, retained count and checks. There are 459,728 such checks. This finite sample is supplementary to the general proof.
 
 For uniformities four through seven the program generates all edges of an example and recomputes all degrees, connectivity, distinct neighbors and the eigenvector equation from the sets. The `lift` lines give uniformity, shift, vertex and edge counts and the distribution of the number of high points per edge. The [underlying code](critical.py) also supports the earlier unshifted construction and reproduces its previous log. The programs are outside the Lean proofs.
+
+## Integer correction
+
+[English proof](integer.md) · [中文证明](integer-zh.md) · [Sufficient averages and integer certificates](integer_degree.txt) · [Lift checks](integer_lifts.txt)
+
+The 78 additional audited statements include these results.
+
+* [IntegerResidual](../formal/Frankl/IntegerResidual.lean) and [DegreePlan](../formal/Frankl/DegreePlan.lean) encode the two choices of perturbation at a point and the costs of the degree classes. [RoundedEdges](../formal/Frankl/RoundedEdges.lean) uses the integer counts on edges and at points. [RoundBounds](../formal/Frankl/RoundBounds.lean) supplies estimates for the chosen parameter. In [OptimalPlan](../formal/Frankl/OptimalPlan.lean), `integral_average` proves FC at the corrected bound for every $k\ge5$. The proof does not impose any extra restrictions on the degree distribution.
+* [RootFraction](../formal/Frankl/RootFraction.lean) and [DegreeCorrection](../formal/Frankl/DegreeCorrection.lean) show that the correction is strictly positive. In `precise_average` it is written as $k$ times `saving` divided by `profit`. Here `saving` is $V_D$. With the notation of the paper, `unitPay` is $D+2bz+C$. Substituting `mid` $=kx+h$ into `profit` gives $k(K+C)$. This last translation between the formulas uses ordinary algebra in the written proof. It is also checked in exact quadratic arithmetic through $k=256$.
+* [SpectralError](../formal/Frankl/SpectralError.lean) proves `negative_of_gap` for an arbitrary nonzero vector $v$, a symmetric matrix $M$ and a gap $c>0$ on the orthogonal complement. The strict hypothesis is $c\mathcal Q(v)+\|(M-DI)v\|^2<0$. [IncidenceCover](../formal/Frankl/IncidenceCover.lean) proves `cover_nonFC` given a negative definite form and the specified neighbor counts under projection onto labels. The non-FC statement assumes an infinite ambient label type.
+* [CutIntegral](../formal/Frankl/CutIntegral.lean) and [MedianCut](../formal/Frankl/MedianCut.lean) pass from weighted cuts to energy bounds, using a median for signed functions. In [ExpansionGap](../formal/Frankl/ExpansionGap.lean), `cut_gap` supplies the gap for a nearly constant vector. With row sums at most $d_0$, cut coefficient $b_0$ and $2|v_i-x|\le x$ for $x>0$, the condition is $4d_0(c+d_0-D)\le b_0^2$. This weaker constant is sufficient for (15). The additional combined lemmas `cut_obstruction` and `residual_obstruction` use the particular vector $Mw$. The proof in Section 6 uses $w_i+e_i/(D+J_i)$ instead and applies the general lemmas.
+* The balanced allocation, the probabilistic estimate over all cuts, the incidence construction, the moment and asymptotic estimates, the two subsequences and the synthesis of the lower bound are written arguments. The finite examples have separate computational checks. Neither the asymptotic conclusion nor the finite construction programs have been verified end to end in Lean.
+
+From the repository root on Python 3.10 or later run
+
+```sh
+python3 -IBS fc/integer_degree.py | diff -u fc/integer_degree.txt -
+python3 -IBS fc/integer_lifts.py | diff -u fc/integer_lifts.txt -
+```
+
+The [first program](integer_degree.py) works with rational pairs representing $x+y\sqrt N$, using exact comparisons with a separate branch for square $N$. It checks the two upper formulas and their strict ordering for $5\le k\le256$. For the five lower examples, each `system` line gives $k,n,m$, the exact non-FC average, its decimal rounded down and the two sufficient averages rounded up. For quadruples both sufficient averages use $34/15$. The `strict` lines give $k$, number of updates, least margin in $Dy-Ay$ and largest value of $y$.
+
+The [second program](integer_lifts.py) takes the finite parameters from the table. It independently generates the slots, evaluates the vector using row and column sums and computes each offset in order. For every label it constructs the full neighborhood at copy zero and checks all neighbors are distinct and give a positive margin. Translation by one takes this copy to the next and preserves every edge orbit and weight. For $k=4,5$ it also expands every edge into an ordinary set and repeats the checks directly on the entire lift. Each output line gives $k$, the lifted vertex and edge counts, exact average, least margin and largest value of $y$.

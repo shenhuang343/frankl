@@ -107,3 +107,4 @@ public import Frankl.MixedCounts
 public import Frankl.LeastCopies
 public import Frankl.TwelvePoints
 public import Frankl.DegreeWindow
+public import Frankl.ExpansionGap
