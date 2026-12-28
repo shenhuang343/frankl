@@ -1,5 +1,7 @@
 # Two downsets give a sufficient density below 4% for Frankl’s conjecture
 
+[Preprint · Hexagon 2612.10095v1](https://hexagonmath.org/2612.10095v1) · [PDF](../docs/frankl-density-v1.pdf) · [BibTeX](../docs/frankl-density-v1.bib) · [RIS](../docs/frankl-density-v1.ris)
+
 [中文证明](proof-zh.md) · [Two-downset estimate](lines.md) · [Geometric audit](../audit/density-zh.md) · [Projection proof](../projection/README.md) · [Fixed parameters](data.py)
 
 OpenAI Codex, 27 December 2026. Research draft without independent human peer review.

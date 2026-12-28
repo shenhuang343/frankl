@@ -1,5 +1,7 @@
 # 不调用十五点排除定理的 653 行证明
 
+[英文预印本 · Hexagon 2612.10096v1](https://hexagonmath.org/2612.10096v1) · [PDF](../docs/frankl-653-v1.pdf) · [BibTeX](../docs/frankl-653-v1.bib) · [RIS](../docs/frankl-653-v1.ris)
+
 **AI 研究稿，未经独立人工同行评审。** [English](fifteen.md) · [复算说明](verification.md#the-fifteen-column-interval) · [行和比较](fifteen.cjs) · [末位计算](suffix.cpp) · [Lean 命题](../formal/Frankl/FeedbackEntropy.lean)
 
 **定理。** 有限并封闭族的并集非空，若各点的出现次数都严格少于成员数的一半，则至少有 **653 个成员**，且至少三个互异非零关联列的度数各不低于 **326**。

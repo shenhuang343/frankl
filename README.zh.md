@@ -1,6 +1,8 @@
 # Frankl 并封闭集猜想的部分结果
 
-[English overview](README.md) · [中文导读](https://shenhuang343.github.io/frankl/zh.html) · [英文技术说明（24 页）](https://shenhuang343.github.io/frankl/Frankl-union-closed-sets.pdf) · [Hexagon 二元熵预印本](https://hexagonmath.org/2612.10038) · [一页摘要](docs/Frankl-Shenhao-Huang.pdf) · [复算](#reproduction) · [Lean 4 / Mathlib](formal/README.md) · [引用](#citation)
+[English overview](README.md) · [中文导读](https://shenhuang343.github.io/frankl/zh.html) · [英文技术说明（24 页）](https://shenhuang343.github.io/frankl/Frankl-union-closed-sets.pdf) · [一页摘要](docs/Frankl-Shenhao-Huang.pdf) · [复算](#reproduction) · [Lean 4 / Mathlib](formal/README.md) · [引用](#citation)
+
+**Hexagon 预印本** · [密度阈值](https://hexagonmath.org/2612.10095) · [653 集下界](https://hexagonmath.org/2612.10096) · [Chase–Lovett 余项](https://hexagonmath.org/2612.10038)
 
 **Shenhao Huang with Codex** · [ORCID 0009-0009-0442-9959](https://orcid.org/0009-0009-0442-9959) · 研究稿 · 2026 年 12 月 28 日 · [Zenodo DOI](https://doi.org/10.5281/zenodo.25703331)
 
@@ -453,6 +455,10 @@ Huang, S. (2026). *Partial results on Frankl's union-closed sets conjecture* (Ve
 [下载 BibTeX / Download BibTeX](https://shenhuang343.github.io/frankl/Frankl-Zenodo.bib) · [CITATION.cff](CITATION.cff) · [GitHub 快照 / Release](https://github.com/shenhuang343/frankl/releases/tag/snapshot-2026-12-28)
 
 引用这份快照时请使用上面的版本 DOI。引用整个项目时可使用[全部版本的 DOI](https://doi.org/10.5281/zenodo.25703330)。
+
+引用密度阈值时，请引用 *A density threshold below 4% for Frankl's union-closed sets conjecture*（[Hexagon 2612.10095v1](https://hexagonmath.org/2612.10095v1)）。[BibTeX](docs/frankl-density-v1.bib) · [RIS](docs/frankl-density-v1.ris)
+
+引用653 集下界时，请引用 *Counterexamples to Frankl's union-closed sets conjecture need at least 653 sets*（[Hexagon 2612.10096v1](https://hexagonmath.org/2612.10096v1)）。[BibTeX](docs/frankl-653-v1.bib) · [RIS](docs/frankl-653-v1.ris)
 
 引用最优接触点与更窄的系数区间时，请引用预印本 *A sharp remainder for the Chase–Lovett binary entropy inequality*（[Hexagon 2612.10038v1](https://hexagonmath.org/2612.10038v1)）。[BibTeX](docs/entropy-remainder-v1.bib) · [RIS](docs/entropy-remainder-v1.ris)
 

@@ -1,6 +1,8 @@
 # Frankl's union-closed sets conjecture
 
-[中文全文 · 并封闭集猜想（并闭集猜想）](README.zh.md) · [Project page](https://shenhuang343.github.io/frankl/) · [Technical note (24-page PDF)](https://shenhuang343.github.io/frankl/Frankl-union-closed-sets.pdf) · [Entropy preprint on Hexagon](https://hexagonmath.org/2612.10038) · [One-page summary](https://shenhuang343.github.io/frankl/Frankl-Shenhao-Huang.pdf) · [Reproduction](#reproduction) · [Cite](#citation)
+[中文全文 · 并封闭集猜想（并闭集猜想）](README.zh.md) · [Project page](https://shenhuang343.github.io/frankl/) · [Technical note (24-page PDF)](https://shenhuang343.github.io/frankl/Frankl-union-closed-sets.pdf) · [One-page summary](https://shenhuang343.github.io/frankl/Frankl-Shenhao-Huang.pdf) · [Reproduction](#reproduction) · [Cite](#citation)
+
+**Hexagon preprints** · [Density threshold](https://hexagonmath.org/2612.10095) · [653-set bound](https://hexagonmath.org/2612.10096) · [Chase–Lovett remainder](https://hexagonmath.org/2612.10038)
 
 **Shenhao Huang with Codex** · [ORCID 0009-0009-0442-9959](https://orcid.org/0009-0009-0442-9959) · Research drafts, December 2026 · [DOI 10.5281/zenodo.25703331](https://doi.org/10.5281/zenodo.25703331)
 
@@ -62,8 +64,8 @@ Huang, S. (2026). *Partial results on Frankl's union-closed sets conjecture* (Ve
 
 For a specific result, include its section, assumptions and revision. Press `y` on a GitHub file page, then copy the permanent URL.
 
-Huang, S. (2026). *[A density threshold below 4% for Frankl's union-closed sets conjecture](https://shenhuang343.github.io/frankl/density.html)*. Preprint v1, 28 December. [PDF](https://shenhuang343.github.io/frankl/frankl-density-v1.pdf) · [BibTeX](docs/frankl-density-v1.bib) · [RIS](docs/frankl-density-v1.ris).
+Huang, S. (2026). *[A density threshold below 4% for Frankl's union-closed sets conjecture](https://shenhuang343.github.io/frankl/density.html)*. [Hexagon 2612.10095v1](https://hexagonmath.org/2612.10095v1) · [PDF](https://shenhuang343.github.io/frankl/frankl-density-v1.pdf) · [BibTeX](docs/frankl-density-v1.bib) · [RIS](docs/frankl-density-v1.ris).
 
-Huang, S. (2026). *[Counterexamples to Frankl's union-closed sets conjecture need at least 653 sets](https://shenhuang343.github.io/frankl/counterexample.html)*. Preprint v1, 28 December. [PDF](https://shenhuang343.github.io/frankl/frankl-653-v1.pdf) · [BibTeX](docs/frankl-653-v1.bib) · [RIS](docs/frankl-653-v1.ris).
+Huang, S. (2026). *[Counterexamples to Frankl's union-closed sets conjecture need at least 653 sets](https://shenhuang343.github.io/frankl/counterexample.html)*. [Hexagon 2612.10096v1](https://hexagonmath.org/2612.10096v1) · [PDF](https://shenhuang343.github.io/frankl/frankl-653-v1.pdf) · [BibTeX](docs/frankl-653-v1.bib) · [RIS](docs/frankl-653-v1.ris).
 
 For the optimal coefficient and contact point, cite Huang, S. (2026). *A sharp remainder for the Chase–Lovett binary entropy inequality*. [Hexagon 2612.10038v1](https://hexagonmath.org/2612.10038v1) · [BibTeX](docs/entropy-remainder-v1.bib) · [RIS](docs/entropy-remainder-v1.ris).

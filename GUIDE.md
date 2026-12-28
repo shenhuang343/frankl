@@ -8,7 +8,7 @@ These research drafts give partial results on Frankl’s union-closed sets conje
 
 ## Counterexample size and ground sets
 
-- A [653-member lower bound without a fifteen-point exclusion](rows/fifteen.md) revisits the total entropy bound after individual ceilings decrease. This argument excludes sizes through 651 on fifteen columns and does not address larger sizes on that ground.
+- A [653-member lower bound without a fifteen-point exclusion](rows/fifteen.md) revisits the total entropy bound after individual ceilings decrease. This argument excludes sizes through 651 on fifteen columns and does not address larger sizes on that ground. See the [Hexagon 2612.10096v1](https://hexagonmath.org/2612.10096v1) preprint.
 - An [alternative proof through fourteen points](rows/fourteen.md) uses 120 patterns on the last six columns and excludes all 216 remaining odd sizes by entropy. It also gives size ceilings of 2,545 for odd and 2,532 for even strict counterexamples on sixteen points, counting the empty row.
 - The [conditional 701-member bound](rows/lift.md) raises the third-largest degree to 350. It increases the sampling weight of the empty row and uses contributions from other positions to bound one conditional entropy at a time. See the [rational audit](rows/lift-audit.txt) and [verification guide](rows/verification.md#extension-to-701).
 - The [conditional 685-member bound](rows/eighth.md) rules out 16 more odd sizes and gives third-largest degree at least 342. It uses the probability of an all-zero prefix to choose between seven and eight free positions. See the [triple](rows/eighth-exact.txt) and [suffix](rows/eighth-suffix.txt) transcripts.
@@ -28,7 +28,7 @@ These research drafts give partial results on Frankl’s union-closed sets conje
 ## Dense families and partition algebras
 
 - The [two-downset estimate](envelope/lines.md) proves the large-parameter bound and nine rational section bounds directly from finite intersection-closed families in Lean.
-- [Density and rigidity](envelope/README.md) proves a strict majority at augmented cube density at least $127947/3200000<1/25$, with partition algebras as the only exception. It includes increasing positive weights. The [1/17 note](density/README.md), [1/18 note](boundary/README.md), [1/19 note](layers/README.md), [1/20 note](joint/README.md), [1/21 note](flexible/README.md), [1/22 note](paired/README.md), [1/23 note](multiple/README.md) and [1/24 note](projection/README.md) give earlier stages of the argument. A [separate small-dimension proof](small/README.md) couples the later sections via a minimal nonempty row.
+- [Density and rigidity](envelope/README.md) proves a strict majority at augmented cube density at least $127947/3200000<1/25$, with partition algebras as the only exception. It includes increasing positive weights. See the [Hexagon 2612.10095v1](https://hexagonmath.org/2612.10095v1) preprint. The [1/17 note](density/README.md), [1/18 note](boundary/README.md), [1/19 note](layers/README.md), [1/20 note](joint/README.md), [1/21 note](flexible/README.md), [1/22 note](paired/README.md), [1/23 note](multiple/README.md) and [1/24 note](projection/README.md) give earlier stages of the argument. A [separate small-dimension proof](small/README.md) couples the later sections via a minimal nonempty row.
 
 ## Frequency and column bounds
 

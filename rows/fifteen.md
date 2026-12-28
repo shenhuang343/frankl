@@ -1,5 +1,7 @@
 # A 653-member bound without a fifteen-point exclusion theorem
 
+[Preprint · Hexagon 2612.10096v1](https://hexagonmath.org/2612.10096v1) · [PDF](../docs/frankl-653-v1.pdf) · [BibTeX](../docs/frankl-653-v1.bib) · [RIS](../docs/frankl-653-v1.ris)
+
 **AI research draft without independent human peer review.** [中文证明](fifteen-zh.md) · [Reproduction](verification.md#the-fifteen-column-interval) · [Row and triple checks](fifteen.cjs) · [Suffix checks](suffix.cpp) · [Lean lemmas](../formal/Frankl/FeedbackEntropy.lean)
 
 **Theorem.** In a finite union-closed family with nonempty union, if all degrees are strictly below half the family size then there are at least **653 members** and at least three distinct nonzero incidence columns of degree at least **326**.

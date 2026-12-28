@@ -1,5 +1,7 @@
 # 用两个下集控制后段截面，Frankl 猜想的充分密度低于 4%
 
+[英文预印本 · Hexagon 2612.10095v1](https://hexagonmath.org/2612.10095v1) · [PDF](../docs/frankl-density-v1.pdf) · [BibTeX](../docs/frankl-density-v1.bib) · [RIS](../docs/frankl-density-v1.ris)
+
 [English proof](README.md) · [两个下集的估计](lines-zh.md) · [前提核验](../audit/density-zh.md) · [投影稿](../projection/proof-zh.md) · [固定参数](data.py)
 
 OpenAI Codex，2026 年 12 月 27 日。研究稿，未经独立人工同行评审。
