@@ -10,7 +10,7 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 
 **Rank tails, projections and a 701-set bound for Frankl’s conjecture** · [19-page research draft](docs/frankl-projections-v1.pdf) · [TeX source](docs/frankl-projections-v1.tex) · [Code and certificates at the cited revision](https://github.com/shenhuang343/frankl/tree/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79)
 
-**[A gap of 7/5 for the nonempty rows](average/minimum.md)** gives a low-average case of Frankl's conjecture in every dimension. The conclusion counts all rows, even when the empty set is present. [Lean proof](formal/Frankl/ShadowCriterion.lean) · [中文证明](average/minimum-zh.md) · [Generator classes](average/classes.md) · [Sharp local bound](formal/Frankl/ThirdSharp.lean)
+**[An additive gap of 71/47 above Reimer's bound](average/truncation.md)** gives a low-average case of Frankl's conjecture in every dimension. One may include the empty set when computing the mean. [Lean proof](formal/Frankl/FullCriterion.lean) · [中文证明](average/truncation-zh.md) · [Verification](average/verification.md#truncation-and-integer-scores) · [Earlier 7/5 result](average/minimum.md)
 
 **[Lifting pairs and retaining divergence](rows/band.md)** extends the counterexample bound to **731 sets**. [Numerical checks](rows/verification.md#extension-to-731) · [中文证明](rows/band-zh.md)
 
@@ -22,7 +22,7 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 | --- | --- | --- |
 | [How dense is dense enough?](https://shenhuang343.github.io/frankl/density.html) | At augmented cube density **at least 0.0399834375** (just below 4%), some element has a strict majority, except in a partition algebra. | [17-page preprint](https://shenhuang343.github.io/frankl/frankl-density-v1.pdf) · [Proof](envelope/README.md) · [Certificate tables](envelope/tables/) |
 | [What happens on 14 points?](rows/fourteen.md) | An alternative proof covers up to **14 distinct nonzero incidence columns**, even if several elements have the same column. | [Six-column patterns](rows/six.json) · [Two enumerations](rows/fourteen.md#reproduction) |
-| [What if the mean is near Reimer's lower bound?](average/minimum.md) | If the $m>0$ nonempty rows have mean size at most $\tfrac12\log_2 m+\tfrac75$, an element occurs in at least half of all rows. | [Lean proof](formal/Frankl/ShadowCriterion.lean) · [Checks](average/verification.md#minimum-shadow) |
+| [What if the mean is near Reimer's lower bound?](average/truncation.md) | If $m$ rows have mean size at most $\tfrac12\log_2 m+\tfrac{71}{47}$ and some row is nonempty, an element occurs in at least half of all rows. | [Lean proof](formal/Frankl/FullCriterion.lean) · [Checks](average/verification.md#truncation-and-integer-scores) |
 | [How close is a nearly extremal set to a subcube?](stability/README.md) | The sharp linear coefficient for arbitrary subcube sizes is $3\log_2 3-4$. At power-of-two sizes Ellis's function satisfies $f(2^{-j})=j/2^j$ for every $j\ge1$. | [Formal proof](formal/Frankl/DyadicWitness.lean) · [Statement audit](stability/verification.md) |
 | [How large are rows preserved by unions?](average/README.md) | If $P$ is nonempty and union-closed, and union with each row of nonempty $Q$ preserves $P$, the average size in $P$ is at least $\log_2\lvert Q\rvert-\tfrac12\log_2\lvert P\rvert$. | [Lean proof](formal/Frankl/RelativeSize.lean) · [Fibre applications](formal/Frankl/RelativeRows.lean) · [Checks](average/verification.md) |
 | [Which columns must two bases cover?](rows/cover.md) | In every direction of a global minimum, two proper bases cover all other columns within **one** of the degree cap and have **two** distinct common proper subrows that are bases. | [Lean proof and weighted bounds](formal/Frankl/TwoBases.lean) · [Checks](rows/verification.md#two-covering-bases) |
@@ -50,10 +50,11 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 
 ## Lean 4 and Mathlib
 
-The [audit](formal/Audit.lean) lists 2061 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
+The [audit](formal/Audit.lean) lists 2166 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
 
 | Lean declaration | Scope |
 | --- | --- |
+| [`Frankl.CountAll.augmented`](formal/Frankl/FullCriterion.lean) | The $71/47$ mean size criterion, with the option of adding the empty set before testing. |
 | [`Frankl.MinimumShadow.abundant`](formal/Frankl/ShadowCriterion.lean) | The $7/5$ criterion, also available as an [integer test](average/minimum.md). |
 | [`Frankl.ClassAverage.abundant`](formal/Frankl/ClassCriterion.lean) | The dimension-free criterion using generator classes. |
 | [`Frankl.ClassAverage.sharp`](formal/Frankl/ThirdSharp.lean) | The infimum of the additive gap when the up-closure occupies at most one third of the cube. |

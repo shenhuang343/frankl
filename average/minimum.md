@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](minimum-zh.md) · [Lean theorem](../formal/Frankl/ShadowCriterion.lean) · [Verification](verification.md#minimum-shadow)
 
+The [truncation proof](truncation.md) improves the constant to $71/47$ and counts all rows, with the option to adjoin the empty set.
+
 Let $\mathcal F$ be a finite union-closed family of distinct finite sets with at least one nonempty member. Write $m=|\mathcal F\setminus\{\varnothing\}|$ and $w=\sum_{X\in\mathcal F}|X|$. All logarithms are binary unless marked $\ln$. Put $J(x)=x\log x$, with $J(0)=0$.
 
 **Theorem.** If

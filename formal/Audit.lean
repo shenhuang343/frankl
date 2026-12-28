@@ -4133,3 +4133,215 @@ import Frankl
 #check Frankl.MinimumShadow.strict_average
 #check Frankl.MinimumShadow.abundant
 #check Frankl.MinimumShadow.abundant_integer
+
+#print axioms Frankl.Truncation.paid_nonneg
+#print axioms Frankl.Truncation.paid_decreases
+#print axioms Frankl.Truncation.paid_zero
+#print axioms Frankl.Truncation.cut_zero
+#print axioms Frankl.Truncation.paid_value
+#print axioms Frankl.Truncation.cut_value
+#print axioms Frankl.Truncation.cap_mass
+#print axioms Frankl.Truncation.combine
+#print axioms Frankl.Truncation.incoming
+#print axioms Frankl.Truncation.off_support
+#print axioms Frankl.Truncation.staying
+#print axioms Frankl.Truncation.leaving
+#print axioms Frankl.Truncation.group_value
+#print axioms Frankl.Truncation.outgoing
+#print axioms Frankl.Truncation.at_target
+#print axioms Frankl.Truncation.cut_direction
+#print axioms Frankl.Truncation.cut_event
+#print axioms Frankl.Truncation.cut_entry
+#print axioms Frankl.Truncation.payment
+#print axioms Frankl.Truncation.defect_eq
+#print axioms Frankl.Truncation.tau_bounds
+#print axioms Frankl.Truncation.remaining
+#print axioms Frankl.Truncation.cap_levels
+#print axioms Frankl.Truncation.cap_variation
+#print axioms Frankl.Truncation.class_bound
+#print axioms Frankl.Truncation.priced
+#print axioms Frankl.Truncation.supporting
+#print axioms Frankl.Truncation.parameters
+#print axioms Frankl.Truncation.regular_zero
+#print axioms Frankl.Truncation.regular_pow
+#print axioms Frankl.Truncation.bill_mono
+#print axioms Frankl.Truncation.small_bill
+#print axioms Frankl.Truncation.middle_bill
+#print axioms Frankl.Truncation.large_bill
+#print axioms Frankl.Truncation.chord
+#print axioms Frankl.Truncation.tail
+#print axioms Frankl.Truncation.valid_bill
+#print axioms Frankl.Truncation.blend
+#print axioms Frankl.Truncation.Valid.point
+#print axioms Frankl.Truncation.Valid.bound
+#print axioms Frankl.Truncation.two_valid
+#print axioms Frankl.Truncation.two_checks
+#print axioms Frankl.Truncation.one_valid
+#print axioms Frankl.Truncation.one_checks
+#print axioms Frankl.Truncation.zero_valid
+#print axioms Frankl.Truncation.zero_checks
+#print axioms Frankl.Truncation.negative_valid
+#print axioms Frankl.Truncation.negative_checks
+#print axioms Frankl.Truncation.below_sixth
+#print axioms Frankl.Truncation.above_sixth
+#print axioms Frankl.Truncation.upper
+#print axioms Frankl.Truncation.Table.extend
+#print axioms Frankl.Truncation.table
+#print axioms Frankl.Truncation.log_eighteen
+#print axioms Frankl.Truncation.dense
+#print axioms Frankl.Truncation.levels_real
+#print axioms Frankl.Truncation.per_class
+#print axioms Frankl.Truncation.real_bound
+#print axioms Frankl.Truncation.cutoff
+#print axioms Frankl.Truncation.lower_cutoff
+#print axioms Frankl.Truncation.log_six_fifths
+#print axioms Frankl.Truncation.fifth_charge
+#print axioms Frankl.Truncation.scale_charge
+#print axioms Frankl.Truncation.cutoff_charge
+#print axioms Frankl.Truncation.sparse_width
+#print axioms Frankl.Truncation.cutoff_rate
+#print axioms Frankl.Truncation.increment
+#print axioms Frankl.Truncation.cost_part
+#print axioms Frankl.Truncation.total_gap
+#print axioms Frankl.Truncation.unrounded
+#print axioms Frankl.Truncation.no_integer_tie
+#print axioms Frankl.Truncation.log_price
+#print axioms Frankl.Truncation.exact_test
+#print axioms Frankl.Truncation.strict_test
+#print axioms Frankl.Truncation.integer_gap
+#print axioms Frankl.Truncation.strict_average
+#print axioms Frankl.Truncation.abundant
+#print axioms Frankl.Truncation.abundant_integer
+#check Frankl.Truncation.paid_nonneg
+#check Frankl.Truncation.paid_decreases
+#check Frankl.Truncation.paid_zero
+#check Frankl.Truncation.cut_zero
+#check Frankl.Truncation.paid_value
+#check Frankl.Truncation.cut_value
+#check Frankl.Truncation.cap_mass
+#check Frankl.Truncation.combine
+#check Frankl.Truncation.incoming
+#check Frankl.Truncation.off_support
+#check Frankl.Truncation.staying
+#check Frankl.Truncation.leaving
+#check Frankl.Truncation.group_value
+#check Frankl.Truncation.outgoing
+#check Frankl.Truncation.at_target
+#check Frankl.Truncation.cut_direction
+#check Frankl.Truncation.cut_event
+#check Frankl.Truncation.cut_entry
+#check Frankl.Truncation.payment
+#check Frankl.Truncation.defect_eq
+#check Frankl.Truncation.tau_bounds
+#check Frankl.Truncation.remaining
+#check Frankl.Truncation.cap_levels
+#check Frankl.Truncation.cap_variation
+#check Frankl.Truncation.class_bound
+#check Frankl.Truncation.priced
+#check Frankl.Truncation.supporting
+#check Frankl.Truncation.parameters
+#check Frankl.Truncation.regular_zero
+#check Frankl.Truncation.regular_pow
+#check Frankl.Truncation.bill_mono
+#check Frankl.Truncation.small_bill
+#check Frankl.Truncation.middle_bill
+#check Frankl.Truncation.large_bill
+#check Frankl.Truncation.chord
+#check Frankl.Truncation.tail
+#check Frankl.Truncation.valid_bill
+#check Frankl.Truncation.blend
+#check Frankl.Truncation.Valid.point
+#check Frankl.Truncation.Valid.bound
+#check Frankl.Truncation.two_valid
+#check Frankl.Truncation.two_checks
+#check Frankl.Truncation.one_valid
+#check Frankl.Truncation.one_checks
+#check Frankl.Truncation.zero_valid
+#check Frankl.Truncation.zero_checks
+#check Frankl.Truncation.negative_valid
+#check Frankl.Truncation.negative_checks
+#check Frankl.Truncation.below_sixth
+#check Frankl.Truncation.above_sixth
+#check Frankl.Truncation.upper
+#check Frankl.Truncation.Table.extend
+#check Frankl.Truncation.table
+#check Frankl.Truncation.log_eighteen
+#check Frankl.Truncation.dense
+#check Frankl.Truncation.levels_real
+#check Frankl.Truncation.per_class
+#check Frankl.Truncation.real_bound
+#check Frankl.Truncation.cutoff
+#check Frankl.Truncation.lower_cutoff
+#check Frankl.Truncation.log_six_fifths
+#check Frankl.Truncation.fifth_charge
+#check Frankl.Truncation.scale_charge
+#check Frankl.Truncation.cutoff_charge
+#check Frankl.Truncation.sparse_width
+#check Frankl.Truncation.cutoff_rate
+#check Frankl.Truncation.increment
+#check Frankl.Truncation.cost_part
+#check Frankl.Truncation.total_gap
+#check Frankl.Truncation.unrounded
+#check Frankl.Truncation.no_integer_tie
+#check Frankl.Truncation.log_price
+#check Frankl.Truncation.exact_test
+#check Frankl.Truncation.strict_test
+#check Frankl.Truncation.integer_gap
+#check Frankl.Truncation.strict_average
+#check Frankl.Truncation.abundant
+#check Frankl.Truncation.abundant_integer
+
+#print axioms Frankl.CountAll.int_top
+#print axioms Frankl.CountAll.extend
+#print axioms Frankl.CountAll.whole_weight
+#print axioms Frankl.CountAll.zero_dimension
+#print axioms Frankl.CountAll.discrete
+#print axioms Frankl.CountAll.tight
+#print axioms Frankl.CountAll.as_table
+#print axioms Frankl.CountAll.tiny
+#print axioms Frankl.CountAll.low_dimensions
+#print axioms Frankl.CountAll.top_size
+#print axioms Frankl.CountAll.initial_mass
+#print axioms Frankl.CountAll.small_logs
+#print axioms Frankl.CountAll.initial
+#print axioms Frankl.CountAll.seven_or_less
+#print axioms Frankl.CountAll.short
+#print axioms Frankl.CountAll.short_step
+#print axioms Frankl.CountAll.step
+#print axioms Frankl.CountAll.internal
+#print axioms Frankl.CountAll.full
+#print axioms Frankl.CountAll.exact_bound
+#print axioms Frankl.CountAll.full_gap
+#print axioms Frankl.CountAll.abundant
+#print axioms Frankl.CountAll.abundant_integer
+#print axioms Frankl.CountAll.empty_strict
+#print axioms Frankl.CountAll.augmented_gap
+#print axioms Frankl.CountAll.augmented
+#print axioms Frankl.CountAll.augmented_integer
+#check Frankl.CountAll.int_top
+#check Frankl.CountAll.extend
+#check Frankl.CountAll.whole_weight
+#check Frankl.CountAll.zero_dimension
+#check Frankl.CountAll.discrete
+#check Frankl.CountAll.tight
+#check Frankl.CountAll.as_table
+#check Frankl.CountAll.tiny
+#check Frankl.CountAll.low_dimensions
+#check Frankl.CountAll.top_size
+#check Frankl.CountAll.initial_mass
+#check Frankl.CountAll.small_logs
+#check Frankl.CountAll.initial
+#check Frankl.CountAll.seven_or_less
+#check Frankl.CountAll.short
+#check Frankl.CountAll.short_step
+#check Frankl.CountAll.step
+#check Frankl.CountAll.internal
+#check Frankl.CountAll.full
+#check Frankl.CountAll.exact_bound
+#check Frankl.CountAll.full_gap
+#check Frankl.CountAll.abundant
+#check Frankl.CountAll.abundant_integer
+#check Frankl.CountAll.empty_strict
+#check Frankl.CountAll.augmented_gap
+#check Frankl.CountAll.augmented
+#check Frankl.CountAll.augmented_integer

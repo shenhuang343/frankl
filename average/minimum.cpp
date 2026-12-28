@@ -13,7 +13,7 @@ void check(bool ok) {
 }
 
 int power_bits(int m, int e) {
-    std::array<std::uint32_t,64> a{1};
+    std::array<std::uint32_t,600> a{1};
     while (e--) {
         Mask carry=0;
         for (auto &x: a) {
@@ -31,7 +31,13 @@ int power_bits(int m, int e) {
 struct Run {
     const int n, N;
     Mask families=0, ties=0, tests=0, active=0, transfer=0, dense=0;
-    std::array<int,65> F{}, limit{}, strong{};
+    std::array<int,65> F{}, limit{}, strong{}, cut_floor{};
+    // n <= 6 gives h <= 10. 64*2520 clears the dyadic truncations
+    // and every class size. The entry-rate denominator is kept separately.
+    using Int = std::int64_t;
+    using Fees = std::array<Int,8>;
+    static constexpr Int scale=64*2520;
+    std::array<std::array<Fees,11>,11> fees{};
     std::array<Mask,64> up{}, down{}, has{};
     int max_size=0;
     Mask above_two=0;
@@ -42,11 +48,25 @@ struct Run {
             F[m]=F[x]+std::popcount(unsigned(x));
             limit[m]=(power_bits(m,5*m)+14*m+9)/10;
             strong[m]=(power_bits(m,m)+4*m+1)/2;
+            cut_floor[m]=(power_bits(m,47*m)+142*m+93)/94;
             for (int y=0;y<N;++y) if ((x&y)==x) {
                 up[x]|=bit(y);
                 down[y]|=bit(x);
             }
             for (int i=1;i<N;i*=2) if (x&i) has[i]|=bit(x);
+        }
+        // Each fee is 2*min(1,t*j) - (1-gamma*tau(t*j))*2F(j)/j.
+        // We compute the values for every class size before enumeration.
+        for (int h=1;6*h<N;++h) {
+            check(h<=10);
+            Int den=N-2*h, num=std::max(N/2,4*h);
+            for (int j=1;j<=h;++j) for (int r=0;r<8;++r) {
+                Int u=(r==7?0:64>>r)*j;
+                Int cap=std::min<Int>(64,u);
+                Int tau=std::clamp<Int>(128-u,0,64);
+                fees[h][j][r]=2*cap*den*(scale/64)
+                    -(64*den-num*tau)*(scale/(64*j))*2*F[j];
+            }
         }
     }
 
@@ -95,10 +115,12 @@ struct Run {
         }
         constexpr int D=2520; // lcm(1,...,10)
         int O=0, T=-(n-1)*b;
+        Fees total{};
         for (Mask z=top;z;z&=z-1) {
             int x=std::countr_zero(z), j=count[x];
             check(0<j && D%j==0);
             O+=2*F[j]*(D/j);
+            for (int r=0;r<8;++r) total[r]+=fees[h][j][r];
             T+=2*(std::popcount(unsigned(x))-1);
         }
         for (int d=0;d<=5;++d)
@@ -110,7 +132,10 @@ struct Run {
             ++transfer;
             check((2*h-M)*O<=2*(M-h)*T*D);
             check((3*h-M)*O<=(M-h)*T*D);
+            for (Int c: total) check(c<=scale*(N-2*h)*T);
         }
+        check(192*(-b-T)<=M && -80*T<=M && 500*(b-T)<=23*M &&
+              36*(2*b-T)<=5*M && 3*(3*b-T)<=M);
         check(156*(-b-T)<=M && -32*T<=M && 12*(b-T)<=M &&
               6*(2*b-T)<=M && 3*(3*b-T)<=M);
     }
@@ -120,6 +145,9 @@ struct Run {
         ++families;
         max_size=std::max(max_size,m);
         check(w>=limit[m]);
+        // The original family and the family obtained by adjoining the empty set.
+        check(m<64 && w>=cut_floor[m]);
+        if (m+1>=5) check(w>=cut_floor[m+1]);
         above_two+=(w>=strong[m]);
         dense+=(25*m>=N);
         int u=n*m-2*w;

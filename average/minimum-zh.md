@@ -2,6 +2,8 @@
 
 **未经独立人工同行评审的 AI 研究稿。** [English](minimum.md) · [Lean 主定理](../formal/Frankl/ShadowCriterion.lean) · [核验范围](verification.md#minimum-shadow)
 
+后续[截断证明](truncation-zh.md)把常数提高到 $71/47$，可按全体行计算，也可先补入空集。
+
 设 $\mathcal F$ 是由有限集组成的有限并封闭族，成员互异，且至少有一个非空成员。记
 $$
  m=|\mathcal F\setminus\{\varnothing\}|,\qquad

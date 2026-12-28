@@ -8625,9 +8625,420 @@ Frankl.MinimumShadow.abundant_integer.{u_1} {α : Type u_1} [DecidableEq α] {P 
     2 ^ (10 * ∑ X ∈ P, X.card) ≤
       (Finset.erase P ∅).card ^ (5 * (Finset.erase P ∅).card) * 2 ^ (14 * (Finset.erase P ∅).card)) :
   ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+'Frankl.Truncation.paid_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.paid_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.paid_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.cut_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.paid_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.cut_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.cap_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.incoming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.off_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.staying' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.leaving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.group_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.outgoing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.at_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.cut_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.cut_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.cut_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.defect_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.tau_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.cap_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.cap_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.class_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.supporting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.regular_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.regular_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.bill_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.small_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.middle_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.large_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.valid_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.Valid.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.Valid.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.two_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.two_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.one_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.one_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.zero_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.zero_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.negative_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.negative_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.below_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.above_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.Table.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.log_eighteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.levels_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.per_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.real_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.lower_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.log_six_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.fifth_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.scale_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.cutoff_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.sparse_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.cutoff_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.cost_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.total_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.unrounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.no_integer_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.log_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.strict_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.integer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.strict_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.abundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Truncation.abundant_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Truncation.paid_nonneg.{u_1} {α : Type u_1} [DecidableEq α] (A : Frankl.CubeFamily α) (t : ℝ) (Y : Finset α) :
+  0 ≤ Frankl.Truncation.paid A t Y
+Frankl.Truncation.paid_decreases.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} (c : Frankl.Closed A)
+  (t : ℝ) (Y : Finset α) (i : α) : Frankl.Truncation.paid A t (insert i Y) ≤ Frankl.Truncation.paid A t Y
+Frankl.Truncation.paid_zero.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {Y : Finset α} (t : ℝ)
+  (z : Frankl.Classes.w A Y = 0) : Frankl.Truncation.paid A t Y = 0
+Frankl.Truncation.cut_zero.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {Y : Finset α} {t : ℝ}
+  (ht : 0 ≤ t) (z : Frankl.Classes.w A Y = 0) : Frankl.Truncation.cut A t Y = 0
+Frankl.Truncation.paid_value.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X Y : Finset α} (x : X ∈ A)
+  (g : Y ∈ Frankl.gens A X) (t : ℝ) :
+  Frankl.Truncation.paid A t Y = Frankl.tau (t * ↑(Frankl.gens A X).card) / ↑(Frankl.gens A X).card
+Frankl.Truncation.cut_value.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X Y : Finset α} (x : X ∈ A)
+  (g : Y ∈ Frankl.gens A X) (t : ℝ) :
+  Frankl.Truncation.cut A t Y = max (1 - t * ↑(Frankl.gens A X).card) 0 / ↑(Frankl.gens A X).card
+Frankl.Truncation.cap_mass.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X : Finset α} (x : X ∈ A)
+  (t : ℝ) : ∑ Y ∈ Frankl.gens A X, Frankl.Truncation.capped A t Y = min 1 (t * ↑(Frankl.gens A X).card)
+Frankl.Truncation.combine.{u_1} {α : Type u_1} [DecidableEq α] (A : Frankl.CubeFamily α) (t : ℝ) (y : Finset α) :
+  Frankl.Truncation.cut A t y + Frankl.Truncation.capped A t y = Frankl.Classes.w A y
+Frankl.Truncation.incoming.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X Y Z V : Finset α} {i : α}
+  {E : α → Frankl.CubeFamily α} (m : Frankl.Classes.Matches V A E) (h : A ⊆ V.powerset) (x : X ∈ A)
+  (g : Y ∈ Frankl.gens A X) (z : Z ∈ A) (u : insert i Y ∈ Frankl.gens A Z) (t : ℝ) :
+  Frankl.Truncation.receipt V A E t Y i = ↑(Frankl.extra i X Z).card * Frankl.Truncation.paid A t (insert i Y)
+Frankl.Truncation.off_support.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {Y V : Finset α} {i : α}
+  {E : α → Frankl.CubeFamily α} {t : ℝ} (c : Frankl.Closed A) (ht : 0 ≤ t) (u : ¬∃ X ∈ A, Y ∈ Frankl.gens A X) :
+  Frankl.Truncation.net V A E t Y i = 0
+Frankl.Truncation.staying.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X Y V : Finset α} {i : α}
+  {E : α → Frankl.CubeFamily α} (m : Frankl.Classes.Matches V A E) (h : A ⊆ V.powerset) (x : X ∈ A)
+  (g : Y ∈ Frankl.gens A X) (hi : i ∈ X) (t : ℝ) : Frankl.Truncation.net V A E t Y i = 0
+Frankl.Truncation.leaving.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X Y V : Finset α} {i : α}
+  {E : α → Frankl.CubeFamily α} {t : ℝ} (ht : 0 ≤ t) (x : X ∈ A) (g : Y ∈ Frankl.gens A X) (hi : i ∉ X)
+  (out : ¬∃ Z ∈ A, insert i X ⊆ Z) : 0 ≤ Frankl.Truncation.net V A E t Y i
+Frankl.Truncation.group_value.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X Z V : Finset α} {i : α}
+  {E : α → Frankl.CubeFamily α} (m : Frankl.Classes.Matches V A E) (h : A ⊆ V.powerset) (t : ℝ) (z : Z ∈ A)
+  (a : X ∈ Frankl.arrows A Z i) :
+  ∑ Y ∈ Frankl.gens A X, Frankl.Truncation.net V A E t Y i = ∑ D ∈ A, Frankl.Truncation.credit A t i X D
+Frankl.Truncation.outgoing.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X V : Finset α}
+  {E : α → Frankl.CubeFamily α} {t : ℝ} (c : Frankl.Closed A) (m : Frankl.Classes.Matches V A E) (h : A ⊆ V.powerset)
+  (ht : 0 ≤ t) (x : X ∈ A) (i : α) :
+  ∑ Z ∈ A, Frankl.Truncation.credit A t i X Z ≤ ∑ Y ∈ Frankl.gens A X, Frankl.Truncation.net V A E t Y i
+Frankl.Truncation.at_target.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {Z : Finset α}
+  (c : Frankl.Closed A) (t : ℝ) (z : Z ∈ A) (i : α) : 0 ≤ ∑ X ∈ A, Frankl.Truncation.credit A t i X Z
+Frankl.Truncation.cut_direction.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {E : α → Frankl.CubeFamily α} {t : ℝ} (c : Frankl.Closed A) (m : Frankl.Classes.Matches V A E) (h : A ⊆ V.powerset)
+  (ht : 0 ≤ t) (i : α) : 0 ≤ ∑ Y ∈ V.powerset, Frankl.Truncation.net V A E t Y i
+Frankl.Truncation.cut_event.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {j : α}
+  {E : α → Frankl.CubeFamily α} {u v : ℕ} (t : ℝ) (c : Frankl.Closed A) (s : Frankl.MinimumShadow.Admits V E u v)
+  (hj : j ∈ V) :
+  (↑u * ∑ y ∈ V.powerset, if y ∈ E j then Frankl.Truncation.paid A t y else 0) ≤
+    ↑v * ∑ i ∈ V, ∑ y ∈ V.powerset, ↑(Frankl.enter (E j) y i) * Frankl.Truncation.paid A t (insert i y)
+Frankl.Truncation.cut_entry.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {E : α → Frankl.CubeFamily α} {u v : ℕ} (t : ℝ) (c : Frankl.Closed A) (s : Frankl.MinimumShadow.Admits V E u v) :
+  ↑u * ∑ y ∈ V.powerset, Frankl.Truncation.defect V A E t y ≤
+    ↑v * ∑ i ∈ V, ∑ y ∈ V.powerset, Frankl.Truncation.receipt V A E t y i
+Frankl.Truncation.payment.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {E : α → Frankl.CubeFamily α} {u v : ℕ} {t : ℝ} (c : Frankl.Closed A) (m : Frankl.Classes.Matches V A E)
+  (a : A ⊆ V.powerset) (s : Frankl.MinimumShadow.Admits V E u v) (vp : 0 < v) (ht : 0 ≤ t) :
+  2 * (↑u / ↑v) * ∑ Y ∈ V.powerset, Frankl.Truncation.defect V A E t Y ≤
+    Frankl.Truncation.varSum V (Frankl.Truncation.cut A t)
+Frankl.Truncation.defect_eq.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X Y V : Finset α}
+  {E : α → Frankl.CubeFamily α} (m : Frankl.Classes.Matches V A E) (h : A ⊆ V.powerset) (x : X ∈ A)
+  (g : Y ∈ Frankl.gens A X) (t : ℝ) : Frankl.Truncation.defect V A E t Y = ↑(X \ Y).card * Frankl.Truncation.paid A t Y
+Frankl.Truncation.tau_bounds (u : ℝ) : 0 ≤ Frankl.tau u ∧ Frankl.tau u ≤ 1
+Frankl.Truncation.remaining.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {E : α → Frankl.CubeFamily α} {γ : ℝ} (m : Frankl.Classes.Matches V A E) (a : A ⊆ V.powerset) (t : ℝ) (_p : 0 ≤ γ)
+  (q : γ ≤ 1) :
+  2 * ∑ Y ∈ V.powerset, Frankl.Classes.missing V A E Y - 2 * γ * ∑ Y ∈ V.powerset, Frankl.Truncation.defect V A E t Y ≤
+    ∑ X ∈ A, Frankl.Truncation.unpaid t γ (Frankl.gens A X).card
+Frankl.Truncation.cap_levels.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {t : ℝ}
+  (c : Frankl.Closed A) (p : Frankl.ClassAverage.Expansion V.card (Frankl.ClassAverage.domain A).card 2) (ht : 0 ≤ t) :
+  ∑ Y ∈ V.powerset, Frankl.Truncation.capped A t Y * (2 + 2 * ↑Y.card - ↑V.card) ≤ 0
+Frankl.Truncation.cap_variation.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {t : ℝ}
+  (c : Frankl.Closed A) (a : A ⊆ V.powerset)
+  (p : Frankl.ClassAverage.Expansion V.card (Frankl.ClassAverage.domain A).card 2) (ht : 0 ≤ t) :
+  2 * ∑ X ∈ A, min 1 (t * ↑(Frankl.gens A X).card) ≤ Frankl.Truncation.varSum V (Frankl.Truncation.capped A t)
+Frankl.Truncation.class_bound.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {E : α → Frankl.CubeFamily α} {u v : ℕ} {t : ℝ} (c : Frankl.Closed A) (m : Frankl.Classes.Matches V A E)
+  (a : A ⊆ V.powerset) (p : Frankl.ClassAverage.Expansion V.card (Frankl.ClassAverage.domain A).card 2)
+  (s : Frankl.MinimumShadow.Admits V E u v) (uv : u ≤ v) (vp : 0 < v) (ht : 0 ≤ t) :
+  ∑ X ∈ A, Frankl.Truncation.unitCost t (↑u / ↑v) (Frankl.gens A X).card ≤ ∑ X ∈ A, (↑V.card - 2 * ↑X.card)
+Frankl.Truncation.priced.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {u v : ℕ}
+  (p : B ⊆ V.powerset) (h : Frankl.LocalWeights.Stable A B) (small : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card)
+  (s : Frankl.MinimumShadow.Admits V (Frankl.StopEvents.avoid V A B) u v) (uv : u ≤ v) (vp : 0 < v) :
+  Frankl.Truncation.Priced (Frankl.StopEvents.dual V B) (Frankl.MinimumShadow.surplus V B) (↑u / ↑v)
+Frankl.Truncation.supporting {N h : ℝ} (n : 0 < N) (l : N ≤ 6 * h) (s : 3 * h ≤ N) :
+  Frankl.Truncation.Rates (N / h) (max (N / (2 * (N - h))) (2 * h / (N - h)))
+Frankl.Truncation.parameters.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (h : Frankl.LocalWeights.Stable A B) (d : Frankl.MinimumShadow.Controls V A B)
+  (l : 2 ^ V.card ≤ 6 * (Frankl.UnionImage.cone V B).card) (s : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) :
+  ∃ z γ,
+    Frankl.Truncation.Rates z γ ∧
+      z * ↑(Frankl.ClassAverage.domain (Frankl.StopEvents.dual V B)).card = 2 ^ V.card ∧
+        Frankl.Truncation.Priced (Frankl.StopEvents.dual V B) (Frankl.MinimumShadow.surplus V B) γ
+Frankl.Truncation.regular_zero : Frankl.Truncation.Regular 0
+Frankl.Truncation.regular_pow (r : ℕ) (h : r ≤ 6) : Frankl.Truncation.Regular (1 / 2 ^ r)
+Frankl.Truncation.bill_mono {t L x u v γ : ℝ} (g : γ ≤ 1) (s : u ≤ v) :
+  Frankl.Truncation.bill L γ t x u ≤ Frankl.Truncation.bill L γ t x v
+Frankl.Truncation.small_bill {t x : ℝ} (h : t * x ≤ 1) (L γ y : ℝ) :
+  Frankl.Truncation.bill L γ t x y = L - 2 * t * x + (1 - γ) * y
+Frankl.Truncation.middle_bill {t x : ℝ} (l : 1 ≤ t * x) (h : t * x ≤ 2) (L γ y : ℝ) :
+  Frankl.Truncation.bill L γ t x y = L - 2 + (1 - γ * (2 - t * x)) * y
+Frankl.Truncation.large_bill {t x : ℝ} (h : 2 ≤ t * x) (L γ y : ℝ) : Frankl.Truncation.bill L γ t x y = L - 2 + y
+Frankl.Truncation.chord {a t L γ : ℝ} (r : Frankl.Truncation.Regular t) (g : 0 ≤ γ) (s : 0 ≤ a) (u : a ≤ 1) (k : ℕ) :
+  Frankl.Truncation.bill L γ t ((1 + a) * 2 ^ k) (↑k + a) ≤
+    (1 - a) * Frankl.Truncation.bill L γ t (2 ^ k) ↑k + a * Frankl.Truncation.bill L γ t (2 ^ (k + 1)) (↑k + 1)
+Frankl.Truncation.tail {t L x γ : ℝ} (r : Frankl.Truncation.Regular t) (g : 0 ≤ γ) (s : 128 ≤ x) :
+  Frankl.Truncation.bill L γ t x (6 + x / 128) ≤ Frankl.Truncation.bill L γ t 128 7 + (x - 128) / 128
+Frankl.Truncation.valid_bill.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {t γ z T : ℝ}
+  (q : Frankl.Truncation.Priced C T γ) (r : Frankl.Truncation.Rates z γ) (L : ℝ) (d : Frankl.Truncation.Regular t) :
+  Frankl.Truncation.Valid C L T (Frankl.Truncation.bill L γ t)
+Frankl.Truncation.blend.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {p L T : ℝ} {f g : ℝ → ℝ → ℝ}
+  (s : Frankl.Truncation.Valid C L T f) (t : Frankl.Truncation.Valid C L T g) (h : 0 ≤ p) (k : p ≤ 1) :
+  Frankl.Truncation.Valid C L T (Frankl.Truncation.mix p f g)
+Frankl.Truncation.Valid.point.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {L T R : ℝ} {f : ℝ → ℝ → ℝ}
+  (s : Frankl.Truncation.Valid C L T f) (r : Frankl.Truncation.Checks f R) (j : ℕ) (p : 0 < j) :
+  f (↑j) (Frankl.ClassAverage.omissions j) ≤ R * ↑j
+Frankl.Truncation.Valid.bound.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {L T R : ℝ} {f : ℝ → ℝ → ℝ}
+  (s : Frankl.Truncation.Valid C L T f) (r : Frankl.Truncation.Checks f R) :
+  L * ↑(Finset.card C) - T ≤ R * ↑(Frankl.ClassAverage.domain C).card
+Frankl.Truncation.two_valid.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {z γ T : ℝ}
+  (q : Frankl.Truncation.Priced C T γ) (r : Frankl.Truncation.Rates z γ) :
+  Frankl.Truncation.Valid C 2 T (Frankl.Truncation.twoBill γ)
+Frankl.Truncation.two_checks {z γ : ℝ} (r : Frankl.Truncation.Rates z γ) :
+  Frankl.Truncation.Checks (Frankl.Truncation.twoBill γ) (5 / 36 * z)
+Frankl.Truncation.one_valid.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {z γ T : ℝ}
+  (q : Frankl.Truncation.Priced C T γ) (r : Frankl.Truncation.Rates z γ) :
+  Frankl.Truncation.Valid C 1 T (Frankl.Truncation.oneBill γ)
+Frankl.Truncation.one_checks {z γ : ℝ} (r : Frankl.Truncation.Rates z γ) :
+  Frankl.Truncation.Checks (Frankl.Truncation.oneBill γ) (23 / 500 * z)
+Frankl.Truncation.zero_valid.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {z γ T : ℝ}
+  (q : Frankl.Truncation.Priced C T γ) (r : Frankl.Truncation.Rates z γ) :
+  Frankl.Truncation.Valid C 0 T (Frankl.Truncation.zeroBill γ)
+Frankl.Truncation.zero_checks {z γ : ℝ} (r : Frankl.Truncation.Rates z γ) :
+  Frankl.Truncation.Checks (Frankl.Truncation.zeroBill γ) (1 / 80 * z)
+Frankl.Truncation.negative_valid.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {z γ T : ℝ}
+  (q : Frankl.Truncation.Priced C T γ) (r : Frankl.Truncation.Rates z γ) :
+  Frankl.Truncation.Valid C (-1) T (Frankl.Truncation.negativeBill γ)
+Frankl.Truncation.negative_checks {z γ : ℝ} (r : Frankl.Truncation.Rates z γ) :
+  Frankl.Truncation.Checks (Frankl.Truncation.negativeBill γ) (1 / 192 * z)
+Frankl.Truncation.below_sixth {N h b o T : ℝ} (f : Frankl.MinimumShadow.Facts N h b o T) (s : 6 * h ≤ N) :
+  Frankl.Truncation.Upper N b T
+Frankl.Truncation.above_sixth.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {T z γ : ℝ}
+  (q : Frankl.Truncation.Priced C T γ) (r : Frankl.Truncation.Rates z γ) :
+  Frankl.Truncation.Upper (z * ↑(Frankl.ClassAverage.domain C).card) (↑(Finset.card C)) T
+Frankl.Truncation.upper.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (h : Frankl.LocalWeights.Stable A B) (d : Frankl.MinimumShadow.Controls V A B)
+  (s : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) :
+  Frankl.Truncation.Upper (2 ^ V.card) (↑(Finset.card B)) (Frankl.MinimumShadow.surplus V B)
+Frankl.Truncation.Table.extend {N h b o n a x y : ℝ} (s : Frankl.Truncation.Table N n a x)
+  (f : Frankl.MinimumShadow.Facts N h b o (2 * y - n * b)) (t : b ≤ h)
+  (g : Frankl.Truncation.Upper N b (2 * y - n * b)) : Frankl.Truncation.Table (N * 2) (n + 1) (a + b) (x + y + b)
+Frankl.Truncation.table.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (e : ∅ ∉ P) (V : Finset α) :
+  Frankl.Truncation.Table (2 ^ V.card) (↑V.card) (↑(P ∩ V.powerset).card) (Frankl.AverageGap.mass (P ∩ V.powerset))
+Frankl.Truncation.log_eighteen : 25 / 6 ≤ Frankl.AverageGap.lg 18
+Frankl.Truncation.dense {n : ℕ} {m w : ℝ} (s : Frankl.Truncation.Table (2 ^ n) (↑n) m w) (size : 2 ^ n ≤ 32 * m) :
+  m * Frankl.AverageGap.lg m + 142 / 47 * m < 2 * w
+Frankl.Truncation.levels_real.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {β : ℝ}
+  (c : Frankl.Closed A) (s : Frankl.Truncation.Expands V.card (Frankl.ClassAverage.domain A).card β) :
+  ∑ Y ∈ V.powerset, Frankl.Classes.w A Y * (β + 2 * ↑Y.card - ↑V.card) ≤ 0
+Frankl.Truncation.per_class.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X : Finset α} (β : ℝ)
+  (x : X ∈ A) (n : ℕ) :
+  β + 2 * ↑X.card - ↑n - Frankl.ClassAverage.omissions (Frankl.gens A X).card ≤
+    ∑ Y ∈ Frankl.gens A X, Frankl.Classes.w A Y * (β + 2 * ↑Y.card - ↑n)
+Frankl.Truncation.real_bound.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {β : ℝ}
+  (p : P ⊆ V.powerset) (c : Frankl.LocalWeights.Joined P)
+  (s : Frankl.Truncation.Expands V.card (Frankl.UnionImage.cone V P).card β) :
+  β * ↑(Finset.card P) - Frankl.MinimumShadow.cost (Frankl.StopEvents.dual V P) ≤ Frankl.MinimumShadow.surplus V P
+Frankl.Truncation.cutoff (n j : ℕ) (g : 26 * j ≤ 5 * 2 ^ n) : 13 * j + 10 * Frankl.F j ≤ 5 * (n * j)
+Frankl.Truncation.lower_cutoff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (c : Frankl.LocalWeights.Joined P)
+  (s : 26 * (Frankl.UnionImage.cone V P).card ≤ 5 * 2 ^ V.card) :
+  13 / 5 * ↑(Finset.card P) - Frankl.MinimumShadow.cost (Frankl.StopEvents.dual V P) ≤ Frankl.MinimumShadow.surplus V P
+Frankl.Truncation.log_six_fifths : Frankl.AverageGap.lg (6 / 5) ≤ 116 / 441
+Frankl.Truncation.fifth_charge {b a q : ℝ} (ha : 0 ≤ a) (hb : 0 < b) (hq : a ≤ q) (size : 5 * b ≤ q) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a ≤ b * Frankl.AverageGap.lg q + 232 / 147 * b
+Frankl.Truncation.scale_charge {b q : ℝ} (p : 0 < b) (s : 3 * b ≤ q) :
+  (q + 8 * b / 21) * (Frankl.AverageGap.lg (q + b) - Frankl.AverageGap.lg q) ≤ 29 / 20 * b
+Frankl.Truncation.cutoff_charge {b a q : ℝ} (a0 : 0 ≤ a) (p : 0 < b) (s : a ≤ q) (v : 3 * b ≤ q) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a ≤
+    b * (8 / 21 * Frankl.AverageGap.lg q + 13 / 21 * Frankl.AverageGap.lg (a + b) + 29 / 20)
+Frankl.Truncation.sparse_width (n : ℕ) (m : ℝ) (h : 0 < m) (s : 32 * m ≤ 2 ^ n * 2) : Frankl.AverageGap.lg m + 4 ≤ ↑n
+Frankl.Truncation.cutoff_rate {N h b o T : ℝ} (f : Frankl.MinimumShadow.Facts N h b o T) (large : 5 * N ≤ 26 * h) :
+  -(8 / 21) * o ≤ T
+Frankl.Truncation.increment.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) (p : B ⊆ V.powerset) (j : Frankl.LocalWeights.Stable A B)
+  (small : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) (d : Frankl.MinimumShadow.Controls V A B)
+  (size : 32 * (↑(Finset.card A) + ↑(Finset.card B)) ≤ 2 ^ V.card * 2) :
+  (↑(Finset.card A) + ↑(Finset.card B)) * Frankl.AverageGap.lg (↑(Finset.card A) + ↑(Finset.card B)) -
+        ↑(Finset.card A) * Frankl.AverageGap.lg ↑(Finset.card A) +
+      142 / 47 * ↑(Finset.card B) ≤
+    2 * (Frankl.AverageGap.mass B + ↑(Finset.card B))
+Frankl.Truncation.cost_part.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (e : ∅ ∉ P) (V : Finset α) :
+  ↑(P ∩ V.powerset).card * Frankl.AverageGap.lg ↑(P ∩ V.powerset).card + 142 / 47 * ↑(P ∩ V.powerset).card ≤
+    2 * Frankl.AverageGap.mass (P ∩ V.powerset)
+Frankl.Truncation.total_gap.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (e : ∅ ∉ P) :
+  ↑(Finset.card P) * Frankl.AverageGap.lg ↑(Finset.card P) + 142 / 47 * ↑(Finset.card P) ≤ 2 * Frankl.AverageGap.mass P
+Frankl.Truncation.unrounded.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) :
+  ↑(Finset.erase P ∅).card * Frankl.AverageGap.lg ↑(Finset.erase P ∅).card + 142 / 47 * ↑(Finset.erase P ∅).card ≤
+    2 * Frankl.AverageGap.mass P
+Frankl.Truncation.no_integer_tie {m w : ℕ} (p : 0 < m) : m ^ (47 * m) * 2 ^ (142 * m) ≠ 2 ^ (94 * w)
+Frankl.Truncation.log_price {m : ℕ} (p : 0 < m) :
+  Real.log (↑m ^ (47 * m) * 2 ^ (142 * m)) = 47 * (↑m * Frankl.AverageGap.lg ↑m + 142 / 47 * ↑m) * Real.log 2
+Frankl.Truncation.exact_test {m w : ℕ} (p : 0 < m) :
+  ↑m * Frankl.AverageGap.lg ↑m + 142 / 47 * ↑m ≤ 2 * ↑w ↔ m ^ (47 * m) * 2 ^ (142 * m) < 2 ^ (94 * w)
+Frankl.Truncation.strict_test {m w : ℕ} (p : 0 < m) (s : m ^ (47 * m) * 2 ^ (142 * m) < 2 ^ (94 * w)) :
+  ↑m * Frankl.AverageGap.lg ↑m + 142 / 47 * ↑m < 2 * ↑w
+Frankl.Truncation.integer_gap.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty) (r : Frankl.ConeGap.Reduces P) :
+  (Finset.erase P ∅).card ^ (47 * (Finset.erase P ∅).card) * 2 ^ (142 * (Finset.erase P ∅).card) <
+    2 ^ (94 * ∑ X ∈ P, X.card)
+Frankl.Truncation.strict_average.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty) (r : Frankl.ConeGap.Reduces P) :
+  Real.log ↑(Finset.erase P ∅).card / (2 * Real.log 2) + 71 / 47 < (∑ X ∈ P, ↑X.card) / ↑(Finset.erase P ∅).card
+Frankl.Truncation.abundant.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low :
+    (∑ X ∈ P, ↑X.card) / ↑(Finset.erase P ∅).card ≤ Real.log ↑(Finset.erase P ∅).card / (2 * Real.log 2) + 71 / 47) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.Truncation.abundant_integer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low :
+    2 ^ (94 * ∑ X ∈ P, X.card) ≤
+      (Finset.erase P ∅).card ^ (47 * (Finset.erase P ∅).card) * 2 ^ (142 * (Finset.erase P ∅).card)) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+'Frankl.CountAll.int_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.whole_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.zero_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.as_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.low_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.top_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.initial_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.small_logs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.seven_or_less' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.short_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.exact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.full_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.abundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.abundant_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.empty_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.augmented_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.augmented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.CountAll.augmented_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.CountAll.int_top {n b y : ℕ} {h o : ℝ} (f : Frankl.MinimumShadow.Facts (2 ^ n) h (↑b) o (2 * ↑y - ↑n * ↑b))
+  (t : ↑b ≤ h) (g : Frankl.Truncation.Upper (2 ^ n) (↑b) (2 * ↑y - ↑n * ↑b)) : Frankl.CountAll.Top n b y
+Frankl.CountAll.extend {n a b x y : ℕ} (lo : Frankl.CountAll.Discrete n a x) (hi : Frankl.CountAll.Top n b y) :
+  Frankl.CountAll.Discrete (n + 1) (a + b) (x + y + b)
+Frankl.CountAll.whole_weight.{u_1} {α : Type u_1} (P : Frankl.CubeFamily α) :
+  ↑(∑ X ∈ P, X.card) = Frankl.AverageGap.mass P
+Frankl.CountAll.zero_dimension.{u_1} {α : Type u_1} [DecidableEq α] (P : Frankl.CubeFamily α) :
+  Frankl.CountAll.Discrete 0 (P ∩ ∅.powerset).card (∑ X ∈ P ∩ ∅.powerset, X.card)
+Frankl.CountAll.discrete.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (V : Finset α) :
+  Frankl.CountAll.Discrete V.card (P ∩ V.powerset).card (∑ X ∈ P ∩ V.powerset, X.card)
+Frankl.CountAll.tight {n : ℕ} (large : 8 ≤ n) : Frankl.CountAll.Tight n
+Frankl.CountAll.as_table {n m u : ℕ} (d : Frankl.CountAll.Discrete n m u) (large : 8 ≤ n) :
+  Frankl.Truncation.Table (2 ^ n) ↑n ↑m ↑u
+Frankl.CountAll.tiny {n : ℕ} (h : n ≤ 4) : (Frankl.CountAll.bounds n).count ≤ 4
+Frankl.CountAll.low_dimensions {n m u : ℕ} (d : Frankl.CountAll.Discrete n m u) (small : n ≤ 7) (size : 7 ≤ m) :
+  m ≤ 40 ∧ 8 * m ≤ 2 * u + 15 ∧ 9 * m ≤ 2 * u + 27 ∧ 10 * m ≤ 2 * u + 48
+Frankl.CountAll.top_size.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined A) (r : Frankl.ConeGap.Reduces A) (m : 5 ≤ Finset.card A) : ∃ X ∈ A, 5 ≤ X.card
+Frankl.CountAll.initial_mass.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined A) (r : Frankl.ConeGap.Reduces A) (m : 5 ≤ Finset.card A) :
+  3 * ↑(Finset.card A) - 1 ≤ Frankl.AverageGap.mass A
+Frankl.CountAll.small_logs :
+  Frankl.AverageGap.lg 5 ≤ 5 / 2 ∧ Frankl.AverageGap.lg 6 ≤ 13 / 5 ∧ Frankl.AverageGap.lg 7 ≤ 17 / 6
+Frankl.CountAll.initial.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined A) (r : Frankl.ConeGap.Reduces A) (lo : 5 ≤ Finset.card A) (hi : Finset.card A ≤ 6) :
+  Frankl.CountAll.required ↑(Finset.card A) ≤ 2 * Frankl.AverageGap.mass A
+Frankl.CountAll.seven_or_less {n m u : ℕ} (d : Frankl.CountAll.Discrete n m u) (small : n ≤ 7) (size : 7 ≤ m) :
+  Frankl.CountAll.required ↑m ≤ 2 * ↑u
+Frankl.CountAll.short.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} (cl : Frankl.LocalWeights.Joined A)
+  (r : Frankl.ConeGap.Reduces A) (size : Finset.card A ≤ 4) :
+  ↑(Finset.card A) * Frankl.AverageGap.lg ↑(Finset.card A) + 4 * (↑(Finset.card A) - 1) ≤ 2 * Frankl.AverageGap.mass A
+Frankl.CountAll.short_step {a b x y : ℝ} (u : a ≤ 4) (v : 7 ≤ a + b)
+  (cost : a * Frankl.AverageGap.lg a + 4 * (a - 1) ≤ 2 * x)
+  (price : b * (Frankl.AverageGap.lg b / 2 + 1 + Frankl.AverageGap.lg 3 / 2) ≤ y) :
+  Frankl.CountAll.required (a + b) ≤ 2 * (x + y + b)
+Frankl.CountAll.step.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (cl : Frankl.LocalWeights.Joined A) (r : Frankl.ConeGap.Reduces A) (a : A ⊆ V.powerset) (p : B ⊆ V.powerset)
+  (j : Frankl.LocalWeights.Stable A B) (s : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card)
+  (d : Frankl.MinimumShadow.Controls V A B) (size : 7 ≤ ↑(Finset.card A) + ↑(Finset.card B))
+  (lo : 32 * (↑(Finset.card A) + ↑(Finset.card B)) ≤ 2 ^ V.card * 2)
+  (ih : 5 ≤ Finset.card A → Frankl.CountAll.required ↑(Finset.card A) ≤ 2 * Frankl.AverageGap.mass A) :
+  Frankl.CountAll.required (↑(Finset.card A) + ↑(Finset.card B)) ≤
+    2 * (Frankl.AverageGap.mass A + Frankl.AverageGap.mass B + ↑(Finset.card B))
+Frankl.CountAll.internal.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (V : Finset α) (m : 5 ≤ (P ∩ V.powerset).card) :
+  Frankl.CountAll.required ↑(P ∩ V.powerset).card ≤ 2 * Frankl.AverageGap.mass (P ∩ V.powerset)
+Frankl.CountAll.full.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} (cl : Frankl.LocalWeights.Joined P)
+  (r : Frankl.ConeGap.Reduces P) (m : 5 ≤ Finset.card P) :
+  Frankl.CountAll.required ↑(Finset.card P) ≤ 2 * Frankl.AverageGap.mass P
+Frankl.CountAll.exact_bound.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (m : 5 ≤ Finset.card P) :
+  Finset.card P ^ (47 * Finset.card P) * 2 ^ (142 * Finset.card P) < 2 ^ (94 * ∑ X ∈ P, X.card)
+Frankl.CountAll.full_gap.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (m : 5 ≤ Finset.card P) :
+  Real.log ↑(Finset.card P) / (2 * Real.log 2) + 71 / 47 < (∑ X ∈ P, ↑X.card) / ↑(Finset.card P)
+Frankl.CountAll.abundant.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : (∑ X ∈ P, ↑X.card) / ↑(Finset.card P) ≤ Real.log ↑(Finset.card P) / (2 * Real.log 2) + 71 / 47) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.CountAll.abundant_integer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : 2 ^ (94 * ∑ X ∈ P, X.card) ≤ Finset.card P ^ (47 * Finset.card P) * 2 ^ (142 * Finset.card P)) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.CountAll.empty_strict.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (r : Frankl.AverageGap.Strict P) : Frankl.AverageGap.Strict (insert ∅ P)
+Frankl.CountAll.augmented_gap.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty) (r : Frankl.AverageGap.Strict P) :
+  (insert ∅ P).card ^ (47 * (insert ∅ P).card) * 2 ^ (142 * (insert ∅ P).card) < 2 ^ (94 * ∑ X ∈ P, X.card)
+Frankl.CountAll.augmented.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : (∑ X ∈ P, ↑X.card) / ↑(insert ∅ P).card ≤ Real.log ↑(insert ∅ P).card / (2 * Real.log 2) + 71 / 47) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.CountAll.augmented_integer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : 2 ^ (94 * ∑ X ∈ P, X.card) ≤ (insert ∅ P).card ^ (47 * (insert ∅ P).card) * 2 ^ (142 * (insert ∅ P).card)) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
 replaying Frankl
 replaying Frankl.SignalSign
 replaying Frankl.LimitRates
+replaying Frankl.IntegerScores
+replaying Frankl.RoundedScores
 replaying Frankl.MassLines
 replaying Frankl.CouplingCost
 replaying Frankl.CommonSlope
@@ -8645,6 +9056,7 @@ replaying Frankl.SignatureBands
 replaying Frankl.Hidden
 replaying Frankl.SignalGram
 replaying Frankl.Cone
+replaying Frankl.CutChord
 replaying Frankl.DoubleProjection
 replaying Frankl.TriangleSort
 replaying Frankl.SignalCap
@@ -8654,6 +9066,8 @@ replaying Frankl.CommonParabola
 replaying Frankl.BinaryVariance
 replaying Frankl.CouplingVariation
 replaying Frankl.Dozen
+replaying Frankl.FullCriterion
+replaying Frankl.CutWeights
 replaying Frankl.CommonKL
 replaying Frankl.Moments
 replaying Frankl.Tent
@@ -8671,11 +9085,14 @@ replaying Frankl.SignalHistory
 replaying Frankl.BlockLift
 replaying Frankl.Finite
 replaying Frankl.Eleven
+replaying Frankl.CutCharge
 replaying Frankl.CommonBlocks
 replaying Frankl.Rising
+replaying Frankl.RealExpansion
 replaying Frankl.StopRanks
 replaying Frankl.SignalTree
 replaying Frankl.Subcubes
+replaying Frankl.InitialRows
 replaying Frankl.TrianglePrice
 replaying Frankl.RankBoundary
 replaying Frankl.ClassLines
@@ -8711,17 +9128,20 @@ replaying Frankl.StopEvents
 replaying Frankl.CommonMean
 replaying Frankl.LabelledMatch
 replaying Frankl.PowerGap
+replaying Frankl.CutInduction
 replaying Frankl.Harris
 replaying Frankl.ClassInduction
 replaying Frankl.CommonCoarse
 replaying Frankl.Transfer
 replaying Frankl.Intrinsic
 replaying Frankl.DyadicWitness
+replaying Frankl.CutCost
 replaying Frankl.GoldenRemainder
 replaying Frankl.SixTail
 replaying Frankl.RareBlock
 replaying Frankl.Prefix
 replaying Frankl.SignalMean
+replaying Frankl.FullRows
 replaying Frankl.FractionalEntry
 replaying Frankl.BinaryGrowth
 replaying Frankl.LocalWeights
@@ -8734,6 +9154,7 @@ replaying Frankl.TriangleAverage
 replaying Frankl.BlockTrace
 replaying Frankl.CubeMetric
 replaying Frankl.WeakBias
+replaying Frankl.CutTransfer
 replaying Frankl.CouplingRate
 replaying Frankl.Delayed
 replaying Frankl.CommonTree
@@ -8748,6 +9169,7 @@ replaying Frankl.GeneratorMean
 replaying Frankl.DeletionLists
 replaying Frankl.Stabilize
 replaying Frankl.UpperRanks
+replaying Frankl.CompleteRows
 replaying Frankl.CommonCount
 replaying Frankl.SignalSplit
 replaying Frankl.WitnessChains
@@ -8768,6 +9190,7 @@ replaying Frankl.WeightedBit
 replaying Frankl.RetainedLoss
 replaying Frankl.InsideDensity
 replaying Frankl.StabilityRate
+replaying Frankl.CutTables
 replaying Frankl.SixEdges
 replaying Frankl.Profile
 replaying Frankl.Reserve
@@ -8788,6 +9211,7 @@ replaying Frankl.SparseCharge
 replaying Frankl.RankTransfer
 replaying Frankl.WeightSecants
 replaying Frankl.HalfProfile
+replaying Frankl.CutBudget
 replaying Frankl.Information
 replaying Frankl.JointRow
 replaying Frankl.ThirdCone
@@ -8795,6 +9219,7 @@ replaying Frankl.ThreeMarks
 replaying Frankl.Fibre
 replaying Frankl.StopProfile
 replaying Frankl.SmallInternal
+replaying Frankl.CutEntry
 replaying Frankl.Support
 replaying Frankl.Collision
 replaying Frankl.NearAverage
@@ -8822,7 +9247,9 @@ replaying Frankl.TriangleBits
 replaying Frankl.CommonThreshold
 replaying Frankl.RelativeSize
 replaying Frankl.CubeApprox
+replaying Frankl.CutDense
 replaying Frankl.GeneratorSum
+replaying Frankl.CutCriterion
 replaying Frankl.LineCosts
 replaying Frankl.EmptyTilt
 replaying Frankl.SignalSharp
@@ -8835,6 +9262,7 @@ replaying Frankl.Geometry
 replaying Frankl.EdgeSignature
 replaying Frankl.TriangleOrder
 replaying Frankl.TriangleMean
+replaying Frankl.CutMix
 replaying Frankl.SignalDiagonal
 replaying Frankl.SignalKernel
 replaying Frankl.DenseShadow
