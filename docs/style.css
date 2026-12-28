@@ -113,6 +113,8 @@ body:lang(zh), .lead:lang(zh) { font-family: var(--sans); line-height: 1.8 }
 a:lang(zh) { font-family: var(--sans) }
 h1:lang(zh), h2:lang(zh) { line-height: 1.28; text-wrap: pretty }
 h1:lang(zh) { font-size: clamp(32px, 4.4vw, 46px) }
+.quotient { max-width: 675px; margin: 24px auto }
+.quotient figcaption { max-width: 66ch; text-align: left }
 @media (max-width: 790px) {
   body { width: 90%; font-size: 17px }
   .overview .hero, section { display: block }

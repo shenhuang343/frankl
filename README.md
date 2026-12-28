@@ -23,6 +23,8 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 - **Minimal counterexample.** [Roberts and Simpson](https://ajc.maths.uq.edu.au/pdf/47/ajc_v47_p265.pdf) relate family size to the minimum ground set size. [Vučković and Živković](https://ipsitransactions.org/journals/papers/tir/2017jan/p9.pdf) proved the case of at most 12 elements. [Long's 601-set paper](https://hexagonmath.org/2612.01184v10) also addresses 15 points. On 15 columns, the [separate argument for 653](rows/fifteen.md) finishes by excluding the 26 remaining odd sizes from 601 to 651. It leaves larger sizes on that ground unresolved.
 - **Entropy method.** [Gilmer](https://arxiv.org/abs/2211.09055) compares the Shannon entropy of a random set with that of a union. The [quantitative inequality](rows/golden.md) refines [Chase and Lovett, Corollary 3.2](https://arxiv.org/abs/2211.11689). On the diagonal it strengthens [Boppana's binary entropy inequality](https://arxiv.org/abs/2301.09664). The size calculation uses only the original inequality.
 
+**Follow-up draft.** [A sharp remainder for the Chase–Lovett binary entropy inequality](https://shenhuang343.github.io/frankl/entropy-remainder.html) identifies the unique nondegenerate diagonal contact and gives a 10⁻²² interval for the optimal coefficient. These additional results have a written proof and a [rational certificate](docs/check_contact.py). They have not been formalized in Lean or independently peer reviewed.
+
 ## Lean 4 and Mathlib
 
 The [audit](formal/Audit.lean) lists 909 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
@@ -52,6 +54,8 @@ These check the tangent certificate, density totals and six-column patterns, res
 
 Huang, S. (2026). *Partial results on Frankl's union-closed sets conjecture* (Version snapshot-2026-12-28) [Technical note]. Zenodo. [10.5281/zenodo.25703331](https://doi.org/10.5281/zenodo.25703331)
 
-[BibTeX](docs/Frankl-Zenodo.bib) · [CITATION.cff](CITATION.cff) · [Archived release](https://github.com/shenhuang343/frankl/releases/tag/snapshot-2026-12-28) · [All versions DOI](https://doi.org/10.5281/zenodo.25703330)
+[BibTeX](docs/Frankl-Zenodo.bib) · [RIS](docs/Frankl-Zenodo.ris) · [CITATION.cff](CITATION.cff) · [Archived release](https://github.com/shenhuang343/frankl/releases/tag/snapshot-2026-12-28) · [All versions DOI](https://doi.org/10.5281/zenodo.25703330)
 
 For a specific result, include its section, assumptions and revision. Press `y` on a GitHub file page, then copy the permanent URL.
+
+The follow-up draft has a [separate citation](https://shenhuang343.github.io/frankl/entropy-remainder.html#citation). The Zenodo DOI covers the earlier archive.

@@ -1,0 +1,257 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=25mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{pine}{HTML}{006453}
+\definecolor{ink}{HTML}{122F35}
+\usepackage[colorlinks=true,allcolors=pine,pdfencoding=auto,
+ pdftitle={A sharp remainder for the Chase-Lovett binary entropy inequality},
+ pdfauthor={Shenhao Huang},pdfsubject={Research draft, version 1. AI-assisted, without independent human peer review.},
+ pdfkeywords={binary entropy, Chase-Lovett, Boppana, union-closed sets, Lean 4}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Binary entropy \enspace / \enspace The optimal remainder coefficient}
+\fancyhead[R]{\sffamily\small Shenhao Huang}
+\fancyfoot[L]{\small\sffamily\color{pine}Research draft v1 \enspace / \enspace 28 December 2026 \enspace / \enspace No independent human peer review}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\parttitle}[2]{\par\noindent{\large\bfseries\color{ink}\textcolor{pine}{#1}\quad #2}\par\medskip}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\noteurl}{https://shenhuang343.github.io/frankl/entropy-remainder.html}
+\newcommand{\prfurl}{https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\cs}{c_{\ast}}
+\newcommand{\ts}{t_{\ast}}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{mainthm}{Theorem}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{3pt}
+\linespread{1.09}\selectfont
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\noindent{\sffamily\bfseries\color{pine} INFORMATION THEORY \enspace / \enspace EXTREMAL SET THEORY}\par\medskip
+\noindent{\LARGE\bfseries\color{ink}A sharp remainder for the Chase--Lovett\\[4pt] binary entropy inequality}\par\medskip
+\noindent{\large Shenhao Huang}\quad
+\href{https://orcid.org/0009-0009-0442-9959}{\small ORCID 0009-0009-0442-9959}
+\par\medskip
+\noindent\textbf{Abstract.}
+We determine the largest coefficient of a specified two-term correction to the
+Chase--Lovett inequality for binary entropy. A sum of squares reduces the problem
+to the diagonal. There a seventh-derivative argument gives strict supporting lines
+for a quotient and singles out a unique interior contact point away from the
+golden-ratio zero. Two rational sign tests locate this point in an interval of
+width $10^{-18}$ and the coefficient in one of width $10^{-22}$.
+The contact argument extends an earlier Lean-verified estimate.
+\par\bigskip
+\parttitle{1}{The coefficient problem}
+In the entropy method for Frankl's union-closed sets conjecture \cite{gilmer},
+two independent sets omit a given element with probabilities $x$ and $y$.
+Their union omits it with probability $xy$. This leads to a comparison between
+$h(xy)$ and the two input entropies \cite{cl,ahs,sawin}. Write
+\[
+ h(x)=-x\log x-(1-x)\log(1-x),\qquad
+ r=\frac{\sqrt5-1}{2},\qquad \ph=1+r=1/r,
+\]
+with natural logarithms and $0\log 0=0$. Put $C(x)=x(1-x)(x-r)^2$.
+Call $c$ admissible if, for every $x,y\in[0,1]$,
+\begin{equation}\label{eq:pair}
+ h(xy)\ge \frac{\ph}{2}\big[xh(y)+yh(x)\big]
+       +\frac c2\big[yC(x)+xC(y)\big]+\frac{xy}{4}(x-y)^2 .
+\end{equation}
+Only $c$ varies. Removing both corrections gives Corollary 3.2 of \cite{cl}.
+On the diagonal the uncorrected bound is Boppana's inequality \cite{bop}.
+Ho \cite{ho} varies the exponent in that inequality. Here the exponent stays two.
+\begin{mainthm}
+Define $F(x)=h(x^2)-\ph xh(x)$, $m(x)=xC(x)$ and $Q=F/m$ on
+$D=(0,1)\setminus\{r\}$. There is a unique $\ts\in D$ with $Q'(\ts)=0$.
+The largest admissible coefficient is $\cs=Q(\ts)$, and
+\begin{align*}
+ 0.440962734457241551 &< \ts < 0.440962734457241552,\\
+ 0.8915492851892689028451 &< \cs < 0.8915492851892689028452 .
+\end{align*}
+For $c=\cs$, equality in \eqref{eq:pair} holds precisely when $xy=0$
+or $x=y\in\{r,\ts,1\}$.
+\end{mainthm}
+\noindent\textbf{Scope.} The archived draft \cite{archive} proves \eqref{eq:pair} at a fixed
+coefficient and brackets the optimum to width $10^{-18}$. We use its two
+proof ingredients below. The stationary point, finer bracket and equality
+cases at the optimum are additional written deductions. They have not been
+formalized in Lean. The general union-closed sets conjecture remains open.
+
+\medskip
+\noindent\small\textsf{Paper and code}\quad \url{https://shenhuang343.github.io/frankl/entropy-remainder.html}
+\newpage\normalsize
+\parttitle{2}{A sum of squares reduces the problem to one variable}
+The diagonal captures every obstruction to increasing $c$. To see why, keep
+the full error in the passage from a pair of inputs to the two diagonal pairs.
+Write $w_n=1/((n+1)(n+2))$ and $K(x,y)=xh(y)+yh(x)-h(xy)$.
+\begin{lemma}\label{lem:gram}
+For $xy>0$ we have
+\begin{align}
+ h(xy)-\frac{\ph}{2}\big[xh(y)+yh(x)\big]
+ &=\frac{y^2 F(x)+x^2 F(y)}{2xy}\notag\\[-2pt]
+ &\quad+\frac{xy}{2}\sum_{n\ge0} w_n(x^{n+1}-y^{n+1})^2 .
+ \label{eq:gram}
+\end{align}
+Consequently $c$ is admissible exactly when $F(x)\ge c\,m(x)$ on $[0,1]$.
+\end{lemma}
+\begin{proof}
+Integrate the power series for $-\log(1-u)$ from $0$ to $x$ to get
+\[
+ J(x)=x+(1-x)\log(1-x)=\sum_{n\ge0}w_n x^{n+2}.
+\]
+Since $\sum w_n=1$ by telescoping, the series converges uniformly up to
+$x=1$. The terms involving $\log x$ and $\log y$ cancel in $K$, giving
+\[
+ K(x,y)=xy-xJ(y)-yJ(x)+J(xy)
+       =\sum_{n\ge0} w_n (x-x^{n+2})(y-y^{n+2}).
+\]
+In the combination $y^2K(x,x)-2xyK(x,y)+x^2K(y,y)$, each summand is
+a square. Expanding the same combination using the definition of $K$ gives
+\[
+ 2xyh(xy)-y^2h(x^2)-x^2h(y^2)
+       =(xy)^2\sum_{n\ge0}w_n(x^{n+1}-y^{n+1})^2.
+\]
+Dividing by $2xy$ gives \eqref{eq:gram}. The term $n=0$ gives precisely
+$xy(x-y)^2/4$, and $n=1$ is strictly positive when $x\ne y$. Substituting
+$F\ge c\,m$ now gives \eqref{eq:pair}. The case $xy=0$ is immediate.
+Conversely, set $y=x$ in \eqref{eq:pair}.
+\end{proof}
+\noindent\textbf{An averaged form.}
+For independent copies $X,Y$ of a finitely supported variable in $[0,1]$,
+let $u=\EE X$ and $M_j=\EE X^j$. Taking expectations in \eqref{eq:pair} yields
+\[
+ \EE h(XY)\ge \ph u\,\EE h(X)+c u\,\EE C(X)
+                 +\tfrac12(u M_3-M_2^2).
+\]
+Indeed, independence gives $\EE[XY(X-Y)^2]=2uM_3-2M_2^2$.
+Thus the last term can be positive even when $C(X)=0$ almost surely.
+For example, if $X$ takes $r$ and $1$ with equal probabilities, it contributes
+$r(1-r)^2/8$. This is a local entropy comparison. It yields no claim here
+of a new universal element frequency in union-closed families.
+
+\medskip\noindent
+The remaining question is how small $Q(x)$ can be. At $0,r,1$, both $F$
+and $m$ vanish. At $r$ this follows from $r^2=1-r$ and $\ph r=1$.
+It suffices to minimize $Q$ on $D$, including both sides of $r$.
+\newpage\normalsize
+\parttitle{3}{A global supporting line at every point of the quotient}
+Set $\delta=1-r$. Factoring $1-x^2$ gives
+\begin{align*}
+ F(x)&=\delta xh(x)-(1-x)\big[(1+x)\log(1+x)+(1-x)\log(1-x)\big],\\
+ F'(x)&=\delta\big[h(x)+x\log((1-x)/x)\big]
+        +2\big[x\log(1+x)+(1-x)\log(1-x)\big].
+\end{align*}
+The derivative tends to zero at $0$, giving $F'_+(0)=0$ by the mean value
+theorem. At $r$, use $h'(r)=\log r$, $h'(r^2)=-\log r$ and
+$h(r)=-(r+2r^2)\log r$ to get $F'(r)=0$.
+Differentiating in the interior gives
+\begin{align*}
+ F^{(7)}(x)&=-\frac{48\delta}{x^5}-\frac{120\delta}{(1-x)^6}
+              +\frac{48r}{(1-x)^5}
+              +\frac{48}{(1+x)^5}+\frac{240}{(1+x)^6}<0.
+\end{align*}
+Indeed, $48r(1-x)<120\delta$. The last two terms together are at most
+$288/(1+x)^5\le 9/x^5$, and $9<48\delta$.
+
+\begin{lemma}\label{lem:tan}
+If $t,x\in D$ and $x\ne t$, then
+$Q(x)>Q(t)+Q'(t)(x-t)$.
+\end{lemma}
+\begin{proof}
+Write $L(s)=Q(t)+Q'(t)(s-t)$. If the claim fails, define
+\[
+ d=\frac{m(x)L(x)-F(x)}{m(x)(x-t)^2}\ge0,
+ \qquad U(s)=F(s)-m(s)\big[L(s)-d(s-t)^2\big].
+\]
+The function $U$ vanishes at the five distinct points $0,t,r,x,1$.
+Rolle's theorem gives four zeros of $U'$ strictly between successive
+zeros of $U$. Three more occur at $0,r,t$. Indeed, $m$ has double zeros
+at $0,r$, and $mL$ matches both the value and the derivative of $F$ at $t$.
+The derivative is continuous from the right at zero, so six more applications
+of Rolle's theorem give an interior zero of $U^{(7)}$. But $m$ has leading
+term $-s^5$, whence $U^{(7)}=F^{(7)}-5040d<0$. This contradiction works
+even when $x$ and $t$ lie on opposite sides of $r$.
+\end{proof}
+
+\noindent\textbf{Proof of the theorem.}
+Let $a,b$ denote the two stated endpoints for $\ts$. The rational certificate
+on the next page gives $Q'(a)<0<Q'(b)$, with $0<a<b<r$.
+Continuity gives a stationary point $\ts\in(a,b)$. By Lemma~\ref{lem:tan}
+the horizontal tangent at any stationary point lies strictly below every
+other value on $D$. Thus the point is unique and is the global minimizer.
+Lemma~\ref{lem:gram} now identifies $\cs=Q(\ts)$ as the largest admissible
+coefficient. The tangent at $b$ gives
+\begin{equation}\label{eq:trap}
+ Q(b)-(b-a)Q'(b)<Q(\ts)<Q(b).
+\end{equation}
+For $xy>0$, the $n=1$ square in \eqref{eq:gram} forces $x=y$ at equality.
+On the positive diagonal the only zeros of $F-\cs m$ are $r,1$ and $\ts$.
+If $xy=0$ both sides vanish. This proves the stated equality classification.
+\hfill$\square$
+\newpage\normalsize
+\linespread{1.025}\selectfont
+\parttitle{4}{A rational certificate for the two sign tests}
+For reproducibility we give the bounds and the truncation rule. All finite
+decimals in this note denote exact rationals. For $u\in(0,1)$ set
+$z=(1-u)/(1+u)$ and $S(z)=2\sum_{j=0}^{99} z^{2j+1}/(2j+1)$. Then
+\[
+ S(z)\le -\log u \le S(z)+2z^{201}/(1-z^2).
+\]
+This follows by bounding the tail of the series for $2\operatorname{arctanh}z$
+by a geometric series. Take $k=\lfloor\sqrt{5\cdot10^{80}}\rfloor$ by integer
+square root, so $\sqrt5\in[k,k+1]/10^{40}$. At each $x=a,b$ evaluate the
+log bounds at $x,1-x,x^2,1-x^2$. Use rational interval arithmetic in
+\begin{align*}
+ F'(x)&=2x h'(x^2)-\ph\big[h(x)+xh'(x)\big],\qquad h'(u)=\log((1-u)/u),\\
+ m'(x)&=x(2-3x)(x-r)^2+2x^2(1-x)(x-r),\\
+ Q(x)&=F(x)/m(x),\qquad Q'(x)=\big[F'(x)-m'(x)Q(x)\big]/m(x).
+\end{align*}
+Taking the smallest and largest endpoint products for multiplication,
+and reciprocating only positive denominator intervals, gives
+\[
+ -4<10^{18}Q'(a)<-3,\qquad 1<10^{18}Q'(b)<2,
+\]
+\[
+ 0.8915492851892689028451<Q(b)-(b-a)Q'(b)<Q(b)<0.8915492851892689028452.
+\]
+Together with \eqref{eq:trap} this proves the numerical enclosure.
+
+\noindent\textbf{Reproduction and provenance.}
+Download \href{https://shenhuang343.github.io/frankl/check_contact.py}{\texttt{check\_contact.py}}
+from the \href{\noteurl}{paper page} and run
+\texttt{python3 -IBS check\_contact.py} (Python 3.10 or newer).
+It checks these rational inequalities only. In the
+\href{\prfurl/formal/Frankl/GoldenPair.lean}{archived Lean 4 file},
+\texttt{Frankl.Golden.pair\_bound} uses $c=0.891549285189268902$,
+\texttt{best\_interval} bounds the supremum to $10^{-18}$, and
+\texttt{equality} concerns the original Chase--Lovett inequality.
+The archived \href{\prfurl/rows/golden.md}{proof} contains the square expansion and
+supporting-line argument for $t<r$. This draft extends that argument.
+OpenAI Codex assisted with the mathematics, writing and code, including
+the contact-point deduction. The DOI in \cite{archive} identifies the earlier archive.
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\renewcommand{\refname}{\large References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{ahs} R. Alweiss, B. Huang and M. Sellke.
+Improved lower bound for Frankl's union-closed sets conjecture. \arx{2211.11731v4}, 2024.
+\bibitem{bop} R. B. Boppana.
+A useful inequality for the binary entropy function. \arx{2301.09664}, 2023.
+\bibitem{cl} Z. Chase and S. Lovett.
+Approximate union closed conjecture. \arx{2211.11689}, 2022.
+\bibitem{gilmer} J. Gilmer.
+A constant lower bound for the union-closed sets conjecture. \arx{2211.09055}, 2022.
+\bibitem{ho} B. S. Ho. A generalization of Boppana's entropy inequality. \arx{2601.19327}, 2026.
+\bibitem{archive} S. Huang with Codex. Partial results on Frankl's union-closed sets conjecture.
+Zenodo, snapshot-2026-12-28. \href{https://doi.org/10.5281/zenodo.25703331}{doi:10.5281/zenodo.25703331}.
+\bibitem{sawin} W. Sawin. An improved lower bound for the union-closed sets conjecture. \arx{2211.11504v3}, 2023.
+\end{thebibliography}
+\endgroup
+\end{document}

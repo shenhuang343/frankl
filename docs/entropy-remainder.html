@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A sharp remainder for the Chase–Lovett binary entropy inequality</title>
+<meta name="author" content="Shenhao Huang">
+<meta name="description" content="For a two-term Chase–Lovett remainder, a diagonal contact determines the optimal coefficient. Read the four-page draft and check the 10⁻²² enclosure with Python.">
+<link rel="canonical" href="https://shenhuang343.github.io/frankl/entropy-remainder.html">
+<link rel="alternate" type="application/pdf" href="entropy-remainder-v1.pdf" title="Paper in PDF">
+<link rel="alternate" type="application/x-bibtex" href="entropy-remainder-v1.bib" title="BibTeX citation">
+<link rel="alternate" type="application/x-research-info-systems" href="entropy-remainder-v1.ris" title="RIS citation">
+<link rel="stylesheet" href="style.css">
+<meta name="citation_title" content="A sharp remainder for the Chase–Lovett binary entropy inequality">
+<meta name="citation_author" content="Huang, Shenhao">
+<meta name="citation_author_orcid" content="https://orcid.org/0009-0009-0442-9959">
+<meta name="citation_publication_date" content="2026/12/28">
+<meta name="citation_language" content="en">
+<meta name="citation_abstract_html_url" content="https://shenhuang343.github.io/frankl/entropy-remainder.html">
+<meta name="citation_pdf_url" content="https://shenhuang343.github.io/frankl/entropy-remainder-v1.pdf">
+<meta name="citation_keywords" content="Chase–Lovett inequality; Boppana's inequality; binary entropy; union-closed sets conjecture; extremal set theory">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A sharp remainder for the Chase–Lovett binary entropy inequality">
+<meta property="og:url" content="https://shenhuang343.github.io/frankl/entropy-remainder.html">
+<meta property="og:description" content="A four-page research draft on a sharp coefficient, its unique contact point and an exact rational certificate.">
+<meta property="og:image" content="https://shenhuang343.github.io/frankl/entropy-remainder.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The quotient reaches its minimum near x = 0.441.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://shenhuang343.github.io/frankl/entropy-remainder.html#draft",
+  "url": "https://shenhuang343.github.io/frankl/entropy-remainder.html",
+  "headline": "A sharp remainder for the Chase–Lovett binary entropy inequality",
+  "name": "A sharp remainder for the Chase–Lovett binary entropy inequality",
+  "version": "1",
+  "genre": "Unreviewed research draft",
+  "inLanguage": "en",
+  "datePublished": "2026-12-28",
+  "author": {
+    "@type": "Person",
+    "name": "Shenhao Huang",
+    "sameAs": "https://orcid.org/0009-0009-0442-9959"
+  },
+  "creditText": "Shenhao Huang with OpenAI Codex",
+  "abstract": "We determine the largest coefficient of a specified two-term correction to the Chase–Lovett inequality for binary entropy. A sum of squares reduces the problem to the diagonal. There a seventh-derivative argument gives strict supporting lines for a quotient and singles out a unique interior contact point away from the golden-ratio zero. Two rational sign tests locate this point in an interval of width 10⁻¹⁸ and the coefficient in one of width 10⁻²². The contact argument extends an earlier Lean-verified estimate.",
+  "image": "https://shenhuang343.github.io/frankl/entropy-remainder.png",
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://shenhuang343.github.io/frankl/entropy-remainder-v1.pdf"
+  },
+  "isBasedOn": {
+    "@id": "https://doi.org/10.5281/zenodo.25703331"
+  },
+  "citation": [
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Improved lower bound for Frankl’s union-closed sets conjecture",
+      "url": "https://arxiv.org/abs/2211.11731v4"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "A useful inequality for the binary entropy function",
+      "url": "https://arxiv.org/abs/2301.09664"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Approximate union closed conjecture",
+      "url": "https://arxiv.org/abs/2211.11689"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "A constant lower bound for the union-closed sets conjecture",
+      "url": "https://arxiv.org/abs/2211.09055"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "A generalization of Boppana’s entropy inequality",
+      "url": "https://arxiv.org/abs/2601.19327"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Partial results on Frankl's union-closed sets conjecture",
+      "url": "https://doi.org/10.5281/zenodo.25703331"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "An improved lower bound for the union-closed sets conjecture",
+      "url": "https://arxiv.org/abs/2211.11504v3"
+    }
+  ],
+  "hasPart": {
+    "@type": "SoftwareSourceCode",
+    "name": "Rational certificate for the contact point",
+    "programmingLanguage": "Python",
+    "url": "https://shenhuang343.github.io/frankl/check_contact.py"
+  }
+}
+</script>
+</head>
+<body>
+<header>
+<a class="brand" href="./"><span aria-hidden="true">∪</span>Frankl notes</a>
+<nav aria-label="Paper">
+<a href="#result">Result</a>
+<a href="#verify">Reproduce</a>
+<a href="#citation">Cite</a>
+<a lang="zh" href="zh.html#entropy">中文</a>
+</nav>
+<a href="https://github.com/shenhuang343/frankl">GitHub</a>
+</header>
+<main class="article">
+<div class="hero">
+  <div class="kicker">Research draft v1 · Information theory and extremal set theory</div>
+  <h1>A sharp remainder for the <span style="white-space:nowrap">Chase–Lovett</span> binary entropy inequality</h1>
+  <p class="by"><a rel="author" href="https://orcid.org/0009-0009-0442-9959">Shenhao Huang</a> <time datetime="2026-12-28">28 December 2026</time> <span>4 pages</span></p>
+  <p class="lead"><strong>Abstract.</strong> We determine the largest coefficient of a specified two-term correction to the Chase–Lovett inequality for binary entropy. A sum of squares reduces the problem to the diagonal. There a seventh-derivative argument gives strict supporting lines for a quotient and singles out a unique interior contact point away from the golden-ratio zero. Two rational sign tests locate this point in an interval of width 10⁻¹⁸ and the coefficient in one of width 10⁻²². The contact argument extends an earlier Lean-verified estimate.</p>
+  <div class="actions">
+    <a class="primary" href="entropy-remainder-v1.pdf">Read the paper (PDF)</a>
+    <a href="entropy-remainder-v1.tex" download>LaTeX source</a>
+    <a href="check_contact.py" download>Python certificate</a>
+    <a href="#citation">BibTeX and RIS</a>
+  </div>
+</div>
+<p class="status note">OpenAI Codex assisted with the mathematics, text and code. This draft has not undergone independent human peer review. The new contact argument has no Lean proof. Frankl’s conjecture remains open.</p>
+<section id="result">
+  <div class="label">Theorem · p. 1</div>
+  <div>
+    <h2>How much can the coefficient increase?</h2>
+    <p>Let <i>h</i> be binary entropy in natural units, <i>r</i> = (√5 − 1)/2 and <i>C</i>(<i>x</i>) = <i>x</i>(1 − <i>x</i>)(<i>x</i> − <i>r</i>)². Keep the last term fixed and seek the largest <i>c</i> for which every pair in the unit square satisfies</p>
+    <div class="equation">
+      <span>h(xy) ≥ ((1 + r)/2)[xh(y) + yh(x)]</span>
+      <span>+ (c/2)[yC(x) + xC(y)]</span>
+      <span>+ (xy/4)(x − y)².</span>
+    </div>
+    <p>The draft places the optimal coefficient strictly between <strong>0.8915492851892689028451</strong> and <strong>0.8915492851892689028452</strong>. At that coefficient, equality holds when <i>xy</i> = 0 or <i>x</i> = <i>y</i> is one of <i>r</i>, <i>t</i><sub>∗</sub> and 1. These exhaust the possibilities.</p>
+    <p>The first term alone gives <a href="https://arxiv.org/abs/2211.11689">Chase and Lovett, Corollary 3.2</a>. On the diagonal this recovers <a href="https://arxiv.org/abs/2301.09664">Boppana’s inequality</a>. The application to union-closed sets comes from <a href="https://arxiv.org/abs/2211.09055">Gilmer’s entropy method</a>.</p>
+  </div>
+</section>
+<section id="contact">
+  <div class="label">Proof · pp. 2–3</div>
+  <div>
+    <h2>Why the diagonal determines the answer</h2>
+    <p>For 0 &lt; <i>x</i> &lt; 1 with <i>x</i> ≠ <i>r</i>, write</p>
+    <div class="equation"><span>Q(x) = [h(x²) − (1 + r)xh(x)] / [xC(x)].</span></div>
+    <p>A <a href="entropy-remainder-v1.pdf#page=2">sum of squares</a> reduces the two-variable problem to minimizing <i>Q</i>. The <a href="entropy-remainder-v1.pdf#page=3">supporting-line argument</a> works across the excluded point <i>r</i>. A horizontal tangent therefore identifies a unique minimum.</p>
+    <figure class="quotient">
+      <img src="diagonal-quotient.svg" width="675" height="325" alt="The diagonal quotient decreases, reaches its minimum near 0.441 and increases. There is a hole at r near 0.618.">
+      <figcaption>The dashed line marks the optimal coefficient. The open circle marks <i>r</i>, where the quotient is undefined. The curve is illustrative. The proof uses exact bounds.</figcaption>
+    </figure>
+    <p>The new contact point <i>t</i><sub>∗</sub> lies strictly between 0.440962734457241551 and 0.440962734457241552. The zeros at <i>r</i> and 1 occur for every coefficient.</p>
+  </div>
+</section>
+<section id="verify">
+  <div class="label">Certificate · p. 4</div>
+  <div>
+    <h2>Reproduce the two sign tests</h2>
+    <p>Download <a href="check_contact.py" download>check_contact.py</a> and run it with Python 3.10 or newer. It uses only the standard library and runs offline.</p>
+    <pre><code>python3 -IBS check_contact.py</code></pre>
+    <p>Expect two <code>PASS</code> lines. The first bounds the derivative at the two endpoints. The second bounds the tangent and quotient values used in equation (3). The supporting-line argument and equality cases require the proof on pages 2–3.</p>
+    <p>The <a href="entropy.html#lean">earlier Lean development</a> proves the inequality at a fixed coefficient and a 10⁻¹⁸ enclosure. Its equality theorem concerns the uncorrected inequality. The 10⁻²² enclosure here uses the additional written argument and rational certificate.</p>
+    <div class="links">
+      <a href="https://github.com/shenhuang343/frankl/blob/main/docs/check_contact.py">Inspect the Python code</a>
+      <a href="https://github.com/shenhuang343/frankl/issues/new?title=Entropy%20remainder%20v1%20%E2%80%94%20">Report a discrepancy or share a reference</a>
+    </div>
+  </div>
+</section>
+<section id="citation">
+  <div class="label">Citation</div>
+  <div>
+    <h2>Cite this draft</h2>
+    <p>Huang, S. (2026). <cite>A sharp remainder for the Chase–Lovett binary entropy inequality</cite>. Research draft v1. <a href="https://shenhuang343.github.io/frankl/entropy-remainder.html">https://shenhuang343.github.io/frankl/entropy-remainder.html</a></p>
+    <div class="links">
+      <a href="entropy-remainder-v1.bib" download>Download BibTeX</a>
+      <a href="entropy-remainder-v1.ris" download>Download RIS</a>
+    </div>
+    <p class="note">The <a href="./#citation">Zenodo archive</a> contains the earlier estimate. Cite this page separately for the contact point, finer enclosure and equality cases at the optimum.</p>
+  </div>
+</section>
+</main>
+<footer><a href="./">Frankl research overview</a><a href="entropy.html">Original Lean statements</a><a href="entropy-remainder-v1.pdf">Draft v1 (PDF)</a></footer>
+</body>
+</html>
