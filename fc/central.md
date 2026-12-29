@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文](central-zh.md) · [Sufficiency in Lean](../formal/Frankl/CentralArithmetic.lean) · [The 13,575 sets](seven_uniform.txt) · [Verification](verification.md#exact-averages)
 
+[The direct construction](lift.md) gives another proof of sharpness with a [Lean theorem on the least upper bound](../formal/Frankl/ExactAverage.lean).
+
 ## 1. The threshold and the smallest examples
 
 A system $P$ is a nonempty collection of distinct $k$-sets called edges. It is **linear** if any two edges have at most one point in common. Its support is $V=\bigcup P$. It is **Frankl-complete** (FC) if every finite union-closed family containing $P$, possibly on more points, has a point of $V$ occurring in at least half its members. A minimal FC system loses this property on deleting any nonempty collection of edges, with the remaining system tested on its own support.

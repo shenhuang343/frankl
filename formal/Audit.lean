@@ -6313,3 +6313,138 @@ import Frankl
 #check Frankl.FourLevels.Good.ks
 #check Frankl.FourLevels.Good.sizes
 #check Frankl.FourLevels.seven_divisibility
+
+#print axioms Frankl.FourLevels.distribute
+#print axioms Frankl.FourLevels.split_one
+#print axioms Frankl.FourLevels.Margins.unique
+#print axioms Frankl.FourLevels.Margins.aggregate
+#print axioms Frankl.FourLevels.Margins.split
+#print axioms Frankl.FourLevels.Allocation.at
+#print axioms Frankl.FourLevels.Allocation.one
+#print axioms Frankl.FourLevels.Allocation.sum
+#print axioms Frankl.FourLevels.Allocation.fiber
+#print axioms Frankl.FourLevels.Allocation.profile
+#print axioms Frankl.FourLevels.allocate
+#print axioms Frankl.FourLevels.Profile.transfer
+#print axioms Frankl.FourLevels.allocate_real
+#print axioms Frankl.FourLevels.Good.point_exists
+#print axioms Frankl.FourLevels.Good.pattern
+#print axioms Frankl.FourLevels.unit_inj
+#print axioms Frankl.FourLevels.unit_unique
+#print axioms Frankl.FourLevels.Pattern.offset_inj
+#print axioms Frankl.FourLevels.Pattern.pin_inj
+#print axioms Frankl.FourLevels.Pattern.two
+#print axioms Frankl.FourLevels.Pattern.on_stage
+#print axioms Frankl.FourLevels.Pattern.stage_profile
+#print axioms Frankl.FourLevels.Pattern.unique_stage
+#print axioms Frankl.FourLevels.Pattern.stage_inj
+#print axioms Frankl.FourLevels.Pattern.label_eq
+#print axioms Frankl.FourLevels.Pattern.stage_mem
+#print axioms Frankl.FourLevels.Pattern.from_system
+#print axioms Frankl.FourLevels.Pattern.linear
+#print axioms Frankl.FourLevels.Pattern.line_profile
+#print axioms Frankl.FourLevels.Pattern.point_profile
+#print axioms Frankl.FourLevels.part_fit
+#print axioms Frankl.FourLevels.Sealed.same
+#print axioms Frankl.FourLevels.component
+#print axioms Frankl.FourLevels.Profile.present
+#print axioms Frankl.FourLevels.Pattern.progress
+#print axioms Frankl.FourLevels.Pattern.used
+#print axioms Frankl.FourLevels.Pattern.on_ground
+#print axioms Frankl.FourLevels.Pattern.advance
+#print axioms Frankl.FourLevels.Pattern.large
+#print axioms Frankl.FourLevels.Realization.exists
+#print axioms Frankl.FourLevels.Profile.affine_sum
+#print axioms Frankl.FourLevels.Realization.uniform
+#print axioms Frankl.FourLevels.Index.point_charge
+#print axioms Frankl.FourLevels.Index.edge_charge
+#print axioms Frankl.FourLevels.Index.scale
+#print axioms Frankl.FourLevels.Good.payment
+#print axioms Frankl.FourLevels.Realization.point_sum
+#print axioms Frankl.FourLevels.Realization.edge_sum
+#print axioms Frankl.FourLevels.Realization.average
+#print axioms Frankl.FourLevels.Realization.range
+#print axioms Frankl.FourLevels.Realization.positive
+#print axioms Frankl.FourLevels.Realization.ratios
+#print axioms Frankl.FourLevels.Realization.mass_sum
+#print axioms Frankl.FourLevels.Realization.neighbor_sum
+#print axioms Frankl.FourLevels.Realization.tight
+#print axioms Frankl.FourLevels.Realization.minimal
+#print axioms Frankl.FourLevels.Realization.two
+#print axioms Frankl.FourLevels.Realization.support
+#print axioms Frankl.FourLevels.Realization.support_erase
+#print axioms Frankl.FourLevels.Realization.restrict
+#print axioms Frankl.FourLevels.Realization.nonempty
+#print axioms Frankl.FourLevels.strict_upper
+#print axioms Frankl.FourLevels.Realization.deletion
+#print axioms Frankl.FourLevels.approximants
+#print axioms Frankl.FourLevels.exact_average
+#print axioms Frankl.FourLevels.exact_seven
+#print axioms Frankl.FourLevels.exact_nineteen
+#check Frankl.FourLevels.distribute
+#check Frankl.FourLevels.split_one
+#check Frankl.FourLevels.Margins.unique
+#check Frankl.FourLevels.Margins.aggregate
+#check Frankl.FourLevels.Margins.split
+#check Frankl.FourLevels.Allocation.at
+#check Frankl.FourLevels.Allocation.one
+#check Frankl.FourLevels.Allocation.sum
+#check Frankl.FourLevels.Allocation.fiber
+#check Frankl.FourLevels.Allocation.profile
+#check Frankl.FourLevels.allocate
+#check Frankl.FourLevels.Profile.transfer
+#check Frankl.FourLevels.allocate_real
+#check Frankl.FourLevels.Good.point_exists
+#check Frankl.FourLevels.Good.pattern
+#check Frankl.FourLevels.unit_inj
+#check Frankl.FourLevels.unit_unique
+#check Frankl.FourLevels.Pattern.offset_inj
+#check Frankl.FourLevels.Pattern.pin_inj
+#check Frankl.FourLevels.Pattern.two
+#check Frankl.FourLevels.Pattern.on_stage
+#check Frankl.FourLevels.Pattern.stage_profile
+#check Frankl.FourLevels.Pattern.unique_stage
+#check Frankl.FourLevels.Pattern.stage_inj
+#check Frankl.FourLevels.Pattern.label_eq
+#check Frankl.FourLevels.Pattern.stage_mem
+#check Frankl.FourLevels.Pattern.from_system
+#check Frankl.FourLevels.Pattern.linear
+#check Frankl.FourLevels.Pattern.line_profile
+#check Frankl.FourLevels.Pattern.point_profile
+#check Frankl.FourLevels.part_fit
+#check Frankl.FourLevels.Sealed.same
+#check Frankl.FourLevels.component
+#check Frankl.FourLevels.Profile.present
+#check Frankl.FourLevels.Pattern.progress
+#check Frankl.FourLevels.Pattern.used
+#check Frankl.FourLevels.Pattern.on_ground
+#check Frankl.FourLevels.Pattern.advance
+#check Frankl.FourLevels.Pattern.large
+#check Frankl.FourLevels.Realization.exists
+#check Frankl.FourLevels.Profile.affine_sum
+#check Frankl.FourLevels.Realization.uniform
+#check Frankl.FourLevels.Index.point_charge
+#check Frankl.FourLevels.Index.edge_charge
+#check Frankl.FourLevels.Index.scale
+#check Frankl.FourLevels.Good.payment
+#check Frankl.FourLevels.Realization.point_sum
+#check Frankl.FourLevels.Realization.edge_sum
+#check Frankl.FourLevels.Realization.average
+#check Frankl.FourLevels.Realization.range
+#check Frankl.FourLevels.Realization.positive
+#check Frankl.FourLevels.Realization.ratios
+#check Frankl.FourLevels.Realization.mass_sum
+#check Frankl.FourLevels.Realization.neighbor_sum
+#check Frankl.FourLevels.Realization.tight
+#check Frankl.FourLevels.Realization.minimal
+#check Frankl.FourLevels.Realization.two
+#check Frankl.FourLevels.Realization.support
+#check Frankl.FourLevels.Realization.support_erase
+#check Frankl.FourLevels.Realization.restrict
+#check Frankl.FourLevels.Realization.nonempty
+#check Frankl.FourLevels.strict_upper
+#check Frankl.FourLevels.Realization.deletion
+#check Frankl.FourLevels.approximants
+#check Frankl.FourLevels.exact_average
+#check Frankl.FourLevels.exact_seven
+#check Frankl.FourLevels.exact_nineteen

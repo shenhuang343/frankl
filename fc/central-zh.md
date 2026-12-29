@@ -2,6 +2,8 @@
 
 **AI 研究稿，未经独立人工同行评审。** [English](central.md) · [Lean 充分性定理](../formal/Frankl/CentralArithmetic.lean) · [全部 13,575 个七元集](seven_uniform.txt) · [核验范围](verification.md#exact-averages)
 
+[直接构造](lift-zh.md) 给出了另一种下界证明和[完整的 Lean 上确界定理](../formal/Frankl/ExactAverage.lean)。
+
 ## 1. 阈值与最小实例
 
 设 $P$ 是非空有限集合族，成员都是 $k$ 元集，称为边。若任意两条不同的边至多共用一个点，则称它为**线性**集合族。记 $V=\bigcup P$。若任意包含 $P$ 的有限并封闭族都有一个属于 $V$ 的点出现在至少一半成员中，则称 $P$ 为 **Frankl 完备族**，简写 FC。并封闭扩充可以使用新点。若每个真子族在自己的支撑集上都不完备，就称此完备族为极小完备族。

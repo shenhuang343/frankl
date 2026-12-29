@@ -13119,18 +13119,332 @@ Frankl.FourLevels.Good.sizes {q : Frankl.FourLevels.Index} (a : Frankl.FourLevel
   Frankl.FourLevels.Whole (q.h + Frankl.FourLevels.digit s)
 Frankl.FourLevels.seven_divisibility {n m : ℕ}
   (h : ↑n * Frankl.FourLevels.cutValue 7 (Frankl.DegreeBound.den 6) = ↑m * 7) : 9068 ∣ n ∧ 13575 ∣ m
+'Frankl.FourLevels.distribute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.split_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Margins.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Margins.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Margins.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Allocation.at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Allocation.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Allocation.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Allocation.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Allocation.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Profile.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.allocate_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Good.point_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Good.pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.unit_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.unit_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Pattern.offset_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Pattern.pin_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Pattern.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Pattern.on_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Pattern.stage_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Pattern.unique_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Pattern.stage_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Pattern.label_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Pattern.stage_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Pattern.from_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Pattern.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Pattern.line_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Pattern.point_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.part_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Sealed.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Profile.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Pattern.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Pattern.used' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Pattern.on_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Pattern.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Pattern.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Realization.exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Profile.affine_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Realization.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Index.point_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Index.edge_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Index.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Good.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Realization.point_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Realization.edge_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Realization.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Realization.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Realization.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Realization.ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Realization.mass_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Realization.neighbor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Realization.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Realization.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Realization.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Realization.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Realization.support_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Realization.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Realization.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.strict_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Realization.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.approximants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.exact_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.exact_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.exact_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.FourLevels.distribute {n : ℕ} (hn : 0 < n) (b : ℕ) :
+  ∃ y, ∑ i, y i = b ∧ ∀ (i : Fin n), (∀ (m : ℕ), n * m ≤ b → m ≤ y i) ∧ ∀ (m : ℕ), b ≤ n * m → y i ≤ m
+Frankl.FourLevels.split_one {d t w y : ℕ} (a : t + y ≤ d) (b : y ≤ w) (c : w ≤ t + y) :
+  Frankl.FourLevels.Margins (Frankl.FourLevels.block (d - (t + y)) y (t + y - w) (w - y)) d t w
+Frankl.FourLevels.Margins.unique {d t w : ℕ} {C D : Frankl.FourLevels.Cell → ℕ} (p : Frankl.FourLevels.Margins C d t w)
+  (q : Frankl.FourLevels.Margins D d t w) (h : C (false, true) = D (false, true)) : C = D
+Frankl.FourLevels.Margins.aggregate {n d t w : ℕ} {x : Fin n → Frankl.FourLevels.Cell → ℕ}
+  (p : ∀ (i : Fin n), Frankl.FourLevels.Margins (x i) d t w) :
+  Frankl.FourLevels.Margins (fun c => ∑ i, x i c) (n * d) (n * t) (n * w)
+Frankl.FourLevels.Margins.split {n d t w : ℕ} {C : Frankl.FourLevels.Cell → ℕ}
+  (p : Frankl.FourLevels.Margins C (n * d) (n * t) (n * w)) (z : 0 < n) :
+  ∃ x, (∀ (i : Fin n), Frankl.FourLevels.Margins (x i) d t w) ∧ ∀ (c : Frankl.FourLevels.Cell), ∑ i, x i c = C c
+Frankl.FourLevels.Allocation.at {N : Frankl.FourLevels.Cell → ℕ}
+  {C : Frankl.FourLevels.Cell → Frankl.FourLevels.Cell → ℕ} (p : Frankl.FourLevels.Allocation N C)
+  (s : Frankl.FourLevels.Positions C) : (p.owner s).fst = s.fst
+Frankl.FourLevels.Allocation.one {N : Frankl.FourLevels.Cell → ℕ}
+  {C : Frankl.FourLevels.Cell → Frankl.FourLevels.Cell → ℕ} (p : Frankl.FourLevels.Allocation N C)
+  (i c : Frankl.FourLevels.Cell) (f : Frankl.FourLevels.Labels N → Frankl.FourLevels.Cell → ℝ) :
+  ∑ a, f (p.owner ⟨i, ⟨c, a⟩⟩) c = ∑ v, ↑(p.amount i v c) * f ⟨i, v⟩ c
+Frankl.FourLevels.Allocation.sum {N : Frankl.FourLevels.Cell → ℕ}
+  {C : Frankl.FourLevels.Cell → Frankl.FourLevels.Cell → ℕ} (p : Frankl.FourLevels.Allocation N C)
+  (f : Frankl.FourLevels.Labels N → Frankl.FourLevels.Cell → ℝ) :
+  ∑ s, f (p.owner s) s.snd.fst = ∑ v, ∑ c, ↑(p.amount v.fst v.snd c) * f v c
+Frankl.FourLevels.Allocation.fiber {N : Frankl.FourLevels.Cell → ℕ}
+  {C : Frankl.FourLevels.Cell → Frankl.FourLevels.Cell → ℕ} (p : Frankl.FourLevels.Allocation N C)
+  (v : Frankl.FourLevels.Labels N) (f : Frankl.FourLevels.Cell → ℝ) :
+  ∑ s with p.owner s = v, f s.snd.fst = ∑ c, ↑(p.amount v.fst v.snd c) * f c
+Frankl.FourLevels.Allocation.profile {N : Frankl.FourLevels.Cell → ℕ}
+  {C : Frankl.FourLevels.Cell → Frankl.FourLevels.Cell → ℕ} (p : Frankl.FourLevels.Allocation N C)
+  (v : Frankl.FourLevels.Labels N) {d t w : ℕ} (h : Frankl.FourLevels.Margins (p.amount v.fst v.snd) d t w) :
+  Frankl.FourLevels.Profile {s | p.owner s = v} (fun s => s.snd.fst) ↑d ↑t ↑w
+Frankl.FourLevels.allocate {N : Frankl.FourLevels.Cell → ℕ} {C : Frankl.FourLevels.Cell → Frankl.FourLevels.Cell → ℕ}
+  (z : ∀ (i : Frankl.FourLevels.Cell), 0 < N i) (d t w : Frankl.FourLevels.Cell → ℕ)
+  (e : ∀ (i : Frankl.FourLevels.Cell), Frankl.FourLevels.Margins (C i) (N i * d i) (N i * t i) (N i * w i)) :
+  ∃ p,
+    ∀ (v : Frankl.FourLevels.Labels N),
+      Frankl.FourLevels.Profile {s | p.owner s = v} (fun s => s.snd.fst) ↑(d v.fst) ↑(t v.fst) ↑(w v.fst)
+Frankl.FourLevels.Profile.transfer.{u_1, u_2} {α : Type u_1} {X : Finset α} {β : Type u_2} {d t w : ℝ}
+  {lab : α → Frankl.FourLevels.Cell} {tag : β → Frankl.FourLevels.Cell} {Y : Finset β}
+  (p : Frankl.FourLevels.Profile X lab d t w) (f : α → β) (into : ∀ i ∈ X, f i ∈ Y)
+  (inj : ∀ i ∈ X, ∀ j ∈ X, f i = f j → i = j) (onto : ∀ j ∈ Y, ∃ i, ∃ (_ : i ∈ X), f i = j)
+  (tags : ∀ i ∈ X, lab i = tag (f i)) : Frankl.FourLevels.Profile Y tag d t w
+Frankl.FourLevels.allocate_real {N : Frankl.FourLevels.Cell → ℝ}
+  {C : Frankl.FourLevels.Cell → Frankl.FourLevels.Cell → ℝ}
+  (z : ∀ (i : Frankl.FourLevels.Cell), Frankl.FourLevels.Whole (N i))
+  (g : ∀ (i j : Frankl.FourLevels.Cell), Frankl.FourLevels.Whole (C i j)) (d t w : Frankl.FourLevels.Cell → ℝ)
+  (a : ∀ (i : Frankl.FourLevels.Cell), Frankl.FourLevels.Whole (d i))
+  (b : ∀ (i : Frankl.FourLevels.Cell), Frankl.FourLevels.Whole (t i))
+  (c : ∀ (i : Frankl.FourLevels.Cell), Frankl.FourLevels.Whole (w i))
+  (e :
+    ∀ (i : Frankl.FourLevels.Cell),
+      ∑ j, C i j = N i * d i ∧
+        C i (true, false) + C i (true, true) = N i * t i ∧ C i (false, true) + C i (true, true) = N i * w i) :
+  ∃ p,
+    ∀ (v : Frankl.FourLevels.Labels fun i => ⌊N i⌋₊),
+      Frankl.FourLevels.Profile {s | p.owner s = v} (fun s => s.snd.fst) (d v.fst) (t v.fst) (w v.fst)
+Frankl.FourLevels.Good.point_exists {q : Frankl.FourLevels.Index} (a : Frankl.FourLevels.Good q) :
+  Nonempty (Frankl.FourLevels.Labels q.n)
+Frankl.FourLevels.Good.pattern {q : Frankl.FourLevels.Index} (a : Frankl.FourLevels.Good q) :
+  Nonempty
+    (Frankl.FourLevels.Pattern q (Frankl.FourLevels.Positions q.count) (Frankl.FourLevels.Labels q.n)
+      (Frankl.FourLevels.Labels q.multiplicity))
+Frankl.FourLevels.unit_inj {ι : Type} [DecidableEq ι] : Function.Injective Frankl.FourLevels.unitCode
+Frankl.FourLevels.unit_unique {ι : Type} [DecidableEq ι] {i j k l : ι} (a : i ≠ j)
+  (h :
+    Frankl.FourLevels.unitCode i - Frankl.FourLevels.unitCode j =
+      Frankl.FourLevels.unitCode k - Frankl.FourLevels.unitCode l) :
+  i = k
+Frankl.FourLevels.Pattern.offset_inj {ι α β : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {q : Frankl.FourLevels.Index} (p : Frankl.FourLevels.Pattern q ι α β) (m : ℕ) [NeZero m] :
+  Function.Injective (p.offset m)
+Frankl.FourLevels.Pattern.pin_inj {ι α β : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {q : Frankl.FourLevels.Index} (p : Frankl.FourLevels.Pattern q ι α β) {m : ℕ} [NeZero m]
+  (g : Frankl.FourLevels.Sheet ι m) : Function.Injective (p.pin g)
+Frankl.FourLevels.Pattern.two {ι α β : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {q : Frankl.FourLevels.Index} (p : Frankl.FourLevels.Pattern q ι α β) {m : ℕ} [NeZero m] {i j k l : ι}
+  {g h : Frankl.FourLevels.Sheet ι m} (a : i ≠ j) (e : p.pin g i = p.pin h k) (f : p.pin g j = p.pin h l) :
+  i = k ∧ g = h
+Frankl.FourLevels.Pattern.on_stage {ι α β : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {q : Frankl.FourLevels.Index} (p : Frankl.FourLevels.Pattern q ι α β) {m : ℕ} [NeZero m] (y : β)
+  (g : Frankl.FourLevels.Sheet ι m) (x : Frankl.FourLevels.Place α ι m) :
+  x ∈ p.stage y g ↔ ∃ i, p.line i = y ∧ p.pin g i = x
+Frankl.FourLevels.Pattern.stage_profile {ι α β : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {q : Frankl.FourLevels.Index} (p : Frankl.FourLevels.Pattern q ι α β) {m : ℕ} [NeZero m] (y : β)
+  (g : Frankl.FourLevels.Sheet ι m) :
+  Frankl.FourLevels.Profile (p.stage y g) (fun x => p.mark x.1) q.k (q.h + Frankl.FourLevels.digit (p.kind y).1)
+    (q.h + Frankl.FourLevels.digit (p.kind y).2)
+Frankl.FourLevels.Pattern.unique_stage {ι α β : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {q : Frankl.FourLevels.Index} (p : Frankl.FourLevels.Pattern q ι α β) {m : ℕ} [NeZero m]
+  {x z : Frankl.FourLevels.Place α ι m} (d : x ≠ z) {y y' : β} {g g' : Frankl.FourLevels.Sheet ι m}
+  (a : x ∈ p.stage y g) (b : z ∈ p.stage y g) (c : x ∈ p.stage y' g') (e : z ∈ p.stage y' g') : y = y' ∧ g = g'
+Frankl.FourLevels.Pattern.stage_inj {ι α β : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {q : Frankl.FourLevels.Index} (p : Frankl.FourLevels.Pattern q ι α β) {m : ℕ} [NeZero m] {y y' : β}
+  {g g' : Frankl.FourLevels.Sheet ι m} (a : Frankl.FourLevels.Good q) (h : p.stage y g = p.stage y' g') :
+  y = y' ∧ g = g'
+Frankl.FourLevels.Pattern.label_eq {ι α β : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {q : Frankl.FourLevels.Index} (p : Frankl.FourLevels.Pattern q ι α β) {m : ℕ} [NeZero m]
+  (a : Frankl.FourLevels.Good q) (y : β) (g : Frankl.FourLevels.Sheet ι m) : p.label (p.stage y g) = p.kind y
+Frankl.FourLevels.Pattern.stage_mem {ι α β : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {q : Frankl.FourLevels.Index} (p : Frankl.FourLevels.Pattern q ι α β) {m : ℕ} [NeZero m] [Fintype β] (y : β)
+  (g : Frankl.FourLevels.Sheet ι m) : p.stage y g ∈ p.system m
+Frankl.FourLevels.Pattern.from_system {ι α β : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {q : Frankl.FourLevels.Index} (p : Frankl.FourLevels.Pattern q ι α β) {m : ℕ} [NeZero m] [Fintype β]
+  {X : Finset (Frankl.FourLevels.Place α ι m)} (h : X ∈ p.system m) : ∃ y g, p.stage y g = X
+Frankl.FourLevels.Pattern.linear {ι α β : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {q : Frankl.FourLevels.Index} (p : Frankl.FourLevels.Pattern q ι α β) {m : ℕ} [NeZero m] [Fintype β]
+  {V : Finset (Frankl.FourLevels.Place α ι m)} (P : Frankl.CubeFamily (Frankl.FourLevels.Place α ι m))
+  (a : P ⊆ p.system m) : Frankl.FactorCosts.SimpleLinks V P
+Frankl.FourLevels.Pattern.line_profile {ι α β : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {q : Frankl.FourLevels.Index} (p : Frankl.FourLevels.Pattern q ι α β) {m : ℕ} [NeZero m] [Fintype β]
+  (a : Frankl.FourLevels.Good q) {X : Finset (Frankl.FourLevels.Place α ι m)} (e : X ∈ p.system m) :
+  Frankl.FourLevels.Profile X (fun x => p.mark x.1) q.k (q.h + Frankl.FourLevels.digit (p.label X).1)
+    (q.h + Frankl.FourLevels.digit (p.label X).2)
+Frankl.FourLevels.Pattern.point_profile {ι α β : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {q : Frankl.FourLevels.Index} (p : Frankl.FourLevels.Pattern q ι α β) {m : ℕ} [NeZero m] [Fintype β]
+  (a : Frankl.FourLevels.Good q) (x : α) (g : Frankl.FourLevels.Sheet ι m) :
+  Frankl.FourLevels.Profile ({x_1 ∈ p.system m | (x, g, 0) ∈ x_1}) p.label (q.deg (p.mark x)) (q.t (p.mark x))
+    (q.w (p.mark x))
+Frankl.FourLevels.part_fit.{u_1} {α : Type u_1} [DecidableEq α] (P : Frankl.CubeFamily α) (V : Finset α) :
+  Frankl.FourLevels.part P V ⊆ V.powerset
+Frankl.FourLevels.Sealed.same.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (h : Frankl.FourLevels.Sealed P V) (a : i ∈ V) : {x ∈ Frankl.FourLevels.part P V | i ∈ x} = {x ∈ P | i ∈ x}
+Frankl.FourLevels.component.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (a : (Finset.biUnion P id).Nonempty) :
+  ∃ V ⊆ Finset.biUnion P id,
+    V.Nonempty ∧ Frankl.FourLevels.Sealed P V ∧ Frankl.Critical.Connected V (Frankl.FourLevels.part P V)
+Frankl.FourLevels.Profile.present.{u_1} {α : Type u_1} {X : Finset α} {f : α → Frankl.FourLevels.Cell} {d t w : ℝ}
+  (p : Frankl.FourLevels.Profile X f d t w) (a : 0 < t) (b : t < d) (s : Bool) : ∃ i ∈ X, (f i).1 = s
+Frankl.FourLevels.Pattern.progress {ι α β : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {q : Frankl.FourLevels.Index} (p : Frankl.FourLevels.Pattern q ι α β) {m : ℕ} [NeZero m]
+  (a : Frankl.FourLevels.Good q) (x : α) :
+  ∃ i j, p.pt i = x ∧ p.line j = p.line i ∧ (p.offset m i).1 = 0 ∧ (p.offset m j).1 = 1
+Frankl.FourLevels.Pattern.used {ι α β : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {q : Frankl.FourLevels.Index} (p : Frankl.FourLevels.Pattern q ι α β) {m : ℕ} [NeZero m] [Fintype β]
+  (a : Frankl.FourLevels.Good q) (x : α) (g : Frankl.FourLevels.Sheet ι m) : (x, g, 0) ∈ Finset.biUnion (p.system m) id
+Frankl.FourLevels.Pattern.on_ground {ι α β : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {q : Frankl.FourLevels.Index} (p : Frankl.FourLevels.Pattern q ι α β) {m : ℕ} [NeZero m] [Fintype β]
+  {x : Frankl.FourLevels.Place α ι m} (a : x ∈ Finset.biUnion (p.system m) id) : x.2.2 = 0
+Frankl.FourLevels.Pattern.advance {ι α β : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {q : Frankl.FourLevels.Index} (p : Frankl.FourLevels.Pattern q ι α β) {m : ℕ} [NeZero m] [Fintype β]
+  {V : Finset (Frankl.FourLevels.Place α ι m)} (a : Frankl.FourLevels.Good q) (b : V ⊆ Finset.biUnion (p.system m) id)
+  (h : Frankl.FourLevels.Sealed (p.system m) V) (x : Frankl.FourLevels.Place α ι m) (hx : x ∈ V) :
+  ∃ y ∈ V, y.2.1.1 = x.2.1.1 + 1
+Frankl.FourLevels.Pattern.large {ι α β : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {q : Frankl.FourLevels.Index} (p : Frankl.FourLevels.Pattern q ι α β) {m : ℕ} [NeZero m] [Fintype β]
+  {V : Finset (Frankl.FourLevels.Place α ι m)} (a : Frankl.FourLevels.Good q) (b : V ⊆ Finset.biUnion (p.system m) id)
+  (h : Frankl.FourLevels.Sealed (p.system m) V) (n : V.Nonempty) : m ≤ V.card
+Frankl.FourLevels.Realization.exists {q : Frankl.FourLevels.Index} (a : Frankl.FourLevels.Good q) (m : ℕ) [NeZero m] :
+  ∃ α x, ∃ (_ : Infinite α), ∃ V P, m ≤ V.card ∧ Nonempty (Frankl.FourLevels.Realization q V P)
+Frankl.FourLevels.Profile.affine_sum.{u_1} {α : Type u_1} {X : Finset α} {f : α → Frankl.FourLevels.Cell} {d t w : ℝ}
+  (p : Frankl.FourLevels.Profile X f d t w) (b c e : ℝ) :
+  ∑ i ∈ X, (b + c * Frankl.FourLevels.digit (f i).1 + e * Frankl.FourLevels.digit (f i).2) = d * b + c * t + e * w
+Frankl.FourLevels.Realization.uniform.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {q : Frankl.FourLevels.Index} (u : Frankl.FourLevels.Realization q V P) {r : ℕ} (g : q.k = ↑r + 1) :
+  Frankl.FactorCosts.Uniform P r
+Frankl.FourLevels.Index.point_charge (q : Frankl.FourLevels.Index) (i : Frankl.FourLevels.Cell) :
+  q.deg i * (q.b₀ + q.b₂ * Frankl.FourLevels.digit i.1 - q.k * Frankl.FourLevels.digit i.2) +
+        (q.b₁ + 2 * q.h * Frankl.FourLevels.digit i.1) * q.t i +
+      q.w i =
+    q.fixed
+Frankl.FourLevels.Index.edge_charge (q : Frankl.FourLevels.Index) (c : Frankl.FourLevels.Cell) :
+  q.k * (q.b₀ + q.b₁ * Frankl.FourLevels.digit c.1 + Frankl.FourLevels.digit c.2) +
+        (q.b₂ + 2 * q.h * Frankl.FourLevels.digit c.1) * (q.h + Frankl.FourLevels.digit c.1) -
+      q.k * (q.h + Frankl.FourLevels.digit c.2) =
+    q.unit
+Frankl.FourLevels.Index.scale (q : Frankl.FourLevels.Index) :
+  2 * q.fixed = (q.h + 1) * ((q.h + 1) * (2 * q.u + 1) * q.J - 2 * q.h * q.A)
+Frankl.FourLevels.Good.payment {q : Frankl.FourLevels.Index} (a : Frankl.FourLevels.Good q) :
+  q.fixed = q.fraction * q.unit
+Frankl.FourLevels.Realization.point_sum.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {i : α} {q : Frankl.FourLevels.Index} (u : Frankl.FourLevels.Realization q V P) (h : i ∈ V) :
+  ∑ X ∈ P with i ∈ X, q.charge (u.mark i) (u.kind X) = q.fixed
+Frankl.FourLevels.Realization.edge_sum.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X V : Finset α}
+  {q : Frankl.FourLevels.Index} (u : Frankl.FourLevels.Realization q V P) (h : X ∈ P) :
+  ∑ i ∈ X, q.charge (u.mark i) (u.kind X) = q.unit
+Frankl.FourLevels.Realization.average.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {q : Frankl.FourLevels.Index} (u : Frankl.FourLevels.Realization q V P) (a : Frankl.FourLevels.Good q) :
+  ↑(Finset.card P) * q.k = ↑V.card * Frankl.FourLevels.cutValue q.k q.D
+Frankl.FourLevels.Realization.range.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {q : Frankl.FourLevels.Index} (u : Frankl.FourLevels.Realization q V P) (a : Frankl.FourLevels.Good q) (i : α) :
+  q.x ≤ u.weight i ∧ 3 * u.weight i ≤ 4 * q.x
+Frankl.FourLevels.Realization.positive.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {q : Frankl.FourLevels.Index} (u : Frankl.FourLevels.Realization q V P) (a : Frankl.FourLevels.Good q) (i : α) :
+  0 < u.weight i
+Frankl.FourLevels.Realization.ratios.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {q : Frankl.FourLevels.Index} (u : Frankl.FourLevels.Realization q V P) (a : Frankl.FourLevels.Good q) :
+  Frankl.Critical.Comparable V u.weight
+Frankl.FourLevels.Realization.mass_sum.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X V : Finset α}
+  {q : Frankl.FourLevels.Index} (u : Frankl.FourLevels.Realization q V P) (h : X ∈ P) :
+  ∑ i ∈ X, u.weight i = q.total (u.kind X)
+Frankl.FourLevels.Realization.neighbor_sum.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  {X V : Finset α} {i : α} {q : Frankl.FourLevels.Index} (u : Frankl.FourLevels.Realization q V P) (h : X ∈ P)
+  (s : i ∈ X) :
+  ∑ j ∈ X.erase i, u.weight j =
+    q.base - u.weight i + q.F * Frankl.FourLevels.digit (u.kind X).1 + 1 * Frankl.FourLevels.digit (u.kind X).2
+Frankl.FourLevels.Realization.tight.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {q : Frankl.FourLevels.Index} (u : Frankl.FourLevels.Realization q V P) (a : Frankl.FourLevels.Good q) {r : ℕ}
+  (e : q.D = Frankl.DegreeBound.den r) : Frankl.Critical.Tight V P r u.weight
+Frankl.FourLevels.Realization.minimal.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {q : Frankl.FourLevels.Index} (u : Frankl.FourLevels.Realization q V P) [Infinite α] (a : Frankl.FourLevels.Good q)
+  {r : ℕ} (g : q.k = ↑r + 1) (e : q.D = Frankl.DegreeBound.den r) :
+  Frankl.SingleFace.FC V P ∧
+    ∀ H ⊂ P, ¬Frankl.Restricted.Pass (Finset.biUnion H id) H ∧ ¬Frankl.SingleFace.FC (Finset.biUnion H id) H
+Frankl.FourLevels.Realization.two.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {q : Frankl.FourLevels.Index} (u : Frankl.FourLevels.Realization q V P) (a : Frankl.FourLevels.Good q) (hi : i ∈ V) :
+  1 < {x ∈ P | i ∈ x}.card
+Frankl.FourLevels.Realization.support.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {q : Frankl.FourLevels.Index} (u : Frankl.FourLevels.Realization q V P) (a : Frankl.FourLevels.Good q) :
+  Finset.biUnion P id = V
+Frankl.FourLevels.Realization.support_erase.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  {V : Finset α} {q : Frankl.FourLevels.Index} (u : Frankl.FourLevels.Realization q V P) (a : Frankl.FourLevels.Good q)
+  (E : Finset α) : (Finset.erase P E).biUnion id = V
+Frankl.FourLevels.Realization.restrict.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α}
+  {q : Frankl.FourLevels.Index} (u : Frankl.FourLevels.Realization q V P) (h : H ⊆ P) :
+  Frankl.FactorCosts.SimpleLinks V H
+Frankl.FourLevels.Realization.nonempty.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {q : Frankl.FourLevels.Index} (u : Frankl.FourLevels.Realization q V P) (a : Frankl.FourLevels.Good q) :
+  Finset.Nonempty P
+Frankl.FourLevels.strict_upper {r : ℕ} (z : 6 ≤ r) (d : (r + 1) * r ∣ 2 * (2 ^ r - 1)) {t : ℝ}
+  (h : t ∈ Frankl.FourLevels.nonFCMeans r) : t < Frankl.FourLevels.target r
+Frankl.FourLevels.Realization.deletion {α : Type} [DecidableEq α] {P : Frankl.CubeFamily α} {X V : Finset α} {r : ℕ}
+  {q : Frankl.FourLevels.Index} [Infinite α] (u : Frankl.FourLevels.Realization q V P) (a : Frankl.FourLevels.Good q)
+  (g : q.k = ↑r + 1) (e : q.D = Frankl.DegreeBound.den r) (h : X ∈ P) :
+  Frankl.FourLevels.target r - (↑r + 1) / ↑V.card ∈ Frankl.FourLevels.nonFCMeans r
+Frankl.FourLevels.approximants {r : ℕ} (z : 6 ≤ r) (d : (r + 1) * r ∣ 2 * (2 ^ r - 1)) (m : ℕ) :
+  ∃ α x,
+    ∃ (_ : Infinite α),
+      ∃ P,
+        m ≤ (Finset.biUnion P id).card ∧
+          (Finset.biUnion P id).Nonempty ∧
+            Frankl.FactorCosts.Uniform P r ∧
+              Frankl.FactorCosts.SimpleLinks (Finset.biUnion P id) P ∧
+                Frankl.Critical.Connected (Finset.biUnion P id) P ∧
+                  Frankl.FourLevels.mean P r = Frankl.FourLevels.target r ∧
+                    Frankl.SingleFace.FC (Finset.biUnion P id) P ∧
+                      (∀ H ⊂ P, ¬Frankl.SingleFace.FC (Finset.biUnion H id) H) ∧
+                        (∀ X ∈ P, (Finset.erase P X).biUnion id = Finset.biUnion P id) ∧
+                          Frankl.FourLevels.target r - (↑r + 1) / ↑(Finset.biUnion P id).card ∈
+                            Frankl.FourLevels.nonFCMeans r
+Frankl.FourLevels.exact_average {r : ℕ} (z : 6 ≤ r) (d : (r + 1) * r ∣ 2 * (2 ^ r - 1)) :
+  IsLUB (Frankl.FourLevels.nonFCMeans r) (Frankl.FourLevels.target r)
+Frankl.FourLevels.exact_seven : IsLUB (Frankl.FourLevels.nonFCMeans 6) (95025 / 9068)
+Frankl.FourLevels.exact_nineteen : IsLUB (Frankl.FourLevels.nonFCMeans 18) (1053461539790709 / 72335739415)
 replaying Frankl
+replaying Frankl.RealizedCritical
 replaying Frankl.SignalSign
 replaying Frankl.LimitRates
+replaying Frankl.LinkCode
 replaying Frankl.FaceAlternative
 replaying Frankl.IntegerScores
 replaying Frankl.ReadD3
+replaying Frankl.FourRealization
 replaying Frankl.RoundedScores
 replaying Frankl.MassLines
 replaying Frankl.SecondMargins
 replaying Frankl.CouplingCost
 replaying Frankl.CommonSlope
 replaying Frankl.First
+replaying Frankl.EqualIncidence
 replaying Frankl.PairCuts
 replaying Frankl.LiftEdges
 replaying Frankl.PetalPay
@@ -13138,6 +13452,7 @@ replaying Frankl.RepeatedMark
 replaying Frankl.GapLines
 replaying Frankl.LeafLoss
 replaying Frankl.TestRotation
+replaying Frankl.CellMatching
 replaying Frankl.ShortestPetal
 replaying Frankl.ReadD4
 replaying Frankl.SplitLines
@@ -13293,6 +13608,7 @@ replaying Frankl.ReadP4
 replaying Frankl.Transfer
 replaying Frankl.Intrinsic
 replaying Frankl.DyadicWitness
+replaying Frankl.CentralMatching
 replaying Frankl.CutCost
 replaying Frankl.MixedCounts
 replaying Frankl.SecondSum
@@ -13326,12 +13642,14 @@ replaying Frankl.BlockTrace
 replaying Frankl.CubeMetric
 replaying Frankl.WeakBias
 replaying Frankl.TableCriteria
+replaying Frankl.LiftComponent
 replaying Frankl.RelabelTests
 replaying Frankl.CubeSigns
 replaying Frankl.FullPrice
 replaying Frankl.CutTransfer
 replaying Frankl.CouplingRate
 replaying Frankl.Delayed
+replaying Frankl.CyclicComponent
 replaying Frankl.CommonTree
 replaying Frankl.LargeGap
 replaying Frankl.Wide
@@ -13407,6 +13725,7 @@ replaying Frankl.ShadowScores
 replaying Frankl.TripleD4
 replaying Frankl.Grouping
 replaying Frankl.BiasStep
+replaying Frankl.ExactAverage
 replaying Frankl.RankMatching
 replaying Frankl.LayerTwo
 replaying Frankl.GoldenCurve
@@ -13444,6 +13763,7 @@ replaying Frankl.CutEntry
 replaying Frankl.Support
 replaying Frankl.Collision
 replaying Frankl.NearAverage
+replaying Frankl.QuotaSplit
 replaying Frankl.PeelColumn
 replaying Frankl.BasePattern
 replaying Frankl.MaxRatio
@@ -13459,6 +13779,7 @@ replaying Frankl.ClassWeights
 replaying Frankl.Distances
 replaying Frankl.BlockProduct
 replaying Frankl.ShatteredPairs
+replaying Frankl.LiftProfile
 replaying Frankl.FeedbackEntropy
 replaying Frankl.LinkSplit
 replaying Frankl.SignalRolle

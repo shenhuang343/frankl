@@ -110,3 +110,4 @@ public import Frankl.DegreeWindow
 public import Frankl.ExpansionGap
 public import Frankl.BalancedEnergy
 public import Frankl.CentralEntries
+public import Frankl.ExactAverage

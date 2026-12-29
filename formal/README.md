@@ -174,7 +174,7 @@ The 46 statements for the [53/48 gap](../average/lines.md) include the [inductio
 
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 3143 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps`, `Frankl.EarlyProjection.usual` and `Frankl.RepeatedBlocks.multiply_bound` list only `propext`. The other 3140 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `bac537fedfa18a0d19156d60dfa676d5330241a23771871b65c8e104ae4f37a5`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 3210 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps`, `Frankl.EarlyProjection.usual` and `Frankl.RepeatedBlocks.multiply_bound` list only `propext`. The other 3207 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `9911acd0a918b7ebfd4529441e465fd4c1aac67f55b777cc5a35f5695a96d8c0`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 
@@ -197,6 +197,8 @@ The [level set argument](../average/levels.md) adds 111 statements. [MeanCriteri
 [FullRows](Frankl/FullRows.lean) through [SixInternal](Frankl/SixInternal.lean) add 42 statements on the [largest increasing subfamily](../average/inside.md). [InsideSharp](Frankl/InsideSharp.lean) gives the exact supremum with an arbitrary lower cutoff on the number of rows. [Scope and checks](../average/verification.md#largest-increasing-subfamily).
 
 The [face criterion](../fc/README.md) adds 82 statements. [FaceNetwork](Frankl/FaceNetwork.lean) gives the fixed-weight and existence equivalences for arbitrary prescribed sets. [CompleteTest](Frankl/CompleteTest.lean) also supplies the characterization using one negative test per marked point. [Scope and independent checks](../fc/verification.md).
+
+The [direct construction](../fc/lift.md) adds 67 statements. [ExactAverage](Frankl/ExactAverage.lean) proves the least upper bound from the divisibility hypothesis, including the realizations, their single-edge deletions and the two evaluations for seven- and nineteen-element sets. [Detailed scope](../fc/verification.md#sharpness-in-lean)
 
 The [sharp average degree results](../fc/central.md) add 62 statements. [CentralArithmetic](Frankl/CentralArithmetic.lean) proves sufficiency at the stated threshold for every admissible uniformity, [CentralTable](Frankl/CentralTable.lean) proves the incidence and eigenvector identities, and [CentralEntries](Frankl/CentralEntries.lean) proves integrality and positivity. The construction and stability arguments at this revision are described in the [scope notes](../fc/verification.md#exact-averages).
 

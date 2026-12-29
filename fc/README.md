@@ -4,6 +4,8 @@
 
 [A flow criterion and finite witnesses for Frankl-completeness](../docs/frankl-flow-v1.pdf) · [Source](../docs/frankl-flow-v1.tex) · [Rebuild and check the tables](verification.md#flow-preprint)
 
+**[The formal least upper bound](../formal/Frankl/ExactAverage.lean)** uses an [alternative realization](lift.md) by finite groups. It includes arbitrarily large connected minimal FC examples at the threshold and their single-edge deletions. [中文](lift-zh.md) · [Scope](verification.md#sharpness-in-lean)
+
 **[Exact average degree thresholds](central.md)** for $k\ge7$ with $\binom{k}{2}\mid2^{k-1}-1$, including $k=7,19,43$. The proof gives the smallest realizations and a stability estimate. [中文](central-zh.md) · [Lean upper bound](../formal/Frankl/CentralArithmetic.lean) · [Seven-element sets](seven_uniform.txt) · [Checks](verification.md#exact-averages)
 
 **[The second correction](second.md)** retains the integer information in the edge sums. Its sufficient average is within $O(k^2/32^k)$ of the true threshold. [中文证明](second-zh.md) · [Lean upper bound](../formal/Frankl/SecondBound.lean) · [Exact energy](../formal/Frankl/BalancedEnergy.lean) · [Checks](verification.md#second-correction)
