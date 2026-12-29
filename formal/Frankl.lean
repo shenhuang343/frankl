@@ -117,3 +117,4 @@ public import Frankl.FinitePrices
 public import Frankl.UniformGrid
 public import Frankl.FloorMinimum
 public import Frankl.MeanMinimum
+public import Frankl.TripleSlack

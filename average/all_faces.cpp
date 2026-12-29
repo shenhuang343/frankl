@@ -1,5 +1,5 @@
 // Exhaust the local upper faces in dimension at most six.
-// The only inputs are the definitions of stability, Controls and Charges.
+// The only inputs are the definitions of stability, Controls, Charges and Caps.
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -85,6 +85,34 @@ struct Cube {
         if (6*h>=N && 5*h<=N) require(500*q<=21*N);
         if (5*h>=N && 9*h<=2*N) require(1000*q<=51*N);
         if (9*h>=2*N && 17*h<=4*N) require(1000*q<=57*N);
+        int y=0;
+        for (Mask v=b;v;v&=v-1) if (!(up[take(v)]&~b)) ++y;
+        int j=size(b);
+        require(2*j<=h+y);
+        // ProjectedCaps in QuarterMean, multiplied by 10000*N.
+        int q2=10000*(2*j-t);
+        int q9=22500*j-10000*t;
+        int q5=12500*j-10000*t;
+        int q1=10000*(j-t);
+        require(q2<=730*N);
+        if (1000*y>=115*h) require(q2<=630*N);
+        if (100*h<=21*N) require(q2<=470*N);
+        if (100*h<=23*N) require(q2<=560*N);
+        if (100*h<=24*N) require(q2<=590*N);
+        if (100*y<=22*N) require(5000*r<=1580*N);
+        if (100*y>=11*h) require(5000*q<=130*N);
+        require(q9<=1150*N);
+        if (100*h<=27*N) require(q9<=860*N);
+        if (100*h<=30*N) require(q9<=990*N);
+        if (100*y<=12*N) require(q9<=1060*N);
+        require(q5<=240*N);
+        if (100*y>=6*h) require(q5<=90*N);
+        if (1000*y>=31*h) require(q5<=170*N);
+        if (1000*y>=45*h) require(q5<=140*N);
+        require(q1<=180*N);
+        if (1000*y>=17*h) require(q1<=134*N);
+        if (1000*y>=23*h) require(q1<=110*N);
+        if (1000*y>=27*h) require(q1<=100*N);
     }
 
     void enumerate(Mask h, Mask mult) {

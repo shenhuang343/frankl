@@ -7199,3 +7199,228 @@ import Frankl
 #check Frankl.SharpMean.minimum_gap
 #check Frankl.SharpMean.minimum_iff
 #check Frankl.SharpMean.least
+
+#print axioms Frankl.QuarterMean.cross_parts
+#print axioms Frankl.QuarterMean.projection
+#print axioms Frankl.QuarterMean.narrow_three
+#print axioms Frankl.QuarterMean.third_step
+#print axioms Frankl.QuarterMean.history_step
+#print axioms Frankl.QuarterMean.score_half
+#print axioms Frankl.QuarterMean.score_quarter
+#print axioms Frankl.QuarterMean.score_two
+#print axioms Frankl.QuarterMean.wide_start
+#print axioms Frankl.QuarterMean.five_quarter
+#print axioms Frankl.QuarterMean.six_three
+#print axioms Frankl.QuarterMean.seven_two
+#print axioms Frankl.QuarterMean.dense_step
+#print axioms Frankl.QuarterMean.dense
+#print axioms Frankl.QuarterMean.seven_halves
+#print axioms Frankl.QuarterMean.near_five
+#print axioms Frankl.QuarterMean.lower_six
+#print axioms Frankl.QuarterMean.near_eight
+#print axioms Frankl.QuarterMean.lower_eight
+#print axioms Frankl.QuarterMean.strict_line
+#print axioms Frankl.QuarterMean.dense_cost
+#print axioms Frankl.QuarterMean.large_dense
+#print axioms Frankl.QuarterMean.price_log
+#print axioms Frankl.QuarterMean.integer
+#print axioms Frankl.QuarterMean.from_table
+#print axioms Frankl.QuarterMean.table_six
+#print axioms Frankl.QuarterMean.ten_rows
+#print axioms Frankl.QuarterMean.single_upper
+#print axioms Frankl.QuarterMean.dimension_six
+#print axioms Frankl.QuarterMean.paid_small
+#print axioms Frankl.QuarterMean.paid_medium
+#print axioms Frankl.QuarterMean.paid_full
+#print axioms Frankl.QuarterMean.mix_small
+#print axioms Frankl.QuarterMean.mix_half
+#print axioms Frankl.QuarterMean.mix_one
+#print axioms Frankl.QuarterMean.mix_two
+#print axioms Frankl.QuarterMean.mixture
+#print axioms Frankl.QuarterMean.pay_height
+#print axioms Frankl.QuarterMean.no_cut
+#print axioms Frankl.QuarterMean.paid_scaled
+#print axioms Frankl.QuarterMean.mixed_pay
+#print axioms Frankl.QuarterMean.dyadic_gain
+#print axioms Frankl.QuarterMean.tenth
+#print axioms Frankl.QuarterMean.lower_tenth
+#print axioms Frankl.QuarterMean.third_price
+#print axioms Frankl.QuarterMean.rate_third
+#print axioms Frankl.QuarterMean.log_dyadic_line
+#print axioms Frankl.QuarterMean.large_classes
+#print axioms Frankl.QuarterMean.few_lower
+#print axioms Frankl.QuarterMean.allow_le
+#print axioms Frankl.QuarterMean.small_shadow
+#print axioms Frankl.QuarterMean.log_two_pow
+#print axioms Frankl.QuarterMean.log_forty
+#print axioms Frankl.QuarterMean.six_band
+#print axioms Frankl.QuarterMean.five_band
+#print axioms Frankl.QuarterMean.nine_band
+#print axioms Frankl.QuarterMean.seventeen_band
+#print axioms Frankl.QuarterMean.exceptional_band
+#print axioms Frankl.QuarterMean.zero_six
+#print axioms Frankl.QuarterMean.zero_five
+#print axioms Frankl.QuarterMean.zero_three
+#print axioms Frankl.QuarterMean.peak
+#print axioms Frankl.QuarterMean.width_forty
+#print axioms Frankl.QuarterMean.extra_rows
+#print axioms Frankl.QuarterMean.avoids_wide
+#print axioms Frankl.QuarterMean.two_rows
+#print axioms Frankl.QuarterMean.short_cost
+#print axioms Frankl.QuarterMean.three_rows
+#print axioms Frankl.QuarterMean.strict_cost
+#print axioms Frankl.QuarterMean.total_cap
+#print axioms Frankl.QuarterMean.short_strict
+#print axioms Frankl.QuarterMean.counts
+#print axioms Frankl.QuarterMean.upper_seven
+#print axioms Frankl.QuarterMean.price_six
+#print axioms Frankl.QuarterMean.cost_nine
+#print axioms Frankl.QuarterMean.few
+#print axioms Frankl.QuarterMean.after_small
+#print axioms Frankl.QuarterMean.split_cost
+#print axioms Frankl.QuarterMean.restricted
+#print axioms Frankl.QuarterMean.ten
+#print axioms Frankl.QuarterMean.strict_total
+#print axioms Frankl.QuarterMean.exact_bound
+#print axioms Frankl.QuarterMean.full_gap
+#print axioms Frankl.QuarterMean.abundant
+#print axioms Frankl.QuarterMean.abundant_integer
+#print axioms Frankl.QuarterMean.augmented_gap
+#print axioms Frankl.QuarterMean.augmented
+#print axioms Frankl.QuarterMean.augmented_integer
+#print axioms Frankl.QuarterMean.after_nine
+#print axioms Frankl.QuarterMean.witness_reduces
+#print axioms Frankl.QuarterMean.examples
+#print axioms Frankl.QuarterMean.comparison
+#print axioms Frankl.QuarterMean.at_eight
+#print axioms Frankl.QuarterMean.at_seven
+#print axioms Frankl.QuarterMean.least_seven
+#print axioms Frankl.QuarterMean.least_nine
+#print axioms Frankl.QuarterMean.size_supersets
+#print axioms Frankl.QuarterMean.above
+#print axioms Frankl.QuarterMean.shadow_pair
+#print axioms Frankl.QuarterMean.peel
+#print axioms Frankl.QuarterMean.sparse_triples
+#print axioms Frankl.QuarterMean.weight_identity
+#print axioms Frankl.QuarterMean.slack
+#print axioms Frankl.QuarterMean.linear_lower
+#print axioms Frankl.QuarterMean.equality_shape
+#print axioms Frankl.QuarterMean.triples_three
+#print axioms Frankl.QuarterMean.one_top
+#print axioms Frankl.QuarterMean.one_proper
+#print axioms Frankl.QuarterMean.at_most_two
+#print axioms Frankl.QuarterMean.five_only
+#print axioms Frankl.QuarterMean.next_integer
+#print axioms Frankl.QuarterMean.exact_short
+#check Frankl.QuarterMean.cross_parts
+#check Frankl.QuarterMean.projection
+#check Frankl.QuarterMean.narrow_three
+#check Frankl.QuarterMean.third_step
+#check Frankl.QuarterMean.history_step
+#check Frankl.QuarterMean.score_half
+#check Frankl.QuarterMean.score_quarter
+#check Frankl.QuarterMean.score_two
+#check Frankl.QuarterMean.wide_start
+#check Frankl.QuarterMean.five_quarter
+#check Frankl.QuarterMean.six_three
+#check Frankl.QuarterMean.seven_two
+#check Frankl.QuarterMean.dense_step
+#check Frankl.QuarterMean.dense
+#check Frankl.QuarterMean.seven_halves
+#check Frankl.QuarterMean.near_five
+#check Frankl.QuarterMean.lower_six
+#check Frankl.QuarterMean.near_eight
+#check Frankl.QuarterMean.lower_eight
+#check Frankl.QuarterMean.strict_line
+#check Frankl.QuarterMean.dense_cost
+#check Frankl.QuarterMean.large_dense
+#check Frankl.QuarterMean.price_log
+#check Frankl.QuarterMean.integer
+#check Frankl.QuarterMean.from_table
+#check Frankl.QuarterMean.table_six
+#check Frankl.QuarterMean.ten_rows
+#check Frankl.QuarterMean.single_upper
+#check Frankl.QuarterMean.dimension_six
+#check Frankl.QuarterMean.paid_small
+#check Frankl.QuarterMean.paid_medium
+#check Frankl.QuarterMean.paid_full
+#check Frankl.QuarterMean.mix_small
+#check Frankl.QuarterMean.mix_half
+#check Frankl.QuarterMean.mix_one
+#check Frankl.QuarterMean.mix_two
+#check Frankl.QuarterMean.mixture
+#check Frankl.QuarterMean.pay_height
+#check Frankl.QuarterMean.no_cut
+#check Frankl.QuarterMean.paid_scaled
+#check Frankl.QuarterMean.mixed_pay
+#check Frankl.QuarterMean.dyadic_gain
+#check Frankl.QuarterMean.tenth
+#check Frankl.QuarterMean.lower_tenth
+#check Frankl.QuarterMean.third_price
+#check Frankl.QuarterMean.rate_third
+#check Frankl.QuarterMean.log_dyadic_line
+#check Frankl.QuarterMean.large_classes
+#check Frankl.QuarterMean.few_lower
+#check Frankl.QuarterMean.allow_le
+#check Frankl.QuarterMean.small_shadow
+#check Frankl.QuarterMean.log_two_pow
+#check Frankl.QuarterMean.log_forty
+#check Frankl.QuarterMean.six_band
+#check Frankl.QuarterMean.five_band
+#check Frankl.QuarterMean.nine_band
+#check Frankl.QuarterMean.seventeen_band
+#check Frankl.QuarterMean.exceptional_band
+#check Frankl.QuarterMean.zero_six
+#check Frankl.QuarterMean.zero_five
+#check Frankl.QuarterMean.zero_three
+#check Frankl.QuarterMean.peak
+#check Frankl.QuarterMean.width_forty
+#check Frankl.QuarterMean.extra_rows
+#check Frankl.QuarterMean.avoids_wide
+#check Frankl.QuarterMean.two_rows
+#check Frankl.QuarterMean.short_cost
+#check Frankl.QuarterMean.three_rows
+#check Frankl.QuarterMean.strict_cost
+#check Frankl.QuarterMean.total_cap
+#check Frankl.QuarterMean.short_strict
+#check Frankl.QuarterMean.counts
+#check Frankl.QuarterMean.upper_seven
+#check Frankl.QuarterMean.price_six
+#check Frankl.QuarterMean.cost_nine
+#check Frankl.QuarterMean.few
+#check Frankl.QuarterMean.after_small
+#check Frankl.QuarterMean.split_cost
+#check Frankl.QuarterMean.restricted
+#check Frankl.QuarterMean.ten
+#check Frankl.QuarterMean.strict_total
+#check Frankl.QuarterMean.exact_bound
+#check Frankl.QuarterMean.full_gap
+#check Frankl.QuarterMean.abundant
+#check Frankl.QuarterMean.abundant_integer
+#check Frankl.QuarterMean.augmented_gap
+#check Frankl.QuarterMean.augmented
+#check Frankl.QuarterMean.augmented_integer
+#check Frankl.QuarterMean.after_nine
+#check Frankl.QuarterMean.witness_reduces
+#check Frankl.QuarterMean.examples
+#check Frankl.QuarterMean.comparison
+#check Frankl.QuarterMean.at_eight
+#check Frankl.QuarterMean.at_seven
+#check Frankl.QuarterMean.least_seven
+#check Frankl.QuarterMean.least_nine
+#check Frankl.QuarterMean.size_supersets
+#check Frankl.QuarterMean.above
+#check Frankl.QuarterMean.shadow_pair
+#check Frankl.QuarterMean.peel
+#check Frankl.QuarterMean.sparse_triples
+#check Frankl.QuarterMean.weight_identity
+#check Frankl.QuarterMean.slack
+#check Frankl.QuarterMean.linear_lower
+#check Frankl.QuarterMean.equality_shape
+#check Frankl.QuarterMean.triples_three
+#check Frankl.QuarterMean.one_top
+#check Frankl.QuarterMean.one_proper
+#check Frankl.QuarterMean.at_most_two
+#check Frankl.QuarterMean.five_only
+#check Frankl.QuarterMean.next_integer
+#check Frankl.QuarterMean.exact_short

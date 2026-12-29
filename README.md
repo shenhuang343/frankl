@@ -15,7 +15,7 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 | Research question | Papers and proofs |
 | --- | --- |
 | How small could a counterexample be? | The proposed lower bound goes from [653 sets](https://shenhuang343.github.io/frankl/counterexample.html) through [701](https://shenhuang343.github.io/frankl/frankl-projections.html) to [731](https://shenhuang343.github.io/frankl/frankl-731.html). For the size of the ground set, see the [14-point argument](rows/fourteen.md). |
-| When is an abundant element guaranteed? | The [density threshold below 4%](https://shenhuang343.github.io/frankl/density.html) concerns the number of sets. The [gap of 8/5 above Reimer’s bound](https://shenhuang343.github.io/frankl/frankl-average.html) concerns their average size. |
+| When is an abundant element guaranteed? | The [density threshold below 4%](https://shenhuang343.github.io/frankl/density.html) concerns the number of sets. The [gap of 8/5 above Reimer’s bound](https://shenhuang343.github.io/frankl/frankl-average.html) concerns their average size. [Further improvement to 7/4](average/quarter.md). |
 | How can one recognize Frankl-complete families (FC families)? | Start with [Poonen’s criterion and a flow test](https://shenhuang343.github.io/frankl/frankl-flow.html). For linear hypergraphs, see [sharp average degrees](https://shenhuang343.github.io/frankl/fc-exact-average.html), [a threshold algorithm](https://shenhuang343.github.io/frankl/fc-computable.html) and [minimal FC families](https://shenhuang343.github.io/frankl/fc-minimal.html). |
 | How stable is the edge isoperimetric inequality on the discrete cube? | The [hypercube isoperimetry paper](https://shenhuang343.github.io/frankl/ellis-stability.html) relates excess edge boundary to distance from a subcube and treats Ellis’s Conjecture 11. |
 | What does the entropy method give? | Compare the [Chase–Lovett remainder](https://shenhuang343.github.io/frankl/entropy-remainder.html), [what is formalized in Lean](https://shenhuang343.github.io/frankl/entropy.html) and [lower bounds on element frequency](signals/README.md). |
@@ -60,6 +60,8 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 
 **[Rank tails, projections and a 701-set bound for Frankl’s conjecture](https://shenhuang343.github.io/frankl/frankl-projections.html)** · [19-page research draft](docs/frankl-projections-v1.pdf) · [TeX source](docs/frankl-projections-v1.tex) · [Code and certificates at the cited revision](https://github.com/shenhuang343/frankl/tree/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79)
 
+**[A mean size criterion at 7/4](average/quarter.md)**. A family with a nonempty row has an abundant element when its mean size is at most $\tfrac12\log_2 m+7/4$. At $m=731$ a strict failure needs total size at least 4,757, or 4,764 if the empty set is missing. The [Lean reduction](formal/Frankl/QuarterTest.lean) assumes [24 certified local estimates](average/verification.md#seven-quarters). The [triple count and equality conditions](average/triples.md) have an independent Lean proof.
+
 **[A mean size criterion at 1.71](average/sharp.md)** and an exact minimum at six rows under the internal condition. The induction in Lean assumes five local estimates verified by 556 rational certificate leaves. [中文证明](average/sharp-zh.md) · [Scope](average/verification.md#the-six-row-minimum) · [Equality cases in Lean](formal/Frankl/SixUnique.lean)
 
 **[An additive gap of 8/5 above Reimer's bound](https://shenhuang343.github.io/frankl/frankl-average.html)** gives a low-average case of Frankl's conjecture in every dimension. One may add the empty set before computing the mean. [15-page draft](docs/frankl-average-v1.pdf) · [TeX](docs/frankl-average-v1.tex) · [English proof](average/levels.md) · [Lean proof](formal/Frankl/MeanCriterion.lean) · [中文证明](average/levels-zh.md) · [Verification](average/verification.md#level-sets-and-parity) · [Earlier 71/47 result](average/truncation.md)
@@ -103,7 +105,7 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 
 ## Lean 4 and Mathlib
 
-The [audit](formal/Audit.lean) lists 3583 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
+The [audit](formal/Audit.lean) lists 3695 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
 
 | Lean declaration | Scope |
 | --- | --- |

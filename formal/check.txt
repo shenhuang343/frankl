@@ -15013,6 +15013,490 @@ Frankl.SharpMean.minimum_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.
   Frankl.ClassAverage.gap P = 3 - Frankl.AverageGap.lg 6 / 2 ↔ Finset.card P = 6 ∧ Frankl.SharpMean.Shape P
 Frankl.SharpMean.least (rules : ∀ (n : ℕ), Frankl.SharpMean.FaceRule (Fin n)) :
   IsLeast Frankl.SharpMean.possible (3 - Frankl.AverageGap.lg 6 / 2)
+'Frankl.QuarterMean.cross_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.narrow_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.third_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.history_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.score_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.score_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.score_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.wide_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.five_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.six_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.seven_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.dense_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.seven_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.near_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.lower_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.near_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.lower_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.strict_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.dense_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.large_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.price_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.from_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.table_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.ten_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.single_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.dimension_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.paid_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.paid_medium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.paid_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.mix_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.mix_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.mix_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.mix_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.pay_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.no_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.paid_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.mixed_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.dyadic_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.tenth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.lower_tenth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.third_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.rate_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.log_dyadic_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.large_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.few_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.allow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.small_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.log_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.log_forty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.six_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.five_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.nine_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.seventeen_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.exceptional_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.zero_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.zero_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.zero_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.width_forty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.extra_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.avoids_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.two_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.short_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.three_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.strict_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.total_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.short_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.upper_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.price_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.cost_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.after_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.split_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.strict_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.exact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.full_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.abundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.abundant_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.augmented_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.augmented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.augmented_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.after_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.witness_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.at_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.at_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.least_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.least_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.size_supersets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.shadow_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.sparse_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.weight_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.linear_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.equality_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.triples_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.one_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.one_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.at_most_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.five_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.next_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.QuarterMean.exact_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.QuarterMean.cross_parts {N h x y z : ℝ} (p : 0 < N) (f : 0 ≤ h) (c : x * h ≤ z * N) (q : 0 ≤ z) (b : z ≤ y) :
+  Frankl.QuarterMean.Cross N h y x (z + y)
+Frankl.QuarterMean.projection.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∉ V) (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) (s : Frankl.LocalWeights.Stable A B) :
+  Frankl.QuarterMean.Cross (2 ^ V.card) ↑(Frankl.UnionImage.cone V B).card ↑(Finset.card (Frankl.FullRows.inside V B))
+    ↑(Finset.card (Frankl.FullRows.inside V A))
+    ↑(Finset.card (Frankl.FullRows.inside (insert i V) (Frankl.EdgeStability.stack i A B)))
+Frankl.QuarterMean.narrow_three {N h y x X a b T E : ℝ} (p : Frankl.QuarterMean.Cross N h y x X)
+  (d : Frankl.QuarterMean.Wide N a E x) (s : Frankl.QuarterMean.Tight N a E) (f : Frankl.QuarterMean.Caps N h y b T) :
+  E + a - b - T + 3 * (a + b) ≤ 365 / 1000 * (2 * N)
+Frankl.QuarterMean.third_step {N h y x X a b T E : ℝ} (p : Frankl.QuarterMean.Cross N h y x X)
+  (d : Frankl.QuarterMean.Wide N a E x) (s : Frankl.QuarterMean.Tight N a E) (f : Frankl.QuarterMean.Caps N h y b T) :
+  Frankl.QuarterMean.Third (2 * N) (a + b) (E + a - b - T) X
+Frankl.QuarterMean.history_step {N h y x X a b T E : ℝ} (p : Frankl.QuarterMean.Cross N h y x X)
+  (d : Frankl.QuarterMean.Wide N a E x) (s : 73 / 100 * N < E + 17 / 4 * a → Frankl.QuarterMean.Tight N a E)
+  (f : Frankl.QuarterMean.Caps N h y b T) (g : Frankl.SharpMean.Charges N h b T)
+  (three : E + a - b - T + 3 * (a + b) ≤ 365 / 1000 * (2 * N)) :
+  Frankl.QuarterMean.History (2 * N) (a + b) (E + a - b - T) X
+Frankl.QuarterMean.score_half {N h y x X a b T E : ℝ} (p : Frankl.QuarterMean.Cross N h y x X)
+  (s : Frankl.QuarterMean.History N a E x) (f : Frankl.QuarterMean.Caps N h y b T)
+  (g : Frankl.SharpMean.Charges N h b T) : E + a - b - T + 5 / 2 * (a + b) ≤ 263 / 1000 * (2 * N)
+Frankl.QuarterMean.score_quarter {N h y x X a b T E : ℝ} (p : Frankl.QuarterMean.Cross N h y x X)
+  (s : Frankl.QuarterMean.History N a E x) (f : Frankl.QuarterMean.Caps N h y b T) :
+  E + a - b - T + 9 / 4 * (a + b) ≤ 221 / 1000 * (2 * N)
+Frankl.QuarterMean.score_two {N h y x X a b T E : ℝ} (p : Frankl.QuarterMean.Cross N h y x X)
+  (s : Frankl.QuarterMean.History N a E x) (q : Frankl.QuarterMean.Third N a E x)
+  (f : Frankl.QuarterMean.Caps N h y b T) : E + a - b - T + 2 * (a + b) ≤ 3 / 16 * (2 * N)
+Frankl.QuarterMean.wide_start {n a w u : ℕ} (s : 5 ≤ n) (d : Frankl.LevelGap.Discrete n a w)
+  (r : Frankl.FullRows.Bound (2 ^ n) a u) : Frankl.QuarterMean.Wide (2 ^ n) (↑a) (↑n * ↑a - 2 * ↑w) ↑u
+Frankl.QuarterMean.five_quarter {a w : ℕ} (d : Frankl.LevelGap.Discrete 5 a w) :
+  5 * ↑a - 2 * ↑w + 17 / 4 * ↑a ≤ 73 / 100 * 2 ^ 5
+Frankl.QuarterMean.six_three {a b w v : ℕ} {h y : ℝ} (d : Frankl.LevelGap.Discrete 5 a w)
+  (f : Frankl.QuarterMean.Caps (2 ^ 5) h y (↑b) (2 * ↑v - 5 * ↑b)) : 9 * (↑a + ↑b) - 2 * (↑w + ↑v + ↑b) ≤ 23
+Frankl.QuarterMean.seven_two {a b w v : ℕ} {h y : ℝ} (d : 6 * ↑a - 2 * ↑w + 3 * ↑a ≤ 23)
+  (f : Frankl.QuarterMean.Caps (2 ^ 6) h y (↑b) (2 * ↑v - 6 * ↑b)) : 9 * (↑a + ↑b) - 2 * (↑w + ↑v + ↑b) ≤ 24
+Frankl.QuarterMean.dense_step {n a b w v u : ℕ} {h y X : ℝ} (s : 5 ≤ n) (d : Frankl.LevelGap.Discrete n a w)
+  (r : Frankl.FullRows.Bound (2 ^ n) a u) (p : Frankl.QuarterMean.Cross (2 ^ n) h y (↑u) X)
+  (f : Frankl.QuarterMean.Caps (2 ^ n) h y (↑b) (2 * ↑v - ↑n * ↑b))
+  (g : Frankl.SharpMean.Charges (2 ^ n) h (↑b) (2 * ↑v - ↑n * ↑b))
+  (ih : 6 ≤ n → Frankl.QuarterMean.Dense n (↑a) (↑n * ↑a - 2 * ↑w) ↑u) :
+  Frankl.QuarterMean.Dense (n + 1) (↑a + ↑b) (↑(n + 1) * (↑a + ↑b) - 2 * (↑w + ↑v + ↑b)) X
+Frankl.QuarterMean.dense.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.QuarterMean.Rule α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (V : Finset α)
+  (s : 6 ≤ V.card) :
+  Frankl.QuarterMean.Dense V.card (↑(P ∩ V.powerset).card)
+    (↑V.card * ↑(P ∩ V.powerset).card - 2 * Frankl.AverageGap.mass (P ∩ V.powerset))
+    ↑(Finset.card (Frankl.FullRows.inside V (P ∩ V.powerset)))
+Frankl.QuarterMean.seven_halves : 9 / 5 ≤ Frankl.AverageGap.lg (7 / 2)
+Frankl.QuarterMean.near_five : 229 / 100 ≤ Frankl.AverageGap.lg (49 / 10)
+Frankl.QuarterMean.lower_six : 31 / 12 ≤ Frankl.AverageGap.lg 6
+Frankl.QuarterMean.near_eight : 197 / 68 ≤ Frankl.AverageGap.lg (149 / 20)
+Frankl.QuarterMean.lower_eight : 3 / 1 ≤ Frankl.AverageGap.lg 8
+Frankl.QuarterMean.strict_line {n : ℕ} {m w l t u v d q : ℝ} (pos : 0 < m) (left : 0 < l) (between : l < t)
+  (low : l * m ≤ 2 ^ n) (high : 2 ^ n ≤ t * m) (endp : 2 ^ n < 8 * m) (lg₁ : u ≤ Frankl.AverageGap.lg l)
+  (lg₂ : v ≤ Frankl.AverageGap.lg t) (first : (d - 1 / 100000) * l ≤ u + (q - 7 / 2 - 8 / 100000))
+  (last : (d - 1 / 100000) * t ≤ v + (q - 7 / 2 - 8 / 100000)) (price : ↑n * m - 2 * w + q * m ≤ d * 2 ^ n) :
+  m * Frankl.AverageGap.lg m + 7 / 2 * m < 2 * w
+Frankl.QuarterMean.dense_cost {n : ℕ} {m w x : ℝ} (r : Frankl.QuarterMean.Dense n m (↑n * m - 2 * w) x) (p : 7 ≤ n)
+  (lo : 3 * m ≤ 2 ^ n) (hi : 2 ^ n < 8 * m) : m * Frankl.AverageGap.lg m + 7 / 2 * m < 2 * w
+Frankl.QuarterMean.large_dense.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.QuarterMean.Rule α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (V : Finset α)
+  (s : 7 ≤ V.card) (hi : 2 ^ V.card < 8 * ↑(P ∩ V.powerset).card) :
+  ↑(P ∩ V.powerset).card * Frankl.AverageGap.lg ↑(P ∩ V.powerset).card + 7 / 2 * ↑(P ∩ V.powerset).card <
+    2 * Frankl.AverageGap.mass (P ∩ V.powerset)
+Frankl.QuarterMean.price_log {m : ℕ} (p : 0 < m) :
+  Real.log (↑m ^ (2 * m) * 2 ^ (7 * m)) = 2 * (↑m * Frankl.AverageGap.lg ↑m + 7 / 2 * ↑m) * Real.log 2
+Frankl.QuarterMean.integer {m w : ℕ} (p : 0 < m) :
+  ↑m * Frankl.AverageGap.lg ↑m + 7 / 2 * ↑m < 2 * ↑w ↔ m ^ (2 * m) * 2 ^ (7 * m) < 2 ^ (4 * w)
+Frankl.QuarterMean.from_table {m w k : ℕ} (p : 0 < m) (z : m ^ (2 * m) * 2 ^ (7 * m) < 2 ^ (4 * k)) (s : k ≤ w) :
+  ↑m * Frankl.AverageGap.lg ↑m + 7 / 2 * ↑m < 2 * ↑w
+Frankl.QuarterMean.table_six {m w : ℕ} (p : 10 ≤ m) (t : m ≤ 19) (a : 9 * m ≤ 2 * w + 23) (b : 17 * m ≤ 4 * w + 34)
+  (d : 10 * m ≤ 2 * w + 40) (q : m = 10 → 35 ≤ w) : ↑m * Frankl.AverageGap.lg ↑m + 7 / 2 * ↑m < 2 * ↑w
+Frankl.QuarterMean.ten_rows {w a b v : ℕ} {h : ℝ} (m : a + b = 10) (d : Frankl.LevelGap.Discrete 5 a w)
+  (f : Frankl.SharpMean.Charges (2 ^ 5) h (↑b) (2 * ↑v - 5 * ↑b)) (single : a = 9 → b = 1 → 4 ≤ v) : 35 ≤ w + v + b
+Frankl.QuarterMean.single_upper.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined A) (r : Frankl.ConeGap.Reduces A) (s : Frankl.LocalWeights.Stable A B)
+  (m : Finset.card A = 9) (q : Finset.card B = 1) : 4 ≤ ∑ X ∈ B, X.card
+Frankl.QuarterMean.dimension_six.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.QuarterMean.Rule α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (V : Finset α)
+  (s : V.card = 6) (m : 10 ≤ (P ∩ V.powerset).card) :
+  ↑(P ∩ V.powerset).card * Frankl.AverageGap.lg ↑(P ∩ V.powerset).card + 7 / 2 * ↑(P ∩ V.powerset).card <
+    2 * Frankl.AverageGap.mass (P ∩ V.powerset)
+Frankl.QuarterMean.paid_small {u o : ℝ} (h : u ≤ 1) : Frankl.QuarterMean.paid u o = 3 * u - 2 / 3 * o
+Frankl.QuarterMean.paid_medium {u o : ℝ} (a : 1 ≤ u) (b : u ≤ 2) :
+  Frankl.QuarterMean.paid u o = 3 - (1 - (2 - u) / 3) * o
+Frankl.QuarterMean.paid_full {u o : ℝ} (a : 2 ≤ u) : Frankl.QuarterMean.paid u o = 3 - o
+Frankl.QuarterMean.mix_small {o t k : ℝ} (b : t ≤ 1 / 2) (h : 2 ≤ k) (s : o ≤ k - 3 + 4 * t) :
+  309 - 100 * (k - 1 + t) ≤ Frankl.QuarterMean.mix t o
+Frankl.QuarterMean.mix_half {o t k : ℝ} (a : 1 / 2 ≤ t) (b : t ≤ 1) (h : 2 ≤ k) (s : o ≤ k - 2 + 2 * t) :
+  309 - 100 * (k - 1 + t) ≤ Frankl.QuarterMean.mix t o
+Frankl.QuarterMean.mix_one {o t k : ℝ} (a : 1 ≤ t) (b : t ≤ 2) (h : 2 ≤ k) (s : o ≤ k - 1 + t) :
+  309 - 100 * (k - 1 + t) ≤ Frankl.QuarterMean.mix t o
+Frankl.QuarterMean.mix_two {o t k : ℝ} (a : 2 ≤ t) (h : 2 ≤ k) (s : o ≤ k + t / 2) :
+  309 - 100 * (k - 1 + t) ≤ Frankl.QuarterMean.mix t o
+Frankl.QuarterMean.mixture {n j d : ℕ} (s : j ≤ 2 ^ n) (p : 0 < j) :
+  309 - 100 * (↑(d + 2) - 1 + ↑j / 2 ^ (d + 2)) ≤
+    Frankl.QuarterMean.mix (↑j / 2 ^ (d + 2)) (Frankl.ClassAverage.omissions j)
+Frankl.QuarterMean.pay_height.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α} {t : ℝ}
+  (c : Frankl.Closed C) (p : C ⊆ V.powerset)
+  (g : Frankl.Truncation.Expands V.card (Frankl.ClassAverage.domain C).card 3) {T : ℝ}
+  (z : Frankl.LevelGap.Debited V C T (1 / 3)) (h : 0 ≤ t) :
+  ∑ X ∈ C,
+      Frankl.QuarterMean.paid (t * ↑(Frankl.gens C X).card) (Frankl.ClassAverage.omissions (Frankl.gens C X).card) ≤
+    T
+Frankl.QuarterMean.no_cut.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α}
+  (c : Frankl.Closed C) (p : C ⊆ V.powerset)
+  (g : Frankl.Truncation.Expands V.card (Frankl.ClassAverage.domain C).card 3) {T : ℝ}
+  (z : Frankl.LevelGap.Debited V C T (1 / 3)) : ∑ X ∈ C, (3 - Frankl.ClassAverage.omissions (Frankl.gens C X).card) ≤ T
+Frankl.QuarterMean.paid_scaled.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α} {t : ℝ}
+  (c : Frankl.Closed C) (p : C ⊆ V.powerset)
+  (g : Frankl.Truncation.Expands V.card (Frankl.ClassAverage.domain C).card 3) {T : ℝ}
+  (z : Frankl.LevelGap.Debited V C T (1 / 3)) (h : 0 ≤ t) (d : ℕ) :
+  ∑ X ∈ C,
+      Frankl.QuarterMean.paid (t * (↑(Frankl.gens C X).card / 2 ^ d))
+        (Frankl.ClassAverage.omissions (Frankl.gens C X).card) ≤
+    T
+Frankl.QuarterMean.mixed_pay.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α}
+  (c : Frankl.Closed C) (p : C ⊆ V.powerset)
+  (g : Frankl.Truncation.Expands V.card (Frankl.ClassAverage.domain C).card 3) {T : ℝ}
+  (z : Frankl.LevelGap.Debited V C T (1 / 3)) (d : ℕ) :
+  ∑ X ∈ C,
+      Frankl.QuarterMean.mix (↑(Frankl.gens C X).card / 2 ^ d) (Frankl.ClassAverage.omissions (Frankl.gens C X).card) ≤
+    100 * T
+Frankl.QuarterMean.dyadic_gain.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α}
+  (c : Frankl.Closed C) (p : C ⊆ V.powerset)
+  (g : Frankl.Truncation.Expands V.card (Frankl.ClassAverage.domain C).card 3) {T : ℝ}
+  (z : Frankl.LevelGap.Debited V C T (1 / 3)) (d : ℕ) :
+  309 / 100 * ↑(Finset.card C) -
+      ((↑d + 2 - 1) * ↑(Finset.card C) + ↑(Frankl.ClassAverage.domain C).card / 2 ^ (d + 2)) ≤
+    T
+Frankl.QuarterMean.tenth {k r : ℕ} (s : 10 * k ≤ 2 ^ r) : 7 * k + 4 * Frankl.F k ≤ 2 * (r * k)
+Frankl.QuarterMean.lower_tenth.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (c : Frankl.LocalWeights.Joined B) (s : 10 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) :
+  7 / 2 * ↑(Finset.card B) - Frankl.MinimumShadow.cost (Frankl.StopEvents.dual V B) ≤ Frankl.MinimumShadow.surplus V B
+Frankl.QuarterMean.third_price {k r : ℕ} (h : 10 * k ≤ 9 * 2 ^ r) :
+  k + 3 * (2 * Frankl.F (2 ^ r - k)) ≤ 3 * (r * (2 ^ r - k))
+Frankl.QuarterMean.rate_third.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (d : Frankl.MinimumShadow.Controls V A B) (l : 2 ^ V.card ≤ 10 * (Frankl.UnionImage.cone V B).card) :
+  Frankl.MinimumShadow.Admits V (Frankl.StopEvents.avoid V A B) 1 3
+Frankl.QuarterMean.log_dyadic_line {n : ℕ} {b h q : ℝ} (p : 0 < b) (z : 0 < q) (wide : 4 * q ≤ 2 ^ n)
+  (s : q * h ≤ b * 2 ^ n) : ∃ d, (↑d + 2 - 1) * b + h / 2 ^ (d + 2) ≤ b * (↑n - Frankl.AverageGap.lg q)
+Frankl.QuarterMean.large_classes.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {q : ℝ}
+  (p : B ⊆ V.powerset) (j : Frankl.LocalWeights.Stable A B) (d : Frankl.MinimumShadow.Controls V A B)
+  (b : 0 < ↑(Finset.card B)) (s : 6 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card)
+  (l : 2 ^ V.card ≤ 10 * (Frankl.UnionImage.cone V B).card) (z : 0 < q) (w : 4 * q ≤ 2 ^ V.card)
+  (u : q * ↑(Frankl.UnionImage.cone V B).card ≤ ↑(Finset.card B) * 2 ^ V.card) :
+  309 / 100 * ↑(Finset.card B) - ↑(Finset.card B) * (↑V.card - Frankl.AverageGap.lg q) ≤
+    Frankl.MinimumShadow.surplus V B
+Frankl.QuarterMean.few_lower {a b q : ℝ} (e : 0 ≤ a) (p : 0 < b) (f : a ≤ 5 * b) (v : 6 * b ≤ q) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a ≤ b * Frankl.AverageGap.lg q + 25 / 19 * b
+Frankl.QuarterMean.allow_le {a b r : ℝ} (h : Frankl.QuarterMean.Allow a b r) : r ≤ 73 / 20
+Frankl.QuarterMean.small_shadow.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {c : ℝ}
+  (a : A ⊆ V.powerset) (p : B ⊆ V.powerset) (j : Frankl.LocalWeights.Stable A B)
+  (d : Frankl.MinimumShadow.Controls V A B) (pos : 0 < Finset.card B)
+  (s : 6 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card)
+  (width : 4 * (↑(Finset.card A) + ↑(Finset.card B)) ≤ 2 ^ V.card)
+  (pick : Frankl.QuarterMean.Allow (↑(Finset.card A)) (↑(Finset.card B)) c) :
+  (↑(Finset.card A) + ↑(Finset.card B)) * Frankl.AverageGap.lg (↑(Finset.card A) + ↑(Finset.card B)) -
+        ↑(Finset.card A) * Frankl.AverageGap.lg ↑(Finset.card A) +
+      c * ↑(Finset.card B) ≤
+    2 * (Frankl.AverageGap.mass B + ↑(Finset.card B))
+Frankl.QuarterMean.log_two_pow : 2 ≤ Frankl.AverageGap.lg 4
+Frankl.QuarterMean.log_forty : 53 / 10 ≤ Frankl.AverageGap.lg 40
+Frankl.QuarterMean.six_band {n : ℕ} {a b w : ℝ} (e : 0 ≤ a) (p : 0 < b) (bound : a ≤ 6 * b) (s : 4 * (a + b) ≤ 2 ^ n)
+  (v : 2 ^ n ≤ 16 * (a + b)) (score : 3 / 2 * b - (2 * w - ↑n * b) ≤ 21 / 1000 * 2 ^ n) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + 3531 / 1000 * b ≤ 2 * (w + b)
+Frankl.QuarterMean.five_band {n : ℕ} {a b w : ℝ} (e : 0 ≤ a) (p : 0 < b) (bound : a ≤ 5 * b) (s : 4 * (a + b) ≤ 2 ^ n)
+  (v : 2 ^ n ≤ 16 * (a + b)) (score : 3 / 2 * b - (2 * w - ↑n * b) ≤ 51 / 2000 * 2 ^ n) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + 3531 / 1000 * b ≤ 2 * (w + b)
+Frankl.QuarterMean.nine_band {n : ℕ} {a b w : ℝ} (e : 0 ≤ a) (p : 0 < b) (bound : a ≤ 9 / 2 * b)
+  (s : 4 * (a + b) ≤ 2 ^ n) (v : 2 ^ n ≤ 16 * (a + b)) (score : 3 / 2 * b - (2 * w - ↑n * b) ≤ 57 / 2000 * 2 ^ n) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + 3531 / 1000 * b ≤ 2 * (w + b)
+Frankl.QuarterMean.seventeen_band {n : ℕ} {a b w : ℝ} (e : 0 ≤ a) (p : 0 < b) (bound : a ≤ 17 / 4 * b)
+  (s : 4 * (a + b) ≤ 2 ^ n) (v : 2 ^ n ≤ 16 * (a + b)) (score : 3 / 2 * b - (2 * w - ↑n * b) ≤ 3 / 100 * 2 ^ n) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + 3531 / 1000 * b ≤ 2 * (w + b)
+Frankl.QuarterMean.exceptional_band {n : ℕ} {a b w : ℝ} (e : 0 ≤ a) (p : 0 < b) (bound : a ≤ 3 * b)
+  (s : 4 * (a + b) ≤ 2 ^ n) (v : 2 ^ n ≤ 16 * (a + b)) (score : 3 / 2 * b - (2 * w - ↑n * b) ≤ 3 / 100 * 2 ^ n) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + 73 / 20 * b ≤ 2 * (w + b)
+Frankl.QuarterMean.zero_six {n : ℕ} {a b w : ℝ} (e : 0 ≤ a) (p : 0 < b) (bound : a ≤ 6 * b) (s : 16 * (a + b) ≤ 2 ^ n)
+  (v : 2 ^ n ≤ 40 * (a + b)) (score : -(2 * w - ↑n * b) ≤ 1 / 125 * 2 ^ n) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + 3531 / 1000 * b ≤ 2 * (w + b)
+Frankl.QuarterMean.zero_five {n : ℕ} {a b w : ℝ} (e : 0 ≤ a) (p : 0 < b) (bound : a ≤ 5 * b) (s : 16 * (a + b) ≤ 2 ^ n)
+  (v : 2 ^ n ≤ 40 * (a + b)) (score : -(2 * w - ↑n * b) ≤ 1 / 100 * 2 ^ n) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + 3531 / 1000 * b ≤ 2 * (w + b)
+Frankl.QuarterMean.zero_three {n : ℕ} {a b w : ℝ} (e : 0 ≤ a) (p : 0 < b) (bound : a ≤ 3 * b) (s : 16 * (a + b) ≤ 2 ^ n)
+  (v : 2 ^ n ≤ 40 * (a + b)) (score : -(2 * w - ↑n * b) ≤ 1 / 100 * 2 ^ n) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + 73 / 20 * b ≤ 2 * (w + b)
+Frankl.QuarterMean.peak {n : ℕ} {a b w h : ℝ} (e : 0 ≤ a) (p : 0 < b) (low : 4 * (a + b) ≤ 2 ^ n)
+  (high : 2 ^ n ≤ 16 * (a + b)) (large : 2 ^ n ≤ 6 * h) (cross : a * h ≤ b * 2 ^ n)
+  (f : Frankl.SharpMean.Charges (2 ^ n) h b (2 * w - ↑n * b)) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + 3531 / 1000 * b ≤ 2 * (w + b)
+Frankl.QuarterMean.width_forty {n : ℕ} {a : ℝ} (p : 0 < a) (s : 40 * a ≤ 2 ^ n) : Frankl.AverageGap.lg a + 53 / 10 ≤ ↑n
+Frankl.QuarterMean.extra_rows.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {r : ℝ}
+  (rule : Frankl.SharpMean.FaceRule α) (a : A ⊆ V.powerset) (p : B ⊆ V.powerset) (j : Frankl.LocalWeights.Stable A B)
+  (small : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) (d : Frankl.MinimumShadow.Controls V A B)
+  (width : 4 * (↑(Finset.card A) + ↑(Finset.card B)) ≤ 2 ^ V.card)
+  (pick : Frankl.QuarterMean.Allow (↑(Finset.card A)) (↑(Finset.card B)) r) :
+  (↑(Finset.card A) + ↑(Finset.card B)) * Frankl.AverageGap.lg (↑(Finset.card A) + ↑(Finset.card B)) -
+        ↑(Finset.card A) * Frankl.AverageGap.lg ↑(Finset.card A) +
+      r * ↑(Finset.card B) ≤
+    2 * (Frankl.AverageGap.mass B + ↑(Finset.card B))
+Frankl.QuarterMean.avoids_wide.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (i : α)
+  (d : Frankl.WeakBias.degree P i + 3 ≤ Finset.card P) : ∃ X ∈ P, i ∉ X ∧ 4 ≤ X.card
+Frankl.QuarterMean.two_rows.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X S : Finset α}
+  (r : Frankl.ConeGap.Reduces P) (v : S ∈ P) (w : X ∈ Finset.erase P S) (b : 4 ≤ X.card) :
+  S.card + 3 * Finset.card P ≤ ∑ Y ∈ P, Y.card + 5
+Frankl.QuarterMean.short_cost.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (m : Finset.card P ≤ 9) :
+  8 * ↑(Finset.card P) - 12 ≤ 2 * Frankl.AverageGap.mass P
+Frankl.QuarterMean.three_rows.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X Y S : Finset α}
+  (r : Frankl.ConeGap.Reduces P) (v : S ∈ P) (w : X ∈ Finset.erase P S) (b : 4 ≤ X.card)
+  (z : Y ∈ (Finset.erase P S).erase X) (c : 4 ≤ Y.card) : S.card + 3 * Finset.card P ≤ ∑ Z ∈ P, Z.card + 4
+Frankl.QuarterMean.strict_cost.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {S : Finset α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.AverageGap.Strict P) (m : 5 ≤ Finset.card P) (v : S ∈ P)
+  (s : P ⊆ S.powerset) : S.card + 3 * Finset.card P ≤ ∑ Z ∈ P, Z.card + 4
+Frankl.QuarterMean.total_cap.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {S : Finset α} {k : ℕ}
+  (r : Frankl.AverageGap.Strict P) (s : P ⊆ S.powerset) (m : Finset.card P ≤ 2 * k + 2) : ∑ Z ∈ P, Z.card ≤ S.card * k
+Frankl.QuarterMean.short_strict.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.AverageGap.Strict P) (m : 5 ≤ Finset.card P) (k : Finset.card P ≤ 9) :
+  ↑(Finset.card P) * Frankl.AverageGap.lg ↑(Finset.card P) + 7 / 2 * ↑(Finset.card P) < 2 * Frankl.AverageGap.mass P
+Frankl.QuarterMean.counts.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (V : Finset α) (m : 10 ≤ (P ∩ V.powerset).card) :
+  6 ≤ V.card
+Frankl.QuarterMean.upper_seven : Frankl.AverageGap.lg 7 ≤ 17 / 6
+Frankl.QuarterMean.price_six : Frankl.AverageGap.lg 6 ≤ 1 + 317 / 200
+Frankl.QuarterMean.cost_nine : Frankl.AverageGap.lg 9 ≤ 317 / 100
+Frankl.QuarterMean.few {a b w y : ℝ} (small : a ≤ 4) (large : 10 ≤ a + b)
+  (lo : a * Frankl.AverageGap.lg a + 4 * (a - 1) ≤ 2 * y)
+  (hi : b * (Frankl.AverageGap.lg b / 2 + 1 + Frankl.AverageGap.lg 3 / 2) ≤ w) :
+  (a + b) * Frankl.AverageGap.lg (a + b) + 7 / 2 * (a + b) < 2 * (y + w + b)
+Frankl.QuarterMean.after_small.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {b w : ℝ}
+  (cl : Frankl.LocalWeights.Joined A) (r : Frankl.ConeGap.Reduces A) (small : 5 ≤ Finset.card A)
+  (short : Finset.card A ≤ 9) (large : 10 ≤ ↑(Finset.card A) + b)
+  (inc :
+    ∀ (c : ℝ),
+      Frankl.QuarterMean.Allow (↑(Finset.card A)) b c →
+        (↑(Finset.card A) + b) * Frankl.AverageGap.lg (↑(Finset.card A) + b) -
+              ↑(Finset.card A) * Frankl.AverageGap.lg ↑(Finset.card A) +
+            c * b ≤
+          2 * (w + b)) :
+  (↑(Finset.card A) + b) * Frankl.AverageGap.lg (↑(Finset.card A) + b) + 7 / 2 * (↑(Finset.card A) + b) <
+    2 * (Frankl.AverageGap.mass A + w + b)
+Frankl.QuarterMean.split_cost.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (rule : Frankl.SharpMean.FaceRule α) (cl : Frankl.LocalWeights.Joined A) (red : Frankl.ConeGap.Reduces A)
+  (a : A ⊆ V.powerset) (p : B ⊆ V.powerset) (j : Frankl.LocalWeights.Stable A B)
+  (small : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) (d : Frankl.MinimumShadow.Controls V A B)
+  (hi : 10 ≤ Finset.card A + Finset.card B) (low : 4 * (↑(Finset.card A) + ↑(Finset.card B)) ≤ 2 ^ V.card)
+  (ih :
+    10 ≤ Finset.card A →
+      ↑(Finset.card A) * Frankl.AverageGap.lg ↑(Finset.card A) + 7 / 2 * ↑(Finset.card A) <
+        2 * Frankl.AverageGap.mass A) :
+  (↑(Finset.card A) + ↑(Finset.card B)) * Frankl.AverageGap.lg (↑(Finset.card A) + ↑(Finset.card B)) +
+      7 / 2 * (↑(Finset.card A) + ↑(Finset.card B)) <
+    2 * (Frankl.AverageGap.mass A + Frankl.AverageGap.mass B + ↑(Finset.card B))
+Frankl.QuarterMean.restricted.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.QuarterMean.Rule α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (V : Finset α)
+  (m : 10 ≤ (P ∩ V.powerset).card) :
+  ↑(P ∩ V.powerset).card * Frankl.AverageGap.lg ↑(P ∩ V.powerset).card + 7 / 2 * ↑(P ∩ V.powerset).card <
+    2 * Frankl.AverageGap.mass (P ∩ V.powerset)
+Frankl.QuarterMean.ten.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} (rule : Frankl.QuarterMean.Rule α)
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (m : 10 ≤ Finset.card P) :
+  ↑(Finset.card P) * Frankl.AverageGap.lg ↑(Finset.card P) + 7 / 2 * ↑(Finset.card P) < 2 * Frankl.AverageGap.mass P
+Frankl.QuarterMean.strict_total.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.QuarterMean.Rule α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.AverageGap.Strict P)
+  (m : 5 ≤ Finset.card P) :
+  ↑(Finset.card P) * Frankl.AverageGap.lg ↑(Finset.card P) + 7 / 2 * ↑(Finset.card P) < 2 * Frankl.AverageGap.mass P
+Frankl.QuarterMean.exact_bound.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.QuarterMean.Rule α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.AverageGap.Strict P)
+  (m : 5 ≤ Finset.card P) : Finset.card P ^ (2 * Finset.card P) * 2 ^ (7 * Finset.card P) < 2 ^ (4 * ∑ X ∈ P, X.card)
+Frankl.QuarterMean.full_gap.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.QuarterMean.Rule α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.AverageGap.Strict P)
+  (m : 5 ≤ Finset.card P) : Real.log ↑(Finset.card P) / (2 * Real.log 2) + 7 / 4 < (∑ X ∈ P, ↑X.card) / ↑(Finset.card P)
+Frankl.QuarterMean.abundant.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.QuarterMean.Rule α) (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : (∑ X ∈ P, ↑X.card) / ↑(Finset.card P) ≤ Real.log ↑(Finset.card P) / (2 * Real.log 2) + 7 / 4) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.QuarterMean.abundant_integer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.QuarterMean.Rule α) (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : 2 ^ (4 * ∑ X ∈ P, X.card) ≤ Finset.card P ^ (2 * Finset.card P) * 2 ^ (7 * Finset.card P)) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.QuarterMean.augmented_gap.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.QuarterMean.Rule α) (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (r : Frankl.AverageGap.Strict P) :
+  (insert ∅ P).card ^ (2 * (insert ∅ P).card) * 2 ^ (7 * (insert ∅ P).card) < 2 ^ (4 * ∑ X ∈ P, X.card)
+Frankl.QuarterMean.augmented.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.QuarterMean.Rule α) (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : (∑ X ∈ P, ↑X.card) / ↑(insert ∅ P).card ≤ Real.log ↑(insert ∅ P).card / (2 * Real.log 2) + 7 / 4) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.QuarterMean.augmented_integer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.QuarterMean.Rule α) (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : 2 ^ (4 * ∑ X ∈ P, X.card) ≤ (insert ∅ P).card ^ (2 * (insert ∅ P).card) * 2 ^ (7 * (insert ∅ P).card)) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.QuarterMean.after_nine.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.QuarterMean.Rule α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P)
+  (m : 10 ≤ Finset.card P) :
+  Real.log ↑(Finset.card P) / (2 * Real.log 2) + 7 / 4 < (∑ X ∈ P, ↑X.card) / ↑(Finset.card P)
+Frankl.QuarterMean.witness_reduces : Frankl.ConeGap.Reduces Frankl.QuarterMean.nine
+Frankl.QuarterMean.examples :
+  Frankl.LocalWeights.Joined Frankl.QuarterMean.seven ∧
+    Frankl.LocalWeights.Joined Frankl.QuarterMean.eight ∧
+      Frankl.LocalWeights.Joined Frankl.QuarterMean.nine ∧
+        Finset.card Frankl.QuarterMean.seven = 7 ∧
+          Finset.card Frankl.QuarterMean.eight = 8 ∧
+            Finset.card Frankl.QuarterMean.nine = 9 ∧
+              ∑ X ∈ Frankl.QuarterMean.seven, X.card = 22 ∧
+                ∑ X ∈ Frankl.QuarterMean.eight, X.card = 26 ∧ ∑ X ∈ Frankl.QuarterMean.nine, X.card = 30
+Frankl.QuarterMean.comparison :
+  22 / 7 - Frankl.AverageGap.lg 7 / 2 < 10 / 3 - Frankl.AverageGap.lg 9 / 2 ∧
+    10 / 3 - Frankl.AverageGap.lg 9 / 2 < 7 / 4
+Frankl.QuarterMean.at_eight.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.QuarterMean.Rule α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P)
+  (m : 8 ≤ Finset.card P) : 10 / 3 - Frankl.AverageGap.lg 9 / 2 ≤ Frankl.ClassAverage.gap P
+Frankl.QuarterMean.at_seven.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.QuarterMean.Rule α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P)
+  (m : 7 ≤ Finset.card P) : 22 / 7 - Frankl.AverageGap.lg 7 / 2 ≤ Frankl.ClassAverage.gap P
+Frankl.QuarterMean.least_seven (rules : ∀ (n : ℕ), Frankl.QuarterMean.Rule (Fin n)) :
+  IsLeast (Frankl.QuarterMean.rangeGap 7) (22 / 7 - Frankl.AverageGap.lg 7 / 2)
+Frankl.QuarterMean.least_nine (rules : ∀ (n : ℕ), Frankl.QuarterMean.Rule (Fin n)) (k : ℕ) (s : 8 ≤ k) (v : k ≤ 9) :
+  IsLeast (Frankl.QuarterMean.rangeGap k) (10 / 3 - Frankl.AverageGap.lg 9 / 2)
+Frankl.QuarterMean.size_supersets.{u_1} {α : Type u_1} [DecidableEq α] {X V : Finset α} (s : X ⊆ V) :
+  (Frankl.QuarterMean.supersets V X).card = 2 ^ (V.card - X.card)
+Frankl.QuarterMean.above.{u_1} {α : Type u_1} [DecidableEq α] {X Z V : Finset α}
+  (m : Z ∈ Frankl.QuarterMean.supersets V X) (h : X ⊆ V) : X ⊆ Z ∧ Z ⊆ V
+Frankl.QuarterMean.shadow_pair.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X Y V : Finset α} {i : α}
+  (x : X ∈ P) (y : Y ∈ P) (e : X ⊆ V) (f : Y ⊆ V) (a : X.card = 3) (b : Y.card = 3) (d : X ≠ Y) (u : i ∈ X)
+  (v : i ∈ Y) : 2 ^ V.card ≤ 6 * (Frankl.SixTail.upper P V i).card
+Frankl.QuarterMean.peel.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (r : Frankl.ConeGap.Reduces P) (s : P ⊆ V.powerset) (p : V.Nonempty) :
+  ∃ i ∈ V, Frankl.WeakBias.degree (Frankl.QuarterMean.triples P) i ≤ 1
+Frankl.QuarterMean.sparse_triples.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (r : Frankl.ConeGap.Reduces P) (s : P ⊆ V.powerset) (p : 2 ≤ V.card) :
+  (Frankl.QuarterMean.triples P).card + 2 ≤ V.card
+Frankl.QuarterMean.weight_identity.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (r : Frankl.ConeGap.Reduces P) :
+  (∑ X ∈ P, X.card + (Frankl.QuarterMean.triples P).card + if ∅ ∈ P then 4 else 0) =
+    4 * Finset.card P + Frankl.QuarterMean.excessRows P
+Frankl.QuarterMean.slack.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {S : Finset α}
+  (r : Frankl.ConeGap.Reduces P) (s : P ⊆ S.powerset) (e : S ∈ P) (n : 4 ≤ S.card) :
+  ∑ X ∈ P, X.card + 6 =
+    (4 * Finset.card P + (S.card - 2 - (Frankl.QuarterMean.triples P).card) + if ∅ ∈ P then 0 else 4) +
+      Frankl.QuarterMean.excessRows (Finset.erase P S)
+Frankl.QuarterMean.linear_lower.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) : 4 * Finset.card P ≤ ∑ X ∈ P, X.card + 6
+Frankl.QuarterMean.equality_shape.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {S : Finset α}
+  (r : Frankl.ConeGap.Reduces P) (s : P ⊆ S.powerset) (e : S ∈ P) (n : 4 ≤ S.card)
+  (w : ∑ X ∈ P, X.card + 6 = 4 * Finset.card P) :
+  ∅ ∈ P ∧ (Frankl.QuarterMean.triples P).card + 2 = S.card ∧ ∀ X ∈ P, X ≠ S → X.card ≤ 4
+Frankl.QuarterMean.triples_three.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X Y Z : Finset α}
+  (r : Frankl.ConeGap.Reduces P) (x : X ∈ Frankl.QuarterMean.triples P) (y : Y ∈ Frankl.QuarterMean.triples P)
+  (z : Z ∈ Frankl.QuarterMean.triples P) (a : X ≠ Y) (b : X ≠ Z) (c : Y ≠ Z) : 5 ≤ (X ∪ Y ∪ (X ∪ Z)).card
+Frankl.QuarterMean.one_top.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X Y Z S : Finset α}
+  (s : P ⊆ S.powerset) (n : 6 ≤ S.card) (x : X ∈ Frankl.QuarterMean.triples P) (y : Y ∈ Frankl.QuarterMean.triples P)
+  (z : Z ∈ Frankl.QuarterMean.triples P) (c : Y ≠ Z) (a : X ∪ Y = S) (b : X ∪ Z = S) : False
+Frankl.QuarterMean.one_proper.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X Y Z S : Finset α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (n : 6 ≤ S.card)
+  (small : ∀ T ∈ P, T ≠ S → T.card ≤ 4) (x : X ∈ Frankl.QuarterMean.triples P) (y : Y ∈ Frankl.QuarterMean.triples P)
+  (z : Z ∈ Frankl.QuarterMean.triples P) (a : X ≠ Y) (b : X ≠ Z) (c : Y ≠ Z) (u : X ∪ Y ≠ S) (v : X ∪ Z ≠ S) : False
+Frankl.QuarterMean.at_most_two.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {S : Finset α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (s : P ⊆ S.powerset) (n : 6 ≤ S.card)
+  (small : ∀ T ∈ P, T ≠ S → T.card ≤ 4) : (Frankl.QuarterMean.triples P).card ≤ 2
+Frankl.QuarterMean.five_only.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {S : Finset α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (s : P ⊆ S.powerset) (e : S ∈ P)
+  (m : 5 ≤ Finset.card P) (w : ∑ X ∈ P, X.card + 6 = 4 * Finset.card P) :
+  S.card = 5 ∧ ∅ ∈ P ∧ (Frankl.QuarterMean.triples P).card = 3 ∧ Finset.card P ≤ 9
+Frankl.QuarterMean.next_integer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (m : 10 ≤ Finset.card P) :
+  4 * Finset.card P ≤ ∑ X ∈ P, X.card + 5
+Frankl.QuarterMean.exact_short.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {S : Finset α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (s : P ⊆ S.powerset) (e : S ∈ P)
+  (m : 5 ≤ Finset.card P) :
+  ∑ X ∈ P, X.card + 6 = 4 * Finset.card P ↔ S.card = 5 ∧ ∅ ∈ P ∧ (Frankl.QuarterMean.triples P).card = 3
 replaying Frankl
 replaying Frankl.RealizedCritical
 replaying Frankl.SignalSign
@@ -15037,6 +15521,7 @@ replaying Frankl.LiftEdges
 replaying Frankl.PetalPay
 replaying Frankl.RepeatedMark
 replaying Frankl.GapLines
+replaying Frankl.TripleLimit
 replaying Frankl.LeafLoss
 replaying Frankl.IntegralAlternative
 replaying Frankl.TestRotation
@@ -15085,6 +15570,7 @@ replaying Frankl.SlotEquality
 replaying Frankl.FullCriterion
 replaying Frankl.ReadP1
 replaying Frankl.CutWeights
+replaying Frankl.UpperMemory
 replaying Frankl.FloorPrice
 replaying Frankl.CommonKL
 replaying Frankl.LevelTable
@@ -15156,6 +15642,7 @@ replaying Frankl.SmallWitness
 replaying Frankl.TightCriterion
 replaying Frankl.SuffixFeedback
 replaying Frankl.TableMean
+replaying Frankl.QuarterSmall
 replaying Frankl.EightFaces
 replaying Frankl.RelativeWaste
 replaying Frankl.SidePair
@@ -15227,6 +15714,7 @@ replaying Frankl.DyadicWitness
 replaying Frankl.CentralMatching
 replaying Frankl.CutCost
 replaying Frankl.QuadWitness
+replaying Frankl.QuarterCuts
 replaying Frankl.MixedCounts
 replaying Frankl.SecondSum
 replaying Frankl.GoldenRemainder
@@ -15308,12 +15796,14 @@ replaying Frankl.Vaughan
 replaying Frankl.RoundedEdges
 replaying Frankl.Arrows
 replaying Frankl.MiddleWidth
+replaying Frankl.QuarterBase
 replaying Frankl.TripleP1
 replaying Frankl.TraceReduction
 replaying Frankl.ShadowBudget
 replaying Frankl.ExitFlow
 replaying Frankl.StrictBudget
 replaying Frankl.DegreeRemainder
+replaying Frankl.QuarterMinima
 replaying Frankl.UniformLoss
 replaying Frankl.RayleighPrice
 replaying Frankl.CubeOutside
@@ -15335,6 +15825,7 @@ replaying Frankl.FaceMatrix
 replaying Frankl.StabilityRate
 replaying Frankl.SlotBound
 replaying Frankl.CutTables
+replaying Frankl.QuarterInduct
 replaying Frankl.SixEdges
 replaying Frankl.ShiftedCounts
 replaying Frankl.TagLift
@@ -15372,6 +15863,8 @@ replaying Frankl.TriangleWedge
 replaying Frankl.MeanInterval
 replaying Frankl.GridFeed
 replaying Frankl.CriticalSystem
+replaying Frankl.QuarterTest
+replaying Frankl.QuarterKnots
 replaying Frankl.FourCharges
 replaying Frankl.SparseCharge
 replaying Frankl.RankTransfer
@@ -15440,6 +15933,7 @@ replaying Frankl.IdealDistance
 replaying Frankl.BlockKernel
 replaying Frankl.TripleP3
 replaying Frankl.RankPolynomial
+replaying Frankl.TripleSlack
 replaying Frankl.RepeatEnergy
 replaying Frankl.LayerCaps
 replaying Frankl.UnionImage
@@ -15461,6 +15955,7 @@ replaying Frankl.LineCosts
 replaying Frankl.DistanceLayers
 replaying Frankl.EmptyTilt
 replaying Frankl.SignalSharp
+replaying Frankl.ProjectedCaps
 replaying Frankl.CyclicGrid
 replaying Frankl.RelativeSystems
 replaying Frankl.MeanMinimum
@@ -15469,9 +15964,11 @@ replaying Frankl.PairSign
 replaying Frankl.EnoughChoices
 replaying Frankl.IntervalLoss
 replaying Frankl.ExitRule
+replaying Frankl.QuarterShort
 replaying Frankl.FaceExtensions
 replaying Frankl.TwoMarks
 replaying Frankl.Geometry
+replaying Frankl.QuarterMiddle
 replaying Frankl.EdgeSignature
 replaying Frankl.InsideSharp
 replaying Frankl.TriangleOrder
@@ -15510,6 +16007,7 @@ replaying Frankl.Branches
 replaying Frankl.SignedSupport
 replaying Frankl.WeightedMatch
 replaying Frankl.PetalBound
+replaying Frankl.QuarterBound
 replaying Frankl.Envelope
 replaying Frankl.DegreeCorrection
 replaying Frankl.LabelExtension

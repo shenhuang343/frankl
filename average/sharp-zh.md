@@ -2,6 +2,8 @@
 
 **本文是 AI 研究稿，尚未经独立人工同行评审。** [English](sharp.md) · [验证范围](verification.md#the-six-row-minimum) · [局部证书](faces/) · [Lean 归约](../formal/Frankl/MeanTest.lean) · [等号分类](../formal/Frankl/MeanMinimum.lean)
 
+后续的 [7/4 判据](quarter-zh.md)加强了平均大小结论，也给出了[更多精确极小值](triples-zh.md)。
+
 设 $P$ 是有限并封闭族，各成员互异且有限，称为行。记 $m=|P|$，$w=\sum_{X\in P}|X|$，令
 $$
  G(P)=\frac wm-\tfrac12\log_2 m,\qquad J(x)=x\log_2 x,\qquad J(0)=0.

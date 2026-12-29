@@ -320,3 +320,23 @@ g++ -std=c++20 -O3 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-reco
 * The 74 audited statements in `Frankl.SharpMean` include the unconditional [small-count bounds](../formal/Frankl/SixRows.lean) and the [classification](../formal/Frankl/SixUnique.lean) of all six-row families of weight 18 under the internal condition. [MeanFaces](../formal/Frankl/MeanFaces.lean) defines `FaceRule` and derives the two dense scores under it. [MeanKnots](../formal/Frankl/MeanKnots.lean), [MeanSlope](../formal/Frankl/MeanSlope.lean) and [MeanIncrement](../formal/Frankl/MeanIncrement.lean) prove the logarithmic estimates, endpoint comparisons and increment bounds. [MeanInduction](../formal/Frankl/MeanInduction.lean) includes the extra cost after six rows. [MeanTest](../formal/Frankl/MeanTest.lean) gives both forms of the criterion and [MeanMinimum](../formal/Frankl/MeanMinimum.lean) identifies the minimum over families on finite types, subject to `FaceRule`.
 
 **Scope.** The complete implication from the local estimates is formal. The implication to `FaceRule` from the delayed transfer argument and the 556 leaves is established in the text with executable checks, outside the Lean kernel. The checks on cubes through dimension six are supplementary. The [earlier $8/5$ theorem](../formal/Frankl/MeanCriterion.lean) has no external certificate input.
+
+## Seven quarters
+
+[Proof](quarter.md) · [中文](quarter-zh.md) · [Small counts and equality cases](triples.md) · [Lean theorem](../formal/Frankl/QuarterTest.lean)
+
+Run the commands for [the six-row minimum](#the-six-row-minimum) and then the following from the repository root.
+
+```sh
+set -eo pipefail
+for f in projected projected_exact check_specs check_quarter
+do
+  python3 -IBS "average/$f.py" | diff -u "average/$f.txt" -
+done
+```
+
+* [projected.py](projected.py) and [projected_exact.py](projected_exact.py) independently check 1,150 more certificate leaves, for 1,706 in total when the earlier five estimates are included. The tables [list the witnesses](projection/) and the two runs report the worst bounds from [outward rounding](projected.txt) and [rational arithmetic](projected_exact.txt). The lower and upper limits on $z_1$ are included in the grid. The scripts use separate formula implementations as described above. [check_specs.py](check_specs.py) compares the 19 statements in the two versions of the table, the hypotheses in the Lean structure and the JSON headers. It also counts the actual leaves. [all_faces.cpp](all_faces.cpp) now checks all 24 inequalities directly through dimension six, using the definition of the increasing part for each upper face.
+* [check_quarter.py](check_quarter.py) checks the margins, the four-height calculation and the small cases by exact arithmetic. For the equality classification it visits all $\binom{10}{3}2^5=3840$ candidates left by the proof, checking union closure and the internal condition directly on each of the 31 nonempty subgrounds as needed. It compares the outcome to the graph rule, then canonicalizes by all 120 permutations. The [transcript](check_quarter.txt) gives the 810 labelled successes in 13 orbits. The stress test on class sizes through 4096 supplements the all-size proof.
+* The 112 audited statements in `Frankl.QuarterMean` include [the projection inequality and the precise assumptions](../formal/Frankl/ProjectedCaps.lean), [the dense induction](../formal/Frankl/QuarterInduct.lean), [the four-height gain](../formal/Frankl/QuarterCuts.lean), [the ten-row cutoff](../formal/Frankl/QuarterBound.lean) and [both counting conventions](../formal/Frankl/QuarterTest.lean). [QuarterMinima](../formal/Frankl/QuarterMinima.lean) gives the exact minima assuming the local estimates. [TripleLimit](../formal/Frankl/TripleLimit.lean) and [TripleSlack](../formal/Frankl/TripleSlack.lean) give the triple bound, $w\ge4m-6$, its equality characterization for $m\ge5$ and $w\ge4m-5$ for $m\ge10$, with no certificate assumptions.
+
+**Scope.** The [rule](../formal/Frankl/ProjectedCaps.lean) contains precisely the earlier five and the additional nineteen inequalities. Its derivation via the delayed transfer argument and the grid checks is outside the Lean kernel. The graph description and orbit enumeration after the formal equality characterization are also separate. The certificate checks and low-dimensional enumeration do not constitute independent human peer review.

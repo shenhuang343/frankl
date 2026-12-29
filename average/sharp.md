@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](sharp-zh.md) · [Verification scope](verification.md#the-six-row-minimum) · [Local certificates](faces/) · [Lean reduction](../formal/Frankl/MeanTest.lean) · [Equality cases](../formal/Frankl/MeanMinimum.lean)
 
+The [7/4 criterion](quarter.md) extends the argument and gives [further exact minima](triples.md).
+
 Write $P$ for a finite union-closed family of distinct finite sets, $m=|P|$, $w=\sum_{X\in P}|X|$ and
 $$
  G(P)=\frac wm-\tfrac12\log_2 m,\qquad J(x)=x\log_2 x,\qquad J(0)=0.
