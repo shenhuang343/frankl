@@ -1,0 +1,5 @@
+group, polynomial count, coefficients per polynomial, least coefficient
+nodes 4 15 32
+edges 4 20 32
+incidences 16 24 16
+switching 16 24 16

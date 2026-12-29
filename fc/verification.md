@@ -305,3 +305,26 @@ python3 -IBS fc/second_degree.py | diff -u fc/second_degree.txt -
 The [program](second_degree.py) uses the exact arithmetic routines from [integer_degree.py](integer_degree.py). For each $5\le k\le256$ it checks the formula for $T$ at both endpoints by comparing the ratio of bills to profits against (2). It checks (3), $V\ge1/(8k(k+1))$ and the strict improvement at the left endpoint. Each table row gives $k$, the first correction, the two second corrections rounded up to fifteen decimal places and the minimizing endpoint among the two. This last comparison uses exact values, so printed decimals may tie while the true values differ.
 
 For each $16\le k\le256$ it also chooses one rational $p$ just below $T(F_0)-a$ and verifies (12). It checks the proportions of groups, both edge sums, the conditional splitting in (18)–(20), available capacities, the expression for the energy in (23), its negative sign, and the mean squared error before the last point rounding. The last line lists $k$ and the exceptional class from (13). The finite checks do not construct the entire large incidence graph, check all its cuts or infer non-completeness from a negative value at a single vector.
+
+## Exact averages
+
+[English proof](central.md) · [中文证明](central-zh.md) · [All seven-element sets](seven_uniform.txt) · [Verification from the sets](check_seven.txt)
+
+The 62 statements in `Frankl.FourLevels` added here include the following.
+
+* [FourLevels](../formal/Frankl/FourLevels.lean) defines the plan and checks the two local inequalities. [FourSums](../formal/Frankl/FourSums.lean) sums the inequalities and applies the quadratic criterion. In `Plan.Valid` the parameters `U`, `C`, `W`, `unitPay`, `rate` and `bill` give $U,C,W,p,R,B$ of (2). [CentralLevels](../formal/Frankl/CentralLevels.lean) and [CentralValidity](../formal/Frankl/CentralValidity.lean) check (6) and the hypotheses, including the exact quotient in (1). [CentralArithmetic](../formal/Frankl/CentralArithmetic.lean) specializes the criterion under the divisibility hypothesis as `divisible_complete`. The theorem `seven` uses only $13575|V|\le9068|P|$ in addition to the usual hypotheses. In Lean `Uniform P r` means the edge size is $r+1$. The upper bound permits unused marked points if the average still meets the threshold.
+* [CentralTable](../formal/Frankl/CentralTable.lean) proves the eigenvector identity from the three point counts as `Good.eigen` and the mean from the raw populations as `Good.mean`. The two sets of margins of the incidence table are `Index.row` and `Index.column`. [CentralEntries](../formal/Frankl/CentralEntries.lean) proves positivity and integrality of all populations, entries and quotas by substitution of $2b+3$ and $u+1$ for $h,u$, with $b,u$ natural. The theorem `seven_divisibility` gives the necessary divisibility of both counts at the specified average for $k=7$.
+* The [earlier minimality criterion](../formal/Frankl/CriticalSystem.lean) works on an infinite ambient label type, as do the non-FC statements about arbitrary fresh points. The common divisor in (10), the allocation of positions, switching, connectivity and cyclic copies, synthesis of the lower bound, and the stability and rigidity statements in Section 7 are written arguments at this revision. These parts do not depend on the success of a finite search.
+
+From the repository root run the following on Python 3.10 or later.
+
+```sh
+python3 -IBS fc/central.py | diff -u fc/central.txt -
+python3 -IBS fc/central_coefficients.py | diff -u fc/central_coefficients.txt -
+python3 -IBS fc/central.py --sets | cmp fc/seven_uniform.txt -
+python3 -IBS fc/check_seven.py | diff -u fc/check_seven.txt -
+```
+
+[Central](central.py) scans $7\le k\le3000$, evaluates the formulas, both margins, exact quotient, common divisor and switching bounds for each admissible $k$. The [output](central.txt) gives the bit lengths of the reduced numbers of points and edges. [Coefficient checks](central_coefficients.py) use bivariate polynomials with rational coefficients. They expand both shifts in the proof and check the identities for the counts and an alternative per-incidence sum. In the program this sum uses $b+cs-kz+(f+2hs)j+o$ for a point of type $(s,z)$ and edge of type $(j,o)$. Its total on one point is $ab+\ell(f+1)$ and on one edge is $(h+1)^2J$. The [coefficient report](central_coefficients.txt) checks the full rectangular ranges, including the constants.
+
+The option `--sets` generates the [sorted list](seven_uniform.txt) on labels $0,\ldots,9067$ by matching and deterministic switches. The [separate checker](check_seven.py) imports no generator code and does not rely on the order of labels. It checks set sizes, the support, the reduced mean, uniqueness of all 285,075 unordered pairs used, connectivity and the margins. It computes $s$ from degree, $j$ from the first point bits, $z$ from the number of incident $j=1$ edges and $o$ from the second point bits. It reconstructs $3Y$ from these data, checks each weighted neighborhood directly, and hashes the exact file. The minimum-size statement for arbitrary admissible uniformities uses the written switching argument. No enumeration of union-closed extensions or proper subsystems is needed.

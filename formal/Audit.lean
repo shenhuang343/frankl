@@ -6188,3 +6188,128 @@ import Frankl
 #check Frankl.TwoRounds.Balanced.points
 #check Frankl.TwoRounds.Balanced.energy
 #check Frankl.TwoRounds.Balanced.obstruction
+
+#print axioms Frankl.FourLevels.Plan.gamma
+#print axioms Frankl.FourLevels.Plan.value_one
+#print axioms Frankl.FourLevels.Plan.value_zero
+#print axioms Frankl.FourLevels.Plan.flag_cases
+#print axioms Frankl.FourLevels.Plan.Valid.range
+#print axioms Frankl.FourLevels.Plan.Valid.pay
+#print axioms Frankl.FourLevels.Plan.Valid.baseline
+#print axioms Frankl.FourLevels.Plan.Valid.point
+#print axioms Frankl.FourLevels.Plan.Valid.edge_payment
+#print axioms Frankl.FourLevels.point_total
+#print axioms Frankl.FourLevels.affine
+#print axioms Frankl.FourLevels.edge_total
+#print axioms Frankl.FourLevels.total
+#print axioms Frankl.FourLevels.complete
+#print axioms Frankl.FourLevels.Index.shift
+#print axioms Frankl.FourLevels.Index.U₀
+#print axioms Frankl.FourLevels.Index.U₁
+#print axioms Frankl.FourLevels.Index.low
+#print axioms Frankl.FourLevels.Index.high
+#print axioms Frankl.FourLevels.Index.total_rate
+#print axioms Frankl.FourLevels.Index.total_bill
+#print axioms Frankl.FourLevels.Good.hpos
+#print axioms Frankl.FourLevels.Good.k
+#print axioms Frankl.FourLevels.Good.big
+#print axioms Frankl.FourLevels.Good.degree
+#print axioms Frankl.FourLevels.Good.F
+#print axioms Frankl.FourLevels.Good.J
+#print axioms Frankl.FourLevels.Good.x
+#print axioms Frankl.FourLevels.Good.ints
+#print axioms Frankl.FourLevels.Good.valid
+#print axioms Frankl.FourLevels.Good.kpos
+#print axioms Frankl.FourLevels.Good.jpos
+#print axioms Frankl.FourLevels.Good.threshold
+#print axioms Frankl.FourLevels.Good.rate
+#print axioms Frankl.FourLevels.Good.bill
+#print axioms Frankl.FourLevels.Good.sufficient
+#print axioms Frankl.FourLevels.split_parameters
+#print axioms Frankl.FourLevels.choices
+#print axioms Frankl.FourLevels.divisible_complete
+#print axioms Frankl.FourLevels.seven
+#print axioms Frankl.FourLevels.digit_bit
+#print axioms Frankl.FourLevels.four_sum
+#print axioms Frankl.FourLevels.Index.node_sum
+#print axioms Frankl.FourLevels.Index.edge_sum
+#print axioms Frankl.FourLevels.Index.row
+#print axioms Frankl.FourLevels.Good.eigen
+#print axioms Frankl.FourLevels.Good.bounds
+#print axioms Frankl.FourLevels.Good.mean
+#print axioms Frankl.FourLevels.Index.column
+#print axioms Frankl.FourLevels.Good.parameters
+#print axioms Frankl.FourLevels.Whole.cast
+#print axioms Frankl.FourLevels.Whole.pos
+#print axioms Frankl.FourLevels.Good.as_index
+#print axioms Frankl.FourLevels.Good.nodes_whole
+#print axioms Frankl.FourLevels.Good.edges_whole
+#print axioms Frankl.FourLevels.Good.table_whole
+#print axioms Frankl.FourLevels.Good.degree_whole
+#print axioms Frankl.FourLevels.Good.first_whole
+#print axioms Frankl.FourLevels.Good.second_whole
+#print axioms Frankl.FourLevels.Good.ks
+#print axioms Frankl.FourLevels.Good.sizes
+#print axioms Frankl.FourLevels.seven_divisibility
+#check Frankl.FourLevels.Plan.gamma
+#check Frankl.FourLevels.Plan.value_one
+#check Frankl.FourLevels.Plan.value_zero
+#check Frankl.FourLevels.Plan.flag_cases
+#check Frankl.FourLevels.Plan.Valid.range
+#check Frankl.FourLevels.Plan.Valid.pay
+#check Frankl.FourLevels.Plan.Valid.baseline
+#check Frankl.FourLevels.Plan.Valid.point
+#check Frankl.FourLevels.Plan.Valid.edge_payment
+#check Frankl.FourLevels.point_total
+#check Frankl.FourLevels.affine
+#check Frankl.FourLevels.edge_total
+#check Frankl.FourLevels.total
+#check Frankl.FourLevels.complete
+#check Frankl.FourLevels.Index.shift
+#check Frankl.FourLevels.Index.U₀
+#check Frankl.FourLevels.Index.U₁
+#check Frankl.FourLevels.Index.low
+#check Frankl.FourLevels.Index.high
+#check Frankl.FourLevels.Index.total_rate
+#check Frankl.FourLevels.Index.total_bill
+#check Frankl.FourLevels.Good.hpos
+#check Frankl.FourLevels.Good.k
+#check Frankl.FourLevels.Good.big
+#check Frankl.FourLevels.Good.degree
+#check Frankl.FourLevels.Good.F
+#check Frankl.FourLevels.Good.J
+#check Frankl.FourLevels.Good.x
+#check Frankl.FourLevels.Good.ints
+#check Frankl.FourLevels.Good.valid
+#check Frankl.FourLevels.Good.kpos
+#check Frankl.FourLevels.Good.jpos
+#check Frankl.FourLevels.Good.threshold
+#check Frankl.FourLevels.Good.rate
+#check Frankl.FourLevels.Good.bill
+#check Frankl.FourLevels.Good.sufficient
+#check Frankl.FourLevels.split_parameters
+#check Frankl.FourLevels.choices
+#check Frankl.FourLevels.divisible_complete
+#check Frankl.FourLevels.seven
+#check Frankl.FourLevels.digit_bit
+#check Frankl.FourLevels.four_sum
+#check Frankl.FourLevels.Index.node_sum
+#check Frankl.FourLevels.Index.edge_sum
+#check Frankl.FourLevels.Index.row
+#check Frankl.FourLevels.Good.eigen
+#check Frankl.FourLevels.Good.bounds
+#check Frankl.FourLevels.Good.mean
+#check Frankl.FourLevels.Index.column
+#check Frankl.FourLevels.Good.parameters
+#check Frankl.FourLevels.Whole.cast
+#check Frankl.FourLevels.Whole.pos
+#check Frankl.FourLevels.Good.as_index
+#check Frankl.FourLevels.Good.nodes_whole
+#check Frankl.FourLevels.Good.edges_whole
+#check Frankl.FourLevels.Good.table_whole
+#check Frankl.FourLevels.Good.degree_whole
+#check Frankl.FourLevels.Good.first_whole
+#check Frankl.FourLevels.Good.second_whole
+#check Frankl.FourLevels.Good.ks
+#check Frankl.FourLevels.Good.sizes
+#check Frankl.FourLevels.seven_divisibility

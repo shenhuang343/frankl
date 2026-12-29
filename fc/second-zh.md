@@ -2,6 +2,8 @@
 
 **AI 研究稿，未经独立人工同行评审。** [English](second.md) · [第一次修正](integer-zh.md) · [Lean 充分界](../formal/Frankl/SecondBound.lean) · [核验范围](verification.md#second-correction)
 
+当 $k\ge7$ 且 $\binom{k}{2}\mid2^{k-1}-1$ 时，已有[精确阈值](central-zh.md)，包括 $k=7,19,43$。
+
 有限非空集合族中，两条不同的边至多交于一点，称为线性族。若每个含有所有这些边的有限并封闭族中，总有一个原点至少出现一半，称指定的边是 Frankl 完备的，简记为 FC。扩张允许使用新点。记 $\tau_k$ 为所有不完备线性 $k$ 元族在其支撑上的平均度上确界。不完备的见证中仍可能有新点至少出现一半。
 
 ## 1. 结论

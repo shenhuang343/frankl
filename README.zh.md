@@ -12,6 +12,8 @@
 
 **任意指定集合族的 Frankl 完备性判据** · [中文证明](fc/proof-zh.md) · [英文证明](fc/README.md) · [Lean 等价定理](formal/Frankl/FaceNetwork.lean) · [算法和整数证书](fc/algorithm.md) · [核验范围](fc/verification.md)
 
+**[一类线性集合族的精确平均度阈值](fc/central-zh.md)** 给出 $\tau_7=95025/9068$，以及 $k\ge7$、$\binom{k}{2}\mid 2^{k-1}-1$ 时的一般公式。每个允许的规模都有连通的极小完备实例。[Lean 充分性](formal/Frankl/CentralArithmetic.lean) · [全部 13,575 个七元集](fc/seven_uniform.txt) · [独立检查程序](fc/check_seven.py) · [核验范围](fc/verification.md#exact-averages)
+
 **[边上的第二次取整修正](fc/second-zh.md)** 使平均度充分界与真实阈值相差 $O(k^2/32^k)$，每个 $k\ge5$ 都比第一次修正严格更强。[Lean 充分性](formal/Frankl/SecondBound.lean) · [逐项误差估计](formal/Frankl/RateControl.lean) · [下界的条件判据](formal/Frankl/BalancedEnergy.lean) · [核验范围](fc/verification.md#second-correction)
 
 **[线性族平均度阈值的渐近公式](fc/integer-zh.md)** 给出上一版误差的主项。扣除取整修正后，充分界与不完备族平均度上确界的差为 $O(1/(k8^k))$。八元族的区间宽度小于 $10^{-8}$。[Lean 充分界](formal/Frankl/OptimalPlan.lean) · [有限例子](fc/integer_lifts.txt) · [核验范围](fc/verification.md#integer-correction)
@@ -66,7 +68,7 @@
 | 横截数为 $t$，空行处非零的 $d$ 次多项式，其非零行在任一横截集上至少留下 $2^{t-d}$ 个互异投影 | [多项式定理](free/polynomial-zh.md) · [内部计数](free/residues-zh.md) | [Trace polynomials](free/polynomial.md) · [Internal row counts](free/residues.md) | [Lean](formal/Frankl/TracePolynomial.lean) · [四份证书](free/residues.txt) |
 | 十列取六列自由至 1,094 行 | [十列取六](free/six_in_ten-zh.md) | [Six free among ten](free/six_in_ten.md) | [整数和有理数核算](free/six_in_ten.txt) |
 | 十二列取七列自由至 750 行，十四列取八列至 800 行，另有十三及十六列结论 | [外部行对](free/pairs-zh.md) | [Nested pairs](free/pairs.md) | [两次核算](free/pairs.txt) |
-| 3081 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [3081 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
+| 3143 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [3143 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
 
 <details>
 <summary>更多中文证明与核验入口</summary>
@@ -75,7 +77,7 @@
 
 </details>
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 3081 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 3143 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 

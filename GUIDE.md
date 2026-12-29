@@ -4,13 +4,15 @@
 
 ## Scope and dependencies
 
-These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [3081 separately checked statements](formal/README.md) cover the quantitative binary entropy bound, the two reductions from pointwise tests to bounds for column distances, selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
+These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [3143 separately checked statements](formal/README.md) cover the quantitative binary entropy bound, the two reductions from pointwise tests to bounds for column distances, selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
 
 ## Frankl-completeness
 
 The [12-page flow draft](docs/frankl-flow-v1.pdf) ([TeX](docs/frankl-flow-v1.tex)) proves the criterion for general prescriptions, gives the finite bounds, and explains a seven-point example. The twelve-point bound uses the connected triple classification. [Table checks and rebuilding](fc/verification.md#flow-preprint)
 
 [The face criterion](fc/README.md) applies to arbitrary prescribed sets. At fixed nonnegative weights it replaces the stable tests in Poonen's criterion by $n$ flow problems. The [formal proof](formal/Frankl/FaceNetwork.lean) includes necessity of common weights for all extensions and the exact equivalence with flows. [Algorithms and examples](fc/algorithm.md) · [Scope and reproduction](fc/verification.md) · [中文证明](fc/proof-zh.md)
+
+[Sharp average degrees](fc/central.md) gives an exact class starting with seven-element sets. It includes explicit counts at the smallest possible size and a stability theorem. [Lean sufficient condition](formal/Frankl/CentralArithmetic.lean) · [Check an actual system on 9,068 points](fc/check_seven.py) · [Scope](fc/verification.md#exact-averages)
 
 [The second correction to the average degree bound](fc/second.md) gives relative error $O(2^{-k})$ in the simple formula for $U-\tau_k$ and absolute error $O(k^2/32^k)$ in the full threshold. [Uniform estimate in Lean](formal/Frankl/RateControl.lean) · [Scope](fc/verification.md#second-correction)
 

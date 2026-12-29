@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文](second-zh.md) · [First correction](integer.md) · [Lean upper bound](../formal/Frankl/SecondBound.lean) · [Verification](verification.md#second-correction)
 
+**[Exact values](central.md)** follow for $k\ge7$ with $\binom{k}{2}\mid2^{k-1}-1$, including $k=7,19,43$.
+
 A finite nonempty system is **linear** if distinct edges intersect in at most one point. It is **Frankl-complete** (FC) if every finite union-closed family containing all its edges has an element of the original support in at least half its members. Extra points are allowed. Write $\tau_k$ for the supremum of the average degree of non-FC linear systems of $k$-sets, using their supports. This is a question about prescribed sets. A witness to non-completeness may have an abundant new point.
 
 ## 1. The result

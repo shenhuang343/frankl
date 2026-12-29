@@ -1,0 +1,7 @@
+vertices 9068 sets 13575 average 95025/9068 reachable 9068
+distinct unordered pairs 285075
+point counts by weight [(2482, 2405), (2485, 2318), (2698, 2135), (2701, 2210)]
+edge counts by weight [(18031, 5590), (18034, 915), (18247, 1220), (18250, 5850)]
+all weighted neighbour sums equal 63 times the point weight
+one deletion preserves support and gives average 47509/4534
+SHA-256 2342967cd45d64ce519933c176de38de23ecf65ea0ef56642623cd9c0b3ac1c5
