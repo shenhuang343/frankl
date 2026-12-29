@@ -1,0 +1,13 @@
+U3 = 3/2 at 3 4 5 6 7 8
+U3 = 18/13 at 11 13 17
+U3 = 15/11 at 10 12 14 16 19 20 21 23 25 26 28 32 34 35 41 43 50
+U3 = 4/3 at 9 15 18 22 24 27 29 30 31 33 36 37 38 39 40 42 44 45 46 47 48 49 51 52 53 54 55 56 57 58 59
+Tail margin 9/38948
+Tail margin 0
+Tail margin 25/728
+U3 = 4/3 at every M >= 60 by the four-score argument.
+G4 49 144/65 row tests 11154 positive multipliers including cap 19
+U4 49 44/19 row tests 12110 positive multipliers including cap 14
+G4 126 2884/1283 row tests 185325 positive multipliers including cap 31
+U4 126 350/153 row tests 191451 positive multipliers including cap 26
+64638 comparisons with Fourier-Motzkin elimination passed.

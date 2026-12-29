@@ -174,7 +174,7 @@ The 46 statements for the [53/48 gap](../average/lines.md) include the [inductio
 
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 3458 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps`, `Frankl.EarlyProjection.usual` and `Frankl.RepeatedBlocks.multiply_bound` list only `propext`. The proof `Frankl.FourLevels.input124` uses no axioms. The proof `Frankl.FiniteThreshold.next_injective` lists `propext` and `Quot.sound`. The other 3453 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `be3059f1dbb09ed38c105fa69d7caa7ce1b1c0973b828505856cd26a4bb67f92`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 3509 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps`, `Frankl.EarlyProjection.usual` and `Frankl.RepeatedBlocks.multiply_bound` list only `propext`. The proof `Frankl.FourLevels.input124` uses no axioms. The proof `Frankl.FiniteThreshold.next_injective` lists `propext` and `Quot.sound`. The other 3504 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `3f7db8dd4c7ed92db00e209606688c9a8989f3b89d76a965bb26c645d271c720`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 
@@ -197,6 +197,10 @@ The [level set argument](../average/levels.md) adds 111 statements. [MeanCriteri
 [FullRows](Frankl/FullRows.lean) through [SixInternal](Frankl/SixInternal.lean) add 42 statements on the [largest increasing subfamily](../average/inside.md). [InsideSharp](Frankl/InsideSharp.lean) gives the exact supremum with an arbitrary lower cutoff on the number of rows. [Scope and checks](../average/verification.md#largest-increasing-subfamily).
 
 The [face criterion](../fc/README.md) adds 82 statements. [FaceNetwork](Frankl/FaceNetwork.lean) gives the fixed-weight and existence equivalences for arbitrary prescribed sets. [CompleteTest](Frankl/CompleteTest.lean) also supplies the characterization using one negative test per marked point. [Scope and independent checks](../fc/verification.md).
+
+The [floor price program](../fc/bracket.md) adds 14 statements. [FloorPrice](Frankl/FloorPrice.lean) extends floor prices to superadditive functions. [FloorMinimum](Frankl/FloorMinimum.lean) proves attainment and the bound on the original threshold. The convergence estimate for the two programs together is written separately. [Verification scope](../fc/verification.md#two-finite-programs)
+
+The [relative margin argument](../fc/relative.md) adds 37 statements. [DistanceLayers](Frankl/DistanceLayers.lean) bounds the two radii and [UniformGrid](Frankl/UniformGrid.lean) gives the finite minimum and its uniform error. [Verification scope](../fc/verification.md#relative-margins)
 
 The [single price function](../fc/shares.md) adds 112 statements. [IndependentMean](Frankl/IndependentMean.lean) removes the consistency condition on weights. [GridValue](Frankl/GridValue.lean) proves convergence with a uniform error estimate. [ScalarPrice](Frankl/ScalarPrice.lean) proves the minimum formula and [FinitePrices](Frankl/FinitePrices.lean) covers the finite LP. [Verification scope](../fc/verification.md#independent-weights)
 

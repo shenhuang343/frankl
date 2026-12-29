@@ -114,3 +114,5 @@ public import Frankl.ExactAverage
 public import Frankl.NewSmall
 public import Frankl.MeanInterval
 public import Frankl.FinitePrices
+public import Frankl.UniformGrid
+public import Frankl.FloorMinimum

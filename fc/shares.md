@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文](shares-zh.md) · [Lean reduction](../formal/Frankl/IndependentMean.lean) · [Lean minimum](../formal/Frankl/ScalarPrice.lean) · [Lean finite LP](../formal/Frankl/FinitePrices.lean) · [Generate an LP](share_program.py) · [Checks](verification.md#independent-weights)
 
+[A sharper uniform error estimate](relative.md) reduces the sufficient grid size in Section 5.
+
 ## 1. A scalar dual formula
 
 Fix $k\ge3$ and put $D_j=2^j-1$, $D=D_{k-1}$. A linear system consists of $m>0$ distinct $k$-sets, called edges, on their union of size $n$. Distinct edges intersect in at most one point. The system is Frankl-complete (FC) if in every finite union-closed family containing all its edges some one of the original $n$ points occurs at least half the time. Additional points are allowed in such a family. Let $\tau_k$ be the supremum of $km/n$ over non-FC linear systems. Failure of FC gives no counterexample to Frankl's conjecture.
@@ -162,7 +164,7 @@ Evaluating the recurrence for $1\le M\le122$ gives the table. For $M\ge123$ take
 
 ## 7. Generating and checking the LP
 
-The [program](share_program.py) uses integer Fourier–Motzkin elimination for row feasibility, with strict positivity of the weights in place of scaling them to at least 1. For each center it tries the $s$ smallest other weights for $2\le s<h$. It assigns the largest label to the smallest weight and so on. To justify this ordering, if $y_i\le y_j$ then any offer for $i$ gives an offer no dearer for $j$ by replacing $j$ by $i$ if needed. Thus $B_i/y_i\ge B_j/y_j$, and sorting the labels preserves admissibility. Testing these restricted choices without explicit order constraints on the weights also suffices. Any solution found already certifies a row.
+The general feasibility test in the [program](share_program.py) uses integer Fourier–Motzkin elimination, with strict positivity of the weights in place of scaling them to at least 1. The current generator uses [explicit tests](bracket.md) at lengths three and four, retaining elimination for longer rows and for cross-checks. For each center it tries the $s$ smallest other weights for $2\le s<h$. It assigns the largest label to the smallest weight and so on. To justify this ordering, if $y_i\le y_j$ then any offer for $i$ gives an offer no dearer for $j$ by replacing $j$ by $i$ if needed. Thus $B_i/y_i\ge B_j/y_j$, and sorting the labels preserves admissibility. Testing these restricted choices without explicit order constraints on the weights also suffices. Any solution found already certifies a row.
 
 **Independent four-position test.** Write $a\ge b\ge c\ge d$ for the labels divided by $M$, and $u\le v\le w\le z$ for the corresponding weights. Feasibility is equivalent to at least one of the following two inequalities.
 $$

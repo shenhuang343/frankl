@@ -4,6 +4,10 @@
 
 [A flow criterion and finite witnesses for Frankl-completeness](../docs/frankl-flow-v1.pdf) · [Source](../docs/frankl-flow-v1.tex) · [Rebuild and check the tables](verification.md#flow-preprint)
 
+**[Two finite programs bracket the threshold](bracket.md)**. Rounding in opposite directions gives computable upper and lower bounds. The first exact pair for triples occurs at denominator 61. [中文](bracket-zh.md) · [Lean upper bound](../formal/Frankl/FloorMinimum.lean) · [Certificates](verification.md#two-finite-programs)
+
+**[Smaller grids for a given error](relative.md)**. For fixed $k$ the number of variables and constraints is at most $\exp(O_k(1/\varepsilon))$. The proof uses a directed covering lemma with optimal radius. [中文](relative-zh.md) · [Lean interval](../formal/Frankl/UniformGrid.lean) · [Checks](verification.md#relative-margins)
+
 **[One price function determines the threshold](shares.md)**. Weights can be chosen separately on each row. The infinite minimum and the finite grid LP both have Lean proofs. [中文](shares-zh.md) · [Real labels](../formal/Frankl/ScalarPrice.lean) · [Finite LP](../formal/Frankl/FinitePrices.lean) · [Checks](verification.md#independent-weights)
 
 **[Computing the threshold](computable.md)** at every uniformity $k\ge3$ by a finite rational linear program with a prescribed error. For triples the weight cutoffs are exactly 3, 7 and 27. [中文](computable-zh.md) · [Lean estimate](../formal/Frankl/MeanInterval.lean) · [LP generator](weight_program.py) · [Checks](verification.md#computing-the-threshold)

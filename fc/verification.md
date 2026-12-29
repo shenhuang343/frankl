@@ -402,3 +402,37 @@ python3 -IBS fc/share_program.py --lp 3 61 > /tmp/share61.lp
 ```
 
 The first command compares the triple feasibility formula with elimination up to denominator 18. It verifies the path and integral score certificates for $1\le M\le122$, including every minimal admissible last label and all possible point totals. The output records the starts of constant ranges and the paths there. The second command compares the two four-position tests on all 20,349 sorted label lists for $2\le M\le18$. The last command emits a sample LP. Numerical solutions play no role in these proofs.
+
+## Relative margins
+
+[English proof](relative.md) · [中文证明](relative-zh.md) · [Lean statement](../formal/Frankl/UniformGrid.lean) · [Finite checks](check_radius.py) · [Output](check_radius.txt)
+
+The analysis of relative margins adds 37 audited statements in `Frankl.FiniteThreshold`.
+
+* [DirectedSites](../formal/Frankl/DirectedSites.lean), [DirectedCover](../formal/Frankl/DirectedCover.lean) and [DistanceLayers](../formal/Frankl/DistanceLayers.lean) count predecessors along shortest paths, choose a set of marks by a finite maximization and prove the two radii. The cycle proof of optimality is written separately.
+* [IntegralSlack](../formal/Frankl/IntegralSlack.lean) separates the relative determinant estimate from its absolute corollary. [RelativeWaste](../formal/Frankl/RelativeWaste.lean), [RelativeDelete](../formal/Frankl/RelativeDelete.lean) and [RelativeGain](../formal/Frankl/RelativeGain.lean) prove the estimate on small closed sets, the deletion count and propagation along original arcs. [NormalizingRows](../formal/Frankl/NormalizingRows.lean) rescales the minimum weight to one for applying the existing matrix lemmas. No upper bound on the rescaled maximum occurs in the conclusion.
+* [ActiveOffers](../formal/Frankl/ActiveOffers.lean) and [RelativeSystems](../formal/Frankl/RelativeSystems.lean) start from non-FC linear systems. [MarginTable](../formal/Frankl/MarginTable.lean) and [MarginGrid](../formal/Frankl/MarginGrid.lean) treat the second reduction and rounding. [UniformGrid](../formal/Frankl/UniformGrid.lean) proves `finite_interval` for every positive integer $a$, every $r=k-1\ge2$ and any common denominator $Q$. It includes the finite minimum, with the same definition of valid codes and scope as [above](#independent-weights). The encoding size estimate is a written consequence of the enumeration.
+
+```bash
+python3 -IBS fc/check_radius.py | diff -u fc/check_radius.txt -
+```
+
+The separate Python check has no Lean dependencies. It explores all greedy ties up to four vertices, identifying states with the same set of marks. The target tests range over all sets satisfying the premise. Self-loops do not change the balls. At radii at least the number of vertices all balls are already small and stable. The script also tests 50 odd cycles, and uses integer arithmetic to check the two cost factors and the rounding comparison on 15 sample grids. It does not solve the displayed large LPs.
+
+## Two finite programs
+
+[English proof](bracket.md) · [中文证明](bracket-zh.md) · [Lean program](../formal/Frankl/FloorMinimum.lean) · [Check](check_intervals.py) · [Certificates](price_certificates.json) · [Results](check_intervals.txt)
+
+Four files add 14 audited statements. The namespace is `Frankl.FiniteThreshold`.
+
+* [FloorCodes](../formal/Frankl/FloorCodes.lean) uses finite count vectors obtained by rounding the real upper labels of local rows down. [FloorPrice](../formal/Frankl/FloorPrice.lean) extends a feasible price to a superadditive step function and proves `FloorLP.upper`.
+* [FloorFeasible](../formal/Frankl/FloorFeasible.lean) shows that a minimum weight forces a positive label if $M\ge D$. [FloorMinimum](../formal/Frankl/FloorMinimum.lean) proves `upper_program`, the existence of a minimum and its upper bound on the original non-FC supremum. The earlier `finite_program` identifies the lower minimum.
+
+The connected enlargement, bound on the gap between the two programs, relaxation of point budgets, enumeration of permitted lists, triple classification and quadruple certificates are separate written or computational arguments. In particular `finite_interval` in [the preceding section](#relative-margins) estimates the distance from the lower program to the supremum. It uses its own hypothesis and does not prove (2) of [the two-program note](bracket.md).
+
+```bash
+python3 -IBS fc/check_intervals.py | diff -u fc/check_intervals.txt -
+python3 -IBS fc/share_program.py --upper 4 49 | sha256sum
+```
+
+The second command gives `ec8807c2975c60e0369a460d2fdcf0d9aa42e232ea1ced6925c7bc511349c31d` on LF output. The finite checker tests every $3\le M<60$ for the upper triple program. It checks all constraints at the two quadruple grid sizes after the last-label reduction. For each minimum it also checks the reverse inequality by summing constraints with nonnegative integer multipliers. Candidate prices and multipliers were found with HiGHS, followed by rational reconstruction. The checks need only Python's standard library. There are 64,638 additional comparisons between the closed tests for the last label and direct elimination on triples or quadruples, at denominators 2 through 19 and in both rounding directions. The generator now uses these closed tests and reserves general elimination for longer rows.

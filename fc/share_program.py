@@ -1,6 +1,7 @@
 """Exact tests and a price LP for the average degree threshold on a grid.
 
-With --lp k M, emit a minimization LP for the grid mean. With no arguments
+Use --lp k M for the lower program and --upper k M for the upper one.
+With no arguments
 replay the finite part of the proof for all triple grids. Python 3.10+.
 """
 
@@ -16,10 +17,10 @@ def check(ok, detail):
         raise ValueError(detail)
 
 
-def feasible(rows):
+def feasible(rows, strict=False):
     """Homogeneous Fourier-Motzkin elimination. A flag indicates strictness."""
     n = len(rows)
-    forms = [(tuple(row), False) for row in rows]
+    forms = [(tuple(row), strict) for row in rows]
     for i in range(n):
         forms.append((tuple(int(j == i) for j in range(n)), True))
     for _ in range(n):
@@ -44,7 +45,7 @@ def feasible(rows):
     return all(not s for _, s in forms)
 
 
-def generic(labels, m):
+def generic(labels, m, strict=False):
     """The largest bill goes to the smallest weight, and so on."""
     n = len(labels)
     order = tuple(sorted(labels, reverse=True))
@@ -57,45 +58,88 @@ def generic(labels, m):
             for j in other[:s]:
                 row[j] = -m
             rows.append(row)
-        if feasible(rows):
+        if feasible(rows, strict):
             return True
     return False
 
 
-def next_bill(m, i, j):
-    """Smallest possible third label on a triple, truncated at m."""
-    b = m*m*(2*m+3*(i+j))
-    d = 3*(9*i*j-m*m)
-    if d <= 0:
+def min_last(m, num, den, upper):
+    """Smallest final label, with m indicating impossibility."""
+    if den <= 0:
         return m
-    return min(m, (b+d-1)//d)
+    return min(m, num//den if upper else (num+den-1)//den)
 
 
-def triples(m):
-    for i in range(m//3+1, m):
+def triple_last(m, i, j, upper=False):
+    x, y = i+upper, j+upper
+    return min_last(m, m*m*(2*m+3*(x+y)), 3*(9*x*y-m*m), upper)
+
+
+def next_bill(m, i, j):
+    return triple_last(m, i, j)
+
+
+def triples(m, upper=False):
+    for i in range(m//3+1-upper, m):
         for j in range(i, m):
-            b = max(j, next_bill(m, i, j))
+            b = max(j, triple_last(m, i, j, upper))
             if b < m:
                 yield i, j, b
 
 
-def edges(k, m):
+def cheaper(m, x, a, b):
+    """Smaller of a/(m+3x) and b/(m+7x), represented by integer pairs."""
+    n, d = a[0], a[1]*(m+3*x)
+    r, s = b[0], b[1]*(m+7*x)
+    return (n, d) if n*s <= d*r else (r, s)
+
+
+def threshold(m, c, a, b, upper):
+    """Least x with cheaper(x) at most c, strictly below c in the upper LP."""
+    u, v = c
+    if u <= 0:
+        return m
+    return min(min_last(m, n*v-u*d*m, r*d*u, upper)
+               for (n, d), r in ((a, 3), (b, 7)))
+
+
+def quad_last(m, i, j, l, upper=False):
+    """Final coordinate for a quadruple by two explicit inequalities."""
+    d, c, b = i+upper, j+upper, l+upper
+    x = (m, 1)
+    z = (m*(7*d+m), 7*d)
+    n, v = cheaper(m, b, x, z)
+    r, s = cheaper(m, c, x, z)
+    first = threshold(m, (v*s-n*s-r*v, v*s), x, z, upper)
+    x = (m*(3*c+m), 3*c)
+    z = (m*(9*c*d+3*(c+d)*m), 9*c*d)
+    n, v = cheaper(m, b, x, z)
+    second = threshold(m, (v-n, v), x, z, upper)
+    return max(l, min(first, second))
+
+
+def edges(k, m, upper=False):
     """An antichain is unnecessary. Prices in the LP are nondecreasing."""
-    yield from triples(m)
+    yield from triples(m, upper)
     for n in range(4, k+1):
-        for prefix in combinations_with_replacement(range(m//(2**(n-1)-1)+1, m), n-1):
-            lo, hi = prefix[-1], m
-            while lo < hi:
-                mid = (lo+hi)//2
-                if generic(prefix+(mid,), m):
-                    hi = mid
-                else:
-                    lo = mid+1
+        start = m//(2**(n-1)-1)+1-upper
+        for prefix in combinations_with_replacement(range(start, m), n-1):
+            if n == 4:
+                lo = quad_last(m, *prefix, upper)
+            else:
+                lo, hi = prefix[-1], m
+                fixed = tuple(i+upper for i in prefix)
+                while lo < hi:
+                    mid = (lo+hi)//2
+                    if generic(fixed+(mid+upper,), m, upper):
+                        hi = mid
+                    else:
+                        lo = mid+1
             if lo != m:
                 yield prefix+(lo,)
 
 
-def write_lp(k, m):
+def write_lp(k, m, upper=False):
     # Variables are nonnegative. Per-row score at least k, per-point at most v.
     print("Minimize\n obj: v\nSubject To")
     print(" cap: p"+str(m-1)+" - v <= 0")
@@ -103,7 +147,7 @@ def write_lp(k, m):
         for i in range(1, 1+j//2):
             print(f" c{i}_{j}:", f"p{i} + p{j-i}" if 2*i != j else f"2 p{i}",
                   f"- p{j} <= 0")
-    for index, e in enumerate(edges(k, m)):
+    for index, e in enumerate(edges(k, m, upper)):
         terms = " + ".join(f"{count} p{i}" for i, count in Counter(e).items())
         print(f" r{index}: {terms} >= {k}")
     print("End")
@@ -185,16 +229,20 @@ def test():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--lp", nargs=2, type=int, metavar=("K", "M"))
+    side = parser.add_mutually_exclusive_group()
+    side.add_argument("--upper", nargs=2, type=int, metavar=("K", "M"))
+    side.add_argument("--lp", nargs=2, type=int, metavar=("K", "M"))
     parser.add_argument("--check-four", action="store_true",
                         help="Cross-check the general row test at small denominators.")
     options = parser.parse_args()
     if options.check_four:
         test_four()
-    elif options.lp:
-        k, m = options.lp
+    elif options.lp or options.upper:
+        k, m = options.lp or options.upper
         if k < 3 or m < 2:
             parser.error("use K >= 3 and M >= 2")
-        write_lp(k, m)
+        if options.upper and m < 2**(k-1)-1:
+            parser.error("the upper program requires M >= 2^(K-1)-1")
+        write_lp(k, m, bool(options.upper))
     else:
         test()

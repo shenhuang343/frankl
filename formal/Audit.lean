@@ -6947,3 +6947,106 @@ import Frankl
 #check Frankl.FiniteThreshold.Basket.expand
 #check Frankl.FiniteThreshold.grid_lp_iff
 #check Frankl.FiniteThreshold.finite_program
+
+#print axioms Frankl.FiniteThreshold.sites_mono
+#print axioms Frankl.FiniteThreshold.sites_add
+#print axioms Frankl.FiniteThreshold.sites_split
+#print axioms Frankl.FiniteThreshold.sites_closed
+#print axioms Frankl.FiniteThreshold.path_count
+#print axioms Frankl.FiniteThreshold.few_paths_closed
+#print axioms Frankl.FiniteThreshold.missed_iff
+#print axioms Frankl.FiniteThreshold.many_predecessors
+#print axioms Frankl.FiniteThreshold.few_uncovered
+#print axioms Frankl.FiniteThreshold.close_targets
+#print axioms Frankl.FiniteThreshold.surplus_reached
+#print axioms Frankl.FiniteThreshold.Pieces.pick_relative
+#print axioms Frankl.FiniteThreshold.Pieces.after_delete
+#print axioms Frankl.FiniteThreshold.Pieces.drop_relative
+#print axioms Frankl.FiniteThreshold.Controlled.steps
+#print axioms Frankl.FiniteThreshold.Pruning.gain_mono
+#print axioms Frankl.FiniteThreshold.Pruning.propagate
+#print axioms Frankl.FiniteThreshold.Pruning.margin
+#print axioms Frankl.FiniteThreshold.Pieces.relative
+#print axioms Frankl.FiniteThreshold.apply_scale
+#print axioms Frankl.FiniteThreshold.Pieces.normalize
+#print axioms Frankl.FiniteThreshold.bestAt_inside
+#print axioms Frankl.FiniteThreshold.active_valid
+#print axioms Frankl.FiniteThreshold.best_ge
+#print axioms Frankl.FiniteThreshold.controlled_best
+#print axioms Frankl.FiniteThreshold.independent_margin
+#print axioms Frankl.FiniteThreshold.relative_positive
+#print axioms Frankl.FiniteThreshold.after_div
+#print axioms Frankl.FiniteThreshold.read_margin
+#print axioms Frankl.FiniteThreshold.LocalRows.fewer
+#print axioms Frankl.FiniteThreshold.ceil_share
+#print axioms Frankl.FiniteThreshold.LocalRows.margin_grid
+#print axioms Frankl.FiniteThreshold.nice_mean
+#print axioms Frankl.FiniteThreshold.relative_upper
+#print axioms Frankl.FiniteThreshold.uniform_grid
+#print axioms Frankl.FiniteThreshold.finite_interval
+#print axioms Frankl.FiniteThreshold.relative_waste
+#print axioms Frankl.FiniteThreshold.floor_ok
+#print axioms Frankl.FiniteThreshold.floor_bound
+#print axioms Frankl.FiniteThreshold.floor_code_iff
+#print axioms Frankl.FiniteThreshold.floor_lp_iff
+#print axioms Frankl.FiniteThreshold.price_tick
+#print axioms Frankl.FiniteThreshold.FloorLP.pair
+#print axioms Frankl.FiniteThreshold.FloorLP.extend
+#print axioms Frankl.FiniteThreshold.FloorLP.upper
+#print axioms Frankl.FiniteThreshold.LabelRow.one_high
+#print axioms Frankl.FiniteThreshold.floor_feasible
+#print axioms Frankl.FiniteThreshold.price_all_closed
+#print axioms Frankl.FiniteThreshold.floor_closed
+#print axioms Frankl.FiniteThreshold.FloorLP.trim
+#print axioms Frankl.FiniteThreshold.upper_program
+#check Frankl.FiniteThreshold.sites_mono
+#check Frankl.FiniteThreshold.sites_add
+#check Frankl.FiniteThreshold.sites_split
+#check Frankl.FiniteThreshold.sites_closed
+#check Frankl.FiniteThreshold.path_count
+#check Frankl.FiniteThreshold.few_paths_closed
+#check Frankl.FiniteThreshold.missed_iff
+#check Frankl.FiniteThreshold.many_predecessors
+#check Frankl.FiniteThreshold.few_uncovered
+#check Frankl.FiniteThreshold.close_targets
+#check Frankl.FiniteThreshold.surplus_reached
+#check Frankl.FiniteThreshold.Pieces.pick_relative
+#check Frankl.FiniteThreshold.Pieces.after_delete
+#check Frankl.FiniteThreshold.Pieces.drop_relative
+#check Frankl.FiniteThreshold.Controlled.steps
+#check Frankl.FiniteThreshold.Pruning.gain_mono
+#check Frankl.FiniteThreshold.Pruning.propagate
+#check Frankl.FiniteThreshold.Pruning.margin
+#check Frankl.FiniteThreshold.Pieces.relative
+#check Frankl.FiniteThreshold.apply_scale
+#check Frankl.FiniteThreshold.Pieces.normalize
+#check Frankl.FiniteThreshold.bestAt_inside
+#check Frankl.FiniteThreshold.active_valid
+#check Frankl.FiniteThreshold.best_ge
+#check Frankl.FiniteThreshold.controlled_best
+#check Frankl.FiniteThreshold.independent_margin
+#check Frankl.FiniteThreshold.relative_positive
+#check Frankl.FiniteThreshold.after_div
+#check Frankl.FiniteThreshold.read_margin
+#check Frankl.FiniteThreshold.LocalRows.fewer
+#check Frankl.FiniteThreshold.ceil_share
+#check Frankl.FiniteThreshold.LocalRows.margin_grid
+#check Frankl.FiniteThreshold.nice_mean
+#check Frankl.FiniteThreshold.relative_upper
+#check Frankl.FiniteThreshold.uniform_grid
+#check Frankl.FiniteThreshold.finite_interval
+#check Frankl.FiniteThreshold.relative_waste
+#check Frankl.FiniteThreshold.floor_ok
+#check Frankl.FiniteThreshold.floor_bound
+#check Frankl.FiniteThreshold.floor_code_iff
+#check Frankl.FiniteThreshold.floor_lp_iff
+#check Frankl.FiniteThreshold.price_tick
+#check Frankl.FiniteThreshold.FloorLP.pair
+#check Frankl.FiniteThreshold.FloorLP.extend
+#check Frankl.FiniteThreshold.FloorLP.upper
+#check Frankl.FiniteThreshold.LabelRow.one_high
+#check Frankl.FiniteThreshold.floor_feasible
+#check Frankl.FiniteThreshold.price_all_closed
+#check Frankl.FiniteThreshold.floor_closed
+#check Frankl.FiniteThreshold.FloorLP.trim
+#check Frankl.FiniteThreshold.upper_program

@@ -116,13 +116,13 @@ theorem row_waste (k : ι) (v : ∀ i, M i i ≤ 1)
 
 variable {A₀ : α → α → ℝ} {y : α → ℝ} {s : ℕ}
 
-theorem closed_waste (z : S.Nonempty) (h : #S ≤ s) (l : S ⊆ V)
+theorem relative_waste (z : S.Nonempty) (h : #S ≤ s) (l : S ⊆ V)
     (a : 1 ≤ q) (iQ : ∃ t : ℤ, q = t)
     (n : ∀ i ∈ V, ∀ j ∈ V, ∃ t : ℤ, q*A₀ i j = t)
     (w : ∀ i ∈ V, ∀ j ∈ V, 0 ≤ A₀ i j)
-    (v : ∀ i ∈ V, 1 ≤ y i) (r : ∀ i ∈ V, applyTo V A₀ y i < y i)
+    (v : ∀ i ∈ V, 0 < y i) (r : ∀ i ∈ V, applyTo V A₀ y i < y i)
     (f : ∀ i ∈ S, ∀ j ∈ V, 0 < A₀ i j → j ∈ S) :
-    ∃ i ∈ S, 1 ≤ (3*q)^s * (y i-applyTo V A₀ y i) := by
+    ∃ i ∈ S, y i ≤ (3*q)^s * (y i-applyTo V A₀ y i) := by
   obtain ⟨k,hk⟩ := z
   let M : Matrix ↥S ↥S ℝ := 1 - Matrix.of (fun i j => A₀ i.val j.val)
   let b := fun i : ↥S => y i.val
@@ -137,7 +137,7 @@ theorem closed_waste (z : S.Nonempty) (h : #S ≤ s) (l : S ⊆ V)
     have d := le_antisymm (le_of_not_gt (fun p => x (f i.val i.property j hj p)))
       (w i.val (l i.property) j hj)
     rw [d,zero_mul]
-  have p (i : ↥S) : 0 < b i := lt_of_lt_of_le zero_lt_one (v _ (l i.property))
+  have p (i : ↥S) : 0 < b i := v _ (l i.property)
   have g (i : ↥S) : 0 < (M *ᵥ b) i := by
     rw [e]
     exact sub_pos.mpr (r _ (l i.property))
@@ -155,8 +155,17 @@ theorem closed_waste (z : S.Nonempty) (h : #S ≤ s) (l : S ⊆ V)
   have d := g i
   rw [e,Fintype.card_coe] at b'
   rw [e] at d
-  exact ⟨_,i.property,(v _ (l i.property)).trans (b'.trans
-    (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by linarith) h) d.le))⟩
+  exact ⟨_,i.property,b'.trans
+    (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by linarith) h) d.le)⟩
 
+theorem closed_waste (z : S.Nonempty) (h : #S ≤ s) (l : S ⊆ V)
+    (a : 1 ≤ q) (iQ : ∃ t : ℤ, q = t)
+    (n : ∀ i ∈ V, ∀ j ∈ V, ∃ t : ℤ, q*A₀ i j = t)
+    (w : ∀ i ∈ V, ∀ j ∈ V, 0 ≤ A₀ i j)
+    (v : ∀ i ∈ V, 1 ≤ y i) (r : ∀ i ∈ V, applyTo V A₀ y i < y i)
+    (f : ∀ i ∈ S, ∀ j ∈ V, 0 < A₀ i j → j ∈ S) :
+    ∃ i ∈ S, 1 ≤ (3*q)^s * (y i-applyTo V A₀ y i) := by
+  obtain ⟨i,m,b⟩ := relative_waste z h l a iQ n w (fun i t => zero_lt_one.trans_le (v i t)) r f
+  exact ⟨i,m,(v i (l m)).trans b⟩
 
 end Frankl.FiniteThreshold
