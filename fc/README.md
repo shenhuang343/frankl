@@ -4,6 +4,10 @@
 
 [A flow criterion and finite witnesses for Frankl-completeness](../docs/frankl-flow-v1.pdf) · [Source](../docs/frankl-flow-v1.tex) · [Rebuild and check the tables](verification.md#flow-preprint)
 
+**[Internal density 5/18 and the equality cases](prices.md)**. A bound from the Boolean derivative lowers the threshold. If no marked column is a strict majority in an extension, its internal cube is full, omits one column or has one pair of columns occurring together. [Classification](equality.md) · [中文证明](prices-zh.md) · [中文分类](equality-zh.md) · [Lean](../formal/Frankl/MarkedGap.lean) · [Checks](verification.md#piecewise-prices)
+
+**[Internal density 17/60 forces FC](density.md)**. An explicit weight vector from column counts suffices on a minimal qualifying cube. The proof uses an extra term in the second moment estimate, obtained by splitting along the largest direction. [中文](density-zh.md) · [Lean](../formal/Frankl/SeventeenSixtieths.lean) · [Examples](../formal/Frankl/SevenObstruction.lean) · [Checks](verification.md#internal-density)
+
 **[Two finite programs bracket the threshold](bracket.md)**. Rounding in opposite directions gives computable upper and lower bounds. The first exact pair for triples occurs at denominator 61. [中文](bracket-zh.md) · [Lean upper bound](../formal/Frankl/FloorMinimum.lean) · [Certificates](verification.md#two-finite-programs)
 
 **[Smaller grids for a given error](relative.md)**. For fixed $k$ the number of variables and constraints is at most $\exp(O_k(1/\varepsilon))$. The proof uses a directed covering lemma with optimal radius. [中文](relative-zh.md) · [Lean interval](../formal/Frankl/UniformGrid.lean) · [Checks](verification.md#relative-margins)

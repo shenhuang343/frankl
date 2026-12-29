@@ -1,0 +1,6 @@
+A 5/18 3/8 7 cells
+B 3/8 5/12 4 cells
+C 5/12 2/3 7 cells
+28 supporting lines checked with grid denominator 384
+18 identities, 25 positive margin coefficients, 81 nonnegative products
+1 zero residuals and 17 positive residuals

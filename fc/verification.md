@@ -436,3 +436,42 @@ python3 -IBS fc/share_program.py --upper 4 49 | sha256sum
 ```
 
 The second command gives `ec8807c2975c60e0369a460d2fdcf0d9aa42e232ea1ced6925c7bc511349c31d` on LF output. The finite checker tests every $3\le M<60$ for the upper triple program. It checks all constraints at the two quadruple grid sizes after the last-label reduction. For each minimum it also checks the reverse inequality by summing constraints with nonnegative integer multipliers. Candidate prices and multipliers were found with HiGHS, followed by rational reconstruction. The checks need only Python's standard library. There are 64,638 additional comparisons between the closed tests for the last label and direct elimination on triples or quadruples, at denominators 2 through 19 and in both rounding directions. The generator now uses these closed tests and reserves general elimination for longer rows.
+
+## Internal density
+
+[Proof](density.md) · [中文](density-zh.md) · [Lean bound](../formal/Frankl/UnionDensity.lean) · [Lean lower examples](../formal/Frankl/SevenObstruction.lean)
+
+Both the sufficient density $17/60$ and the non-FC systems with $27\cdot2^k+1$ rows on $7+k$ columns have Lean proofs. The 116 statements in `Frankl.DenseFC` and `Frankl.FinerFC` also include the simpler $7/24$ bound and the two-column count test. The finite counts below use a separate exhaustive calculation. From the repository root run
+
+```sh
+set -eo pipefail
+python3 -IBS fc/check_density.py | diff -u fc/check_density.txt -
+python3 -IBS fc/check_density.py --all-cuts
+```
+
+[Code](check_density.py) · [Output](check_density.txt). Python 3.10 or later suffices. No solver packages are required. The second run uses a weaker pruning rule and tests 4,931 representatives in dimension six instead of 3,498. The lists of maximizing families agree. Each displayed row is a bit mask with bit zero for label 1.
+
+**What is exhausted.** The maximum numbers of rows on 3, 4, 5, 6 marked columns among systems failing FC are respectively 2, 4, 7, 14. Here extensions may use arbitrary fresh labels. Closing a system under unions and inserting the empty row preserve failure of FC. For the latter, insert the empty row also in a witnessing extension, where all marked frequencies stay below half. Thus every maximizer is union-closed and contains the empty row. No singleton or pair may occur. On two columns only the empty row remains.
+
+Suppose a system on $n$ columns fails FC. Equal weights fail the [face test](README.md), so for some column $i$ a rising cut has fewer incoming edges than vertices. By the edge profile its size exceeds $2M/3$ where $M=2^{n-1}$. Complementing the upper rows at $i$ places them in the complement of the cut, a downset of size below $M/3$. Consequently the upper rows after removing $i$ lie in an upset of size at most $\lfloor M/3\rfloor$. Any such upset extends to one of exactly that size by adding maximal missing points. The program generates all such upsets by complementing downsets grown in increasing integer order. All immediate predecessors of each added vertex have smaller masks. Every qualifying downset is generated.
+
+**Recursion.** The lower face is non-FC since FC on any subground would suffice for the whole ground. In dimensions 3 through 6 the retained lower limits on the total size are 1, 1, 4, 14. In dimension six a target of size 14 needs at least $14-10=4$ lower rows. In smaller dimensions the lower face always contains the empty row. This proves inductively that the previous list suffices. After a permutation we can use its chosen representative on the lower face. Every subset of every upper cap with enough rows is tried. The two union tests enforce closure of the upper rows and closure under union with a lower row. The other one-point deletions cannot exceed the maximum already proved. By default a deletion large enough for the previous list must also occur there up to permutation. The `--all-cuts` run omits this last test.
+
+Sorting columns by degree and taking the least mask tuple over all permutations within ties identifies exactly the isomorphism classes. For every remaining candidate [solve.py](solve.py) produces a certificate checked separately with [verify.py](verify.py). For FC the checker validates integer flows. For failure it reconstructs upper families and verifies the signed balances and strict deficits. Neither program is called by the Lean density proof. The enumeration stops at six columns.
+
+## Piecewise prices
+
+[Proof](prices.md) · [中文证明](prices-zh.md) · [Equality cases](equality.md) · [取等分类](equality-zh.md) · [Identities](identities.md)
+
+The 88 statements in `Frankl.SharpFC` and 48 in `Frankl.EqualFaces` include the derivative inequality, every region comparison, the full density implication, the equality classification and its counting and product consequences. The entire chain uses Lean inequalities, with no imported numerical assertion. See [formal checks](../formal/README.md). The search used floating-point linear programming to suggest region splits, lines and products. The result of that search need not be trusted.
+
+A separate rational checker needs only Python 3.10 or later. From the repository root run
+
+```sh
+set -eo pipefail
+python3 -IBS fc/check_prices.py | diff -u fc/check_prices.txt -
+```
+
+[Code](check_prices.py) · [Output](check_prices.txt). The three binary trees cover the domain by complementary non-strict inequalities. At each leaf the program intersects pairs of bounding lines and retains only feasible intersections. The polygon is bounded, so these vertices give the exact ranges. For each affine lower bound it checks the endpoints and all interior breakpoints of the piecewise linear lower approximation described in the [table](identities.md). Each displayed identity has total degree at most two. The values at $(0,0),(1,0),(2,0),(0,1),(0,2),(1,1)$ determine it uniquely by restriction to the axes and then determination of the mixed coefficient. These checks use exact fractions even at points outside the region. The sign argument uses the bounds inside each region.
+
+The checker tests the 18 large-direction identities, including the 28 supporting lines used there. It does not verify the face transfer, the other ranges or the equality classification. Those steps are included in the Lean proofs.

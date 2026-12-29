@@ -9024,3 +9024,508 @@ import Frankl
 #check Frankl.WeightedGap.round_lower
 #check Frankl.WeightedGap.at731
 #check Frankl.WeightedGap.at731_without_empty
+
+#print axioms Frankl.DenseFC.mass_split
+#print axioms Frankl.DenseFC.square_split
+#print axioms Frankl.DenseFC.scatter_split
+#print axioms Frankl.DenseFC.diff_mass
+#print axioms Frankl.DenseFC.diff_squares
+#print axioms Frankl.DenseFC.plus_comm
+#print axioms Frankl.DenseFC.diff_comm
+#print axioms Frankl.DenseFC.linear_split
+#print axioms Frankl.DenseFC.strain_split
+#print axioms Frankl.DenseFC.two_levels
+#print axioms Frankl.DenseFC.moments
+#print axioms Frankl.DenseFC.edge_moments
+#print axioms Frankl.DenseFC.mark_nonneg
+#print axioms Frankl.DenseFC.second_moment
+#print axioms Frankl.DenseFC.wide
+#print axioms Frankl.DenseFC.middle
+#print axioms Frankl.DenseFC.near_half
+#print axioms Frankl.DenseFC.profile_floor
+#print axioms Frankl.DenseFC.profile_mark
+#print axioms Frankl.DenseFC.counts
+#print axioms Frankl.DenseFC.mark_lines
+#print axioms Frankl.DenseFC.linear_terms
+#print axioms Frankl.DenseFC.combine
+#print axioms Frankl.DenseFC.weighted
+#print axioms Frankl.DenseFC.col_size
+#print axioms Frankl.DenseFC.opposite
+#print axioms Frankl.DenseFC.col_room
+#print axioms Frankl.DenseFC.one_row
+#print axioms Frankl.DenseFC.two_rows
+#print axioms Frankl.DenseFC.cross_room
+#print axioms Frankl.DenseFC.size_erase
+#print axioms Frankl.DenseFC.size_pos
+#print axioms Frankl.DenseFC.weight_pos
+#print axioms Frankl.DenseFC.price_lower
+#print axioms Frankl.DenseFC.pay
+#print axioms Frankl.DenseFC.face_test
+#print axioms Frankl.DenseFC.sufficient
+#print axioms Frankl.DenseFC.subfamily
+#print axioms Frankl.DenseFC.single_row
+#print axioms Frankl.DenseFC.tiny
+#print axioms Frankl.DenseFC.core
+#print axioms Frankl.DenseFC.density
+#print axioms Frankl.DenseFC.whole
+#print axioms Frankl.DenseFC.sparse
+#print axioms Frankl.FinerFC.Admissible.reflect
+#print axioms Frankl.FinerFC.Admissible.double
+#print axioms Frankl.FinerFC.Admissible.quarter
+#print axioms Frankl.FinerFC.from_mark
+#print axioms Frankl.FinerFC.Admissible.small
+#print axioms Frankl.FinerFC.Admissible.tiny
+#print axioms Frankl.FinerFC.Admissible.unit
+#print axioms Frankl.FinerFC.Admissible.plate
+#print axioms Frankl.FinerFC.Admissible.center
+#print axioms Frankl.FinerFC.Admissible.shoulder
+#print axioms Frankl.FinerFC.Admissible.after
+#print axioms Frankl.FinerFC.Admissible.before
+#print axioms Frankl.FinerFC.Admissible.start
+#print axioms Frankl.FinerFC.Admissible.right
+#print axioms Frankl.FinerFC.Admissible.center_right
+#print axioms Frankl.FinerFC.Basic.mono
+#print axioms Frankl.FinerFC.Extra.of_line
+#print axioms Frankl.FinerFC.low
+#print axioms Frankl.FinerFC.extended
+#print axioms Frankl.FinerFC.strong
+#print axioms Frankl.FinerFC.direction
+#print axioms Frankl.FinerFC.first_right
+#print axioms Frankl.FinerFC.first_mid
+#print axioms Frankl.FinerFC.first_left
+#print axioms Frankl.FinerFC.second_a
+#print axioms Frankl.FinerFC.second_b
+#print axioms Frankl.FinerFC.second_c
+#print axioms Frankl.FinerFC.second_d
+#print axioms Frankl.FinerFC.broad
+#print axioms Frankl.FinerFC.outside_floor
+#print axioms Frankl.FinerFC.outer
+#print axioms Frankl.FinerFC.narrow
+#print axioms Frankl.FinerFC.alternatives
+#print axioms Frankl.FinerFC.Shape.choose
+#print axioms Frankl.FinerFC.least_mark
+#print axioms Frankl.FinerFC.usual_mark
+#print axioms Frankl.FinerFC.estimate
+#print axioms Frankl.FinerFC.low_rises
+#print axioms Frankl.FinerFC.high_rises
+#print axioms Frankl.FinerFC.mark_stack
+#print axioms Frankl.FinerFC.other_mark
+#print axioms Frankl.FinerFC.stack_total
+#print axioms Frankl.FinerFC.stack_second
+#print axioms Frankl.FinerFC.section_data
+#print axioms Frankl.FinerFC.sections
+#print axioms Frankl.FinerFC.Sections.normalize
+#print axioms Frankl.FinerFC.cube_shape
+#print axioms Frankl.FinerFC.unscale
+#print axioms Frankl.FinerFC.scaled
+#print axioms Frankl.FinerFC.rate_pos
+#print axioms Frankl.FinerFC.charge
+#print axioms Frankl.FinerFC.faces
+#print axioms Frankl.FinerFC.complete
+#print axioms Frankl.FinerFC.min_hits
+#print axioms Frankl.FinerFC.density
+#print axioms Frankl.FinerFC.whole
+#print axioms Frankl.FinerFC.sparse
+#print axioms Frankl.FinerFC.includes
+#print axioms Frankl.FinerFC.empty_joined
+#print axioms Frankl.FinerFC.generated
+#print axioms Frankl.FinerFC.same_count
+#print axioms Frankl.FinerFC.augmented
+#print axioms Frankl.FinerFC.union_density
+#print axioms Frankl.FinerFC.strict
+#print axioms Frankl.FinerFC.every_ground
+#print axioms Frankl.FinerFC.example_size
+#print axioms Frankl.FinerFC.negative
+#print axioms Frankl.FinerFC.example_fails
+#print axioms Frankl.FinerFC.base_closed
+#print axioms Frankl.FinerFC.zero_insert
+#print axioms Frankl.FinerFC.enlarge
+#print axioms Frankl.FinerFC.all_sizes
+#print axioms Frankl.SharpFC.edge_split
+#print axioms Frankl.SharpFC.vertical
+#print axioms Frankl.SharpFC.identity
+#print axioms Frankl.SharpFC.indicator_profile
+#print axioms Frankl.SharpFC.difference
+#print axioms Frankl.SharpFC.side_profile
+#print axioms Frankl.SharpFC.deficit
+#print axioms Frankl.SharpFC.derivative_bound
+#print axioms Frankl.SharpFC.normalize
+#print axioms Frankl.SharpFC.bonus
+#print axioms Frankl.SharpFC.price_mono
+#print axioms Frankl.SharpFC.price_floor
+#print axioms Frankl.SharpFC.price_low
+#print axioms Frankl.SharpFC.price_middle
+#print axioms Frankl.SharpFC.price_high
+#print axioms Frankl.SharpFC.remainder
+#print axioms Frankl.SharpFC.small_direction
+#print axioms Frankl.SharpFC.between
+#print axioms Frankl.SharpFC.twice
+#print axioms Frankl.SharpFC.middle_scale
+#print axioms Frankl.SharpFC.line1
+#print axioms Frankl.SharpFC.line3
+#print axioms Frankl.SharpFC.line4
+#print axioms Frankl.SharpFC.line7
+#print axioms Frankl.SharpFC.line9
+#print axioms Frankl.SharpFC.line10
+#print axioms Frankl.SharpFC.line13
+#print axioms Frankl.SharpFC.line15
+#print axioms Frankl.SharpFC.line19
+#print axioms Frankl.SharpFC.line21
+#print axioms Frankl.SharpFC.line22
+#print axioms Frankl.SharpFC.line25
+#print axioms Frankl.SharpFC.line31
+#print axioms Frankl.SharpFC.line35
+#print axioms Frankl.SharpFC.line38
+#print axioms Frankl.SharpFC.line40
+#print axioms Frankl.SharpFC.line48
+#print axioms Frankl.SharpFC.line52
+#print axioms Frankl.SharpFC.line56
+#print axioms Frankl.SharpFC.line64
+#print axioms Frankl.SharpFC.line71
+#print axioms Frankl.SharpFC.line79
+#print axioms Frankl.SharpFC.line102
+#print axioms Frankl.SharpFC.line111
+#print axioms Frankl.SharpFC.line117
+#print axioms Frankl.SharpFC.line197
+#print axioms Frankl.SharpFC.line266
+#print axioms Frankl.SharpFC.line267
+#print axioms Frankl.SharpFC.cellA1
+#print axioms Frankl.SharpFC.cellA2
+#print axioms Frankl.SharpFC.cellA3
+#print axioms Frankl.SharpFC.cellA4
+#print axioms Frankl.SharpFC.cellA5
+#print axioms Frankl.SharpFC.cellA6
+#print axioms Frankl.SharpFC.cellA7
+#print axioms Frankl.SharpFC.blockA
+#print axioms Frankl.SharpFC.cellB1
+#print axioms Frankl.SharpFC.cellB2
+#print axioms Frankl.SharpFC.cellB3
+#print axioms Frankl.SharpFC.cellB4
+#print axioms Frankl.SharpFC.blockB
+#print axioms Frankl.SharpFC.cellC1
+#print axioms Frankl.SharpFC.cellC2
+#print axioms Frankl.SharpFC.cellC3
+#print axioms Frankl.SharpFC.cellC4
+#print axioms Frankl.SharpFC.cellC5
+#print axioms Frankl.SharpFC.cellC6
+#print axioms Frankl.SharpFC.cellC7
+#print axioms Frankl.SharpFC.blockC
+#print axioms Frankl.SharpFC.no_shortage
+#print axioms Frankl.SharpFC.comparison
+#print axioms Frankl.SharpFC.add_one
+#print axioms Frankl.SharpFC.sum_prices
+#print axioms Frankl.SharpFC.compare_sum
+#print axioms Frankl.SharpFC.Hits.floor
+#print axioms Frankl.SharpFC.both_prices
+#print axioms Frankl.SharpFC.charges
+#print axioms Frankl.SharpFC.face_bound
+#print axioms Frankl.SharpFC.faces
+#print axioms Frankl.SharpFC.complete
+#print axioms Frankl.SharpFC.min_hits
+#print axioms Frankl.SharpFC.density
+#print axioms Frankl.SharpFC.whole
+#print axioms Frankl.SharpFC.sparse
+#print axioms Frankl.SharpFC.augmented
+#print axioms Frankl.SharpFC.union_density
+#print axioms Frankl.SharpFC.strict
+#print axioms Frankl.SharpFC.every_ground
+#print axioms Frankl.EqualFaces.incoming_strict
+#print axioms Frankl.EqualFaces.each_strict
+#print axioms Frankl.EqualFaces.total_strict
+#print axioms Frankl.EqualFaces.payment_strict
+#print axioms Frankl.EqualFaces.saturated
+#print axioms Frankl.EqualFaces.principal
+#print axioms Frankl.EqualFaces.missing
+#print axioms Frankl.EqualFaces.missing_all
+#print axioms Frankl.EqualFaces.paired
+#print axioms Frankl.EqualFaces.alternatives
+#print axioms Frankl.EqualFaces.inside
+#print axioms Frankl.EqualFaces.AtMostHalf.score_le
+#print axioms Frankl.EqualFaces.no_surplus
+#print axioms Frankl.EqualFaces.column_choice
+#print axioms Frankl.EqualFaces.add_singleton
+#print axioms Frankl.EqualFaces.erase_singleton
+#print axioms Frankl.EqualFaces.twins
+#print axioms Frankl.EqualFaces.independent
+#print axioms Frankl.EqualFaces.pair_limit
+#print axioms Frankl.EqualFaces.others_free
+#print axioms Frankl.EqualFaces.AtMostHalf.mono
+#print axioms Frankl.EqualFaces.NoSingle.mono
+#print axioms Frankl.EqualFaces.large_row
+#print axioms Frankl.EqualFaces.tiny_pair
+#print axioms Frankl.EqualFaces.pair_forced
+#print axioms Frankl.EqualFaces.retract_pair
+#print axioms Frankl.EqualFaces.split_bound
+#print axioms Frankl.EqualFaces.Dense.drop
+#print axioms Frankl.EqualFaces.erase_finset
+#print axioms Frankl.EqualFaces.trivial_trace
+#print axioms Frankl.EqualFaces.tiny_counts
+#print axioms Frankl.EqualFaces.pair_slice
+#print axioms Frankl.EqualFaces.residual
+#print axioms Frankl.EqualFaces.free_sub
+#print axioms Frankl.EqualFaces.no_single
+#print axioms Frankl.EqualFaces.free_delete
+#print axioms Frankl.EqualFaces.free_product
+#print axioms Frankl.EqualFaces.must_have_empty
+#print axioms Frankl.EqualFaces.restricted_size
+#print axioms Frankl.EqualFaces.internal_iff
+#print axioms Frankl.EqualFaces.remainder_inclusion
+#print axioms Frankl.EqualFaces.partition_size
+#print axioms Frankl.EqualFaces.sparse_internal
+#print axioms Frankl.EqualFaces.twin_count
+#print axioms Frankl.EqualFaces.sizes
+#print axioms Frankl.EqualFaces.strict_gap
+#print axioms Frankl.EqualFaces.all_free
+#print axioms Frankl.EqualFaces.product
+#check Frankl.DenseFC.mass_split
+#check Frankl.DenseFC.square_split
+#check Frankl.DenseFC.scatter_split
+#check Frankl.DenseFC.diff_mass
+#check Frankl.DenseFC.diff_squares
+#check Frankl.DenseFC.plus_comm
+#check Frankl.DenseFC.diff_comm
+#check Frankl.DenseFC.linear_split
+#check Frankl.DenseFC.strain_split
+#check Frankl.DenseFC.two_levels
+#check Frankl.DenseFC.moments
+#check Frankl.DenseFC.edge_moments
+#check Frankl.DenseFC.mark_nonneg
+#check Frankl.DenseFC.second_moment
+#check Frankl.DenseFC.wide
+#check Frankl.DenseFC.middle
+#check Frankl.DenseFC.near_half
+#check Frankl.DenseFC.profile_floor
+#check Frankl.DenseFC.profile_mark
+#check Frankl.DenseFC.counts
+#check Frankl.DenseFC.mark_lines
+#check Frankl.DenseFC.linear_terms
+#check Frankl.DenseFC.combine
+#check Frankl.DenseFC.weighted
+#check Frankl.DenseFC.col_size
+#check Frankl.DenseFC.opposite
+#check Frankl.DenseFC.col_room
+#check Frankl.DenseFC.one_row
+#check Frankl.DenseFC.two_rows
+#check Frankl.DenseFC.cross_room
+#check Frankl.DenseFC.size_erase
+#check Frankl.DenseFC.size_pos
+#check Frankl.DenseFC.weight_pos
+#check Frankl.DenseFC.price_lower
+#check Frankl.DenseFC.pay
+#check Frankl.DenseFC.face_test
+#check Frankl.DenseFC.sufficient
+#check Frankl.DenseFC.subfamily
+#check Frankl.DenseFC.single_row
+#check Frankl.DenseFC.tiny
+#check Frankl.DenseFC.core
+#check Frankl.DenseFC.density
+#check Frankl.DenseFC.whole
+#check Frankl.DenseFC.sparse
+#check Frankl.FinerFC.Admissible.reflect
+#check Frankl.FinerFC.Admissible.double
+#check Frankl.FinerFC.Admissible.quarter
+#check Frankl.FinerFC.from_mark
+#check Frankl.FinerFC.Admissible.small
+#check Frankl.FinerFC.Admissible.tiny
+#check Frankl.FinerFC.Admissible.unit
+#check Frankl.FinerFC.Admissible.plate
+#check Frankl.FinerFC.Admissible.center
+#check Frankl.FinerFC.Admissible.shoulder
+#check Frankl.FinerFC.Admissible.after
+#check Frankl.FinerFC.Admissible.before
+#check Frankl.FinerFC.Admissible.start
+#check Frankl.FinerFC.Admissible.right
+#check Frankl.FinerFC.Admissible.center_right
+#check Frankl.FinerFC.Basic.mono
+#check Frankl.FinerFC.Extra.of_line
+#check Frankl.FinerFC.low
+#check Frankl.FinerFC.extended
+#check Frankl.FinerFC.strong
+#check Frankl.FinerFC.direction
+#check Frankl.FinerFC.first_right
+#check Frankl.FinerFC.first_mid
+#check Frankl.FinerFC.first_left
+#check Frankl.FinerFC.second_a
+#check Frankl.FinerFC.second_b
+#check Frankl.FinerFC.second_c
+#check Frankl.FinerFC.second_d
+#check Frankl.FinerFC.broad
+#check Frankl.FinerFC.outside_floor
+#check Frankl.FinerFC.outer
+#check Frankl.FinerFC.narrow
+#check Frankl.FinerFC.alternatives
+#check Frankl.FinerFC.Shape.choose
+#check Frankl.FinerFC.least_mark
+#check Frankl.FinerFC.usual_mark
+#check Frankl.FinerFC.estimate
+#check Frankl.FinerFC.low_rises
+#check Frankl.FinerFC.high_rises
+#check Frankl.FinerFC.mark_stack
+#check Frankl.FinerFC.other_mark
+#check Frankl.FinerFC.stack_total
+#check Frankl.FinerFC.stack_second
+#check Frankl.FinerFC.section_data
+#check Frankl.FinerFC.sections
+#check Frankl.FinerFC.Sections.normalize
+#check Frankl.FinerFC.cube_shape
+#check Frankl.FinerFC.unscale
+#check Frankl.FinerFC.scaled
+#check Frankl.FinerFC.rate_pos
+#check Frankl.FinerFC.charge
+#check Frankl.FinerFC.faces
+#check Frankl.FinerFC.complete
+#check Frankl.FinerFC.min_hits
+#check Frankl.FinerFC.density
+#check Frankl.FinerFC.whole
+#check Frankl.FinerFC.sparse
+#check Frankl.FinerFC.includes
+#check Frankl.FinerFC.empty_joined
+#check Frankl.FinerFC.generated
+#check Frankl.FinerFC.same_count
+#check Frankl.FinerFC.augmented
+#check Frankl.FinerFC.union_density
+#check Frankl.FinerFC.strict
+#check Frankl.FinerFC.every_ground
+#check Frankl.FinerFC.example_size
+#check Frankl.FinerFC.negative
+#check Frankl.FinerFC.example_fails
+#check Frankl.FinerFC.base_closed
+#check Frankl.FinerFC.zero_insert
+#check Frankl.FinerFC.enlarge
+#check Frankl.FinerFC.all_sizes
+#check Frankl.SharpFC.edge_split
+#check Frankl.SharpFC.vertical
+#check Frankl.SharpFC.identity
+#check Frankl.SharpFC.indicator_profile
+#check Frankl.SharpFC.difference
+#check Frankl.SharpFC.side_profile
+#check Frankl.SharpFC.deficit
+#check Frankl.SharpFC.derivative_bound
+#check Frankl.SharpFC.normalize
+#check Frankl.SharpFC.bonus
+#check Frankl.SharpFC.price_mono
+#check Frankl.SharpFC.price_floor
+#check Frankl.SharpFC.price_low
+#check Frankl.SharpFC.price_middle
+#check Frankl.SharpFC.price_high
+#check Frankl.SharpFC.remainder
+#check Frankl.SharpFC.small_direction
+#check Frankl.SharpFC.between
+#check Frankl.SharpFC.twice
+#check Frankl.SharpFC.middle_scale
+#check Frankl.SharpFC.line1
+#check Frankl.SharpFC.line3
+#check Frankl.SharpFC.line4
+#check Frankl.SharpFC.line7
+#check Frankl.SharpFC.line9
+#check Frankl.SharpFC.line10
+#check Frankl.SharpFC.line13
+#check Frankl.SharpFC.line15
+#check Frankl.SharpFC.line19
+#check Frankl.SharpFC.line21
+#check Frankl.SharpFC.line22
+#check Frankl.SharpFC.line25
+#check Frankl.SharpFC.line31
+#check Frankl.SharpFC.line35
+#check Frankl.SharpFC.line38
+#check Frankl.SharpFC.line40
+#check Frankl.SharpFC.line48
+#check Frankl.SharpFC.line52
+#check Frankl.SharpFC.line56
+#check Frankl.SharpFC.line64
+#check Frankl.SharpFC.line71
+#check Frankl.SharpFC.line79
+#check Frankl.SharpFC.line102
+#check Frankl.SharpFC.line111
+#check Frankl.SharpFC.line117
+#check Frankl.SharpFC.line197
+#check Frankl.SharpFC.line266
+#check Frankl.SharpFC.line267
+#check Frankl.SharpFC.cellA1
+#check Frankl.SharpFC.cellA2
+#check Frankl.SharpFC.cellA3
+#check Frankl.SharpFC.cellA4
+#check Frankl.SharpFC.cellA5
+#check Frankl.SharpFC.cellA6
+#check Frankl.SharpFC.cellA7
+#check Frankl.SharpFC.blockA
+#check Frankl.SharpFC.cellB1
+#check Frankl.SharpFC.cellB2
+#check Frankl.SharpFC.cellB3
+#check Frankl.SharpFC.cellB4
+#check Frankl.SharpFC.blockB
+#check Frankl.SharpFC.cellC1
+#check Frankl.SharpFC.cellC2
+#check Frankl.SharpFC.cellC3
+#check Frankl.SharpFC.cellC4
+#check Frankl.SharpFC.cellC5
+#check Frankl.SharpFC.cellC6
+#check Frankl.SharpFC.cellC7
+#check Frankl.SharpFC.blockC
+#check Frankl.SharpFC.no_shortage
+#check Frankl.SharpFC.comparison
+#check Frankl.SharpFC.add_one
+#check Frankl.SharpFC.sum_prices
+#check Frankl.SharpFC.compare_sum
+#check Frankl.SharpFC.Hits.floor
+#check Frankl.SharpFC.both_prices
+#check Frankl.SharpFC.charges
+#check Frankl.SharpFC.face_bound
+#check Frankl.SharpFC.faces
+#check Frankl.SharpFC.complete
+#check Frankl.SharpFC.min_hits
+#check Frankl.SharpFC.density
+#check Frankl.SharpFC.whole
+#check Frankl.SharpFC.sparse
+#check Frankl.SharpFC.augmented
+#check Frankl.SharpFC.union_density
+#check Frankl.SharpFC.strict
+#check Frankl.SharpFC.every_ground
+#check Frankl.EqualFaces.incoming_strict
+#check Frankl.EqualFaces.each_strict
+#check Frankl.EqualFaces.total_strict
+#check Frankl.EqualFaces.payment_strict
+#check Frankl.EqualFaces.saturated
+#check Frankl.EqualFaces.principal
+#check Frankl.EqualFaces.missing
+#check Frankl.EqualFaces.missing_all
+#check Frankl.EqualFaces.paired
+#check Frankl.EqualFaces.alternatives
+#check Frankl.EqualFaces.inside
+#check Frankl.EqualFaces.AtMostHalf.score_le
+#check Frankl.EqualFaces.no_surplus
+#check Frankl.EqualFaces.column_choice
+#check Frankl.EqualFaces.add_singleton
+#check Frankl.EqualFaces.erase_singleton
+#check Frankl.EqualFaces.twins
+#check Frankl.EqualFaces.independent
+#check Frankl.EqualFaces.pair_limit
+#check Frankl.EqualFaces.others_free
+#check Frankl.EqualFaces.AtMostHalf.mono
+#check Frankl.EqualFaces.NoSingle.mono
+#check Frankl.EqualFaces.large_row
+#check Frankl.EqualFaces.tiny_pair
+#check Frankl.EqualFaces.pair_forced
+#check Frankl.EqualFaces.retract_pair
+#check Frankl.EqualFaces.split_bound
+#check Frankl.EqualFaces.Dense.drop
+#check Frankl.EqualFaces.erase_finset
+#check Frankl.EqualFaces.trivial_trace
+#check Frankl.EqualFaces.tiny_counts
+#check Frankl.EqualFaces.pair_slice
+#check Frankl.EqualFaces.residual
+#check Frankl.EqualFaces.free_sub
+#check Frankl.EqualFaces.no_single
+#check Frankl.EqualFaces.free_delete
+#check Frankl.EqualFaces.free_product
+#check Frankl.EqualFaces.must_have_empty
+#check Frankl.EqualFaces.restricted_size
+#check Frankl.EqualFaces.internal_iff
+#check Frankl.EqualFaces.remainder_inclusion
+#check Frankl.EqualFaces.partition_size
+#check Frankl.EqualFaces.sparse_internal
+#check Frankl.EqualFaces.twin_count
+#check Frankl.EqualFaces.sizes
+#check Frankl.EqualFaces.strict_gap
+#check Frankl.EqualFaces.all_free
+#check Frankl.EqualFaces.product
