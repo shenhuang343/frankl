@@ -393,3 +393,20 @@ python3 -IBS average/check_signs.py | diff -u average/check_signs.txt -
 * The 101 statements under `Frankl.SignedGap` include the [fibre inequality](../formal/Frankl/FibreBias.lean), [short cases](../formal/Frankl/MissingRows.lean), [final two steps](../formal/Frankl/StopWindow.lean), [three sparse regions](../formal/Frankl/OutsideRate.lean), [fifteen cells](../formal/Frankl/RateCells.lean), [twelve increments](../formal/Frankl/AllRates.lean) and [both conventions](../formal/Frankl/NineFifths.lean). All numerical comparisons after the local estimates are part of the Lean proof. The twenty-six new hypotheses restrict the shadow density only.
 
 **Scope.** The implication from the fifty local estimates is formalized. Their derivation and certificate checks remain outside Lean. The exhaustive checks in low dimensions supplement the general argument. The research draft has not undergone independent human peer review.
+
+## Eleven sixths
+
+[Proof](adjacent.md) · [中文](adjacent-zh.md) · [Lean theorem](../formal/Frankl/ElevenSixths.lean) · [Arithmetic transcript](check_pairs.txt)
+
+Run the checks under [Nine fifths](#nine-fifths), then run the following from the repository root.
+
+```sh
+set -eo pipefail
+python3 -IBS average/check_pairs.py | diff -u average/check_pairs.txt -
+```
+
+[check_pairs.py](check_pairs.py) compares the four tables in both expositions and the corresponding Lean parameters. It bounds logarithms with rational arithmetic, solves the linear systems for positive multipliers, checks each combination and verifies the grid cover. It also checks the small cases and the total size thresholds.
+
+The 145 statements in `Frankl.AdjacentGap` include [the short-count argument](../formal/Frankl/ShortColumns.lean), [the incidence inequality](../formal/Frankl/PairedRows.lean), [eight windows](../formal/Frankl/PairWindows.lean), [the increments](../formal/Frankl/PairRates.lean), [supporting planes](../formal/Frankl/SlicePlanes.lean), [22 linear proofs](../formal/Frankl/PairCases.lean), [coverage](../formal/Frankl/PairCover.lean) and [both counting conventions](../formal/Frankl/ElevenSixths.lean). The larger counterexample row bounds are unnecessary for this argument.
+
+**Scope.** The Lean theorems use `Frankl.SignedGap.Inputs`, the same 50 local estimates as the 9/5 proof. Their derivation and the checks on 2,737 leaves are external. The new arithmetic and coverage arguments are in Lean. The research draft has not undergone independent human peer review.

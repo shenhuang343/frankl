@@ -7947,3 +7947,294 @@ import Frankl
 #check Frankl.SignedGap.round_lower
 #check Frankl.SignedGap.at731
 #check Frankl.SignedGap.at731_without_empty
+
+#print axioms Frankl.AdjacentGap.thin_support
+#print axioms Frankl.AdjacentGap.thin_width
+#print axioms Frankl.AdjacentGap.max_avoid
+#print axioms Frankl.AdjacentGap.thin_cap
+#print axioms Frankl.AdjacentGap.column_peak
+#print axioms Frankl.AdjacentGap.peak_above
+#print axioms Frankl.AdjacentGap.short_columns
+#print axioms Frankl.AdjacentGap.outer_stable
+#print axioms Frankl.AdjacentGap.outer_trace
+#print axioms Frankl.AdjacentGap.trace_difference
+#print axioms Frankl.AdjacentGap.lg_product
+#print axioms Frankl.AdjacentGap.paired_real
+#print axioms Frankl.AdjacentGap.paired
+#print axioms Frankl.AdjacentGap.ell_range
+#print axioms Frankl.AdjacentGap.ell_pos
+#print axioms Frankl.AdjacentGap.tangent
+#print axioms Frankl.AdjacentGap.monotone
+#print axioms Frankl.AdjacentGap.first_log
+#print axioms Frankl.AdjacentGap.last_log
+#print axioms Frankl.AdjacentGap.saturation
+#print axioms Frankl.AdjacentGap.quadratic
+#print axioms Frankl.AdjacentGap.Slope.lower
+#print axioms Frankl.AdjacentGap.Slope.budget
+#print axioms Frankl.AdjacentGap.Slope.line
+#print axioms Frankl.AdjacentGap.diagonal_secant
+#print axioms Frankl.AdjacentGap.Line.algebra
+#print axioms Frankl.AdjacentGap.Line.counts
+#print axioms Frankl.AdjacentGap.diagonal_value
+#print axioms Frankl.AdjacentGap.line_test
+#print axioms Frankl.AdjacentGap.line0
+#print axioms Frankl.AdjacentGap.line1
+#print axioms Frankl.AdjacentGap.line2
+#print axioms Frankl.AdjacentGap.line3
+#print axioms Frankl.AdjacentGap.line4
+#print axioms Frankl.AdjacentGap.line5
+#print axioms Frankl.AdjacentGap.line6
+#print axioms Frankl.AdjacentGap.line7
+#print axioms Frankl.AdjacentGap.Threshold.bounds
+#print axioms Frankl.AdjacentGap.band
+#print axioms Frankl.AdjacentGap.point0
+#print axioms Frankl.AdjacentGap.point1
+#print axioms Frankl.AdjacentGap.point2
+#print axioms Frankl.AdjacentGap.point3
+#print axioms Frankl.AdjacentGap.point4
+#print axioms Frankl.AdjacentGap.point5
+#print axioms Frankl.AdjacentGap.point6
+#print axioms Frankl.AdjacentGap.point7
+#print axioms Frankl.AdjacentGap.point8
+#print axioms Frankl.AdjacentGap.point9
+#print axioms Frankl.AdjacentGap.point10
+#print axioms Frankl.AdjacentGap.point11
+#print axioms Frankl.AdjacentGap.point12
+#print axioms Frankl.AdjacentGap.point13
+#print axioms Frankl.AdjacentGap.point14
+#print axioms Frankl.AdjacentGap.bands
+#print axioms Frankl.AdjacentGap.increment
+#print axioms Frankl.AdjacentGap.normalize
+#print axioms Frankl.AdjacentGap.change_stack
+#print axioms Frankl.AdjacentGap.column_step
+#print axioms Frankl.AdjacentGap.inv_lg
+#print axioms Frankl.AdjacentGap.between_lines
+#print axioms Frankl.AdjacentGap.ratio_log
+#print axioms Frankl.AdjacentGap.lower_plane
+#print axioms Frankl.AdjacentGap.build_plane
+#print axioms Frankl.AdjacentGap.plane0
+#print axioms Frankl.AdjacentGap.plane1
+#print axioms Frankl.AdjacentGap.plane2
+#print axioms Frankl.AdjacentGap.plane3
+#print axioms Frankl.AdjacentGap.plane4
+#print axioms Frankl.AdjacentGap.plane5
+#print axioms Frankl.AdjacentGap.plane6
+#print axioms Frankl.AdjacentGap.plane7
+#print axioms Frankl.AdjacentGap.plane8
+#print axioms Frankl.AdjacentGap.plane9
+#print axioms Frankl.AdjacentGap.plane10
+#print axioms Frankl.AdjacentGap.plane11
+#print axioms Frankl.AdjacentGap.plane12
+#print axioms Frankl.AdjacentGap.plane13
+#print axioms Frankl.AdjacentGap.plane14
+#print axioms Frankl.AdjacentGap.plane15
+#print axioms Frankl.AdjacentGap.plane16
+#print axioms Frankl.AdjacentGap.plane17
+#print axioms Frankl.AdjacentGap.plane18
+#print axioms Frankl.AdjacentGap.plane19
+#print axioms Frankl.AdjacentGap.plane20
+#print axioms Frankl.AdjacentGap.plane21
+#print axioms Frankl.AdjacentGap.plane22
+#print axioms Frankl.AdjacentGap.plane23
+#print axioms Frankl.AdjacentGap.plane24
+#print axioms Frankl.AdjacentGap.plane25
+#print axioms Frankl.AdjacentGap.plane26
+#print axioms Frankl.AdjacentGap.plane27
+#print axioms Frankl.AdjacentGap.plane28
+#print axioms Frankl.AdjacentGap.plane29
+#print axioms Frankl.AdjacentGap.from_threshold
+#print axioms Frankl.AdjacentGap.piece0
+#print axioms Frankl.AdjacentGap.piece1
+#print axioms Frankl.AdjacentGap.piece2
+#print axioms Frankl.AdjacentGap.piece3
+#print axioms Frankl.AdjacentGap.piece4
+#print axioms Frankl.AdjacentGap.piece5
+#print axioms Frankl.AdjacentGap.piece6
+#print axioms Frankl.AdjacentGap.piece7
+#print axioms Frankl.AdjacentGap.piece8
+#print axioms Frankl.AdjacentGap.piece9
+#print axioms Frankl.AdjacentGap.piece10
+#print axioms Frankl.AdjacentGap.piece11
+#print axioms Frankl.AdjacentGap.piece12
+#print axioms Frankl.AdjacentGap.piece13
+#print axioms Frankl.AdjacentGap.piece14
+#print axioms Frankl.AdjacentGap.piece15
+#print axioms Frankl.AdjacentGap.piece16
+#print axioms Frankl.AdjacentGap.piece17
+#print axioms Frankl.AdjacentGap.piece18
+#print axioms Frankl.AdjacentGap.piece19
+#print axioms Frankl.AdjacentGap.piece20
+#print axioms Frankl.AdjacentGap.piece21
+#print axioms Frankl.AdjacentGap.row0
+#print axioms Frankl.AdjacentGap.row1
+#print axioms Frankl.AdjacentGap.row2
+#print axioms Frankl.AdjacentGap.row3
+#print axioms Frankl.AdjacentGap.combine
+#print axioms Frankl.AdjacentGap.short_limit
+#print axioms Frankl.AdjacentGap.fit_six
+#print axioms Frankl.AdjacentGap.first_limit
+#print axioms Frankl.AdjacentGap.more_nine
+#print axioms Frankl.AdjacentGap.three_big
+#print axioms Frankl.AdjacentGap.internal_limit
+#print axioms Frankl.AdjacentGap.triple_limit
+#print axioms Frankl.AdjacentGap.scale
+#print axioms Frankl.AdjacentGap.width
+#print axioms Frankl.AdjacentGap.selected
+#print axioms Frankl.AdjacentGap.root_gap
+#print axioms Frankl.AdjacentGap.price_thirds
+#print axioms Frankl.AdjacentGap.thirds_integer
+#print axioms Frankl.AdjacentGap.exact_bound
+#print axioms Frankl.AdjacentGap.full_gap
+#print axioms Frankl.AdjacentGap.abundant
+#print axioms Frankl.AdjacentGap.abundant_integer
+#print axioms Frankl.AdjacentGap.augmented_gap
+#print axioms Frankl.AdjacentGap.augmented
+#print axioms Frankl.AdjacentGap.augmented_integer
+#print axioms Frankl.AdjacentGap.round_lower
+#print axioms Frankl.AdjacentGap.at731
+#print axioms Frankl.AdjacentGap.at731_without_empty
+#check Frankl.AdjacentGap.thin_support
+#check Frankl.AdjacentGap.thin_width
+#check Frankl.AdjacentGap.max_avoid
+#check Frankl.AdjacentGap.thin_cap
+#check Frankl.AdjacentGap.column_peak
+#check Frankl.AdjacentGap.peak_above
+#check Frankl.AdjacentGap.short_columns
+#check Frankl.AdjacentGap.outer_stable
+#check Frankl.AdjacentGap.outer_trace
+#check Frankl.AdjacentGap.trace_difference
+#check Frankl.AdjacentGap.lg_product
+#check Frankl.AdjacentGap.paired_real
+#check Frankl.AdjacentGap.paired
+#check Frankl.AdjacentGap.ell_range
+#check Frankl.AdjacentGap.ell_pos
+#check Frankl.AdjacentGap.tangent
+#check Frankl.AdjacentGap.monotone
+#check Frankl.AdjacentGap.first_log
+#check Frankl.AdjacentGap.last_log
+#check Frankl.AdjacentGap.saturation
+#check Frankl.AdjacentGap.quadratic
+#check Frankl.AdjacentGap.Slope.lower
+#check Frankl.AdjacentGap.Slope.budget
+#check Frankl.AdjacentGap.Slope.line
+#check Frankl.AdjacentGap.diagonal_secant
+#check Frankl.AdjacentGap.Line.algebra
+#check Frankl.AdjacentGap.Line.counts
+#check Frankl.AdjacentGap.diagonal_value
+#check Frankl.AdjacentGap.line_test
+#check Frankl.AdjacentGap.line0
+#check Frankl.AdjacentGap.line1
+#check Frankl.AdjacentGap.line2
+#check Frankl.AdjacentGap.line3
+#check Frankl.AdjacentGap.line4
+#check Frankl.AdjacentGap.line5
+#check Frankl.AdjacentGap.line6
+#check Frankl.AdjacentGap.line7
+#check Frankl.AdjacentGap.Threshold.bounds
+#check Frankl.AdjacentGap.band
+#check Frankl.AdjacentGap.point0
+#check Frankl.AdjacentGap.point1
+#check Frankl.AdjacentGap.point2
+#check Frankl.AdjacentGap.point3
+#check Frankl.AdjacentGap.point4
+#check Frankl.AdjacentGap.point5
+#check Frankl.AdjacentGap.point6
+#check Frankl.AdjacentGap.point7
+#check Frankl.AdjacentGap.point8
+#check Frankl.AdjacentGap.point9
+#check Frankl.AdjacentGap.point10
+#check Frankl.AdjacentGap.point11
+#check Frankl.AdjacentGap.point12
+#check Frankl.AdjacentGap.point13
+#check Frankl.AdjacentGap.point14
+#check Frankl.AdjacentGap.bands
+#check Frankl.AdjacentGap.increment
+#check Frankl.AdjacentGap.normalize
+#check Frankl.AdjacentGap.change_stack
+#check Frankl.AdjacentGap.column_step
+#check Frankl.AdjacentGap.inv_lg
+#check Frankl.AdjacentGap.between_lines
+#check Frankl.AdjacentGap.ratio_log
+#check Frankl.AdjacentGap.lower_plane
+#check Frankl.AdjacentGap.build_plane
+#check Frankl.AdjacentGap.plane0
+#check Frankl.AdjacentGap.plane1
+#check Frankl.AdjacentGap.plane2
+#check Frankl.AdjacentGap.plane3
+#check Frankl.AdjacentGap.plane4
+#check Frankl.AdjacentGap.plane5
+#check Frankl.AdjacentGap.plane6
+#check Frankl.AdjacentGap.plane7
+#check Frankl.AdjacentGap.plane8
+#check Frankl.AdjacentGap.plane9
+#check Frankl.AdjacentGap.plane10
+#check Frankl.AdjacentGap.plane11
+#check Frankl.AdjacentGap.plane12
+#check Frankl.AdjacentGap.plane13
+#check Frankl.AdjacentGap.plane14
+#check Frankl.AdjacentGap.plane15
+#check Frankl.AdjacentGap.plane16
+#check Frankl.AdjacentGap.plane17
+#check Frankl.AdjacentGap.plane18
+#check Frankl.AdjacentGap.plane19
+#check Frankl.AdjacentGap.plane20
+#check Frankl.AdjacentGap.plane21
+#check Frankl.AdjacentGap.plane22
+#check Frankl.AdjacentGap.plane23
+#check Frankl.AdjacentGap.plane24
+#check Frankl.AdjacentGap.plane25
+#check Frankl.AdjacentGap.plane26
+#check Frankl.AdjacentGap.plane27
+#check Frankl.AdjacentGap.plane28
+#check Frankl.AdjacentGap.plane29
+#check Frankl.AdjacentGap.from_threshold
+#check Frankl.AdjacentGap.piece0
+#check Frankl.AdjacentGap.piece1
+#check Frankl.AdjacentGap.piece2
+#check Frankl.AdjacentGap.piece3
+#check Frankl.AdjacentGap.piece4
+#check Frankl.AdjacentGap.piece5
+#check Frankl.AdjacentGap.piece6
+#check Frankl.AdjacentGap.piece7
+#check Frankl.AdjacentGap.piece8
+#check Frankl.AdjacentGap.piece9
+#check Frankl.AdjacentGap.piece10
+#check Frankl.AdjacentGap.piece11
+#check Frankl.AdjacentGap.piece12
+#check Frankl.AdjacentGap.piece13
+#check Frankl.AdjacentGap.piece14
+#check Frankl.AdjacentGap.piece15
+#check Frankl.AdjacentGap.piece16
+#check Frankl.AdjacentGap.piece17
+#check Frankl.AdjacentGap.piece18
+#check Frankl.AdjacentGap.piece19
+#check Frankl.AdjacentGap.piece20
+#check Frankl.AdjacentGap.piece21
+#check Frankl.AdjacentGap.row0
+#check Frankl.AdjacentGap.row1
+#check Frankl.AdjacentGap.row2
+#check Frankl.AdjacentGap.row3
+#check Frankl.AdjacentGap.combine
+#check Frankl.AdjacentGap.short_limit
+#check Frankl.AdjacentGap.fit_six
+#check Frankl.AdjacentGap.first_limit
+#check Frankl.AdjacentGap.more_nine
+#check Frankl.AdjacentGap.three_big
+#check Frankl.AdjacentGap.internal_limit
+#check Frankl.AdjacentGap.triple_limit
+#check Frankl.AdjacentGap.scale
+#check Frankl.AdjacentGap.width
+#check Frankl.AdjacentGap.selected
+#check Frankl.AdjacentGap.root_gap
+#check Frankl.AdjacentGap.price_thirds
+#check Frankl.AdjacentGap.thirds_integer
+#check Frankl.AdjacentGap.exact_bound
+#check Frankl.AdjacentGap.full_gap
+#check Frankl.AdjacentGap.abundant
+#check Frankl.AdjacentGap.abundant_integer
+#check Frankl.AdjacentGap.augmented_gap
+#check Frankl.AdjacentGap.augmented
+#check Frankl.AdjacentGap.augmented_integer
+#check Frankl.AdjacentGap.round_lower
+#check Frankl.AdjacentGap.at731
+#check Frankl.AdjacentGap.at731_without_empty

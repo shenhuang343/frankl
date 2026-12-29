@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](relative-zh.md) · [Verification](verification.md) · [Lean theorem](../formal/Frankl/RelativeSize.lean)
 
+[The 11/6 mean size criterion](adjacent.md) · [中文](adjacent-zh.md) · [Lean implication](../formal/Frankl/ElevenSixths.lean) · [Verification](verification.md#eleven-sixths)
+
 [The 9/5 mean size criterion](signed.md) · [中文](signed-zh.md) · [Lean implication](../formal/Frankl/NineFifths.lean) · [Verification](verification.md#nine-fifths)
 
 [Limiting densities and intervals of sharp constants](spectrum.md) · [中文](spectrum-zh.md) · [Lean classification](../formal/Frankl/FourLimits.lean) · [Verification](verification.md#limiting-densities)

@@ -2,6 +2,8 @@
 
 **未经独立人工同行评审的 AI 研究稿。** [English](signed.md) · [Lean 定理](../formal/Frankl/NineFifths.lean) · [复算输出](check_signs.txt) · [核验范围](verification.md#nine-fifths)
 
+后续的 [11/6 判据](adjacent-zh.md)同时约束两个行数，局部估计保持不变。
+
 设 $P$ 是由互异有限集组成的有限并封闭族，且有非空成员。每个成员称为一行，记 $m=|P|$，$w=w(P)=\sum_{X\in P}|X|$。以下对数都以 2 为底。
 
 **定理。** 若

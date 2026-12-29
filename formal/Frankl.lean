@@ -121,3 +121,4 @@ public import Frankl.TripleSlack
 public import Frankl.DyadicDensity
 public import Frankl.FourLimits
 public import Frankl.NineFifths
+public import Frankl.ElevenSixths

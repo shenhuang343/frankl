@@ -64,6 +64,8 @@
 
 **[反例至少含 701 个集合，十六列极小反例删两列至少损失 17 行](https://shenhuang343.github.io/frankl/frankl-projections.html)** · [19 页英文研究稿](docs/frankl-projections-v1.pdf) · [TeX 源码](docs/frankl-projections-v1.tex) · [论文引用版本的代码和证书](https://github.com/shenhuang343/frankl/tree/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79)
 
+**[常数为 11/6 的平均大小判据](average/adjacent-zh.md)**。有非空行的并封闭族如果满足 $w/m\le\tfrac12\log_2m+11/6$，则有元素出现在至少一半的行中。731 行假想反例的总大小下界升至 4,818，缺空集时升至 4,825。[Lean 证明](formal/Frankl/ElevenSixths.lean)沿用[原有 50 条局部估计](average/verification.md#eleven-sixths)。
+
 **[常数为 9/5 的平均大小判据](average/signed-zh.md)**。若有非空行的并封闭族满足 $w/m\le\tfrac12\log_2m+9/5$，则有元素出现在至少一半的行中。731 行的假想反例需要总大小至少 4,794，缺空集时至少 4,801。[Lean 归约](formal/Frankl/NineFifths.lean)使用 [50 条另由证书核验的局部估计](average/verification.md#nine-fifths)。
 
 **[极限密度分类和一系列区间的最优界](average/spectrum-zh.md)**。在内部条件下，若行数趋于无穷且 $((s+4)m-2w)/2^s$ 趋于 $2/3$，密度的可能极限恰为 $5/16,21/64,85/256,\ldots$ 与 $1/3$。[分类定理](formal/Frankl/FourLimits.lean)和[最优区间界](formal/Frankl/PlateauValues.lean)均已在 Lean 中证明，无外部证书假设。
@@ -104,7 +106,7 @@
 | 横截数为 $t$，空行处非零的 $d$ 次多项式，其非零行在任一横截集上至少留下 $2^{t-d}$ 个互异投影 | [多项式定理](free/polynomial-zh.md) · [内部计数](free/residues-zh.md) | [Trace polynomials](free/polynomial.md) · [Internal row counts](free/residues.md) | [Lean](formal/Frankl/TracePolynomial.lean) · [四份证书](free/residues.txt) |
 | 十列取六列自由至 1,094 行 | [十列取六](free/six_in_ten-zh.md) | [Six free among ten](free/six_in_ten.md) | [整数和有理数核算](free/six_in_ten.txt) |
 | 十二列取七列自由至 750 行，十四列取八列至 800 行，另有十三及十六列结论 | [外部行对](free/pairs-zh.md) | [Nested pairs](free/pairs.md) | [两次核算](free/pairs.txt) |
-| 3955 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [3955 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
+| 4100 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [4100 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
 
 <details>
 <summary>更多中文证明与核验入口</summary>
@@ -113,7 +115,7 @@
 
 </details>
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 3955 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 4100 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -612,6 +614,12 @@ $$
 [中文证明](average/signed-zh.md) · [English](average/signed.md) · [Lean](formal/Frankl/NineFifths.lean) · [证书复算](average/check_signs.txt) · [核验范围](average/verification.md#nine-fifths)
 
 沿用第 54 节的两种计数方式，若 $2^{10w}\le m^{5m}2^{18m}$，则有元素至少出现在原族的一半行中。证明假设每列出现都少于一半。固定一组列后，按这些列之外的部分分组，每组分别应用相对平均大小界，从而限制完全落在所选列内的行数。这一步用到了第 55 节的内部条件没有保留的信息。50 条局部估计共用 2,737 个证书叶节点，均由两套程序核验。
+
+## 58. 在两组嵌套列上同时计数
+
+[中文证明](average/adjacent-zh.md) · [English](average/adjacent.md) · [Lean](formal/Frankl/ElevenSixths.lean) · [复算记录](average/check_pairs.txt) · [核验范围](average/verification.md#eleven-sixths)
+
+沿用第 57 节的两种计数方式和 50 条局部估计。将一列加入所选列后，新增的每一行在新列上恰有一个 1。扣除这一项，就能同时限制前后两个行数。将此限制与两次删列时的总大小变化结合，得到整数判据 $2^{6w}\le m^{3m}2^{11m}$。证明中 22 个区间的线性组合均已由 Lean 检查。
 
 ## 核验方法 · Reproduction
 

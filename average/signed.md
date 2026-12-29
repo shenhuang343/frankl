@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](signed-zh.md) · [Lean theorem](../formal/Frankl/NineFifths.lean) · [Arithmetic](check_signs.txt) · [Scope of verification](verification.md#nine-fifths)
 
+The [11/6 criterion](adjacent.md) uses a two-count inequality and the same local estimates.
+
 Let $P$ be a finite union-closed family of distinct finite sets, called rows, including some nonempty row. Write $m=|P|$ and $w=w(P)=\sum_{X\in P}|X|$. All logarithms below are binary.
 
 **Theorem.** If
