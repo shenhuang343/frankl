@@ -128,6 +128,33 @@ struct Cube {
         if (100*y>=14*h) require(q18<=260*N);
         if (100*y<=21*N) require(q28<=2255*N);
         if (100*y<=24*N) require(q28<=2520*N);
+        // The 26 extra estimates used for the nine-fifths threshold.
+        if (19*h<=5*N) require(50000*q<=2960*N);
+        if (4*h<=1*N) require(50000*q<=2940*N);
+        if (41*h<=10*N) require(50000*q<=2830*N);
+        if (17*h<=4*N) require(50000*q<=2685*N);
+        if (9*h<=2*N) require(50000*q<=2436*N);
+        if (5*h<=1*N) require(50000*q<=2065*N);
+        if (6*h<=1*N) require(50000*q<=1786*N);
+        if (7*h<=1*N) require(50000*q<=1570*N);
+        if (8*h<=1*N) require(50000*q<=1480*N);
+        if (17*h<=2*N) require(50000*q<=1360*N);
+        if (37*h<=4*N) require(50000*q<=1260*N);
+        if (10*h<=1*N) require(50000*q<=1145*N);
+        if (9*h<=2*N) require(10*q1<=1630*N);
+        if (5*h<=1*N) require(10*q1<=1209*N);
+        if (7*h<=1*N) require(10*q1<=1068*N);
+        if (8*h<=1*N) require(10*q1<=1010*N);
+        if (17*h<=2*N) require(10*q1<=931*N);
+        if (37*h<=4*N) require(10*q1<=864*N);
+        if (10*h<=1*N) require(10*q1<=793*N);
+        if (3*h<=1*N) require(-100000*t<=680*N);
+        if (5*h<=1*N) require(-100000*t<=580*N);
+        if (7*h<=1*N) require(-100000*t<=530*N);
+        if (8*h<=1*N) require(-100000*t<=510*N);
+        if (17*h<=2*N) require(-100000*t<=471*N);
+        if (37*h<=4*N) require(-100000*t<=437*N);
+        if (10*h<=1*N) require(-100000*t<=400*N);
     }
 
     void enumerate(Mask h, Mask mult) {

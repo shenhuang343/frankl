@@ -7744,3 +7744,206 @@ import Frankl
 #check Frankl.SharpGap.approach_choice
 #check Frankl.SharpGap.contact
 #check Frankl.SharpGap.classification
+
+#print axioms Frankl.SignedGap.trace_bound
+#print axioms Frankl.SignedGap.outside_card
+#print axioms Frankl.SignedGap.max_trace
+#print axioms Frankl.SignedGap.trace_pressure
+#print axioms Frankl.SignedGap.pressure_log
+#print axioms Frankl.SignedGap.pressure
+#print axioms Frankl.SignedGap.sparse_at
+#print axioms Frankl.SignedGap.excluded
+#print axioms Frankl.SignedGap.two_omissions
+#print axioms Frankl.SignedGap.nine_rows
+#print axioms Frankl.SignedGap.price_fifths
+#print axioms Frankl.SignedGap.fifths_integer
+#print axioms Frankl.SignedGap.from_fifths
+#print axioms Frankl.SignedGap.short
+#print axioms Frankl.SignedGap.Rate.mono
+#print axioms Frankl.SignedGap.select
+#print axioms Frankl.SignedGap.descend
+#print axioms Frankl.SignedGap.row_scale
+#print axioms Frankl.SignedGap.many_points
+#print axioms Frankl.SignedGap.first_size
+#print axioms Frankl.SignedGap.last_size
+#print axioms Frankl.SignedGap.ShortCost.tiny
+#print axioms Frankl.SignedGap.ShortCost.few
+#print axioms Frankl.SignedGap.Window.profit
+#print axioms Frankl.SignedGap.residue
+#print axioms Frankl.SignedGap.signed
+#print axioms Frankl.SignedGap.scheduled
+#print axioms Frankl.SignedGap.power_upper
+#print axioms Frankl.SignedGap.power_lower
+#print axioms Frankl.SignedGap.fits
+#print axioms Frankl.SignedGap.window0
+#print axioms Frankl.SignedGap.window1
+#print axioms Frankl.SignedGap.window2
+#print axioms Frankl.SignedGap.window3
+#print axioms Frankl.SignedGap.window4
+#print axioms Frankl.SignedGap.window5
+#print axioms Frankl.SignedGap.window6
+#print axioms Frankl.SignedGap.window7
+#print axioms Frankl.SignedGap.window8
+#print axioms Frankl.SignedGap.window9
+#print axioms Frankl.SignedGap.Rates.schedule
+#print axioms Frankl.SignedGap.paid₅_small
+#print axioms Frankl.SignedGap.paid₅_medium
+#print axioms Frankl.SignedGap.paid₅_full
+#print axioms Frankl.SignedGap.height0
+#print axioms Frankl.SignedGap.height1
+#print axioms Frankl.SignedGap.height2
+#print axioms Frankl.SignedGap.height3
+#print axioms Frankl.SignedGap.height4
+#print axioms Frankl.SignedGap.height5
+#print axioms Frankl.SignedGap.height6
+#print axioms Frankl.SignedGap.height7
+#print axioms Frankl.SignedGap.mixture₅
+#print axioms Frankl.SignedGap.pay_height₅
+#print axioms Frankl.SignedGap.paid₅_scaled
+#print axioms Frankl.SignedGap.together
+#print axioms Frankl.SignedGap.five_gain
+#print axioms Frankl.SignedGap.eleventh
+#print axioms Frankl.SignedGap.lower_eleventh
+#print axioms Frankl.SignedGap.entry_cost
+#print axioms Frankl.SignedGap.entry
+#print axioms Frankl.SignedGap.log_long_line
+#print axioms Frankl.SignedGap.mid_size
+#print axioms Frankl.SignedGap.entropy_five
+#print axioms Frankl.SignedGap.low_rate
+#print axioms Frankl.SignedGap.choose_entropy
+#print axioms Frankl.SignedGap.central_rate
+#print axioms Frankl.SignedGap.high_rate
+#print axioms Frankl.SignedGap.Scale.log
+#print axioms Frankl.SignedGap.Scale.valid
+#print axioms Frankl.SignedGap.at11
+#print axioms Frankl.SignedGap.at21
+#print axioms Frankl.SignedGap.Cell.increment
+#print axioms Frankl.SignedGap.cell0
+#print axioms Frankl.SignedGap.cell1
+#print axioms Frankl.SignedGap.cell2
+#print axioms Frankl.SignedGap.cell3
+#print axioms Frankl.SignedGap.cell4
+#print axioms Frankl.SignedGap.cell5
+#print axioms Frankl.SignedGap.cell6
+#print axioms Frankl.SignedGap.cell7
+#print axioms Frankl.SignedGap.cell8
+#print axioms Frankl.SignedGap.cell9
+#print axioms Frankl.SignedGap.cell10
+#print axioms Frankl.SignedGap.cell11
+#print axioms Frankl.SignedGap.cell12
+#print axioms Frankl.SignedGap.cell13
+#print axioms Frankl.SignedGap.cell14
+#print axioms Frankl.SignedGap.grid
+#print axioms Frankl.SignedGap.scaled
+#print axioms Frankl.SignedGap.Inputs.rates
+#print axioms Frankl.SignedGap.exact_bound
+#print axioms Frankl.SignedGap.full_gap
+#print axioms Frankl.SignedGap.abundant
+#print axioms Frankl.SignedGap.abundant_integer
+#print axioms Frankl.SignedGap.augmented_gap
+#print axioms Frankl.SignedGap.augmented
+#print axioms Frankl.SignedGap.augmented_integer
+#print axioms Frankl.SignedGap.round_lower
+#print axioms Frankl.SignedGap.at731
+#print axioms Frankl.SignedGap.at731_without_empty
+#check Frankl.SignedGap.trace_bound
+#check Frankl.SignedGap.outside_card
+#check Frankl.SignedGap.max_trace
+#check Frankl.SignedGap.trace_pressure
+#check Frankl.SignedGap.pressure_log
+#check Frankl.SignedGap.pressure
+#check Frankl.SignedGap.sparse_at
+#check Frankl.SignedGap.excluded
+#check Frankl.SignedGap.two_omissions
+#check Frankl.SignedGap.nine_rows
+#check Frankl.SignedGap.price_fifths
+#check Frankl.SignedGap.fifths_integer
+#check Frankl.SignedGap.from_fifths
+#check Frankl.SignedGap.short
+#check Frankl.SignedGap.Rate.mono
+#check Frankl.SignedGap.select
+#check Frankl.SignedGap.descend
+#check Frankl.SignedGap.row_scale
+#check Frankl.SignedGap.many_points
+#check Frankl.SignedGap.first_size
+#check Frankl.SignedGap.last_size
+#check Frankl.SignedGap.ShortCost.tiny
+#check Frankl.SignedGap.ShortCost.few
+#check Frankl.SignedGap.Window.profit
+#check Frankl.SignedGap.residue
+#check Frankl.SignedGap.signed
+#check Frankl.SignedGap.scheduled
+#check Frankl.SignedGap.power_upper
+#check Frankl.SignedGap.power_lower
+#check Frankl.SignedGap.fits
+#check Frankl.SignedGap.window0
+#check Frankl.SignedGap.window1
+#check Frankl.SignedGap.window2
+#check Frankl.SignedGap.window3
+#check Frankl.SignedGap.window4
+#check Frankl.SignedGap.window5
+#check Frankl.SignedGap.window6
+#check Frankl.SignedGap.window7
+#check Frankl.SignedGap.window8
+#check Frankl.SignedGap.window9
+#check Frankl.SignedGap.Rates.schedule
+#check Frankl.SignedGap.paid₅_small
+#check Frankl.SignedGap.paid₅_medium
+#check Frankl.SignedGap.paid₅_full
+#check Frankl.SignedGap.height0
+#check Frankl.SignedGap.height1
+#check Frankl.SignedGap.height2
+#check Frankl.SignedGap.height3
+#check Frankl.SignedGap.height4
+#check Frankl.SignedGap.height5
+#check Frankl.SignedGap.height6
+#check Frankl.SignedGap.height7
+#check Frankl.SignedGap.mixture₅
+#check Frankl.SignedGap.pay_height₅
+#check Frankl.SignedGap.paid₅_scaled
+#check Frankl.SignedGap.together
+#check Frankl.SignedGap.five_gain
+#check Frankl.SignedGap.eleventh
+#check Frankl.SignedGap.lower_eleventh
+#check Frankl.SignedGap.entry_cost
+#check Frankl.SignedGap.entry
+#check Frankl.SignedGap.log_long_line
+#check Frankl.SignedGap.mid_size
+#check Frankl.SignedGap.entropy_five
+#check Frankl.SignedGap.low_rate
+#check Frankl.SignedGap.choose_entropy
+#check Frankl.SignedGap.central_rate
+#check Frankl.SignedGap.high_rate
+#check Frankl.SignedGap.Scale.log
+#check Frankl.SignedGap.Scale.valid
+#check Frankl.SignedGap.at11
+#check Frankl.SignedGap.at21
+#check Frankl.SignedGap.Cell.increment
+#check Frankl.SignedGap.cell0
+#check Frankl.SignedGap.cell1
+#check Frankl.SignedGap.cell2
+#check Frankl.SignedGap.cell3
+#check Frankl.SignedGap.cell4
+#check Frankl.SignedGap.cell5
+#check Frankl.SignedGap.cell6
+#check Frankl.SignedGap.cell7
+#check Frankl.SignedGap.cell8
+#check Frankl.SignedGap.cell9
+#check Frankl.SignedGap.cell10
+#check Frankl.SignedGap.cell11
+#check Frankl.SignedGap.cell12
+#check Frankl.SignedGap.cell13
+#check Frankl.SignedGap.cell14
+#check Frankl.SignedGap.grid
+#check Frankl.SignedGap.scaled
+#check Frankl.SignedGap.Inputs.rates
+#check Frankl.SignedGap.exact_bound
+#check Frankl.SignedGap.full_gap
+#check Frankl.SignedGap.abundant
+#check Frankl.SignedGap.abundant_integer
+#check Frankl.SignedGap.augmented_gap
+#check Frankl.SignedGap.augmented
+#check Frankl.SignedGap.augmented_integer
+#check Frankl.SignedGap.round_lower
+#check Frankl.SignedGap.at731
+#check Frankl.SignedGap.at731_without_empty

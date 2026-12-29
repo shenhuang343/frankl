@@ -35,7 +35,8 @@ def rows(file, names):
 
 def lean(file, structure):
     text = (ROOT.parent/"formal"/"Frankl"/(file+".lean")).read_text()
-    block = text.split("structure "+structure+" (N h y b T : ℝ) : Prop where\n")[1].split("\n\n")[0]
+    args = "N h b T" if structure == "NewCaps" else "N h y b T"
+    block = text.split(f"structure {structure} ({args} : ℝ) : Prop where\n")[1].split("\n\n")[0]
     seen = {}
     for line in block.strip().splitlines():
         key, prop = line.strip().split(" : ")

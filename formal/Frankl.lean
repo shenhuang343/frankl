@@ -120,3 +120,4 @@ public import Frankl.MeanMinimum
 public import Frankl.TripleSlack
 public import Frankl.DyadicDensity
 public import Frankl.FourLimits
+public import Frankl.NineFifths

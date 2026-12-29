@@ -60,6 +60,8 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 
 **[Rank tails, projections and a 701-set bound for Frankl’s conjecture](https://shenhuang343.github.io/frankl/frankl-projections.html)** · [19-page research draft](docs/frankl-projections-v1.pdf) · [TeX source](docs/frankl-projections-v1.tex) · [Code and certificates at the cited revision](https://github.com/shenhuang343/frankl/tree/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79)
 
+**[A mean size criterion at 9/5](average/signed.md)**. If a union-closed family containing a nonempty set has mean size at most $\tfrac12\log_2 m+9/5$, some element appears at least half the time. A 731-set counterexample would require total size at least 4,794, or 4,801 if it omits the empty set. The [Lean proof](formal/Frankl/NineFifths.lean) assumes [50 local inequalities checked separately](average/verification.md#nine-fifths).
+
 **[Possible limiting densities](average/spectrum.md)**. When the fourth bound approaches equality and row counts tend to infinity, the only possible limiting densities under the internal condition are $(1-4^{-k-2})/3$ for $k\ge0$ and $1/3$. All occur. The same proof gives [intervals of sharp mean size constants](formal/Frankl/PlateauValues.lean), including all minimum densities from $10/37$ to $5/16$. [Lean classification](formal/Frankl/FourLimits.lean) · [Checks](average/verification.md#limiting-densities)
 
 **[Sharp mean size bounds at a sequence of densities](average/profile.md)**. Under the internal condition, the exact infimum of the gap above Reimer's bound at density $5/16$ is $14/15+\tfrac12\log_2(16/5)$. [The infinite sequence of sharp constants](formal/Frankl/DyadicDensity.lean) has a Lean proof without certificate hypotheses. [Extending the first value to density at least one fifth](average/endpoint.md) uses [eight certified estimates](average/verification.md#sharp-densities).
@@ -109,7 +111,7 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 
 ## Lean 4 and Mathlib
 
-The [audit](formal/Audit.lean) lists 3854 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
+The [audit](formal/Audit.lean) lists 3955 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
 
 | Lean declaration | Scope |
 | --- | --- |

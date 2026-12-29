@@ -2,6 +2,8 @@
 
 **AI 研究稿，未经独立人工同行评审。** [English](quarter.md) · [小规模精确极值](triples-zh.md) · [Lean 归约](../formal/Frankl/QuarterTest.lean) · [验证范围](verification.md#seven-quarters)
 
+后续的 [9/5 判据](signed-zh.md)进一步利用了各列出现次数的限制，证明增加了 26 条局部估计。
+
 设 $P$ 为有限并封闭族，各成员是互异有限集，简称行。记 $m=|P|$，$w=\sum_{X\in P}|X|$。全文的对数以 2 为底。令
 $$
  J(t)=t\log t,\qquad J(0)=0,\qquad G(P)=w/m-\tfrac12\log m.

@@ -376,3 +376,20 @@ python3 -IBS average/check_spectrum.py | diff -u average/check_spectrum.txt -
 The direct check forms all 699,061 cardinality and dimension pairs through dimension 20 with density at most one third. It sums bit counts, verifies the recurrence above density one quarter, and checks both alternatives as a disjunction at each of eleven indices. It also checks the constants in the logarithmic comparison, generates ten finite examples, and checks the losses for the first 101 intervals on each. These computations are supplementary tests only.
 
 The proof of `first_plateau` replaces the estimate `SmallFirst` for the interval of minimum densities from $10/37$ through $5/16$. The earlier [proof down to one fifth](endpoint.md) retains eight explicit hypotheses in its statement. In particular, a formal proof of the first interval alone does not certify all the lower densities.
+
+## Nine fifths
+
+[Proof](signed.md) · [中文](signed-zh.md) · [Lean theorem](../formal/Frankl/NineFifths.lean) · [Arithmetic transcript](check_signs.txt)
+
+Run the checks under [Seven quarters](#seven-quarters), including the commands they reference, and then run the following from the repository root.
+
+```sh
+set -eo pipefail
+python3 -IBS average/check_signs.py | diff -u average/check_signs.txt -
+```
+
+* [check_signs.py](check_signs.py) checks 26 further estimates using both [outward rounding](projected.py) and [exact fractions](projected_exact.py) on the same [1,031 leaves](increments/). Together with the 24 earlier estimates, there are 2,737 leaves. Both programs depend on the mathematical argument in [the delayed transfer proof](../layers/README.md#4-the-score-and-five-certificates).
+* The script compares the hypotheses and intervals in the two expositions with [RateGrid](../formal/Frankl/RateGrid.lean) and [WindowValues](../formal/Frankl/WindowValues.lean). It checks the interval endpoints, the five-height calculation and the integer examples with rational arithmetic and integer powers. [all_faces.cpp](all_faces.cpp) also checks the 26 additional estimates directly through dimension six. The counts in [all_faces.txt](all_faces.txt) are unchanged.
+* The 101 statements under `Frankl.SignedGap` include the [fibre inequality](../formal/Frankl/FibreBias.lean), [short cases](../formal/Frankl/MissingRows.lean), [final two steps](../formal/Frankl/StopWindow.lean), [three sparse regions](../formal/Frankl/OutsideRate.lean), [fifteen cells](../formal/Frankl/RateCells.lean), [twelve increments](../formal/Frankl/AllRates.lean) and [both conventions](../formal/Frankl/NineFifths.lean). All numerical comparisons after the local estimates are part of the Lean proof. The twenty-six new hypotheses restrict the shadow density only.
+
+**Scope.** The implication from the fifty local estimates is formalized. Their derivation and certificate checks remain outside Lean. The exhaustive checks in low dimensions supplement the general argument. The research draft has not undergone independent human peer review.

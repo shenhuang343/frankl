@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](quarter-zh.md) · [Proof of the small minima](triples.md) · [Lean reduction](../formal/Frankl/QuarterTest.lean) · [Verification](verification.md#seven-quarters)
 
+The [9/5 criterion](signed.md) also uses the signs of the column biases. Its proof adds 26 local estimates.
+
 Let $P$ be a finite union-closed family of distinct finite sets, called rows. Write $m=|P|$, $w=\sum_{X\in P}|X|$, $J(t)=t\log_2 t$ with $J(0)=0$, and
 $$
  G(P)=w/m-\tfrac12\log_2 m.

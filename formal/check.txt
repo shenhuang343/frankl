@@ -16151,6 +16151,393 @@ Frankl.SharpGap.contact {i : ℕ} {m w ε : ℝ} {s : ℕ} (p : 0 < m) (d : m = 
   (e : 0 < ε) (g : w / m - Frankl.AverageGap.lg m / 2 < Frankl.DenseLimit.shape (1 / Frankl.DenseLimit.density i) + ε) :
   (2 / 3 - ε) * 2 ^ s < (↑s + 4) * m - 2 * w
 Frankl.SharpGap.classification (x : ℝ) : Frankl.SharpGap.Approaches x ↔ x = 1 / 3 ∨ ∃ k, x = (16 - 1 / 2 ^ (2 * k)) / 48
+'Frankl.SignedGap.trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.outside_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.max_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.trace_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.pressure_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.sparse_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.two_omissions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.nine_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.price_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.fifths_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.from_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.Rate.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.row_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.many_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.first_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.last_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.ShortCost.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.ShortCost.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.Window.profit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.scheduled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.power_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.power_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.window0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.window1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.window2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.window3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.window4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.window5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.window6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.window7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.window8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.window9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.Rates.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.paid₅_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.paid₅_medium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.paid₅_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.height0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.height1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.height2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.height3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.height4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.height5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.height6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.height7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.mixture₅' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.pay_height₅' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.paid₅_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.five_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.eleventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.lower_eleventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.entry_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.log_long_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.mid_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.entropy_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.low_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.choose_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.central_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.high_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.Scale.log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.Scale.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.at11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.at21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.Cell.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.cell0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.cell1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.cell2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.cell3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.cell4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.cell5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.cell6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.cell7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.cell8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.cell9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.cell10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.cell11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.cell12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.cell13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.cell14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.Inputs.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.exact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.full_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.abundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.abundant_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.augmented_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.augmented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.augmented_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.round_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.at731' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedGap.at731_without_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.SignedGap.trace_bound.{u_1} {α : Type u_1} [DecidableEq α] {A H : Frankl.CubeFamily α} {V : Finset α} {x : ℝ}
+  (p : A ⊆ V.powerset) (q : H ⊆ V.powerset) (c : Frankl.LocalWeights.Stable A H) (a : Finset.Nonempty A)
+  (s : ↑(Finset.card H) ≤ x) :
+  0 ≤ ∑ X ∈ H, (2 * ↑X.card - (2 * Frankl.AverageGap.lg ↑(Finset.card A) - Frankl.AverageGap.lg x))
+Frankl.SignedGap.outside_card.{u_1} {α : Type u_1} [DecidableEq α] {Z : Finset α} (P : Frankl.CubeFamily α)
+  (V : Finset α) (z : Z ≠ ∅) : (Frankl.LocalWeights.fibre P V Z).card + (P ∩ V.powerset).card ≤ Finset.card P
+Frankl.SignedGap.max_trace.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (h : Frankl.AverageGap.Strict P) (V : Finset α) : 2 * ∑ X ∈ P, ↑(X ∩ V).card ≤ ↑V.card * ↑(Finset.card P)
+Frankl.SignedGap.trace_pressure.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {V : Finset α} {x : ℝ}
+  (c : Frankl.LocalWeights.Joined P) (h : Frankl.AverageGap.Strict P) (fit : A = P ∩ V.powerset) (a : Finset.Nonempty A)
+  (s : ∀ (Z : Finset α), Z ≠ ∅ → ↑(Frankl.LocalWeights.fibre P V Z).card ≤ x) :
+  2 * Frankl.AverageGap.mass A +
+      (↑(Finset.card P) - ↑(Finset.card A)) * (2 * Frankl.AverageGap.lg ↑(Finset.card A) - Frankl.AverageGap.lg x) ≤
+    ↑V.card * ↑(Finset.card P)
+Frankl.SignedGap.pressure_log {a m r θ t : ℝ} {n : ℕ} (p : 0 < a) (v : 0 < θ) (f : a ≤ m) (h : m - a ≤ θ * a)
+  (u : 2 ^ n ≤ r * a) (y : 7 / 2 * a + a * Frankl.AverageGap.lg a < 2 * t)
+  (b : 2 * t + (m - a) * (2 * Frankl.AverageGap.lg a - Frankl.AverageGap.lg (θ * a)) ≤ ↑n * m) :
+  7 / 2 < Frankl.AverageGap.lg r + max 0 (θ * Frankl.AverageGap.lg (θ * r))
+Frankl.SignedGap.pressure.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {r θ : ℝ}
+  (rule : Frankl.QuarterMean.Rule α) (c : Frankl.LocalWeights.Joined P) (h : Frankl.AverageGap.Strict P)
+  (n : 10 ≤ (P ∩ V.powerset).card) (v : 0 < θ)
+  (f : ↑(Finset.card P) - ↑(P ∩ V.powerset).card ≤ θ * ↑(P ∩ V.powerset).card)
+  (u : 2 ^ V.card ≤ r * ↑(P ∩ V.powerset).card) :
+  7 / 2 < Frankl.AverageGap.lg r + max 0 (θ * Frankl.AverageGap.lg (θ * r))
+Frankl.SignedGap.sparse_at.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {r x : ℝ}
+  (rule : Frankl.QuarterMean.Rule α) (c : Frankl.LocalWeights.Joined P) (h : Frankl.AverageGap.Strict P)
+  (n : 10 ≤ (P ∩ V.powerset).card) (e : Frankl.SignedGap.Fits x r) (u : 2 ^ V.card ≤ r * ↑(P ∩ V.powerset).card) :
+  ↑(P ∩ V.powerset).card < x * ↑(Finset.card P)
+Frankl.SignedGap.excluded.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (h : Frankl.AverageGap.Strict P) (i : α) (m : 5 ≤ Finset.card P) :
+  ∃ X ∈ P, i ∉ X ∧ Finset.card P < 2 * (P ∩ X.powerset).card
+Frankl.SignedGap.two_omissions.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {k : ℕ}
+  (cl : Frankl.LocalWeights.Joined P) (h : Frankl.AverageGap.Strict P) (m : 5 ≤ Finset.card P) (b : 4 ≤ k)
+  (t : ∀ (X : Finset α), Finset.card P < 2 * (P ∩ X.powerset).card → k ≤ X.card) :
+  4 * Finset.card P + 2 * k ≤ ∑ X ∈ P, X.card + 14
+Frankl.SignedGap.nine_rows.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (h : Frankl.AverageGap.Strict P) (m : 9 ≤ Finset.card P) :
+  4 * Finset.card P ≤ ∑ X ∈ P, X.card + 4
+Frankl.SignedGap.price_fifths {m : ℕ} (p : 0 < m) :
+  Real.log (↑m ^ (5 * m) * 2 ^ (18 * m)) = 5 * (↑m * Frankl.AverageGap.lg ↑m + 18 / 5 * ↑m) * Real.log 2
+Frankl.SignedGap.fifths_integer {m w : ℕ} (p : 0 < m) :
+  ↑m * Frankl.AverageGap.lg ↑m + 18 / 5 * ↑m < 2 * ↑w ↔ m ^ (5 * m) * 2 ^ (18 * m) < 2 ^ (10 * w)
+Frankl.SignedGap.from_fifths {m w k : ℕ} (p : 0 < m) (z : m ^ (5 * m) * 2 ^ (18 * m) < 2 ^ (10 * k)) (s : k ≤ w) :
+  ↑m * Frankl.AverageGap.lg ↑m + 18 / 5 * ↑m < 2 * ↑w
+Frankl.SignedGap.short.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} (rule : Frankl.QuarterMean.Rule α)
+  (cl : Frankl.LocalWeights.Joined P) (h : Frankl.AverageGap.Strict P) (a : 5 ≤ Finset.card P)
+  (b : Finset.card P ≤ 14) :
+  ↑(Finset.card P) * Frankl.AverageGap.lg ↑(Finset.card P) + 18 / 5 * ↑(Finset.card P) < 2 * Frankl.AverageGap.mass P
+Frankl.SignedGap.Rate.mono.{u_1} {α : Type u_1} [DecidableEq α] {d L r z : ℝ} (e : Frankl.SignedGap.Rate α L r z)
+  (h : L ≤ d) : Frankl.SignedGap.Rate α d r z
+Frankl.SignedGap.select.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {L r z : ℝ}
+  (cl : Frankl.LocalWeights.Joined P) (red : Frankl.ConeGap.Reduces P) (e : Frankl.SignedGap.Rate α L r z)
+  (s : 1 ≤ V.card) (w : L * ↑(P ∩ V.powerset).card ≤ 2 ^ V.card) :
+  ∃ U,
+    U.card + 1 = V.card ∧
+      Frankl.SignedGap.gap (P ∩ U.powerset) + r * (↑(P ∩ V.powerset).card - ↑(P ∩ U.powerset).card) -
+          z * ↑(P ∩ U.powerset).card ≤
+        Frankl.SignedGap.gap (P ∩ V.powerset)
+Frankl.SignedGap.descend.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {k : ℕ} {L r : ℝ}
+  (cl : Frankl.LocalWeights.Joined P) (red : Frankl.ConeGap.Reduces P) (e : Frankl.SignedGap.Rate α L r 0) (p : 0 ≤ L)
+  (V : Finset α) (s : k ≤ V.card) (w : L * ↑(Finset.card P) ≤ 2 ^ (k + 1)) :
+  ∃ U,
+    U.card = k ∧
+      Frankl.SignedGap.gap (P ∩ U.powerset) + r * (↑(P ∩ V.powerset).card - ↑(P ∩ U.powerset).card) ≤
+        Frankl.SignedGap.gap (P ∩ V.powerset)
+Frankl.SignedGap.row_scale.{u_1} {α : Type u_1} {P : Frankl.CubeFamily α} (p : 0 < Finset.card P) :
+  ∃ k, 3 * ↑(Finset.card P) ≤ 2 ^ k ∧ 2 ^ k ≤ 6 * ↑(Finset.card P)
+Frankl.SignedGap.many_points.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {k : ℕ}
+  (rule : Frankl.QuarterMean.Rule α) (cl : Frankl.LocalWeights.Joined P) (h : Frankl.AverageGap.Strict P)
+  (a : P ⊆ V.powerset) (m : 5 ≤ Finset.card P) (d : 2 ^ k ≤ 6 * ↑(Finset.card P)) : k + 1 ≤ V.card
+Frankl.SignedGap.first_size.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {d D x L r z N : ℝ} (rule : Frankl.QuarterMean.Rule α) (cl : Frankl.LocalWeights.Joined P)
+  (h : Frankl.AverageGap.Strict P) (c : Frankl.SignedGap.Window d D x L r z) (p : 15 ≤ ↑(Finset.card P))
+  (s : d * ↑(Finset.card P) ≤ N) (v : 2 ^ V.card = 2 * N) : L * ↑(P ∩ V.powerset).card ≤ 2 ^ V.card
+Frankl.SignedGap.last_size.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {U : Finset α} {D x : ℝ}
+  (rule : Frankl.QuarterMean.Rule α) (cl : Frankl.LocalWeights.Joined P) (h : Frankl.AverageGap.Strict P)
+  (e : Frankl.SignedGap.Fits x (D / x)) (n : 10 ≤ (P ∩ U.powerset).card) (s : 2 ^ U.card ≤ D * ↑(Finset.card P)) :
+  ↑(P ∩ U.powerset).card < x * ↑(Finset.card P)
+Frankl.SignedGap.ShortCost.tiny {r z a m : ℝ} (c : Frankl.SignedGap.ShortCost r z) (p : 15 ≤ m) (q : 0 ≤ a)
+  (b : a ≤ 4) : 18 / 5 * m < 4 * (a - 1) + r * (m - a) - z * a
+Frankl.SignedGap.ShortCost.few {r z a m : ℝ} (c : Frankl.SignedGap.ShortCost r z) (p : 15 ≤ m) (l : 5 ≤ a) (u : a ≤ 9) :
+  18 / 5 * m < 8 * a - 12 - a * Frankl.AverageGap.lg a + r * (m - a) - z * a
+Frankl.SignedGap.Window.profit {d D x L r z a m : ℝ} (c : Frankl.SignedGap.Window d D x L r z) (p : 0 < m)
+  (q : a ≤ x * m) : 18 / 5 * m < 7 / 2 * a + r * (m - a) - z * a
+Frankl.SignedGap.residue.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {U : Finset α} {d D x L r z : ℝ}
+  (rule : Frankl.QuarterMean.Rule α) (cl : Frankl.LocalWeights.Joined P) (h : Frankl.AverageGap.Strict P)
+  (c : Frankl.SignedGap.Window d D x L r z) (p : 15 ≤ ↑(Finset.card P)) (s : 2 ^ U.card ≤ D * ↑(Finset.card P)) :
+  18 / 5 * ↑(Finset.card P) <
+    Frankl.SignedGap.gap (P ∩ U.powerset) + r * (↑(Finset.card P) - ↑(P ∩ U.powerset).card) - z * ↑(P ∩ U.powerset).card
+Frankl.SignedGap.signed.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {k : ℕ} {d D x L r z : ℝ}
+  (rule : Frankl.QuarterMean.Rule α) (cl : Frankl.LocalWeights.Joined P) (h : Frankl.AverageGap.Strict P)
+  (m : 15 ≤ Finset.card P) (w : 2 ^ k ≤ 6 * ↑(Finset.card P)) (c : Frankl.SignedGap.Window d D x L r z)
+  (l : d * ↑(Finset.card P) ≤ 2 ^ k) (u : 2 ^ k ≤ D * ↑(Finset.card P)) (f : Frankl.SignedGap.Rate α (4 * d) r 0)
+  (g : Frankl.SignedGap.Rate α L r z) : 18 / 5 * ↑(Finset.card P) < Frankl.SignedGap.gap P
+Frankl.SignedGap.scheduled.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.QuarterMean.Rule α) (schedule : Frankl.SignedGap.Schedule α) (cl : Frankl.LocalWeights.Joined P)
+  (h : Frankl.AverageGap.Strict P) (a : 5 ≤ Finset.card P) :
+  ↑(Finset.card P) * Frankl.AverageGap.lg ↑(Finset.card P) + 18 / 5 * ↑(Finset.card P) < 2 * Frankl.AverageGap.mass P
+Frankl.SignedGap.power_upper {x : ℝ} (a b n k : ℕ) (e : x = ↑a / ↑b) (p : 0 < a) (q : 0 < b) (d : 0 < k)
+  (t : a ^ k ≤ 2 ^ n * b ^ k) : Frankl.AverageGap.lg x ≤ ↑n / ↑k
+Frankl.SignedGap.power_lower {x : ℝ} (a b n k : ℕ) (e : x = ↑a / ↑b) (q : 0 < b) (d : 0 < k)
+  (t : 2 ^ n * b ^ k ≤ a ^ k) : ↑n / ↑k ≤ Frankl.AverageGap.lg x
+Frankl.SignedGap.fits {x r u v : ℝ} (p : 0 < x) (t : x < 1) (a : Frankl.AverageGap.lg r ≤ u)
+  (b : Frankl.AverageGap.lg ((1 - x) / x * r) ≤ v) (d : u ≤ 7 / 2) (w : u + (1 - x) / x * v ≤ 7 / 2) :
+  Frankl.SignedGap.Fits x r
+Frankl.SignedGap.window0 : Frankl.SignedGap.Window 3 (63 / 20) (76 / 125) 8 (387 / 100) (37 / 500)
+Frankl.SignedGap.window1 : Frankl.SignedGap.Window (63 / 20) (17 / 5) (623 / 1000) (41 / 5) (387 / 100) (63 / 1000)
+Frankl.SignedGap.window2 : Frankl.SignedGap.Window (17 / 5) (37 / 10) (639 / 1000) (171 / 20) (387 / 100) (13 / 250)
+Frankl.SignedGap.window3 : Frankl.SignedGap.Window (37 / 10) 4 (131 / 200) 9 (387 / 100) (21 / 500)
+Frankl.SignedGap.window4 : Frankl.SignedGap.Window 4 (22 / 5) (27 / 40) (47 / 5) 4 (23 / 250)
+Frankl.SignedGap.window5 : Frankl.SignedGap.Window (22 / 5) (24 / 5) (347 / 500) 10 4 (19 / 250)
+Frankl.SignedGap.window6 : Frankl.SignedGap.Window (24 / 5) (26 / 5) (713 / 1000) (21 / 2) 4 (61 / 1000)
+Frankl.SignedGap.window7 : Frankl.SignedGap.Window (26 / 5) (111 / 20) (91 / 125) 11 4 (47 / 1000)
+Frankl.SignedGap.window8 : Frankl.SignedGap.Window (111 / 20) (29 / 5) (369 / 500) (111 / 10) 4 (39 / 1000)
+Frankl.SignedGap.window9 : Frankl.SignedGap.Window (29 / 5) 6 (747 / 1000) (58 / 5) 4 (7 / 200)
+Frankl.SignedGap.Rates.schedule.{u_1} {α : Type u_1} [DecidableEq α] (p : Frankl.SignedGap.Rates α) :
+  Frankl.SignedGap.Schedule α
+Frankl.SignedGap.paid₅_small {u o : ℝ} (h : u ≤ 1) : Frankl.SignedGap.paid₅ u o = 3 * u - 5 / 8 * o
+Frankl.SignedGap.paid₅_medium {u o : ℝ} (a : 1 ≤ u) (b : u ≤ 2) :
+  Frankl.SignedGap.paid₅ u o = 3 - (1 - 3 / 8 * (2 - u)) * o
+Frankl.SignedGap.paid₅_full {u o : ℝ} (a : 2 ≤ u) : Frankl.SignedGap.paid₅ u o = 3 - o
+Frankl.SignedGap.height0 {o t k : ℝ} (b : t ≤ 1 / 16) (h : 5 ≤ k) (s : o ≤ k - 6 + 32 * t) :
+  360 - 100 * (k - 1 + t) ≤ Frankl.SignedGap.mix₅ t o
+Frankl.SignedGap.height1 {o t k : ℝ} (b : t ≤ 1 / 8) (h : 5 ≤ k) (s : o ≤ k - 5 + 16 * t) :
+  360 - 100 * (k - 1 + t) ≤ Frankl.SignedGap.mix₅ t o
+Frankl.SignedGap.height2 {o t k : ℝ} (a : 1 / 8 ≤ t) (b : t ≤ 1 / 4) (h : 5 ≤ k) (s : o ≤ k - 4 + 8 * t) :
+  360 - 100 * (k - 1 + t) ≤ Frankl.SignedGap.mix₅ t o
+Frankl.SignedGap.height3 {o t k : ℝ} (a : 1 / 4 ≤ t) (b : t ≤ 1 / 2) (h : 5 ≤ k) (s : o ≤ k - 3 + 4 * t) :
+  360 - 100 * (k - 1 + t) ≤ Frankl.SignedGap.mix₅ t o
+Frankl.SignedGap.height4 {o t k : ℝ} (a : 1 / 2 ≤ t) (b : t ≤ 1) (h : 5 ≤ k) (s : o ≤ k - 2 + 2 * t) :
+  360 - 100 * (k - 1 + t) ≤ Frankl.SignedGap.mix₅ t o
+Frankl.SignedGap.height5 {o t k : ℝ} (a : 1 ≤ t) (b : t ≤ 2) (h : 5 ≤ k) (s : o ≤ k - 1 + t) :
+  360 - 100 * (k - 1 + t) ≤ Frankl.SignedGap.mix₅ t o
+Frankl.SignedGap.height6 {o t k : ℝ} (a : 2 ≤ t) (b : t ≤ 4) (h : 5 ≤ k) (s : o ≤ k + t / 2) :
+  360 - 100 * (k - 1 + t) ≤ Frankl.SignedGap.mix₅ t o
+Frankl.SignedGap.height7 {o t k : ℝ} (a : 4 ≤ t) (s : o ≤ k + t / 2) :
+  360 - 100 * (k - 1 + t) ≤ Frankl.SignedGap.mix₅ t o
+Frankl.SignedGap.mixture₅ {n j d : ℕ} (s : j ≤ 2 ^ n) (p : 0 < j) :
+  360 - 100 * (↑(d + 5) - 1 + ↑j / 2 ^ (d + 5)) ≤
+    Frankl.SignedGap.mix₅ (↑j / 2 ^ (d + 5)) (Frankl.ClassAverage.omissions j)
+Frankl.SignedGap.pay_height₅.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α} {t : ℝ}
+  (c : Frankl.Closed C) (p : C ⊆ V.powerset)
+  (g : Frankl.Truncation.Expands V.card (Frankl.ClassAverage.domain C).card 3) {T : ℝ}
+  (z : Frankl.LevelGap.Debited V C T (3 / 8)) (h : 0 ≤ t) :
+  ∑ X ∈ C, Frankl.SignedGap.paid₅ (t * ↑(Frankl.gens C X).card) (Frankl.ClassAverage.omissions (Frankl.gens C X).card) ≤
+    T
+Frankl.SignedGap.paid₅_scaled.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α} {t : ℝ}
+  (c : Frankl.Closed C) (p : C ⊆ V.powerset)
+  (g : Frankl.Truncation.Expands V.card (Frankl.ClassAverage.domain C).card 3) {T : ℝ}
+  (z : Frankl.LevelGap.Debited V C T (3 / 8)) (h : 0 ≤ t) (d : ℕ) :
+  ∑ X ∈ C,
+      Frankl.SignedGap.paid₅ (t * (↑(Frankl.gens C X).card / 2 ^ d))
+        (Frankl.ClassAverage.omissions (Frankl.gens C X).card) ≤
+    T
+Frankl.SignedGap.together.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α}
+  (c : Frankl.Closed C) (p : C ⊆ V.powerset)
+  (g : Frankl.Truncation.Expands V.card (Frankl.ClassAverage.domain C).card 3) {T : ℝ}
+  (z : Frankl.LevelGap.Debited V C T (3 / 8)) (d : ℕ) :
+  ∑ X ∈ C,
+      Frankl.SignedGap.mix₅ (↑(Frankl.gens C X).card / 2 ^ d) (Frankl.ClassAverage.omissions (Frankl.gens C X).card) ≤
+    100 * T
+Frankl.SignedGap.five_gain.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α}
+  (c : Frankl.Closed C) (p : C ⊆ V.powerset)
+  (g : Frankl.Truncation.Expands V.card (Frankl.ClassAverage.domain C).card 3) {T : ℝ}
+  (z : Frankl.LevelGap.Debited V C T (3 / 8)) (d : ℕ) :
+  18 / 5 * ↑(Finset.card C) - ((↑d + 5 - 1) * ↑(Finset.card C) + ↑(Frankl.ClassAverage.domain C).card / 2 ^ (d + 5)) ≤ T
+Frankl.SignedGap.eleventh {k r : ℕ} (s : 11 * k ≤ 2 ^ r) : 15 * k + 8 * Frankl.F k ≤ 4 * (r * k)
+Frankl.SignedGap.lower_eleventh.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (c : Frankl.LocalWeights.Joined B) (s : 11 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) :
+  15 / 4 * ↑(Finset.card B) - Frankl.MinimumShadow.cost (Frankl.StopEvents.dual V B) ≤ Frankl.MinimumShadow.surplus V B
+Frankl.SignedGap.entry_cost {k r : ℕ} (h : 11 * k ≤ 10 * 2 ^ r) :
+  3 * k + 8 * (2 * Frankl.F (2 ^ r - k)) ≤ 8 * (r * (2 ^ r - k))
+Frankl.SignedGap.entry.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (d : Frankl.MinimumShadow.Controls V A B) (l : 2 ^ V.card ≤ 11 * (Frankl.UnionImage.cone V B).card) :
+  Frankl.MinimumShadow.Admits V (Frankl.StopEvents.avoid V A B) 3 8
+Frankl.SignedGap.log_long_line {n : ℕ} {b h q : ℝ} (p : 0 < b) (z : 0 < q) (wide : 32 * q ≤ 2 ^ n)
+  (s : q * h ≤ b * 2 ^ n) : ∃ d, (↑d + 5 - 1) * b + h / 2 ^ (d + 5) ≤ b * (↑n - Frankl.AverageGap.lg q)
+Frankl.SignedGap.mid_size.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {q : ℝ}
+  (p : B ⊆ V.powerset) (j : Frankl.LocalWeights.Stable A B) (d : Frankl.MinimumShadow.Controls V A B)
+  (b : 0 < ↑(Finset.card B)) (s : 6 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card)
+  (l : 2 ^ V.card ≤ 11 * (Frankl.UnionImage.cone V B).card) (z : 0 < q) (w : 32 * q ≤ 2 ^ V.card)
+  (u : q * ↑(Frankl.UnionImage.cone V B).card ≤ ↑(Finset.card B) * 2 ^ V.card) :
+  18 / 5 * ↑(Finset.card B) - ↑(Finset.card B) * (↑V.card - Frankl.AverageGap.lg q) ≤ Frankl.MinimumShadow.surplus V B
+Frankl.SignedGap.entropy_five {a b q : ℝ} (e : 0 ≤ a) (p : 0 < b) (s : a ≤ q) (v : 5 * b ≤ q) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a ≤ b * Frankl.AverageGap.lg q + 8 / 5 * b
+Frankl.SignedGap.low_rate.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) (p : B ⊆ V.powerset) (j : Frankl.LocalWeights.Stable A B) (pos : 0 < Finset.card B)
+  (s : 11 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) :
+  (↑(Finset.card A) + ↑(Finset.card B)) * Frankl.AverageGap.lg (↑(Finset.card A) + ↑(Finset.card B)) -
+        ↑(Finset.card A) * Frankl.AverageGap.lg ↑(Finset.card A) +
+      4 * ↑(Finset.card B) ≤
+    2 * (Frankl.AverageGap.mass B + ↑(Finset.card B))
+Frankl.SignedGap.choose_entropy {a b h N : ℝ} (e : 0 ≤ a) (p : 0 < b) (cross : a * h ≤ b * N) (s : 6 * h ≤ N)
+  (l : 0 ≤ h) :
+  ∃ q,
+    0 < q ∧
+      q ≤ a + b ∧
+        q * h ≤ b * N ∧
+          (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a ≤ b * Frankl.AverageGap.lg q + 8 / 5 * b
+Frankl.SignedGap.central_rate.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) (p : B ⊆ V.powerset) (j : Frankl.LocalWeights.Stable A B)
+  (d : Frankl.MinimumShadow.Controls V A B) (pos : 0 < Finset.card B)
+  (s : 6 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) (l : 2 ^ V.card ≤ 11 * (Frankl.UnionImage.cone V B).card)
+  (w : 32 * (↑(Finset.card A) + ↑(Finset.card B)) ≤ 2 ^ V.card) :
+  (↑(Finset.card A) + ↑(Finset.card B)) * Frankl.AverageGap.lg (↑(Finset.card A) + ↑(Finset.card B)) -
+        ↑(Finset.card A) * Frankl.AverageGap.lg ↑(Finset.card A) +
+      4 * ↑(Finset.card B) ≤
+    2 * (Frankl.AverageGap.mass B + ↑(Finset.card B))
+Frankl.SignedGap.high_rate.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) (p : B ⊆ V.powerset) (j : Frankl.LocalWeights.Stable A B)
+  (d : Frankl.MinimumShadow.Controls V A B) (pos : 0 < Finset.card B)
+  (s : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) (l : 2 ^ V.card ≤ 6 * (Frankl.UnionImage.cone V B).card)
+  (w : 64 * (↑(Finset.card A) + ↑(Finset.card B)) ≤ 2 ^ V.card) :
+  (↑(Finset.card A) + ↑(Finset.card B)) * Frankl.AverageGap.lg (↑(Finset.card A) + ↑(Finset.card B)) -
+        ↑(Finset.card A) * Frankl.AverageGap.lg ↑(Finset.card A) +
+      4 * ↑(Finset.card B) ≤
+    2 * (Frankl.AverageGap.mass B + ↑(Finset.card B))
+Frankl.SignedGap.Scale.log {l r z i : ℝ} (s : Frankl.SignedGap.Scale l r z i) : i ≤ Frankl.AverageGap.lg l
+Frankl.SignedGap.Scale.valid {l r z i : ℝ} (s : Frankl.SignedGap.Scale l r z i) : 0 < l ∧ l < 11 ∧ r ≤ 4 ∧ 0 ≤ z
+Frankl.SignedGap.at11 : 1875 / 542 ≤ Frankl.AverageGap.lg 11
+Frankl.SignedGap.at21 : 571 / 130 ≤ Frankl.AverageGap.lg 21
+Frankl.SignedGap.Cell.increment {l r z a b w x y t i k j D E F : ℝ} {n : ℕ} (c : Frankl.SignedGap.Cell x y t k j D E F)
+  (s : Frankl.SignedGap.Scale l r z i) (e : 0 ≤ a) (p : 0 < b) (low : l * (a + b) ≤ 2 ^ n) (high : 2 ^ n ≤ t * (a + b))
+  (a₁ : x * b ≤ a) (a₂ : a ≤ y * b) (d : 3 / 2 * b - (2 * w - ↑n * b) ≤ D * 2 ^ n)
+  (g : b - (2 * w - ↑n * b) ≤ E * 2 ^ n) (f : 0 * b - (2 * w - ↑n * b) ≤ F * 2 ^ n) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + r * b - z * a ≤ 2 * (w + b)
+Frankl.SignedGap.cell0 : Frankl.SignedGap.Cell 0 (12 / 5) 64 (100 / 199) 6 (3 / 100) (9 / 500) (17 / 2500)
+Frankl.SignedGap.cell1 : Frankl.SignedGap.Cell (12 / 5) (17 / 5) 64 (77 / 207) 6 (3 / 100) (9 / 500) (17 / 2500)
+Frankl.SignedGap.cell2 : Frankl.SignedGap.Cell (17 / 5) (19 / 5) 64 (91 / 270) 6 (3 / 100) (9 / 500) (17 / 2500)
+Frankl.SignedGap.cell3 : Frankl.SignedGap.Cell (19 / 5) 4 64 (66 / 205) 6 (37 / 1250) (9 / 500) (17 / 2500)
+Frankl.SignedGap.cell4 : Frankl.SignedGap.Cell 4 (41 / 10) 64 (74 / 235) 6 (147 / 5000) (9 / 500) (17 / 2500)
+Frankl.SignedGap.cell5 : Frankl.SignedGap.Cell (41 / 10) (17 / 4) 64 (25 / 82) 6 (283 / 10000) (9 / 500) (17 / 2500)
+Frankl.SignedGap.cell6 : Frankl.SignedGap.Cell (17 / 4) (9 / 2) 64 (141 / 487) 6 (537 / 20000) (9 / 500) (17 / 2500)
+Frankl.SignedGap.cell7 : Frankl.SignedGap.Cell (9 / 2) 5 64 (116 / 441) 6 (609 / 25000) (163 / 10000) (17 / 2500)
+Frankl.SignedGap.cell8 : Frankl.SignedGap.Cell 5 6 64 (127 / 571) 6 (413 / 20000) (1209 / 100000) (29 / 5000)
+Frankl.SignedGap.cell9 : Frankl.SignedGap.Cell 6 7 32 (21 / 109) 5 (893 / 50000) (1209 / 100000) (29 / 5000)
+Frankl.SignedGap.cell10 : Frankl.SignedGap.Cell 7 8 32 (26 / 153) 5 (157 / 10000) (267 / 25000) (53 / 10000)
+Frankl.SignedGap.cell11 : Frankl.SignedGap.Cell 8 (17 / 2) 32 (69 / 430) 5 (37 / 2500) (101 / 10000) (51 / 10000)
+Frankl.SignedGap.cell12 :
+  Frankl.SignedGap.Cell (17 / 2) (37 / 4) 32 (113 / 763) 5 (17 / 1250) (931 / 100000) (471 / 100000)
+Frankl.SignedGap.cell13 : Frankl.SignedGap.Cell (37 / 4) 10 32 (70 / 509) 5 (63 / 5000) (27 / 3125) (437 / 100000)
+Frankl.SignedGap.cell14 : Frankl.SignedGap.Cell 10 11 32 (29 / 231) 5 (229 / 20000) (793 / 100000) (1 / 250)
+Frankl.SignedGap.grid {n : ℕ} {h b a w l r z i : ℝ} (u : Frankl.SignedGap.Scale l r z i) (s : 3 * h ≤ 2 ^ n) (v : 0 ≤ h)
+  (p : 0 < b) (e : 0 ≤ a) (cross : a * h ≤ b * 2 ^ n) (bound : a ≤ 11 * b) (low : l * (a + b) ≤ 2 ^ n)
+  (high : 2 ^ n ≤ 64 * (a + b)) (shorter : 2 ^ n ≤ 32 * (a + b) ∨ a ≤ 6 * b)
+  (caps : Frankl.SignedGap.NewCaps (2 ^ n) h b (2 * w - ↑n * b)) (one : 3 / 2 * b - (2 * w - ↑n * b) ≤ 3 / 100 * 2 ^ n)
+  (two : b - (2 * w - ↑n * b) ≤ 18 / 1000 * 2 ^ n) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + r * b - z * a ≤ 2 * (w + b)
+Frankl.SignedGap.scaled.{u_1} {α : Type u_1} [DecidableEq α] {l L r z u : ℝ} (f : Frankl.SignedGap.Inputs α)
+  (v : Frankl.SignedGap.Scale l r z u) (d : L = 2 * l) : Frankl.SignedGap.Rate α L r z
+Frankl.SignedGap.Inputs.rates.{u_1} {α : Type u_1} [DecidableEq α] (f : Frankl.SignedGap.Inputs α) :
+  Frankl.SignedGap.Rates α
+Frankl.SignedGap.exact_bound.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SignedGap.Inputs α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.AverageGap.Strict P)
+  (m : 5 ≤ Finset.card P) : Finset.card P ^ (5 * Finset.card P) * 2 ^ (18 * Finset.card P) < 2 ^ (10 * ∑ X ∈ P, X.card)
+Frankl.SignedGap.full_gap.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SignedGap.Inputs α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.AverageGap.Strict P)
+  (m : 5 ≤ Finset.card P) : Real.log ↑(Finset.card P) / (2 * Real.log 2) + 9 / 5 < (∑ X ∈ P, ↑X.card) / ↑(Finset.card P)
+Frankl.SignedGap.abundant.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SignedGap.Inputs α) (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : (∑ X ∈ P, ↑X.card) / ↑(Finset.card P) ≤ Real.log ↑(Finset.card P) / (2 * Real.log 2) + 9 / 5) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.SignedGap.abundant_integer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SignedGap.Inputs α) (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : 2 ^ (10 * ∑ X ∈ P, X.card) ≤ Finset.card P ^ (5 * Finset.card P) * 2 ^ (18 * Finset.card P)) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.SignedGap.augmented_gap.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SignedGap.Inputs α) (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (r : Frankl.AverageGap.Strict P) :
+  (insert ∅ P).card ^ (5 * (insert ∅ P).card) * 2 ^ (18 * (insert ∅ P).card) < 2 ^ (10 * ∑ X ∈ P, X.card)
+Frankl.SignedGap.augmented.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SignedGap.Inputs α) (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : (∑ X ∈ P, ↑X.card) / ↑(insert ∅ P).card ≤ Real.log ↑(insert ∅ P).card / (2 * Real.log 2) + 9 / 5) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.SignedGap.augmented_integer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SignedGap.Inputs α) (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : 2 ^ (10 * ∑ X ∈ P, X.card) ≤ (insert ∅ P).card ^ (5 * (insert ∅ P).card) * 2 ^ (18 * (insert ∅ P).card)) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.SignedGap.round_lower {m w k : ℕ} (e : m ^ (5 * m) * 2 ^ (18 * m) < 2 ^ (10 * w))
+  (q : 2 ^ (10 * (k - 1)) ≤ m ^ (5 * m) * 2 ^ (18 * m)) : k ≤ w
+Frankl.SignedGap.at731.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} (rule : Frankl.SignedGap.Inputs α)
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.AverageGap.Strict P) (m : Finset.card P = 731) :
+  4794 ≤ ∑ X ∈ P, X.card
+Frankl.SignedGap.at731_without_empty.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SignedGap.Inputs α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.AverageGap.Strict P)
+  (m : Finset.card P = 731) (e : ∅ ∉ P) : 4801 ≤ ∑ X ∈ P, X.card
 replaying Frankl
 replaying Frankl.RealizedCritical
 replaying Frankl.SignalSign
@@ -16162,6 +16549,7 @@ replaying Frankl.IntegerScores
 replaying Frankl.SixShape
 replaying Frankl.ReadD3
 replaying Frankl.FourRealization
+replaying Frankl.RateCells
 replaying Frankl.RoundedScores
 replaying Frankl.MassLines
 replaying Frankl.SecondMargins
@@ -16215,6 +16603,7 @@ replaying Frankl.IncidenceCover
 replaying Frankl.TableBudget
 replaying Frankl.PairEnergy
 replaying Frankl.FreshBlock
+replaying Frankl.SliceChords
 replaying Frankl.CommonParabola
 replaying Frankl.LevelInduction
 replaying Frankl.BinaryVariance
@@ -16408,6 +16797,7 @@ replaying Frankl.BinaryGrowth
 replaying Frankl.LocalWeights
 replaying Frankl.ListWitness
 replaying Frankl.MarkedEntry
+replaying Frankl.PairWindows
 replaying Frankl.SignalRoot
 replaying Frankl.RootFraction
 replaying Frankl.ListPrices
@@ -16425,6 +16815,7 @@ replaying Frankl.LiftComponent
 replaying Frankl.RelabelTests
 replaying Frankl.KeepPositions
 replaying Frankl.CubeSigns
+replaying Frankl.ShortColumns
 replaying Frankl.FullPrice
 replaying Frankl.RoundShare
 replaying Frankl.CutTransfer
@@ -16459,6 +16850,7 @@ replaying Frankl.GroupProducts
 replaying Frankl.LocalLabels
 replaying Frankl.DenseExample
 replaying Frankl.LocalRows
+replaying Frankl.PairLines
 replaying Frankl.TriangleFrame
 replaying Frankl.RankDefect
 replaying Frankl.CutSlabs
@@ -16514,6 +16906,7 @@ replaying Frankl.MissingRow
 replaying Frankl.StopScore
 replaying Frankl.TwelvePoints
 replaying Frankl.UniformMargins
+replaying Frankl.AllRates
 replaying Frankl.BoundedSpend
 replaying Frankl.TwiceEdge
 replaying Frankl.SparseShadow
@@ -16556,6 +16949,7 @@ replaying Frankl.WindowValues
 replaying Frankl.BalanceTable
 replaying Frankl.WeightSecants
 replaying Frankl.HalfProfile
+replaying Frankl.PairSlope
 replaying Frankl.CutBudget
 replaying Frankl.LayerExtra
 replaying Frankl.FloorFeasible
@@ -16608,17 +17002,20 @@ replaying Frankl.CubeStack
 replaying Frankl.CommonMixture
 replaying Frankl.MeanSlope
 replaying Frankl.ScalarPrice
+replaying Frankl.SliceChange
 replaying Frankl.LinearMorris
 replaying Frankl.EdgeMoment
 replaying Frankl.TripleCharge
 replaying Frankl.IdealDistance
 replaying Frankl.BlockKernel
 replaying Frankl.TripleP3
+replaying Frankl.PairedRows
 replaying Frankl.RankPolynomial
 replaying Frankl.TripleSlack
 replaying Frankl.RepeatEnergy
 replaying Frankl.LayerCaps
 replaying Frankl.UnionImage
+replaying Frankl.RateGrid
 replaying Frankl.MinimumColumn
 replaying Frankl.LaterTrace
 replaying Frankl.TriangleBits
@@ -16630,6 +17027,7 @@ replaying Frankl.PackedLinks
 replaying Frankl.CutDense
 replaying Frankl.GeneratorSum
 replaying Frankl.QuadArithmetic
+replaying Frankl.PairRates
 replaying Frankl.CutCriterion
 replaying Frankl.FaceTransfer
 replaying Frankl.GridCap
@@ -16640,6 +17038,7 @@ replaying Frankl.SignalSharp
 replaying Frankl.ProjectedCaps
 replaying Frankl.CyclicGrid
 replaying Frankl.RelativeSystems
+replaying Frankl.SlicePlanes
 replaying Frankl.MeanMinimum
 replaying Frankl.Discount
 replaying Frankl.PairSign
@@ -16656,6 +17055,7 @@ replaying Frankl.EdgeSignature
 replaying Frankl.InsideSharp
 replaying Frankl.TriangleOrder
 replaying Frankl.OutsideRate
+replaying Frankl.NineFifths
 replaying Frankl.DegreePlan
 replaying Frankl.SingletonLevel
 replaying Frankl.DenseFill
