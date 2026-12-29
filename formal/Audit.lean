@@ -8238,3 +8238,248 @@ import Frankl
 #check Frankl.AdjacentGap.round_lower
 #check Frankl.AdjacentGap.at731
 #check Frankl.AdjacentGap.at731_without_empty
+
+#print axioms Frankl.SmallBlocks.mem_block
+#print axioms Frankl.SmallBlocks.block_cube
+#print axioms Frankl.SmallBlocks.mem_small
+#print axioms Frankl.SmallBlocks.within
+#print axioms Frankl.SmallBlocks.contained
+#print axioms Frankl.SmallBlocks.refine_block
+#print axioms Frankl.SmallBlocks.transfer
+#print axioms Frankl.SmallBlocks.first
+#print axioms Frankl.SmallBlocks.comparison
+#print axioms Frankl.SmallBlocks.erase_ground
+#print axioms Frankl.SmallBlocks.base_rows
+#print axioms Frankl.SmallBlocks.upper_rows
+#print axioms Frankl.SmallBlocks.two_faces
+#print axioms Frankl.SmallBlocks.second
+#print axioms Frankl.SmallBlocks.opposite_iff
+#print axioms Frankl.SmallBlocks.same_rows
+#print axioms Frankl.SmallBlocks.complementary
+#print axioms Frankl.SmallBlocks.weight
+#print axioms Frankl.SmallBlocks.weight_positive
+#print axioms Frankl.SmallBlocks.level_count
+#print axioms Frankl.SmallBlocks.first_eq
+#print axioms Frankl.SmallBlocks.six_steps
+#print axioms Frankl.SmallBlocks.tiny
+#print axioms Frankl.SmallBlocks.large_first
+#print axioms Frankl.SmallBlocks.cross_volume
+#print axioms Frankl.SmallBlocks.Data.dense
+#print axioms Frankl.SmallBlocks.interior
+#print axioms Frankl.SmallBlocks.exterior
+#print axioms Frankl.SmallBlocks.origin
+#print axioms Frankl.SmallBlocks.minimum_x
+#print axioms Frankl.SmallBlocks.resolve
+#print axioms Frankl.SmallBlocks.base_x
+#print axioms Frankl.SmallBlocks.Chain.deliver
+#print axioms Frankl.SmallBlocks.row17_0
+#print axioms Frankl.SmallBlocks.row17_1
+#print axioms Frankl.SmallBlocks.row17_2
+#print axioms Frankl.SmallBlocks.row17_3
+#print axioms Frankl.SmallBlocks.row17_4
+#print axioms Frankl.SmallBlocks.batch17
+#print axioms Frankl.SmallBlocks.row40_1
+#print axioms Frankl.SmallBlocks.row40_2
+#print axioms Frankl.SmallBlocks.row40_3
+#print axioms Frankl.SmallBlocks.row40_4
+#print axioms Frankl.SmallBlocks.row40_5
+#print axioms Frankl.SmallBlocks.row40_6
+#print axioms Frankl.SmallBlocks.switch40
+#print axioms Frankl.SmallBlocks.batch40
+#print axioms Frankl.SmallBlocks.row60_0
+#print axioms Frankl.SmallBlocks.row60_1
+#print axioms Frankl.SmallBlocks.row60_2
+#print axioms Frankl.SmallBlocks.row60_3
+#print axioms Frankl.SmallBlocks.row60_4
+#print axioms Frankl.SmallBlocks.batch60
+#print axioms Frankl.SmallBlocks.together
+#print axioms Frankl.SmallBlocks.through_one
+#print axioms Frankl.SmallBlocks.three_lines
+#print axioms Frankl.SmallBlocks.knot57
+#print axioms Frankl.SmallBlocks.knot64
+#print axioms Frankl.SmallBlocks.knot78
+#print axioms Frankl.SmallBlocks.interpolate
+#print axioms Frankl.SmallBlocks.out_of_gap
+#print axioms Frankl.SmallBlocks.intermediate
+#print axioms Frankl.SmallBlocks.log39
+#print axioms Frankl.SmallBlocks.entry
+#print axioms Frankl.SmallBlocks.passage
+#print axioms Frankl.SmallBlocks.on_tail
+#print axioms Frankl.SmallBlocks.few_at_first
+#print axioms Frankl.SmallBlocks.split_few
+#print axioms Frankl.SmallBlocks.after_nine
+#print axioms Frankl.SmallBlocks.first_counts
+#print axioms Frankl.SmallBlocks.step
+#print axioms Frankl.SmallBlocks.by_dimension
+#print axioms Frankl.SmallBlocks.internal
+#print axioms Frankl.SmallBlocks.internal_integer
+#print axioms Frankl.SmallBlocks.internal_glb
+#print axioms Frankl.SmallBlocks.internal_infimum
+#print axioms Frankl.SmallBlocks.unattained
+#print axioms Frankl.SmallBlocks.cutoff
+#print axioms Frankl.MeanStability.price
+#print axioms Frankl.MeanStability.near_iff
+#print axioms Frankl.MeanStability.no_cost
+#print axioms Frankl.MeanStability.Above.deficit
+#print axioms Frankl.MeanStability.trivial_case
+#print axioms Frankl.MeanStability.paid
+#print axioms Frankl.MeanStability.gain
+#print axioms Frankl.MeanStability.retain_left
+#print axioms Frankl.MeanStability.retain_right
+#print axioms Frankl.MeanStability.knot65
+#print axioms Frankl.MeanStability.below
+#print axioms Frankl.MeanStability.beyond
+#print axioms Frankl.MeanStability.away
+#print axioms Frankl.MeanStability.inequalities
+#print axioms Frankl.MeanStability.middle
+#print axioms Frankl.MeanStability.split
+#print axioms Frankl.MeanStability.central
+#print axioms Frankl.MeanStability.finite_range
+#print axioms Frankl.MeanStability.majorant
+#print axioms Frankl.MeanStability.initial_counts
+#print axioms Frankl.MeanStability.first_case
+#print axioms Frankl.MeanStability.lower_few
+#print axioms Frankl.MeanStability.restrict_twice
+#print axioms Frankl.MeanStability.concentration
+#print axioms Frankl.MeanStability.stability
+#print axioms Frankl.MeanStability.origin
+#print axioms Frankl.MeanStability.half
+#print axioms Frankl.MeanStability.antitone_level
+#print axioms Frankl.MeanStability.near_density
+#print axioms Frankl.MeanStability.Clusters.approx
+#print axioms Frankl.MeanStability.small_level
+#print axioms Frankl.MeanStability.Clusters.list
+#print axioms Frankl.MeanStability.Realized.weak
+#print axioms Frankl.MeanStability.supported
+#print axioms Frankl.MeanStability.many_columns
+#print axioms Frankl.MeanStability.realize_first
+#print axioms Frankl.MeanStability.high_top
+#print axioms Frankl.MeanStability.add_one
+#print axioms Frankl.MeanStability.append_error
+#print axioms Frankl.MeanStability.Realized.halve
+#print axioms Frankl.MeanStability.realize
+#print axioms Frankl.MeanStability.realize_zero
+#print axioms Frankl.MeanStability.classification
+#print axioms Frankl.MeanStability.active_classification
+#check Frankl.SmallBlocks.mem_block
+#check Frankl.SmallBlocks.block_cube
+#check Frankl.SmallBlocks.mem_small
+#check Frankl.SmallBlocks.within
+#check Frankl.SmallBlocks.contained
+#check Frankl.SmallBlocks.refine_block
+#check Frankl.SmallBlocks.transfer
+#check Frankl.SmallBlocks.first
+#check Frankl.SmallBlocks.comparison
+#check Frankl.SmallBlocks.erase_ground
+#check Frankl.SmallBlocks.base_rows
+#check Frankl.SmallBlocks.upper_rows
+#check Frankl.SmallBlocks.two_faces
+#check Frankl.SmallBlocks.second
+#check Frankl.SmallBlocks.opposite_iff
+#check Frankl.SmallBlocks.same_rows
+#check Frankl.SmallBlocks.complementary
+#check Frankl.SmallBlocks.weight
+#check Frankl.SmallBlocks.weight_positive
+#check Frankl.SmallBlocks.level_count
+#check Frankl.SmallBlocks.first_eq
+#check Frankl.SmallBlocks.six_steps
+#check Frankl.SmallBlocks.tiny
+#check Frankl.SmallBlocks.large_first
+#check Frankl.SmallBlocks.cross_volume
+#check Frankl.SmallBlocks.Data.dense
+#check Frankl.SmallBlocks.interior
+#check Frankl.SmallBlocks.exterior
+#check Frankl.SmallBlocks.origin
+#check Frankl.SmallBlocks.minimum_x
+#check Frankl.SmallBlocks.resolve
+#check Frankl.SmallBlocks.base_x
+#check Frankl.SmallBlocks.Chain.deliver
+#check Frankl.SmallBlocks.row17_0
+#check Frankl.SmallBlocks.row17_1
+#check Frankl.SmallBlocks.row17_2
+#check Frankl.SmallBlocks.row17_3
+#check Frankl.SmallBlocks.row17_4
+#check Frankl.SmallBlocks.batch17
+#check Frankl.SmallBlocks.row40_1
+#check Frankl.SmallBlocks.row40_2
+#check Frankl.SmallBlocks.row40_3
+#check Frankl.SmallBlocks.row40_4
+#check Frankl.SmallBlocks.row40_5
+#check Frankl.SmallBlocks.row40_6
+#check Frankl.SmallBlocks.switch40
+#check Frankl.SmallBlocks.batch40
+#check Frankl.SmallBlocks.row60_0
+#check Frankl.SmallBlocks.row60_1
+#check Frankl.SmallBlocks.row60_2
+#check Frankl.SmallBlocks.row60_3
+#check Frankl.SmallBlocks.row60_4
+#check Frankl.SmallBlocks.batch60
+#check Frankl.SmallBlocks.together
+#check Frankl.SmallBlocks.through_one
+#check Frankl.SmallBlocks.three_lines
+#check Frankl.SmallBlocks.knot57
+#check Frankl.SmallBlocks.knot64
+#check Frankl.SmallBlocks.knot78
+#check Frankl.SmallBlocks.interpolate
+#check Frankl.SmallBlocks.out_of_gap
+#check Frankl.SmallBlocks.intermediate
+#check Frankl.SmallBlocks.log39
+#check Frankl.SmallBlocks.entry
+#check Frankl.SmallBlocks.passage
+#check Frankl.SmallBlocks.on_tail
+#check Frankl.SmallBlocks.few_at_first
+#check Frankl.SmallBlocks.split_few
+#check Frankl.SmallBlocks.after_nine
+#check Frankl.SmallBlocks.first_counts
+#check Frankl.SmallBlocks.step
+#check Frankl.SmallBlocks.by_dimension
+#check Frankl.SmallBlocks.internal
+#check Frankl.SmallBlocks.internal_integer
+#check Frankl.SmallBlocks.internal_glb
+#check Frankl.SmallBlocks.internal_infimum
+#check Frankl.SmallBlocks.unattained
+#check Frankl.SmallBlocks.cutoff
+#check Frankl.MeanStability.price
+#check Frankl.MeanStability.near_iff
+#check Frankl.MeanStability.no_cost
+#check Frankl.MeanStability.Above.deficit
+#check Frankl.MeanStability.trivial_case
+#check Frankl.MeanStability.paid
+#check Frankl.MeanStability.gain
+#check Frankl.MeanStability.retain_left
+#check Frankl.MeanStability.retain_right
+#check Frankl.MeanStability.knot65
+#check Frankl.MeanStability.below
+#check Frankl.MeanStability.beyond
+#check Frankl.MeanStability.away
+#check Frankl.MeanStability.inequalities
+#check Frankl.MeanStability.middle
+#check Frankl.MeanStability.split
+#check Frankl.MeanStability.central
+#check Frankl.MeanStability.finite_range
+#check Frankl.MeanStability.majorant
+#check Frankl.MeanStability.initial_counts
+#check Frankl.MeanStability.first_case
+#check Frankl.MeanStability.lower_few
+#check Frankl.MeanStability.restrict_twice
+#check Frankl.MeanStability.concentration
+#check Frankl.MeanStability.stability
+#check Frankl.MeanStability.origin
+#check Frankl.MeanStability.half
+#check Frankl.MeanStability.antitone_level
+#check Frankl.MeanStability.near_density
+#check Frankl.MeanStability.Clusters.approx
+#check Frankl.MeanStability.small_level
+#check Frankl.MeanStability.Clusters.list
+#check Frankl.MeanStability.Realized.weak
+#check Frankl.MeanStability.supported
+#check Frankl.MeanStability.many_columns
+#check Frankl.MeanStability.realize_first
+#check Frankl.MeanStability.high_top
+#check Frankl.MeanStability.add_one
+#check Frankl.MeanStability.append_error
+#check Frankl.MeanStability.Realized.halve
+#check Frankl.MeanStability.realize
+#check Frankl.MeanStability.realize_zero
+#check Frankl.MeanStability.classification
+#check Frankl.MeanStability.active_classification

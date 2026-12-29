@@ -1,6 +1,6 @@
 # 把相同的下确界扩展到最低密度五分之一
 
-**未经独立人工同行评审的 AI 研究稿。** [English](endpoint.md) · [构造](profile-zh.md) · [Lean 归约](../formal/Frankl/DensePower.lean) · [核验说明](verification.md#sharp-densities) · [极限密度分类与区间界](spectrum-zh.md)
+**未经独立人工同行评审的 AI 研究稿。** [English](endpoint.md) · [构造](profile-zh.md) · [Lean 归约](../formal/Frankl/DensePower.lean) · [核验说明](verification.md#sharp-densities) · [极限密度分类与区间界](spectrum-zh.md) · [去掉密度限制](refinement-zh.md)
 
 设 $P\subseteq 2^S$ 并封闭，满足[内部条件 (1)](profile-zh.md)。记 $s=|S|$，$m=|P|$，$w=\sum_{X\in P}|X|$，$R=2^s/m$。对数以 2 为底。
 

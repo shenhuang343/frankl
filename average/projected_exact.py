@@ -1,4 +1,4 @@
-"""Rational backwards check of the shadow and first-level constraints.
+"""Rational backwards check of the shadow and level constraints.
 
 Only the JSON witnesses and the independent formulas in layers/exact.py
 are required.  Run from the repository root with
@@ -47,10 +47,15 @@ def backwards(row):
 
 
 def check(name, args, folder):
-    u, cap, minimum, bound, target = args
+    if len(args) == 5:
+        u, cap, minimum, bound, target = args
+        start, min_two = F(0), minimum
+    else:
+        u, start, cap, minimum, min_two, bound, target = args
+    assert 0 <= start < cap <= F(1, 3) and 0 <= minimum <= min_two <= 1
     stated, parts = json.loads((folder/(name+".json")).read_text())
     assert list(map(F, stated)) == args
-    lo = F(0)
+    lo = start
     count = 0
     worst = None
     for value, depth, H, tree in parts:
@@ -59,8 +64,10 @@ def check(name, args, folder):
         c, unit, (original, _, _) = e.grid(depth, lo, hi)
         lower = minimum*lo
         upper = min(hi, bound)
-        assert lower <= upper
-        knots = sorted({F(i, unit) for i in original} | {lower, upper})
+        lower2 = min_two*lo
+        assert lower <= upper and lower <= lower2 <= hi
+        assert H >= 2 or len(args) == 5
+        knots = sorted({F(i, unit) for i in original} | {lower, lower2, upper})
         minorant = [e.minor(x, depth)-2*x for x in knots]
         addition = [max(F(0), 2*x-F(1, 2)) for x in knots]
         assert min(minorant) >= 0
@@ -69,6 +76,8 @@ def check(name, args, folder):
         left = [0]*H
         right = [len(knots)-1]*H
         left[0], right[0] = knots.index(lower), knots.index(upper)
+        if H >= 2:
+            left[1] = knots.index(lower2)
         queue = [(tree, left, right)]
         while queue:
             node, x, y = queue.pop()

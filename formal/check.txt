@@ -17034,7 +17034,521 @@ Frankl.AdjacentGap.at731.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.Cube
 Frankl.AdjacentGap.at731_without_empty.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
   (rule : Frankl.SignedGap.Inputs α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.AverageGap.Strict P)
   (m : Finset.card P = 731) (e : ∅ ∉ P) : 4825 ≤ ∑ X ∈ P, X.card
+'Frankl.SmallBlocks.mem_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.block_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.mem_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.contained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.refine_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.erase_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.base_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.upper_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.two_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.opposite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.same_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.complementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.weight_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.level_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.first_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.six_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.large_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.cross_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.Data.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.minimum_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.resolve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.base_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.Chain.deliver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.row17_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.row17_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.row17_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.row17_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.row17_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.batch17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.row40_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.row40_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.row40_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.row40_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.row40_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.row40_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.switch40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.batch40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.row60_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.row60_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.row60_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.row60_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.row60_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.batch60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.through_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.three_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.knot57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.knot64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.knot78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.out_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.log39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.on_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.few_at_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.split_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.after_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.first_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.by_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.internal_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.internal_glb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.internal_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.unattained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SmallBlocks.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.near_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.no_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.Above.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.trivial_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.retain_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.retain_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.knot65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.inequalities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.finite_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.initial_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.first_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.lower_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.restrict_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.antitone_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.near_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.Clusters.approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.small_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.Clusters.list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.Realized.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.many_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.realize_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.high_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.append_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.Realized.halve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.realize_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.MeanStability.active_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.SmallBlocks.mem_block.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X V W : Finset α} :
+  W ∈ Frankl.SmallBlocks.block V P X ↔ W ⊆ V ∧ ∀ R ∈ P, R ⊆ X ↔ R ⊆ W
+Frankl.SmallBlocks.block_cube.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (P : Frankl.CubeFamily α)
+  (X : Finset α) : Frankl.SmallBlocks.block V P X ⊆ V.powerset
+Frankl.SmallBlocks.mem_small.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X V : Finset α} {k : ℕ} :
+  X ∈ Frankl.SmallBlocks.small V P k ↔ X ∈ Frankl.UnionImage.cone V P ∧ (Frankl.SmallBlocks.block V P X).card ≤ k
+Frankl.SmallBlocks.within.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (P : Frankl.CubeFamily α) (k : ℕ) :
+  Frankl.SmallBlocks.small V P k ⊆ V.powerset
+Frankl.SmallBlocks.contained.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {X V : Finset α}
+  (s : Frankl.LocalWeights.Stable A B) (v : X ∈ Frankl.UnionImage.cone V B) :
+  Frankl.SmallBlocks.block V B X ⊆ Frankl.SmallBlocks.block V A X
+Frankl.SmallBlocks.refine_block.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {Y : Finset α}
+  (s : Frankl.LocalWeights.Stable A B) (y : Y ∈ B) (X V : Finset α) :
+  (Frankl.SmallBlocks.block V B (X ∪ Y)).card ≤ (Frankl.SmallBlocks.block V A X).card
+Frankl.SmallBlocks.transfer.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (s : Frankl.LocalWeights.Stable A B) (b : B ⊆ V.powerset) (k : ℕ) :
+  (Frankl.SmallBlocks.small V A k).card * (Frankl.UnionImage.cone V B).card ≤
+    (Frankl.SmallBlocks.small V B k).card * 2 ^ V.card
+Frankl.SmallBlocks.first.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (P : Frankl.CubeFamily α) :
+  Frankl.FullRows.inside V P ⊆ Frankl.SmallBlocks.small V P 1
+Frankl.SmallBlocks.comparison.{u_1} {α : Type u_1} [DecidableEq α] {k l : ℕ} (f : k ≤ l) (V : Finset α)
+  (P : Frankl.CubeFamily α) : Frankl.SmallBlocks.small V P k ⊆ Frankl.SmallBlocks.small V P l
+Frankl.SmallBlocks.erase_ground.{u_1} {α : Type u_1} [DecidableEq α] {V W : Finset α} {i : α} (s : W ⊆ insert i V) :
+  W.erase i ⊆ V
+Frankl.SmallBlocks.base_rows.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X V : Finset α} {i : α}
+  (hi : i ∉ V) (a : A ⊆ V.powerset) (x : X ∈ Frankl.UnionImage.cone V A) (B : Frankl.CubeFamily α) :
+  X ∈ Frankl.UnionImage.cone (insert i V) (Frankl.EdgeStability.stack i A B) ∧
+    (Frankl.SmallBlocks.block (insert i V) (Frankl.EdgeStability.stack i A B) X).card ≤
+      (Frankl.SmallBlocks.block V A X).card * 2
+Frankl.SmallBlocks.upper_rows.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {X V : Finset α} {i : α}
+  (hi : i ∉ V) (b : B ⊆ V.powerset) (x : X ∈ Frankl.UnionImage.cone V B) (A : Frankl.CubeFamily α) :
+  insert i X ∈ Frankl.UnionImage.cone (insert i V) (Frankl.EdgeStability.stack i A B) ∧
+    (Frankl.SmallBlocks.block (insert i V) (Frankl.EdgeStability.stack i A B) (insert i X)).card ≤
+      (Frankl.SmallBlocks.block V B X).card
+Frankl.SmallBlocks.two_faces.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∉ V) (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) (k : ℕ) :
+  (Frankl.SmallBlocks.small V A k).card + (Frankl.SmallBlocks.small V B (2 * k)).card ≤
+    (Frankl.SmallBlocks.small (insert i V) (Frankl.EdgeStability.stack i A B) (2 * k)).card
+Frankl.SmallBlocks.second.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∉ V) (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) :
+  Finset.card (Frankl.FullRows.inside V A) + Finset.card (Frankl.FullRows.inside V B) ≤
+    (Frankl.SmallBlocks.small (insert i V) (Frankl.EdgeStability.stack i A B) 2).card
+Frankl.SmallBlocks.opposite_iff.{u_1} {α : Type u_1} [DecidableEq α] {X Y V : Finset α} (v : X ⊆ V) (w : Y ⊆ V) :
+  V \ X ⊆ V \ Y ↔ Y ⊆ X
+Frankl.SmallBlocks.same_rows.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {X Y R : Finset α}
+  (r : R ∈ C) (p : X ∈ Frankl.gens C R) : Y ∈ Frankl.gens C R ↔ ∀ Z ∈ C, X ⊆ Z ↔ Y ⊆ Z
+Frankl.SmallBlocks.complementary.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X V R : Finset α}
+  (a : A ⊆ V.powerset) (x : X ⊆ V) (r : R ∈ Frankl.StopEvents.dual V A)
+  (p : V \ X ∈ Frankl.gens (Frankl.StopEvents.dual V A) R) :
+  Frankl.StopEvents.dual V (Frankl.SmallBlocks.block V A X) = Frankl.gens (Frankl.StopEvents.dual V A) R
+Frankl.SmallBlocks.weight.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X V : Finset α}
+  (a : A ⊆ V.powerset) (c : Frankl.LocalWeights.Joined A) (x : X ∈ Frankl.UnionImage.cone V A) :
+  Frankl.Classes.w (Frankl.StopEvents.dual V A) (V \ X) = 1 / ↑(Frankl.SmallBlocks.block V A X).card
+Frankl.SmallBlocks.weight_positive.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X V : Finset α}
+  (a : A ⊆ V.powerset) (x : X ⊆ V) (p : 0 < Frankl.Classes.w (Frankl.StopEvents.dual V A) (V \ X)) :
+  X ∈ Frankl.UnionImage.cone V A
+Frankl.SmallBlocks.level_count.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {k : ℕ}
+  (a : A ⊆ V.powerset) (c : Frankl.LocalWeights.Joined A) (p : 0 < k) :
+  (Frankl.LevelGap.level V (Frankl.StopEvents.dual V A) (1 / ↑k)).card = (Frankl.SmallBlocks.small V A k).card
+Frankl.SmallBlocks.first_eq.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) (c : Frankl.LocalWeights.Joined A) : Frankl.SmallBlocks.small V A 1 = Frankl.FullRows.inside V A
+Frankl.SmallBlocks.six_steps {n k : ℕ} (s : 64 * k ≤ 2 ^ n) : 6 * k + 2 * Frankl.F k ≤ n * k
+Frankl.SmallBlocks.tiny.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (c : Frankl.LocalWeights.Joined B) (s : 64 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card)
+  (z : ↑(Frankl.UnionImage.cone V B).card ≤ 25 * ↑(Finset.card (Frankl.FullRows.inside V B))) :
+  7 / 5 * ↑(Finset.card B) ≤ Frankl.MinimumShadow.surplus V B
+Frankl.SmallBlocks.large_first.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (c : Frankl.LocalWeights.Stable A B) (s : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card)
+  (d : 115 / 1000 * 2 ^ V.card ≤ ↑(Finset.card (Frankl.FullRows.inside V B))) :
+  217 / 100 * ↑(Finset.card B) - Frankl.MinimumShadow.surplus V B ≤ 73 / 800 * 2 ^ V.card
+Frankl.SmallBlocks.cross_volume.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (c : Frankl.LocalWeights.Stable A B) {t : ℝ}
+  (m : t * 2 ^ V.card ≤ ↑(Frankl.SmallBlocks.small V A 2).card) :
+  t * ↑(Frankl.UnionImage.cone V B).card ≤ ↑(Frankl.SmallBlocks.small V B 2).card
+Frankl.SmallBlocks.Data.dense.{u_1} {α : Type u_1} [DecidableEq α] (rule : Frankl.SmallBlocks.Data α) :
+  Frankl.DenseLimit.Inputs α
+Frankl.SmallBlocks.interior.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (rule : Frankl.SmallBlocks.Data α) (a : A ⊆ V.powerset) (p : B ⊆ V.powerset) (s : Frankl.LocalWeights.Stable A B)
+  (d : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) (j : Frankl.MinimumShadow.Controls V A B) (hi : i ∉ V) :
+  Frankl.SmallBlocks.Within (2 ^ V.card) (↑(Frankl.UnionImage.cone V B).card)
+    (↑(Finset.card (Frankl.FullRows.inside V B))) (↑(Finset.card (Frankl.FullRows.inside V A))) (↑(Finset.card B))
+    (Frankl.MinimumShadow.surplus V B)
+Frankl.SmallBlocks.exterior.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (rule : Frankl.SmallBlocks.Data α) (a : A ⊆ V.powerset) (p : B ⊆ V.powerset) (s : Frankl.LocalWeights.Stable A B)
+  (d : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) (j : Frankl.MinimumShadow.Controls V A B) (hi : i ∉ V) :
+  Frankl.SmallBlocks.Outside (2 ^ V.card) (↑(Finset.card (Frankl.FullRows.inside V A)))
+    (↑(Frankl.SmallBlocks.small V A 2).card) (↑(Finset.card B)) (Frankl.MinimumShadow.surplus V B)
+Frankl.SmallBlocks.origin.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (a : P ⊆ V.powerset) (s : 5 ≤ V.card) :
+  Frankl.SmallBlocks.Origin (2 ^ V.card) (↑(Finset.card P)) (↑V.card * ↑(Finset.card P) - 2 * Frankl.AverageGap.mass P)
+    ↑(Finset.card (Frankl.FullRows.inside V P))
+Frankl.SmallBlocks.minimum_x {N p R x b T d G L r B D t : ℝ} (u : Frankl.SmallBlocks.Origin N p R x) (n : 0 < N)
+  (bad : ¬Frankl.SmallBlocks.Line N p R b T d G L r) (q : (L - 1) * b - T ≤ B * (2 * N)) (j : L * d - G ≤ D * N)
+  (l : 2 ≤ L) (c : 2 * B + D - r ≤ 1 / 30 + (L - 2) * (1 / 10 - t / 2))
+  (g : 2 * B + D - r ≤ 19 / 240 - t / 2 + (L - 2) * (1 / 10 - t / 2)) : t * N ≤ x
+Frankl.SmallBlocks.resolve {N p R x b T d G L r B D : ℝ} (u : Frankl.SmallBlocks.Origin N p R x) (n : 0 < N)
+  (q : (L - 1) * b - T ≤ B * (2 * N)) (j : L * d - G ≤ D * N) (l : 2 ≤ L) (c : 2 * B + D ≤ r) :
+  Frankl.SmallBlocks.Line N p R b T d G L r
+Frankl.SmallBlocks.base_x {N p R x b T d G L r B D t : ℝ} (u : Frankl.SmallBlocks.Origin N p R x) (n : 0 < N)
+  (bad : ¬Frankl.SmallBlocks.Line N p R b T d G L r) (q : (L - 1) * b - T ≤ B * (2 * N)) (j : L * d - G ≤ D * N)
+  (l : 2 ≤ L) (c : 2 * B + D - r ≤ (L - 2) * (1 / 10 - t / 2)) : t * N ≤ x
+Frankl.SmallBlocks.Chain.deliver {N x h y a z b T d G : ℝ} (s : Frankl.SmallBlocks.Chain N x h y a z b T d G)
+  {t u v w i j : ℝ} (m : t * N ≤ x) (n : u * N ≤ h) (o : v * N ≤ y) (tp : 0 ≤ t) (ps : w ≤ v ∨ w ≤ t * u)
+  (one : 2 * i ≤ w + t * u) (two : 2 * j ≤ w + t) : i * (2 * N) ≤ a ∧ j * (2 * N) ≤ z
+Frankl.SmallBlocks.row17_0 {N p R x h y a z b T d G : ℝ} (u : Frankl.SmallBlocks.Origin N p R x)
+  (s : Frankl.SmallBlocks.Chain N x h y a z b T d G) (hi : h ≤ 1 / 5 * N) :
+  Frankl.SmallBlocks.Line N p R b T d G (217 / 100) (73 / 800)
+Frankl.SmallBlocks.row17_1 {N p R x h y a z b T d G : ℝ} (u : Frankl.SmallBlocks.Origin N p R x)
+  (s : Frankl.SmallBlocks.Chain N x h y a z b T d G) (lo : 1 / 5 * N ≤ h) (hi : h ≤ 23 / 100 * N) :
+  Frankl.SmallBlocks.Line N p R b T d G (217 / 100) (73 / 800)
+Frankl.SmallBlocks.row17_2 {N p R x h y a z b T d G : ℝ} (u : Frankl.SmallBlocks.Origin N p R x)
+  (s : Frankl.SmallBlocks.Chain N x h y a z b T d G) (lo : 23 / 100 * N ≤ h) (hi : h ≤ 1 / 4 * N) :
+  Frankl.SmallBlocks.Line N p R b T d G (217 / 100) (73 / 800)
+Frankl.SmallBlocks.row17_3 {N p R x h y a z b T d G : ℝ} (u : Frankl.SmallBlocks.Origin N p R x)
+  (s : Frankl.SmallBlocks.Chain N x h y a z b T d G) (lo : 1 / 4 * N ≤ h) (hi : h ≤ 3 / 10 * N) :
+  Frankl.SmallBlocks.Line N p R b T d G (217 / 100) (73 / 800)
+Frankl.SmallBlocks.row17_4 {N p R x h y a z b T d G : ℝ} (u : Frankl.SmallBlocks.Origin N p R x)
+  (s : Frankl.SmallBlocks.Chain N x h y a z b T d G) (lo : 3 / 10 * N ≤ h) :
+  Frankl.SmallBlocks.Line N p R b T d G (217 / 100) (73 / 800)
+Frankl.SmallBlocks.batch17 {N p R x h y a z b T d G : ℝ} (u : Frankl.SmallBlocks.Origin N p R x)
+  (s : Frankl.SmallBlocks.Chain N x h y a z b T d G) : Frankl.SmallBlocks.Line N p R b T d G (217 / 100) (73 / 800)
+Frankl.SmallBlocks.row40_1 {N p R x h y a z b T d G : ℝ} (u : Frankl.SmallBlocks.Origin N p R x)
+  (s : Frankl.SmallBlocks.Chain N x h y a z b T d G) (hi : h ≤ 6 / 25 * N) :
+  Frankl.SmallBlocks.Line N p R b T d G (12 / 5) (79 / 500)
+Frankl.SmallBlocks.row40_2 {N p R x h y a z b T d G : ℝ} (u : Frankl.SmallBlocks.Origin N p R x)
+  (s : Frankl.SmallBlocks.Chain N x h y a z b T d G) (lo : 6 / 25 * N ≤ h) (hi : h ≤ 11 / 40 * N)
+  (w : y ≤ 11 / 50 * N) : Frankl.SmallBlocks.Line N p R b T d G (12 / 5) (79 / 500)
+Frankl.SmallBlocks.row40_3 {N p R x h y a z b T d G : ℝ} (u : Frankl.SmallBlocks.Origin N p R x)
+  (s : Frankl.SmallBlocks.Chain N x h y a z b T d G) (lo : 11 / 40 * N ≤ h) (hi : h ≤ 3 / 10 * N)
+  (w : y ≤ 11 / 50 * N) : Frankl.SmallBlocks.Line N p R b T d G (12 / 5) (79 / 500)
+Frankl.SmallBlocks.row40_4 {N p R x h y a z b T d G : ℝ} (u : Frankl.SmallBlocks.Origin N p R x)
+  (s : Frankl.SmallBlocks.Chain N x h y a z b T d G) (lo : 3 / 10 * N ≤ h) (hi : h ≤ 8 / 25 * N) (w : y ≤ 11 / 50 * N) :
+  Frankl.SmallBlocks.Line N p R b T d G (12 / 5) (79 / 500)
+Frankl.SmallBlocks.row40_5 {N p R x h y a z b T d G : ℝ} (u : Frankl.SmallBlocks.Origin N p R x)
+  (s : Frankl.SmallBlocks.Chain N x h y a z b T d G) (lo : 8 / 25 * N ≤ h) (w : y ≤ 3 / 50 * N) :
+  Frankl.SmallBlocks.Line N p R b T d G (12 / 5) (79 / 500)
+Frankl.SmallBlocks.row40_6 {N p R x h y a z b T d G : ℝ} (u : Frankl.SmallBlocks.Origin N p R x)
+  (s : Frankl.SmallBlocks.Chain N x h y a z b T d G) (lo : 8 / 25 * N ≤ h) (v : 3 / 50 * N ≤ y) (w : y ≤ 11 / 50 * N) :
+  Frankl.SmallBlocks.Line N p R b T d G (12 / 5) (79 / 500)
+Frankl.SmallBlocks.switch40 {N p R x h y a z b T d G : ℝ} (u : Frankl.SmallBlocks.Origin N p R x)
+  (s : Frankl.SmallBlocks.Chain N x h y a z b T d G) :
+  7 / 5 * b - T ≤ 0 ∨ Frankl.SmallBlocks.Line N p R b T d G (12 / 5) (79 / 500)
+Frankl.SmallBlocks.batch40 {N p R x h y a z b T d G : ℝ} (u : Frankl.SmallBlocks.Origin N p R x)
+  (s : Frankl.SmallBlocks.Chain N x h y a z b T d G) : Frankl.SmallBlocks.Line N p R b T d G (12 / 5) (19 / 120)
+Frankl.SmallBlocks.row60_0 {N p R x h y a z b T d G : ℝ} (u : Frankl.SmallBlocks.Origin N p R x)
+  (s : Frankl.SmallBlocks.Chain N x h y a z b T d G) (v : 9 / 40 * N ≤ y) :
+  Frankl.SmallBlocks.Line N p R b T d G (13 / 5) (29 / 125)
+Frankl.SmallBlocks.row60_1 {N p R x h y a z b T d G : ℝ} (u : Frankl.SmallBlocks.Origin N p R x)
+  (s : Frankl.SmallBlocks.Chain N x h y a z b T d G) (hi : h ≤ 6 / 25 * N) :
+  Frankl.SmallBlocks.Line N p R b T d G (13 / 5) (29 / 125)
+Frankl.SmallBlocks.row60_2 {N p R x h y a z b T d G : ℝ} (u : Frankl.SmallBlocks.Origin N p R x)
+  (s : Frankl.SmallBlocks.Chain N x h y a z b T d G) (lo : 6 / 25 * N ≤ h) (hi : h ≤ 3 / 10 * N) (w : y ≤ 9 / 40 * N) :
+  Frankl.SmallBlocks.Line N p R b T d G (13 / 5) (29 / 125)
+Frankl.SmallBlocks.row60_3 {N p R x h y a z b T d G : ℝ} (u : Frankl.SmallBlocks.Origin N p R x)
+  (s : Frankl.SmallBlocks.Chain N x h y a z b T d G) (lo : 3 / 10 * N ≤ h) (w : y ≤ 11 / 100 * N) :
+  Frankl.SmallBlocks.Line N p R b T d G (13 / 5) (29 / 125)
+Frankl.SmallBlocks.row60_4 {N p R x h y a z b T d G : ℝ} (u : Frankl.SmallBlocks.Origin N p R x)
+  (s : Frankl.SmallBlocks.Chain N x h y a z b T d G) (lo : 3 / 10 * N ≤ h) (v : 11 / 100 * N ≤ y) (w : y ≤ 9 / 40 * N) :
+  Frankl.SmallBlocks.Line N p R b T d G (13 / 5) (29 / 125)
+Frankl.SmallBlocks.batch60 {N p R x h y a z b T d G : ℝ} (u : Frankl.SmallBlocks.Origin N p R x)
+  (s : Frankl.SmallBlocks.Chain N x h y a z b T d G) : Frankl.SmallBlocks.Line N p R b T d G (13 / 5) (29 / 125)
+Frankl.SmallBlocks.together {N p R x h y a z b T d G : ℝ} (u : Frankl.SmallBlocks.Origin N p R x)
+  (s : Frankl.SmallBlocks.Chain N x h y a z b T d G) :
+  Frankl.SmallBlocks.SplitZone (2 * (2 * N)) (p + d + b) (R + p - d - G + (p + d) - b - T) b T
+Frankl.SmallBlocks.through_one.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (rule : Frankl.SmallBlocks.Data α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P)
+  (m : P ⊆ V.powerset) (k : 6 ≤ V.card) {b T : ℝ}
+  (h :
+    Frankl.SmallBlocks.Outside (2 ^ V.card) (↑(Finset.card (Frankl.FullRows.inside V P)))
+      (↑(Frankl.SmallBlocks.small V P 2).card) b T) :
+  Frankl.SmallBlocks.SplitZone (2 * 2 ^ V.card) (↑(Finset.card P) + b)
+    (↑V.card * ↑(Finset.card P) - 2 * Frankl.AverageGap.mass P + ↑(Finset.card P) - b - T) b T
+Frankl.SmallBlocks.three_lines.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (rule : Frankl.SmallBlocks.Data α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P)
+  (m : P ⊆ V.powerset) (k : 7 ≤ V.card) :
+  Frankl.SmallBlocks.Zone (2 ^ V.card) (↑(Finset.card P)) (↑V.card * ↑(Finset.card P) - 2 * Frankl.AverageGap.mass P)
+Frankl.SmallBlocks.knot57 : 118 / 47 ≤ Frankl.AverageGap.lg (57 / 10)
+Frankl.SmallBlocks.knot64 : 1 + Frankl.AverageGap.lg (16 / 5) = Frankl.AverageGap.lg (32 / 5)
+Frankl.SmallBlocks.knot78 : 649 / 219 ≤ Frankl.AverageGap.lg (39 / 5)
+Frankl.SmallBlocks.interpolate {n : ℕ} {m w : ℝ} (z : Frankl.SmallBlocks.Zone (2 ^ n) m (↑n * m - 2 * w))
+  (lo : 5 * m ≤ 2 ^ n) (hi : 2 ^ n ≤ 39 / 5 * m) : m * Frankl.AverageGap.lg m + Frankl.DenseLimit.target * m < 2 * w
+Frankl.SmallBlocks.out_of_gap.{u_1} {α : Type u_1} {P : Frankl.CubeFamily α} (p : 0 < Finset.card P)
+  (e : Frankl.DenseLimit.target / 2 < Frankl.ClassAverage.gap P) :
+  ↑(Finset.card P) * Frankl.AverageGap.lg ↑(Finset.card P) + Frankl.DenseLimit.target * ↑(Finset.card P) <
+    2 * Frankl.AverageGap.mass P
+Frankl.SmallBlocks.intermediate.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (rule : Frankl.SmallBlocks.Data α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P)
+  (a : P ⊆ V.powerset) (p : 10 ≤ Finset.card P) (hi : 2 ^ V.card ≤ 39 / 5 * ↑(Finset.card P)) :
+  ↑(Finset.card P) * Frankl.AverageGap.lg ↑(Finset.card P) + Frankl.DenseLimit.target * ↑(Finset.card P) <
+    2 * Frankl.AverageGap.mass P
+Frankl.SmallBlocks.log39 : 430 / 219 ≤ Frankl.AverageGap.lg (39 / 10)
+Frankl.SmallBlocks.entry {x y t k j D E F w a b : ℝ} {n : ℕ} (c : Frankl.SignedGap.Cell x y t k j D E F) (e : 0 ≤ a)
+  (p : 0 < b) (low : 39 / 10 * (a + b) ≤ 2 ^ n) (high : 2 ^ n ≤ 11 * (a + b)) (q : a ≤ y * b)
+  (score : 3 / 2 * b - (2 * w - ↑n * b) ≤ D * 2 ^ n)
+  (check : D * (y + 1) * (39 / 10) ≤ 430 / 219 + (2 + 3 / 2 - 709 / 200 - y * k)) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + 709 / 200 * b ≤ 2 * (w + b)
+Frankl.SmallBlocks.passage {h w a b : ℝ} {n : ℕ} (v : 0 ≤ h) (p : 0 < b) (e : 0 ≤ a) (cross : a * h ≤ b * 2 ^ n)
+  (bound : a ≤ 11 * b) (low : 39 / 10 * (a + b) ≤ 2 ^ n) (high : 2 ^ n ≤ 11 * (a + b))
+  (caps : Frankl.SignedGap.NewCaps (2 ^ n) h b (2 * w - ↑n * b))
+  (one : 3 / 2 * b - (2 * w - ↑n * b) ≤ 3 / 100 * 2 ^ n) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + 709 / 200 * b ≤ 2 * (w + b)
+Frankl.SmallBlocks.on_tail.{u_1} {α : Type u_1} [DecidableEq α] (f : Frankl.SignedGap.Inputs α) :
+  Frankl.SignedGap.Rate α (39 / 5) (709 / 200) 0
+Frankl.SmallBlocks.few_at_first {n : ℕ} {a b w : ℝ} (e : 0 ≤ a) (p : 0 < b) (q : a ≤ 9 / 4 * b)
+  (low : 39 / 10 * (a + b) ≤ 2 ^ n) (high : 2 ^ n ≤ 4 * (a + b))
+  (score : 3 / 2 * b - (2 * w - ↑n * b) ≤ 3 / 100 * 2 ^ n) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + 387 / 100 * b ≤ 2 * (w + b)
+Frankl.SmallBlocks.split_few.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (f : Frankl.SignedGap.Inputs α) (a : A ⊆ V.powerset) (p : B ⊆ V.powerset) (j : Frankl.LocalWeights.Stable A B)
+  (s : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) (c : Frankl.MinimumShadow.Controls V A B)
+  (small : Finset.card A ≤ 9) (hi : 13 ≤ Finset.card A + Finset.card B)
+  (w : 39 / 5 * (↑(Finset.card A) + ↑(Finset.card B)) ≤ 2 * 2 ^ V.card) :
+  (↑(Finset.card A) + ↑(Finset.card B)) * Frankl.AverageGap.lg (↑(Finset.card A) + ↑(Finset.card B)) -
+          ↑(Finset.card A) * Frankl.AverageGap.lg ↑(Finset.card A) +
+        387 / 100 * ↑(Finset.card B) -
+      37 / 500 * ↑(Finset.card A) ≤
+    2 * (Frankl.AverageGap.mass B + ↑(Finset.card B))
+Frankl.SmallBlocks.after_nine.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {b w : ℝ}
+  (cl : Frankl.LocalWeights.Joined A) (r : Frankl.ConeGap.Reduces A) (short : Finset.card A ≤ 9)
+  (large : 13 ≤ ↑(Finset.card A) + b)
+  (inc :
+    (↑(Finset.card A) + b) * Frankl.AverageGap.lg (↑(Finset.card A) + b) -
+            ↑(Finset.card A) * Frankl.AverageGap.lg ↑(Finset.card A) +
+          387 / 100 * b -
+        37 / 500 * ↑(Finset.card A) ≤
+      2 * (w + b)) :
+  (↑(Finset.card A) + b) * Frankl.AverageGap.lg (↑(Finset.card A) + b) +
+      Frankl.DenseLimit.target * (↑(Finset.card A) + b) <
+    2 * (Frankl.AverageGap.mass A + w + b)
+Frankl.SmallBlocks.first_counts.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (m : 10 ≤ Finset.card P) (u : Finset.card P ≤ 12) :
+  ↑(Finset.card P) * Frankl.AverageGap.lg ↑(Finset.card P) + Frankl.DenseLimit.target * ↑(Finset.card P) <
+    2 * Frankl.AverageGap.mass P
+Frankl.SmallBlocks.step.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (rule : Frankl.SignedGap.Inputs α) (cl : Frankl.LocalWeights.Joined A) (red : Frankl.ConeGap.Reduces A)
+  (a : A ⊆ V.powerset) (p : B ⊆ V.powerset) (j : Frankl.LocalWeights.Stable A B)
+  (small : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) (d : Frankl.MinimumShadow.Controls V A B)
+  (hi : 13 ≤ Finset.card A + Finset.card B) (low : 39 / 5 * (↑(Finset.card A) + ↑(Finset.card B)) ≤ 2 * 2 ^ V.card)
+  (ih :
+    10 ≤ Finset.card A →
+      ↑(Finset.card A) * Frankl.AverageGap.lg ↑(Finset.card A) + Frankl.DenseLimit.target * ↑(Finset.card A) <
+        2 * Frankl.AverageGap.mass A) :
+  (↑(Finset.card A) + ↑(Finset.card B)) * Frankl.AverageGap.lg (↑(Finset.card A) + ↑(Finset.card B)) +
+      Frankl.DenseLimit.target * (↑(Finset.card A) + ↑(Finset.card B)) <
+    2 * (Frankl.AverageGap.mass A + Frankl.AverageGap.mass B + ↑(Finset.card B))
+Frankl.SmallBlocks.by_dimension.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SmallBlocks.Data α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (V : Finset α)
+  (m : 10 ≤ (P ∩ V.powerset).card) :
+  ↑(P ∩ V.powerset).card * Frankl.AverageGap.lg ↑(P ∩ V.powerset).card +
+      Frankl.DenseLimit.target * ↑(P ∩ V.powerset).card <
+    2 * Frankl.AverageGap.mass (P ∩ V.powerset)
+Frankl.SmallBlocks.internal.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SmallBlocks.Data α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P)
+  (m : 10 ≤ Finset.card P) :
+  ↑(Finset.card P) * Frankl.AverageGap.lg ↑(Finset.card P) + Frankl.DenseLimit.target * ↑(Finset.card P) <
+    2 * Frankl.AverageGap.mass P
+Frankl.SmallBlocks.internal_integer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SmallBlocks.Data α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P)
+  (m : 10 ≤ Finset.card P) :
+  (16 * Finset.card P) ^ (15 * Finset.card P) * 2 ^ (28 * Finset.card P) <
+    5 ^ (15 * Finset.card P) * 2 ^ (30 * ∑ X ∈ P, X.card)
+Frankl.SmallBlocks.internal_glb (rule : Frankl.SmallBlocks.Data ℕ) (m : ℕ) :
+  IsGLB (Frankl.SmallBlocks.values m) (Frankl.DenseLimit.target / 2)
+Frankl.SmallBlocks.internal_infimum (rule : Frankl.SmallBlocks.Data ℕ) (m : ℕ) :
+  sInf (Frankl.SmallBlocks.values m) = 14 / 15 + Frankl.AverageGap.lg (16 / 5) / 2
+Frankl.SmallBlocks.unattained (rule : Frankl.SmallBlocks.Data ℕ) (m : ℕ) :
+  sInf (Frankl.SmallBlocks.values m) ∉ Frankl.SmallBlocks.values m
+Frankl.SmallBlocks.cutoff :
+  ∃ P,
+    Frankl.LocalWeights.Joined P ∧
+      Frankl.ConeGap.Reduces P ∧ Finset.card P = 9 ∧ Frankl.ClassAverage.gap P < Frankl.DenseLimit.target / 2
+Frankl.MeanStability.price : Frankl.DenseLimit.target + 1 / 5800 ≤ 709 / 200
+Frankl.MeanStability.near_iff {M m a w : ℝ} :
+  Frankl.MeanStability.Near M m a w ↔
+    m - 5 / 16 * M < 6000 * Frankl.MeanStability.defect m w ∧
+      m - 2 * a + 5 / 16 * M < 6000 * Frankl.MeanStability.defect m w
+Frankl.MeanStability.no_cost {m a w : ℝ} (p : 10 ≤ m) (h : m / 5800 ≤ Frankl.MeanStability.defect m w) (n : 0 ≤ a) :
+  Frankl.MeanStability.Near 1 m a w
+Frankl.MeanStability.Above.deficit {m w : ℝ} (h : Frankl.MeanStability.Above m w) (p : 0 ≤ m) :
+  m / 5800 ≤ Frankl.MeanStability.defect m w
+Frankl.MeanStability.trivial_case.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : 10 ≤ Finset.card P) (h : Frankl.MeanStability.Above (↑(Finset.card P)) (Frankl.AverageGap.mass P)) :
+  Frankl.MeanStability.Concentrated P V
+Frankl.MeanStability.paid {M a b w v x : ℝ} (v0 : Frankl.MeanStability.Near M a x v) (q : 0 ≤ b)
+  (inc : (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + 709 / 200 * b ≤ 2 * (w - v)) :
+  Frankl.MeanStability.Near M (a + b) x w
+Frankl.MeanStability.gain {n : ℕ} {m w d q l t u v a c : ℝ} (pos : 0 < m) (left : 0 < l) (between : l < t)
+  (low : l * m ≤ 2 ^ n) (high : 2 ^ n ≤ t * m) (lg₁ : u ≤ Frankl.AverageGap.lg l) (lg₂ : v ≤ Frankl.AverageGap.lg t)
+  (first : (d + a) * l ≤ u + (q - Frankl.DenseLimit.target + a * c))
+  (last : (d + a) * t ≤ v + (q - Frankl.DenseLimit.target + a * c)) :
+  d * 2 ^ n - (↑n * m - 2 * w + q * m) + a * (2 ^ n - c * m) ≤ Frankl.MeanStability.defect m w
+Frankl.MeanStability.retain_left {n : ℕ} {m w : ℝ} (lo : 3 * m ≤ 2 ^ n) (hi : 2 ^ n ≤ 16 / 5 * m)
+  (f : ↑n * m - 2 * w + 4 * m < 2 / 3 * 2 ^ n) : Frankl.MeanStability.Near (2 ^ n) m m w
+Frankl.MeanStability.retain_right {n : ℕ} {m w : ℝ} (lo : 16 / 5 * m ≤ 2 ^ n) (hi : 2 ^ n ≤ 37 / 10 * m)
+  (f : ↑n * m - 2 * w + 16 / 5 * m < 5 / 12 * 2 ^ n) : Frankl.MeanStability.Near (2 ^ n) m m w
+Frankl.MeanStability.knot65 : 640 / 237 ≤ Frankl.AverageGap.lg (13 / 2)
+Frankl.MeanStability.below {n : ℕ} {m w : ℝ} (lo : 57 / 10 * m ≤ 2 ^ n) (hi : 2 ^ n ≤ 32 / 5 * m) :
+  Frankl.MeanStability.reserve n m w - 1 / 5000 * (2 ^ n - 32 / 5 * m) ≤ Frankl.MeanStability.defect m w
+Frankl.MeanStability.beyond {n : ℕ} {m w : ℝ} (lo : 32 / 5 * m ≤ 2 ^ n) (hi : 2 ^ n ≤ 13 / 2 * m) :
+  Frankl.MeanStability.reserve n m w - 23 / 640 * (2 ^ n - 32 / 5 * m) + 9 / 500 * (2 ^ n - 32 / 5 * m) ≤
+    Frankl.MeanStability.defect m w
+Frankl.MeanStability.away {n : ℕ} {m w d q l t u v : ℝ} (pos : 0 < m) (left : 0 < l) (between : l < t)
+  (low : l * m ≤ 2 ^ n) (high : 2 ^ n ≤ t * m) (lg₁ : u ≤ Frankl.AverageGap.lg l) (lg₂ : v ≤ Frankl.AverageGap.lg t)
+  (first : d * l ≤ u + (q - 709 / 200)) (last : d * t ≤ v + (q - 709 / 200))
+  (line : ↑n * m - 2 * w + q * m ≤ d * 2 ^ n) : Frankl.MeanStability.Above m w
+Frankl.MeanStability.inequalities {n : ℕ} {m w : ℝ} (z : Frankl.SmallBlocks.Zone (2 ^ n) m (↑n * m - 2 * w))
+  (lo : 57 / 10 * m ≤ 2 ^ n) (hi : 2 ^ n ≤ 13 / 2 * m) :
+  32 / 5 * m - 2 ^ n ≤ 5000 * Frankl.MeanStability.defect m w ∧
+    Frankl.MeanStability.reserve n m w ≤ 3 * Frankl.MeanStability.defect m w ∧
+      (2 ^ n ≤ 32 / 5 * m → Frankl.MeanStability.reserve n m w ≤ Frankl.MeanStability.defect m w)
+Frankl.MeanStability.middle {n : ℕ} {m w b T : ℝ} (s : Frankl.SmallBlocks.SplitZone (2 ^ n) m (↑n * m - 2 * w) b T)
+  (lo : 57 / 10 * m ≤ 2 ^ n) (hi : 2 ^ n ≤ 13 / 2 * m)
+  (sub : ↑n * m - 2 * w + 12 / 5 * m < 5 / 24 * 2 ^ n + 1 / 5 * (m - b) + 7 / 5 * b - T) :
+  m / 5800 ≤ Frankl.MeanStability.defect m w ∨ Frankl.MeanStability.Near (2 ^ n / 2) m (m - b) w
+Frankl.MeanStability.split.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (rule : Frankl.SmallBlocks.Data α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P)
+  (m : P ⊆ V.powerset) (k : 7 ≤ V.card) (t : 10 ≤ Finset.card P) (lo : 57 / 10 * ↑(Finset.card P) ≤ 2 ^ V.card)
+  (hi : 2 ^ V.card ≤ 13 / 2 * ↑(Finset.card P)) : Frankl.MeanStability.Concentrated P V
+Frankl.MeanStability.central {n : ℕ} {m w : ℝ} (d : Frankl.DenseLimit.Bounds (2 ^ n) m (↑n * m - 2 * w))
+  (lo : 37 / 10 * m ≤ 2 ^ n) (hi : 2 ^ n ≤ 5 * m) : Frankl.MeanStability.Above m w
+Frankl.MeanStability.finite_range.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (rule : Frankl.SmallBlocks.Data α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P)
+  (m : P ⊆ V.powerset) (k : 7 ≤ V.card) (t : 10 ≤ Finset.card P) (hi : 2 ^ V.card ≤ 39 / 5 * ↑(Finset.card P)) :
+  Frankl.MeanStability.Concentrated P V
+Frankl.MeanStability.majorant {m w k : ℕ} (p : m ^ 100 ≤ 2 ^ k) (q : (2 * k + 709) * m ≤ 400 * w) :
+  Frankl.MeanStability.Above ↑m ↑w
+Frankl.MeanStability.initial_counts {m w : ℕ} (p : 10 ≤ m) (u : m ≤ 19) (a : 9 * m ≤ 2 * w + 22) (b : 4 * m ≤ w + 5) :
+  Frankl.MeanStability.Above ↑m ↑w
+Frankl.MeanStability.first_case.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (s : Frankl.SmallBlocks.Data α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P)
+  (p : P ⊆ V.powerset) (m : 10 ≤ Finset.card P) (h : V.card = 6 ∨ Finset.card P ≤ 12) :
+  Frankl.MeanStability.Concentrated P V
+Frankl.MeanStability.lower_few.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {b w' : ℝ}
+  (cl : Frankl.LocalWeights.Joined A) (r : Frankl.ConeGap.Reduces A) (short : Finset.card A ≤ 9)
+  (large : 13 ≤ ↑(Finset.card A) + b)
+  (inc :
+    (↑(Finset.card A) + b) * Frankl.AverageGap.lg (↑(Finset.card A) + b) -
+            ↑(Finset.card A) * Frankl.AverageGap.lg ↑(Finset.card A) +
+          387 / 100 * b -
+        37 / 500 * ↑(Finset.card A) ≤
+      2 * (w' + b)) :
+  Frankl.MeanStability.Above (↑(Finset.card A) + b) (Frankl.AverageGap.mass A + w' + b)
+Frankl.MeanStability.restrict_twice.{u_1} {α : Type u_1} [DecidableEq α] {U V : Finset α} (P : Frankl.CubeFamily α)
+  (h : U ⊆ V) : P ∩ V.powerset ∩ U.powerset = P ∩ U.powerset
+Frankl.MeanStability.concentration.{u_1} {α : Type u_1} [DecidableEq α] (rule : Frankl.SmallBlocks.Data α)
+  {P : Frankl.CubeFamily α} {V : Finset α} (cl : Frankl.LocalWeights.Joined P) (red : Frankl.ConeGap.Reduces P)
+  (p : P ⊆ V.powerset) (m : 10 ≤ Finset.card P) : Frankl.MeanStability.Concentrated P V
+Frankl.MeanStability.stability.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (rule : Frankl.SmallBlocks.Data α) (cl : Frankl.LocalWeights.Joined P) (red : Frankl.ConeGap.Reduces P)
+  (p : P ⊆ V.powerset) (m : 10 ≤ Finset.card P) :
+  ∃ U ⊆ V,
+    have a := (P ∩ U.powerset).card;
+    ↑(Finset.card P) - ↑a + |↑a - 5 / 16 * 2 ^ U.card| <
+      12000 * ↑(Finset.card P) * (Frankl.ClassAverage.gap P - Frankl.DenseLimit.target / 2)
+Frankl.MeanStability.origin : Frankl.MeanStability.level 0 = 5 / 16
+Frankl.MeanStability.half (k : ℕ) : Frankl.MeanStability.level (k + 1) = Frankl.MeanStability.level k / 2
+Frankl.MeanStability.antitone_level : Antitone Frankl.MeanStability.level
+Frankl.MeanStability.near_density.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (s : Frankl.SmallBlocks.Data α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P)
+  (p : P ⊆ V.powerset) (m : 10 ≤ Finset.card P) :
+  ∃ k ≤ V.card,
+    |↑(Finset.card P) - Frankl.MeanStability.level k * 2 ^ V.card| <
+      12000 * ↑(Finset.card P) * (Frankl.ClassAverage.gap P - Frankl.DenseLimit.target / 2)
+Frankl.MeanStability.Clusters.approx {x ε : ℝ} (h : Frankl.MeanStability.Clusters x) (s : Frankl.SmallBlocks.Data ℕ)
+  (e : 0 < ε) : ∃ k, x - ε < Frankl.MeanStability.level k ∧ Frankl.MeanStability.level k < x + ε
+Frankl.MeanStability.small_level {ε : ℝ} (e : 0 < ε) : ∃ k, Frankl.MeanStability.level k < ε
+Frankl.MeanStability.Clusters.list {x : ℝ} (h : Frankl.MeanStability.Clusters x) (s : Frankl.SmallBlocks.Data ℕ) :
+  x = 0 ∨ ∃ k, x = Frankl.MeanStability.level k
+Frankl.MeanStability.Realized.weak {x : ℝ} (h : Frankl.MeanStability.Realized x) : Frankl.MeanStability.Clusters x
+Frankl.MeanStability.supported.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : Frankl.FullRows.Good V P) (m : 10 ≤ Finset.card P) (d : ↑(Finset.card P) = 5 / 16 * 2 ^ V.card) : V ∈ P
+Frankl.MeanStability.many_columns {ε : ℝ} {k s : ℕ} {m : ℝ} (l : 6 ≤ s) (h : k ≤ s) (p : 8 / ε < ↑k) (e : 0 < ε)
+  (d : m = 5 / 16 * 2 ^ s) : ↑s + 2 < ε * m
+Frankl.MeanStability.realize_first : Frankl.MeanStability.Realized (5 / 16)
+Frankl.MeanStability.high_top.{u_1} {α : Type u_1} (V : Finset α) : Frankl.ClassAverage.High V {V}
+Frankl.MeanStability.add_one.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (g : Frankl.FullRows.Good V P) (e : i ∉ V) (v : 6 ≤ V.card) :
+  Frankl.FullRows.Good (insert i V) (Frankl.EdgeStability.stack i P {V}) ∧
+    insert i V ∈ Frankl.EdgeStability.stack i P {V} ∧
+      Finset.card (Frankl.EdgeStability.stack i P {V}) = Finset.card P + 1 ∧
+        Frankl.AverageGap.mass (Frankl.EdgeStability.stack i P {V}) = Frankl.AverageGap.mass P + ↑V.card + 1
+Frankl.MeanStability.append_error {ε s m w : ℝ} (p : 0 < m) (n : 0 ≤ w) (u : 0 < ε) (g : s + 2 < ε * m) :
+  (w + s + 1) / (m + 1) - Frankl.AverageGap.lg (m + 1) / 2 < w / m - Frankl.AverageGap.lg m / 2 + ε
+Frankl.MeanStability.Realized.halve {x : ℝ} (a : Frankl.MeanStability.Realized x) :
+  Frankl.MeanStability.Realized (x / 2)
+Frankl.MeanStability.realize (k : ℕ) : Frankl.MeanStability.Realized (Frankl.MeanStability.level k)
+Frankl.MeanStability.realize_zero : Frankl.MeanStability.Realized 0
+Frankl.MeanStability.classification (s : Frankl.SmallBlocks.Data ℕ) (x : ℝ) :
+  Frankl.MeanStability.Clusters x ↔ x = 0 ∨ ∃ k, x = 5 / 16 / 2 ^ k
+Frankl.MeanStability.active_classification (s : Frankl.SmallBlocks.Data ℕ) (x : ℝ) :
+  Frankl.MeanStability.Realized x ↔ x = 0 ∨ ∃ k, x = 5 / 16 / 2 ^ k
 replaying Frankl
+replaying Frankl.TraceSteps
 replaying Frankl.RealizedCritical
 replaying Frankl.SignalSign
 replaying Frankl.FloorMinimum
@@ -17061,6 +17575,7 @@ replaying Frankl.RepeatedMark
 replaying Frankl.GapLines
 replaying Frankl.TripleLimit
 replaying Frankl.LeafLoss
+replaying Frankl.DenseDefect
 replaying Frankl.IntegralAlternative
 replaying Frankl.TestRotation
 replaying Frankl.FloorCodes
@@ -17088,6 +17603,7 @@ replaying Frankl.Cone
 replaying Frankl.TraceTotals
 replaying Frankl.CutChord
 replaying Frankl.DoubleProjection
+replaying Frankl.MeanConcentration
 replaying Frankl.TriangleSort
 replaying Frankl.SignalCap
 replaying Frankl.MeanFaces
@@ -17160,6 +17676,7 @@ replaying Frankl.SecondSaving
 replaying Frankl.Rising
 replaying Frankl.FewMarks
 replaying Frankl.MeanTest
+replaying Frankl.TracePotential
 replaying Frankl.RealExpansion
 replaying Frankl.AdjacentRows
 replaying Frankl.StopRanks
@@ -17248,6 +17765,7 @@ replaying Frankl.SignalLog
 replaying Frankl.AdjacentBound
 replaying Frankl.RateIntervals
 replaying Frankl.SixInternal
+replaying Frankl.BlockKnots
 replaying Frankl.SmallLevel
 replaying Frankl.MinimumShare
 replaying Frankl.StopEvents
@@ -17270,6 +17788,7 @@ replaying Frankl.UniformGrid
 replaying Frankl.Transfer
 replaying Frankl.Intrinsic
 replaying Frankl.DyadicWitness
+replaying Frankl.BlockLine17
 replaying Frankl.CentralMatching
 replaying Frankl.CutCost
 replaying Frankl.QuadWitness
@@ -17302,6 +17821,7 @@ replaying Frankl.MarkedEntry
 replaying Frankl.PairWindows
 replaying Frankl.SignalRoot
 replaying Frankl.RootFraction
+replaying Frankl.WeightStart
 replaying Frankl.ListPrices
 replaying Frankl.CubeStability
 replaying Frankl.LabelRow
@@ -17336,6 +17856,7 @@ replaying Frankl.LevelCrossing
 replaying Frankl.NestedModels
 replaying Frankl.MeanIncrement
 replaying Frankl.CommonFamily
+replaying Frankl.BlockLine60
 replaying Frankl.TriangleCondition
 replaying Frankl.PetalSquare
 replaying Frankl.IntervalBudget
@@ -17359,6 +17880,7 @@ replaying Frankl.RankDefect
 replaying Frankl.CutSlabs
 replaying Frankl.RoundBounds
 replaying Frankl.ElevenSixths
+replaying Frankl.MeanModels
 replaying Frankl.MarginGrid
 replaying Frankl.Vaughan
 replaying Frankl.RoundedEdges
@@ -17380,6 +17902,7 @@ replaying Frankl.DenseLower
 replaying Frankl.Multiple
 replaying Frankl.SingleTests
 replaying Frankl.SmallColumns
+replaying Frankl.BlockBase
 replaying Frankl.FiveCuts
 replaying Frankl.TripleP4
 replaying Frankl.ShadowCriterion
@@ -17392,6 +17915,7 @@ replaying Frankl.RetainedLoss
 replaying Frankl.LayerMix
 replaying Frankl.FreeDirection
 replaying Frankl.InsideDensity
+replaying Frankl.BlockTail
 replaying Frankl.FaceMatrix
 replaying Frankl.StabilityRate
 replaying Frankl.SlotBound
@@ -17401,6 +17925,7 @@ replaying Frankl.SixEdges
 replaying Frankl.ShiftedCounts
 replaying Frankl.TagLift
 replaying Frankl.Profile
+replaying Frankl.MiddleDefect
 replaying Frankl.FaceNetwork
 replaying Frankl.Reserve
 replaying Frankl.FillUpper
@@ -17458,6 +17983,7 @@ replaying Frankl.CutBudget
 replaying Frankl.LayerExtra
 replaying Frankl.FloorFeasible
 replaying Frankl.Information
+replaying Frankl.BlockAssembly
 replaying Frankl.JointRow
 replaying Frankl.ThirdCone
 replaying Frankl.ShortDemand
@@ -17471,6 +17997,7 @@ replaying Frankl.SmallInternal
 replaying Frankl.InsideBound
 replaying Frankl.TestBudget
 replaying Frankl.CutEntry
+replaying Frankl.DefectSpectrum
 replaying Frankl.Support
 replaying Frankl.Collision
 replaying Frankl.NearAverage
@@ -17513,6 +18040,7 @@ replaying Frankl.LinearMorris
 replaying Frankl.EdgeMoment
 replaying Frankl.TripleCharge
 replaying Frankl.IdealDistance
+replaying Frankl.MeanDefect
 replaying Frankl.BlockKernel
 replaying Frankl.TripleP3
 replaying Frankl.PairedRows
@@ -17531,6 +18059,7 @@ replaying Frankl.SixRows
 replaying Frankl.CubeApprox
 replaying Frankl.PackedLinks
 replaying Frankl.CutDense
+replaying Frankl.SharpGlobal
 replaying Frankl.GeneratorSum
 replaying Frankl.QuadArithmetic
 replaying Frankl.PairRates
@@ -17542,9 +18071,11 @@ replaying Frankl.DistanceLayers
 replaying Frankl.EmptyTilt
 replaying Frankl.SignalSharp
 replaying Frankl.ProjectedCaps
+replaying Frankl.DefectLines
 replaying Frankl.CyclicGrid
 replaying Frankl.RelativeSystems
 replaying Frankl.SlicePlanes
+replaying Frankl.BlockLine40
 replaying Frankl.MeanMinimum
 replaying Frankl.Discount
 replaying Frankl.PairSign
@@ -17605,6 +18136,7 @@ replaying Frankl.Envelope
 replaying Frankl.DegreeCorrection
 replaying Frankl.LabelExtension
 replaying Frankl.OmissionCost
+replaying Frankl.ShortDefect
 replaying Frankl.ZeroPrefix
 replaying Frankl.SixBlocks
 replaying Frankl.ThirdModel

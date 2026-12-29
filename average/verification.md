@@ -410,3 +410,23 @@ python3 -IBS average/check_pairs.py | diff -u average/check_pairs.txt -
 The 145 statements in `Frankl.AdjacentGap` include [the short-count argument](../formal/Frankl/ShortColumns.lean), [the incidence inequality](../formal/Frankl/PairedRows.lean), [eight windows](../formal/Frankl/PairWindows.lean), [the increments](../formal/Frankl/PairRates.lean), [supporting planes](../formal/Frankl/SlicePlanes.lean), [22 linear proofs](../formal/Frankl/PairCases.lean), [coverage](../formal/Frankl/PairCover.lean) and [both counting conventions](../formal/Frankl/ElevenSixths.lean). The larger counterexample row bounds are unnecessary for this argument.
 
 **Scope.** The Lean theorems use `Frankl.SignedGap.Inputs`, the same 50 local estimates as the 9/5 proof. Their derivation and the checks on 2,737 leaves are external. The new arithmetic and coverage arguments are in Lean. The research draft has not undergone independent human peer review.
+
+## Refinement
+
+[Exact mean gap](refinement.md) · [中文](refinement-zh.md) · [Quantitative stability and limiting densities](concentration.md) · [中文](concentration-zh.md)
+
+Run the checks under [Eleven sixths](#eleven-sixths) and [Sharp densities](#sharp-densities), including the earlier estimates they use. Then run the following from the repository root.
+
+```sh
+set -eo pipefail
+python3 -IBS average/check_refinement.py | diff -u average/check_refinement.txt -
+python3 -IBS average/check_concentration.py | diff -u average/check_concentration.txt -
+```
+
+The 78 statements in `Frankl.SmallBlocks` include [the transfers for every class size](../formal/Frankl/ClassRefinement.lean) and [the exact level interpretation](../formal/Frankl/BlockLevels.lean), both unconditional. [BlockCharts](../formal/Frankl/BlockCharts.lean) takes 50 bounds from `SignedGap.Inputs`, the seven in `DenseLimit.Plan` and 33 in `SmallBlocks.Charts`. The remaining estimate P11 from the density proof follows in Lean by `DenseLimit.from_quarter`. [SharpGlobal](../formal/Frankl/SharpGlobal.lean) proves the strict bound and the infimum for each fixed minimum count, under those hypotheses. The nine-row example and the approaching families are proved without the bounds.
+
+[check_refinement.py](check_refinement.py) compares the entries in the two languages with all 33 Lean hypotheses, the [certificate headers](refinement/) and the new [direct small-face tests](all_faces.cpp). In the latter, classes are counted using the incidence patterns of the rows contained in each cube point. The script also checks 2,000 additional leaves in two ways, first with outward rounding on the grid and then with an independent rational implementation. It reports [both upper bounds](check_refinement.txt) for each estimate. The new constraint on the second level is included in both calculations. The first propagates its lower endpoint to later levels immediately. The second imposes it only on level two and uses monotonicity. The 90 local inequalities account for $2737+332+2000=5069$ certificate leaves. The derivation of the certificate tests and their verification are external to Lean. The tests of all eligible faces through six dimensions provide a separate finite cross-check.
+
+The three supporting lines have a [Lean proof](../formal/Frankl/BlockAssembly.lean) with seventeen cases. The independent rational calculation in `check_refinement.py` uses 474 boxes. The [middle line](../formal/Frankl/BlockLine40.lean) has a stronger alternative used in the stability analysis.
+
+The 44 statements in `Frankl.MeanStability` use the same hypotheses for necessity. [MeanConcentration](../formal/Frankl/MeanConcentration.lean) proves the finite error bound. [DefectSpectrum](../formal/Frankl/DefectSpectrum.lean) and [MeanModels](../formal/Frankl/MeanModels.lean) give the classification, including constructions with no unused columns. The constructions satisfy the one-sided approximation condition without any of the 90 inputs. [check_concentration.py](check_concentration.py) uses exact powers and rational arithmetic for the [endpoint and small-count comparisons](check_concentration.txt). It checks the effect of 64 successive top-row additions for each of six starting sizes and constructs all the rows in the two smaller starting cases.

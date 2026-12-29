@@ -20,7 +20,7 @@ some element belongs to at least half the rows. One may also take $m$ in (1) to 
 
 This improves the [criterion at 1.71](sharp.md). It leaves the general Frankl conjecture open. The argument uses 24 local estimates with rational certificates. The [formal proof](../formal/Frankl/QuarterBound.lean) derives the result assuming precisely these estimates. Their justification in Section 2 and the certificate checks are outside the Lean kernel.
 
-The [sharp density construction](profile.md) limits arguments from (2) to $14/15+\tfrac12\log(16/5)$ at any fixed cutoff. [A matching lower bound](endpoint.md) holds at density at least one fifth and ten or more rows.
+The [sharp density construction](profile.md) limits arguments from (2) to $14/15+\tfrac12\log(16/5)$ at any fixed cutoff. [A matching lower bound](refinement.md) holds at every density and ten or more rows.
 
 ## 1. An internal statement
 

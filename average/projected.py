@@ -1,4 +1,4 @@
-"""Outward-rounded verification with a constraint on the first level.
+"""Outward-rounded verification with first and second level constraints.
 
 Run from the repository root with python3 -IBS average/projected.py.
 """
@@ -37,14 +37,17 @@ SPEC = {
 }
 
 
-def interval(a, b, h, w, v, depth, H, tree):
+def interval(a, b, h, w, v, depth, H, tree, second=None):
     check(type(depth) is type(H) is int and 2 <= depth <= 12 and 1 <= H < LIMIT)
     base, grid, _, c = mesh(depth, h, b)
     lower = b*w
     upper = min(v, h)
-    check(0 <= lower <= upper <= h)
-    unit = lcm(base, lower.denominator << depth, upper.denominator << depth)
-    x = sorted({i*(unit//base) for i in grid} | {int(lower*unit), int(upper*unit)})
+    lower2 = lower if second is None else b*second
+    check(0 <= lower <= upper <= h and lower <= lower2 <= h)
+    check(second is None or H >= 2)
+    unit = lcm(base, lower.denominator << depth, upper.denominator << depth,
+               lower2.denominator << depth)
+    x = sorted({i*(unit//base) for i in grid} | {int(lower*unit), int(upper*unit), int(lower2*unit)})
     gap = [boundary(i, unit, depth)-2*i for i in x]
     g = [2*max(0, i-unit//4) for i in x]
     check(min(gap) >= 0)
@@ -52,7 +55,7 @@ def interval(a, b, h, w, v, depth, H, tree):
     L = x.index(lower*unit)
     R = x.index(upper*unit)
     n = len(x)
-    stack = [(tree, [L]*H, [R]+[n-1]*(H-1))]
+    stack = [(tree, [L]+[x.index(lower2*unit)]*(H-1), [R]+[n-1]*(H-1))]
     worst = None
     leaves = 0
     while stack:

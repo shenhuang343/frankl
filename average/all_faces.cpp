@@ -155,6 +155,52 @@ struct Cube {
         if (17*h<=2*N) require(-100000*t<=471*N);
         if (37*h<=4*N) require(-100000*t<=437*N);
         if (10*h<=1*N) require(-100000*t<=400*N);
+        // Count points in blocks of size at most two directly by their rows.
+        int single=0, z=0;
+        for (Mask v=shadow(b);v;v&=v-1) {
+            Mask pattern=down[take(v)]&b;
+            int count=0;
+            for (int i=0;i<N;++i)
+                if ((down[i]&b)==pattern) ++count;
+            require(count>0);
+            if (count==1) ++single;
+            if (count<=2) ++z;
+        }
+        require(single==y && y<=z && z<=h);
+        // Entries of Charts, multiplied by 100000*N.
+        require(117000*j-100000*t<=1980*N);  // B17a
+        if (h<=40*y && 23*h<=400*z) require(117000*j-100000*t<=1650*N);  // B17b
+        if (33*h<=1000*y && 7*h<=100*z) require(117000*j-100000*t<=1150*N);  // B17c
+        if (h<=25*y && 17*h<=200*z) require(117000*j-100000*t<=500*N);  // B17d
+        if (43*h<=1000*y && 19*h<=200*z) require(117000*j-100000*t<=200*N);  // B17e
+        if (N<=64*h && 23*h<=500*y && h<=10*z) require(117000*j-100000*t<=0*N);  // B17n
+        if (9*h<=250*y && 3*h<=40*z) require(117000*j-100000*t<=780*N);  // B17q
+        if (3*h<=100*y && 13*h<=200*z) require(117000*j-100000*t<=1300*N);  // B17t
+        if (3*h<=25*y && 200*y<=23*N) require(217000*j-100000*t<=9125*N);  // D17
+        if (200*y<=23*N) require(217000*j-100000*t<=9400*N);  // D17a
+        if (4*h<=N) require(217000*j-100000*t<=7200*N);  // D17r
+        if (10*h<=3*N) require(217000*j-100000*t<=7900*N);  // D17s
+        if (5*h<=N) require(217000*j-100000*t<=4000*N);  // D17t
+        if (100*h<=23*N) require(217000*j-100000*t<=5700*N);  // D17v
+        if (N<=64*h && 11*h<=100*y) require(140000*j-100000*t<=0*N);  // B40n
+        if (6*h<=125*y && h<=10*z) require(140000*j-100000*t<=1580*N);  // B40q
+        if (11*h<=200*y && 11*h<=100*z) require(140000*j-100000*t<=1190*N);  // B40r
+        if (39*h<=1000*y && 2*h<=25*z) require(140000*j-100000*t<=1900*N);  // B40t
+        if (50*y<=3*N) require(240000*j-100000*t<=12900*N);  // D40b
+        if (25*h<=6*N) require(240000*j-100000*t<=7900*N);  // D40r
+        if (10*h<=3*N && 50*y<=11*N) require(240000*j-100000*t<=11500*N);  // D40s
+        if (40*h<=11*N && 50*y<=11*N) require(240000*j-100000*t<=10400*N);  // D40t
+        if (25*h<=8*N && 50*y<=11*N) require(240000*j-100000*t<=12750*N);  // D40v
+        if (50*y<=11*N) require(240000*j-100000*t<=13400*N);  // D40y
+        if (7*h<=200*y && 2*h<=25*z) require(160000*j-100000*t<=3300*N);  // B60l
+        if (39*h<=500*y && 27*h<=200*z) require(160000*j-100000*t<=2600*N);  // B60n
+        if (13*h<=250*y) require(160000*j-100000*t<=3000*N);  // B60q
+        if (13*h<=100*y) require(160000*j-100000*t<=680*N);  // B60s
+        if (h<=8*y && 17*h<=100*z) require(160000*j-100000*t<=850*N);  // B60w
+        if (25*h<=6*N) require(260000*j-100000*t<=10300*N);  // D60q
+        if (10*h<=3*N && 40*y<=9*N) require(260000*j-100000*t<=16000*N);  // D60s
+        if (100*y<=11*N) require(260000*j-100000*t<=17180*N);  // D60v
+        if (40*y<=9*N) require(260000*j-100000*t<=18000*N);  // D60y
     }
 
     void enumerate(Mask h, Mask mult) {
