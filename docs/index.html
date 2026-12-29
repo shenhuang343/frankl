@@ -300,6 +300,8 @@
   <div>
     <h2><a href="frankl-average.html">When the average set size is close to Reimer’s bound</a></h2>
     <p>Let <i>m</i> be the number of sets in a finite union-closed family containing a nonempty set. If the average set size is at most ½ log₂ <i>m</i> + 8/5, some point belongs to at least half the sets. Both quantities can also be computed after adjoining the empty set. The main implication has a Lean proof.</p>
+    <p>The <a href="https://github.com/shenhuang343/frankl/blob/main/average/profile.md">sharp constants under the internal condition</a> begin at a gap of 1.772369 above Reimer’s bound for density 5/16. The <a href="https://github.com/shenhuang343/frankl/blob/main/average/endpoint.md">extension to density at least one fifth</a> uses eight separately certified estimates.</p>
+
     <p>The <a href="https://github.com/shenhuang343/frankl/blob/main/average/quarter.md">7/4 criterion</a> gives a necessary total size of 4,757 for a hypothetical 731-set counterexample. Its Lean proof uses 24 local estimates with <a href="https://github.com/shenhuang343/frankl/blob/main/average/verification.md#seven-quarters">separate certificate checks</a>.</p>
 
     <p>The later <a href="https://github.com/shenhuang343/frankl/blob/main/average/sharp.md">1.71 criterion and six-row minimum</a> use five local estimates checked by rational certificates alongside a Lean induction.</p>
@@ -344,7 +346,7 @@
   <div class="label"><span>06</span> Verification</div>
   <div>
     <h2>Which results have Lean proofs?</h2>
-    <p>The <a href="https://github.com/shenhuang343/frankl/blob/main/formal/README.md">Lean 4 and Mathlib guide</a> lists completed proofs, including the entropy remainder and <a href="https://github.com/shenhuang343/frankl/blob/main/formal/Frankl/SignalFamily.lean#L173-L184">frequency bounds</a>. The recorded audit covers 3695 statements and six kernel checks. The density and size proofs also rely on written arguments and computational certificates.</p>
+    <p>The <a href="https://github.com/shenhuang343/frankl/blob/main/formal/README.md">Lean 4 and Mathlib guide</a> lists completed proofs, including the entropy remainder and <a href="https://github.com/shenhuang343/frankl/blob/main/formal/Frankl/SignalFamily.lean#L173-L184">frequency bounds</a>. The recorded audit covers 3811 statements and six kernel checks. The density and size proofs also rely on written arguments and computational certificates.</p>
     <div class="links">
       <a href="https://github.com/shenhuang343/frankl/blob/main/formal/Audit.lean">Audit list</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/formal/kernels.json">Kernel report</a>

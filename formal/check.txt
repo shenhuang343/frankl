@@ -15497,6 +15497,502 @@ Frankl.QuarterMean.exact_short.{u_1} {α : Type u_1} [DecidableEq α] {P : Frank
   (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (s : P ⊆ S.powerset) (e : S ∈ P)
   (m : 5 ≤ Finset.card P) :
   ∑ X ∈ P, X.card + 6 = 4 * Finset.card P ↔ S.card = 5 ∧ ∅ ∈ P ∧ (Frankl.QuarterMean.triples P).card = 3
+'Frankl.DenseLimit.own_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.number_singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.one_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.top_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.omission_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.dual_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.free_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.original_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.first_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.at_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.tenth_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.tenth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.third_inexact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.strict_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.target_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.knot37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.end_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.start_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.next_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.from_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.to_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.first_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.any_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.cap_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.cap_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.cap_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.cap_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.cap_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.cap_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.cap_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.fixed_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.fixed_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.lower_stats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.rising_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.preferred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.log_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.volume_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.Example.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.base_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.Example.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.Example.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.dense_glb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.dense_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.Score.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.across_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.force12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.force14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.use_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.base_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.knot39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.knot83' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.knot5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.continue_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.one_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.many_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.six_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.log_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.dimension_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.fifth_glb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.fifth_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.fits_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.high_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.next_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.next_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.insert_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.Segment.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.nested_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.cut_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.cut_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.cut_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.cut_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.upper_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.margin' depends on axioms: [propext]
+'Frankl.DenseLimit.loss_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.exact_stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.exact_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.density_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.exact_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.start_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.strict_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.Exact.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.Exact.plenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.loss_to_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.Exact.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DenseLimit.five_sixteenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.DenseLimit.own_generator.{u_1} {α : Type u_1} [DecidableEq α] (C : Frankl.CubeFamily α) (X : Finset α) :
+  X ∈ Frankl.gens C X
+Frankl.DenseLimit.alone.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {X V : Finset α}
+  (p : B ⊆ V.powerset) (c : Frankl.LocalWeights.Joined B) (x : X ∈ B) :
+  (Frankl.gens (Frankl.StopEvents.dual V B) (V \ X)).card = 1 ↔ X ∈ Frankl.FullRows.inside V B
+Frankl.DenseLimit.number_singles.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (c : Frankl.LocalWeights.Joined B) :
+  (Frankl.DenseLimit.singles (Frankl.StopEvents.dual V B)).card = Finset.card (Frankl.FullRows.inside V B)
+Frankl.DenseLimit.one_level.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α}
+  (p : C ⊆ V.powerset) : Frankl.LevelGap.level V C 1 = Frankl.DenseLimit.singles C
+Frankl.DenseLimit.top_height.{u_1} {α : Type u_1} [DecidableEq α] (C : Frankl.CubeFamily α) :
+  Frankl.LevelGap.height C 1 = ↑(Finset.card C) ∧
+    Frankl.LevelGap.height C (1 / 2) = ↑(Finset.card C) - ↑(Frankl.DenseLimit.singles C).card / 2
+Frankl.DenseLimit.omission_half.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α}
+  (p : C ⊆ V.powerset) :
+  2 * Frankl.MinimumShadow.cost C + ↑(Frankl.DenseLimit.singles C).card ≤ ↑(Frankl.ClassAverage.domain C).card
+Frankl.DenseLimit.dual_half.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (c : Frankl.LocalWeights.Joined B) :
+  2 * Frankl.MinimumShadow.cost (Frankl.StopEvents.dual V B) + ↑(Finset.card (Frankl.FullRows.inside V B)) ≤
+    ↑(Frankl.UnionImage.cone V B).card
+Frankl.DenseLimit.free_rate.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (A B : Frankl.CubeFamily α) :
+  Frankl.MinimumShadow.Admits V (Frankl.StopEvents.avoid V A B) 0 1
+Frankl.DenseLimit.original_charge.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (h : Frankl.LocalWeights.Stable A B) :
+  Frankl.LevelGap.change V (Frankl.StopEvents.dual V B) 1 - Frankl.MinimumShadow.cost (Frankl.StopEvents.dual V B) ≤
+    Frankl.MinimumShadow.surplus V B
+Frankl.DenseLimit.first_level.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α}
+  (p : C ⊆ V.powerset) (c : Frankl.Closed C) (h : 3 * (Frankl.ClassAverage.domain C).card ≤ 2 ^ V.card) :
+  2 * ↑(Finset.card C) +
+      min (↑(Frankl.DenseLimit.singles C).card / 2) (2 ^ V.card / 4 - ↑(Frankl.DenseLimit.singles C).card) ≤
+    Frankl.LevelGap.change V C 1
+Frankl.DenseLimit.nested.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (h : Frankl.LocalWeights.Stable A B) (s : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) :
+  2 * ↑(Finset.card B) +
+        min (↑(Finset.card (Frankl.FullRows.inside V B)) / 2)
+          (2 ^ V.card / 4 - ↑(Finset.card (Frankl.FullRows.inside V B))) -
+      (↑(Frankl.UnionImage.cone V B).card - ↑(Finset.card (Frankl.FullRows.inside V B))) / 2 ≤
+    Frankl.MinimumShadow.surplus V B
+Frankl.DenseLimit.both.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (c : Frankl.LocalWeights.Joined B) (s : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) :
+  2 * ↑(Finset.card B) - (↑(Frankl.UnionImage.cone V B).card - ↑(Finset.card (Frankl.FullRows.inside V B))) / 2 ≤
+      Frankl.MinimumShadow.surplus V B ∧
+    2 * ↑(Finset.card B) ≤ ↑(Frankl.UnionImage.cone V B).card + ↑(Finset.card (Frankl.FullRows.inside V B))
+Frankl.DenseLimit.at_three.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (c : Frankl.LocalWeights.Joined B) (s : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) :
+  3 * ↑(Finset.card B) - Frankl.MinimumShadow.surplus V B ≤ ↑(Frankl.UnionImage.cone V B).card
+Frankl.DenseLimit.tenth_large.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (h : Frankl.LocalWeights.Stable A B) (s : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card)
+  (l : 2 ^ V.card ≤ 9 * Finset.card (Frankl.FullRows.inside V B)) :
+  11 / 5 * ↑(Finset.card B) - Frankl.MinimumShadow.surplus V B ≤ 1 / 10 * 2 ^ V.card
+Frankl.DenseLimit.tenth.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (rule : Frankl.DenseLimit.SmallFirst α) (a : A ⊆ V.powerset) (p : B ⊆ V.powerset) (h : Frankl.LocalWeights.Stable A B)
+  (s : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) (d : Frankl.MinimumShadow.Controls V A B) :
+  11 / 5 * ↑(Finset.card B) - Frankl.MinimumShadow.surplus V B ≤ 1 / 10 * 2 ^ V.card
+Frankl.DenseLimit.third_inexact (n : ℕ) : ¬3 ∣ 2 ^ n
+Frankl.DenseLimit.strict_four {n m w x : ℕ} (s : 5 ≤ n) (d : Frankl.LevelGap.Discrete n m w)
+  (u : Frankl.FullRows.Bound (2 ^ n) m x) : 3 * ↑m ≤ 2 ^ n ∧ ↑n * ↑m - 2 * ↑w + 4 * ↑m < 2 / 3 * 2 ^ n
+Frankl.DenseLimit.four.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (V : Finset α) (s : 5 ≤ V.card) :
+  3 * ↑(P ∩ V.powerset).card ≤ 2 ^ V.card ∧
+    ↑V.card * ↑(P ∩ V.powerset).card - 2 * Frankl.AverageGap.mass (P ∩ V.powerset) + 4 * ↑(P ∩ V.powerset).card <
+      2 / 3 * 2 ^ V.card
+Frankl.DenseLimit.support.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.DenseLimit.SmallFirst α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P)
+  (V : Finset α) (s : 6 ≤ V.card) :
+  ↑V.card * ↑(P ∩ V.powerset).card - 2 * Frankl.AverageGap.mass (P ∩ V.powerset) + 16 / 5 * ↑(P ∩ V.powerset).card <
+    5 / 12 * 2 ^ V.card
+Frankl.DenseLimit.target_upper : Frankl.DenseLimit.target < 709 / 200
+Frankl.DenseLimit.knot37 : 100 / 53 ≤ Frankl.AverageGap.lg (37 / 10)
+Frankl.DenseLimit.end_line {n : ℕ} {m w d q l t u v : ℝ} (pos : 0 < m) (left : 0 < l) (between : l < t)
+  (low : l * m ≤ 2 ^ n) (high : 2 ^ n ≤ t * m) (lg₁ : u ≤ Frankl.AverageGap.lg l) (lg₂ : v ≤ Frankl.AverageGap.lg t)
+  (first : d * l ≤ u + (q - Frankl.DenseLimit.target)) (last : d * t ≤ v + (q - Frankl.DenseLimit.target))
+  (price : ↑n * m - 2 * w + q * m < d * 2 ^ n) : m * Frankl.AverageGap.lg m + Frankl.DenseLimit.target * m < 2 * w
+Frankl.DenseLimit.start_line {n : ℕ} {m w d q l t u v : ℝ} (pos : 0 < m) (left : 0 < l) (between : l < t)
+  (low : l * m ≤ 2 ^ n) (high : 2 ^ n ≤ t * m) (lg₁ : u ≤ Frankl.AverageGap.lg l) (lg₂ : v ≤ Frankl.AverageGap.lg t)
+  (first : d * l ≤ u + (q - 709 / 200)) (last : d * t ≤ v + (q - 709 / 200))
+  (price : ↑n * m - 2 * w + q * m ≤ d * 2 ^ n) : m * Frankl.AverageGap.lg m + Frankl.DenseLimit.target * m < 2 * w
+Frankl.DenseLimit.early {n : ℕ} {m w : ℝ} (lo : 3 * m ≤ 2 ^ n) (hi : 2 ^ n ≤ 16 / 5 * m)
+  (f : ↑n * m - 2 * w + 4 * m < 2 / 3 * 2 ^ n) : m * Frankl.AverageGap.lg m + Frankl.DenseLimit.target * m < 2 * w
+Frankl.DenseLimit.next_line {n : ℕ} {m w : ℝ} (lo : 16 / 5 * m ≤ 2 ^ n) (hi : 2 ^ n ≤ 37 / 10 * m)
+  (f : ↑n * m - 2 * w + 16 / 5 * m < 5 / 12 * 2 ^ n) : m * Frankl.AverageGap.lg m + Frankl.DenseLimit.target * m < 2 * w
+Frankl.DenseLimit.from_quarter.{u_1} {α : Type u_1} [DecidableEq α] (rule : Frankl.QuarterMean.Rule α) :
+  Frankl.DenseLimit.SmallFirst α
+Frankl.DenseLimit.to_gap.{u_1} {α : Type u_1} {P : Frankl.CubeFamily α} (p : 0 < Finset.card P)
+  (e :
+    ↑(Finset.card P) * Frankl.AverageGap.lg ↑(Finset.card P) + Frankl.DenseLimit.target * ↑(Finset.card P) <
+      2 * Frankl.AverageGap.mass P) :
+  Frankl.DenseLimit.target / 2 < Frankl.ClassAverage.gap P
+Frankl.DenseLimit.core.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (a : P ⊆ V.powerset) (s : 5 ≤ V.card)
+  (hi : 2 ^ V.card ≤ 16 / 5 * ↑(Finset.card P)) : Frankl.DenseLimit.target / 2 < Frankl.ClassAverage.gap P
+Frankl.DenseLimit.first_band.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (rule : Frankl.DenseLimit.SmallFirst α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P)
+  (a : P ⊆ V.powerset) (s : 6 ≤ V.card) (hi : 2 ^ V.card ≤ 37 / 10 * ↑(Finset.card P)) :
+  Frankl.DenseLimit.target / 2 < Frankl.ClassAverage.gap P
+Frankl.DenseLimit.any_model.{u_1} {α : Type u_1} [DecidableEq α] (k : ℕ) (V : Finset α) (p : V.card = 2 * k) :
+  ∃ P, Frankl.ClassAverage.Model V P
+Frankl.DenseLimit.cap_full.{u_1} {α : Type u_1} [DecidableEq α] {W : Finset α} {j x u : α} {D : Frankl.CubeFamily α}
+  (d : D ⊆ W.powerset) : Frankl.DenseLimit.capFamily W j u x D ⊆ (insert x (insert u (insert j W))).powerset
+Frankl.DenseLimit.cap_closed.{u_1} {α : Type u_1} [DecidableEq α] {W : Finset α} {j x u : α} {D : Frankl.CubeFamily α}
+  (p : Frankl.ClassAverage.High W D) : Frankl.LocalWeights.Joined (Frankl.DenseLimit.capFamily W j u x D)
+Frankl.DenseLimit.cap_upper.{u_1} {α : Type u_1} [DecidableEq α] {Y W : Finset α} {j x u : α} {D : Frankl.CubeFamily α}
+  (h : x ≠ u) (d : Y ⊆ insert x (insert u (insert j W))) (e : x ∈ Y) (f : u ∈ Y) :
+  Y ∈ Frankl.DenseLimit.capFamily W j u x D
+Frankl.DenseLimit.cap_stable.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {W : Finset α} {j x u : α}
+  {D : Frankl.CubeFamily α} (p : Frankl.ClassAverage.High W D) (f : A ⊆ (insert x (insert u (insert j W))).powerset)
+  (h : x ≠ u) (m : ∀ X ∈ A, u ∈ X) : Frankl.LocalWeights.Stable A (Frankl.DenseLimit.capFamily W j u x D)
+Frankl.DenseLimit.cap_hull.{u_1} {α : Type u_1} [DecidableEq α] {W : Finset α} {j x u : α} {D : Frankl.CubeFamily α}
+  (p : Frankl.ClassAverage.High W D) (hj : j ∉ W) (hu : u ∉ insert j W) (hx : x ∉ insert u (insert j W)) :
+  Frankl.UnionImage.cone (insert x (insert u (insert j W))) (Frankl.DenseLimit.capFamily W j u x D) ⊆
+    Frankl.DenseLimit.capFamily W j u x (Frankl.EdgeStability.stack j D D)
+Frankl.DenseLimit.cap_small.{u_1} {α : Type u_1} [DecidableEq α] {W : Finset α} {j x u : α} {D : Frankl.CubeFamily α}
+  (p : Frankl.ClassAverage.Model W D) (hj : j ∉ W) (hu : u ∉ insert j W) (hx : x ∉ insert u (insert j W)) :
+  3 * (Frankl.UnionImage.cone (insert x (insert u (insert j W))) (Frankl.DenseLimit.capFamily W j u x D)).card <
+    2 ^ (insert x (insert u (insert j W))).card
+Frankl.DenseLimit.cap_counts.{u_1} {α : Type u_1} [DecidableEq α] {W : Finset α} {j x u : α} {D : Frankl.CubeFamily α}
+  (p : Frankl.ClassAverage.Model W D) (hj : j ∉ W) (hu : u ∉ insert j W) (hx : x ∉ insert u (insert j W)) :
+  have B := Frankl.DenseLimit.capFamily W j u x D;
+  3 * Finset.card B + 1 = 7 * 2 ^ W.card ∧
+    3 * (2 * Frankl.AverageGap.mass B - (↑W.card + 3) * ↑(Finset.card B)) + 1 = 13 * 2 ^ W.card
+Frankl.DenseLimit.keep.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {j : α} (a : ∀ X ∈ A, j ∈ X)
+  (b : ∀ X ∈ B, j ∈ X) (i : α) (X : Finset α) : X ∈ Frankl.EdgeStability.stack i A B → j ∈ X
+Frankl.DenseLimit.fixed_product {r : ℕ} {D : Frankl.CubeFamily ℕ} {u : ℕ}
+  (h : Frankl.ClassAverage.Model (Finset.range r) D) (e : ∀ X ∈ D, u ∈ X) (t : ℕ) :
+  ∃ P Q, Frankl.Avoidance.ProductData r t (Finset.card D) P Q ∧ (∀ X ∈ P, u ∈ X) ∧ ∀ X ∈ Q, u ∈ X
+Frankl.DenseLimit.fixed_model {t : ℕ} (v : Even t) :
+  ∃ D, Frankl.ClassAverage.Model (Finset.range (t + 2)) D ∧ ∀ X ∈ D, t + 1 ∈ X
+Frankl.DenseLimit.lower_stats {t b : ℕ} {D L : Frankl.CubeFamily ℕ} (d : Frankl.Avoidance.ProductData (t + 2) t b D L)
+  (g : 3 * b + 1 = 2 ^ (t + 2)) (e : ∀ X ∈ L, t + 1 ∈ X) {j : ℕ} (f : j ∉ Finset.range (t + 2 + t)) :
+  have V := insert j (Finset.range (t + 2 + t));
+  have A := Frankl.EdgeStability.stack j L L;
+  Frankl.FullRows.Good V A ∧
+    (∀ X ∈ A, t + 1 ∈ X) ∧
+      3 * Finset.card A + 10 * 2 ^ t = 8 * 2 ^ (2 * t) + 2 ∧
+        3 * (2 * Frankl.AverageGap.mass A - (2 * ↑t + 3) * ↑(Finset.card A)) + 2 * ↑t =
+          6 * ↑(Finset.card A) + 8 * ↑t * 2 ^ t
+Frankl.DenseLimit.rising_tail {u x j t : ℕ} {V : Finset ℕ} (g : V.card = 2 * t + 3) (u0 : u ∈ V) (j0 : j ∈ V)
+  (x0 : x ∈ V) (e : x ≠ u) (f : x ≠ j) (l : u ≠ j) {A : Frankl.CubeFamily ℕ} (p : A ⊆ V.powerset) (k : ∀ X ∈ A, u ∈ X) :
+  ∃ B ⊆ V.powerset,
+    Frankl.LocalWeights.Stable A B ∧
+      3 * (Frankl.UnionImage.cone V B).card < 2 ^ V.card ∧
+        3 * B.card + 1 = 7 * 2 ^ (2 * t) ∧
+          3 * (2 * Frankl.AverageGap.mass B - (2 * ↑t + 3) * ↑B.card) + 1 = 13 * 2 ^ (2 * t)
+Frankl.DenseLimit.preferred {u t : ℕ} {A B : Frankl.CubeFamily ℕ} (i : ℕ) (k : ∀ X ∈ A, u ∈ X)
+  (l : 3 * Finset.card A + 10 * 2 ^ t = 8 * 2 ^ (2 * t) + 2) (r : 3 * Finset.card B + 1 = 7 * 2 ^ (2 * t)) (v : 4 ≤ t) :
+  Finset.card A + Finset.card B < 2 * Frankl.WeakBias.degree (Frankl.EdgeStability.stack i A B) u
+Frankl.DenseLimit.assemble {u t : ℕ} {A B : Frankl.CubeFamily ℕ} {V : Finset ℕ} {i : ℕ} (a : Frankl.FullRows.Good V A)
+  (b : B ⊆ V.powerset) (s : Frankl.LocalWeights.Stable A B) (h : 3 * (Frankl.UnionImage.cone V B).card < 2 ^ V.card)
+  (v : V.card = 2 * t + 3) (m : ∀ X ∈ A, u ∈ X) (hi : i ∉ V) (l : 3 * Finset.card A + 10 * 2 ^ t = 8 * 2 ^ (2 * t) + 2)
+  (r : 3 * Finset.card B + 1 = 7 * 2 ^ (2 * t))
+  (L :
+    3 * (2 * Frankl.AverageGap.mass A - (2 * ↑t + 3) * ↑(Finset.card A)) + 2 * ↑t =
+      6 * ↑(Finset.card A) + 8 * ↑t * 2 ^ t)
+  (R : 3 * (2 * Frankl.AverageGap.mass B - (2 * ↑t + 3) * ↑(Finset.card B)) + 1 = 13 * 2 ^ (2 * t)) :
+  Frankl.DenseLimit.Example t (insert i V) (Frankl.EdgeStability.stack i A B)
+Frankl.DenseLimit.examples {t : ℕ} (v : Even t) : ∃ V P, Frankl.DenseLimit.Example t V P
+Frankl.DenseLimit.log_ratio {m T : ℝ} (p : 0 < m) (v : m ≤ T) :
+  (Frankl.AverageGap.lg T - Frankl.AverageGap.lg m) * m ≤ 2 * (T - m)
+Frankl.DenseLimit.window {H m : ℝ} (h : 16 ≤ H) (c : 3 * m + 10 * H = 15 * H ^ 2 + 1) :
+  4 * H ^ 2 ≤ m ∧ m < 5 * H ^ 2 ∧ 16 * H ^ 2 ≤ 37 / 10 * m
+Frankl.DenseLimit.weighted {t H m T : ℝ} (a : 4 ≤ t) (b : 16 ≤ H) (c : 3 * m + 10 * H = 15 * H ^ 2 + 1)
+  (v : 3 * T + 10 * H + 2 * t = 28 * H ^ 2 + 8 * t * H) : T - 28 / 15 * m + 2 * (5 * H ^ 2 - m) < 6 * t * H
+Frankl.DenseLimit.error {t H m w : ℝ} (a : 4 ≤ t) (b : 16 ≤ H) (c : 3 * m + 10 * H = 15 * H ^ 2 + 1)
+  (v : 3 * (2 * w - (2 * t + 4) * m) + 10 * H + 2 * t = 28 * H ^ 2 + 8 * t * H)
+  (l : 2 * t + 4 = Frankl.AverageGap.lg (16 / 5) + Frankl.AverageGap.lg (5 * H ^ 2)) :
+  w / m - Frankl.AverageGap.lg m / 2 < Frankl.DenseLimit.target / 2 + t / H
+Frankl.DenseLimit.volume_log (r : ℕ) :
+  2 * ↑r + 4 = Frankl.AverageGap.lg (16 / 5) + Frankl.AverageGap.lg (5 * (2 ^ r) ^ 2)
+Frankl.DenseLimit.Example.size {r : ℕ} {U : Finset ℕ} {F : Frankl.CubeFamily ℕ} (h : Frankl.DenseLimit.Example r U F) :
+  3 * ↑(Finset.card F) + 10 * 2 ^ r = 15 * (2 ^ r) ^ 2 + 1
+Frankl.DenseLimit.base_large {r : ℕ} (v : 4 ≤ r) : 16 ≤ 2 ^ r
+Frankl.DenseLimit.Example.rate {r : ℕ} {U : Finset ℕ} {F : Frankl.CubeFamily ℕ} (h : Frankl.DenseLimit.Example r U F)
+  (v : 4 ≤ r) : Frankl.ClassAverage.gap F < Frankl.DenseLimit.target / 2 + ↑r / 2 ^ r
+Frankl.DenseLimit.Example.parameters {r : ℕ} {U : Finset ℕ} {F : Frankl.CubeFamily ℕ}
+  (h : Frankl.DenseLimit.Example r U F) (v : 4 ≤ r) :
+  r ≤ Finset.card F ∧ 2 ^ U.card ≤ 37 / 10 * ↑(Finset.card F) ∧ ↑(Finset.card F) < 5 / 16 * 2 ^ U.card
+Frankl.DenseLimit.sequence (m : ℕ) {ε : ℝ} (e : 0 < ε) :
+  ∃ V P,
+    Frankl.FullRows.Good V P ∧
+      6 ≤ V.card ∧
+        2 ^ V.card ≤ 37 / 10 * ↑(Finset.card P) ∧
+          ↑(Finset.card P) < 5 / 16 * 2 ^ V.card ∧
+            m < Finset.card P ∧
+              (∃ i, Finset.card P < 2 * Frankl.WeakBias.degree P i) ∧
+                Frankl.ClassAverage.gap P < Frankl.DenseLimit.target / 2 + ε
+Frankl.DenseLimit.ceiling (m : ℕ) {x : ℝ} (g : x ∈ lowerBounds (Frankl.DenseLimit.denseValues m)) :
+  x ≤ Frankl.DenseLimit.target / 2
+Frankl.DenseLimit.dense_glb (rule : Frankl.DenseLimit.SmallFirst ℕ) (m : ℕ) :
+  IsGLB (Frankl.DenseLimit.denseValues m) (Frankl.DenseLimit.target / 2)
+Frankl.DenseLimit.dense_infimum (rule : Frankl.DenseLimit.SmallFirst ℕ) (m : ℕ) :
+  sInf (Frankl.DenseLimit.denseValues m) = 14 / 15 + Frankl.AverageGap.lg (16 / 5) / 2
+Frankl.DenseLimit.Score.upper {N b T h y : ℝ} (s : Frankl.DenseLimit.Score N h y b T) :
+  14 / 5 * b - T ≤ 11 / 40 * N ∧ 14 / 5 * b - T ≤ 3 / 4 * h + 1 / 40 * N
+Frankl.DenseLimit.across_pair.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∉ V) (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) (s : Frankl.LocalWeights.Stable A B) :
+  Frankl.DenseLimit.Pair (2 ^ V.card) ↑(Frankl.UnionImage.cone V B).card ↑(Finset.card (Frankl.FullRows.inside V B))
+    ↑(Finset.card (Frankl.FullRows.inside V A))
+    ↑(Finset.card (Frankl.FullRows.inside (insert i V) (Frankl.EdgeStability.stack i A B)))
+Frankl.DenseLimit.force12 {N a b T E h y x X : ℝ} (s : Frankl.DenseLimit.Score N h y b T)
+  (g : Frankl.DenseLimit.Base N a E x) (p : Frankl.DenseLimit.Pair N h y x X)
+  (e : 5797 / 10000 * (2 * N) < E + 24 / 5 * a + (14 / 5 * b - T)) : 12 / 100 * (2 * N) ≤ X
+Frankl.DenseLimit.force14 {N a b T E h y x X : ℝ} (s : Frankl.DenseLimit.Score N h y b T)
+  (g : Frankl.DenseLimit.Base N a E x) (p : Frankl.DenseLimit.Pair N h y x X)
+  (e : 5937 / 10000 * (2 * N) < E + 24 / 5 * a + (14 / 5 * b - T)) : 14 / 100 * (2 * N) ≤ X
+Frankl.DenseLimit.use_lower {N a b T E h y x X : ℝ} (s : Frankl.DenseLimit.Score N h y b T)
+  (p : Frankl.DenseLimit.Pair N h y x X) (g : Frankl.DenseLimit.Lower N a E x) :
+  Frankl.DenseLimit.Bounds (2 * N) (a + b) (E + a - (T + b))
+Frankl.DenseLimit.scores.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (s : Frankl.DenseLimit.Inputs α) (a : A ⊆ V.powerset) (p : B ⊆ V.powerset) (h : Frankl.LocalWeights.Stable A B)
+  (d : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) (c : Frankl.MinimumShadow.Controls V A B) :
+  Frankl.DenseLimit.Score (2 ^ V.card) (↑(Frankl.UnionImage.cone V B).card)
+    (↑(Finset.card (Frankl.FullRows.inside V B))) (↑(Finset.card B)) (Frankl.MinimumShadow.surplus V B)
+Frankl.DenseLimit.base_five {n m w : ℕ} (s : n = 5) (d : Frankl.LevelGap.Discrete n m w) :
+  ↑n * ↑m - 2 * ↑w + 24 / 5 * ↑m ≤ 884 / 1000 * 2 ^ n
+Frankl.DenseLimit.base.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (s : Frankl.DenseLimit.SmallFirst α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (V : Finset α)
+  (k : 5 ≤ V.card) :
+  Frankl.DenseLimit.Base (2 ^ V.card) (↑(P ∩ V.powerset).card)
+    (↑V.card * ↑(P ∩ V.powerset).card - 2 * Frankl.AverageGap.mass (P ∩ V.powerset))
+    ↑(Finset.card (Frankl.FullRows.inside V (P ∩ V.powerset)))
+Frankl.DenseLimit.lower.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} (s : Frankl.DenseLimit.Inputs α)
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (V : Finset α) (k : 6 ≤ V.card) :
+  Frankl.DenseLimit.Lower (2 ^ V.card) (↑(P ∩ V.powerset).card)
+    (↑V.card * ↑(P ∩ V.powerset).card - 2 * Frankl.AverageGap.mass (P ∩ V.powerset))
+    ↑(Finset.card (Frankl.FullRows.inside V (P ∩ V.powerset)))
+Frankl.DenseLimit.region.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} (s : Frankl.DenseLimit.Inputs α)
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (V : Finset α) (k : 7 ≤ V.card) :
+  Frankl.DenseLimit.Bounds (2 ^ V.card) (↑(P ∩ V.powerset).card)
+    (↑V.card * ↑(P ∩ V.powerset).card - 2 * Frankl.AverageGap.mass (P ∩ V.powerset))
+Frankl.DenseLimit.knot39 : 53 / 27 ≤ Frankl.AverageGap.lg (39 / 10)
+Frankl.DenseLimit.knot83 : 232 / 113 ≤ Frankl.AverageGap.lg (83 / 20)
+Frankl.DenseLimit.knot5 : 65 / 28 ≤ Frankl.AverageGap.lg 5
+Frankl.DenseLimit.continue_five {n : ℕ} {m w : ℝ} (d : Frankl.DenseLimit.Bounds (2 ^ n) m (↑n * m - 2 * w))
+  (lo : 37 / 10 * m ≤ 2 ^ n) (hi : 2 ^ n ≤ 5 * m) : m * Frankl.AverageGap.lg m + Frankl.DenseLimit.target * m < 2 * w
+Frankl.DenseLimit.one_fifth.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (s : Frankl.DenseLimit.Inputs α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P)
+  (a : P ⊆ V.powerset) (k : 7 ≤ V.card) (hi : 2 ^ V.card ≤ 5 * ↑(Finset.card P)) :
+  Frankl.DenseLimit.target / 2 < Frankl.ClassAverage.gap P
+Frankl.DenseLimit.many_inside.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  (cl : Frankl.LocalWeights.Joined A) (r : Frankl.ConeGap.Reduces A) (p : A ⊆ V.powerset) (f : V.card = 5)
+  (m : 9 ≤ Finset.card A) : 5 ≤ Finset.card (Frankl.FullRows.inside V A)
+Frankl.DenseLimit.six_numerator {a b u v : ℕ} {h y x z : ℝ} (d : Frankl.LevelGap.Discrete 5 a u)
+  (p : Frankl.DenseLimit.Pair (2 ^ 5) h y x z) (g : Frankl.DenseLimit.Score (2 ^ 5) h y (↑b) (2 * ↑v - 5 * ↑b))
+  (f : 9 ≤ a → 5 ≤ x) : 9 * (a + b) ≤ 2 * (u + v + b) + 22
+Frankl.DenseLimit.numerator.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (s : Frankl.DenseLimit.Inputs α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P)
+  (p : P ⊆ V.powerset) (f : V.card = 6) : 9 * Finset.card P ≤ 2 * ∑ X ∈ P, X.card + 22
+Frankl.DenseLimit.log_weight {m : ℕ} (p : 0 < m) :
+  Real.log ((16 * ↑m) ^ (15 * m) * 2 ^ (28 * m)) =
+    15 * (↑m * Frankl.AverageGap.lg ↑m + Frankl.DenseLimit.target * ↑m) * Real.log 2 + 15 * ↑m * Real.log 5
+Frankl.DenseLimit.compare {m w : ℕ} (p : 0 < m) :
+  ↑m * Frankl.AverageGap.lg ↑m + Frankl.DenseLimit.target * ↑m < 2 * ↑w ↔
+    (16 * m) ^ (15 * m) * 2 ^ (28 * m) < 5 ^ (15 * m) * 2 ^ (30 * w)
+Frankl.DenseLimit.sample {m w a : ℕ} (p : 0 < m) (t : (16 * m) ^ (15 * m) * 2 ^ (28 * m) < 5 ^ (15 * m) * 2 ^ (30 * a))
+  (h : a ≤ w) : ↑m * Frankl.AverageGap.lg ↑m + Frankl.DenseLimit.target * ↑m < 2 * ↑w
+Frankl.DenseLimit.initial {m w : ℕ} (p : 10 ≤ m) (u : m ≤ 19) (a : 9 * m ≤ 2 * w + 22) (b : 4 * m ≤ w + 5) :
+  ↑m * Frankl.AverageGap.lg ↑m + Frankl.DenseLimit.target * ↑m < 2 * ↑w
+Frankl.DenseLimit.dimension_six.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (s : Frankl.DenseLimit.Inputs α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P)
+  (p : P ⊆ V.powerset) (f : V.card = 6) (m : 10 ≤ Finset.card P) :
+  Frankl.DenseLimit.target / 2 < Frankl.ClassAverage.gap P
+Frankl.DenseLimit.fifth.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (s : Frankl.DenseLimit.Inputs α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P)
+  (p : P ⊆ V.powerset) (m : 10 ≤ Finset.card P) (hi : 2 ^ V.card ≤ 5 * ↑(Finset.card P)) :
+  Frankl.DenseLimit.target / 2 < Frankl.ClassAverage.gap P
+Frankl.DenseLimit.fifth_glb (s : Frankl.DenseLimit.Inputs ℕ) (m : ℕ) :
+  IsGLB (Frankl.DenseLimit.fifthValues m) (Frankl.DenseLimit.target / 2)
+Frankl.DenseLimit.fifth_infimum (s : Frankl.DenseLimit.Inputs ℕ) (m : ℕ) :
+  sInf (Frankl.DenseLimit.fifthValues m) = 14 / 15 + Frankl.AverageGap.lg (16 / 5) / 2
+Frankl.DenseLimit.fits_cone.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {V : Finset α}
+  (b : B ⊆ V.powerset) : B ⊆ Frankl.UnionImage.cone V B
+Frankl.DenseLimit.high_cone.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (B : Frankl.CubeFamily α) :
+  Frankl.ClassAverage.High V (Frankl.UnionImage.cone V B)
+Frankl.DenseLimit.next_set.{u_1} {α : Type u_1} [DecidableEq α] {B H : Frankl.CubeFamily α} {V : Finset α}
+  (f : Frankl.ClassAverage.High V H) (d : B ⊆ H) (e : Finset.card B < Finset.card H) :
+  ∃ X ∈ H, X ∉ B ∧ ∀ Y ⊆ V, X ⊆ Y → Y ∈ insert X B
+Frankl.DenseLimit.next_shadow.{u_1} {α : Type u_1} [DecidableEq α] {B : Frankl.CubeFamily α} {V : Finset α}
+  (b : B ⊆ V.powerset) (g : 3 * (Frankl.UnionImage.cone V B).card < 2 ^ V.card)
+  (s : 3 * (Finset.card B + 1) < 2 ^ V.card) :
+  ∃ X ⊆ V, X ∉ B ∧ (∀ Y ⊆ V, X ⊆ Y → Y ∈ insert X B) ∧ 3 * (Frankl.UnionImage.cone V (insert X B)).card < 2 ^ V.card
+Frankl.DenseLimit.insert_stable.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {X V : Finset α}
+  (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) (s : Frankl.LocalWeights.Stable A B) (e : X ⊆ V)
+  (p : ∀ Y ⊆ V, X ⊆ Y → Y ∈ insert X B) : Frankl.LocalWeights.Stable A (insert X B)
+Frankl.DenseLimit.fill.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ V.powerset) (b : B ⊆ V.powerset) (s : Frankl.LocalWeights.Stable A B)
+  (h : 3 * (Frankl.UnionImage.cone V B).card < 2 ^ V.card) (m : ℕ) (k : Finset.card B ≤ m) (v : 3 * m < 2 ^ V.card) :
+  ∃ C,
+    B ⊆ C ∧
+      C ⊆ V.powerset ∧
+        Frankl.LocalWeights.Stable A C ∧
+          3 * (Frankl.UnionImage.cone V C).card < 2 ^ V.card ∧
+            Finset.card C = m ∧ Frankl.AverageGap.mass C ≤ Frankl.AverageGap.mass B + ↑V.card * (↑m - ↑(Finset.card B))
+Frankl.DenseLimit.Segment.extend.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i j : α} {E : Frankl.CubeFamily α}
+  {r : ℕ} (h : Frankl.DenseLimit.Segment V E r) (hi : i ∉ V) (hj : j ∉ insert i V) :
+  Frankl.DenseLimit.Segment (insert j (insert i V))
+    (Frankl.EdgeStability.stack j ∅ (Frankl.EdgeStability.stack i E V.powerset)) r
+Frankl.DenseLimit.nested_models.{u_1} {α : Type u_1} [DecidableEq α] (k r : ℕ) (W : Finset α)
+  (p : W.card = 2 * (k + r)) : ∃ D E, Frankl.ClassAverage.Model W D ∧ Frankl.DenseLimit.Segment W E r ∧ E ⊆ D
+Frankl.DenseLimit.cut_full.{u_1} {α : Type u_1} [DecidableEq α] {W : Finset α} {j : α} {E D : Frankl.CubeFamily α}
+  {x u : α} (d : Frankl.ClassAverage.High W D) (e : Frankl.ClassAverage.High W E) :
+  Frankl.DenseLimit.inset W j u x D E ⊆ (insert x (insert u (insert j W))).powerset
+Frankl.DenseLimit.cut_stable.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {W : Finset α} {j : α}
+  {E D : Frankl.CubeFamily α} {x u : α} (d : Frankl.ClassAverage.High W D) (e : Frankl.ClassAverage.High W E)
+  (p : A ⊆ (insert x (insert u (insert j W))).powerset) (h : x ≠ u) (m : ∀ X ∈ A, u ∈ X) :
+  Frankl.LocalWeights.Stable A (Frankl.DenseLimit.inset W j u x D E)
+Frankl.DenseLimit.cut_small.{u_1} {α : Type u_1} [DecidableEq α] {W : Finset α} {j : α} {E D : Frankl.CubeFamily α}
+  {x u : α} (d : Frankl.ClassAverage.Model W D) (e : E ⊆ D) (hj : j ∉ W) (hu : u ∉ insert j W)
+  (hx : x ∉ insert u (insert j W)) :
+  3 * (Frankl.UnionImage.cone (insert x (insert u (insert j W))) (Frankl.DenseLimit.inset W j u x D E)).card <
+    2 ^ (insert x (insert u (insert j W))).card
+Frankl.DenseLimit.cut_counts.{u_1} {α : Type u_1} [DecidableEq α] {W : Finset α} {j : α} {E D : Frankl.CubeFamily α}
+  {r : ℕ} {x u : α} (p : Frankl.ClassAverage.Model W D) (e : Frankl.DenseLimit.Segment W E r) (hj : j ∉ W)
+  (hu : u ∉ insert j W) (hx : x ∉ insert u (insert j W)) :
+  have B := Frankl.DenseLimit.inset W j u x D E;
+  3 * Finset.card B + 2 ^ (2 * r) + 1 = 8 * 2 ^ W.card ∧
+    3 * (2 * Frankl.AverageGap.mass B - (↑W.card + 3) * ↑(Finset.card B)) + 3 * 2 ^ (2 * r) + 1 = 16 * 2 ^ W.card
+Frankl.DenseLimit.upper_cut {u x j t k r : ℕ} (tk : t = k + r) {V : Finset ℕ} (g : V.card = 2 * t + 3) (u0 : u ∈ V)
+  (j0 : j ∈ V) (x0 : x ∈ V) (e : x ≠ u) (f : x ≠ j) (l : u ≠ j) {A : Frankl.CubeFamily ℕ} (p : A ⊆ V.powerset)
+  (fixed : ∀ X ∈ A, u ∈ X) :
+  ∃ B ⊆ V.powerset,
+    Frankl.LocalWeights.Stable A B ∧
+      3 * (Frankl.UnionImage.cone V B).card < 2 ^ V.card ∧
+        3 * B.card + 2 ^ (2 * r) + 1 = 8 * 2 ^ (2 * t) ∧
+          3 * (2 * Frankl.AverageGap.mass B - (2 * ↑t + 3) * ↑B.card) + 3 * 2 ^ (2 * r) + 1 = 16 * 2 ^ (2 * t)
+Frankl.DenseLimit.margin {t r : ℕ} (v : t + 6 ≤ 2 * r) : 64 * 2 ^ t ≤ 2 ^ (2 * r)
+Frankl.DenseLimit.loss_control {a b c h z y d n w f : ℝ} (p : 0 ≤ n) (low : 3 * a + 10 * h = 8 * y + 2)
+  (up : 3 * b + z + 1 = 8 * y) (add : 3 * (c - b) + 1 = 10 * h)
+  (l : 3 * (2 * d - (2 * n + 3) * a) + 2 * n = 6 * a + 8 * n * h)
+  (r : 3 * (2 * w - (2 * n + 3) * b) + 3 * z + 1 = 16 * y) (q : f ≤ w + (2 * n + 3) * (c - b)) :
+  3 * (2 * (d + f + c) - (2 * n + 8) * (a + c)) + 32 * y ≤ (30 + 28 * n) * h
+Frankl.DenseLimit.exact_stack {u t r : ℕ} {A B : Frankl.CubeFamily ℕ} {V : Finset ℕ} {i d : ℕ}
+  (a : Frankl.FullRows.Good V A) (b : B ⊆ V.powerset) (s : Frankl.LocalWeights.Stable A B)
+  (h : 3 * (Frankl.UnionImage.cone V B).card < 2 ^ V.card) (v : V.card = 2 * t + 3) (m : ∀ X ∈ A, u ∈ X) (hi : i ∉ V)
+  (l : 3 * Finset.card A + 10 * 2 ^ t = 8 * 2 ^ (2 * t) + 2) (w : 3 * Finset.card B + 2 ^ (2 * r) + 1 = 8 * 2 ^ (2 * t))
+  (L :
+    3 * (2 * Frankl.AverageGap.mass A - (2 * ↑t + 3) * ↑(Finset.card A)) + 2 * ↑t =
+      6 * ↑(Finset.card A) + 8 * ↑t * 2 ^ t)
+  (R : 3 * (2 * Frankl.AverageGap.mass B - (2 * ↑t + 3) * ↑(Finset.card B)) + 3 * 2 ^ (2 * r) + 1 = 16 * 2 ^ (2 * t))
+  (e : t + 6 ≤ 2 * r) (q : 3 * d + 1 = 10 * 2 ^ t) : ∃ P, Frankl.DenseLimit.Exact t r (insert i V) P
+Frankl.DenseLimit.exact_examples {t k r : ℕ} (tk : t = k + r) (e0 : t + 6 ≤ 2 * r) (v : Even t) :
+  ∃ V P, Frankl.DenseLimit.Exact t r V P
+Frankl.DenseLimit.interval (k : ℕ) : 5 / 16 ≤ Frankl.DenseLimit.density k ∧ Frankl.DenseLimit.density k < 1 / 3
+Frankl.DenseLimit.density_first : Frankl.DenseLimit.density 0 = 5 / 16
+Frankl.DenseLimit.exact_parameter {k r t : ℕ} {m : ℝ} (tk : t = k + r) (e : 3 * m + 2 ^ (2 * r) = 16 * 2 ^ (2 * t)) :
+  m = Frankl.DenseLimit.density k * 2 ^ (2 * t + 4)
+Frankl.DenseLimit.antitone {a b : ℝ} (l : 3 ≤ a) (u : a ≤ b) : Frankl.DenseLimit.shape b ≤ Frankl.DenseLimit.shape a
+Frankl.DenseLimit.start_dim {k r t : ℕ} (p : Frankl.LevelGap.Discrete t k r) (u : 2 ≤ k) (h : t ≤ 4) :
+  16 * k < 5 * 2 ^ t
+Frankl.DenseLimit.normalized {t : ℕ} {m : ℝ} (p : 0 < m) {w : ℝ} (f : ↑t * m - 2 * w + 4 * m < 2 / 3 * 2 ^ t) :
+  Frankl.DenseLimit.shape (2 ^ t / m) < w / m - Frankl.AverageGap.lg m / 2
+Frankl.DenseLimit.strict_lower.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (p : P ⊆ V.powerset) (u : 2 ≤ Finset.card P)
+  (k : ℕ) (e : Frankl.DenseLimit.density k * 2 ^ V.card ≤ ↑(Finset.card P)) :
+  Frankl.DenseLimit.shape (1 / Frankl.DenseLimit.density k) < Frankl.ClassAverage.gap P
+Frankl.DenseLimit.Exact.fraction {k r t : ℕ} {S : Finset ℕ} {P : Frankl.CubeFamily ℕ}
+  (h : Frankl.DenseLimit.Exact t r S P) (tk : t = k + r) : ↑(Finset.card P) = Frankl.DenseLimit.density k * 2 ^ S.card
+Frankl.DenseLimit.Exact.plenty {k r t : ℕ} {S : Finset ℕ} {P : Frankl.CubeFamily ℕ}
+  (h : Frankl.DenseLimit.Exact t r S P) (tk : t = k + r) : 5 * (2 ^ t) ^ 2 ≤ ↑(Finset.card P) ∧ t ≤ Finset.card P
+Frankl.DenseLimit.loss_to_gap {t : ℕ} {m w : ℝ} (e : 4 ≤ t) (u : 5 * (2 ^ t) ^ 2 ≤ m)
+  (f : 3 * (2 * w - (2 * ↑t + 8) * m) + 32 * 2 ^ (2 * t) ≤ (30 + 28 * ↑t) * 2 ^ t) :
+  w / m - Frankl.AverageGap.lg m / 2 < Frankl.DenseLimit.shape (2 ^ (2 * t + 4) / m) + 2 * ↑t / 2 ^ t
+Frankl.DenseLimit.Exact.rate {k r t : ℕ} {S : Finset ℕ} {P : Frankl.CubeFamily ℕ} (h : Frankl.DenseLimit.Exact t r S P)
+  (tk : t = k + r) (e : 4 ≤ t) :
+  Frankl.ClassAverage.gap P < Frankl.DenseLimit.shape (1 / Frankl.DenseLimit.density k) + 2 * ↑t / 2 ^ t
+Frankl.DenseLimit.near (k m : ℕ) {ε : ℝ} (e : 0 < ε) :
+  ∃ V P,
+    Frankl.FullRows.Good V P ∧
+      2 ≤ Finset.card P ∧
+        m < Finset.card P ∧
+          ↑(Finset.card P) = Frankl.DenseLimit.density k * 2 ^ V.card ∧
+            (∃ i, Finset.card P < 2 * Frankl.WeakBias.degree P i) ∧
+              Frankl.ClassAverage.gap P < Frankl.DenseLimit.shape (1 / Frankl.DenseLimit.density k) + ε
+Frankl.DenseLimit.sharp (k m : ℕ) (exact : Bool) :
+  IsGLB (Frankl.DenseLimit.values k m exact) (Frankl.DenseLimit.shape (1 / Frankl.DenseLimit.density k)) ∧
+    Frankl.DenseLimit.shape (1 / Frankl.DenseLimit.density k) ∉ Frankl.DenseLimit.values k m exact
+Frankl.DenseLimit.optimal (k m : ℕ) (exact : Bool) :
+  sInf (Frankl.DenseLimit.values k m exact) =
+    2 - 1 / (3 * Frankl.DenseLimit.density k) + Frankl.AverageGap.lg (1 / Frankl.DenseLimit.density k) / 2
+Frankl.DenseLimit.five_sixteenths (m : ℕ) (exact : Bool) :
+  sInf (Frankl.DenseLimit.values 0 m exact) = 14 / 15 + Frankl.AverageGap.lg (16 / 5) / 2
 replaying Frankl
 replaying Frankl.RealizedCritical
 replaying Frankl.SignalSign
@@ -15543,6 +16039,7 @@ replaying Frankl.TestLists
 replaying Frankl.SignatureBands
 replaying Frankl.Hidden
 replaying Frankl.SignalGram
+replaying Frankl.DenseProfile
 replaying Frankl.BoxExtension
 replaying Frankl.Cone
 replaying Frankl.TraceTotals
@@ -15598,6 +16095,7 @@ replaying Frankl.Window
 replaying Frankl.TracePolynomial
 replaying Frankl.RelativeRows
 replaying Frankl.MeanCriterion
+replaying Frankl.DenseScores
 replaying Frankl.SparseFailure
 replaying Frankl.SignalHistory
 replaying Frankl.CopyLabels
@@ -15647,12 +16145,14 @@ replaying Frankl.EightFaces
 replaying Frankl.RelativeWaste
 replaying Frankl.SidePair
 replaying Frankl.TemplateBudget
+replaying Frankl.DensePower
 replaying Frankl.BoundarySum
 replaying Frankl.ThirdSharp
 replaying Frankl.MinimumProjection
 replaying Frankl.HeightBands
 replaying Frankl.RankLoss
 replaying Frankl.PriceLists
+replaying Frankl.DenseEdge
 replaying Frankl.FiveBottom
 replaying Frankl.GoldenLogs
 replaying Frankl.AsymmetricGap
@@ -15672,6 +16172,7 @@ replaying Frankl.IntegralSlack
 replaying Frankl.ReadP3
 replaying Frankl.MarkedArrow
 replaying Frankl.FinitePrices
+replaying Frankl.DenseUpper
 replaying Frankl.CentralArithmetic
 replaying Frankl.SecondScale
 replaying Frankl.LayerCases
@@ -15702,7 +16203,9 @@ replaying Frankl.ThreeRoles
 replaying Frankl.LabelledMatch
 replaying Frankl.PowerGap
 replaying Frankl.CutInduction
+replaying Frankl.DenseRange
 replaying Frankl.MixedRoles
+replaying Frankl.DenseGap
 replaying Frankl.Harris
 replaying Frankl.ClassInduction
 replaying Frankl.CommonCoarse
@@ -15718,6 +16221,7 @@ replaying Frankl.QuarterCuts
 replaying Frankl.MixedCounts
 replaying Frankl.SecondSum
 replaying Frankl.GoldenRemainder
+replaying Frankl.DyadicDensity
 replaying Frankl.FourSums
 replaying Frankl.SixTail
 replaying Frankl.SlotTotals
@@ -15769,6 +16273,7 @@ replaying Frankl.CommonBinary
 replaying Frankl.HalfCube
 replaying Frankl.MeanEnvelope
 replaying Frankl.LevelCrossing
+replaying Frankl.NestedModels
 replaying Frankl.MeanIncrement
 replaying Frankl.CommonFamily
 replaying Frankl.TriangleCondition
@@ -15786,6 +16291,7 @@ replaying Frankl.SignalSplit
 replaying Frankl.WitnessChains
 replaying Frankl.GroupProducts
 replaying Frankl.LocalLabels
+replaying Frankl.DenseExample
 replaying Frankl.LocalRows
 replaying Frankl.TriangleFrame
 replaying Frankl.RankDefect
@@ -15808,6 +16314,7 @@ replaying Frankl.UniformLoss
 replaying Frankl.RayleighPrice
 replaying Frankl.CubeOutside
 replaying Frankl.DyadicCube
+replaying Frankl.DenseLower
 replaying Frankl.Multiple
 replaying Frankl.SingleTests
 replaying Frankl.SmallColumns
@@ -15832,6 +16339,7 @@ replaying Frankl.TagLift
 replaying Frankl.Profile
 replaying Frankl.FaceNetwork
 replaying Frankl.Reserve
+replaying Frankl.FillUpper
 replaying Frankl.PairCurve
 replaying Frankl.PetalGrowth
 replaying Frankl.MissingRow
@@ -15846,6 +16354,7 @@ replaying Frankl.TraceFC
 replaying Frankl.ShadowScores
 replaying Frankl.AssembleRows
 replaying Frankl.TripleD4
+replaying Frankl.TenthScore
 replaying Frankl.Grouping
 replaying Frankl.BiasStep
 replaying Frankl.DropRows
@@ -15857,6 +16366,7 @@ replaying Frankl.BalancedEnergy
 replaying Frankl.StopTail
 replaying Frankl.TwoDegrees
 replaying Frankl.DoubleBudget
+replaying Frankl.DenseInfimum
 replaying Frankl.Shortfall
 replaying Frankl.TableLift
 replaying Frankl.TriangleWedge
@@ -15867,6 +16377,7 @@ replaying Frankl.QuarterTest
 replaying Frankl.QuarterKnots
 replaying Frankl.FourCharges
 replaying Frankl.SparseCharge
+replaying Frankl.DenseError
 replaying Frankl.RankTransfer
 replaying Frankl.SpectralError
 replaying Frankl.PetalDeficit
@@ -15964,6 +16475,7 @@ replaying Frankl.PairSign
 replaying Frankl.EnoughChoices
 replaying Frankl.IntervalLoss
 replaying Frankl.ExitRule
+replaying Frankl.DenseSix
 replaying Frankl.QuarterShort
 replaying Frankl.FaceExtensions
 replaying Frankl.TwoMarks
@@ -15973,6 +16485,8 @@ replaying Frankl.EdgeSignature
 replaying Frankl.InsideSharp
 replaying Frankl.TriangleOrder
 replaying Frankl.DegreePlan
+replaying Frankl.SingletonLevel
+replaying Frankl.DenseFill
 replaying Frankl.TriangleMean
 replaying Frankl.ReachRows
 replaying Frankl.CutMix

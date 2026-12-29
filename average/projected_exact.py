@@ -43,8 +43,12 @@ Q1c 10000 * 270 10000 100"""
 def backwards(row):
     name, *words = row.split()
     args = [F(1, 3) if word == "*" else F(int(word), 10000) for word in words]
+    return check(name, args, ROOT/"projection")
+
+
+def check(name, args, folder):
     u, cap, minimum, bound, target = args
-    stated, parts = json.loads((ROOT/"projection"/(name+".json")).read_text())
+    stated, parts = json.loads((folder/(name+".json")).read_text())
     assert list(map(F, stated)) == args
     lo = F(0)
     count = 0

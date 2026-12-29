@@ -7424,3 +7424,236 @@ import Frankl
 #check Frankl.QuarterMean.five_only
 #check Frankl.QuarterMean.next_integer
 #check Frankl.QuarterMean.exact_short
+
+#print axioms Frankl.DenseLimit.own_generator
+#print axioms Frankl.DenseLimit.alone
+#print axioms Frankl.DenseLimit.number_singles
+#print axioms Frankl.DenseLimit.one_level
+#print axioms Frankl.DenseLimit.top_height
+#print axioms Frankl.DenseLimit.omission_half
+#print axioms Frankl.DenseLimit.dual_half
+#print axioms Frankl.DenseLimit.free_rate
+#print axioms Frankl.DenseLimit.original_charge
+#print axioms Frankl.DenseLimit.first_level
+#print axioms Frankl.DenseLimit.nested
+#print axioms Frankl.DenseLimit.both
+#print axioms Frankl.DenseLimit.at_three
+#print axioms Frankl.DenseLimit.tenth_large
+#print axioms Frankl.DenseLimit.tenth
+#print axioms Frankl.DenseLimit.third_inexact
+#print axioms Frankl.DenseLimit.strict_four
+#print axioms Frankl.DenseLimit.four
+#print axioms Frankl.DenseLimit.support
+#print axioms Frankl.DenseLimit.target_upper
+#print axioms Frankl.DenseLimit.knot37
+#print axioms Frankl.DenseLimit.end_line
+#print axioms Frankl.DenseLimit.start_line
+#print axioms Frankl.DenseLimit.early
+#print axioms Frankl.DenseLimit.next_line
+#print axioms Frankl.DenseLimit.from_quarter
+#print axioms Frankl.DenseLimit.to_gap
+#print axioms Frankl.DenseLimit.core
+#print axioms Frankl.DenseLimit.first_band
+#print axioms Frankl.DenseLimit.any_model
+#print axioms Frankl.DenseLimit.cap_full
+#print axioms Frankl.DenseLimit.cap_closed
+#print axioms Frankl.DenseLimit.cap_upper
+#print axioms Frankl.DenseLimit.cap_stable
+#print axioms Frankl.DenseLimit.cap_hull
+#print axioms Frankl.DenseLimit.cap_small
+#print axioms Frankl.DenseLimit.cap_counts
+#print axioms Frankl.DenseLimit.keep
+#print axioms Frankl.DenseLimit.fixed_product
+#print axioms Frankl.DenseLimit.fixed_model
+#print axioms Frankl.DenseLimit.lower_stats
+#print axioms Frankl.DenseLimit.rising_tail
+#print axioms Frankl.DenseLimit.preferred
+#print axioms Frankl.DenseLimit.assemble
+#print axioms Frankl.DenseLimit.examples
+#print axioms Frankl.DenseLimit.log_ratio
+#print axioms Frankl.DenseLimit.window
+#print axioms Frankl.DenseLimit.weighted
+#print axioms Frankl.DenseLimit.error
+#print axioms Frankl.DenseLimit.volume_log
+#print axioms Frankl.DenseLimit.Example.size
+#print axioms Frankl.DenseLimit.base_large
+#print axioms Frankl.DenseLimit.Example.rate
+#print axioms Frankl.DenseLimit.Example.parameters
+#print axioms Frankl.DenseLimit.sequence
+#print axioms Frankl.DenseLimit.ceiling
+#print axioms Frankl.DenseLimit.dense_glb
+#print axioms Frankl.DenseLimit.dense_infimum
+#print axioms Frankl.DenseLimit.Score.upper
+#print axioms Frankl.DenseLimit.across_pair
+#print axioms Frankl.DenseLimit.force12
+#print axioms Frankl.DenseLimit.force14
+#print axioms Frankl.DenseLimit.use_lower
+#print axioms Frankl.DenseLimit.scores
+#print axioms Frankl.DenseLimit.base_five
+#print axioms Frankl.DenseLimit.base
+#print axioms Frankl.DenseLimit.lower
+#print axioms Frankl.DenseLimit.region
+#print axioms Frankl.DenseLimit.knot39
+#print axioms Frankl.DenseLimit.knot83
+#print axioms Frankl.DenseLimit.knot5
+#print axioms Frankl.DenseLimit.continue_five
+#print axioms Frankl.DenseLimit.one_fifth
+#print axioms Frankl.DenseLimit.many_inside
+#print axioms Frankl.DenseLimit.six_numerator
+#print axioms Frankl.DenseLimit.numerator
+#print axioms Frankl.DenseLimit.log_weight
+#print axioms Frankl.DenseLimit.compare
+#print axioms Frankl.DenseLimit.sample
+#print axioms Frankl.DenseLimit.initial
+#print axioms Frankl.DenseLimit.dimension_six
+#print axioms Frankl.DenseLimit.fifth
+#print axioms Frankl.DenseLimit.fifth_glb
+#print axioms Frankl.DenseLimit.fifth_infimum
+#print axioms Frankl.DenseLimit.fits_cone
+#print axioms Frankl.DenseLimit.high_cone
+#print axioms Frankl.DenseLimit.next_set
+#print axioms Frankl.DenseLimit.next_shadow
+#print axioms Frankl.DenseLimit.insert_stable
+#print axioms Frankl.DenseLimit.fill
+#print axioms Frankl.DenseLimit.Segment.extend
+#print axioms Frankl.DenseLimit.nested_models
+#print axioms Frankl.DenseLimit.cut_full
+#print axioms Frankl.DenseLimit.cut_stable
+#print axioms Frankl.DenseLimit.cut_small
+#print axioms Frankl.DenseLimit.cut_counts
+#print axioms Frankl.DenseLimit.upper_cut
+#print axioms Frankl.DenseLimit.margin
+#print axioms Frankl.DenseLimit.loss_control
+#print axioms Frankl.DenseLimit.exact_stack
+#print axioms Frankl.DenseLimit.exact_examples
+#print axioms Frankl.DenseLimit.interval
+#print axioms Frankl.DenseLimit.density_first
+#print axioms Frankl.DenseLimit.exact_parameter
+#print axioms Frankl.DenseLimit.antitone
+#print axioms Frankl.DenseLimit.start_dim
+#print axioms Frankl.DenseLimit.normalized
+#print axioms Frankl.DenseLimit.strict_lower
+#print axioms Frankl.DenseLimit.Exact.fraction
+#print axioms Frankl.DenseLimit.Exact.plenty
+#print axioms Frankl.DenseLimit.loss_to_gap
+#print axioms Frankl.DenseLimit.Exact.rate
+#print axioms Frankl.DenseLimit.near
+#print axioms Frankl.DenseLimit.sharp
+#print axioms Frankl.DenseLimit.optimal
+#print axioms Frankl.DenseLimit.five_sixteenths
+#check Frankl.DenseLimit.own_generator
+#check Frankl.DenseLimit.alone
+#check Frankl.DenseLimit.number_singles
+#check Frankl.DenseLimit.one_level
+#check Frankl.DenseLimit.top_height
+#check Frankl.DenseLimit.omission_half
+#check Frankl.DenseLimit.dual_half
+#check Frankl.DenseLimit.free_rate
+#check Frankl.DenseLimit.original_charge
+#check Frankl.DenseLimit.first_level
+#check Frankl.DenseLimit.nested
+#check Frankl.DenseLimit.both
+#check Frankl.DenseLimit.at_three
+#check Frankl.DenseLimit.tenth_large
+#check Frankl.DenseLimit.tenth
+#check Frankl.DenseLimit.third_inexact
+#check Frankl.DenseLimit.strict_four
+#check Frankl.DenseLimit.four
+#check Frankl.DenseLimit.support
+#check Frankl.DenseLimit.target_upper
+#check Frankl.DenseLimit.knot37
+#check Frankl.DenseLimit.end_line
+#check Frankl.DenseLimit.start_line
+#check Frankl.DenseLimit.early
+#check Frankl.DenseLimit.next_line
+#check Frankl.DenseLimit.from_quarter
+#check Frankl.DenseLimit.to_gap
+#check Frankl.DenseLimit.core
+#check Frankl.DenseLimit.first_band
+#check Frankl.DenseLimit.any_model
+#check Frankl.DenseLimit.cap_full
+#check Frankl.DenseLimit.cap_closed
+#check Frankl.DenseLimit.cap_upper
+#check Frankl.DenseLimit.cap_stable
+#check Frankl.DenseLimit.cap_hull
+#check Frankl.DenseLimit.cap_small
+#check Frankl.DenseLimit.cap_counts
+#check Frankl.DenseLimit.keep
+#check Frankl.DenseLimit.fixed_product
+#check Frankl.DenseLimit.fixed_model
+#check Frankl.DenseLimit.lower_stats
+#check Frankl.DenseLimit.rising_tail
+#check Frankl.DenseLimit.preferred
+#check Frankl.DenseLimit.assemble
+#check Frankl.DenseLimit.examples
+#check Frankl.DenseLimit.log_ratio
+#check Frankl.DenseLimit.window
+#check Frankl.DenseLimit.weighted
+#check Frankl.DenseLimit.error
+#check Frankl.DenseLimit.volume_log
+#check Frankl.DenseLimit.Example.size
+#check Frankl.DenseLimit.base_large
+#check Frankl.DenseLimit.Example.rate
+#check Frankl.DenseLimit.Example.parameters
+#check Frankl.DenseLimit.sequence
+#check Frankl.DenseLimit.ceiling
+#check Frankl.DenseLimit.dense_glb
+#check Frankl.DenseLimit.dense_infimum
+#check Frankl.DenseLimit.Score.upper
+#check Frankl.DenseLimit.across_pair
+#check Frankl.DenseLimit.force12
+#check Frankl.DenseLimit.force14
+#check Frankl.DenseLimit.use_lower
+#check Frankl.DenseLimit.scores
+#check Frankl.DenseLimit.base_five
+#check Frankl.DenseLimit.base
+#check Frankl.DenseLimit.lower
+#check Frankl.DenseLimit.region
+#check Frankl.DenseLimit.knot39
+#check Frankl.DenseLimit.knot83
+#check Frankl.DenseLimit.knot5
+#check Frankl.DenseLimit.continue_five
+#check Frankl.DenseLimit.one_fifth
+#check Frankl.DenseLimit.many_inside
+#check Frankl.DenseLimit.six_numerator
+#check Frankl.DenseLimit.numerator
+#check Frankl.DenseLimit.log_weight
+#check Frankl.DenseLimit.compare
+#check Frankl.DenseLimit.sample
+#check Frankl.DenseLimit.initial
+#check Frankl.DenseLimit.dimension_six
+#check Frankl.DenseLimit.fifth
+#check Frankl.DenseLimit.fifth_glb
+#check Frankl.DenseLimit.fifth_infimum
+#check Frankl.DenseLimit.fits_cone
+#check Frankl.DenseLimit.high_cone
+#check Frankl.DenseLimit.next_set
+#check Frankl.DenseLimit.next_shadow
+#check Frankl.DenseLimit.insert_stable
+#check Frankl.DenseLimit.fill
+#check Frankl.DenseLimit.Segment.extend
+#check Frankl.DenseLimit.nested_models
+#check Frankl.DenseLimit.cut_full
+#check Frankl.DenseLimit.cut_stable
+#check Frankl.DenseLimit.cut_small
+#check Frankl.DenseLimit.cut_counts
+#check Frankl.DenseLimit.upper_cut
+#check Frankl.DenseLimit.margin
+#check Frankl.DenseLimit.loss_control
+#check Frankl.DenseLimit.exact_stack
+#check Frankl.DenseLimit.exact_examples
+#check Frankl.DenseLimit.interval
+#check Frankl.DenseLimit.density_first
+#check Frankl.DenseLimit.exact_parameter
+#check Frankl.DenseLimit.antitone
+#check Frankl.DenseLimit.start_dim
+#check Frankl.DenseLimit.normalized
+#check Frankl.DenseLimit.strict_lower
+#check Frankl.DenseLimit.Exact.fraction
+#check Frankl.DenseLimit.Exact.plenty
+#check Frankl.DenseLimit.loss_to_gap
+#check Frankl.DenseLimit.Exact.rate
+#check Frankl.DenseLimit.near
+#check Frankl.DenseLimit.sharp
+#check Frankl.DenseLimit.optimal
+#check Frankl.DenseLimit.five_sixteenths

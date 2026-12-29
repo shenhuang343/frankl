@@ -113,6 +113,21 @@ struct Cube {
         if (1000*y>=17*h) require(q1<=134*N);
         if (1000*y>=23*h) require(q1<=110*N);
         if (1000*y>=27*h) require(q1<=100*N);
+        // Eight bounds for the range from 1/5 upwards.
+        int q18=18000*j-10000*t;
+        int q22=22000*j-10000*t;
+        int q28=28000*j-10000*t;
+        if (9*y<=N) require(q22<=1000*N);
+        require(q22<=1000*N);  // analytic treatment above 1/9
+        if (100*y>=12*h) {
+            require(21000*j-10000*t<=780*N);
+            require(q2<=600*N);
+            require(q18<=365*N);
+        }
+        require(q18<=505*N);
+        if (100*y>=14*h) require(q18<=260*N);
+        if (100*y<=21*N) require(q28<=2255*N);
+        if (100*y<=24*N) require(q28<=2520*N);
     }
 
     void enumerate(Mask h, Mask mult) {

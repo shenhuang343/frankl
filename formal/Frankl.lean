@@ -118,3 +118,4 @@ public import Frankl.UniformGrid
 public import Frankl.FloorMinimum
 public import Frankl.MeanMinimum
 public import Frankl.TripleSlack
+public import Frankl.DyadicDensity

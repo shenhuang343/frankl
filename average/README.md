@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](relative-zh.md) · [Verification](verification.md) · [Lean theorem](../formal/Frankl/RelativeSize.lean)
 
+[Sharp constants at a sequence of densities](profile.md) · [中文](profile-zh.md) · [Down to one fifth](endpoint.md) · [Verification](verification.md#sharp-densities)
+
 [The 7/4 mean size criterion](quarter.md) · [中文](quarter-zh.md) · [Small families and equality](triples.md) · [Verification](verification.md#seven-quarters)
 
 [The exact six-row minimum and the 1.71 criterion](sharp.md) · [中文](sharp-zh.md) · [Certificate and Lean coverage](verification.md#the-six-row-minimum)

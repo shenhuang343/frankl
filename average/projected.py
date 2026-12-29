@@ -85,9 +85,9 @@ def interval(a, b, h, w, v, depth, H, tree):
     return leaves, worst
 
 
-def table(name):
-    params, rows = json.loads((ROOT/"projection"/(name+".json")).read_text())
-    check(tuple(params) == SPEC[name])
+def table(name, spec=SPEC, folder=ROOT/'projection'):
+    params, rows = json.loads((folder/(name+".json")).read_text())
+    check(tuple(params) == spec[name])
     a, end, w, v, cap = map(Q, params)
     check(0 < end <= Q(1,3) and 0 <= w <= 1 and v > 0)
     b = Q(0)

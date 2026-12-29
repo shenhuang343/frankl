@@ -340,3 +340,23 @@ done
 * The 112 audited statements in `Frankl.QuarterMean` include [the projection inequality and the precise assumptions](../formal/Frankl/ProjectedCaps.lean), [the dense induction](../formal/Frankl/QuarterInduct.lean), [the four-height gain](../formal/Frankl/QuarterCuts.lean), [the ten-row cutoff](../formal/Frankl/QuarterBound.lean) and [both counting conventions](../formal/Frankl/QuarterTest.lean). [QuarterMinima](../formal/Frankl/QuarterMinima.lean) gives the exact minima assuming the local estimates. [TripleLimit](../formal/Frankl/TripleLimit.lean) and [TripleSlack](../formal/Frankl/TripleSlack.lean) give the triple bound, $w\ge4m-6$, its equality characterization for $m\ge5$ and $w\ge4m-5$ for $m\ge10$, with no certificate assumptions.
 
 **Scope.** The [rule](../formal/Frankl/ProjectedCaps.lean) contains precisely the earlier five and the additional nineteen inequalities. Its derivation via the delayed transfer argument and the grid checks is outside the Lean kernel. The graph description and orbit enumeration after the formal equality characterization are also separate. The certificate checks and low-dimensional enumeration do not constitute independent human peer review.
+
+## Sharp densities
+
+[Sharp constants](profile.md) · [中文](profile-zh.md) · [Extension to one fifth](endpoint.md) · [中文](endpoint-zh.md) · [Lean theorem](../formal/Frankl/DyadicDensity.lean)
+
+From the repository root, run the [earlier direct test of upper faces](#the-six-row-minimum) and the following.
+
+```sh
+set -eo pipefail
+for f in check_endpoints check_models
+do
+  python3 -IBS "average/$f.py" | diff -u "average/$f.txt" -
+done
+```
+
+* [check_models.py](check_models.py) generates the two faces from bit masks. It records the largest subrow at every cube point by the subset union transform. Each nonzero value must belong to the family. This is equivalent to union closure, since the union of two rows is itself a cube point at which that union must be the largest subrow. It also checks closure directly by pairs through twelve points. For the internal condition it records the shadows in deletion order. It additionally tests all 255 nonempty subgrounds on eight points. Ten examples, six at exact target density, run through twenty points. The program compares their totals with a separate formula using bit periods, verifies the loss bounds for the filled parameters through $t=120$ and checks the unfilled count formulas through $t=4096$ for the stated arithmetic inequalities. The [decimal values](check_models.txt) illustrate convergence.
+* [check_endpoints.py](check_endpoints.py) compares the two tables with [SmallFirst](../formal/Frankl/DenseEdge.lean), [Plan](../formal/Frankl/DenseScores.lean) and the [certificate headers](endpoints/). It replays both projected checks above on 370 leaves across eight estimates and verifies the logarithmic and small-case comparisons by powers. See [the exact transcript](check_endpoints.txt). The [direct upper face test](all_faces.cpp) includes these inequalities through dimension six.
+* The 116 audited statements in `Frankl.DenseLimit` include [the singleton class identity](../formal/Frankl/SingletonLevel.lean), [the analytic part of the score estimate](../formal/Frankl/TenthScore.lean), the [unfilled counts](../formal/Frankl/DenseExample.lean), [filling](../formal/Frankl/FillUpper.lean), [nested segments](../formal/Frankl/NestedModels.lean), [exact densities](../formal/Frankl/DenseFill.lean), [errors](../formal/Frankl/DenseProfile.lean) and [the sharp constants](../formal/Frankl/DyadicDensity.lean). The Lean construction permits arbitrary appropriate fillings. The executable check chooses a particular binary segment.
+
+**Scope.** The infinite sequence in `DenseLimit.sharp` and `DenseLimit.optimal` needs no external score assumptions. The wider result in `DenseLimit.fifth_infimum` has eight explicit assumptions. [DenseRange](../formal/Frankl/DenseRange.lean) derives the lines in dimensions at least seven, [DenseSix](../formal/Frankl/DenseSix.lean) handles six points, and [DensePower](../formal/Frankl/DensePower.lean) finishes the proof given those inputs. The derivation of the eight assumptions from the delayed transfer estimate and certificate tables remains outside Lean.
