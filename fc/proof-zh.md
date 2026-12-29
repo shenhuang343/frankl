@@ -4,6 +4,10 @@
 
 [流判据与有限见证（12 页英文稿）](../docs/frankl-flow-v1.pdf) · [TeX 源码](../docs/frankl-flow-v1.tex) · [复编与表格复算](verification.md#flow-preprint)
 
+[四分之一界及严格多数区间](quarter-zh.md) · [Lean 主定理](../formal/Frankl/FourthDensity.lean) · [端点结构](../formal/Frankl/FourthFree.lean) · [核验范围](verification.md#quarter-threshold)
+
+[用三列计数将内部密度界降到 39/148](census-zh.md) · [55 个有理恒等式](triple-identities.md) · [Lean 主定理](../formal/Frankl/TripleDensity.lean)
+
 [最小正差值的九倍下界与取等结构](ninefold-zh.md) · [Lean 最优界](../formal/Frankl/FreshMinimum.lean) · [取等分类](../formal/Frankl/RayRigidity.lean)
 
 [从至多一半到同时恰好一半](neutral-zh.md) · [统一倍数的完整分类](multipliers-zh.md) · [Lean 最优性](../formal/Frankl/UniversalSharp.lean)

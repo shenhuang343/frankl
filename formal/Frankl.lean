@@ -129,3 +129,5 @@ public import Frankl.MarkedGap
 public import Frankl.SectionEquality
 public import Frankl.NearColumns
 public import Frankl.RayRigidity
+public import Frankl.TripleEquality
+public import Frankl.FourthFree

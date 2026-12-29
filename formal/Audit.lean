@@ -10886,3 +10886,1002 @@ import Frankl
 #check Frankl.SharpRay.restrict_twice
 #check Frankl.SharpRay.System.restrict_eq
 #check Frankl.SharpRay.System.equality
+
+#print axioms Frankl.TripleFC.line11
+#print axioms Frankl.TripleFC.line17
+#print axioms Frankl.TripleFC.line53
+#print axioms Frankl.TripleFC.line70
+#print axioms Frankl.TripleFC.line87
+#print axioms Frankl.TripleFC.line132
+#print axioms Frankl.TripleFC.line137
+#print axioms Frankl.TripleFC.line145
+#print axioms Frankl.TripleFC.line150
+#print axioms Frankl.TripleFC.line188
+#print axioms Frankl.TripleFC.line300
+#print axioms Frankl.TripleFC.line313
+#print axioms Frankl.TripleFC.line434
+#print axioms Frankl.TripleFC.line447
+#print axioms Frankl.TripleFC.line481
+#print axioms Frankl.TripleFC.proofA1
+#print axioms Frankl.TripleFC.proofA2
+#print axioms Frankl.TripleFC.proofA3
+#print axioms Frankl.TripleFC.proofA4
+#print axioms Frankl.TripleFC.proofA5
+#print axioms Frankl.TripleFC.proofA6
+#print axioms Frankl.TripleFC.proofA7
+#print axioms Frankl.TripleFC.proofA8
+#print axioms Frankl.TripleFC.proofA9
+#print axioms Frankl.TripleFC.proofA10
+#print axioms Frankl.TripleFC.proofA11
+#print axioms Frankl.TripleFC.proofA12
+#print axioms Frankl.TripleFC.proofA13
+#print axioms Frankl.TripleFC.proofA14
+#print axioms Frankl.TripleFC.proofA15
+#print axioms Frankl.TripleFC.zoneA
+#print axioms Frankl.TripleFC.proofB1
+#print axioms Frankl.TripleFC.proofB2
+#print axioms Frankl.TripleFC.proofB3
+#print axioms Frankl.TripleFC.proofB4
+#print axioms Frankl.TripleFC.proofB5
+#print axioms Frankl.TripleFC.proofB6
+#print axioms Frankl.TripleFC.proofB7
+#print axioms Frankl.TripleFC.proofB8
+#print axioms Frankl.TripleFC.proofB9
+#print axioms Frankl.TripleFC.proofB10
+#print axioms Frankl.TripleFC.proofB11
+#print axioms Frankl.TripleFC.proofB12
+#print axioms Frankl.TripleFC.proofB13
+#print axioms Frankl.TripleFC.proofB14
+#print axioms Frankl.TripleFC.proofB15
+#print axioms Frankl.TripleFC.proofB16
+#print axioms Frankl.TripleFC.proofB17
+#print axioms Frankl.TripleFC.proofB18
+#print axioms Frankl.TripleFC.proofB19
+#print axioms Frankl.TripleFC.proofB20
+#print axioms Frankl.TripleFC.proofB21
+#print axioms Frankl.TripleFC.zoneB
+#print axioms Frankl.TripleFC.proofC1
+#print axioms Frankl.TripleFC.proofC2
+#print axioms Frankl.TripleFC.proofC3
+#print axioms Frankl.TripleFC.proofC4
+#print axioms Frankl.TripleFC.proofC5
+#print axioms Frankl.TripleFC.proofC6
+#print axioms Frankl.TripleFC.proofC7
+#print axioms Frankl.TripleFC.proofC8
+#print axioms Frankl.TripleFC.zoneC
+#print axioms Frankl.TripleFC.proofD1
+#print axioms Frankl.TripleFC.proofD2
+#print axioms Frankl.TripleFC.proofD3
+#print axioms Frankl.TripleFC.proofD4
+#print axioms Frankl.TripleFC.proofD5
+#print axioms Frankl.TripleFC.zoneD
+#print axioms Frankl.TripleFC.proofE1
+#print axioms Frankl.TripleFC.proofE2
+#print axioms Frankl.TripleFC.proofE3
+#print axioms Frankl.TripleFC.zoneE
+#print axioms Frankl.TripleFC.proofF1
+#print axioms Frankl.TripleFC.proofF2
+#print axioms Frankl.TripleFC.proofF3
+#print axioms Frankl.TripleFC.zoneF
+#print axioms Frankl.TripleFC.bounds_of_shape
+#print axioms Frankl.TripleFC.short_direction
+#print axioms Frankl.TripleFC.small_polynomial
+#print axioms Frankl.TripleFC.small_even
+#print axioms Frankl.TripleFC.isolate
+#print axioms Frankl.TripleFC.distribute
+#print axioms Frankl.TripleFC.majority_max
+#print axioms Frankl.TripleFC.collect
+#print axioms Frankl.TripleFC.price_floor
+#print axioms Frankl.TripleFC.bill_floor
+#print axioms Frankl.TripleFC.bill_top
+#print axioms Frankl.TripleFC.bill_fail
+#print axioms Frankl.TripleFC.top_fail
+#print axioms Frankl.TripleFC.cap_branch
+#print axioms Frankl.TripleFC.passed_pair
+#print axioms Frankl.TripleFC.three_losses
+#print axioms Frankl.TripleFC.mem_coverAt
+#print axioms Frankl.TripleFC.coverAt_fit
+#print axioms Frankl.TripleFC.coverAt_here
+#print axioms Frankl.TripleFC.coverAt_col
+#print axioms Frankl.TripleFC.coverAt_sub
+#print axioms Frankl.TripleFC.coverAt_cut
+#print axioms Frankl.TripleFC.lift_bound
+#print axioms Frankl.TripleFC.upper_missing
+#print axioms Frankl.TripleFC.lifted_pair
+#print axioms Frankl.TripleFC.no_even_loss
+#print axioms Frankl.TripleFC.no_single_loss
+#print axioms Frankl.TripleFC.no_cap_loss
+#print axioms Frankl.TripleFC.reduce_prices
+#print axioms Frankl.TripleFC.price_test
+#print axioms Frankl.TripleFC.cross_iff
+#print axioms Frankl.TripleFC.split_three
+#print axioms Frankl.TripleFC.double_insert
+#print axioms Frankl.TripleFC.doubled
+#print axioms Frankl.TripleFC.overlap_size
+#print axioms Frankl.TripleFC.combined_rows
+#print axioms Frankl.TripleFC.triple_charge
+#print axioms Frankl.TripleFC.asymmetric_bound
+#print axioms Frankl.TripleFC.pair_bound
+#print axioms Frankl.TripleFC.fraction_bounds
+#print axioms Frankl.TripleFC.upper_bound
+#print axioms Frankl.TripleFC.raw_bounds
+#print axioms Frankl.TripleFC.rate_bound
+#print axioms Frankl.TripleFC.raw_floor
+#print axioms Frankl.TripleFC.price_certificate
+#print axioms Frankl.TripleFC.price_pos
+#print axioms Frankl.TripleFC.faces39
+#print axioms Frankl.TripleFC.complete39
+#print axioms Frankl.TripleFC.min_census
+#print axioms Frankl.TripleFC.witness
+#print axioms Frankl.TripleFC.density39
+#print axioms Frankl.TripleFC.whole39
+#print axioms Frankl.TripleFC.sparse39
+#print axioms Frankl.TripleFC.augmented39
+#print axioms Frankl.TripleFC.union_density39
+#print axioms Frankl.TripleFC.strict39
+#print axioms Frankl.TripleFC.every_ground39
+#print axioms Frankl.TripleFC.rich_empty
+#print axioms Frankl.TripleFC.no_clean
+#print axioms Frankl.TripleFC.strict_gap
+#print axioms Frankl.TripleFC.half_or_more
+#print axioms Frankl.TripleFC.promote
+#print axioms Frankl.TripleFC.sizes
+#print axioms Frankl.TripleFC.classification
+#print axioms Frankl.QuarterFC.line28
+#print axioms Frankl.QuarterFC.line32
+#print axioms Frankl.QuarterFC.line45
+#print axioms Frankl.QuarterFC.line54
+#print axioms Frankl.QuarterFC.line62
+#print axioms Frankl.QuarterFC.line74
+#print axioms Frankl.QuarterFC.line107
+#print axioms Frankl.QuarterFC.line122
+#print axioms Frankl.QuarterFC.line128
+#print axioms Frankl.QuarterFC.line142
+#print axioms Frankl.QuarterFC.line156
+#print axioms Frankl.QuarterFC.line160
+#print axioms Frankl.QuarterFC.line161
+#print axioms Frankl.QuarterFC.line213
+#print axioms Frankl.QuarterFC.line255
+#print axioms Frankl.QuarterFC.line269
+#print axioms Frankl.QuarterFC.line289
+#print axioms Frankl.QuarterFC.line296
+#print axioms Frankl.QuarterFC.line319
+#print axioms Frankl.QuarterFC.line469
+#print axioms Frankl.QuarterFC.cell01x1
+#print axioms Frankl.QuarterFC.cell01x2
+#print axioms Frankl.QuarterFC.cell01x3
+#print axioms Frankl.QuarterFC.cell01x4
+#print axioms Frankl.QuarterFC.cell01x5
+#print axioms Frankl.QuarterFC.cell01x6
+#print axioms Frankl.QuarterFC.cell01x7
+#print axioms Frankl.QuarterFC.cell01x8
+#print axioms Frankl.QuarterFC.cell01x9
+#print axioms Frankl.QuarterFC.cell01x10
+#print axioms Frankl.QuarterFC.cell01x11
+#print axioms Frankl.QuarterFC.cell01x12
+#print axioms Frankl.QuarterFC.cell01x13
+#print axioms Frankl.QuarterFC.cell01x14
+#print axioms Frankl.QuarterFC.cell01x15
+#print axioms Frankl.QuarterFC.cell01x16
+#print axioms Frankl.QuarterFC.cell01x17
+#print axioms Frankl.QuarterFC.zone01
+#print axioms Frankl.QuarterFC.cell02x1
+#print axioms Frankl.QuarterFC.cell02x2
+#print axioms Frankl.QuarterFC.cell02x3
+#print axioms Frankl.QuarterFC.cell02x4
+#print axioms Frankl.QuarterFC.cell02x5
+#print axioms Frankl.QuarterFC.cell02x6
+#print axioms Frankl.QuarterFC.cell02x7
+#print axioms Frankl.QuarterFC.cell02x8
+#print axioms Frankl.QuarterFC.cell02x9
+#print axioms Frankl.QuarterFC.cell02x10
+#print axioms Frankl.QuarterFC.cell02x11
+#print axioms Frankl.QuarterFC.cell02x12
+#print axioms Frankl.QuarterFC.cell02x13
+#print axioms Frankl.QuarterFC.cell02x14
+#print axioms Frankl.QuarterFC.cell02x15
+#print axioms Frankl.QuarterFC.cell02x16
+#print axioms Frankl.QuarterFC.cell02x17
+#print axioms Frankl.QuarterFC.cell02x18
+#print axioms Frankl.QuarterFC.cell02x19
+#print axioms Frankl.QuarterFC.cell02x20
+#print axioms Frankl.QuarterFC.cell02x21
+#print axioms Frankl.QuarterFC.cell02x22
+#print axioms Frankl.QuarterFC.cell02x23
+#print axioms Frankl.QuarterFC.cell02x24
+#print axioms Frankl.QuarterFC.cell02x25
+#print axioms Frankl.QuarterFC.cell02x26
+#print axioms Frankl.QuarterFC.cell02x27
+#print axioms Frankl.QuarterFC.zone02
+#print axioms Frankl.QuarterFC.cell03x1
+#print axioms Frankl.QuarterFC.cell03x2
+#print axioms Frankl.QuarterFC.cell03x3
+#print axioms Frankl.QuarterFC.cell03x4
+#print axioms Frankl.QuarterFC.cell03x5
+#print axioms Frankl.QuarterFC.cell03x6
+#print axioms Frankl.QuarterFC.cell03x7
+#print axioms Frankl.QuarterFC.cell03x8
+#print axioms Frankl.QuarterFC.cell03x9
+#print axioms Frankl.QuarterFC.cell03x10
+#print axioms Frankl.QuarterFC.cell03x11
+#print axioms Frankl.QuarterFC.cell03x12
+#print axioms Frankl.QuarterFC.cell03x13
+#print axioms Frankl.QuarterFC.cell03x14
+#print axioms Frankl.QuarterFC.zone03
+#print axioms Frankl.QuarterFC.cell11x1
+#print axioms Frankl.QuarterFC.cell11x2
+#print axioms Frankl.QuarterFC.cell11x3
+#print axioms Frankl.QuarterFC.cell11x4
+#print axioms Frankl.QuarterFC.cell11x5
+#print axioms Frankl.QuarterFC.cell11x6
+#print axioms Frankl.QuarterFC.cell11x7
+#print axioms Frankl.QuarterFC.cell11x8
+#print axioms Frankl.QuarterFC.cell11x9
+#print axioms Frankl.QuarterFC.cell11x10
+#print axioms Frankl.QuarterFC.zone11
+#print axioms Frankl.QuarterFC.cell12x1
+#print axioms Frankl.QuarterFC.cell12x2
+#print axioms Frankl.QuarterFC.cell12x3
+#print axioms Frankl.QuarterFC.cell12x4
+#print axioms Frankl.QuarterFC.cell12x5
+#print axioms Frankl.QuarterFC.cell12x6
+#print axioms Frankl.QuarterFC.cell12x7
+#print axioms Frankl.QuarterFC.cell12x8
+#print axioms Frankl.QuarterFC.cell12x9
+#print axioms Frankl.QuarterFC.zone12
+#print axioms Frankl.QuarterFC.cell13x1
+#print axioms Frankl.QuarterFC.zone13
+#print axioms Frankl.QuarterFC.cell21x1
+#print axioms Frankl.QuarterFC.cell21x2
+#print axioms Frankl.QuarterFC.cell21x3
+#print axioms Frankl.QuarterFC.cell21x4
+#print axioms Frankl.QuarterFC.cell21x5
+#print axioms Frankl.QuarterFC.cell21x6
+#print axioms Frankl.QuarterFC.cell21x7
+#print axioms Frankl.QuarterFC.cell21x8
+#print axioms Frankl.QuarterFC.cell21x9
+#print axioms Frankl.QuarterFC.cell21x10
+#print axioms Frankl.QuarterFC.cell21x11
+#print axioms Frankl.QuarterFC.cell21x12
+#print axioms Frankl.QuarterFC.zone21
+#print axioms Frankl.QuarterFC.cell22x1
+#print axioms Frankl.QuarterFC.cell22x2
+#print axioms Frankl.QuarterFC.cell22x3
+#print axioms Frankl.QuarterFC.cell22x4
+#print axioms Frankl.QuarterFC.cell22x5
+#print axioms Frankl.QuarterFC.cell22x6
+#print axioms Frankl.QuarterFC.cell22x7
+#print axioms Frankl.QuarterFC.cell22x8
+#print axioms Frankl.QuarterFC.cell22x9
+#print axioms Frankl.QuarterFC.cell22x10
+#print axioms Frankl.QuarterFC.cell22x11
+#print axioms Frankl.QuarterFC.cell22x12
+#print axioms Frankl.QuarterFC.cell22x13
+#print axioms Frankl.QuarterFC.cell22x14
+#print axioms Frankl.QuarterFC.cell22x15
+#print axioms Frankl.QuarterFC.cell22x16
+#print axioms Frankl.QuarterFC.cell22x17
+#print axioms Frankl.QuarterFC.cell22x18
+#print axioms Frankl.QuarterFC.cell22x19
+#print axioms Frankl.QuarterFC.cell22x20
+#print axioms Frankl.QuarterFC.cell22x21
+#print axioms Frankl.QuarterFC.cell22x22
+#print axioms Frankl.QuarterFC.cell22x23
+#print axioms Frankl.QuarterFC.cell22x24
+#print axioms Frankl.QuarterFC.cell22x25
+#print axioms Frankl.QuarterFC.cell22x26
+#print axioms Frankl.QuarterFC.cell22x27
+#print axioms Frankl.QuarterFC.cell22x28
+#print axioms Frankl.QuarterFC.cell22x29
+#print axioms Frankl.QuarterFC.cell22x30
+#print axioms Frankl.QuarterFC.cell22x31
+#print axioms Frankl.QuarterFC.cell22x32
+#print axioms Frankl.QuarterFC.cell22x33
+#print axioms Frankl.QuarterFC.cell22x34
+#print axioms Frankl.QuarterFC.cell22x35
+#print axioms Frankl.QuarterFC.cell22x36
+#print axioms Frankl.QuarterFC.cell22x37
+#print axioms Frankl.QuarterFC.cell22x38
+#print axioms Frankl.QuarterFC.cell22x39
+#print axioms Frankl.QuarterFC.cell22x40
+#print axioms Frankl.QuarterFC.cell22x41
+#print axioms Frankl.QuarterFC.cell22x42
+#print axioms Frankl.QuarterFC.zone22
+#print axioms Frankl.QuarterFC.cell23x1
+#print axioms Frankl.QuarterFC.cell23x2
+#print axioms Frankl.QuarterFC.cell23x3
+#print axioms Frankl.QuarterFC.cell23x4
+#print axioms Frankl.QuarterFC.cell23x5
+#print axioms Frankl.QuarterFC.cell23x6
+#print axioms Frankl.QuarterFC.cell23x7
+#print axioms Frankl.QuarterFC.cell23x8
+#print axioms Frankl.QuarterFC.cell23x9
+#print axioms Frankl.QuarterFC.zone23
+#print axioms Frankl.QuarterFC.cell24x1
+#print axioms Frankl.QuarterFC.zone24
+#print axioms Frankl.QuarterFC.opposite_low
+#print axioms Frankl.QuarterFC.opposite_high
+#print axioms Frankl.QuarterFC.opposing_split
+#print axioms Frankl.QuarterFC.mirror_split
+#print axioms Frankl.QuarterFC.odd_split
+#print axioms Frankl.QuarterFC.odd_range
+#print axioms Frankl.QuarterFC.odd_energy
+#print axioms Frankl.QuarterFC.cut_increases
+#print axioms Frankl.QuarterFC.rising_both
+#print axioms Frankl.QuarterFC.mass_halves
+#print axioms Frankl.QuarterFC.reversed_correlation
+#print axioms Frankl.QuarterFC.opposing_gap
+#print axioms Frankl.QuarterFC.stronger_energy
+#print axioms Frankl.QuarterFC.reflected_bound
+#print axioms Frankl.QuarterFC.col_withoutCol
+#print axioms Frankl.QuarterFC.rows_total
+#print axioms Frankl.QuarterFC.col_rows
+#print axioms Frankl.QuarterFC.total_col
+#print axioms Frankl.QuarterFC.layer_insert
+#print axioms Frankl.QuarterFC.layer_step
+#print axioms Frankl.QuarterFC.strata_inc
+#print axioms Frankl.QuarterFC.strata_dom
+#print axioms Frankl.QuarterFC.strata_total
+#print axioms Frankl.QuarterFC.layers_four
+#print axioms Frankl.QuarterFC.envelope_card
+#print axioms Frankl.QuarterFC.loss_le
+#print axioms Frankl.QuarterFC.Envelope.restrict
+#print axioms Frankl.QuarterFC.loss_bound
+#print axioms Frankl.QuarterFC.reduced_le
+#print axioms Frankl.QuarterFC.reduced_bound
+#print axioms Frankl.QuarterFC.without_le
+#print axioms Frankl.QuarterFC.twice_without
+#print axioms Frankl.QuarterFC.outside_without
+#print axioms Frankl.QuarterFC.Envelope.rest
+#print axioms Frankl.QuarterFC.loss_twice
+#print axioms Frankl.QuarterFC.reduced_rest
+#print axioms Frankl.QuarterFC.restricted_bound
+#print axioms Frankl.QuarterFC.Upper.lone_sub
+#print axioms Frankl.QuarterFC.Upper.lone_disjoint
+#print axioms Frankl.QuarterFC.Upper.lone_card
+#print axioms Frankl.QuarterFC.Upper.recover
+#print axioms Frankl.QuarterFC.mark_split
+#print axioms Frankl.QuarterFC.cast_sdiff
+#print axioms Frankl.QuarterFC.Upper.formula
+#print axioms Frankl.QuarterFC.Upper.excess_one
+#print axioms Frankl.QuarterFC.Upper.excess_sum
+#print axioms Frankl.QuarterFC.Upper.room
+#print axioms Frankl.QuarterFC.mark_without
+#print axioms Frankl.QuarterFC.Upper.single
+#print axioms Frankl.QuarterFC.Upper.below
+#print axioms Frankl.QuarterFC.Upper.duplicate
+#print axioms Frankl.QuarterFC.full_col
+#print axioms Frankl.QuarterFC.full_both
+#print axioms Frankl.QuarterFC.without_swap
+#print axioms Frankl.QuarterFC.two_marks
+#print axioms Frankl.QuarterFC.Upper.pair
+#print axioms Frankl.QuarterFC.top_exists
+#print axioms Frankl.QuarterFC.pivot_sum
+#print axioms Frankl.QuarterFC.Weights.adjacent
+#print axioms Frankl.QuarterFC.Weights.many
+#print axioms Frankl.QuarterFC.Series.one
+#print axioms Frankl.QuarterFC.Series.change
+#print axioms Frankl.QuarterFC.Series.regular
+#print axioms Frankl.QuarterFC.Series.shifted
+#print axioms Frankl.QuarterFC.Series.bound
+#print axioms Frankl.QuarterFC.Series.both
+#print axioms Frankl.QuarterFC.Peak.rest_weight
+#print axioms Frankl.QuarterFC.Peak.adjust_weight
+#print axioms Frankl.QuarterFC.Peak.adjust_dot
+#print axioms Frankl.QuarterFC.Peak.shift_dot
+#print axioms Frankl.QuarterFC.bounded_excess
+#print axioms Frankl.QuarterFC.Peak.excess
+#print axioms Frankl.QuarterFC.Peak.pair
+#print axioms Frankl.QuarterFC.Regular.two
+#print axioms Frankl.QuarterFC.Regular.three
+#print axioms Frankl.QuarterFC.Regular.four
+#print axioms Frankl.QuarterFC.Regular.first
+#print axioms Frankl.QuarterFC.Regular.next
+#print axioms Frankl.QuarterFC.Regular.last
+#print axioms Frankl.QuarterFC.ExtraBounds.first
+#print axioms Frankl.QuarterFC.ExtraBounds.next
+#print axioms Frankl.QuarterFC.ExtraBounds.last
+#print axioms Frankl.QuarterFC.Geometry.drange
+#print axioms Frankl.QuarterFC.Geometry.moments
+#print axioms Frankl.QuarterFC.Geometry.large
+#print axioms Frankl.QuarterFC.Geometry.medium
+#print axioms Frankl.QuarterFC.Failure.x_upper
+#print axioms Frankl.QuarterFC.Failure.range_h
+#print axioms Frankl.QuarterFC.Failure.range_s
+#print axioms Frankl.QuarterFC.Failure.no_cap
+#print axioms Frankl.QuarterFC.Failure.mu
+#print axioms Frankl.QuarterFC.Failure.price
+#print axioms Frankl.QuarterFC.Failure.regular_change
+#print axioms Frankl.QuarterFC.Failure.regular
+#print axioms Frankl.QuarterFC.Failure.own_low
+#print axioms Frankl.QuarterFC.Failure.own_high
+#print axioms Frankl.QuarterFC.Failure.joint_bound
+#print axioms Frankl.QuarterFC.Failure.pair_bound
+#print axioms Frankl.QuarterFC.Failure.shift_bound
+#print axioms Frankl.QuarterFC.Failure.extra
+#print axioms Frankl.QuarterFC.dot_lower
+#print axioms Frankl.QuarterFC.Failure.margin
+#print axioms Frankl.QuarterFC.Failure.data
+#print axioms Frankl.QuarterFC.Failure.first
+#print axioms Frankl.QuarterFC.Failure.next
+#print axioms Frankl.QuarterFC.Failure.last
+#print axioms Frankl.QuarterFC.Failure.impossible
+#print axioms Frankl.QuarterFC.estimate
+#print axioms Frankl.QuarterFC.flip
+#print axioms Frankl.QuarterFC.find_geometry
+#print axioms Frankl.QuarterFC.zero_slice
+#print axioms Frankl.QuarterFC.Lower.room
+#print axioms Frankl.QuarterFC.Lower.series
+#print axioms Frankl.QuarterFC.Lower.small
+#print axioms Frankl.QuarterFC.Lower.sliced
+#print axioms Frankl.QuarterFC.level_mono
+#print axioms Frankl.QuarterFC.Upper.joint
+#print axioms Frankl.QuarterFC.Upper.above
+#print axioms Frankl.QuarterFC.Upper.lower
+#print axioms Frankl.QuarterFC.Upper.adjacent
+#print axioms Frankl.QuarterFC.Frame.half
+#print axioms Frankl.QuarterFC.Frame.cost
+#print axioms Frankl.QuarterFC.Frame.raw
+#print axioms Frankl.QuarterFC.Frame.weighted
+#print axioms Frankl.QuarterFC.halves
+#print axioms Frankl.QuarterFC.face_zero
+#print axioms Frankl.QuarterFC.face_one
+#print axioms Frankl.QuarterFC.Dense.lower
+#print axioms Frankl.QuarterFC.Dense.price
+#print axioms Frankl.QuarterFC.Dense.choose
+#print axioms Frankl.QuarterFC.rising_cover
+#print axioms Frankl.QuarterFC.rows_sub
+#print axioms Frankl.QuarterFC.Dense.rows_zero
+#print axioms Frankl.QuarterFC.Half.lower
+#print axioms Frankl.QuarterFC.rising_model
+#print axioms Frankl.QuarterFC.level_model
+#print axioms Frankl.QuarterFC.lifted_count
+#print axioms Frankl.QuarterFC.lifted_model
+#print axioms Frankl.QuarterFC.Half.lift
+#print axioms Frankl.QuarterFC.erase_lift
+#print axioms Frankl.QuarterFC.Half.upper
+#print axioms Frankl.QuarterFC.Half.occurrences
+#print axioms Frankl.QuarterFC.Half.include_low
+#print axioms Frankl.QuarterFC.Half.extra
+#print axioms Frankl.QuarterFC.Half.closures
+#print axioms Frankl.QuarterFC.Half.charge
+#print axioms Frankl.QuarterFC.Half.own
+#print axioms Frankl.QuarterFC.make_frame
+#print axioms Frankl.QuarterFC.model_cost
+#print axioms Frankl.QuarterFC.all_faces
+#print axioms Frankl.QuarterFC.complete
+#print axioms Frankl.QuarterFC.minimal
+#print axioms Frankl.QuarterFC.quarter
+#print axioms Frankl.QuarterFC.seven
+#print axioms Frankl.QuarterFC.every_ground
+#print axioms Frankl.QuarterFC.every_large
+#print axioms Frankl.QuarterFC.augmented_fc
+#print axioms Frankl.QuarterFC.from_unions
+#print axioms Frankl.QuarterFC.union_quarter
+#print axioms Frankl.QuarterFC.union_seven
+#print axioms Frankl.QuarterFC.sparse_unions
+#print axioms Frankl.QuarterFC.sparse_large
+#print axioms Frankl.QuarterFC.strict_when_missing
+#print axioms Frankl.QuarterFC.strict_large
+#print axioms Frankl.QuarterFC.must_empty
+#print axioms Frankl.QuarterFC.dense_clean
+#print axioms Frankl.QuarterFC.no_clean
+#print axioms Frankl.QuarterFC.no_clean_large
+#print axioms Frankl.QuarterFC.residual_above
+#print axioms Frankl.QuarterFC.strict_gap
+#print axioms Frankl.QuarterFC.half_or_more
+#print axioms Frankl.QuarterFC.promote
+#print axioms Frankl.QuarterFC.sizes
+#print axioms Frankl.QuarterFC.classification
+#print axioms Frankl.QuarterFC.uncovered
+#print axioms Frankl.QuarterFC.two_columns
+#print axioms Frankl.QuarterFC.three_columns
+#print axioms Frankl.QuarterFC.four_columns
+#print axioms Frankl.QuarterFC.enough_drop
+#print axioms Frankl.QuarterFC.enough_empty
+#print axioms Frankl.QuarterFC.strict_delete
+#print axioms Frankl.QuarterFC.above_pair
+#print axioms Frankl.QuarterFC.above_two
+#print axioms Frankl.QuarterFC.pair_limit
+#print axioms Frankl.QuarterFC.five_clean
+#print axioms Frankl.QuarterFC.six_left
+#print axioms Frankl.QuarterFC.free_structure
+#check Frankl.TripleFC.line11
+#check Frankl.TripleFC.line17
+#check Frankl.TripleFC.line53
+#check Frankl.TripleFC.line70
+#check Frankl.TripleFC.line87
+#check Frankl.TripleFC.line132
+#check Frankl.TripleFC.line137
+#check Frankl.TripleFC.line145
+#check Frankl.TripleFC.line150
+#check Frankl.TripleFC.line188
+#check Frankl.TripleFC.line300
+#check Frankl.TripleFC.line313
+#check Frankl.TripleFC.line434
+#check Frankl.TripleFC.line447
+#check Frankl.TripleFC.line481
+#check Frankl.TripleFC.proofA1
+#check Frankl.TripleFC.proofA2
+#check Frankl.TripleFC.proofA3
+#check Frankl.TripleFC.proofA4
+#check Frankl.TripleFC.proofA5
+#check Frankl.TripleFC.proofA6
+#check Frankl.TripleFC.proofA7
+#check Frankl.TripleFC.proofA8
+#check Frankl.TripleFC.proofA9
+#check Frankl.TripleFC.proofA10
+#check Frankl.TripleFC.proofA11
+#check Frankl.TripleFC.proofA12
+#check Frankl.TripleFC.proofA13
+#check Frankl.TripleFC.proofA14
+#check Frankl.TripleFC.proofA15
+#check Frankl.TripleFC.zoneA
+#check Frankl.TripleFC.proofB1
+#check Frankl.TripleFC.proofB2
+#check Frankl.TripleFC.proofB3
+#check Frankl.TripleFC.proofB4
+#check Frankl.TripleFC.proofB5
+#check Frankl.TripleFC.proofB6
+#check Frankl.TripleFC.proofB7
+#check Frankl.TripleFC.proofB8
+#check Frankl.TripleFC.proofB9
+#check Frankl.TripleFC.proofB10
+#check Frankl.TripleFC.proofB11
+#check Frankl.TripleFC.proofB12
+#check Frankl.TripleFC.proofB13
+#check Frankl.TripleFC.proofB14
+#check Frankl.TripleFC.proofB15
+#check Frankl.TripleFC.proofB16
+#check Frankl.TripleFC.proofB17
+#check Frankl.TripleFC.proofB18
+#check Frankl.TripleFC.proofB19
+#check Frankl.TripleFC.proofB20
+#check Frankl.TripleFC.proofB21
+#check Frankl.TripleFC.zoneB
+#check Frankl.TripleFC.proofC1
+#check Frankl.TripleFC.proofC2
+#check Frankl.TripleFC.proofC3
+#check Frankl.TripleFC.proofC4
+#check Frankl.TripleFC.proofC5
+#check Frankl.TripleFC.proofC6
+#check Frankl.TripleFC.proofC7
+#check Frankl.TripleFC.proofC8
+#check Frankl.TripleFC.zoneC
+#check Frankl.TripleFC.proofD1
+#check Frankl.TripleFC.proofD2
+#check Frankl.TripleFC.proofD3
+#check Frankl.TripleFC.proofD4
+#check Frankl.TripleFC.proofD5
+#check Frankl.TripleFC.zoneD
+#check Frankl.TripleFC.proofE1
+#check Frankl.TripleFC.proofE2
+#check Frankl.TripleFC.proofE3
+#check Frankl.TripleFC.zoneE
+#check Frankl.TripleFC.proofF1
+#check Frankl.TripleFC.proofF2
+#check Frankl.TripleFC.proofF3
+#check Frankl.TripleFC.zoneF
+#check Frankl.TripleFC.bounds_of_shape
+#check Frankl.TripleFC.short_direction
+#check Frankl.TripleFC.small_polynomial
+#check Frankl.TripleFC.small_even
+#check Frankl.TripleFC.isolate
+#check Frankl.TripleFC.distribute
+#check Frankl.TripleFC.majority_max
+#check Frankl.TripleFC.collect
+#check Frankl.TripleFC.price_floor
+#check Frankl.TripleFC.bill_floor
+#check Frankl.TripleFC.bill_top
+#check Frankl.TripleFC.bill_fail
+#check Frankl.TripleFC.top_fail
+#check Frankl.TripleFC.cap_branch
+#check Frankl.TripleFC.passed_pair
+#check Frankl.TripleFC.three_losses
+#check Frankl.TripleFC.mem_coverAt
+#check Frankl.TripleFC.coverAt_fit
+#check Frankl.TripleFC.coverAt_here
+#check Frankl.TripleFC.coverAt_col
+#check Frankl.TripleFC.coverAt_sub
+#check Frankl.TripleFC.coverAt_cut
+#check Frankl.TripleFC.lift_bound
+#check Frankl.TripleFC.upper_missing
+#check Frankl.TripleFC.lifted_pair
+#check Frankl.TripleFC.no_even_loss
+#check Frankl.TripleFC.no_single_loss
+#check Frankl.TripleFC.no_cap_loss
+#check Frankl.TripleFC.reduce_prices
+#check Frankl.TripleFC.price_test
+#check Frankl.TripleFC.cross_iff
+#check Frankl.TripleFC.split_three
+#check Frankl.TripleFC.double_insert
+#check Frankl.TripleFC.doubled
+#check Frankl.TripleFC.overlap_size
+#check Frankl.TripleFC.combined_rows
+#check Frankl.TripleFC.triple_charge
+#check Frankl.TripleFC.asymmetric_bound
+#check Frankl.TripleFC.pair_bound
+#check Frankl.TripleFC.fraction_bounds
+#check Frankl.TripleFC.upper_bound
+#check Frankl.TripleFC.raw_bounds
+#check Frankl.TripleFC.rate_bound
+#check Frankl.TripleFC.raw_floor
+#check Frankl.TripleFC.price_certificate
+#check Frankl.TripleFC.price_pos
+#check Frankl.TripleFC.faces39
+#check Frankl.TripleFC.complete39
+#check Frankl.TripleFC.min_census
+#check Frankl.TripleFC.witness
+#check Frankl.TripleFC.density39
+#check Frankl.TripleFC.whole39
+#check Frankl.TripleFC.sparse39
+#check Frankl.TripleFC.augmented39
+#check Frankl.TripleFC.union_density39
+#check Frankl.TripleFC.strict39
+#check Frankl.TripleFC.every_ground39
+#check Frankl.TripleFC.rich_empty
+#check Frankl.TripleFC.no_clean
+#check Frankl.TripleFC.strict_gap
+#check Frankl.TripleFC.half_or_more
+#check Frankl.TripleFC.promote
+#check Frankl.TripleFC.sizes
+#check Frankl.TripleFC.classification
+#check Frankl.QuarterFC.line28
+#check Frankl.QuarterFC.line32
+#check Frankl.QuarterFC.line45
+#check Frankl.QuarterFC.line54
+#check Frankl.QuarterFC.line62
+#check Frankl.QuarterFC.line74
+#check Frankl.QuarterFC.line107
+#check Frankl.QuarterFC.line122
+#check Frankl.QuarterFC.line128
+#check Frankl.QuarterFC.line142
+#check Frankl.QuarterFC.line156
+#check Frankl.QuarterFC.line160
+#check Frankl.QuarterFC.line161
+#check Frankl.QuarterFC.line213
+#check Frankl.QuarterFC.line255
+#check Frankl.QuarterFC.line269
+#check Frankl.QuarterFC.line289
+#check Frankl.QuarterFC.line296
+#check Frankl.QuarterFC.line319
+#check Frankl.QuarterFC.line469
+#check Frankl.QuarterFC.cell01x1
+#check Frankl.QuarterFC.cell01x2
+#check Frankl.QuarterFC.cell01x3
+#check Frankl.QuarterFC.cell01x4
+#check Frankl.QuarterFC.cell01x5
+#check Frankl.QuarterFC.cell01x6
+#check Frankl.QuarterFC.cell01x7
+#check Frankl.QuarterFC.cell01x8
+#check Frankl.QuarterFC.cell01x9
+#check Frankl.QuarterFC.cell01x10
+#check Frankl.QuarterFC.cell01x11
+#check Frankl.QuarterFC.cell01x12
+#check Frankl.QuarterFC.cell01x13
+#check Frankl.QuarterFC.cell01x14
+#check Frankl.QuarterFC.cell01x15
+#check Frankl.QuarterFC.cell01x16
+#check Frankl.QuarterFC.cell01x17
+#check Frankl.QuarterFC.zone01
+#check Frankl.QuarterFC.cell02x1
+#check Frankl.QuarterFC.cell02x2
+#check Frankl.QuarterFC.cell02x3
+#check Frankl.QuarterFC.cell02x4
+#check Frankl.QuarterFC.cell02x5
+#check Frankl.QuarterFC.cell02x6
+#check Frankl.QuarterFC.cell02x7
+#check Frankl.QuarterFC.cell02x8
+#check Frankl.QuarterFC.cell02x9
+#check Frankl.QuarterFC.cell02x10
+#check Frankl.QuarterFC.cell02x11
+#check Frankl.QuarterFC.cell02x12
+#check Frankl.QuarterFC.cell02x13
+#check Frankl.QuarterFC.cell02x14
+#check Frankl.QuarterFC.cell02x15
+#check Frankl.QuarterFC.cell02x16
+#check Frankl.QuarterFC.cell02x17
+#check Frankl.QuarterFC.cell02x18
+#check Frankl.QuarterFC.cell02x19
+#check Frankl.QuarterFC.cell02x20
+#check Frankl.QuarterFC.cell02x21
+#check Frankl.QuarterFC.cell02x22
+#check Frankl.QuarterFC.cell02x23
+#check Frankl.QuarterFC.cell02x24
+#check Frankl.QuarterFC.cell02x25
+#check Frankl.QuarterFC.cell02x26
+#check Frankl.QuarterFC.cell02x27
+#check Frankl.QuarterFC.zone02
+#check Frankl.QuarterFC.cell03x1
+#check Frankl.QuarterFC.cell03x2
+#check Frankl.QuarterFC.cell03x3
+#check Frankl.QuarterFC.cell03x4
+#check Frankl.QuarterFC.cell03x5
+#check Frankl.QuarterFC.cell03x6
+#check Frankl.QuarterFC.cell03x7
+#check Frankl.QuarterFC.cell03x8
+#check Frankl.QuarterFC.cell03x9
+#check Frankl.QuarterFC.cell03x10
+#check Frankl.QuarterFC.cell03x11
+#check Frankl.QuarterFC.cell03x12
+#check Frankl.QuarterFC.cell03x13
+#check Frankl.QuarterFC.cell03x14
+#check Frankl.QuarterFC.zone03
+#check Frankl.QuarterFC.cell11x1
+#check Frankl.QuarterFC.cell11x2
+#check Frankl.QuarterFC.cell11x3
+#check Frankl.QuarterFC.cell11x4
+#check Frankl.QuarterFC.cell11x5
+#check Frankl.QuarterFC.cell11x6
+#check Frankl.QuarterFC.cell11x7
+#check Frankl.QuarterFC.cell11x8
+#check Frankl.QuarterFC.cell11x9
+#check Frankl.QuarterFC.cell11x10
+#check Frankl.QuarterFC.zone11
+#check Frankl.QuarterFC.cell12x1
+#check Frankl.QuarterFC.cell12x2
+#check Frankl.QuarterFC.cell12x3
+#check Frankl.QuarterFC.cell12x4
+#check Frankl.QuarterFC.cell12x5
+#check Frankl.QuarterFC.cell12x6
+#check Frankl.QuarterFC.cell12x7
+#check Frankl.QuarterFC.cell12x8
+#check Frankl.QuarterFC.cell12x9
+#check Frankl.QuarterFC.zone12
+#check Frankl.QuarterFC.cell13x1
+#check Frankl.QuarterFC.zone13
+#check Frankl.QuarterFC.cell21x1
+#check Frankl.QuarterFC.cell21x2
+#check Frankl.QuarterFC.cell21x3
+#check Frankl.QuarterFC.cell21x4
+#check Frankl.QuarterFC.cell21x5
+#check Frankl.QuarterFC.cell21x6
+#check Frankl.QuarterFC.cell21x7
+#check Frankl.QuarterFC.cell21x8
+#check Frankl.QuarterFC.cell21x9
+#check Frankl.QuarterFC.cell21x10
+#check Frankl.QuarterFC.cell21x11
+#check Frankl.QuarterFC.cell21x12
+#check Frankl.QuarterFC.zone21
+#check Frankl.QuarterFC.cell22x1
+#check Frankl.QuarterFC.cell22x2
+#check Frankl.QuarterFC.cell22x3
+#check Frankl.QuarterFC.cell22x4
+#check Frankl.QuarterFC.cell22x5
+#check Frankl.QuarterFC.cell22x6
+#check Frankl.QuarterFC.cell22x7
+#check Frankl.QuarterFC.cell22x8
+#check Frankl.QuarterFC.cell22x9
+#check Frankl.QuarterFC.cell22x10
+#check Frankl.QuarterFC.cell22x11
+#check Frankl.QuarterFC.cell22x12
+#check Frankl.QuarterFC.cell22x13
+#check Frankl.QuarterFC.cell22x14
+#check Frankl.QuarterFC.cell22x15
+#check Frankl.QuarterFC.cell22x16
+#check Frankl.QuarterFC.cell22x17
+#check Frankl.QuarterFC.cell22x18
+#check Frankl.QuarterFC.cell22x19
+#check Frankl.QuarterFC.cell22x20
+#check Frankl.QuarterFC.cell22x21
+#check Frankl.QuarterFC.cell22x22
+#check Frankl.QuarterFC.cell22x23
+#check Frankl.QuarterFC.cell22x24
+#check Frankl.QuarterFC.cell22x25
+#check Frankl.QuarterFC.cell22x26
+#check Frankl.QuarterFC.cell22x27
+#check Frankl.QuarterFC.cell22x28
+#check Frankl.QuarterFC.cell22x29
+#check Frankl.QuarterFC.cell22x30
+#check Frankl.QuarterFC.cell22x31
+#check Frankl.QuarterFC.cell22x32
+#check Frankl.QuarterFC.cell22x33
+#check Frankl.QuarterFC.cell22x34
+#check Frankl.QuarterFC.cell22x35
+#check Frankl.QuarterFC.cell22x36
+#check Frankl.QuarterFC.cell22x37
+#check Frankl.QuarterFC.cell22x38
+#check Frankl.QuarterFC.cell22x39
+#check Frankl.QuarterFC.cell22x40
+#check Frankl.QuarterFC.cell22x41
+#check Frankl.QuarterFC.cell22x42
+#check Frankl.QuarterFC.zone22
+#check Frankl.QuarterFC.cell23x1
+#check Frankl.QuarterFC.cell23x2
+#check Frankl.QuarterFC.cell23x3
+#check Frankl.QuarterFC.cell23x4
+#check Frankl.QuarterFC.cell23x5
+#check Frankl.QuarterFC.cell23x6
+#check Frankl.QuarterFC.cell23x7
+#check Frankl.QuarterFC.cell23x8
+#check Frankl.QuarterFC.cell23x9
+#check Frankl.QuarterFC.zone23
+#check Frankl.QuarterFC.cell24x1
+#check Frankl.QuarterFC.zone24
+#check Frankl.QuarterFC.opposite_low
+#check Frankl.QuarterFC.opposite_high
+#check Frankl.QuarterFC.opposing_split
+#check Frankl.QuarterFC.mirror_split
+#check Frankl.QuarterFC.odd_split
+#check Frankl.QuarterFC.odd_range
+#check Frankl.QuarterFC.odd_energy
+#check Frankl.QuarterFC.cut_increases
+#check Frankl.QuarterFC.rising_both
+#check Frankl.QuarterFC.mass_halves
+#check Frankl.QuarterFC.reversed_correlation
+#check Frankl.QuarterFC.opposing_gap
+#check Frankl.QuarterFC.stronger_energy
+#check Frankl.QuarterFC.reflected_bound
+#check Frankl.QuarterFC.col_withoutCol
+#check Frankl.QuarterFC.rows_total
+#check Frankl.QuarterFC.col_rows
+#check Frankl.QuarterFC.total_col
+#check Frankl.QuarterFC.layer_insert
+#check Frankl.QuarterFC.layer_step
+#check Frankl.QuarterFC.strata_inc
+#check Frankl.QuarterFC.strata_dom
+#check Frankl.QuarterFC.strata_total
+#check Frankl.QuarterFC.layers_four
+#check Frankl.QuarterFC.envelope_card
+#check Frankl.QuarterFC.loss_le
+#check Frankl.QuarterFC.Envelope.restrict
+#check Frankl.QuarterFC.loss_bound
+#check Frankl.QuarterFC.reduced_le
+#check Frankl.QuarterFC.reduced_bound
+#check Frankl.QuarterFC.without_le
+#check Frankl.QuarterFC.twice_without
+#check Frankl.QuarterFC.outside_without
+#check Frankl.QuarterFC.Envelope.rest
+#check Frankl.QuarterFC.loss_twice
+#check Frankl.QuarterFC.reduced_rest
+#check Frankl.QuarterFC.restricted_bound
+#check Frankl.QuarterFC.Upper.lone_sub
+#check Frankl.QuarterFC.Upper.lone_disjoint
+#check Frankl.QuarterFC.Upper.lone_card
+#check Frankl.QuarterFC.Upper.recover
+#check Frankl.QuarterFC.mark_split
+#check Frankl.QuarterFC.cast_sdiff
+#check Frankl.QuarterFC.Upper.formula
+#check Frankl.QuarterFC.Upper.excess_one
+#check Frankl.QuarterFC.Upper.excess_sum
+#check Frankl.QuarterFC.Upper.room
+#check Frankl.QuarterFC.mark_without
+#check Frankl.QuarterFC.Upper.single
+#check Frankl.QuarterFC.Upper.below
+#check Frankl.QuarterFC.Upper.duplicate
+#check Frankl.QuarterFC.full_col
+#check Frankl.QuarterFC.full_both
+#check Frankl.QuarterFC.without_swap
+#check Frankl.QuarterFC.two_marks
+#check Frankl.QuarterFC.Upper.pair
+#check Frankl.QuarterFC.top_exists
+#check Frankl.QuarterFC.pivot_sum
+#check Frankl.QuarterFC.Weights.adjacent
+#check Frankl.QuarterFC.Weights.many
+#check Frankl.QuarterFC.Series.one
+#check Frankl.QuarterFC.Series.change
+#check Frankl.QuarterFC.Series.regular
+#check Frankl.QuarterFC.Series.shifted
+#check Frankl.QuarterFC.Series.bound
+#check Frankl.QuarterFC.Series.both
+#check Frankl.QuarterFC.Peak.rest_weight
+#check Frankl.QuarterFC.Peak.adjust_weight
+#check Frankl.QuarterFC.Peak.adjust_dot
+#check Frankl.QuarterFC.Peak.shift_dot
+#check Frankl.QuarterFC.bounded_excess
+#check Frankl.QuarterFC.Peak.excess
+#check Frankl.QuarterFC.Peak.pair
+#check Frankl.QuarterFC.Regular.two
+#check Frankl.QuarterFC.Regular.three
+#check Frankl.QuarterFC.Regular.four
+#check Frankl.QuarterFC.Regular.first
+#check Frankl.QuarterFC.Regular.next
+#check Frankl.QuarterFC.Regular.last
+#check Frankl.QuarterFC.ExtraBounds.first
+#check Frankl.QuarterFC.ExtraBounds.next
+#check Frankl.QuarterFC.ExtraBounds.last
+#check Frankl.QuarterFC.Geometry.drange
+#check Frankl.QuarterFC.Geometry.moments
+#check Frankl.QuarterFC.Geometry.large
+#check Frankl.QuarterFC.Geometry.medium
+#check Frankl.QuarterFC.Failure.x_upper
+#check Frankl.QuarterFC.Failure.range_h
+#check Frankl.QuarterFC.Failure.range_s
+#check Frankl.QuarterFC.Failure.no_cap
+#check Frankl.QuarterFC.Failure.mu
+#check Frankl.QuarterFC.Failure.price
+#check Frankl.QuarterFC.Failure.regular_change
+#check Frankl.QuarterFC.Failure.regular
+#check Frankl.QuarterFC.Failure.own_low
+#check Frankl.QuarterFC.Failure.own_high
+#check Frankl.QuarterFC.Failure.joint_bound
+#check Frankl.QuarterFC.Failure.pair_bound
+#check Frankl.QuarterFC.Failure.shift_bound
+#check Frankl.QuarterFC.Failure.extra
+#check Frankl.QuarterFC.dot_lower
+#check Frankl.QuarterFC.Failure.margin
+#check Frankl.QuarterFC.Failure.data
+#check Frankl.QuarterFC.Failure.first
+#check Frankl.QuarterFC.Failure.next
+#check Frankl.QuarterFC.Failure.last
+#check Frankl.QuarterFC.Failure.impossible
+#check Frankl.QuarterFC.estimate
+#check Frankl.QuarterFC.flip
+#check Frankl.QuarterFC.find_geometry
+#check Frankl.QuarterFC.zero_slice
+#check Frankl.QuarterFC.Lower.room
+#check Frankl.QuarterFC.Lower.series
+#check Frankl.QuarterFC.Lower.small
+#check Frankl.QuarterFC.Lower.sliced
+#check Frankl.QuarterFC.level_mono
+#check Frankl.QuarterFC.Upper.joint
+#check Frankl.QuarterFC.Upper.above
+#check Frankl.QuarterFC.Upper.lower
+#check Frankl.QuarterFC.Upper.adjacent
+#check Frankl.QuarterFC.Frame.half
+#check Frankl.QuarterFC.Frame.cost
+#check Frankl.QuarterFC.Frame.raw
+#check Frankl.QuarterFC.Frame.weighted
+#check Frankl.QuarterFC.halves
+#check Frankl.QuarterFC.face_zero
+#check Frankl.QuarterFC.face_one
+#check Frankl.QuarterFC.Dense.lower
+#check Frankl.QuarterFC.Dense.price
+#check Frankl.QuarterFC.Dense.choose
+#check Frankl.QuarterFC.rising_cover
+#check Frankl.QuarterFC.rows_sub
+#check Frankl.QuarterFC.Dense.rows_zero
+#check Frankl.QuarterFC.Half.lower
+#check Frankl.QuarterFC.rising_model
+#check Frankl.QuarterFC.level_model
+#check Frankl.QuarterFC.lifted_count
+#check Frankl.QuarterFC.lifted_model
+#check Frankl.QuarterFC.Half.lift
+#check Frankl.QuarterFC.erase_lift
+#check Frankl.QuarterFC.Half.upper
+#check Frankl.QuarterFC.Half.occurrences
+#check Frankl.QuarterFC.Half.include_low
+#check Frankl.QuarterFC.Half.extra
+#check Frankl.QuarterFC.Half.closures
+#check Frankl.QuarterFC.Half.charge
+#check Frankl.QuarterFC.Half.own
+#check Frankl.QuarterFC.make_frame
+#check Frankl.QuarterFC.model_cost
+#check Frankl.QuarterFC.all_faces
+#check Frankl.QuarterFC.complete
+#check Frankl.QuarterFC.minimal
+#check Frankl.QuarterFC.quarter
+#check Frankl.QuarterFC.seven
+#check Frankl.QuarterFC.every_ground
+#check Frankl.QuarterFC.every_large
+#check Frankl.QuarterFC.augmented_fc
+#check Frankl.QuarterFC.from_unions
+#check Frankl.QuarterFC.union_quarter
+#check Frankl.QuarterFC.union_seven
+#check Frankl.QuarterFC.sparse_unions
+#check Frankl.QuarterFC.sparse_large
+#check Frankl.QuarterFC.strict_when_missing
+#check Frankl.QuarterFC.strict_large
+#check Frankl.QuarterFC.must_empty
+#check Frankl.QuarterFC.dense_clean
+#check Frankl.QuarterFC.no_clean
+#check Frankl.QuarterFC.no_clean_large
+#check Frankl.QuarterFC.residual_above
+#check Frankl.QuarterFC.strict_gap
+#check Frankl.QuarterFC.half_or_more
+#check Frankl.QuarterFC.promote
+#check Frankl.QuarterFC.sizes
+#check Frankl.QuarterFC.classification
+#check Frankl.QuarterFC.uncovered
+#check Frankl.QuarterFC.two_columns
+#check Frankl.QuarterFC.three_columns
+#check Frankl.QuarterFC.four_columns
+#check Frankl.QuarterFC.enough_drop
+#check Frankl.QuarterFC.enough_empty
+#check Frankl.QuarterFC.strict_delete
+#check Frankl.QuarterFC.above_pair
+#check Frankl.QuarterFC.above_two
+#check Frankl.QuarterFC.pair_limit
+#check Frankl.QuarterFC.five_clean
+#check Frankl.QuarterFC.six_left
+#check Frankl.QuarterFC.free_structure

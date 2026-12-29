@@ -1,0 +1,9 @@
+A 39/148 67/148 15 cells
+B 67/148 2/3 21 cells
+C 39/148 67/148 8 cells
+D 67/148 2/3 5 cells
+E 39/148 67/148 3 cells
+F 67/148 2/3 3 cells
+48 profile lines checked with grid denominator 1536
+55 identities, 79 positive coefficients, 232 nonnegative products
+4 zero residuals and 51 positive residuals

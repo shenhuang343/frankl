@@ -26,6 +26,10 @@
 
 **任意指定集合族的 Frankl 完备性判据** · [中文证明](fc/proof-zh.md) · [英文证明](fc/README.md) · [Lean 等价定理](formal/Frankl/FaceNetwork.lean) · [算法和整数证书](fc/algorithm.md) · [核验范围](fc/verification.md)
 
+**[Frankl 完备性的四分之一界](fc/quarter-zh.md)**。只要至少两列上的内部并占幂集的比例超过四分之一，就保证每个并封闭扩张中都有标记列至少出现一半。七列及以上时，恰好四分之一也足够。若扩张自身的内部密度严格介于四分之一和二分之一之间，必有标记列严格过半。[Lean](formal/Frankl/FourthDensity.lean) · [精确核验](fc/check_quarter.py)
+
+**[内部密度 39/148 保证 Frankl 完备性](fc/census-zh.md)**。取至少两个标记列，统计由给定集合取并且完全落在标记列内的集合，包括空并。只要占标记列幂集的比例达到 39/148，每个并封闭扩张中都有某个标记列至少出现一半。扩张自身的内部密度落在 $[39/148,1/2)$ 时，有标记列严格过半。[Lean](formal/Frankl/TripleDensity.lean) · [有理恒等式表](fc/triple-identities.md)
+
 **[九倍下界和全部取等结构](fc/ninefold-zh.md)**。固定内部行为单点块和至少两对列的所有整块并。让某一对的一端取最小正差值，其余标记列恰好取半。最少行数为内部行数的九倍，最少新增两列，两者能同时达到。[Lean 最优界](formal/Frankl/FreshMinimum.lean) · [取等分类](formal/Frankl/RayRigidity.lean) · [实例](fc/check_ninefold.txt)
 
 **[所有标记列同时取半](fc/neutral-zh.md)与[统一倍数的完整分类](fc/multipliers-zh.md)**。固定内部行时，若有扩张使所有标记列至多出现一半，就有扩张使它们同时恰好出现一半。对 $n\ge1$ 个标记列，在所有满足前提的内部族上统一实现短行条件允许的整数差值，最小倍数为 $2^{n-1}$。[Lean 分类](formal/Frankl/UniversalCriterion.lean) · [算例](fc/multiplier_examples.txt)
@@ -124,7 +128,7 @@
 | 横截数为 $t$，空行处非零的 $d$ 次多项式，其非零行在任一横截集上至少留下 $2^{t-d}$ 个互异投影 | [多项式定理](free/polynomial-zh.md) · [内部计数](free/residues-zh.md) | [Trace polynomials](free/polynomial.md) · [Internal row counts](free/residues.md) | [Lean](formal/Frankl/TracePolynomial.lean) · [四份证书](free/residues.txt) |
 | 十列取六列自由至 1,094 行 | [十列取六](free/six_in_ten-zh.md) | [Six free among ten](free/six_in_ten.md) | [整数和有理数核算](free/six_in_ten.txt) |
 | 十二列取七列自由至 750 行，十四列取八列至 800 行，另有十三及十六列结论 | [外部行对](free/pairs-zh.md) | [Nested pairs](free/pairs.md) | [两次核算](free/pairs.txt) |
-| 5421 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [5421 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
+| 5920 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [5920 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
 
 <details>
 <summary>更多中文证明与核验入口</summary>
@@ -133,7 +137,7 @@
 
 </details>
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 5421 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 5920 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -692,6 +696,18 @@ $$
 [证明与取等结构](fc/ninefold-zh.md) · [Lean](formal/Frankl/RayRigidity.lean) · [核验范围](fc/verification.md#ninefold-bound)
 
 若 $s$ 个单点块和 $p\ge2$ 对列的整块并恰为全部内部行，目标对的一端取差值 $2^{s+p-1}$，其余标记列同时取半，则最少有 $9\cdot2^{s+p}$ 行。所有行数取等的情形恰好拆开一个辅助块，移去其余辅助块的直积因子后，剩下四层，分别为 4、6、10、16 行。文末还给出了只增加一列时可实现的正差值清单，后者尚未形式化。
+
+## 68. 用三列计数把内部密度界降到 39/148
+
+[中文证明](fc/census-zh.md) · [55 个恒等式](fc/triple-identities.md) · [Lean 主定理](formal/Frankl/TripleDensity.lean) · [Lean 取等结构](formal/Frankl/TripleEquality.lean) · [核验范围](fc/verification.md#three-column-counts)
+
+在满足密度条件的极小标记集上，同时使用删去一列、两列和三列的行数。对缺前两列且含第三列的行，补入第二列得到第三列向上闭包中的另一条行。这给出了不同方向的成对约束。单列计数与向上闭包计数按二比一加权后可通过全部逐面测试。九列时需要的内部行数从 141 降到 135。
+
+## 69. 四分之一界与自由列
+
+[中文证明](fc/quarter-zh.md) · [Lean 主定理](formal/Frankl/FourthDensity.lean) · [端点结构](formal/Frankl/FourthFree.lean) · [142 个恒等式](fc/quarter.json) · [核验范围](fc/verification.md#quarter-threshold)
+
+删去至多五列，利用剩余行的分层计数和补集反射不等式控制加权边界。九列时所需的内部并数从 135 降到 128。二至四列都有恰在四分之一处失败的例子。若扩张本身内部密度至少为四分之一且各标记列都至多出现一半，则除至多六个标记列外，其余标记列都能在每一行里自由增删。
 
 ## 核验方法 · Reproduction
 

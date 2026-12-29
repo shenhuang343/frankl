@@ -26,6 +26,10 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 
 **[A network criterion for Frankl-completeness](fc/README.md)** reduces arbitrary prescribed sets on $n$ marks to a linear program with $O(n^2 2^n)$ variables and constraints. The fixed-weight version preserves each feasible vector. [Lean equivalences](formal/Frankl/FaceNetwork.lean) · [中文证明](fc/proof-zh.md) · [Exact solver and certificates](fc/algorithm.md) · [Checks](fc/verification.md)
 
+**[The quarter threshold for Frankl-completeness](fc/quarter.md)**. More than a quarter of the marked cube in internal unions suffices on at least two marks. With seven or more marks equality suffices too. For an extension's own internal rows, density strictly between one quarter and one half forces a strict majority. [中文](fc/quarter-zh.md) · [Lean](formal/Frankl/FourthDensity.lean) · [Exact arithmetic](fc/check_quarter.py)
+
+**[Internal density 39/148 forces Frankl-completeness](fc/census.md)**. On any set of at least two marks, count the prescribed unions supported on those marks, including the empty union. At least 39/148 of the marked cube suffices to force a mark at half or more in every extension. If the extension's own internal density is in $[39/148,1/2)$, a mark has a strict majority. [Lean](formal/Frankl/TripleDensity.lean) · [Rational identities](fc/triple-identities.md)
+
 **[The sharp ninefold bound and all equality cases](fc/ninefold.md)**. Fix all unions of $s$ singletons and $p\ge2$ disjoint pairs as the exact internal rows. For the least positive bias on one paired column, with all other marks tied, the minimum size is nine times the internal size. Two new columns are necessary and sufficient. [Lean bounds](formal/Frankl/FreshMinimum.lean) · [Lean rigidity](formal/Frankl/RayRigidity.lean) · [Examples](fc/check_ninefold.txt)
 
 **[Simultaneous ties](fc/neutral.md) and [all universal bias multipliers](fc/multipliers.md)**. With the internal rows fixed, an extension where every marked column is at most half exists exactly when one exists with every marked column at half. For $n\ge1$ the sharp uniform multiplier for all admissible integer targets across these families is $2^{n-1}$. [Lean classification](formal/Frankl/UniversalCriterion.lean) · [Calculator](fc/multipliers.py) · [Explicit examples](fc/multiplier_examples.txt)
@@ -131,7 +135,7 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 
 ## Lean 4 and Mathlib
 
-The [audit](formal/Audit.lean) lists 5421 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
+The [audit](formal/Audit.lean) lists 5920 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
 
 | Lean declaration | Scope |
 | --- | --- |

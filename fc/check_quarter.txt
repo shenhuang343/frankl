@@ -1,0 +1,13 @@
+01 17 cells
+02 27 cells
+03 14 cells
+11 10 cells
+12 9 cells
+13 1 cells
+21 12 cells
+22 42 cells
+23 9 cells
+24 1 cells
+58 lines checked on their intervals
+142 identities with 3646 positive coefficients
+29 zero constants and 17 infeasible cells

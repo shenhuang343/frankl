@@ -555,3 +555,29 @@ python3 -IBS fc/check_ninefold.py | diff -u fc/check_ninefold.txt -
 ```
 
 The script uses the Python 3.10 standard library or later. It separately enumerates all 65,535 nonempty four-column families, finds 124 satisfying the toggle and closure conditions, and checks the possible top layers. Among 236 lists within the row budget it finds only the two reflected equality patterns. It expands and tests 20 examples with up to 576 rows, checking every pairwise union. Pass `--json-out path.json` to export the examples. For Section 6 it enumerates all product projections allowed by toggling the auxiliary pairs, for one through five pairs with no singleton blocks. The five-pair case has 2,221,252 choices. This finite calculation uses the projection factorization from the proof and does not establish the general formula.
+
+## Three-column counts
+
+[Proof](census.md) · [中文](census-zh.md) · [Table](triple-identities.md) · [Rational checker](check_triples.py) · [Expected output](check_triples.txt)
+
+The 140 selected statements in `Frankl.TripleFC` include the passage from the double count to the pairwise bound, the finite split into 55 regions, the weighted face test, completeness at density $39/148$, the strict-majority interval and the classification at or above this density in the absence of a strict majority. The Lean proof uses neither the Python checker nor a numerical optimizer as an oracle.
+
+```sh
+set -eo pipefail
+python3 -IBS fc/check_triples.py | diff -u fc/check_triples.txt -
+```
+
+The second calculation uses standard-library exact fractions. It reconstructs the ranges of all cells, checks the 48 lines against the depth-eight lower profile at all its breakpoints and at interval endpoints, and verifies monotonicity in the substituted variables. Six evaluations determine each bivariate polynomial of total degree at most two. The 55 identities use 79 positive coefficients and 232 nonnegative products. The four zero residuals all include a term that would be strictly negative in the corresponding failure case. This script checks the tabulated arithmetic only. It does not establish optimality or independently verify the combinatorial reductions.
+
+## Quarter threshold
+
+[English proof](quarter.md) · [中文证明](quarter-zh.md) · [Certificate](quarter.json) · [Rational checker](check_quarter.py) · [Expected output](check_quarter.txt)
+
+The 359 selected statements in `Frankl.QuarterFC` include the cut comparisons, both directions of every case split, the counting arguments on the two faces, the final sufficient conditions, the sharp small examples and the strict-majority consequences. The endpoint bound from seven marks is formal. The [separate finite check](#internal-density) on five and six marks is outside this proof.
+
+```sh
+set -eo pipefail
+python3 -IBS fc/check_quarter.py | diff -u fc/check_quarter.txt -
+```
+
+This independent Python 3.10+ calculation uses exact rational numbers and compares coefficients of monomials. It derives the polygon bounds, verifies 58 affine lines on their intervals and checks 142 polynomial identities with 3,646 positive coefficients. The checker handles the scalar comparison only. The Lean development also proves the reductions to that comparison. None of the numerical discovery code is required. These statements concern FC and the marked majority interval. They do not settle the general union-closed sets conjecture.
