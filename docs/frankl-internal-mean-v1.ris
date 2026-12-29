@@ -1,0 +1,20 @@
+TY  - UNPB
+AU  - Huang, Shenhao
+TI  - Sharp mean size under an internal shadow condition for union-closed families
+PY  - 2026
+DA  - 2026/12/29
+ET  - v1
+M3  - Preprint
+DB  - Hexagon
+AN  - hexagon:2612.11167v1
+UR  - https://hexagonmath.org/2612.11167v1
+L1  - https://shenhuang343.github.io/frankl/frankl-internal-mean-v1.pdf
+AB  - Suppose that for every nonempty subset V of the ground set, some point i in V has the following property. Fewer than one sixth of the subsets of V contain a member of the family that contains i. For union-closed families with at least ten members satisfying this condition, the excess of mean set size over Reimer's bound has infimum 14/15+½ log₂(16/5). The infimum is never attained and remains unchanged under any larger lower cutoff on the number of members. The bound fails at nine members. Near the infimum a quantitative stability estimate places almost all members in a subcube through the origin with density close to 5/16. For sequences approaching the infimum with the number of members tending to infinity, the possible limiting ambient densities are zero and 5/(16 × 2^k) for integers k ≥ 0, even when the union is the whole ground set. We track small generator classes across coordinate deletions and reduce the local estimates to rational certificates.
+N1  - Primarily AI-generated text. Some parts checked and understood by a human. No independent human peer review.
+KW  - Frankl conjecture
+KW  - Reimer's theorem
+KW  - extremal set theory
+KW  - mean set size
+KW  - stability
+KW  - union-closed sets
+ER  -

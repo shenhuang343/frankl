@@ -46,7 +46,7 @@
     <div class="actions">
       <a class="primary" href="https://github.com/shenhuang343/frankl/blob/main/README.zh.md">阅读完整中文说明</a>
       <a href="Frankl-union-closed-sets.pdf">英文技术说明（24 页）</a>
-      <a href="#preprints">8 篇预印本</a>
+      <a href="#preprints">10 篇预印本</a>
       <a href="#drafts">3 篇研究稿</a>
       <a href="#citation">引用</a>
     </div>
@@ -60,9 +60,19 @@
 <section id="preprints">
   <div class="label">论文目录</div>
   <div>
-    <h2>八篇 Hexagon 预印本</h2>
+    <h2>十篇 Hexagon 预印本</h2>
     <p class="note">点击标题可查看摘要、证明、TeX 源码和引用文件。</p>
     <ul class="paper-list">
+      <li>
+        <a href="frankl-mean-15-8.html">Frankl 并封闭集猜想的 15/8 平均集大小判据</a>
+        <a href="https://hexagonmath.org/2612.11168v1" aria-label="Hexagon 2612.11168v1">2612.11168v1</a>
+        <a href="frankl-mean-15-8-v1.pdf" aria-label="Frankl 并封闭集猜想的 15/8 平均集大小判据 PDF">PDF</a>
+      </li>
+      <li>
+        <a href="frankl-internal-mean.html">内部上影条件下并封闭族的最优平均集大小与稳定性</a>
+        <a href="https://hexagonmath.org/2612.11167v1" aria-label="Hexagon 2612.11167v1">2612.11167v1</a>
+        <a href="frankl-internal-mean-v1.pdf" aria-label="内部上影条件下并封闭族的最优平均集大小与稳定性 PDF">PDF</a>
+      </li>
       <li>
         <a href="frankl-731.html">Frankl 猜想的反例规模下界与投影还原法（731 集）</a>
         <a href="https://hexagonmath.org/2612.10847v1" aria-label="Hexagon 2612.10847v1">2612.10847v1</a>
@@ -201,10 +211,10 @@
 <section id="average">
   <div class="label">04　平均大小</div>
   <div>
-    <h2><a href="frankl-average.html">集合的平均大小接近 Reimer 下界时会怎样？</a></h2>
-    <p>设并封闭族有 <i>m</i> 个集合，至少一个非空。若平均大小至多为 ½ log₂ <i>m</i> + 8/5，就有元素出现在至少一半的集合中。也可以先补入空集，再计算集合数和平均大小。这一判据已有 Lean 证明。</p>
-    <p><a href="https://github.com/shenhuang343/frankl/blob/main/average/weighted-zh.md">15/8 判据</a>把 731 行反例所需总大小提高到 4,848，缺空集时提高到 4,856。<a href="https://github.com/shenhuang343/frankl/blob/main/formal/Frankl/FifteenEighths.lean">Lean 证明</a>使用<a href="https://github.com/shenhuang343/frankl/blob/main/average/verification.md#fifteen-eighths">外部核验的 90 条局部估计</a>。</p>
-    <p><a href="https://github.com/shenhuang343/frankl/blob/main/average/refinement-zh.md">内部条件下的最优平均大小界</a>适用于十行起的所有密度。<a href="https://github.com/shenhuang343/frankl/blob/main/average/concentration-zh.md">定量稳定性定理</a>给出极限密度分类。证明使用<a href="https://github.com/shenhuang343/frankl/blob/main/average/verification.md#refinement">90 条外部核验的估计</a>。</p>
+    <h2><a href="frankl-mean-15-8.html">平均集大小何时能保证高频元素存在？</a></h2>
+    <p>设并封闭族有 <i>m</i> 个集合，至少一个非空。若平均大小至多为 ½ log₂ <i>m</i> + 15/8，就有元素出现在至少一半的集合中。也可以先补入空集，再计算集合数和平均大小。</p>
+    <p><a href="https://github.com/shenhuang343/frankl/blob/main/average/weighted-zh.md">15/8 判据</a>把 731 行假想反例所需总大小提高到 4,848，缺空集时提高到 4,856。<a href="https://github.com/shenhuang343/frankl/blob/main/formal/Frankl/FifteenEighths.lean">Lean 证明</a>以<a href="https://github.com/shenhuang343/frankl/blob/main/average/verification.md#fifteen-eighths">在外部核验的 90 条局部估计</a>为前提。</p>
+    <p><a href="frankl-internal-mean.html">另一篇预印本</a>证明，仅用内部上影条件时，至少十行的并封闭族超出 Reimer 下界的差值下确界为 14/15 + ½ log₂(16/5)。<a href="https://github.com/shenhuang343/frankl/blob/main/average/concentration-zh.md">稳定性定理</a>刻画了逼近该下确界时所有可能的极限密度。</p>
     <p>用<a href="https://github.com/shenhuang343/frankl/blob/main/average/adjacent-zh.md">11/6 判据</a>，731 行的假想反例总大小至少为 4,818，缺空集时至少为 4,825。Lean 证明使用 50 条<a href="https://github.com/shenhuang343/frankl/blob/main/average/verification.md#eleven-sixths">另经核验的局部估计</a>。</p>
     <p>当第四个界趋于取等时，<a href="https://github.com/shenhuang343/frankl/blob/main/average/spectrum-zh.md">极限密度的完整列表</a>由一个趋向三分之一的数列及其极限组成。同一方法还给出一系列区间的最优平均大小界，证明无外部证书假设。</p>
     <p>在内部条件下，<a href="https://github.com/shenhuang343/frankl/blob/main/average/profile-zh.md">一列最优常数</a>的首项对应密度 5/16，超出 Reimer 下界约 1.772369。<a href="https://github.com/shenhuang343/frankl/blob/main/average/endpoint-zh.md">扩展到密度至少五分之一</a>时使用八条另有证书核验的估计。</p>
@@ -214,6 +224,7 @@
     <p>后续的<a href="https://github.com/shenhuang343/frankl/blob/main/average/sharp-zh.md">1.71 判据与六行极小值</a>把五项局部估计的有理数证书和 Lean 归纳结合起来。</p>
     <div class="links">
       <a href="ellis-stability.html">Ellis 猜想 11 与子立方体稳定性</a>
+      <a href="frankl-average.html">早期 8/5 判据</a>
       <a href="frankl-average-v1.pdf">平均大小（15 页英文研究稿）</a>
       <a href="frankl-average-v1.tex">TeX 源码</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/average/levels-zh.md">中文证明</a>

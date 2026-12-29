@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](concentration-zh.md) · [Finite theorem](../formal/Frankl/MeanConcentration.lean) · [Classification](../formal/Frankl/MeanModels.lean) · [Verification](verification.md#refinement)
 
+[Preprint and citation](https://shenhuang343.github.io/frankl/frankl-internal-mean.html) · [Hexagon 2612.11167v1](https://hexagonmath.org/2612.11167v1) · [PDF](../docs/frankl-internal-mean-v1.pdf)
+
 Let $P\subseteq 2^S$ be union-closed and satisfy the [internal condition (1)](refinement.md). Use $s=|S|$, $m=|P|$, $w=\sum_{X\in P}|X|$ and binary logarithms. Define
 $$
  G=\frac wm-\frac12\log m,\quad g_*=\frac{14}{15}+\frac12\log(16/5),\quad

@@ -2,6 +2,8 @@
 
 **未经独立人工同行评审的 AI 研究稿。** [English](refinement.md) · [Lean 定理](../formal/Frankl/SharpGlobal.lean) · [复算程序](check_refinement.py) · [验证范围](verification.md#refinement)
 
+[英文预印本与引用](https://shenhuang343.github.io/frankl/frankl-internal-mean.html) · [Hexagon 2612.11167v1](https://hexagonmath.org/2612.11167v1) · [PDF](../docs/frankl-internal-mean-v1.pdf)
+
 设 $P\subseteq 2^S$ 是由不同集合组成的有限并封闭族，称每个集合为一行。记 $s=|S|$，$m=|P|$，$w(P)=\sum_{X\in P}|X|$，$J(t)=t\log_2 t$，$J(0)=0$，$G(P)=w(P)/m-\tfrac12\log_2m$。下文对数均以 2 为底，小数均为精确值。假设满足**内部条件**
 $$
  6\min_{i\in V}|U_i(P,V)|<2^{|V|},\qquad

@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](refinement-zh.md) · [Lean theorem](../formal/Frankl/SharpGlobal.lean) · [Tables and checks](check_refinement.py) · [Verification](verification.md#refinement)
 
+[Preprint and citation](https://shenhuang343.github.io/frankl/frankl-internal-mean.html) · [Hexagon 2612.11167v1](https://hexagonmath.org/2612.11167v1) · [PDF](../docs/frankl-internal-mean-v1.pdf)
+
 Let $P\subseteq 2^S$ be a finite union-closed family of distinct sets, called rows. Put $s=|S|$, $m=|P|$, $w(P)=\sum_{X\in P}|X|$, $J(t)=t\log_2 t$ with $J(0)=0$, and $G(P)=w(P)/m-\tfrac12\log_2m$. Throughout, logs are binary and decimals are exact. Assume the **internal condition**
 $$
  6\min_{i\in V}|U_i(P,V)|<2^{|V|},\qquad

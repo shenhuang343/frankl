@@ -2,6 +2,8 @@
 
 **未经独立人工同行评审的 AI 研究稿。** [English](concentration.md) · [有限定理](../formal/Frankl/MeanConcentration.lean) · [极限分类](../formal/Frankl/MeanModels.lean) · [验证范围](verification.md#refinement)
 
+[英文预印本与引用](https://shenhuang343.github.io/frankl/frankl-internal-mean.html) · [Hexagon 2612.11167v1](https://hexagonmath.org/2612.11167v1) · [PDF](../docs/frankl-internal-mean-v1.pdf)
+
 设 $P\subseteq 2^S$ 并封闭且满足[内部条件 (1)](refinement-zh.md)。记 $s=|S|$，$m=|P|$，$w=\sum_{X\in P}|X|$，对数以 2 为底。令
 $$
  G=\frac wm-\frac12\log m,\quad g_*=\frac{14}{15}+\frac12\log(16/5),\quad

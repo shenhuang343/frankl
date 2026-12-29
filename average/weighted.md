@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](weighted-zh.md) · [Lean theorem](../formal/Frankl/FifteenEighths.lean) · [Independent arithmetic](check_weighted.py) · [Verification](verification.md#fifteen-eighths)
 
+[Preprint and citation](https://shenhuang343.github.io/frankl/frankl-mean-15-8.html) · [Hexagon 2612.11168v1](https://hexagonmath.org/2612.11168v1) · [PDF](../docs/frankl-mean-15-8-v1.pdf)
+
 Let $P$ be a finite union-closed family of distinct finite sets, called rows, with at least one nonempty row. Write $m=|P|$, $w(P)=\sum_{X\in P}|X|$. Logs are binary, $J(x)=x\log x$ and $J(0)=0$. Decimals in inequalities are rational numbers.
 
 **Theorem.** If

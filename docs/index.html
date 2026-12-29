@@ -142,7 +142,7 @@
     <div class="actions">
       <a class="primary" href="Frankl-union-closed-sets.pdf">Read the note (PDF, 24 pages)</a>
       <a href="Frankl-Shenhao-Huang.pdf">One-page summary</a>
-      <a href="#preprints">8 Hexagon preprints</a>
+      <a href="#preprints">10 Hexagon preprints</a>
       <a href="#drafts">3 research drafts</a>
       <a href="#citation">Cite</a>
     </div>
@@ -160,9 +160,19 @@
 <section id="preprints">
   <div class="label">Papers</div>
   <div>
-    <h2>Eight Hexagon preprints</h2>
+    <h2>Ten Hexagon preprints</h2>
     <p class="note">Each title opens the abstract, verification notes, TeX source and citation files. The <a href="#drafts">three repository drafts</a> are listed separately.</p>
     <ul class="paper-list">
+      <li>
+        <a href="frankl-mean-15-8.html">A 15/8 mean size criterion for Frankl's union-closed sets conjecture</a>
+        <a href="https://hexagonmath.org/2612.11168v1" aria-label="Hexagon 2612.11168v1">2612.11168v1</a>
+        <a href="frankl-mean-15-8-v1.pdf" aria-label="A 15/8 mean size criterion for Frankl's union-closed sets conjecture PDF">PDF</a>
+      </li>
+      <li>
+        <a href="frankl-internal-mean.html">Sharp mean size under an internal shadow condition for union-closed families</a>
+        <a href="https://hexagonmath.org/2612.11167v1" aria-label="Hexagon 2612.11167v1">2612.11167v1</a>
+        <a href="frankl-internal-mean-v1.pdf" aria-label="Sharp mean size under an internal shadow condition for union-closed families PDF">PDF</a>
+      </li>
       <li>
         <a href="frankl-731.html">Projection lifts and a 731-set bound for Frankl's conjecture</a>
         <a href="https://hexagonmath.org/2612.10847v1" aria-label="Hexagon 2612.10847v1">2612.10847v1</a>
@@ -298,10 +308,10 @@
 <section id="average">
   <div class="label"><span>04</span> Average size</div>
   <div>
-    <h2><a href="frankl-average.html">When the average set size is close to Reimer’s bound</a></h2>
-    <p>Let <i>m</i> be the number of sets in a finite union-closed family containing a nonempty set. If the average set size is at most ½ log₂ <i>m</i> + 8/5, some point belongs to at least half the sets. Both quantities can also be computed after adjoining the empty set. The main implication has a Lean proof.</p>
-    <p>The <a href="https://github.com/shenhuang343/frankl/blob/main/average/weighted.md">15/8 criterion</a> raises the total size required at 731 sets to 4,848, or 4,856 without the empty set. <a href="https://github.com/shenhuang343/frankl/blob/main/formal/Frankl/FifteenEighths.lean">Lean</a> proves the implication from <a href="https://github.com/shenhuang343/frankl/blob/main/average/verification.md#fifteen-eighths">90 local estimates checked externally</a>.</p>
-    <p>The <a href="https://github.com/shenhuang343/frankl/blob/main/average/refinement.md">sharp internal mean gap</a> holds at all densities from ten rows onward. The <a href="https://github.com/shenhuang343/frankl/blob/main/average/concentration.md">stability theorem</a> classifies the limiting densities. The proofs use <a href="https://github.com/shenhuang343/frankl/blob/main/average/verification.md#refinement">90 externally checked estimates</a>.</p>
+    <h2><a href="frankl-mean-15-8.html">When does mean set size guarantee an abundant element?</a></h2>
+    <p>Let <i>m</i> be the number of sets in a finite union-closed family containing a nonempty set. If the average set size is at most ½ log₂ <i>m</i> + 15/8, some point belongs to at least half the sets. Both quantities can also be computed after adjoining the empty set.</p>
+    <p>The <a href="https://github.com/shenhuang343/frankl/blob/main/average/weighted.md">15/8 criterion</a> forces a hypothetical 731-set counterexample to have total size at least 4,848, or 4,856 without the empty set. <a href="https://github.com/shenhuang343/frankl/blob/main/formal/Frankl/FifteenEighths.lean">Lean</a> proves the implication from <a href="https://github.com/shenhuang343/frankl/blob/main/average/verification.md#fifteen-eighths">90 local estimates checked externally</a>.</p>
+    <p>The <a href="frankl-internal-mean.html">companion preprint</a> gives the exact infimum of the gap above Reimer’s bound under the internal shadow condition alone. For families with at least ten sets it is 14/15 + ½ log₂(16/5). The <a href="https://github.com/shenhuang343/frankl/blob/main/average/concentration.md">stability theorem</a> classifies the possible limiting densities.</p>
     <p>The <a href="https://github.com/shenhuang343/frankl/blob/main/average/adjacent.md">11/6 criterion</a> gives a necessary total size of 4,818 for a hypothetical 731-set counterexample, or 4,825 if the empty set is missing. Its Lean proof uses 50 <a href="https://github.com/shenhuang343/frankl/blob/main/average/verification.md#eleven-sixths">separately checked estimates</a>.</p>
     <p>The <a href="https://github.com/shenhuang343/frankl/blob/main/average/spectrum.md">classification of limiting densities</a> gives a sequence approaching one third and its limit. It also determines sharp constants on a sequence of intervals, with no external certificate hypotheses.</p>
     <p>The <a href="https://github.com/shenhuang343/frankl/blob/main/average/profile.md">sharp constants under the internal condition</a> begin at a gap of 1.772369 above Reimer’s bound for density 5/16. The <a href="https://github.com/shenhuang343/frankl/blob/main/average/endpoint.md">extension to density at least one fifth</a> uses eight separately certified estimates.</p>
@@ -311,6 +321,7 @@
     <p>The later <a href="https://github.com/shenhuang343/frankl/blob/main/average/sharp.md">1.71 criterion and six-row minimum</a> use five local estimates checked by rational certificates alongside a Lean induction.</p>
     <div class="links">
       <a href="ellis-stability.html">Ellis’s Conjecture 11 and subcube stability</a>
+      <a href="frankl-average.html">Earlier 8/5 criterion</a>
       <a href="frankl-average-v1.pdf">Average size (15-page draft)</a>
       <a href="frankl-average-v1.tex">TeX source</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/formal/Frankl/MeanCriterion.lean">Lean theorem</a>

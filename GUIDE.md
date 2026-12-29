@@ -62,9 +62,9 @@ done
 The [15-page average size draft](docs/frankl-average-v1.pdf) ([TeX](docs/frankl-average-v1.tex)) gives a self-contained proof of the $8/5$ criterion and an exact infimum for increasing families. [Rebuild and compare the tables](average/verification.md#average-size-preprint).
 
 - [The largest increasing subfamily](average/inside.md) relates both faces in a split. Its weighted count has sharp constant $7/15$. A six-row example limits the mean bound under the internal condition. [Lean supremum](formal/Frankl/InsideSharp.lean)
-- [The 15/8 mean criterion](average/weighted.md) uses column frequencies at two sets of reference columns along a common deletion order. [Lean theorem](formal/Frankl/FifteenEighths.lean) · [Exact arithmetic](average/check_weighted.py) · [Scope](average/verification.md#fifteen-eighths)
+- [The 15/8 mean criterion](average/weighted.md) uses column frequencies at two sets of reference columns along a common deletion order. [Lean theorem](formal/Frankl/FifteenEighths.lean) · [Exact arithmetic](average/check_weighted.py) · [Scope](average/verification.md#fifteen-eighths) · [Hexagon 2612.11168v1](https://hexagonmath.org/2612.11168v1)
 
-- [The exact gap under the internal condition](average/refinement.md) holds at every density from ten rows onward. The [stability theorem](average/concentration.md) also determines every possible limiting density at the infimum. [Lean proof](formal/Frankl/SharpGlobal.lean) · [Scope of the 90 local estimates](average/verification.md#refinement).
+- [The exact gap under the internal condition](average/refinement.md) holds at every density from ten rows onward. The [stability theorem](average/concentration.md) also determines every possible limiting density at the infimum. [Lean proof](formal/Frankl/SharpGlobal.lean) · [Scope of the 90 local estimates](average/verification.md#refinement) · [Hexagon 2612.11167v1](https://hexagonmath.org/2612.11167v1)
 
 - [The 11/6 mean criterion](average/adjacent.md) couples consecutive counts of internal rows. [Lean proof](formal/Frankl/ElevenSixths.lean) · [Twenty-two linear calculations](average/check_pairs.txt) · [Verification](average/verification.md#eleven-sixths)
 

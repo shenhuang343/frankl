@@ -2,6 +2,8 @@
 
 **未经独立人工同行评审的 AI 研究稿。** [English](weighted.md) · [Lean 定理](../formal/Frankl/FifteenEighths.lean) · [独立算术复核](check_weighted.py) · [验证范围](verification.md#fifteen-eighths)
 
+[英文预印本与引用](https://shenhuang343.github.io/frankl/frankl-mean-15-8.html) · [Hexagon 2612.11168v1](https://hexagonmath.org/2612.11168v1) · [PDF](../docs/frankl-mean-15-8-v1.pdf)
+
 设 $P$ 是由有限集组成的有限并封闭族，至少有一个成员非空。把不同的集合称为行，元素称为列。记 $m=|P|$，$w(P)=\sum_{X\in P}|X|$。下文的对数均以二为底，约定 $J(x)=x\log x$，$J(0)=0$。不等式中的有限小数均为精确值。
 
 **定理。** 若

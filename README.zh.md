@@ -2,7 +2,7 @@
 
 [English overview](README.md) · [中文导读](https://shenhuang343.github.io/frankl/zh.html) · [英文技术说明（24 页）](https://shenhuang343.github.io/frankl/Frankl-union-closed-sets.pdf) · [一页摘要](docs/Frankl-Shenhao-Huang.pdf) · [复算](#reproduction) · [Lean 4 / Mathlib](formal/README.md) · [引用](#citation)
 
-**[Hexagon 预印本](#hexagon-preprints)** · [731 集下界](https://hexagonmath.org/2612.10847) · [Ellis 猜想 11](https://hexagonmath.org/2612.10844) · [精确平均度阈值](https://hexagonmath.org/2612.10848) · [阈值可计算性](https://hexagonmath.org/2612.10849) · [极小 Frankl 完备族](https://hexagonmath.org/2612.10850)
+**[Hexagon 预印本](#hexagon-preprints)** · [15/8 平均大小判据](https://hexagonmath.org/2612.11168v1) · [最优内部界与稳定性](https://hexagonmath.org/2612.11167v1) · [731 集下界](https://hexagonmath.org/2612.10847) · [Ellis 猜想 11](https://hexagonmath.org/2612.10844) · [精确平均度阈值](https://hexagonmath.org/2612.10848) · [阈值可计算性](https://hexagonmath.org/2612.10849) · [极小 Frankl 完备族](https://hexagonmath.org/2612.10850)
 
 **此前三篇** · [密度阈值](https://hexagonmath.org/2612.10095) · [653 集下界](https://hexagonmath.org/2612.10096) · [Chase–Lovett 余项](https://hexagonmath.org/2612.10038)
 
@@ -15,7 +15,7 @@
 | 研究方向 | 主要结论与证明 |
 | --- | --- |
 | 反例至少有多少个集合？ | 从 [653 集](https://shenhuang343.github.io/frankl/counterexample.html) 经 [701 集](https://shenhuang343.github.io/frankl/frankl-projections.html) 到 [731 集](https://shenhuang343.github.io/frankl/frankl-731.html)。这里数的是集合，底集大小另见[十四点证明](rows/fourteen-zh.md)。 |
-| 哪些条件保证出现高频元素？ | [略低于 4% 的立方体密度阈值](https://shenhuang343.github.io/frankl/density.html)和 [Reimer 下界加 8/5 的平均大小判据](https://shenhuang343.github.io/frankl/frankl-average.html)分别限制集合数和平均集大小。平均大小判据已[推进到 7/4](average/quarter-zh.md)。 |
+| 哪些条件保证出现高频元素？ | [略低于 4% 的立方体密度阈值](https://shenhuang343.github.io/frankl/density.html)和 [Reimer 下界加 15/8 的平均大小判据](https://shenhuang343.github.io/frankl/frankl-mean-15-8.html)分别限制集合数和平均集大小。 |
 | 如何判定 Frankl 完备族（FC 族）？ | 从 [Poonen 判据与网络流](https://shenhuang343.github.io/frankl/frankl-flow.html)入手，再看线性超图的[精确平均度](https://shenhuang343.github.io/frankl/fc-exact-average.html)、[阈值算法](https://shenhuang343.github.io/frankl/fc-computable.html)和[极小完备族](https://shenhuang343.github.io/frankl/fc-minimal.html)。 |
 | 布尔立方体的边等周不等式有多稳定？ | [Ellis 猜想 11](https://shenhuang343.github.io/frankl/ellis-stability.html)研究边界接近下界时，集合离最近的子立方体有多远。 |
 | 如何改进并封闭集族的熵估计？ | 查看 [Chase–Lovett 二元熵余项](https://shenhuang343.github.io/frankl/entropy-remainder.html)、[Lean 证明范围](https://shenhuang343.github.io/frankl/entropy.html)和[元素频率下界](signals/README.md)。 |
@@ -68,9 +68,9 @@
 
 **[反例至少含 701 个集合，十六列极小反例删两列至少损失 17 行](https://shenhuang343.github.io/frankl/frankl-projections.html)** · [19 页英文研究稿](docs/frankl-projections-v1.pdf) · [TeX 源码](docs/frankl-projections-v1.tex) · [论文引用版本的代码和证书](https://github.com/shenhuang343/frankl/tree/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79)
 
-**[平均大小判据达到 15/8](average/weighted-zh.md)**。含非空行的并封闭族若有 $w/m\le\tfrac12\log_2m+15/8$，则有一列至少出现一半。731 行的假想反例总大小至少为 4,848，缺空集时至少为 4,856。[Lean 证明](formal/Frankl/FifteenEighths.lean) · [90 条局部估计的核验范围](average/verification.md#fifteen-eighths)
+**[平均大小判据达到 15/8](average/weighted-zh.md)**。含非空行的并封闭族若有 $w/m\le\tfrac12\log_2m+15/8$，则有一列至少出现一半。731 行的假想反例总大小至少为 4,848，缺空集时至少为 4,856。[Lean 证明](formal/Frankl/FifteenEighths.lean) · [90 条局部估计的核验范围](average/verification.md#fifteen-eighths) · [预印本与引用](https://shenhuang343.github.io/frankl/frankl-mean-15-8.html)
 
-**[内部条件下的精确平均大小](average/refinement-zh.md)**。对满足内部条件、至少十行的并封闭族，去掉密度限制后，$w/m-\tfrac12\log_2m$ 的下确界为 $14/15+\tfrac12\log_2(16/5)$。[定量稳定性定理](average/concentration-zh.md)给出接近最优值时绝大多数行所在的子立方体。[Lean](formal/Frankl/MeanConcentration.lean) · [90 条局部估计和核验说明](average/verification.md#refinement)
+**[内部条件下的精确平均大小](average/refinement-zh.md)**。对满足内部条件、至少十行的并封闭族，去掉密度限制后，$w/m-\tfrac12\log_2m$ 的下确界为 $14/15+\tfrac12\log_2(16/5)$。[定量稳定性定理](average/concentration-zh.md)给出接近最优值时绝大多数行所在的子立方体。[Lean](formal/Frankl/MeanConcentration.lean) · [90 条局部估计和核验说明](average/verification.md#refinement) · [预印本与引用](https://shenhuang343.github.io/frankl/frankl-internal-mean.html)
 
 **[常数为 11/6 的平均大小判据](average/adjacent-zh.md)**。有非空行的并封闭族如果满足 $w/m\le\tfrac12\log_2m+11/6$，则有元素出现在至少一半的行中。731 行假想反例的总大小下界升至 4,818，缺空集时升至 4,825。[Lean 证明](formal/Frankl/ElevenSixths.lean)沿用[原有 50 条局部估计](average/verification.md#eleven-sixths)。
 
@@ -808,6 +808,8 @@ Huang, S. (2026). *Partial results on Frankl's union-closed sets conjecture* (Ve
 
 | 预印本 | Hexagon | 文件 | 引用 |
 | --- | --- | --- | --- |
+| [A 15/8 mean size criterion for Frankl's union-closed sets conjecture](https://shenhuang343.github.io/frankl/frankl-mean-15-8.html) | [2612.11168v1](https://hexagonmath.org/2612.11168v1) | [PDF](https://shenhuang343.github.io/frankl/frankl-mean-15-8-v1.pdf) · [TeX](docs/frankl-mean-15-8-v1.tex) | [BibTeX](docs/frankl-mean-15-8-v1.bib) · [RIS](docs/frankl-mean-15-8-v1.ris) |
+| [Sharp mean size under an internal shadow condition for union-closed families](https://shenhuang343.github.io/frankl/frankl-internal-mean.html) | [2612.11167v1](https://hexagonmath.org/2612.11167v1) | [PDF](https://shenhuang343.github.io/frankl/frankl-internal-mean-v1.pdf) · [TeX](docs/frankl-internal-mean-v1.tex) | [BibTeX](docs/frankl-internal-mean-v1.bib) · [RIS](docs/frankl-internal-mean-v1.ris) |
 | [Projection lifts and a 731-set bound for Frankl's conjecture](https://shenhuang343.github.io/frankl/frankl-731.html) | [2612.10847v1](https://hexagonmath.org/2612.10847v1) | [PDF](https://shenhuang343.github.io/frankl/frankl-731-v1.pdf) · [TeX](docs/frankl-731-v1.tex) | [BibTeX](docs/frankl-731-v1.bib) · [RIS](docs/frankl-731-v1.ris) |
 | [Sharp edge stability on the discrete cube and Ellis's Conjecture 11](https://shenhuang343.github.io/frankl/ellis-stability.html) | [2612.10844v1](https://hexagonmath.org/2612.10844v1) | [PDF](https://shenhuang343.github.io/frankl/ellis-stability-v1.pdf) · [TeX](docs/ellis-stability-v1.tex) | [BibTeX](docs/ellis-stability-v1.bib) · [RIS](docs/ellis-stability-v1.ris) |
 | [Sharp average degrees for Frankl-completeness of linear set systems](https://shenhuang343.github.io/frankl/fc-exact-average.html) | [2612.10848v1](https://hexagonmath.org/2612.10848v1) | [PDF](https://shenhuang343.github.io/frankl/fc-exact-average-v1.pdf) · [TeX](docs/fc-exact-average-v1.tex) | [BibTeX](docs/fc-exact-average-v1.bib) · [RIS](docs/fc-exact-average-v1.ris) |

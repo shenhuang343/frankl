@@ -1,0 +1,20 @@
+TY  - UNPB
+AU  - Huang, Shenhao
+TI  - A 15/8 mean size criterion for Frankl's union-closed sets conjecture
+PY  - 2026
+DA  - 2026/12/29
+ET  - v1
+M3  - Preprint
+DB  - Hexagon
+AN  - hexagon:2612.11168v1
+UR  - https://hexagonmath.org/2612.11168v1
+L1  - https://shenhuang343.github.io/frankl/frankl-mean-15-8-v1.pdf
+AB  - A finite union-closed family of m distinct finite sets, at least one nonempty, has an element in at least half its sets if its mean set size is at most ½ log₂ m+15/8. The test may also be applied after adjoining the empty set. We charge incidences on a fixed set of columns throughout a sequence of deletions. The sequence can be chosen before the columns, so two choices of columns constrain the same three nested faces. A relative form of Reimer's inequality supplies the gain at each step. Lean verifies the implication from 90 local score estimates to the criterion. The proof of those estimates uses 5,069 certificate leaves checked outside Lean.
+N1  - Primarily AI-generated text. Some parts checked and understood by a human. No independent human peer review.
+KW  - Frankl conjecture
+KW  - Reimer's theorem
+KW  - computer-assisted proof
+KW  - extremal combinatorics
+KW  - mean set size
+KW  - union-closed sets
+ER  -
