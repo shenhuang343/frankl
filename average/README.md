@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](relative-zh.md) · [Verification](verification.md) · [Lean theorem](../formal/Frankl/RelativeSize.lean)
 
+[Limiting densities and intervals of sharp constants](spectrum.md) · [中文](spectrum-zh.md) · [Lean classification](../formal/Frankl/FourLimits.lean) · [Verification](verification.md#limiting-densities)
+
 [Sharp constants at a sequence of densities](profile.md) · [中文](profile-zh.md) · [Down to one fifth](endpoint.md) · [Verification](verification.md#sharp-densities)
 
 [The 7/4 mean size criterion](quarter.md) · [中文](quarter-zh.md) · [Small families and equality](triples.md) · [Verification](verification.md#seven-quarters)

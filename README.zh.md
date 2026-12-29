@@ -64,6 +64,8 @@
 
 **[反例至少含 701 个集合，十六列极小反例删两列至少损失 17 行](https://shenhuang343.github.io/frankl/frankl-projections.html)** · [19 页英文研究稿](docs/frankl-projections-v1.pdf) · [TeX 源码](docs/frankl-projections-v1.tex) · [论文引用版本的代码和证书](https://github.com/shenhuang343/frankl/tree/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79)
 
+**[极限密度分类和一系列区间的最优界](average/spectrum-zh.md)**。在内部条件下，若行数趋于无穷且 $((s+4)m-2w)/2^s$ 趋于 $2/3$，密度的可能极限恰为 $5/16,21/64,85/256,\ldots$ 与 $1/3$。[分类定理](formal/Frankl/FourLimits.lean)和[最优区间界](formal/Frankl/PlateauValues.lean)均已在 Lean 中证明，无外部证书假设。
+
 **[一列密度下的最优平均大小界](average/profile-zh.md)**。在内部条件下，密度 $5/16$ 的族在 Reimer 下界上方的差值下确界为 $14/15+\tfrac12\log_2(16/5)$。[无穷序列定理](formal/Frankl/DyadicDensity.lean)的 Lean 证明不依赖外部证书。[将首项扩展到密度至少五分之一](average/endpoint-zh.md)使用[八条局部估计](average/verification.md#sharp-densities)。
 
 **[平均大小判据提高到 7/4](average/quarter-zh.md)**。在 731 行处，反例总大小须至少为 4,757，缺空集时至少为 4,764。[Lean 归约](formal/Frankl/QuarterTest.lean)使用 [24 条由证书核验的局部估计](average/verification.md#seven-quarters)。[三元行计数与取等条件](average/triples-zh.md)有独立的 Lean 证明。
@@ -100,7 +102,7 @@
 | 横截数为 $t$，空行处非零的 $d$ 次多项式，其非零行在任一横截集上至少留下 $2^{t-d}$ 个互异投影 | [多项式定理](free/polynomial-zh.md) · [内部计数](free/residues-zh.md) | [Trace polynomials](free/polynomial.md) · [Internal row counts](free/residues.md) | [Lean](formal/Frankl/TracePolynomial.lean) · [四份证书](free/residues.txt) |
 | 十列取六列自由至 1,094 行 | [十列取六](free/six_in_ten-zh.md) | [Six free among ten](free/six_in_ten.md) | [整数和有理数核算](free/six_in_ten.txt) |
 | 十二列取七列自由至 750 行，十四列取八列至 800 行，另有十三及十六列结论 | [外部行对](free/pairs-zh.md) | [Nested pairs](free/pairs.md) | [两次核算](free/pairs.txt) |
-| 3811 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [3811 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
+| 3854 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [3854 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
 
 <details>
 <summary>更多中文证明与核验入口</summary>
@@ -109,7 +111,7 @@
 
 </details>
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 3811 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 3854 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -596,6 +598,12 @@ $$
 [中文证明](average/profile-zh.md) · [English](average/profile.md) · [密度范围扩展](average/endpoint-zh.md) · [Lean](formal/Frankl/DyadicDensity.lean) · [核验范围](average/verification.md#sharp-densities)
 
 令 $p_k=(1-4^{-k-2})/3$。在至少两行且满足内部条件的并封闭族中，无论要求密度等于还是至少为 $p_k$，平均大小减去 $\tfrac12\log_2 m$ 的下确界都是 $2-1/(3p_k)+\tfrac12\log_2(1/p_k)$。提高固定的最低行数不改变它。构造中有元素出现超过一半，因而给出了只用内部条件时的限制。对十行起、密度至少为 $1/5$ 的情形，另用八条经两套证书程序核验的估计证明了同样的首项下确界。
+
+## 56. 接近取等时的密度和平均大小的最优区间界
+
+[中文证明](average/spectrum-zh.md) · [English](average/spectrum.md) · [Lean 分类](formal/Frankl/FourLimits.lean) · [Lean 下确界](formal/Frankl/PlateauValues.lean) · [核验范围](average/verification.md#limiting-densities)
+
+沿用第 55 节的记号，令 $s$ 为底集大小，$m$ 为行数，$w$ 为总大小。在内部条件下，若 $m\to\infty$ 且 $((s+4)m-2w)/2^s\to2/3$，则 $m/2^s$ 的可能极限恰为全部 $p_k$ 和 $1/3$。从十行起，若最低密度位于 $[10/37,5/16]$，则平均大小超过 Reimer 下界的差值下确界恒为 $g(5/16)$。每个区间 $[p_k,p_{k+1}]$ 的后四分之三也有同样现象，相应下确界为 $g(p_{k+1})$，其中 $g(p)=2-1/(3p)+\tfrac12\log_2(1/p)$。两项证明均无外部证书假设。
 
 ## 核验方法 · Reproduction
 

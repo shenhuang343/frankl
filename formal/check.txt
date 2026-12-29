@@ -15993,6 +15993,164 @@ Frankl.DenseLimit.optimal (k m : ℕ) (exact : Bool) :
     2 - 1 / (3 * Frankl.DenseLimit.density k) + Frankl.AverageGap.lg (1 / Frankl.DenseLimit.density k) / 2
 Frankl.DenseLimit.five_sixteenths (m : ℕ) (exact : Bool) :
   sInf (Frankl.DenseLimit.values 0 m exact) = 14 / 15 + Frankl.AverageGap.lg (16 / 5) / 2
+'Frankl.SharpGap.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.rising' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.successive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.corner_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.same_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.cost_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.scaled_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.line_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.next_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.threshold_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.first_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.next_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.plateaus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.first_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.first_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.corner_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.outset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.Approaches.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.Approaches.ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.Approaches.skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.close_to_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.Approaches.list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.approach_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpGap.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.SharpGap.start : Frankl.SharpGap.step 0 = 0
+Frankl.SharpGap.advance (i : ℕ) : Frankl.SharpGap.step (i + 1) = (1 + Frankl.SharpGap.step i) / 4
+Frankl.SharpGap.reaches (i : ℕ) : Frankl.SharpGap.step (i + 2) = Frankl.DenseLimit.density i
+Frankl.SharpGap.sides (i : ℕ) : 0 ≤ Frankl.SharpGap.step i ∧ Frankl.SharpGap.step i < 1 / 3
+Frankl.SharpGap.rising (i : ℕ) : Frankl.SharpGap.step i < Frankl.SharpGap.step (i + 1)
+Frankl.SharpGap.shift {r k : ℕ} (h : k ≤ 2 ^ r) :
+  Frankl.EdgeStability.phi (r + 2) (2 ^ r + k) = 2 * 2 ^ r + Frankl.EdgeStability.phi r k
+Frankl.SharpGap.transfer (i : ℕ) {N y t : ℝ} (u : Frankl.SharpGap.EitherLine i N y t) :
+  Frankl.SharpGap.EitherLine (i + 1) (N * 4) (N + y) (2 * N + t)
+Frankl.SharpGap.successive {r k : ℕ} (i : ℕ) (d : 3 * k ≤ 2 ^ r) :
+  Frankl.SharpGap.EitherLine i (2 ^ r) ↑k ↑(Frankl.EdgeStability.phi r k)
+Frankl.SharpGap.corner_bound {r k : ℕ} (i : ℕ) (d : 3 * k ≤ 2 ^ r) :
+  4 * ↑k - 2 * Frankl.SharpGap.step i * 2 ^ r + 2 * ↑(Frankl.F k) ≤ ↑r * ↑k ∨
+    ↑k + Frankl.SharpGap.step (i + 1) * 2 ^ r + 2 * ↑(Frankl.F k) ≤ ↑r * ↑k
+Frankl.SharpGap.same_top.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α} {r : ℝ}
+  (p : C ⊆ V.powerset) (q : 1 / 2 < r) (l : r ≤ 1) : Frankl.LevelGap.level V C r = Frankl.DenseLimit.singles C
+Frankl.SharpGap.full.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α} (c : Frankl.Closed C)
+  (p : C ⊆ V.powerset) (d : 3 * (Frankl.ClassAverage.domain C).card ≤ 2 ^ V.card) {v : ℝ}
+  (q : v + 2 * ↑(Frankl.F (Frankl.DenseLimit.singles C).card) ≤ ↑V.card * ↑(Frankl.DenseLimit.singles C).card) :
+  2 * ↑(Finset.card C) - ↑(Frankl.DenseLimit.singles C).card + v / 2 ≤ Frankl.LevelGap.change V C 1
+Frankl.SharpGap.boundary.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {V : Finset α}
+  (c : Frankl.Closed C) (p : C ⊆ V.powerset) (d : 3 * (Frankl.ClassAverage.domain C).card ≤ 2 ^ V.card) (i : ℕ) :
+  Frankl.SharpGap.EitherLine i (2 ^ V.card) (↑(Frankl.DenseLimit.singles C).card)
+    (2 * (Frankl.LevelGap.change V C 1 - 2 * ↑(Finset.card C) + ↑(Frankl.DenseLimit.singles C).card))
+Frankl.SharpGap.cost_shift {N y b T H L c : ℝ} (i : ℕ) (h : Frankl.SharpGap.EitherLine i N y (2 * (L - 2 * b + y)))
+  (u : 2 * b ≤ H + y) (e : L - c ≤ T) (q : 2 * c + y ≤ H) :
+  5 * b - T ≤ 2 * H + Frankl.SharpGap.step i * N ∨ 2 * b - T ≤ (H - Frankl.SharpGap.step (i + 1) * N) / 2
+Frankl.SharpGap.dichotomy.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (c : Frankl.LocalWeights.Stable A B) (d : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card)
+  (i : ℕ) :
+  5 * ↑(Finset.card B) - Frankl.MinimumShadow.surplus V B ≤
+      2 * ↑(Frankl.UnionImage.cone V B).card + Frankl.SharpGap.step i * 2 ^ V.card ∨
+    2 * ↑(Finset.card B) - Frankl.MinimumShadow.surplus V B ≤
+      (↑(Frankl.UnionImage.cone V B).card - Frankl.SharpGap.step (i + 1) * 2 ^ V.card) / 2
+Frankl.SharpGap.glue {N a b u v s h : ℝ} (j : ℕ) (x : 3 * a ≤ N) (y : 3 * h ≤ N) (p : (s + 4) * a - 2 * u < 2 / 3 * N)
+  (t :
+    5 * b - (2 * v - s * b) ≤ 2 * h + Frankl.SharpGap.step j * N ∨
+      2 * b - (2 * v - s * b) ≤ (h - Frankl.SharpGap.step (j + 1) * N) / 2) :
+  Frankl.SharpGap.Between j (2 * N) (a + b) ((s + 1 + 4) * (a + b) - 2 * (u + v + b))
+Frankl.SharpGap.separate.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (a : P ⊆ V.powerset) (s : 6 ≤ V.card) (j : ℕ) :
+  Frankl.SharpGap.Between j (2 ^ V.card) (↑(Finset.card P))
+    ((↑V.card + 4) * ↑(Finset.card P) - 2 * Frankl.AverageGap.mass P)
+Frankl.SharpGap.loss.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (a : P ⊆ V.powerset) (s : 6 ≤ V.card) (k : ℕ) :
+  have N := 2 ^ V.card;
+  have m := ↑(Finset.card P);
+  (↑V.card + 4) * m - 2 * Frankl.AverageGap.mass P +
+      min (2 * (m - Frankl.DenseLimit.density k * N)) (Frankl.DenseLimit.density (k + 1) * N - m) <
+    2 / 3 * N
+Frankl.SharpGap.scaled_log {m q N : ℝ} (p : 0 < m) (a : 0 < N) (b : 0 < q) :
+  q * N * Real.log 2 * (Frankl.AverageGap.lg (N / m) - Frankl.AverageGap.lg (1 / q)) ≥ q * N - m
+Frankl.SharpGap.line_log {m q N ρ : ℝ} (p : 0 < m) (a : 0 < N) (b : 0 < q) (h : 0 ≤ 2 / 3 - ρ * q)
+  (t : 7 / 10 * (2 / 3 - ρ * q) * N ≤ m) (u : m ≤ q * N) :
+  (2 / 3 - ρ * q) * (q * N - m) ≤ q * m * (Frankl.AverageGap.lg (N / m) - Frankl.AverageGap.lg (1 / q))
+Frankl.SharpGap.constant {m q w ρ : ℝ} {s : ℕ} (p : 0 < m) (b : 0 < q) (h : 0 ≤ 2 / 3 - ρ * q)
+  (t : 7 / 10 * (2 / 3 - ρ * q) * 2 ^ s ≤ m) (u : m ≤ q * 2 ^ s)
+  (f : (↑s + 4) * m - 2 * w + ρ * (q * 2 ^ s - m) < 2 / 3 * 2 ^ s) :
+  Frankl.DenseLimit.shape (1 / q) < w / m - Frankl.AverageGap.lg m / 2
+Frankl.SharpGap.next_density (k : ℕ) : Frankl.DenseLimit.density (k + 1) = (1 + Frankl.DenseLimit.density k) / 4
+Frankl.SharpGap.threshold_range (k : ℕ) :
+  0 < Frankl.SharpGap.threshold k ∧ Frankl.SharpGap.threshold k < Frankl.DenseLimit.density k
+Frankl.SharpGap.first_constant {m w : ℝ} {s : ℕ} (p : 0 < m) (t : Frankl.SharpGap.threshold 0 * 2 ^ s ≤ m)
+  (u : m ≤ Frankl.DenseLimit.density 0 * 2 ^ s) (v : Frankl.SharpGap.Between 0 (2 ^ s) m ((↑s + 4) * m - 2 * w)) :
+  Frankl.DenseLimit.shape (1 / Frankl.DenseLimit.density 0) < w / m - Frankl.AverageGap.lg m / 2
+Frankl.SharpGap.next_constant {m w : ℝ} {s : ℕ} (k : ℕ) (p : 0 < m) (t : Frankl.SharpGap.threshold (k + 1) * 2 ^ s ≤ m)
+  (u : m ≤ Frankl.DenseLimit.density (k + 1) * 2 ^ s)
+  (v : Frankl.SharpGap.Between (k + 1) (2 ^ s) m ((↑s + 4) * m - 2 * w)) :
+  Frankl.DenseLimit.shape (1 / Frankl.DenseLimit.density (k + 1)) < w / m - Frankl.AverageGap.lg m / 2
+Frankl.SharpGap.plateau.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (a : P ⊆ V.powerset) (s : 6 ≤ V.card) (k : ℕ)
+  (d : Frankl.SharpGap.threshold k * 2 ^ V.card ≤ ↑(Finset.card P)) :
+  Frankl.DenseLimit.shape (1 / Frankl.DenseLimit.density k) < Frankl.ClassAverage.gap P
+Frankl.SharpGap.best {x : ℝ} (k m : ℕ) (a : Frankl.SharpGap.threshold k ≤ x) (b : x ≤ Frankl.DenseLimit.density k) :
+  IsGLB (Frankl.SharpGap.rangeValues m x) (Frankl.DenseLimit.shape (1 / Frankl.DenseLimit.density k)) ∧
+    Frankl.DenseLimit.shape (1 / Frankl.DenseLimit.density k) ∉ Frankl.SharpGap.rangeValues m x
+Frankl.SharpGap.plateaus {x : ℝ} (k m : ℕ) (a : Frankl.SharpGap.threshold k ≤ x) (b : x ≤ Frankl.DenseLimit.density k) :
+  sInf (Frankl.SharpGap.rangeValues m x) =
+    2 - 1 / (3 * Frankl.DenseLimit.density k) + Frankl.AverageGap.lg (1 / Frankl.DenseLimit.density k) / 2
+Frankl.SharpGap.first_plateau {x : ℝ} (m : ℕ) (a : 10 / 37 ≤ x) (b : x ≤ 5 / 16) :
+  sInf (Frankl.SharpGap.rangeValues m x) = 14 / 15 + Frankl.AverageGap.lg (16 / 5) / 2
+Frankl.SharpGap.first_band.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (a : P ⊆ V.powerset) (s : 6 ≤ V.card)
+  (hi : 2 ^ V.card ≤ 37 / 10 * ↑(Finset.card P)) : Frankl.DenseLimit.target / 2 < Frankl.ClassAverage.gap P
+Frankl.SharpGap.improved (m : ℕ) : sInf (Frankl.DenseLimit.denseValues m) = 14 / 15 + Frankl.AverageGap.lg (16 / 5) / 2
+Frankl.SharpGap.corner_zero {N y b T H L c : ℝ} (h : Frankl.SharpGap.EitherLine 0 N y (2 * (L - 2 * b + y)))
+  (u : 2 * b ≤ H + y) (e : L - c ≤ T) (q : 2 * c + y ≤ H) : 3 * b - T ≤ H - y ∨ 2 * b - T ≤ (H - N / 4) / 2
+Frankl.SharpGap.early.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (p : B ⊆ V.powerset) (c : Frankl.LocalWeights.Stable A B) (d : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) :
+  3 * ↑(Finset.card B) - Frankl.MinimumShadow.surplus V B ≤
+      ↑(Frankl.UnionImage.cone V B).card - ↑(Finset.card (Frankl.FullRows.inside V B)) ∨
+    2 * ↑(Finset.card B) - Frankl.MinimumShadow.surplus V B ≤ (↑(Frankl.UnionImage.cone V B).card - 2 ^ V.card / 4) / 2
+Frankl.SharpGap.overlap {N y H a x z : ℝ} (p : 0 < N) (d : Frankl.DenseLimit.Pair N H y x z) (g : 3 * H ≤ N)
+  (q : 3 * a ≤ N) (h : 2 * a - 7 / 15 * N ≤ x) : 3 * y ≥ 2 * a + H - 4 / 5 * N
+Frankl.SharpGap.combine {N y b H a u v s : ℝ} (h : 3 * y ≥ 2 * a + H - 4 / 5 * N) (q : 3 * a ≤ N) (r : 3 * H ≤ N)
+  (p : (s + 4) * a - 2 * u < 2 / 3 * N)
+  (bnd : 3 * b - (2 * v - s * b) ≤ H - y ∨ 2 * b - (2 * v - s * b) ≤ (H - N / 4) / 2) :
+  Frankl.SharpGap.Initial (2 * N) (a + b) ((s + 1 + 4) * (a + b) - 2 * (u + v + b))
+Frankl.SharpGap.outset.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (a : P ⊆ V.powerset) (s : 6 ≤ V.card) :
+  Frankl.SharpGap.Initial (2 ^ V.card) (↑(Finset.card P))
+    ((↑V.card + 4) * ↑(Finset.card P) - 2 * Frankl.AverageGap.mass P)
+Frankl.SharpGap.Approaches.le {x : ℝ} (h : Frankl.SharpGap.Approaches x) : x ≤ 1 / 3
+Frankl.SharpGap.Approaches.ge {x : ℝ} (h : Frankl.SharpGap.Approaches x) : 5 / 16 ≤ x
+Frankl.SharpGap.Approaches.skip {x : ℝ} {i : ℕ} (h : Frankl.SharpGap.Approaches x)
+  (l : Frankl.DenseLimit.density i < x) : Frankl.DenseLimit.density (i + 1) ≤ x
+Frankl.SharpGap.close_to_third {x : ℝ} (u : x < 1 / 3) : ∃ i, x < Frankl.DenseLimit.density i
+Frankl.SharpGap.Approaches.list {x : ℝ} (h : Frankl.SharpGap.Approaches x) :
+  x = 1 / 3 ∨ ∃ i, x = Frankl.DenseLimit.density i
+Frankl.SharpGap.approach_choice {x ε : ℝ} (e : 0 < ε) (h : x = 1 / 3 ∨ ∃ i, x = Frankl.DenseLimit.density i) :
+  ∃ k, x - ε < Frankl.DenseLimit.density k ∧ Frankl.DenseLimit.density k < x + ε
+Frankl.SharpGap.contact {i : ℕ} {m w ε : ℝ} {s : ℕ} (p : 0 < m) (d : m = Frankl.DenseLimit.density i * 2 ^ s)
+  (e : 0 < ε) (g : w / m - Frankl.AverageGap.lg m / 2 < Frankl.DenseLimit.shape (1 / Frankl.DenseLimit.density i) + ε) :
+  (2 / 3 - ε) * 2 ^ s < (↑s + 4) * m - 2 * w
+Frankl.SharpGap.classification (x : ℝ) : Frankl.SharpGap.Approaches x ↔ x = 1 / 3 ∨ ∃ k, x = (16 - 1 / 2 ^ (2 * k)) / 48
 replaying Frankl
 replaying Frankl.RealizedCritical
 replaying Frankl.SignalSign
@@ -16023,6 +16181,7 @@ replaying Frankl.IntegralAlternative
 replaying Frankl.TestRotation
 replaying Frankl.FloorCodes
 replaying Frankl.CellMatching
+replaying Frankl.FibreBias
 replaying Frankl.ShortestPetal
 replaying Frankl.ReadD4
 replaying Frankl.NewSmall
@@ -16062,6 +16221,7 @@ replaying Frankl.BinaryVariance
 replaying Frankl.LinearBound
 replaying Frankl.CouplingVariation
 replaying Frankl.LevelSegments
+replaying Frankl.TopInterval
 replaying Frankl.Dozen
 replaying Frankl.SlotEquality
 replaying Frankl.FullCriterion
@@ -16098,6 +16258,7 @@ replaying Frankl.MeanCriterion
 replaying Frankl.DenseScores
 replaying Frankl.SparseFailure
 replaying Frankl.SignalHistory
+replaying Frankl.PlateauValues
 replaying Frankl.CopyLabels
 replaying Frankl.FourPetals
 replaying Frankl.BlockLift
@@ -16121,6 +16282,7 @@ replaying Frankl.PackedPrice
 replaying Frankl.IntegerResidual
 replaying Frankl.Subcubes
 replaying Frankl.BlockMinimum
+replaying Frankl.StopWindow
 replaying Frankl.SparseVaughan
 replaying Frankl.InitialRows
 replaying Frankl.TrianglePrice
@@ -16134,6 +16296,7 @@ replaying Frankl.LevelIncrement
 replaying Frankl.AvoidLoss
 replaying Frankl.LayerZero
 replaying Frankl.DisjointEvent
+replaying Frankl.FourLimits
 replaying Frankl.DirectionalBalance
 replaying Frankl.MedianCut
 replaying Frankl.SmallWitness
@@ -16181,6 +16344,7 @@ replaying Frankl.MarkedWeight
 replaying Frankl.SlicePrice
 replaying Frankl.NormalizingRows
 replaying Frankl.TestMatrix
+replaying Frankl.GapPlateau
 replaying Frankl.BlockRate
 replaying Frankl.EvenLimits
 replaying Frankl.ClassCriterion
@@ -16191,6 +16355,7 @@ replaying Frankl.TripleP2
 replaying Frankl.QuadSystem
 replaying Frankl.SliceCosts
 replaying Frankl.SignalLog
+replaying Frankl.RateIntervals
 replaying Frankl.SixInternal
 replaying Frankl.SmallLevel
 replaying Frankl.MinimumShare
@@ -16253,6 +16418,7 @@ replaying Frankl.Projection
 replaying Frankl.TriangleAverage
 replaying Frankl.BlockTrace
 replaying Frankl.CubeMetric
+replaying Frankl.GapSpectrum
 replaying Frankl.WeakBias
 replaying Frankl.TableCriteria
 replaying Frankl.LiftComponent
@@ -16318,8 +16484,10 @@ replaying Frankl.DenseLower
 replaying Frankl.Multiple
 replaying Frankl.SingleTests
 replaying Frankl.SmallColumns
+replaying Frankl.FiveCuts
 replaying Frankl.TripleP4
 replaying Frankl.ShadowCriterion
+replaying Frankl.ThirdCorners
 replaying Frankl.TraceAffine
 replaying Frankl.TraceClasses
 replaying Frankl.WeightedBit
@@ -16358,6 +16526,7 @@ replaying Frankl.TenthScore
 replaying Frankl.Grouping
 replaying Frankl.BiasStep
 replaying Frankl.DropRows
+replaying Frankl.FirstCorner
 replaying Frankl.ExactAverage
 replaying Frankl.RankMatching
 replaying Frankl.LayerTwo
@@ -16382,6 +16551,8 @@ replaying Frankl.RankTransfer
 replaying Frankl.SpectralError
 replaying Frankl.PetalDeficit
 replaying Frankl.DirectionCuts
+replaying Frankl.MissingRows
+replaying Frankl.WindowValues
 replaying Frankl.BalanceTable
 replaying Frankl.WeightSecants
 replaying Frankl.HalfProfile
@@ -16484,6 +16655,7 @@ replaying Frankl.QuarterMiddle
 replaying Frankl.EdgeSignature
 replaying Frankl.InsideSharp
 replaying Frankl.TriangleOrder
+replaying Frankl.OutsideRate
 replaying Frankl.DegreePlan
 replaying Frankl.SingletonLevel
 replaying Frankl.DenseFill
@@ -16510,6 +16682,7 @@ replaying Frankl.WeightedRanks
 replaying Frankl.ParityDivisor
 replaying Frankl.Faces
 replaying Frankl.TriangleSigned
+replaying Frankl.OuterLayers
 replaying Frankl.ShadowEntry
 replaying Frankl.Atoms
 replaying Frankl.BareThree

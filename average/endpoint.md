@@ -1,6 +1,6 @@
 # The same infimum down to density one fifth
 
-**AI research draft without independent human peer review.** [中文证明](endpoint-zh.md) · [Examples](profile.md) · [Lean reduction](../formal/Frankl/DensePower.lean) · [Verification](verification.md#sharp-densities)
+**AI research draft without independent human peer review.** [中文证明](endpoint-zh.md) · [Examples](profile.md) · [Lean reduction](../formal/Frankl/DensePower.lean) · [Verification](verification.md#sharp-densities) · [Limiting densities and sharp intervals](spectrum.md)
 
 Let $P\subseteq 2^S$ be union-closed and satisfy the [internal condition (1)](profile.md). Write $s=|S|$, $m=|P|$, $w=\sum_{X\in P}|X|$ and $R=2^s/m$. All logarithms are binary.
 

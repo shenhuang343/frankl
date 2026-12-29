@@ -1,6 +1,6 @@
 # 一列密度下的最优平均大小界
 
-**未经独立人工同行评审的 AI 研究稿。** [English](profile.md) · [Lean 定理](../formal/Frankl/DyadicDensity.lean) · [扩大密度范围](endpoint-zh.md) · [核验说明](verification.md#sharp-densities)
+**未经独立人工同行评审的 AI 研究稿。** [English](profile.md) · [Lean 定理](../formal/Frankl/DyadicDensity.lean) · [扩大密度范围](endpoint-zh.md) · [核验说明](verification.md#sharp-densities) · [极限密度分类与区间界](spectrum-zh.md)
 
 设 $P\subseteq 2^S$ 是有限底集上的并封闭族，每个成员称为一行，各行互异。记 $s=|S|$，$m=|P|$，$w=\sum_{X\in P}|X|$，$p=m/2^s$，$G=w/m-\tfrac12\log_2m$。假定满足内部条件
 $$

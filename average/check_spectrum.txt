@@ -1,0 +1,13 @@
+dimensions 0 to 20 sizes 699061 line checks 7689671
+logarithmic comparison endpoints 101
+dimension 8 index -1 density 67/256 loss 11/48
+dimension 12 index -1 density 1227/4096 loss 245/3072
+dimension 12 index 0 density 5/16 loss 269/3072
+dimension 16 index -1 density 20267/65536 loss 311/12288
+dimension 16 index 0 density 5/16 loss 3319/98304
+dimension 16 index 1 density 21/64 loss 335/12288
+dimension 20 index -1 density 326827/1048576 loss 6011/786432
+dimension 20 index 0 density 5/16 loss 4477/393216
+dimension 20 index 1 density 21/64 loss 15349/1572864
+dimension 20 index 2 density 85/256 loss 6395/786432
+PASS

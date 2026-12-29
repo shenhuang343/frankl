@@ -7657,3 +7657,90 @@ import Frankl
 #check Frankl.DenseLimit.sharp
 #check Frankl.DenseLimit.optimal
 #check Frankl.DenseLimit.five_sixteenths
+
+#print axioms Frankl.SharpGap.start
+#print axioms Frankl.SharpGap.advance
+#print axioms Frankl.SharpGap.reaches
+#print axioms Frankl.SharpGap.sides
+#print axioms Frankl.SharpGap.rising
+#print axioms Frankl.SharpGap.shift
+#print axioms Frankl.SharpGap.transfer
+#print axioms Frankl.SharpGap.successive
+#print axioms Frankl.SharpGap.corner_bound
+#print axioms Frankl.SharpGap.same_top
+#print axioms Frankl.SharpGap.full
+#print axioms Frankl.SharpGap.boundary
+#print axioms Frankl.SharpGap.cost_shift
+#print axioms Frankl.SharpGap.dichotomy
+#print axioms Frankl.SharpGap.glue
+#print axioms Frankl.SharpGap.separate
+#print axioms Frankl.SharpGap.loss
+#print axioms Frankl.SharpGap.scaled_log
+#print axioms Frankl.SharpGap.line_log
+#print axioms Frankl.SharpGap.constant
+#print axioms Frankl.SharpGap.next_density
+#print axioms Frankl.SharpGap.threshold_range
+#print axioms Frankl.SharpGap.first_constant
+#print axioms Frankl.SharpGap.next_constant
+#print axioms Frankl.SharpGap.plateau
+#print axioms Frankl.SharpGap.best
+#print axioms Frankl.SharpGap.plateaus
+#print axioms Frankl.SharpGap.first_plateau
+#print axioms Frankl.SharpGap.first_band
+#print axioms Frankl.SharpGap.improved
+#print axioms Frankl.SharpGap.corner_zero
+#print axioms Frankl.SharpGap.early
+#print axioms Frankl.SharpGap.overlap
+#print axioms Frankl.SharpGap.combine
+#print axioms Frankl.SharpGap.outset
+#print axioms Frankl.SharpGap.Approaches.le
+#print axioms Frankl.SharpGap.Approaches.ge
+#print axioms Frankl.SharpGap.Approaches.skip
+#print axioms Frankl.SharpGap.close_to_third
+#print axioms Frankl.SharpGap.Approaches.list
+#print axioms Frankl.SharpGap.approach_choice
+#print axioms Frankl.SharpGap.contact
+#print axioms Frankl.SharpGap.classification
+#check Frankl.SharpGap.start
+#check Frankl.SharpGap.advance
+#check Frankl.SharpGap.reaches
+#check Frankl.SharpGap.sides
+#check Frankl.SharpGap.rising
+#check Frankl.SharpGap.shift
+#check Frankl.SharpGap.transfer
+#check Frankl.SharpGap.successive
+#check Frankl.SharpGap.corner_bound
+#check Frankl.SharpGap.same_top
+#check Frankl.SharpGap.full
+#check Frankl.SharpGap.boundary
+#check Frankl.SharpGap.cost_shift
+#check Frankl.SharpGap.dichotomy
+#check Frankl.SharpGap.glue
+#check Frankl.SharpGap.separate
+#check Frankl.SharpGap.loss
+#check Frankl.SharpGap.scaled_log
+#check Frankl.SharpGap.line_log
+#check Frankl.SharpGap.constant
+#check Frankl.SharpGap.next_density
+#check Frankl.SharpGap.threshold_range
+#check Frankl.SharpGap.first_constant
+#check Frankl.SharpGap.next_constant
+#check Frankl.SharpGap.plateau
+#check Frankl.SharpGap.best
+#check Frankl.SharpGap.plateaus
+#check Frankl.SharpGap.first_plateau
+#check Frankl.SharpGap.first_band
+#check Frankl.SharpGap.improved
+#check Frankl.SharpGap.corner_zero
+#check Frankl.SharpGap.early
+#check Frankl.SharpGap.overlap
+#check Frankl.SharpGap.combine
+#check Frankl.SharpGap.outset
+#check Frankl.SharpGap.Approaches.le
+#check Frankl.SharpGap.Approaches.ge
+#check Frankl.SharpGap.Approaches.skip
+#check Frankl.SharpGap.close_to_third
+#check Frankl.SharpGap.Approaches.list
+#check Frankl.SharpGap.approach_choice
+#check Frankl.SharpGap.contact
+#check Frankl.SharpGap.classification

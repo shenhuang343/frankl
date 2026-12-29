@@ -1,6 +1,6 @@
 # Sharp mean size bounds at a sequence of densities
 
-**AI research draft without independent human peer review.** [中文证明](profile-zh.md) · [Lean theorem](../formal/Frankl/DyadicDensity.lean) · [Wider density range](endpoint.md) · [Verification](verification.md#sharp-densities)
+**AI research draft without independent human peer review.** [中文证明](profile-zh.md) · [Lean theorem](../formal/Frankl/DyadicDensity.lean) · [Wider density range](endpoint.md) · [Verification](verification.md#sharp-densities) · [Limiting densities and sharp intervals](spectrum.md)
 
 Let $P\subseteq 2^S$ be a union-closed family of distinct rows on a finite ground set. Write $s=|S|$, $m=|P|$, $w=\sum_{X\in P}|X|$, $p=m/2^s$ and $G=w/m-\tfrac12\log_2m$. Assume the internal condition
 $$

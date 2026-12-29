@@ -360,3 +360,19 @@ done
 * The 116 audited statements in `Frankl.DenseLimit` include [the singleton class identity](../formal/Frankl/SingletonLevel.lean), [the analytic part of the score estimate](../formal/Frankl/TenthScore.lean), the [unfilled counts](../formal/Frankl/DenseExample.lean), [filling](../formal/Frankl/FillUpper.lean), [nested segments](../formal/Frankl/NestedModels.lean), [exact densities](../formal/Frankl/DenseFill.lean), [errors](../formal/Frankl/DenseProfile.lean) and [the sharp constants](../formal/Frankl/DyadicDensity.lean). The Lean construction permits arbitrary appropriate fillings. The executable check chooses a particular binary segment.
 
 **Scope.** The infinite sequence in `DenseLimit.sharp` and `DenseLimit.optimal` needs no external score assumptions. The wider result in `DenseLimit.fifth_infimum` has eight explicit assumptions. [DenseRange](../formal/Frankl/DenseRange.lean) derives the lines in dimensions at least seven, [DenseSix](../formal/Frankl/DenseSix.lean) handles six points, and [DensePower](../formal/Frankl/DensePower.lean) finishes the proof given those inputs. The derivation of the eight assumptions from the delayed transfer estimate and certificate tables remains outside Lean.
+
+## Limiting densities
+
+[Proof](spectrum.md) · [中文](spectrum-zh.md) · [Formal equivalence](../formal/Frankl/FourLimits.lean) · [Formal infima](../formal/Frankl/PlateauValues.lean) · [Direct checks](check_spectrum.txt)
+
+The 43 additional statements under `Frankl.SharpGap` include the two alternatives for the binary edge boundary, the upper face estimates, the two quantitative losses and the infima on the indicated intervals. `Approaches x` in [FourLimits](../formal/Frankl/FourLimits.lean) requires approximation to within every positive tolerance and above every prescribed minimum row count. As $R_4<2/3$ for $s\ge6$, its one-sided condition on $R_4$ is equivalent to convergence along a sequence. `classification` proves the equivalence in both directions. These proofs have no external hypotheses on scores or numerical tables.
+
+From the repository root with Python 3.10 or later, run
+
+```sh
+python3 -IBS average/check_spectrum.py | diff -u average/check_spectrum.txt -
+```
+
+The direct check forms all 699,061 cardinality and dimension pairs through dimension 20 with density at most one third. It sums bit counts, verifies the recurrence above density one quarter, and checks both alternatives as a disjunction at each of eleven indices. It also checks the constants in the logarithmic comparison, generates ten finite examples, and checks the losses for the first 101 intervals on each. These computations are supplementary tests only.
+
+The proof of `first_plateau` replaces the estimate `SmallFirst` for the interval of minimum densities from $10/37$ through $5/16$. The earlier [proof down to one fifth](endpoint.md) retains eight explicit hypotheses in its statement. In particular, a formal proof of the first interval alone does not certify all the lower densities.
