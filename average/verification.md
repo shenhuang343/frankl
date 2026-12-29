@@ -430,3 +430,18 @@ The 78 statements in `Frankl.SmallBlocks` include [the transfers for every class
 The three supporting lines have a [Lean proof](../formal/Frankl/BlockAssembly.lean) with seventeen cases. The independent rational calculation in `check_refinement.py` uses 474 boxes. The [middle line](../formal/Frankl/BlockLine40.lean) has a stronger alternative used in the stability analysis.
 
 The 44 statements in `Frankl.MeanStability` use the same hypotheses for necessity. [MeanConcentration](../formal/Frankl/MeanConcentration.lean) proves the finite error bound. [DefectSpectrum](../formal/Frankl/DefectSpectrum.lean) and [MeanModels](../formal/Frankl/MeanModels.lean) give the classification, including constructions with no unused columns. The constructions satisfy the one-sided approximation condition without any of the 90 inputs. [check_concentration.py](check_concentration.py) uses exact powers and rational arithmetic for the [endpoint and small-count comparisons](check_concentration.txt). It checks the effect of 64 successive top-row additions for each of six starting sizes and constructs all the rows in the two smaller starting cases.
+
+## Fifteen eighths
+
+[Proof](weighted.md) · [中文](weighted-zh.md) · [Lean statements](../formal/Frankl/FifteenEighths.lean)
+
+Run the checks for [the exact internal gap](#refinement) and its prerequisites. From the repository root run
+
+```sh
+set -eo pipefail
+python3 -IBS average/check_weighted.py | diff -u average/check_weighted.txt -
+```
+
+Use the same command with `--verbose` after the script name and omit the pipe to print the multipliers for all 88 regions. The standard-library script checks the numeric tables against both texts, recovers all coefficients of 53 planes and 43 affine trace bounds, compares them and the region endpoints with Lean, and walks the [split tree](weighted.json). The rational linear systems are solved from scratch. It checks the sign of each multiplier and each row of the resulting vector identity, including the five contradictions. No solver is needed to check the certificates.
+
+The 270 selected statements in `Frankl.WeightedGap` cover the deletion path, elementary entropy estimates, five density intervals for each of ten face ratios, and both choices of reference columns. The explicit case proofs use [the linear estimates](../formal/Frankl/TraceLines.lean), [the region bounds](../formal/Frankl/TraceRegion.lean), [the cover](../formal/Frankl/TraceCover.lean) and [the final comparison](../formal/Frankl/WeightedRoot.lean). The same 90 local estimates and 5,069 leaves as in [Refinement](#refinement) remain external. The manuscript has not undergone independent human peer review.

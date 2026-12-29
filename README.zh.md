@@ -64,6 +64,8 @@
 
 **[反例至少含 701 个集合，十六列极小反例删两列至少损失 17 行](https://shenhuang343.github.io/frankl/frankl-projections.html)** · [19 页英文研究稿](docs/frankl-projections-v1.pdf) · [TeX 源码](docs/frankl-projections-v1.tex) · [论文引用版本的代码和证书](https://github.com/shenhuang343/frankl/tree/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79)
 
+**[平均大小判据达到 15/8](average/weighted-zh.md)**。含非空行的并封闭族若有 $w/m\le\tfrac12\log_2m+15/8$，则有一列至少出现一半。731 行的假想反例总大小至少为 4,848，缺空集时至少为 4,856。[Lean 证明](formal/Frankl/FifteenEighths.lean) · [90 条局部估计的核验范围](average/verification.md#fifteen-eighths)
+
 **[内部条件下的精确平均大小](average/refinement-zh.md)**。对满足内部条件、至少十行的并封闭族，去掉密度限制后，$w/m-\tfrac12\log_2m$ 的下确界为 $14/15+\tfrac12\log_2(16/5)$。[定量稳定性定理](average/concentration-zh.md)给出接近最优值时绝大多数行所在的子立方体。[Lean](formal/Frankl/MeanConcentration.lean) · [90 条局部估计和核验说明](average/verification.md#refinement)
 
 **[常数为 11/6 的平均大小判据](average/adjacent-zh.md)**。有非空行的并封闭族如果满足 $w/m\le\tfrac12\log_2m+11/6$，则有元素出现在至少一半的行中。731 行假想反例的总大小下界升至 4,818，缺空集时升至 4,825。[Lean 证明](formal/Frankl/ElevenSixths.lean)沿用[原有 50 条局部估计](average/verification.md#eleven-sixths)。
@@ -108,7 +110,7 @@
 | 横截数为 $t$，空行处非零的 $d$ 次多项式，其非零行在任一横截集上至少留下 $2^{t-d}$ 个互异投影 | [多项式定理](free/polynomial-zh.md) · [内部计数](free/residues-zh.md) | [Trace polynomials](free/polynomial.md) · [Internal row counts](free/residues.md) | [Lean](formal/Frankl/TracePolynomial.lean) · [四份证书](free/residues.txt) |
 | 十列取六列自由至 1,094 行 | [十列取六](free/six_in_ten-zh.md) | [Six free among ten](free/six_in_ten.md) | [整数和有理数核算](free/six_in_ten.txt) |
 | 十二列取七列自由至 750 行，十四列取八列至 800 行，另有十三及十六列结论 | [外部行对](free/pairs-zh.md) | [Nested pairs](free/pairs.md) | [两次核算](free/pairs.txt) |
-| 4222 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [4222 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
+| 4492 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [4492 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
 
 <details>
 <summary>更多中文证明与核验入口</summary>
@@ -117,7 +119,7 @@
 
 </details>
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 4222 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 4492 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -628,6 +630,12 @@ $$
 [最优常数](average/refinement-zh.md) · [稳定性和极限分类](average/concentration-zh.md) · [Lean 下确界](formal/Frankl/SharpGlobal.lean) · [Lean 分类](formal/Frankl/MeanModels.lean) · [核验范围](average/verification.md#refinement)
 
 把包含相同行的立方体点放在同一组，按组大小比较上下两层，得到所有密度下的精确下确界。对行数趋于无穷、逼近该下确界的族，原密度能收敛到的值恰为零和 $5/(16\cdot2^k)$，其中 $k$ 为非负整数。即使要求顶行覆盖整个底集，各极限值仍可实现。Lean 必要性证明使用 90 条外部局部估计。反向构造不需要这些估计。
+
+## 60. 加入固定列集上的出现次数
+
+[中文证明](average/weighted-zh.md) · [英文证明](average/weighted.md) · [Lean 判据](formal/Frankl/FifteenEighths.lean) · [核验范围](average/verification.md#fifteen-eighths)
+
+沿同一次序删列，分别选两个参照列集。把出现次数与行数的对数项合并，每次删列时会多出一个熵项。用权重 $1/5$ 可以同时改进四档下界。最终的 88 个分支均由 Lean 验证，并给出独立的有理数复算程序。证明只需 39 行的小规模归约，不使用 731 行下界。
 
 ## 核验方法 · Reproduction
 

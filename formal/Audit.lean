@@ -8483,3 +8483,544 @@ import Frankl
 #check Frankl.MeanStability.realize_zero
 #check Frankl.MeanStability.classification
 #check Frankl.MeanStability.active_classification
+
+#print axioms Frankl.WeightedGap.short_impossible
+#print axioms Frankl.WeightedGap.start
+#print axioms Frankl.WeightedGap.of_rate
+#print axioms Frankl.WeightedGap.Boost.mono
+#print axioms Frankl.WeightedGap.gain
+#print axioms Frankl.WeightedGap.initial
+#print axioms Frankl.WeightedGap.adjacent
+#print axioms Frankl.WeightedGap.weighted_step
+#print axioms Frankl.WeightedGap.Carries.compose
+#print axioms Frankl.WeightedGap.descend
+#print axioms Frankl.WeightedGap.lower_log
+#print axioms Frankl.WeightedGap.upper_log
+#print axioms Frankl.WeightedGap.six_fee
+#print axioms Frankl.WeightedGap.tiny_fee
+#print axioms Frankl.WeightedGap.small_charge
+#print axioms Frankl.WeightedGap.fifth_charge
+#print axioms Frankl.WeightedGap.tiny_shadow
+#print axioms Frankl.WeightedGap.middle_cut
+#print axioms Frankl.WeightedGap.mid_shadow
+#print axioms Frankl.WeightedGap.broad_shadow
+#print axioms Frankl.WeightedGap.six_gain
+#print axioms Frankl.WeightedGap.remote
+#print axioms Frankl.WeightedGap.Speed.bounds
+#print axioms Frankl.WeightedGap.Speed.base
+#print axioms Frankl.WeightedGap.fee_bound
+#print axioms Frankl.WeightedGap.fifth_added
+#print axioms Frankl.WeightedGap.fifth_band
+#print axioms Frankl.WeightedGap.tile0
+#print axioms Frankl.WeightedGap.tile1
+#print axioms Frankl.WeightedGap.tile2
+#print axioms Frankl.WeightedGap.tile3
+#print axioms Frankl.WeightedGap.tile4
+#print axioms Frankl.WeightedGap.tile5
+#print axioms Frankl.WeightedGap.tile6
+#print axioms Frankl.WeightedGap.tile7
+#print axioms Frankl.WeightedGap.tile8
+#print axioms Frankl.WeightedGap.tile9
+#print axioms Frankl.WeightedGap.fifth_grid
+#print axioms Frankl.WeightedGap.Speed.boost
+#print axioms Frankl.WeightedGap.chord_log
+#print axioms Frankl.WeightedGap.support_line
+#print axioms Frankl.WeightedGap.upper_line
+#print axioms Frankl.WeightedGap.build_flat
+#print axioms Frankl.WeightedGap.one_loss
+#print axioms Frankl.WeightedGap.two_loss
+#print axioms Frankl.WeightedGap.raw_comparison
+#print axioms Frankl.WeightedGap.award
+#print axioms Frankl.WeightedGap.ordinary
+#print axioms Frankl.WeightedGap.counts
+#print axioms Frankl.WeightedGap.short_budget
+#print axioms Frankl.WeightedGap.long_budget
+#print axioms Frankl.WeightedGap.adjacent_subset
+#print axioms Frankl.WeightedGap.assemble
+#print axioms Frankl.WeightedGap.dyadic_scale
+#print axioms Frankl.WeightedGap.model
+#print axioms Frankl.WeightedGap.slab0
+#print axioms Frankl.WeightedGap.slab1
+#print axioms Frankl.WeightedGap.slab2
+#print axioms Frankl.WeightedGap.slab3
+#print axioms Frankl.WeightedGap.slab4
+#print axioms Frankl.WeightedGap.slab5
+#print axioms Frankl.WeightedGap.slab6
+#print axioms Frankl.WeightedGap.slab7
+#print axioms Frankl.WeightedGap.slab8
+#print axioms Frankl.WeightedGap.slab9
+#print axioms Frankl.WeightedGap.slab10
+#print axioms Frankl.WeightedGap.slab11
+#print axioms Frankl.WeightedGap.slab12
+#print axioms Frankl.WeightedGap.slab13
+#print axioms Frankl.WeightedGap.slab14
+#print axioms Frankl.WeightedGap.slab15
+#print axioms Frankl.WeightedGap.slab16
+#print axioms Frankl.WeightedGap.slab17
+#print axioms Frankl.WeightedGap.slab18
+#print axioms Frankl.WeightedGap.slab19
+#print axioms Frankl.WeightedGap.slab20
+#print axioms Frankl.WeightedGap.slab21
+#print axioms Frankl.WeightedGap.slab22
+#print axioms Frankl.WeightedGap.slab23
+#print axioms Frankl.WeightedGap.slab24
+#print axioms Frankl.WeightedGap.slab25
+#print axioms Frankl.WeightedGap.slab26
+#print axioms Frankl.WeightedGap.slab27
+#print axioms Frankl.WeightedGap.slab28
+#print axioms Frankl.WeightedGap.slab29
+#print axioms Frankl.WeightedGap.slab30
+#print axioms Frankl.WeightedGap.slab31
+#print axioms Frankl.WeightedGap.slab32
+#print axioms Frankl.WeightedGap.slab33
+#print axioms Frankl.WeightedGap.slab34
+#print axioms Frankl.WeightedGap.slab35
+#print axioms Frankl.WeightedGap.slab36
+#print axioms Frankl.WeightedGap.slab37
+#print axioms Frankl.WeightedGap.slab38
+#print axioms Frankl.WeightedGap.slab39
+#print axioms Frankl.WeightedGap.slab40
+#print axioms Frankl.WeightedGap.slab41
+#print axioms Frankl.WeightedGap.slab42
+#print axioms Frankl.WeightedGap.slab43
+#print axioms Frankl.WeightedGap.slab44
+#print axioms Frankl.WeightedGap.slab45
+#print axioms Frankl.WeightedGap.slab46
+#print axioms Frankl.WeightedGap.slab47
+#print axioms Frankl.WeightedGap.slab48
+#print axioms Frankl.WeightedGap.slab49
+#print axioms Frankl.WeightedGap.slab50
+#print axioms Frankl.WeightedGap.slab51
+#print axioms Frankl.WeightedGap.slab52
+#print axioms Frankl.WeightedGap.chart0
+#print axioms Frankl.WeightedGap.chart1
+#print axioms Frankl.WeightedGap.chart2
+#print axioms Frankl.WeightedGap.chart3
+#print axioms Frankl.WeightedGap.chart4
+#print axioms Frankl.WeightedGap.chart5
+#print axioms Frankl.WeightedGap.chart6
+#print axioms Frankl.WeightedGap.chart7
+#print axioms Frankl.WeightedGap.chart8
+#print axioms Frankl.WeightedGap.chart9
+#print axioms Frankl.WeightedGap.chart10
+#print axioms Frankl.WeightedGap.chart11
+#print axioms Frankl.WeightedGap.chart12
+#print axioms Frankl.WeightedGap.chart13
+#print axioms Frankl.WeightedGap.chart14
+#print axioms Frankl.WeightedGap.chart15
+#print axioms Frankl.WeightedGap.chart16
+#print axioms Frankl.WeightedGap.chart17
+#print axioms Frankl.WeightedGap.chart18
+#print axioms Frankl.WeightedGap.chart19
+#print axioms Frankl.WeightedGap.chart20
+#print axioms Frankl.WeightedGap.chart21
+#print axioms Frankl.WeightedGap.chart22
+#print axioms Frankl.WeightedGap.chart23
+#print axioms Frankl.WeightedGap.chart24
+#print axioms Frankl.WeightedGap.chart25
+#print axioms Frankl.WeightedGap.chart26
+#print axioms Frankl.WeightedGap.chart27
+#print axioms Frankl.WeightedGap.chart28
+#print axioms Frankl.WeightedGap.chart29
+#print axioms Frankl.WeightedGap.chart30
+#print axioms Frankl.WeightedGap.chart31
+#print axioms Frankl.WeightedGap.chart32
+#print axioms Frankl.WeightedGap.chart33
+#print axioms Frankl.WeightedGap.chart34
+#print axioms Frankl.WeightedGap.chart35
+#print axioms Frankl.WeightedGap.chart36
+#print axioms Frankl.WeightedGap.chart37
+#print axioms Frankl.WeightedGap.chart38
+#print axioms Frankl.WeightedGap.chart39
+#print axioms Frankl.WeightedGap.chart40
+#print axioms Frankl.WeightedGap.chart41
+#print axioms Frankl.WeightedGap.chart42
+#print axioms Frankl.WeightedGap.first_edges
+#print axioms Frankl.WeightedGap.region0
+#print axioms Frankl.WeightedGap.region1
+#print axioms Frankl.WeightedGap.region2
+#print axioms Frankl.WeightedGap.region3
+#print axioms Frankl.WeightedGap.region4
+#print axioms Frankl.WeightedGap.region5
+#print axioms Frankl.WeightedGap.region6
+#print axioms Frankl.WeightedGap.region7
+#print axioms Frankl.WeightedGap.region8
+#print axioms Frankl.WeightedGap.region9
+#print axioms Frankl.WeightedGap.region10
+#print axioms Frankl.WeightedGap.region11
+#print axioms Frankl.WeightedGap.region12
+#print axioms Frankl.WeightedGap.region13
+#print axioms Frankl.WeightedGap.region14
+#print axioms Frankl.WeightedGap.region15
+#print axioms Frankl.WeightedGap.region16
+#print axioms Frankl.WeightedGap.region17
+#print axioms Frankl.WeightedGap.region18
+#print axioms Frankl.WeightedGap.region19
+#print axioms Frankl.WeightedGap.region20
+#print axioms Frankl.WeightedGap.region21
+#print axioms Frankl.WeightedGap.region22
+#print axioms Frankl.WeightedGap.region23
+#print axioms Frankl.WeightedGap.region24
+#print axioms Frankl.WeightedGap.region25
+#print axioms Frankl.WeightedGap.region26
+#print axioms Frankl.WeightedGap.region27
+#print axioms Frankl.WeightedGap.region28
+#print axioms Frankl.WeightedGap.region29
+#print axioms Frankl.WeightedGap.region30
+#print axioms Frankl.WeightedGap.region31
+#print axioms Frankl.WeightedGap.region32
+#print axioms Frankl.WeightedGap.region33
+#print axioms Frankl.WeightedGap.region34
+#print axioms Frankl.WeightedGap.region35
+#print axioms Frankl.WeightedGap.region36
+#print axioms Frankl.WeightedGap.region37
+#print axioms Frankl.WeightedGap.region38
+#print axioms Frankl.WeightedGap.region39
+#print axioms Frankl.WeightedGap.region40
+#print axioms Frankl.WeightedGap.region41
+#print axioms Frankl.WeightedGap.region42
+#print axioms Frankl.WeightedGap.region43
+#print axioms Frankl.WeightedGap.region44
+#print axioms Frankl.WeightedGap.region45
+#print axioms Frankl.WeightedGap.region46
+#print axioms Frankl.WeightedGap.region47
+#print axioms Frankl.WeightedGap.region48
+#print axioms Frankl.WeightedGap.region49
+#print axioms Frankl.WeightedGap.region50
+#print axioms Frankl.WeightedGap.region51
+#print axioms Frankl.WeightedGap.region52
+#print axioms Frankl.WeightedGap.region53
+#print axioms Frankl.WeightedGap.region54
+#print axioms Frankl.WeightedGap.region55
+#print axioms Frankl.WeightedGap.region56
+#print axioms Frankl.WeightedGap.region57
+#print axioms Frankl.WeightedGap.region58
+#print axioms Frankl.WeightedGap.region59
+#print axioms Frankl.WeightedGap.region60
+#print axioms Frankl.WeightedGap.region61
+#print axioms Frankl.WeightedGap.region62
+#print axioms Frankl.WeightedGap.region63
+#print axioms Frankl.WeightedGap.region64
+#print axioms Frankl.WeightedGap.region65
+#print axioms Frankl.WeightedGap.region66
+#print axioms Frankl.WeightedGap.region67
+#print axioms Frankl.WeightedGap.region68
+#print axioms Frankl.WeightedGap.region69
+#print axioms Frankl.WeightedGap.region70
+#print axioms Frankl.WeightedGap.region71
+#print axioms Frankl.WeightedGap.region72
+#print axioms Frankl.WeightedGap.region73
+#print axioms Frankl.WeightedGap.region74
+#print axioms Frankl.WeightedGap.region75
+#print axioms Frankl.WeightedGap.region76
+#print axioms Frankl.WeightedGap.region77
+#print axioms Frankl.WeightedGap.region78
+#print axioms Frankl.WeightedGap.region79
+#print axioms Frankl.WeightedGap.region80
+#print axioms Frankl.WeightedGap.region81
+#print axioms Frankl.WeightedGap.region82
+#print axioms Frankl.WeightedGap.region83
+#print axioms Frankl.WeightedGap.region84
+#print axioms Frankl.WeightedGap.region85
+#print axioms Frankl.WeightedGap.region86
+#print axioms Frankl.WeightedGap.region87
+#print axioms Frankl.WeightedGap.section00
+#print axioms Frankl.WeightedGap.section01
+#print axioms Frankl.WeightedGap.section02
+#print axioms Frankl.WeightedGap.section10
+#print axioms Frankl.WeightedGap.section11
+#print axioms Frankl.WeightedGap.section12
+#print axioms Frankl.WeightedGap.section20
+#print axioms Frankl.WeightedGap.section21
+#print axioms Frankl.WeightedGap.section22
+#print axioms Frankl.WeightedGap.section30
+#print axioms Frankl.WeightedGap.section31
+#print axioms Frankl.WeightedGap.section32
+#print axioms Frankl.WeightedGap.group0
+#print axioms Frankl.WeightedGap.group1
+#print axioms Frankl.WeightedGap.group2
+#print axioms Frankl.WeightedGap.group3
+#print axioms Frankl.WeightedGap.Frame.finish
+#print axioms Frankl.WeightedGap.root_gap
+#print axioms Frankl.WeightedGap.fourth_price
+#print axioms Frankl.WeightedGap.fourths_integer
+#print axioms Frankl.WeightedGap.exact_bound
+#print axioms Frankl.WeightedGap.full_gap
+#print axioms Frankl.WeightedGap.abundant
+#print axioms Frankl.WeightedGap.abundant_integer
+#print axioms Frankl.WeightedGap.augmented_gap
+#print axioms Frankl.WeightedGap.augmented
+#print axioms Frankl.WeightedGap.augmented_integer
+#print axioms Frankl.WeightedGap.round_lower
+#print axioms Frankl.WeightedGap.at731
+#print axioms Frankl.WeightedGap.at731_without_empty
+#check Frankl.WeightedGap.short_impossible
+#check Frankl.WeightedGap.start
+#check Frankl.WeightedGap.of_rate
+#check Frankl.WeightedGap.Boost.mono
+#check Frankl.WeightedGap.gain
+#check Frankl.WeightedGap.initial
+#check Frankl.WeightedGap.adjacent
+#check Frankl.WeightedGap.weighted_step
+#check Frankl.WeightedGap.Carries.compose
+#check Frankl.WeightedGap.descend
+#check Frankl.WeightedGap.lower_log
+#check Frankl.WeightedGap.upper_log
+#check Frankl.WeightedGap.six_fee
+#check Frankl.WeightedGap.tiny_fee
+#check Frankl.WeightedGap.small_charge
+#check Frankl.WeightedGap.fifth_charge
+#check Frankl.WeightedGap.tiny_shadow
+#check Frankl.WeightedGap.middle_cut
+#check Frankl.WeightedGap.mid_shadow
+#check Frankl.WeightedGap.broad_shadow
+#check Frankl.WeightedGap.six_gain
+#check Frankl.WeightedGap.remote
+#check Frankl.WeightedGap.Speed.bounds
+#check Frankl.WeightedGap.Speed.base
+#check Frankl.WeightedGap.fee_bound
+#check Frankl.WeightedGap.fifth_added
+#check Frankl.WeightedGap.fifth_band
+#check Frankl.WeightedGap.tile0
+#check Frankl.WeightedGap.tile1
+#check Frankl.WeightedGap.tile2
+#check Frankl.WeightedGap.tile3
+#check Frankl.WeightedGap.tile4
+#check Frankl.WeightedGap.tile5
+#check Frankl.WeightedGap.tile6
+#check Frankl.WeightedGap.tile7
+#check Frankl.WeightedGap.tile8
+#check Frankl.WeightedGap.tile9
+#check Frankl.WeightedGap.fifth_grid
+#check Frankl.WeightedGap.Speed.boost
+#check Frankl.WeightedGap.chord_log
+#check Frankl.WeightedGap.support_line
+#check Frankl.WeightedGap.upper_line
+#check Frankl.WeightedGap.build_flat
+#check Frankl.WeightedGap.one_loss
+#check Frankl.WeightedGap.two_loss
+#check Frankl.WeightedGap.raw_comparison
+#check Frankl.WeightedGap.award
+#check Frankl.WeightedGap.ordinary
+#check Frankl.WeightedGap.counts
+#check Frankl.WeightedGap.short_budget
+#check Frankl.WeightedGap.long_budget
+#check Frankl.WeightedGap.adjacent_subset
+#check Frankl.WeightedGap.assemble
+#check Frankl.WeightedGap.dyadic_scale
+#check Frankl.WeightedGap.model
+#check Frankl.WeightedGap.slab0
+#check Frankl.WeightedGap.slab1
+#check Frankl.WeightedGap.slab2
+#check Frankl.WeightedGap.slab3
+#check Frankl.WeightedGap.slab4
+#check Frankl.WeightedGap.slab5
+#check Frankl.WeightedGap.slab6
+#check Frankl.WeightedGap.slab7
+#check Frankl.WeightedGap.slab8
+#check Frankl.WeightedGap.slab9
+#check Frankl.WeightedGap.slab10
+#check Frankl.WeightedGap.slab11
+#check Frankl.WeightedGap.slab12
+#check Frankl.WeightedGap.slab13
+#check Frankl.WeightedGap.slab14
+#check Frankl.WeightedGap.slab15
+#check Frankl.WeightedGap.slab16
+#check Frankl.WeightedGap.slab17
+#check Frankl.WeightedGap.slab18
+#check Frankl.WeightedGap.slab19
+#check Frankl.WeightedGap.slab20
+#check Frankl.WeightedGap.slab21
+#check Frankl.WeightedGap.slab22
+#check Frankl.WeightedGap.slab23
+#check Frankl.WeightedGap.slab24
+#check Frankl.WeightedGap.slab25
+#check Frankl.WeightedGap.slab26
+#check Frankl.WeightedGap.slab27
+#check Frankl.WeightedGap.slab28
+#check Frankl.WeightedGap.slab29
+#check Frankl.WeightedGap.slab30
+#check Frankl.WeightedGap.slab31
+#check Frankl.WeightedGap.slab32
+#check Frankl.WeightedGap.slab33
+#check Frankl.WeightedGap.slab34
+#check Frankl.WeightedGap.slab35
+#check Frankl.WeightedGap.slab36
+#check Frankl.WeightedGap.slab37
+#check Frankl.WeightedGap.slab38
+#check Frankl.WeightedGap.slab39
+#check Frankl.WeightedGap.slab40
+#check Frankl.WeightedGap.slab41
+#check Frankl.WeightedGap.slab42
+#check Frankl.WeightedGap.slab43
+#check Frankl.WeightedGap.slab44
+#check Frankl.WeightedGap.slab45
+#check Frankl.WeightedGap.slab46
+#check Frankl.WeightedGap.slab47
+#check Frankl.WeightedGap.slab48
+#check Frankl.WeightedGap.slab49
+#check Frankl.WeightedGap.slab50
+#check Frankl.WeightedGap.slab51
+#check Frankl.WeightedGap.slab52
+#check Frankl.WeightedGap.chart0
+#check Frankl.WeightedGap.chart1
+#check Frankl.WeightedGap.chart2
+#check Frankl.WeightedGap.chart3
+#check Frankl.WeightedGap.chart4
+#check Frankl.WeightedGap.chart5
+#check Frankl.WeightedGap.chart6
+#check Frankl.WeightedGap.chart7
+#check Frankl.WeightedGap.chart8
+#check Frankl.WeightedGap.chart9
+#check Frankl.WeightedGap.chart10
+#check Frankl.WeightedGap.chart11
+#check Frankl.WeightedGap.chart12
+#check Frankl.WeightedGap.chart13
+#check Frankl.WeightedGap.chart14
+#check Frankl.WeightedGap.chart15
+#check Frankl.WeightedGap.chart16
+#check Frankl.WeightedGap.chart17
+#check Frankl.WeightedGap.chart18
+#check Frankl.WeightedGap.chart19
+#check Frankl.WeightedGap.chart20
+#check Frankl.WeightedGap.chart21
+#check Frankl.WeightedGap.chart22
+#check Frankl.WeightedGap.chart23
+#check Frankl.WeightedGap.chart24
+#check Frankl.WeightedGap.chart25
+#check Frankl.WeightedGap.chart26
+#check Frankl.WeightedGap.chart27
+#check Frankl.WeightedGap.chart28
+#check Frankl.WeightedGap.chart29
+#check Frankl.WeightedGap.chart30
+#check Frankl.WeightedGap.chart31
+#check Frankl.WeightedGap.chart32
+#check Frankl.WeightedGap.chart33
+#check Frankl.WeightedGap.chart34
+#check Frankl.WeightedGap.chart35
+#check Frankl.WeightedGap.chart36
+#check Frankl.WeightedGap.chart37
+#check Frankl.WeightedGap.chart38
+#check Frankl.WeightedGap.chart39
+#check Frankl.WeightedGap.chart40
+#check Frankl.WeightedGap.chart41
+#check Frankl.WeightedGap.chart42
+#check Frankl.WeightedGap.first_edges
+#check Frankl.WeightedGap.region0
+#check Frankl.WeightedGap.region1
+#check Frankl.WeightedGap.region2
+#check Frankl.WeightedGap.region3
+#check Frankl.WeightedGap.region4
+#check Frankl.WeightedGap.region5
+#check Frankl.WeightedGap.region6
+#check Frankl.WeightedGap.region7
+#check Frankl.WeightedGap.region8
+#check Frankl.WeightedGap.region9
+#check Frankl.WeightedGap.region10
+#check Frankl.WeightedGap.region11
+#check Frankl.WeightedGap.region12
+#check Frankl.WeightedGap.region13
+#check Frankl.WeightedGap.region14
+#check Frankl.WeightedGap.region15
+#check Frankl.WeightedGap.region16
+#check Frankl.WeightedGap.region17
+#check Frankl.WeightedGap.region18
+#check Frankl.WeightedGap.region19
+#check Frankl.WeightedGap.region20
+#check Frankl.WeightedGap.region21
+#check Frankl.WeightedGap.region22
+#check Frankl.WeightedGap.region23
+#check Frankl.WeightedGap.region24
+#check Frankl.WeightedGap.region25
+#check Frankl.WeightedGap.region26
+#check Frankl.WeightedGap.region27
+#check Frankl.WeightedGap.region28
+#check Frankl.WeightedGap.region29
+#check Frankl.WeightedGap.region30
+#check Frankl.WeightedGap.region31
+#check Frankl.WeightedGap.region32
+#check Frankl.WeightedGap.region33
+#check Frankl.WeightedGap.region34
+#check Frankl.WeightedGap.region35
+#check Frankl.WeightedGap.region36
+#check Frankl.WeightedGap.region37
+#check Frankl.WeightedGap.region38
+#check Frankl.WeightedGap.region39
+#check Frankl.WeightedGap.region40
+#check Frankl.WeightedGap.region41
+#check Frankl.WeightedGap.region42
+#check Frankl.WeightedGap.region43
+#check Frankl.WeightedGap.region44
+#check Frankl.WeightedGap.region45
+#check Frankl.WeightedGap.region46
+#check Frankl.WeightedGap.region47
+#check Frankl.WeightedGap.region48
+#check Frankl.WeightedGap.region49
+#check Frankl.WeightedGap.region50
+#check Frankl.WeightedGap.region51
+#check Frankl.WeightedGap.region52
+#check Frankl.WeightedGap.region53
+#check Frankl.WeightedGap.region54
+#check Frankl.WeightedGap.region55
+#check Frankl.WeightedGap.region56
+#check Frankl.WeightedGap.region57
+#check Frankl.WeightedGap.region58
+#check Frankl.WeightedGap.region59
+#check Frankl.WeightedGap.region60
+#check Frankl.WeightedGap.region61
+#check Frankl.WeightedGap.region62
+#check Frankl.WeightedGap.region63
+#check Frankl.WeightedGap.region64
+#check Frankl.WeightedGap.region65
+#check Frankl.WeightedGap.region66
+#check Frankl.WeightedGap.region67
+#check Frankl.WeightedGap.region68
+#check Frankl.WeightedGap.region69
+#check Frankl.WeightedGap.region70
+#check Frankl.WeightedGap.region71
+#check Frankl.WeightedGap.region72
+#check Frankl.WeightedGap.region73
+#check Frankl.WeightedGap.region74
+#check Frankl.WeightedGap.region75
+#check Frankl.WeightedGap.region76
+#check Frankl.WeightedGap.region77
+#check Frankl.WeightedGap.region78
+#check Frankl.WeightedGap.region79
+#check Frankl.WeightedGap.region80
+#check Frankl.WeightedGap.region81
+#check Frankl.WeightedGap.region82
+#check Frankl.WeightedGap.region83
+#check Frankl.WeightedGap.region84
+#check Frankl.WeightedGap.region85
+#check Frankl.WeightedGap.region86
+#check Frankl.WeightedGap.region87
+#check Frankl.WeightedGap.section00
+#check Frankl.WeightedGap.section01
+#check Frankl.WeightedGap.section02
+#check Frankl.WeightedGap.section10
+#check Frankl.WeightedGap.section11
+#check Frankl.WeightedGap.section12
+#check Frankl.WeightedGap.section20
+#check Frankl.WeightedGap.section21
+#check Frankl.WeightedGap.section22
+#check Frankl.WeightedGap.section30
+#check Frankl.WeightedGap.section31
+#check Frankl.WeightedGap.section32
+#check Frankl.WeightedGap.group0
+#check Frankl.WeightedGap.group1
+#check Frankl.WeightedGap.group2
+#check Frankl.WeightedGap.group3
+#check Frankl.WeightedGap.Frame.finish
+#check Frankl.WeightedGap.root_gap
+#check Frankl.WeightedGap.fourth_price
+#check Frankl.WeightedGap.fourths_integer
+#check Frankl.WeightedGap.exact_bound
+#check Frankl.WeightedGap.full_gap
+#check Frankl.WeightedGap.abundant
+#check Frankl.WeightedGap.abundant_integer
+#check Frankl.WeightedGap.augmented_gap
+#check Frankl.WeightedGap.augmented
+#check Frankl.WeightedGap.augmented_integer
+#check Frankl.WeightedGap.round_lower
+#check Frankl.WeightedGap.at731
+#check Frankl.WeightedGap.at731_without_empty

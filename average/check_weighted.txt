@@ -1,0 +1,9 @@
+Finite score intervals 50 endpoint tests 100 minimum slack 207463/33342750
+Remaining log checks passed
+Both languages and Lean tables agree
+Verified against Lean 53 planes 43 trace estimates 88 regions
+Terminal regions 88 infeasible 5 direct bounds 83
+Largest direct bound 672581590766478031/2696638270559026250 < 1/4
+Minimum slack 3155953746557063/5393276541118052500
+Row count 731 minimum integer total 4848
+Row count 732 minimum integer total 4856

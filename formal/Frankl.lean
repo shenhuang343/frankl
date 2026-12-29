@@ -123,3 +123,4 @@ public import Frankl.FourLimits
 public import Frankl.NineFifths
 public import Frankl.ElevenSixths
 public import Frankl.MeanModels
+public import Frankl.FifteenEighths

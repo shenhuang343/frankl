@@ -203,6 +203,7 @@
   <div>
     <h2><a href="frankl-average.html">集合的平均大小接近 Reimer 下界时会怎样？</a></h2>
     <p>设并封闭族有 <i>m</i> 个集合，至少一个非空。若平均大小至多为 ½ log₂ <i>m</i> + 8/5，就有元素出现在至少一半的集合中。也可以先补入空集，再计算集合数和平均大小。这一判据已有 Lean 证明。</p>
+    <p><a href="https://github.com/shenhuang343/frankl/blob/main/average/weighted-zh.md">15/8 判据</a>把 731 行反例所需总大小提高到 4,848，缺空集时提高到 4,856。<a href="https://github.com/shenhuang343/frankl/blob/main/formal/Frankl/FifteenEighths.lean">Lean 证明</a>使用<a href="https://github.com/shenhuang343/frankl/blob/main/average/verification.md#fifteen-eighths">外部核验的 90 条局部估计</a>。</p>
     <p><a href="https://github.com/shenhuang343/frankl/blob/main/average/refinement-zh.md">内部条件下的最优平均大小界</a>适用于十行起的所有密度。<a href="https://github.com/shenhuang343/frankl/blob/main/average/concentration-zh.md">定量稳定性定理</a>给出极限密度分类。证明使用<a href="https://github.com/shenhuang343/frankl/blob/main/average/verification.md#refinement">90 条外部核验的估计</a>。</p>
     <p>用<a href="https://github.com/shenhuang343/frankl/blob/main/average/adjacent-zh.md">11/6 判据</a>，731 行的假想反例总大小至少为 4,818，缺空集时至少为 4,825。Lean 证明使用 50 条<a href="https://github.com/shenhuang343/frankl/blob/main/average/verification.md#eleven-sixths">另经核验的局部估计</a>。</p>
     <p>当第四个界趋于取等时，<a href="https://github.com/shenhuang343/frankl/blob/main/average/spectrum-zh.md">极限密度的完整列表</a>由一个趋向三分之一的数列及其极限组成。同一方法还给出一系列区间的最优平均大小界，证明无外部证书假设。</p>
@@ -253,7 +254,7 @@
   <div class="label">06　核验范围</div>
   <div>
     <h2>哪些部分已经形式化？</h2>
-    <p>Lean 4 与 Mathlib 证明覆盖了二元熵余项、系数区间、部分频率定理及若干中间引理。仓库记录了 4222 条命题的公理清单和六项内核检查。密度、十四点及反例规模的完整推导仍需结合书面论证与数值证书核验。</p>
+    <p>Lean 4 与 Mathlib 证明覆盖了二元熵余项、系数区间、部分频率定理及若干中间引理。仓库记录了 4492 条命题的公理清单和六项内核检查。密度、十四点及反例规模的完整推导仍需结合书面论证与数值证书核验。</p>
     <p>使用 Python 3.10 或更新版本，在仓库根目录运行以下命令，可先检查二元熵切线证书、密度汇总和六列枚举。</p>
     <pre><code>python3 rows/check_golden.py
 python3 -IBS envelope/verify.py --totals
