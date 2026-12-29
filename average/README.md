@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](relative-zh.md) · [Verification](verification.md) · [Lean theorem](../formal/Frankl/RelativeSize.lean)
 
+[The exact six-row minimum and the 1.71 criterion](sharp.md) · [中文](sharp-zh.md) · [Certificate and Lean coverage](verification.md#the-six-row-minimum)
+
 [The largest increasing subfamily](inside.md) · [中文](inside-zh.md) · [A six-row limit on the method](inside.md#4-a-separate-obstruction-at-six-rows)
 
 **Follow-up.** The [8/5 criterion](levels.md) uses the original or augmented row count. [Lean proof](../formal/Frankl/MeanCriterion.lean) · [71/47 result](truncation.md) · [Earlier steps](gap.md) · [Gap above one](cone.md) · [53/48 bound](lines.md) · [Generator classes](classes.md) · [Minimum shadow](minimum.md)

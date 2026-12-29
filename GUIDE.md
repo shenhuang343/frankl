@@ -4,7 +4,7 @@
 
 ## Scope and dependencies
 
-These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [3509 separately checked statements](formal/README.md) cover the quantitative binary entropy bound, the two reductions from pointwise tests to bounds for column distances, selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
+These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [3583 separately checked statements](formal/README.md) cover the quantitative binary entropy bound, the two reductions from pointwise tests to bounds for column distances, selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
 
 ## Frankl-completeness
 
@@ -58,6 +58,8 @@ done
 The [15-page average size draft](docs/frankl-average-v1.pdf) ([TeX](docs/frankl-average-v1.tex)) gives a self-contained proof of the $8/5$ criterion and an exact infimum for increasing families. [Rebuild and compare the tables](average/verification.md#average-size-preprint).
 
 - [The largest increasing subfamily](average/inside.md) relates both faces in a split. Its weighted count has sharp constant $7/15$. A six-row example limits the mean bound under the internal condition. [Lean supremum](formal/Frankl/InsideSharp.lean)
+- [Six rows and the 1.71 criterion](average/sharp.md) determine the exact minimum gap at cutoff five under the internal condition. [Lean reduction](formal/Frankl/MeanTest.lean) · [Five local estimates and their checks](average/verification.md#the-six-row-minimum)
+
 - [Level sets and parity](average/levels.md) give the $8/5$ criterion for the whole family or after adjoining the empty set. [Lean theorem](formal/Frankl/MeanCriterion.lean) · [Independent checks](average/verification.md#level-sets-and-parity).
 - [Truncation and integer scores](average/truncation.md) give the $71/47$ criterion with the mean taken over the whole family. One may also add the empty set first. [Lean proof](formal/Frankl/FullCriterion.lean) · [Verification](average/verification.md#truncation-and-integer-scores).
 - [Minimum shadow](average/minimum.md) gives the additive constant $7/5$ when the mean counts only nonempty rows. The [Lean theorem](formal/Frankl/ShadowCriterion.lean) tests half the original family. [Scope](average/verification.md#minimum-shadow).

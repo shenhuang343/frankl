@@ -1,0 +1,25 @@
+M5 3 intervals, 5 leaves, upper 187500000/1000000000
+M5 maximum rational leaf bound 3/16
+M3a 3 intervals, 51 leaves, upper 20993200/1000000000
+M3a maximum rational leaf bound 58041996762371/2764799997235200
+M3b 1 intervals, 9 leaves, upper 25487818/1000000000
+M3b maximum rational leaf bound 7892496301537433/309657600309657600
+M3c 1 intervals, 10 leaves, upper 28450742/1000000000
+M3c maximum rational leaf bound 4688664054229843/164799360000000000
+P 15 intervals, 481 leaves, upper 29998916/1000000000
+P maximum rational leaf bound 1013723352287/33791999966208
+two checks agree on 556 leaves
+dense minimum slack 29/4800
+c 6 minimum slack 210563/104424000
+c 5 minimum slack 1013/456000
+c 9/2 minimum slack 42241/41952000
+c 17/4 minimum slack 13373/2152320
+c 3 minimum slack 1931/11400
+64 295 300 302 307
+128 653 659 667 673
+731 4647 4654 4728 4735
+1024 6759 6766 6872 6879
+dimension 5 upper count 3 T 5 S(3/2) -1/64
+dimension 8 upper count 9 T 12 S(3/2) 3/512
+dimension 11 upper count 27 T 27 S(3/2) 27/4096
+PASS

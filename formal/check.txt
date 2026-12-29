@@ -14728,6 +14728,291 @@ Frankl.FiniteThreshold.FloorLP.trim {r M : ℕ} {p : Fin M → ℝ} {v : ℝ} {z
   Frankl.FiniteThreshold.FloorLP r z p (p (Frankl.FiniteThreshold.highTick z))
 Frankl.FiniteThreshold.upper_program {r M : ℕ} (h : 2 ≤ r) (z : 0 < M) (g : Frankl.DegreeBound.den r ≤ ↑M) :
   ∃ U, IsLeast {v | ∃ p, Frankl.FiniteThreshold.FloorLP r z p v} U ∧ Frankl.FiniteThreshold.threshold r ≤ U
+'Frankl.SharpMean.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.top_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.top_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.five_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.log_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.bill_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.short_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.short_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.initial_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.low_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.four_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.first_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.lines_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.log_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.log_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.line_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.dense_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.log_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.log_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.log_seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.line_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.added' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.log_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.log_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.six_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.five_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.nine_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.seventeen_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.log_third_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.exceptional_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.zero_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.zero_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.shifted_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.ratio_from_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.four_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.finite_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.upper_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.cost_after_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.short_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.split_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.full_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.uniform_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.strict_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.no_integer_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.log_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.strict_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.exact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.full_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.abundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.abundant_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.augmented_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.augmented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.augmented_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.after_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.light_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.wide_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.remaining_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.pick_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.special_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.outside_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.full_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.unique_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.inserted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.weight_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.tight_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.log_six_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.minimum_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.minimum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpMean.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.SharpMean.incidence.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {S : Finset α}
+  (sub : P ⊆ S.powerset) : ∑ i ∈ S, Frankl.WeakBias.degree P i = ∑ X ∈ P, X.card
+Frankl.SharpMean.top_row.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (p : 0 < Finset.card P) : ∃ X ∈ P, P ⊆ X.powerset
+Frankl.SharpMean.top_cost.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X : Finset α}
+  (r : Frankl.ConeGap.Reduces P) (x : X ∈ P) : ↑X.card + 3 * (↑(Finset.card P) - 2) ≤ Frankl.AverageGap.mass P
+Frankl.SharpMean.five_cost.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (m : Finset.card P = 5) :
+  15 ≤ Frankl.AverageGap.mass P
+Frankl.SharpMean.log_three : Frankl.AverageGap.lg 3 ≤ 317 / 200
+Frankl.SharpMean.bill_six : Frankl.SharpMean.bill 6 = 36
+Frankl.SharpMean.short_line {m : ℕ} (a : 6 ≤ m) (b : m ≤ 9) : Frankl.SharpMean.bill m ≤ 8 * ↑m - 12
+Frankl.SharpMean.short_score.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X : Finset α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (u : P ⊆ X.powerset) (s : X.card ≤ 7) :
+  8 * ↑(Finset.card P) - 12 ≤ 2 * Frankl.AverageGap.mass P
+Frankl.SharpMean.initial_score.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (a : 5 ≤ Finset.card P) (b : Finset.card P ≤ 8) :
+  Frankl.SharpMean.bill (Finset.card P) ≤ 2 * Frankl.AverageGap.mass P
+Frankl.SharpMean.low_count.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X : Finset α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (sub : P ⊆ X.powerset) (s : X.card ≤ 5)
+  (a : 9 ≤ Finset.card P) : Frankl.SharpMean.bill (Finset.card P) ≤ 2 * Frankl.AverageGap.mass P
+Frankl.SharpMean.four_half {n a x : ℕ} (s : 5 ≤ n) (d : Frankl.LevelGap.Discrete n a x) :
+  (↑n + 9 / 2) * ↑a - 2 * ↑x ≤ 5 / 6 * 2 ^ n
+Frankl.SharpMean.first_step {a b x y : ℕ} {h : ℝ} (d : Frankl.LevelGap.Discrete 5 a x)
+  (f : Frankl.SharpMean.Charges (2 ^ 5) h (↑b) (2 * ↑y - 5 * ↑b)) :
+  (5 + 7 / 2) * ↑a - 2 * ↑x + (3 / 2 * ↑b - (2 * ↑y - 5 * ↑b)) ≤ 13 / 48 * 2 ^ 6
+Frankl.SharpMean.lines_step {n a b x y : ℕ} {h : ℝ} (s : 5 ≤ n) (d : Frankl.LevelGap.Discrete n a x)
+  (f : Frankl.SharpMean.Charges (2 ^ n) h (↑b) (2 * ↑y - ↑n * ↑b)) (ih : 6 ≤ n → Frankl.SharpMean.Lines n ↑a ↑x) :
+  Frankl.SharpMean.Lines (n + 1) (↑a + ↑b) (↑x + ↑y + ↑b)
+Frankl.SharpMean.lines.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SharpMean.FaceRule α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (V : Finset α)
+  (s : 6 ≤ V.card) : Frankl.SharpMean.Lines V.card (↑(P ∩ V.powerset).card) (Frankl.AverageGap.mass (P ∩ V.powerset))
+Frankl.SharpMean.log_middle : 41 / 20 ≤ Frankl.AverageGap.lg (83 / 20)
+Frankl.SharpMean.log_end : 157 / 57 ≤ Frankl.AverageGap.lg (27 / 4)
+Frankl.SharpMean.line_mass {n : ℕ} {m w : ℝ} (f : Frankl.SharpMean.Lines n m w) (lo : 3 * m ≤ 2 ^ n)
+  (hi : 2 ^ n ≤ 27 / 4 * m) : m * Frankl.AverageGap.lg m + 171 / 50 * m ≤ 2 * w
+Frankl.SharpMean.dense_mass.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SharpMean.FaceRule α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (V : Finset α)
+  (s : 6 ≤ V.card) (hi : 2 ^ V.card ≤ 27 / 4 * ↑(P ∩ V.powerset).card) :
+  Frankl.SharpMean.bill (P ∩ V.powerset).card ≤ 2 * Frankl.AverageGap.mass (P ∩ V.powerset)
+Frankl.SharpMean.log_six : Frankl.AverageGap.lg (7 / 6) ≤ 51 / 229
+Frankl.SharpMean.log_nine : Frankl.AverageGap.lg (11 / 9) ≤ 20 / 69
+Frankl.SharpMean.log_seventeen : Frankl.AverageGap.lg (21 / 17) ≤ 18 / 59
+Frankl.SharpMean.ratio_bound {a b c k : ℝ} (e : 0 ≤ a) (p : 0 < b) (positive : 0 < c) (bound : a ≤ c * b)
+  (h : Frankl.AverageGap.lg (1 + 1 / c) ≤ k) : a * (Frankl.AverageGap.lg (a + b) - Frankl.AverageGap.lg a) ≤ c * k * b
+Frankl.SharpMean.line_secant {n : ℕ} {l t m u v d q : ℝ} (pos : 0 < m) (left : 0 < l) (between : l < t)
+  (low : l * m ≤ 2 ^ n) (high : 2 ^ n ≤ t * m) (lg₁ : u ≤ Frankl.AverageGap.lg l) (lg₂ : v ≤ Frankl.AverageGap.lg t)
+  (first : d * l ≤ u + q) (last : d * t ≤ v + q) : d * 2 ^ n ≤ m * (↑n - Frankl.AverageGap.lg m + q)
+Frankl.SharpMean.added {n : ℕ} {l t u v a b c w d k z r : ℝ} (e : 0 ≤ a) (p : 0 < b) (positive : 0 < c) (d0 : 0 ≤ d)
+  (bound : a ≤ c * b) (h : Frankl.AverageGap.lg (1 + 1 / c) ≤ k) (score : z * b - (2 * w - ↑n * b) ≤ d * 2 ^ n)
+  (left : 0 < l) (between : l < t) (low : l * (a + b) ≤ 2 ^ n) (high : 2 ^ n ≤ t * (a + b))
+  (lg₁ : u ≤ Frankl.AverageGap.lg l) (lg₂ : v ≤ Frankl.AverageGap.lg t)
+  (first : d * (c + 1) * l ≤ u + (2 + z - r - c * k)) (last : d * (c + 1) * t ≤ v + (2 + z - r - c * k)) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + r * b ≤ 2 * (w + b)
+Frankl.SharpMean.log_first : 100 / 57 ≤ Frankl.AverageGap.lg (27 / 8)
+Frankl.SharpMean.log_last : 5 ≤ Frankl.AverageGap.lg 32
+Frankl.SharpMean.six_interval {n : ℕ} {a b w : ℝ} (e : 0 ≤ a) (p : 0 < b) (bound : a ≤ 6 * b)
+  (s : 27 / 8 * (a + b) ≤ 2 ^ n) (v : 2 ^ n ≤ 16 * (a + b)) (score : 3 / 2 * b - (2 * w - ↑n * b) ≤ 21 / 1000 * 2 ^ n) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + 171 / 50 * b ≤ 2 * (w + b)
+Frankl.SharpMean.five_interval {n : ℕ} {a b w : ℝ} (e : 0 ≤ a) (p : 0 < b) (bound : a ≤ 5 * b)
+  (s : 27 / 8 * (a + b) ≤ 2 ^ n) (v : 2 ^ n ≤ 16 * (a + b)) (score : 3 / 2 * b - (2 * w - ↑n * b) ≤ 51 / 2000 * 2 ^ n) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + 171 / 50 * b ≤ 2 * (w + b)
+Frankl.SharpMean.nine_interval {n : ℕ} {a b w : ℝ} (e : 0 ≤ a) (p : 0 < b) (bound : a ≤ 9 / 2 * b)
+  (s : 27 / 8 * (a + b) ≤ 2 ^ n) (v : 2 ^ n ≤ 16 * (a + b)) (score : 3 / 2 * b - (2 * w - ↑n * b) ≤ 57 / 2000 * 2 ^ n) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + 171 / 50 * b ≤ 2 * (w + b)
+Frankl.SharpMean.seventeen_interval {n : ℕ} {a b w : ℝ} (e : 0 ≤ a) (p : 0 < b) (bound : a ≤ 17 / 4 * b)
+  (s : 27 / 8 * (a + b) ≤ 2 ^ n) (v : 2 ^ n ≤ 16 * (a + b)) (score : 3 / 2 * b - (2 * w - ↑n * b) ≤ 3 / 100 * 2 ^ n) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + 171 / 50 * b ≤ 2 * (w + b)
+Frankl.SharpMean.log_third_cost : Frankl.AverageGap.lg (4 / 3) ≤ 5 / 12
+Frankl.SharpMean.exceptional_interval {n : ℕ} {a b w : ℝ} (e : 0 ≤ a) (p : 0 < b) (bound : a ≤ 3 * b)
+  (s : 27 / 8 * (a + b) ≤ 2 ^ n) (v : 2 ^ n ≤ 16 * (a + b)) (score : 3 / 2 * b - (2 * w - ↑n * b) ≤ 3 / 100 * 2 ^ n) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + 343 / 100 * b ≤ 2 * (w + b)
+Frankl.SharpMean.zero_interval {n : ℕ} {a b w : ℝ} (e : 0 ≤ a) (p : 0 < b) (bound : a ≤ 6 * b)
+  (s : 16 * (a + b) ≤ 2 ^ n) (v : 2 ^ n ≤ 32 * (a + b)) (score : -(2 * w - ↑n * b) ≤ 1 / 100 * 2 ^ n) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + 171 / 50 * b ≤ 2 * (w + b)
+Frankl.SharpMean.zero_exceptional {n : ℕ} {a b w : ℝ} (e : 0 ≤ a) (p : 0 < b) (bound : a ≤ 3 * b)
+  (s : 16 * (a + b) ≤ 2 ^ n) (v : 2 ^ n ≤ 32 * (a + b)) (score : -(2 * w - ↑n * b) ≤ 1 / 100 * 2 ^ n) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + 343 / 100 * b ≤ 2 * (w + b)
+Frankl.SharpMean.shifted_six {a b q : ℝ} (e : 0 ≤ a) (p : 0 < b) (s : a ≤ q) (v : 6 * b ≤ q) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a ≤ b * Frankl.AverageGap.lg q + 7 * b * (51 / 229)
+Frankl.SharpMean.ratio_from_count {a b q h N : ℝ} (n0 : 0 < N) (e : 0 ≤ a) (cross : a * h ≤ b * N) (q0 : 0 ≤ q)
+  (s : N ≤ q * h) : a ≤ q * b
+Frankl.SharpMean.four_cases {a b h w : ℝ} {n : ℕ} (e : 0 ≤ a) (p : 0 < b) (low : 27 / 8 * (a + b) ≤ 2 ^ n)
+  (high : 2 ^ n ≤ 16 * (a + b)) (large : 2 ^ n ≤ 6 * h) (cross : a * h ≤ b * 2 ^ n)
+  (f : Frankl.SharpMean.Charges (2 ^ n) h b (2 * w - ↑n * b)) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + 171 / 50 * b ≤ 2 * (w + b)
+Frankl.SharpMean.finite_interval {a b h w r : ℝ} {n : ℕ} (e : 0 ≤ a) (p : 0 < b) (low : 27 / 8 * (a + b) ≤ 2 ^ n)
+  (high : 2 ^ n ≤ 32 * (a + b)) (large : 2 ^ n ≤ 6 * h) (cross : a * h ≤ b * 2 ^ n)
+  (f : Frankl.SharpMean.Charges (2 ^ n) h b (2 * w - ↑n * b)) (z : -(2 * w - ↑n * b) ≤ 1 / 100 * 2 ^ n)
+  (pick : r = 171 / 50 ∨ r = 343 / 100 ∧ a ≤ 3 * b) :
+  (a + b) * Frankl.AverageGap.lg (a + b) - a * Frankl.AverageGap.lg a + r * b ≤ 2 * (w + b)
+Frankl.SharpMean.upper_increment.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {r : ℝ}
+  (rule : Frankl.SharpMean.FaceRule α) (a : A ⊆ V.powerset) (p : B ⊆ V.powerset) (j : Frankl.LocalWeights.Stable A B)
+  (small : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) (d : Frankl.MinimumShadow.Controls V A B)
+  (step : 27 / 8 * (↑(Finset.card A) + ↑(Finset.card B)) ≤ 2 ^ V.card)
+  (pick : r = 171 / 50 ∨ r = 343 / 100 ∧ ↑(Finset.card A) ≤ 3 * ↑(Finset.card B)) :
+  (↑(Finset.card A) + ↑(Finset.card B)) * Frankl.AverageGap.lg (↑(Finset.card A) + ↑(Finset.card B)) -
+        ↑(Finset.card A) * Frankl.AverageGap.lg ↑(Finset.card A) +
+      r * ↑(Finset.card B) ≤
+    2 * (Frankl.AverageGap.mass B + ↑(Finset.card B))
+Frankl.SharpMean.cost_after_six {b : ℝ} (z : 3 ≤ b) :
+  6 * 171 / 50 + 171 / 50 * b ≤ 6 * (5 - Frankl.AverageGap.lg 3) + 343 / 100 * b
+Frankl.SharpMean.short_lower {a b w y : ℝ} (small : a ≤ 4) (large : 9 ≤ a + b)
+  (lo : a * Frankl.AverageGap.lg a + 4 * (a - 1) ≤ 2 * y)
+  (hi : b * (Frankl.AverageGap.lg b / 2 + 1 + Frankl.AverageGap.lg 3 / 2) ≤ w) :
+  (a + b) * Frankl.AverageGap.lg (a + b) + 171 / 50 * (a + b) ≤ 2 * (y + w + b)
+Frankl.SharpMean.split_bill.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α}
+  (rule : Frankl.SharpMean.FaceRule α) (cl : Frankl.LocalWeights.Joined A) (red : Frankl.ConeGap.Reduces A)
+  (a : A ⊆ V.powerset) (p : B ⊆ V.powerset) (j : Frankl.LocalWeights.Stable A B)
+  (small : 3 * (Frankl.UnionImage.cone V B).card ≤ 2 ^ V.card) (d : Frankl.MinimumShadow.Controls V A B)
+  (hi : 9 ≤ Finset.card A + Finset.card B) (low : 27 / 8 * (↑(Finset.card A) + ↑(Finset.card B)) ≤ 2 ^ V.card)
+  (ih : 5 ≤ Finset.card A → Frankl.SharpMean.bill (Finset.card A) ≤ 2 * Frankl.AverageGap.mass A) :
+  Frankl.SharpMean.bill (Finset.card A + Finset.card B) ≤
+    2 * (Frankl.AverageGap.mass A + Frankl.AverageGap.mass B + ↑(Finset.card B))
+Frankl.SharpMean.inside.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SharpMean.FaceRule α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (V : Finset α)
+  (m : 5 ≤ (P ∩ V.powerset).card) :
+  Frankl.SharpMean.bill (P ∩ V.powerset).card ≤ 2 * Frankl.AverageGap.mass (P ∩ V.powerset)
+Frankl.SharpMean.full_bill.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SharpMean.FaceRule α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P)
+  (m : 5 ≤ Finset.card P) : Frankl.SharpMean.bill (Finset.card P) ≤ 2 * Frankl.AverageGap.mass P
+Frankl.SharpMean.uniform_bill.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SharpMean.FaceRule α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P)
+  (m : 5 ≤ Finset.card P) :
+  ↑(Finset.card P) * Frankl.AverageGap.lg ↑(Finset.card P) + (5 - Frankl.AverageGap.lg 3) * ↑(Finset.card P) ≤
+    2 * Frankl.AverageGap.mass P
+Frankl.SharpMean.strict_six.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (f : Frankl.AverageGap.Strict P) (m : Finset.card P = 6) :
+  48 ≤ 2 * Frankl.AverageGap.mass P
+Frankl.SharpMean.no_integer_tie {m w : ℕ} (p : 0 < m) : m ^ (50 * m) * 2 ^ (171 * m) ≠ 2 ^ (100 * w)
+Frankl.SharpMean.log_price {m : ℕ} (p : 0 < m) :
+  Real.log (↑m ^ (50 * m) * 2 ^ (171 * m)) = 50 * (↑m * Frankl.AverageGap.lg ↑m + 171 / 50 * ↑m) * Real.log 2
+Frankl.SharpMean.exact_test {m w : ℕ} (p : 0 < m) :
+  ↑m * Frankl.AverageGap.lg ↑m + 171 / 50 * ↑m ≤ 2 * ↑w ↔ m ^ (50 * m) * 2 ^ (171 * m) < 2 ^ (100 * w)
+Frankl.SharpMean.strict_test {m w : ℕ} (p : 0 < m) (s : m ^ (50 * m) * 2 ^ (171 * m) < 2 ^ (100 * w)) :
+  ↑m * Frankl.AverageGap.lg ↑m + 171 / 50 * ↑m < 2 * ↑w
+Frankl.SharpMean.exact_bound.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SharpMean.FaceRule α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.AverageGap.Strict P)
+  (m : 5 ≤ Finset.card P) :
+  Finset.card P ^ (50 * Finset.card P) * 2 ^ (171 * Finset.card P) < 2 ^ (100 * ∑ X ∈ P, X.card)
+Frankl.SharpMean.full_gap.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SharpMean.FaceRule α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.AverageGap.Strict P)
+  (m : 5 ≤ Finset.card P) :
+  Real.log ↑(Finset.card P) / (2 * Real.log 2) + 171 / 100 < (∑ X ∈ P, ↑X.card) / ↑(Finset.card P)
+Frankl.SharpMean.abundant.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SharpMean.FaceRule α) (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : (∑ X ∈ P, ↑X.card) / ↑(Finset.card P) ≤ Real.log ↑(Finset.card P) / (2 * Real.log 2) + 171 / 100) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.SharpMean.abundant_integer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SharpMean.FaceRule α) (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : 2 ^ (100 * ∑ X ∈ P, X.card) ≤ Finset.card P ^ (50 * Finset.card P) * 2 ^ (171 * Finset.card P)) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.SharpMean.augmented_gap.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SharpMean.FaceRule α) (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (r : Frankl.AverageGap.Strict P) :
+  (insert ∅ P).card ^ (50 * (insert ∅ P).card) * 2 ^ (171 * (insert ∅ P).card) < 2 ^ (100 * ∑ X ∈ P, X.card)
+Frankl.SharpMean.augmented.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SharpMean.FaceRule α) (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : (∑ X ∈ P, ↑X.card) / ↑(insert ∅ P).card ≤ Real.log ↑(insert ∅ P).card / (2 * Real.log 2) + 171 / 100) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.SharpMean.augmented_integer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SharpMean.FaceRule α) (cl : Frankl.LocalWeights.Joined P) (z : ∃ X ∈ P, X.Nonempty)
+  (low : 2 ^ (100 * ∑ X ∈ P, X.card) ≤ (insert ∅ P).card ^ (50 * (insert ∅ P).card) * 2 ^ (171 * (insert ∅ P).card)) :
+  ∃ i, Finset.card P ≤ 2 * Frankl.WeakBias.degree P i
+Frankl.SharpMean.after_six.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SharpMean.FaceRule α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P)
+  (m : 7 ≤ Finset.card P) :
+  Real.log ↑(Finset.card P) / (2 * Real.log 2) + 171 / 100 < (∑ X ∈ P, ↑X.card) / ↑(Finset.card P)
+Frankl.SharpMean.light_column.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {S : Finset α} {k : ℕ}
+  (sub : P ⊆ S.powerset) (low : ∑ X ∈ P, X.card < S.card * k) : ∃ i ∈ S, Frankl.WeakBias.degree P i < k
+Frankl.SharpMean.wide_row.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {S : Finset α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (m : Finset.card P = 6) (w : ∑ X ∈ P, X.card = 18)
+  (top : S ∈ P) (sub : P ⊆ S.powerset) : S.card = 5 ∧ ∃ U ∈ P, U ≠ S ∧ U.card = 4
+Frankl.SharpMean.remaining_rows.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {U S : Finset α}
+  (r : Frankl.ConeGap.Reduces P) (m : Finset.card P = 6) (w : ∑ X ∈ P, X.card = 18) (s : S ∈ P) (u : U ∈ P)
+  (ns : S.card = 5) (nu : U.card = 4) :
+  ∃ T, P = insert S (insert U (insert ∅ T)) ∧ Finset.card T = 3 ∧ ∀ X ∈ T, X.card = 3
+Frankl.SharpMean.pick_two.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {S : Finset α}
+  (sub : H ⊆ S.powerset) (s : S.card = 5) (m : Finset.card H = 3) (rows : ∀ X ∈ H, X.card = 3) :
+  ∃ X ∈ H, ∃ Y ∈ H, X ≠ Y ∧ (X ∪ Y).card = 4
+Frankl.SharpMean.deletion.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {X Y : Finset α}
+  (m : Finset.card H = 3) (x : X ∈ H) (y : Y ∈ H) (xy : X ≠ Y) : ∃ Z ∈ H, H = {X, Y, Z}
+Frankl.SharpMean.special_pair.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {X Y U S : Finset α}
+  (cl : Frankl.LocalWeights.Joined P) (s : S.card = 5) (h : P = insert S (insert U (insert ∅ H)))
+  (rows : ∀ X ∈ H, X.card = 3) (x : X ∈ H) (y : Y ∈ H) (n : (X ∪ Y).card = 4) : X ∪ Y = U
+Frankl.SharpMean.outside_third.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X Y Z S : Finset α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (m : Finset.card P = 6)
+  (h : P = {S, X ∪ Y, ∅, X, Y, Z}) (n : (X ∪ Y).card = 4) : ¬Z ⊆ X ∪ Y
+Frankl.SharpMean.full_pair.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {X Z U S : Finset α}
+  (cl : Frankl.LocalWeights.Joined P) (h : P = insert S (insert U (insert ∅ H))) (rows : ∀ X ∈ H, X.card = 3)
+  (x : X ∈ H) (z : Z ∈ H) (out : ¬Z ⊆ U) (a : X ⊆ U) : X ∪ Z = S
+Frankl.SharpMean.unique_six.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (m : Finset.card P = 6)
+  (w : ∑ X ∈ P, X.card = 18) : Frankl.SharpMean.Shape P
+Frankl.SharpMean.inserted.{u_1} {α : Type u_1} [DecidableEq α] (X : Finset α) (P : Frankl.CubeFamily α) :
+  ∑ Y ∈ insert X P, Y.card ≤ X.card + ∑ Y ∈ P, Y.card
+Frankl.SharpMean.weight_limit.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (f : Frankl.SharpMean.Shape P) : ∑ X ∈ P, X.card ≤ 18
+Frankl.SharpMean.tight_weight.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P) (m : Finset.card P = 6) :
+  ∑ X ∈ P, X.card = 18 ↔ Frankl.SharpMean.Shape P
+Frankl.SharpMean.log_six_eq : Frankl.AverageGap.lg 6 = 1 + Frankl.AverageGap.lg 3
+Frankl.SharpMean.minimum_gap.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SharpMean.FaceRule α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P)
+  (m : 5 ≤ Finset.card P) : 3 - Frankl.AverageGap.lg 6 / 2 ≤ Frankl.ClassAverage.gap P
+Frankl.SharpMean.minimum_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (rule : Frankl.SharpMean.FaceRule α) (cl : Frankl.LocalWeights.Joined P) (r : Frankl.ConeGap.Reduces P)
+  (m : 5 ≤ Finset.card P) :
+  Frankl.ClassAverage.gap P = 3 - Frankl.AverageGap.lg 6 / 2 ↔ Finset.card P = 6 ∧ Frankl.SharpMean.Shape P
+Frankl.SharpMean.least (rules : ∀ (n : ℕ), Frankl.SharpMean.FaceRule (Fin n)) :
+  IsLeast Frankl.SharpMean.possible (3 - Frankl.AverageGap.lg 6 / 2)
 replaying Frankl
 replaying Frankl.RealizedCritical
 replaying Frankl.SignalSign
@@ -14736,6 +15021,7 @@ replaying Frankl.LimitRates
 replaying Frankl.LinkCode
 replaying Frankl.FaceAlternative
 replaying Frankl.IntegerScores
+replaying Frankl.SixShape
 replaying Frankl.ReadD3
 replaying Frankl.FourRealization
 replaying Frankl.RoundedScores
@@ -14779,6 +15065,7 @@ replaying Frankl.CutChord
 replaying Frankl.DoubleProjection
 replaying Frankl.TriangleSort
 replaying Frankl.SignalCap
+replaying Frankl.MeanFaces
 replaying Frankl.ZeroEvent
 replaying Frankl.RateControl
 replaying Frankl.EarlyProjection
@@ -14804,6 +15091,7 @@ replaying Frankl.LevelTable
 replaying Frankl.Moments
 replaying Frankl.SparseEnergy
 replaying Frankl.PetalComparison
+replaying Frankl.MeanInduction
 replaying Frankl.Tent
 replaying Frankl.CommonLoss
 replaying Frankl.StoppedFibre
@@ -14838,6 +15126,7 @@ replaying Frankl.ExpansionGap
 replaying Frankl.SecondSaving
 replaying Frankl.Rising
 replaying Frankl.FewMarks
+replaying Frankl.MeanTest
 replaying Frankl.RealExpansion
 replaying Frankl.StopRanks
 replaying Frankl.IndependentMean
@@ -14992,6 +15281,7 @@ replaying Frankl.CommonBinary
 replaying Frankl.HalfCube
 replaying Frankl.MeanEnvelope
 replaying Frankl.LevelCrossing
+replaying Frankl.MeanIncrement
 replaying Frankl.CommonFamily
 replaying Frankl.TriangleCondition
 replaying Frankl.PetalSquare
@@ -15141,6 +15431,7 @@ replaying Frankl.TripleD2
 replaying Frankl.RoundPaths
 replaying Frankl.CubeStack
 replaying Frankl.CommonMixture
+replaying Frankl.MeanSlope
 replaying Frankl.ScalarPrice
 replaying Frankl.LinearMorris
 replaying Frankl.EdgeMoment
@@ -15157,6 +15448,7 @@ replaying Frankl.LaterTrace
 replaying Frankl.TriangleBits
 replaying Frankl.CommonThreshold
 replaying Frankl.RelativeSize
+replaying Frankl.SixRows
 replaying Frankl.CubeApprox
 replaying Frankl.PackedLinks
 replaying Frankl.CutDense
@@ -15171,6 +15463,7 @@ replaying Frankl.EmptyTilt
 replaying Frankl.SignalSharp
 replaying Frankl.CyclicGrid
 replaying Frankl.RelativeSystems
+replaying Frankl.MeanMinimum
 replaying Frankl.Discount
 replaying Frankl.PairSign
 replaying Frankl.EnoughChoices
@@ -15190,11 +15483,13 @@ replaying Frankl.RateError
 replaying Frankl.IntegerCopies
 replaying Frankl.SignalDiagonal
 replaying Frankl.SignalKernel
+replaying Frankl.SixUnique
 replaying Frankl.SparseMorris
 replaying Frankl.RelativeDelete
 replaying Frankl.DenseShadow
 replaying Frankl.Flexible
 replaying Frankl.Majorant
+replaying Frankl.MeanKnots
 replaying Frankl.CompleteTest
 replaying Frankl.LocalMean
 replaying Frankl.UniformEvents

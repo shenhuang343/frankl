@@ -1,0 +1,136 @@
+// Exhaust the local upper faces in dimension at most six.
+// The only inputs are the definitions of stability, Controls and Charges.
+#include <algorithm>
+#include <array>
+#include <bit>
+#include <cstdint>
+#include <iostream>
+#include <numeric>
+#include <stdexcept>
+#include <unordered_set>
+#include <vector>
+
+using Mask = std::uint64_t;
+constexpr Mask bit(int j) { return Mask{1} << j; }
+constexpr int take(Mask x) { return std::countr_zero(x); }
+constexpr int size(Mask x) { return std::popcount(x); }
+
+void require(bool ok) {
+    if (!ok) throw std::logic_error("local inequality failed");
+}
+
+// Represent an up-set by a mask whose set bits are the subsets in it.
+struct Cube {
+    const int n, N;
+    std::array<Mask,64> up{}, down{}, has{};
+    std::vector<std::array<int,64>> maps;
+    Mask shape_count=0, labelled=0, closed=0, eligible=0;
+    Mask negative=0, equal=0, quarter=0;
+    int best3=0, best5=0;
+
+    explicit Cube(int d) : n(d), N(1<<n) {
+        for (int i=0;i<N;++i) {
+            for (int j=i;j<N;++j)
+                if ((i&j)==i) {
+                    up[i]|=bit(j);
+                    down[j]|=bit(i);
+                }
+            for (int j=1;j<N;j*=2) if (i&j) has[j]|=bit(i);
+        }
+        std::vector<int> p(n);
+        std::iota(p.begin(),p.end(),0);
+        do {
+            std::array<int,64> z{};
+            for (int i=0;i<N;++i)
+                for (int j=0;j<n;++j)
+                    if (i&(1<<j)) z[i]|=1<<p[j];
+            maps.push_back(z);
+        } while (std::next_permutation(p.begin(),p.end()));
+    }
+
+    Mask shadow(Mask a) const {
+        Mask r=0;
+        for (;a;a&=a-1) r|=up[take(a)];
+        return r;
+    }
+
+    // The largest possible lower family for this B consists of all X
+    // satisfying X union Y in B for every Y in B.
+    void test(Mask b, int h, Mask multiplicity) {
+        Mask lower=up[0];
+        int t=0;
+        for (Mask v=b;v;v&=v-1) {
+            int y=take(v);
+            t+=2*size(y)-n;
+            for (Mask u=up[y]&~b;u;u&=u-1) {
+                int z=take(u);
+                lower&=~(up[z^y]&down[z]);  // X union Y equals Z
+            }
+        }
+        if (b&~lower) return;   // union closure
+        closed+=multiplicity;
+        for (int i=1;i<N;i*=2)
+            if (2*size(shadow(lower&has[i]))<h) return;
+        eligible+=multiplicity;
+        require(size(shadow(b))==h);
+        int q=3*size(b)-2*t, r=q+2*size(b);
+        best3=std::max(best3,q);
+        best5=std::max(best5,r);
+        if (q<0) negative+=multiplicity;
+        if (q==0) equal+=multiplicity;
+        if (4*r==N) quarter+=multiplicity;
+        // q,r are twice the numerators of S(3/2), S(5/2).
+        require(50*r<=19*N);
+        require(50*q<=3*N);
+        if (6*h>=N && 5*h<=N) require(500*q<=21*N);
+        if (5*h>=N && 9*h<=2*N) require(1000*q<=51*N);
+        if (9*h>=2*N && 17*h<=4*N) require(1000*q<=57*N);
+    }
+
+    void enumerate(Mask h, Mask mult) {
+        ++shape_count;
+        labelled+=mult;
+        // Every minimal point is mandatory, as are their nonempty unions.
+        Mask force=0;
+        for (Mask s=h;s;s&=s-1) {
+            int y=take(s);
+            if ((h&down[y])!=bit(y)) continue;
+            for (Mask a=force;a;a&=a-1) force|=bit(y|take(a));
+            force|=bit(y);
+        }
+        require(shadow(force)==h);
+        Mask free=h&~force;
+        for (Mask sub=free;;sub=(sub-1)&free) {
+            test(force|sub,size(h),mult);
+            if (!sub) break;
+        }
+    }
+
+    void run() {
+        std::vector<Mask> layer{0};
+        for (int k=0;3*k<=N;++k) {
+            std::unordered_set<Mask> seen;
+            std::vector<Mask> next;
+            for (Mask h:layer) {
+                if (seen.contains(h)) continue;
+                auto before=seen.size();
+                for (const auto& perm:maps) {
+                    Mask x=0;
+                    for (Mask v=h;v;v&=v-1) x|=bit(perm[take(v)]);
+                    seen.insert(x);
+                }
+                enumerate(h,seen.size()-before);
+                for (int y=0;y<N;++y) if ((up[y]&~h)==bit(y))
+                    next.push_back(h|bit(y));
+            }
+            layer.swap(next);
+        }
+        std::cout<<n<<' '<<shape_count<<' '<<labelled<<' '<<closed<<' '<<eligible
+                 <<' '<<negative<<' '<<equal<<' '<<best3<<' '<<best5<<' '<<quarter<<std::endl;
+    }
+};
+
+int main() {
+    std::cout<<"n shadow_types shadows closed eligible q_negative q_zero max_q max_r r_quarter\n";
+    for (int n=0;n<=6;++n) Cube(n).run();
+}

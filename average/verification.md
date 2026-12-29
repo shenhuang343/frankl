@@ -298,3 +298,25 @@ python3 -IBS average/inside.py | diff -u average/inside.txt -
 ```
 
 [Python](inside.py) independently enumerates the families in dimensions three through five including those containing the empty row, and tests all 21,870 splits, including nonminimal ones. It checks both global counts, the overlap and injection identities, the minima of total size at five through nine rows on five points and 256 instances of the exact recurrence. It constructs the families explicitly when the cube has at most 1,024 points. The [C++ search](minimum.cpp) verifies both integer bounds for nonempty families of nonempty rows through six points after adjoining the empty row. This stronger check covers the original count too, since that row does not belong to the increasing part. These finite computations are separate from the formal proof.
+
+## The six-row minimum
+
+[Proof](sharp.md) · [中文](sharp-zh.md) · [Exact transcript](check_mean.txt) · [Exhaustive transcript](all_faces.txt)
+
+The result for arbitrary dimension combines a mathematical proof of the local reduction, finite rational certificates and a Lean proof from five explicitly stated inequalities. Run from the repository root with Python 3.10+ and a C++20 compiler.
+
+```sh
+set -eo pipefail
+python3 -IBS average/check_mean.py | diff -u average/check_mean.txt -
+d=$(mktemp -d)
+g++ -std=c++20 -O3 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all average/all_faces.cpp -o "$d/faces"
+"$d/faces" | diff -u average/all_faces.txt -
+```
+
+**What each check establishes**
+
+* [check_mean.py](check_mean.py) runs two existing, separate implementations of the grid comparison on 556 leaves. There are 75 new leaves in [four certificates](faces/) and 481 in [the reused table P](../layers/sections/P.json). The inputs to the comparison are [equations (6) and (7)](../layers/README.md#4-the-score-and-five-certificates). [verify.py](../layers/verify.py) uses forward maxima with outward integer rounding at scale $10^{13}$, testing the reward through 2048. [exact.py](../layers/exact.py) uses exact rationals, a backwards maximum and a tail starting beyond 4096. It computes the boundary minorant by a separate formula and counts the ones by binary periods. They share the witness trees and the mathematical reduction. The script also checks logarithmic comparisons by powers, all margins in the finite tables, the four total-size examples and the first three block examples.
+* [all_faces.cpp](all_faces.cpp) is an independent finite check directly on the definition of [FaceRule](../formal/Frankl/MeanFaces.lean). For each possible up-set $H$ of size at most one third of the cube the minimal rows and their nonempty unions are forced in $B$. Every remaining subset of $H$ is considered. The up-sets are grown from the empty family by adding one point whose proper supersets are already present. This reaches every up-set. Permutations reduce each layer to representatives, weighting counts by the actual number of distinct images. For a given $B$ the largest possible $A$ consists of all $X$ with $X\cup Y\in B$ for every $Y\in B$. Forbidding the equality $X\cup Y=Z$ deletes the interval $[Z\setminus Y,Z]$. Containment of $B$ in this largest $A$ is equivalent to union closure of $B$. Condition (5) is easiest at the largest $A$. One test therefore suffices for all lower faces. In dimension six there are 42,471,811 labelled union-closed choices for $B$ with the shadow cap, of which 36,790,928 admit a lower face. Counts include the empty choice. The columns `q` and `r` measure twice the unnormalized scores at $3/2$ and $5/2$, respectively. The stronger observed sign of `q` fails in dimension eight.
+* The 74 audited statements in `Frankl.SharpMean` include the unconditional [small-count bounds](../formal/Frankl/SixRows.lean) and the [classification](../formal/Frankl/SixUnique.lean) of all six-row families of weight 18 under the internal condition. [MeanFaces](../formal/Frankl/MeanFaces.lean) defines `FaceRule` and derives the two dense scores under it. [MeanKnots](../formal/Frankl/MeanKnots.lean), [MeanSlope](../formal/Frankl/MeanSlope.lean) and [MeanIncrement](../formal/Frankl/MeanIncrement.lean) prove the logarithmic estimates, endpoint comparisons and increment bounds. [MeanInduction](../formal/Frankl/MeanInduction.lean) includes the extra cost after six rows. [MeanTest](../formal/Frankl/MeanTest.lean) gives both forms of the criterion and [MeanMinimum](../formal/Frankl/MeanMinimum.lean) identifies the minimum over families on finite types, subject to `FaceRule`.
+
+**Scope.** The complete implication from the local estimates is formal. The implication to `FaceRule` from the delayed transfer argument and the 556 leaves is established in the text with executable checks, outside the Lean kernel. The checks on cubes through dimension six are supplementary. The [earlier $8/5$ theorem](../formal/Frankl/MeanCriterion.lean) has no external certificate input.

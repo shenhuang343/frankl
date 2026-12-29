@@ -7050,3 +7050,152 @@ import Frankl
 #check Frankl.FiniteThreshold.floor_closed
 #check Frankl.FiniteThreshold.FloorLP.trim
 #check Frankl.FiniteThreshold.upper_program
+
+#print axioms Frankl.SharpMean.incidence
+#print axioms Frankl.SharpMean.top_row
+#print axioms Frankl.SharpMean.top_cost
+#print axioms Frankl.SharpMean.five_cost
+#print axioms Frankl.SharpMean.log_three
+#print axioms Frankl.SharpMean.bill_six
+#print axioms Frankl.SharpMean.short_line
+#print axioms Frankl.SharpMean.short_score
+#print axioms Frankl.SharpMean.initial_score
+#print axioms Frankl.SharpMean.low_count
+#print axioms Frankl.SharpMean.four_half
+#print axioms Frankl.SharpMean.first_step
+#print axioms Frankl.SharpMean.lines_step
+#print axioms Frankl.SharpMean.lines
+#print axioms Frankl.SharpMean.log_middle
+#print axioms Frankl.SharpMean.log_end
+#print axioms Frankl.SharpMean.line_mass
+#print axioms Frankl.SharpMean.dense_mass
+#print axioms Frankl.SharpMean.log_six
+#print axioms Frankl.SharpMean.log_nine
+#print axioms Frankl.SharpMean.log_seventeen
+#print axioms Frankl.SharpMean.ratio_bound
+#print axioms Frankl.SharpMean.line_secant
+#print axioms Frankl.SharpMean.added
+#print axioms Frankl.SharpMean.log_first
+#print axioms Frankl.SharpMean.log_last
+#print axioms Frankl.SharpMean.six_interval
+#print axioms Frankl.SharpMean.five_interval
+#print axioms Frankl.SharpMean.nine_interval
+#print axioms Frankl.SharpMean.seventeen_interval
+#print axioms Frankl.SharpMean.log_third_cost
+#print axioms Frankl.SharpMean.exceptional_interval
+#print axioms Frankl.SharpMean.zero_interval
+#print axioms Frankl.SharpMean.zero_exceptional
+#print axioms Frankl.SharpMean.shifted_six
+#print axioms Frankl.SharpMean.ratio_from_count
+#print axioms Frankl.SharpMean.four_cases
+#print axioms Frankl.SharpMean.finite_interval
+#print axioms Frankl.SharpMean.upper_increment
+#print axioms Frankl.SharpMean.cost_after_six
+#print axioms Frankl.SharpMean.short_lower
+#print axioms Frankl.SharpMean.split_bill
+#print axioms Frankl.SharpMean.inside
+#print axioms Frankl.SharpMean.full_bill
+#print axioms Frankl.SharpMean.uniform_bill
+#print axioms Frankl.SharpMean.strict_six
+#print axioms Frankl.SharpMean.no_integer_tie
+#print axioms Frankl.SharpMean.log_price
+#print axioms Frankl.SharpMean.exact_test
+#print axioms Frankl.SharpMean.strict_test
+#print axioms Frankl.SharpMean.exact_bound
+#print axioms Frankl.SharpMean.full_gap
+#print axioms Frankl.SharpMean.abundant
+#print axioms Frankl.SharpMean.abundant_integer
+#print axioms Frankl.SharpMean.augmented_gap
+#print axioms Frankl.SharpMean.augmented
+#print axioms Frankl.SharpMean.augmented_integer
+#print axioms Frankl.SharpMean.after_six
+#print axioms Frankl.SharpMean.light_column
+#print axioms Frankl.SharpMean.wide_row
+#print axioms Frankl.SharpMean.remaining_rows
+#print axioms Frankl.SharpMean.pick_two
+#print axioms Frankl.SharpMean.deletion
+#print axioms Frankl.SharpMean.special_pair
+#print axioms Frankl.SharpMean.outside_third
+#print axioms Frankl.SharpMean.full_pair
+#print axioms Frankl.SharpMean.unique_six
+#print axioms Frankl.SharpMean.inserted
+#print axioms Frankl.SharpMean.weight_limit
+#print axioms Frankl.SharpMean.tight_weight
+#print axioms Frankl.SharpMean.log_six_eq
+#print axioms Frankl.SharpMean.minimum_gap
+#print axioms Frankl.SharpMean.minimum_iff
+#print axioms Frankl.SharpMean.least
+#check Frankl.SharpMean.incidence
+#check Frankl.SharpMean.top_row
+#check Frankl.SharpMean.top_cost
+#check Frankl.SharpMean.five_cost
+#check Frankl.SharpMean.log_three
+#check Frankl.SharpMean.bill_six
+#check Frankl.SharpMean.short_line
+#check Frankl.SharpMean.short_score
+#check Frankl.SharpMean.initial_score
+#check Frankl.SharpMean.low_count
+#check Frankl.SharpMean.four_half
+#check Frankl.SharpMean.first_step
+#check Frankl.SharpMean.lines_step
+#check Frankl.SharpMean.lines
+#check Frankl.SharpMean.log_middle
+#check Frankl.SharpMean.log_end
+#check Frankl.SharpMean.line_mass
+#check Frankl.SharpMean.dense_mass
+#check Frankl.SharpMean.log_six
+#check Frankl.SharpMean.log_nine
+#check Frankl.SharpMean.log_seventeen
+#check Frankl.SharpMean.ratio_bound
+#check Frankl.SharpMean.line_secant
+#check Frankl.SharpMean.added
+#check Frankl.SharpMean.log_first
+#check Frankl.SharpMean.log_last
+#check Frankl.SharpMean.six_interval
+#check Frankl.SharpMean.five_interval
+#check Frankl.SharpMean.nine_interval
+#check Frankl.SharpMean.seventeen_interval
+#check Frankl.SharpMean.log_third_cost
+#check Frankl.SharpMean.exceptional_interval
+#check Frankl.SharpMean.zero_interval
+#check Frankl.SharpMean.zero_exceptional
+#check Frankl.SharpMean.shifted_six
+#check Frankl.SharpMean.ratio_from_count
+#check Frankl.SharpMean.four_cases
+#check Frankl.SharpMean.finite_interval
+#check Frankl.SharpMean.upper_increment
+#check Frankl.SharpMean.cost_after_six
+#check Frankl.SharpMean.short_lower
+#check Frankl.SharpMean.split_bill
+#check Frankl.SharpMean.inside
+#check Frankl.SharpMean.full_bill
+#check Frankl.SharpMean.uniform_bill
+#check Frankl.SharpMean.strict_six
+#check Frankl.SharpMean.no_integer_tie
+#check Frankl.SharpMean.log_price
+#check Frankl.SharpMean.exact_test
+#check Frankl.SharpMean.strict_test
+#check Frankl.SharpMean.exact_bound
+#check Frankl.SharpMean.full_gap
+#check Frankl.SharpMean.abundant
+#check Frankl.SharpMean.abundant_integer
+#check Frankl.SharpMean.augmented_gap
+#check Frankl.SharpMean.augmented
+#check Frankl.SharpMean.augmented_integer
+#check Frankl.SharpMean.after_six
+#check Frankl.SharpMean.light_column
+#check Frankl.SharpMean.wide_row
+#check Frankl.SharpMean.remaining_rows
+#check Frankl.SharpMean.pick_two
+#check Frankl.SharpMean.deletion
+#check Frankl.SharpMean.special_pair
+#check Frankl.SharpMean.outside_third
+#check Frankl.SharpMean.full_pair
+#check Frankl.SharpMean.unique_six
+#check Frankl.SharpMean.inserted
+#check Frankl.SharpMean.weight_limit
+#check Frankl.SharpMean.tight_weight
+#check Frankl.SharpMean.log_six_eq
+#check Frankl.SharpMean.minimum_gap
+#check Frankl.SharpMean.minimum_iff
+#check Frankl.SharpMean.least

@@ -2,6 +2,8 @@
 
 **未经独立人工同行评审的 AI 研究稿。** [English](inside.md) · [Lean 上界](../formal/Frankl/InsideBound.lean) · [Lean 最优性](../formal/Frankl/InsideSharp.lean) · [核验范围](verification.md#largest-increasing-subfamily)
 
+[后续的平均大小证明](sharp-zh.md)达到了下文的六行上限，并给出了全部等号情形。
+
 设 $P\subseteq 2^S$ 并封闭，对每个非空 $W\subseteq S$ 都有
 $$
  6\min_{i\in W}|\{Y\subseteq W:\exists X\in P,\ i\in X\subseteq Y\}|<2^{|W|}. \tag{1}

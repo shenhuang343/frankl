@@ -64,6 +64,8 @@
 
 **[反例至少含 701 个集合，十六列极小反例删两列至少损失 17 行](https://shenhuang343.github.io/frankl/frankl-projections.html)** · [19 页英文研究稿](docs/frankl-projections-v1.pdf) · [TeX 源码](docs/frankl-projections-v1.tex) · [论文引用版本的代码和证书](https://github.com/shenhuang343/frankl/tree/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79)
 
+**[平均大小判据提高到 1.71](average/sharp-zh.md)**。满足内部条件且至少有五行的并封闭族，平均大小减去 Reimer 下界的最小值是 $3-\tfrac12\log_2 6$。等号族只有一种。Lean 归纳显式假设了五条局部估计，由 556 个有理数证书叶节点核验。[等号分类](formal/Frankl/SixUnique.lean) · [核验范围](average/verification.md#the-six-row-minimum)
+
 **[Frankl 猜想在 Reimer 平均大小下界附近成立，附加常数为 8/5](https://shenhuang343.github.io/frankl/frankl-average.html)** · [15 页英文研究稿](docs/frankl-average-v1.pdf) · [TeX 源码](docs/frankl-average-v1.tex) · [中文证明](average/levels-zh.md) · [引用版本的代码和形式化证明](https://github.com/shenhuang343/frankl/tree/b9f114a64c9e790c19724d04522aef0ea55107f3b2d584a020aedac24547c4bf)
 
 从极小反例入手，可先读[十四点的另一证明](rows/fourteen-zh.md)、[653 行推导](rows/fifteen-zh.md)、[685 行推导](rows/seventh-zh.md)、[701 行推导](rows/ten-zh.md)和[不调用十五点排除定理的 731 行推导](rows/band-zh.md)。若关注香农熵方法，[二元熵余项](rows/golden-zh.md)有完整的 Lean 证明。[短标签估计](signals/proof-zh.md)给出了另一种带条件的频率下界。
@@ -94,7 +96,7 @@
 | 横截数为 $t$，空行处非零的 $d$ 次多项式，其非零行在任一横截集上至少留下 $2^{t-d}$ 个互异投影 | [多项式定理](free/polynomial-zh.md) · [内部计数](free/residues-zh.md) | [Trace polynomials](free/polynomial.md) · [Internal row counts](free/residues.md) | [Lean](formal/Frankl/TracePolynomial.lean) · [四份证书](free/residues.txt) |
 | 十列取六列自由至 1,094 行 | [十列取六](free/six_in_ten-zh.md) | [Six free among ten](free/six_in_ten.md) | [整数和有理数核算](free/six_in_ten.txt) |
 | 十二列取七列自由至 750 行，十四列取八列至 800 行，另有十三及十六列结论 | [外部行对](free/pairs-zh.md) | [Nested pairs](free/pairs.md) | [两次核算](free/pairs.txt) |
-| 3509 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [3509 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
+| 3583 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [3583 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
 
 <details>
 <summary>更多中文证明与核验入口</summary>
@@ -103,7 +105,7 @@
 
 </details>
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 3509 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 3583 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -572,6 +574,12 @@ $$
 [中文证明](fc/threshold-zh.md) · [English proof](fc/threshold.md) · [四元族](formal/Frankl/DegreeShift.lean) · [一般上界](formal/Frankl/OptimalShift.lean) · [区间估计与核验范围](fc/verification.md#average-degree)
 
 <a name="reproduction"></a>
+
+## 53. 六行极小族与常数为 1.71 的判据
+
+[中文证明](average/sharp-zh.md) · [English](average/sharp.md) · [Lean 归约](formal/Frankl/MeanTest.lean) · [复算程序](average/check_mean.py) · [独立枚举](average/all_faces.cpp)
+
+对含有非空行的并封闭族，若 $w/m\le \tfrac12\log_2 m+171/100$，就有元素至少出现一半。可用原行数或补空集后的行数。在 731 行处，反例总大小须至少为 4,728，缺空集时至少为 4,735。证明先求内部条件下五行起的精确最小值，分类六行等号族，再单独处理严格反例。局部估计和形式化归纳的核验方式见[验证范围](average/verification.md#the-six-row-minimum)。
 
 ## 核验方法 · Reproduction
 

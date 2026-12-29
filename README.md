@@ -60,6 +60,8 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 
 **[Rank tails, projections and a 701-set bound for Frankl’s conjecture](https://shenhuang343.github.io/frankl/frankl-projections.html)** · [19-page research draft](docs/frankl-projections-v1.pdf) · [TeX source](docs/frankl-projections-v1.tex) · [Code and certificates at the cited revision](https://github.com/shenhuang343/frankl/tree/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79)
 
+**[A mean size criterion at 1.71](average/sharp.md)** and an exact minimum at six rows under the internal condition. The induction in Lean assumes five local estimates verified by 556 rational certificate leaves. [中文证明](average/sharp-zh.md) · [Scope](average/verification.md#the-six-row-minimum) · [Equality cases in Lean](formal/Frankl/SixUnique.lean)
+
 **[An additive gap of 8/5 above Reimer's bound](https://shenhuang343.github.io/frankl/frankl-average.html)** gives a low-average case of Frankl's conjecture in every dimension. One may add the empty set before computing the mean. [15-page draft](docs/frankl-average-v1.pdf) · [TeX](docs/frankl-average-v1.tex) · [English proof](average/levels.md) · [Lean proof](formal/Frankl/MeanCriterion.lean) · [中文证明](average/levels-zh.md) · [Verification](average/verification.md#level-sets-and-parity) · [Earlier 71/47 result](average/truncation.md)
 
 **[Lifting pairs and retaining divergence](rows/band.md)** extends the counterexample bound to **731 sets**. [Numerical checks](rows/verification.md#extension-to-731) · [中文证明](rows/band-zh.md) · [Preprint and citation](https://shenhuang343.github.io/frankl/frankl-731.html)
@@ -101,7 +103,7 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 
 ## Lean 4 and Mathlib
 
-The [audit](formal/Audit.lean) lists 3509 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
+The [audit](formal/Audit.lean) lists 3583 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
 
 | Lean declaration | Scope |
 | --- | --- |

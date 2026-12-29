@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](levels-zh.md) · [15-page paper](../docs/frankl-average-v1.pdf) · [TeX](../docs/frankl-average-v1.tex) · [Lean theorem](../formal/Frankl/MeanCriterion.lean) · [Verification](verification.md#level-sets-and-parity)
 
+The [later 1.71 criterion](sharp.md) combines rational certificates with a formal induction. The proof below at $8/5$ is formalized throughout.
+
 Let $\mathcal F$ be a finite union-closed family of distinct finite sets with a nonempty member. Call the members rows. Write $w=\sum_{X\in\mathcal F}|X|$ and let $m$ count either the original rows or the rows after adjoining the empty set. All logarithms are binary. Put $J(x)=x\log x$ with $J(0)=0$.
 
 **Theorem.** An element occurs in at least half the original rows if

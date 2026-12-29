@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](inside-zh.md) · [Lean bound](../formal/Frankl/InsideBound.lean) · [Lean sharpness](../formal/Frankl/InsideSharp.lean) · [Checks](verification.md#largest-increasing-subfamily)
 
+The [mean size proof](sharp.md) attains the six-row limit below and classifies every equality case.
+
 Let $P\subseteq 2^S$ be union-closed. For each nonempty $W\subseteq S$ require
 $$
  6\min_{i\in W}|\{Y\subseteq W:\exists X\in P,\ i\in X\subseteq Y\}|<2^{|W|}. \tag{1}

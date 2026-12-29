@@ -2,6 +2,8 @@
 
 **未经独立人工同行评审的 AI 研究稿。** [English](levels.md) · [英文研究稿](../docs/frankl-average-v1.pdf) · [TeX](../docs/frankl-average-v1.tex) · [Lean 主定理](../formal/Frankl/MeanCriterion.lean) · [核验范围](verification.md#level-sets-and-parity)
 
+[后续的 1.71 判据](sharp-zh.md)把有理数证书和形式化归纳结合起来。下文的 $8/5$ 结论已有完整 Lean 证明。
+
 设 $\mathcal F$ 是由互异有限集组成的有限并封闭族，有非空成员。称成员为行。记 $w=\sum_{X\in\mathcal F}|X|$，$m$ 可取原族的行数，也可取补入空集后的行数。所有对数以 2 为底，记 $J(x)=x\log x$，取 $J(0)=0$。
 
 **定理。** 若
