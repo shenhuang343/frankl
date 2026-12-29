@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Counterexamples to Frankl's union-closed sets conjecture need at least 653 sets | Shenhao Huang</title>
-<meta name="description" content="Minimal counterexamples to the union-closed sets conjecture. The 731-set argument uses pairs lifted from projections and avoids a full 15-point exclusion.">
+<meta name="description" content="The 653-set lower bound for a counterexample to Frankl’s union-closed sets conjecture uses conditional entropy. Follow the later extensions to 701 and 731 sets.">
 <meta name="author" content="Shenhao Huang">
 <link rel="canonical" href="https://shenhuang343.github.io/frankl/counterexample.html">
+<link rel="alternate" type="application/pdf" href="frankl-653-v1.pdf" title="Paper in PDF">
 <link rel="alternate" type="application/x-bibtex" href="frankl-653-v1.bib" title="BibTeX citation">
 <link rel="alternate" type="application/x-research-info-systems" href="frankl-653-v1.ris" title="RIS citation">
 <meta name="citation_title" content="Counterexamples to Frankl's union-closed sets conjecture need at least 653 sets">
@@ -51,6 +52,25 @@
   ],
   "creativeWorkStatus": "Preprint",
   "isBasedOn": "https://doi.org/10.5281/zenodo.25703331",
+  "citation": [
+    {
+      "@type": "ScholarlyArticle",
+      "name": "A constant lower bound for the union-closed sets conjecture",
+      "url": "https://arxiv.org/abs/2211.09055"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Approximate union closed conjecture",
+      "url": "https://arxiv.org/abs/2211.11689"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Any counterexample to Frankl's conjecture has at least 601 sets and 16 elements",
+      "url": "https://hexagonmath.org/2612.01184v10"
+    }
+  ],
+  "pageStart": 1,
+  "pageEnd": 12,
   "encoding": {
     "@type": "MediaObject",
     "contentUrl": "https://shenhuang343.github.io/frankl/frankl-653-v1.pdf",
@@ -62,7 +82,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://shenhuang343.github.io/frankl/counterexample.html">
 <meta property="og:title" content="Counterexamples to Frankl's union-closed sets conjecture need at least 653 sets">
-<meta property="og:description" content="Minimal counterexamples to the union-closed sets conjecture. The 731-set argument uses pairs lifted from projections and avoids a full 15-point exclusion.">
+<meta property="og:description" content="The 653-set lower bound for a counterexample to Frankl’s union-closed sets conjecture uses conditional entropy. Follow the later extensions to 701 and 731 sets.">
 <meta property="og:image" content="https://shenhuang343.github.io/frankl/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -82,10 +102,10 @@
 <a class="source" href="https://github.com/shenhuang343/frankl">GitHub</a>
 </header>
 <main class="article">
-<div class="hero">
+<div class="hero" id="preprint">
   <div class="kicker">Hexagon preprint v1 · Minimum counterexample size</div>
-  <h1>Counterexamples to Frankl's union-closed sets conjecture need at least 653 sets</h1>
-  <div class="by"><a href="https://orcid.org/0009-0009-0442-9959">Shenhao Huang</a><time datetime="2026-12-28">28 December 2026</time><span>12 pages</span></div>
+  <h1 class="citation_title">Counterexamples to Frankl's union-closed sets conjecture need at least 653 sets</h1>
+  <div class="by"><a href="https://orcid.org/0009-0009-0442-9959" rel="author" class="citation_author">Shenhao Huang</a><time datetime="2026-12-28">28 December 2026</time><span>12 pages</span></div>
   <p class="lead"><strong>Abstract.</strong> A finite union-closed family with nonempty union and at most 652 sets has an element in at least half the sets. In a counterexample at least three distinct incidence columns must each have degree at least 326. The proof uses free columns and simultaneous conditional entropy bounds for the remaining odd sizes from 601 through 651 on fifteen columns. It does not require a general exclusion of fifteen-point counterexamples.</p>
   <div class="actions"><a class="primary" href="frankl-653-v1.pdf">Read the paper (PDF)</a>
     <a href="https://hexagonmath.org/2612.10096v1">Hexagon 2612.10096v1</a>
@@ -106,7 +126,7 @@
   <div>
     <h2>Ground set size and family size</h2>
     <p>A counterexample would be a finite union-closed family of finite sets with nonempty union in which every element belongs to strictly fewer than half the sets. Write each set as a row of zeros and ones. Each column records the sets containing one element.</p>
-    <p>Identify identical columns and discard zero columns. Write <i>n</i> for the number of remaining columns and <i>m</i> for the number of distinct sets. The <a href="https://github.com/shenhuang343/frankl/blob/main/rows/README.md">minimal counterexample argument</a> first minimizes <i>m</i>, then <i>n</i>. In this reduction the family contains the empty set and <i>m</i> is odd.</p>
+    <p>Merge identical columns and discard zero columns. This gives a <em>separating family</em> in which each pair of distinct elements is distinguished by some set containing exactly one of them. Write <i>n</i> for the number of remaining columns and <i>m</i> for the number of distinct sets. The <a href="https://github.com/shenhuang343/frankl/blob/main/rows/README.md">minimal counterexample argument</a> first minimizes <i>m</i>, then <i>n</i>. In this reduction the family contains the empty set and <i>m</i> is odd.</p>
     <p><a href="https://ajc.maths.uq.edu.au/pdf/47/ajc_v47_p265.pdf">Roberts and Simpson</a> relate the two parameters. If <i>q</i> is the minimum union size across all counterexamples, every counterexample has at least 4<i>q</i> − 1 sets.</p>
   </div>
 </section>
@@ -140,7 +160,8 @@
         <tr><td>15</td><td>601–651</td><td><a href="https://github.com/shenhuang343/frankl/blob/main/rows/fifteen.md">Updated entropy ceilings</a></td></tr>
       </tbody>
     </table>
-    <p>The last row contains only 26 sizes. Checking these rules out the proposed minimum and gives the 653-set bound. At least three distinct nonzero columns must each contain at least 326 ones. Larger families on 15 columns remain outside this argument.</p>
+    <p>The last row contains only 26 sizes. The proof uses <a href="https://arxiv.org/abs/2211.09055">Gilmer’s entropy method</a> and the <a href="https://arxiv.org/abs/2211.11689">Chase–Lovett binary entropy inequality</a>. If the union gains too little entropy, the resulting upper bounds on the conditional entropies of the input columns sum to less than the input entropy.</p>
+    <p>Ruling out these sizes gives the 653-set bound. At least three distinct nonzero columns must each contain at least 326 ones. Larger families on 15 columns remain outside this argument.</p>
     <div class="links">
       <a href="Frankl-union-closed-sets.pdf#page=22">Part G (PDF)</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/rows/verification.md#the-fifteen-column-interval">Run the checks</a>
@@ -187,6 +208,7 @@
     <p>Two enumerations then give fifteen complete edges in each direction of a globally minimum counterexample on fifteen columns. Ten suffice to exclude the eight odd sizes from 685 to 699. The third-largest degree on distinct columns is therefore at least 350. The general conjecture remains open.</p>
     <p>This AI research draft has not undergone independent human peer review. It combines a written proof, finite computations and selected Lean lemmas.</p>
     <div class="links">
+      <a href="frankl-projections.html">701-set argument and citation</a>
       <a href="frankl-projections-v1.pdf">701 sets and two projections (19-page draft)</a>
       <a href="frankl-projections-v1.tex">Source for the 701-set draft (TeX)</a>
       <a href="https://github.com/shenhuang343/frankl/tree/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79">Code and certificates cited in the draft</a>

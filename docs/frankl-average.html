@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frankl's conjecture near Reimer's average set size bound | Shenhao Huang</title>
+<meta name="description" content="A sufficient condition for Frankl’s conjecture when the average set size is within 8/5 of Reimer’s lower bound, with proofs in Lean 4.">
+<meta name="author" content="Shenhao Huang">
+<link rel="canonical" href="https://shenhuang343.github.io/frankl/frankl-average.html">
+<link rel="alternate" type="application/pdf" href="frankl-average-v1.pdf" title="Draft in PDF">
+<link rel="alternate" type="application/x-bibtex" href="frankl-average-v1.bib" title="BibTeX citation">
+<link rel="alternate" type="application/x-research-info-systems" href="frankl-average-v1.ris" title="RIS citation">
+<link rel="stylesheet" href="style.css">
+<meta name="citation_title" content="Frankl's conjecture near Reimer's average set size bound">
+<meta name="citation_author" content="Huang, Shenhao">
+<meta name="citation_author_orcid" content="https://orcid.org/0009-0009-0442-9959">
+<meta name="citation_publication_date" content="2026/12/28">
+<meta name="citation_pdf_url" content="https://shenhuang343.github.io/frankl/frankl-average-v1.pdf">
+<meta name="citation_abstract_html_url" content="https://shenhuang343.github.io/frankl/frankl-average.html">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="union-closed sets; Frankl conjecture; Reimer; average set size; cube boundary; Lean">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shenhuang343.github.io/frankl/frankl-average.html">
+<meta property="og:title" content="Frankl's conjecture near Reimer's average set size bound">
+<meta property="og:description" content="A sufficient condition for Frankl’s conjecture when the average set size is within 8/5 of Reimer’s lower bound, with proofs in Lean 4.">
+<meta property="og:image" content="https://shenhuang343.github.io/frankl/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Frankl’s union-closed sets conjecture — research drafts by Shenhao Huang with Codex">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://shenhuang343.github.io/frankl/frankl-average.html#draft",
+  "url": "https://shenhuang343.github.io/frankl/frankl-average.html",
+  "mainEntityOfPage": "https://shenhuang343.github.io/frankl/frankl-average.html",
+  "name": "Frankl's conjecture near Reimer's average set size bound",
+  "headline": "Frankl's conjecture near Reimer's average set size bound",
+  "author": {
+    "@type": "Person",
+    "name": "Shenhao Huang",
+    "identifier": "https://orcid.org/0009-0009-0442-9959",
+    "url": "https://orcid.org/0009-0009-0442-9959"
+  },
+  "creditText": "Shenhao Huang with Codex",
+  "version": "1",
+  "datePublished": "2026-12-28",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "abstract": "A finite union-closed family with a nonempty member has an element in at least half its members if the mean set size is at most ½ log₂ m + 8/5, where m is the number of members. One may adjoin the empty set before testing this condition. The proof first reduces strict failure to a small upper shadow on every nonempty subset of the ground set. We estimate the mean on one face by tracking where the level sets of the reciprocal generator counts cross one sixth of the cube. Thirteen rational mixtures give linear bounds in all dimensions. For increasing families satisfying the shadow condition the exact infimum of the excess over Reimer's bound is 1 + ½ log₂ 3, even with an arbitrary lower cutoff on family size. Lean proofs cover both results.",
+  "keywords": [
+    "union-closed sets",
+    "Frankl conjecture",
+    "Reimer",
+    "average set size",
+    "cube boundary",
+    "Lean"
+  ],
+  "creativeWorkStatus": "Draft",
+  "genre": "Research draft",
+  "isBasedOn": "https://github.com/shenhuang343/frankl/tree/b9f114a64c9e790c19724d04522aef0ea55107f3b2d584a020aedac24547c4bf",
+  "citation": [
+    {
+      "@type": "ScholarlyArticle",
+      "name": "An average set size theorem",
+      "author": {
+        "@type": "Person",
+        "name": "D. Reimer"
+      },
+      "datePublished": "2003"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Note on the union-closed sets conjecture and Reimer's average set size theorem",
+      "url": "https://arxiv.org/abs/2405.10639v2"
+    }
+  ],
+  "pageStart": 1,
+  "pageEnd": 15,
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://shenhuang343.github.io/frankl/frankl-average-v1.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+</script>
+</head>
+<body>
+<header>
+<a class="brand" href="./"><span aria-hidden="true">∪</span>Frankl notes</a>
+<nav aria-label="Research guides">
+<a href="./">Overview</a>
+<a href="./#drafts">All drafts</a>
+<a href="#evidence">Proofs</a>
+<a href="#citation">Cite</a>
+<a href="zh.html#drafts" lang="zh">中文</a>
+</nav>
+<a href="https://github.com/shenhuang343/frankl">GitHub</a>
+</header>
+<main class="article">
+<div class="hero" id="draft">
+  <div class="kicker">Repository draft v1 · Union-closed sets</div>
+  <h1 class="citation_title">Frankl's conjecture near Reimer's average set size bound</h1>
+  <div class="by">
+    <a href="https://orcid.org/0009-0009-0442-9959" rel="author" class="citation_author">Shenhao Huang</a>
+    <time datetime="2026-12-28">28 December 2026</time>
+  </div>
+  <p class="lead"><strong>Abstract.</strong> A finite union-closed family with a nonempty member has an element in at least half its members if the mean set size is at most ½ log₂ <i>m</i> + 8/5, where <i>m</i> is the number of members. One may adjoin the empty set before testing this condition. The proof first reduces strict failure to a small upper shadow on every nonempty subset of the ground set. We estimate the mean on one face by tracking where the level sets of the reciprocal generator counts cross one sixth of the cube. Thirteen rational mixtures give linear bounds in all dimensions. For increasing families satisfying the shadow condition the exact infimum of the excess over Reimer's bound is 1 + ½ log₂ 3, even with an arbitrary lower cutoff on family size. Lean proofs cover both results.</p>
+  <div class="actions">
+    <a class="primary" href="frankl-average-v1.pdf">Read the draft (15-page PDF)</a>
+    <a href="frankl-average-v1.tex" download>LaTeX source</a>
+    <a href="frankl-average-v1.bib" download>BibTeX</a>
+    <a href="frankl-average-v1.ris" download>RIS</a>
+  </div>
+</div>
+<p class="status note">OpenAI Codex developed the arguments and generated most of the text. This research draft has not undergone independent human peer review. The general conjecture remains open.</p>
+<section id="evidence">
+  <div class="label">Proof and scope</div>
+  <div>
+    <h2>Which sets count toward the average?</h2>
+    <p>Theorem 1 gives two ways to test a union-closed family with a nonempty member. Use the original family, or first add the empty set if it is missing. Adding it increases the denominator by one and leaves the sum of set sizes unchanged. In either case, the conclusion concerns the original family.</p>
+    <p>Section 10 identifies the Lean 4 proofs of both tests and the limit of the shadow argument. The proofs of the tests are independent of the supplementary enumeration through six points.</p>
+    <div class="links">
+      <a href="https://github.com/shenhuang343/frankl/blob/b9f114a64c9e790c19724d04522aef0ea55107f3b2d584a020aedac24547c4bf/formal/Frankl/MeanCriterion.lean#L78">Original family in Lean</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/b9f114a64c9e790c19724d04522aef0ea55107f3b2d584a020aedac24547c4bf/formal/Frankl/MeanCriterion.lean#L107">With the empty set in Lean</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/b9f114a64c9e790c19724d04522aef0ea55107f3b2d584a020aedac24547c4bf/formal/Frankl/ShadowBarrier.lean#L114">Exact infimum in Lean</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/b9f114a64c9e790c19724d04522aef0ea55107f3b2d584a020aedac24547c4bf/average/verification.md#level-sets-and-parity">Rational checks</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/b9f114a64c9e790c19724d04522aef0ea55107f3b2d584a020aedac24547c4bf/average/levels-zh.md" lang="zh">中文证明</a>
+    </div>
+  </div>
+</section>
+<section id="citation">
+  <div class="label">Citation</div>
+  <div>
+    <h2>Cite this draft</h2>
+    <p>Huang, S. (2026). <cite>Frankl's conjecture near Reimer's average set size bound</cite>. <a href="https://shenhuang343.github.io/frankl/frankl-average.html">Research draft, version 1</a>, 28 December 2026.</p>
+    <div class="links">
+      <a href="frankl-average-v1.bib" download>Download BibTeX</a>
+      <a href="frankl-average-v1.ris" download>Download RIS</a>
+      <a href="https://github.com/shenhuang343/frankl/tree/b9f114a64c9e790c19724d04522aef0ea55107f3b2d584a020aedac24547c4bf">Code at the cited revision</a>
+    </div>
+  </div>
+</section>
+<section id="related">
+  <div class="label">Related work</div>
+  <div>
+    <h2>What does the gap above Reimer’s bound measure?</h2>
+    <p>Reimer proved that the average size of <i>m</i> sets in a union-closed family is at least ½ log₂ <i>m</i>. <a href="https://arxiv.org/abs/2405.10639v2">Lu and Raz</a> studied what the interval method in that proof can establish about frequent elements. This draft uses union closure to control the upper shadows of the sets containing each point.</p>
+    <div class="links">
+      <a href="density.html">Cube density below 4%</a>
+      <a href="ellis-stability.html">Edge stability in the discrete cube</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+<a href="https://github.com/shenhuang343/frankl">shenhuang343/frankl</a>
+<a href="./#drafts">All repository drafts</a>
+<a href="https://orcid.org/0009-0009-0442-9959">ORCID 0009-0009-0442-9959</a>
+</footer>
+</body>
+</html>

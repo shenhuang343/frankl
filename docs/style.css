@@ -90,7 +90,12 @@ section {
 section > div { max-width: 74ch }
 section:target .label { text-decoration: underline; text-underline-offset: .4em }
 .article { max-width: 960px; margin: auto }
-.article .hero { max-width: 800px }
+.article .hero { max-width: 860px }
+.article .hero:has(.citation_title) { padding-top: 28px }
+.article .citation_title { font-size: clamp(30px, 4vw, 43px); margin: 8px 0 12px }
+.article .citation_author { font-size: 20px; font-weight: 600 }
+.article .citation_title + .by { margin-bottom: 12px }
+.article .citation_title ~ .lead { font-size: 18px; line-height: 1.45; max-width: 82ch }
 .article .lead { max-width: 68ch }
 .equation {
   margin: 17px 0;

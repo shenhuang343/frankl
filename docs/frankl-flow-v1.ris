@@ -1,0 +1,18 @@
+TY  - UNPB
+AU  - Huang, Shenhao
+TI  - A flow criterion and finite witnesses for Frankl-completeness
+PY  - 2026
+DA  - 2026/12/28
+ET  - v1
+M3  - Research draft
+UR  - https://shenhuang343.github.io/frankl/frankl-flow.html
+L1  - https://shenhuang343.github.io/frankl/frankl-flow-v1.pdf
+AB  - Which prescribed sets guarantee a point of their own ground in at least half the members of every union-closed extension? For arbitrary intersections among the prescribed sets on n marked points, we give an equivalent linear program with O(n² · 2ⁿ) variables and constraints. For fixed weights, it consists of n separate flows. We prove that every failure of Frankl-completeness can be witnessed on at most n² + 1 points in total. For triples, twelve new points suffice independently of the number of components. We also give a system of six quadruples on seven points passing the restricted tests of Morris and Vaughan strictly and failing the full criterion.
+N1  - Primarily AI-generated research draft. No independent human peer review.
+KW  - Frankl-completeness
+KW  - union-closed sets
+KW  - maximum flow
+KW  - Poonen
+KW  - finite witnesses
+KW  - Lean
+ER  -

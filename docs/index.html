@@ -4,19 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frankl's union-closed sets conjecture | Density, size bounds and Lean 4</title>
-<meta name="description" content="Shenhao Huang’s drafts on a cube density threshold below 4%, a 731-set bound without a full 15-point exclusion and a Chase–Lovett remainder in Lean 4.">
+<meta name="description" content="Research on union-closed families, a 731-set lower bound, density below 4%, Frankl-completeness and hypercube stability. Preprints, Lean 4 proofs and code.">
 <meta name="author" content="Shenhao Huang">
 <link rel="canonical" href="https://shenhuang343.github.io/frankl/">
 <link rel="alternate" hreflang="en" href="https://shenhuang343.github.io/frankl/">
 <link rel="alternate" hreflang="zh" href="https://shenhuang343.github.io/frankl/zh.html">
 <link rel="alternate" hreflang="x-default" href="https://shenhuang343.github.io/frankl/">
+<link rel="alternate" type="application/pdf" href="Frankl-union-closed-sets.pdf" title="Technical note in PDF">
 <link rel="alternate" type="application/x-bibtex" href="Frankl-Zenodo.bib" title="BibTeX citation">
 <link rel="alternate" type="application/x-research-info-systems" href="Frankl-Zenodo.ris" title="RIS citation">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="stylesheet" href="style.css">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://shenhuang343.github.io/frankl/">
 <meta property="og:title" content="Frankl's union-closed sets conjecture | Density, size bounds and Lean 4">
-<meta property="og:description" content="Shenhao Huang’s drafts on a cube density threshold below 4%, a 731-set bound without a full 15-point exclusion and a Chase–Lovett remainder in Lean 4.">
+<meta property="og:description" content="Research on union-closed families, a 731-set lower bound, density below 4%, Frankl-completeness and hypercube stability. Preprints, Lean 4 proofs and code.">
 <meta property="og:image" content="https://shenhuang343.github.io/frankl/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -124,7 +126,7 @@
 <nav aria-label="Research guides">
 <a aria-current="page" href="./">Overview</a>
 <a href="density.html">Density</a>
-<a href="counterexample.html">Size bounds</a>
+<a href="frankl-731.html">Size bounds</a>
 <a href="entropy.html">Entropy</a>
 <a lang="zh" href="zh.html">中文</a>
 </nav>
@@ -134,13 +136,14 @@
 <div class="hero">
   <div>
     <div class="kicker">Extremal set theory · Technical note</div>
-    <h1>Partial results on Frankl’s union-closed sets conjecture</h1>
+    <h1 class="citation_title">Partial results on Frankl’s union-closed sets conjecture</h1>
     <p class="by"><span><strong class="citation_author">Shenhao Huang</strong> with Codex</span> <a href="https://orcid.org/0009-0009-0442-9959" rel="author">ORCID 0009-0009-0442-9959</a> <time datetime="2026-12-28">28 December 2026</time></p>
     <p class="lead">If a finite family of finite sets is closed under unions and has nonempty union, must some element belong to at least half its members?</p>
     <div class="actions">
       <a class="primary" href="Frankl-union-closed-sets.pdf">Read the note (PDF, 24 pages)</a>
       <a href="Frankl-Shenhao-Huang.pdf">One-page summary</a>
-      <a href="#preprints">8 preprints</a>
+      <a href="#preprints">8 Hexagon preprints</a>
+      <a href="#drafts">3 research drafts</a>
       <a href="#citation">Cite</a>
     </div>
   </div>
@@ -151,53 +154,78 @@
 </div>
 <div class="status">
   <p><strong>Abstract.</strong> This technical note studies Frankl’s conjecture for finite union-closed families. It gives a sufficient density threshold below 4% and a quantitative remainder for the Chase–Lovett binary entropy inequality. It derives a lower bound of 653 sets for a counterexample without invoking the fifteen-point exclusion theorem. The older conditional derivation of 701 uses that theorem and further local inputs. The subsequent repository draft reaches 701 without that exclusion. The general conjecture remains open.</p>
+  <p class="note">The 24-page note describes the archived work. Later papers extend the <a href="frankl-731.html">size bound to 731 sets</a> and study <a href="frankl-flow.html">Frankl-complete families</a> and <a href="ellis-stability.html">the edge isoperimetric inequality on the discrete cube</a>.</p>
   <p class="note">These AI-assisted research drafts have not undergone independent human peer review. The <a href="https://github.com/shenhuang343/frankl/blob/main/GUIDE.md">English research guide</a> links the proofs and their assumptions. <a lang="zh" href="zh.html">Frankl 并封闭集猜想（并闭集猜想）中文导读</a></p>
 </div>
 <section id="preprints">
-  <div class="label">Publications</div>
+  <div class="label">Papers</div>
   <div>
     <h2>Eight Hexagon preprints</h2>
-    <p class="note">Select a title for the abstract, proof notes, TeX source and citation files.</p>
+    <p class="note">Each title opens the abstract, verification notes, TeX source and citation files. The <a href="#drafts">three repository drafts</a> are listed separately.</p>
     <ul class="paper-list">
       <li>
-        <a href="frankl-731.html">731-set bound</a>
+        <a href="frankl-731.html">Projection lifts and a 731-set bound for Frankl's conjecture</a>
         <a href="https://hexagonmath.org/2612.10847v1" aria-label="Hexagon 2612.10847v1">2612.10847v1</a>
         <a href="frankl-731-v1.pdf" aria-label="731-set bound PDF">PDF</a>
       </li>
       <li>
-        <a href="ellis-stability.html">Ellis’s Conjecture 11</a>
+        <a href="ellis-stability.html">Sharp edge stability on the discrete cube and Ellis's Conjecture 11</a>
         <a href="https://hexagonmath.org/2612.10844v1" aria-label="Hexagon 2612.10844v1">2612.10844v1</a>
         <a href="ellis-stability-v1.pdf" aria-label="Ellis’s Conjecture 11 PDF">PDF</a>
       </li>
       <li>
-        <a href="fc-exact-average.html">Exact average degrees</a>
+        <a href="fc-exact-average.html">Sharp average degrees for Frankl-completeness of linear set systems</a>
         <a href="https://hexagonmath.org/2612.10848v1" aria-label="Hexagon 2612.10848v1">2612.10848v1</a>
         <a href="fc-exact-average-v1.pdf" aria-label="Exact average degrees PDF">PDF</a>
       </li>
       <li>
-        <a href="fc-computable.html">Computing the threshold</a>
+        <a href="fc-computable.html">Computing the Frankl-completeness threshold for linear set systems</a>
         <a href="https://hexagonmath.org/2612.10849v1" aria-label="Hexagon 2612.10849v1">2612.10849v1</a>
         <a href="fc-computable-v1.pdf" aria-label="Computing the threshold PDF">PDF</a>
       </li>
       <li>
-        <a href="fc-minimal.html">Minimal Frankl-complete systems</a>
+        <a href="fc-minimal.html">Minimal Frankl-complete systems at the least possible maximum degree</a>
         <a href="https://hexagonmath.org/2612.10850v1" aria-label="Hexagon 2612.10850v1">2612.10850v1</a>
         <a href="fc-minimal-v1.pdf" aria-label="Minimal Frankl-complete systems PDF">PDF</a>
       </li>
       <li>
-        <a href="density.html">Density threshold below 4%</a>
+        <a href="density.html">A density threshold below 4% for Frankl's union-closed sets conjecture</a>
         <a href="https://hexagonmath.org/2612.10095v1" aria-label="Hexagon 2612.10095v1">2612.10095v1</a>
         <a href="frankl-density-v1.pdf" aria-label="Density threshold below 4% PDF">PDF</a>
       </li>
       <li>
-        <a href="counterexample.html">653-set bound</a>
+        <a href="counterexample.html">Counterexamples to Frankl's union-closed sets conjecture need at least 653 sets</a>
         <a href="https://hexagonmath.org/2612.10096v1" aria-label="Hexagon 2612.10096v1">2612.10096v1</a>
         <a href="frankl-653-v1.pdf" aria-label="653-set bound PDF">PDF</a>
       </li>
       <li>
-        <a href="entropy-remainder.html">Chase–Lovett remainder</a>
+        <a href="entropy-remainder.html">A sharp remainder for the Chase–Lovett binary entropy inequality</a>
         <a href="https://hexagonmath.org/2612.10038v1" aria-label="Hexagon 2612.10038v1">2612.10038v1</a>
         <a href="entropy-remainder-v1.pdf" aria-label="Chase–Lovett remainder PDF">PDF</a>
+      </li>
+    </ul>
+  </div>
+</section>
+<section id="drafts">
+  <div class="label">GitHub</div>
+  <div>
+    <h2>Three research drafts</h2>
+    <p class="note">These manuscripts are available on GitHub and have not undergone independent human peer review. Select a title for its abstract, verification scope and citation.</p>
+    <ul class="paper-list">
+      <li>
+        <a href="frankl-flow.html">A flow criterion and finite witnesses for Frankl-completeness</a>
+        <a href="frankl-flow-v1.tex" aria-label="A flow criterion and finite witnesses for Frankl-completeness TeX">TeX</a>
+        <a href="frankl-flow-v1.pdf" aria-label="A flow criterion and finite witnesses for Frankl-completeness PDF">PDF</a>
+      </li>
+      <li>
+        <a href="frankl-average.html">Frankl's conjecture near Reimer's average set size bound</a>
+        <a href="frankl-average-v1.tex" aria-label="Frankl's conjecture near Reimer's average set size bound TeX">TeX</a>
+        <a href="frankl-average-v1.pdf" aria-label="Frankl's conjecture near Reimer's average set size bound PDF">PDF</a>
+      </li>
+      <li>
+        <a href="frankl-projections.html">Rank tails, projections and a 701-set bound for Frankl's conjecture</a>
+        <a href="frankl-projections-v1.tex" aria-label="Rank tails, projections and a 701-set bound for Frankl's conjecture TeX">TeX</a>
+        <a href="frankl-projections-v1.pdf" aria-label="Rank tails, projections and a 701-set bound for Frankl's conjecture PDF">PDF</a>
       </li>
     </ul>
   </div>
@@ -220,8 +248,8 @@
 <section id="size">
   <div class="label"><span>02</span> Size bounds</div>
   <div>
-    <h2><a href="counterexample.html#lifted-pairs">A counterexample would need at least 731 sets</a></h2>
-    <p>The 701-set draft extends the 653-set preprint through the next 24 odd sizes. On 15 columns it shows that a minimum counterexample would have at least fifteen complete edges in every direction. Ten suffice for the size calculation. This gives a third-largest degree of at least <strong>350</strong> without a full 15-point exclusion.</p>
+    <h2><a href="frankl-731.html">A counterexample would need at least 731 sets</a></h2>
+    <p>The <a href="frankl-projections.html">701-set draft</a> extends the 653-set preprint through the next 24 odd sizes. On 15 columns it shows that a minimum counterexample would have at least fifteen complete edges in every direction. Ten suffice for the size calculation. This gives a third-largest degree of at least <strong>350</strong> without a full 15-point exclusion.</p>
     <p>The <a href="frankl-731.html">731-set preprint</a> excludes the fifteen odd sizes from 701 to 729. It uses pairs of rows that become edges after one deletion. This raises the size bound to <strong>731</strong> and the degree bound to <strong>365</strong>. Independent human peer review is pending.</p>
     <div class="links">
       <a href="https://github.com/shenhuang343/frankl/blob/main/rows/band.md">731 sets</a>
@@ -270,7 +298,7 @@
 <section id="average">
   <div class="label"><span>04</span> Average size</div>
   <div>
-    <h2><a href="frankl-average-v1.pdf">When the average set size is close to Reimer’s bound</a></h2>
+    <h2><a href="frankl-average.html">When the average set size is close to Reimer’s bound</a></h2>
     <p>Let <i>m</i> be the number of sets in a finite union-closed family containing a nonempty set. If the average set size is at most ½ log₂ <i>m</i> + 8/5, some point belongs to at least half the sets. Both quantities can also be computed after adjoining the empty set. The main implication has a Lean proof.</p>
     <div class="links">
       <a href="ellis-stability.html">Ellis’s Conjecture 11 and subcube stability</a>
@@ -284,10 +312,10 @@
 <section id="completeness">
   <div class="label"><span>05</span> Completeness</div>
   <div>
-    <h2><a href="frankl-flow-v1.pdf">Which prescribed sets force an abundant point?</a></h2>
-    <p>Mark <i>n</i> points. Require an abundant mark in every union-closed extension, even if the extension uses new points. One linear program decides this property for arbitrary prescriptions on the marks. When the property fails, a witness exists on at most <i>n</i>² + 1 points. For triples, twelve new points suffice.</p>
+    <h2><a href="frankl-flow.html">Which prescribed sets force an abundant point?</a></h2>
+    <p>A Frankl-complete family (FC family) forces an abundant point on its original support in every union-closed extension, even if new points are allowed. More generally, one may specify <i>n</i> marked points. One linear program decides this property for arbitrary prescriptions on the marks. When the property fails, a witness exists on at most <i>n</i>² + 1 points. For triples, twelve new points suffice.</p>
     <p>The flow equivalence and the quadratic bound have Lean proofs. The triple bound uses Long’s classification together with a formal proof for the seven connected types. These research drafts await independent human peer review.</p>
-    <p>For <i>k</i>-sets meeting in at most one point per pair, the corrected sufficient average degree is within O(<i>k</i>²/32<sup><i>k</i></sup>) of the supremum for non-FC systems. The upper bound has a Lean proof. The construction and asymptotic estimates use written arguments.</p>
+    <p>For linear hypergraphs consisting of <i>k</i>-sets meeting in at most one point per pair, the corrected sufficient average degree is within O(<i>k</i>²/32<sup><i>k</i></sup>) of the supremum for non-FC systems. The upper bound has a Lean proof. The construction and asymptotic estimates use written arguments.</p>
     <p>The <a href="fc-exact-average.html">exact seven-uniform threshold</a> is 95,025/9,068. A connected minimal example attains it on 9,068 points. The least upper bound and the construction of arbitrarily large examples have a Lean proof. The argument for the smallest size is written separately.</p>
     <div class="links">
       <a href="fc-computable.html">Computing the average-degree threshold</a>
@@ -342,6 +370,7 @@
 <a href="https://github.com/shenhuang343/frankl">shenhuang343/frankl</a>
 <a href="./#citation">Citation and downloads</a>
 <a href="https://github.com/shenhuang343/frankl/tree/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460">Archived revision 33c3f9a86779</a>
+<a href="sitemap.xml">Sitemap</a>
 </footer>
 </body>
 </html>

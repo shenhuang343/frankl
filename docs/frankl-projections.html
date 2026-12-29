@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rank tails, projections and a 701-set bound for Frankl's conjecture | Shenhao Huang</title>
+<meta name="description" content="A computer-assisted argument for a 701-set lower bound in Frankl’s conjecture that treats the relevant sizes on fifteen points directly.">
+<meta name="author" content="Shenhao Huang">
+<link rel="canonical" href="https://shenhuang343.github.io/frankl/frankl-projections.html">
+<link rel="alternate" type="application/pdf" href="frankl-projections-v1.pdf" title="Draft in PDF">
+<link rel="alternate" type="application/x-bibtex" href="frankl-projections-v1.bib" title="BibTeX citation">
+<link rel="alternate" type="application/x-research-info-systems" href="frankl-projections-v1.ris" title="RIS citation">
+<link rel="stylesheet" href="style.css">
+<meta name="citation_title" content="Rank tails, projections and a 701-set bound for Frankl's conjecture">
+<meta name="citation_author" content="Huang, Shenhao">
+<meta name="citation_author_orcid" content="https://orcid.org/0009-0009-0442-9959">
+<meta name="citation_publication_date" content="2026/12/28">
+<meta name="citation_pdf_url" content="https://shenhuang343.github.io/frankl/frankl-projections-v1.pdf">
+<meta name="citation_abstract_html_url" content="https://shenhuang343.github.io/frankl/frankl-projections.html">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="union-closed sets; Frankl conjecture; rank distribution; projections; entropy">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shenhuang343.github.io/frankl/frankl-projections.html">
+<meta property="og:title" content="Rank tails, projections and a 701-set bound for Frankl's conjecture">
+<meta property="og:description" content="A computer-assisted argument for a 701-set lower bound in Frankl’s conjecture that treats the relevant sizes on fifteen points directly.">
+<meta property="og:image" content="https://shenhuang343.github.io/frankl/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Frankl’s union-closed sets conjecture — research drafts by Shenhao Huang with Codex">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://shenhuang343.github.io/frankl/frankl-projections.html#draft",
+  "url": "https://shenhuang343.github.io/frankl/frankl-projections.html",
+  "mainEntityOfPage": "https://shenhuang343.github.io/frankl/frankl-projections.html",
+  "name": "Rank tails, projections and a 701-set bound for Frankl's conjecture",
+  "headline": "Rank tails, projections and a 701-set bound for Frankl's conjecture",
+  "author": {
+    "@type": "Person",
+    "name": "Shenhao Huang",
+    "identifier": "https://orcid.org/0009-0009-0442-9959",
+    "url": "https://orcid.org/0009-0009-0442-9959"
+  },
+  "creditText": "Shenhao Huang with Codex",
+  "version": "1",
+  "datePublished": "2026-12-28",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "abstract": "We give a computer-assisted argument that a counterexample to Frankl's union-closed sets conjecture needs at least 701 members and at least three distinct incidence columns of degree at least 350. The main combinatorial estimate compares the average set size on each upper rank tail of a stable family with the corresponding average in the Boolean cube, under a local shadow condition. We apply it after deleting columns and identifying equal rows. For a globally minimum counterexample containing the empty set, with the number of columns minimized second, deletion of any one of fifteen columns would cost at least fifteen rows. Deletion of any two of sixteen columns would cost at least seventeen rows. The size argument uses only ten of the fifteen edges and a single entropy calculation on fifteen columns from 653 to 699 members. It does not require a theorem excluding every size on fifteen points. The finite certificates and partial Lean formalizations are linked below. This primarily AI-generated manuscript has not undergone independent human peer review.",
+  "keywords": [
+    "union-closed sets",
+    "Frankl conjecture",
+    "rank distribution",
+    "projections",
+    "entropy"
+  ],
+  "creativeWorkStatus": "Draft",
+  "genre": "Research draft",
+  "isBasedOn": "https://github.com/shenhuang343/frankl/tree/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79",
+  "citation": [
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Counterexamples to Frankl's union-closed sets conjecture need at least 653 sets",
+      "url": "https://hexagonmath.org/2612.10096v1"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Approximate union closed conjecture",
+      "url": "https://arxiv.org/abs/2211.11689"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Any counterexample to Frankl's conjecture has at least 601 sets and 16 elements",
+      "url": "https://hexagonmath.org/2612.01184v10"
+    }
+  ],
+  "pageStart": 1,
+  "pageEnd": 19,
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://shenhuang343.github.io/frankl/frankl-projections-v1.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+</script>
+</head>
+<body>
+<header>
+<a class="brand" href="./"><span aria-hidden="true">∪</span>Frankl notes</a>
+<nav aria-label="Research guides">
+<a href="./">Overview</a>
+<a href="./#drafts">All drafts</a>
+<a href="#evidence">Proofs</a>
+<a href="#citation">Cite</a>
+<a href="zh.html#drafts" lang="zh">中文</a>
+</nav>
+<a href="https://github.com/shenhuang343/frankl">GitHub</a>
+</header>
+<main class="article">
+<div class="hero" id="draft">
+  <div class="kicker">Repository draft v1 · Union-closed sets</div>
+  <h1 class="citation_title">Rank tails, projections and a 701-set bound for Frankl's conjecture</h1>
+  <div class="by">
+    <a href="https://orcid.org/0009-0009-0442-9959" rel="author" class="citation_author">Shenhao Huang</a>
+    <time datetime="2026-12-28">28 December 2026</time>
+  </div>
+  <p class="lead"><strong>Abstract.</strong> We give a computer-assisted argument that a counterexample to Frankl's union-closed sets conjecture needs at least 701 members and at least three distinct incidence columns of degree at least 350. The main combinatorial estimate compares the average set size on each upper rank tail of a stable family with the corresponding average in the Boolean cube, under a local shadow condition. We apply it after deleting columns and identifying equal rows. For a globally minimum counterexample containing the empty set, with the number of columns minimized second, deletion of any one of fifteen columns would cost at least fifteen rows. Deletion of any two of sixteen columns would cost at least seventeen rows. The size argument uses only ten of the fifteen edges and a single entropy calculation on fifteen columns from 653 to 699 members. It does not require a theorem excluding every size on fifteen points. The finite certificates and partial Lean formalizations are linked below. This primarily AI-generated manuscript has not undergone independent human peer review.</p>
+  <div class="actions">
+    <a class="primary" href="frankl-projections-v1.pdf">Read the draft (19-page PDF)</a>
+    <a href="frankl-projections-v1.tex" download>LaTeX source</a>
+    <a href="frankl-projections-v1.bib" download>BibTeX</a>
+    <a href="frankl-projections-v1.ris" download>RIS</a>
+  </div>
+</div>
+<p class="status note"><strong>Follow-up.</strong> The <a href="frankl-731.html">731-set preprint</a> extends the size bound in this draft. The general conjecture remains open.</p>
+<section id="evidence">
+  <div class="label">Proof and scope</div>
+  <div>
+    <h2>How does the draft reach 701 sets?</h2>
+    <p>The <a href="counterexample.html#conditional">earlier conditional argument</a> used a theorem excluding every counterexample on fifteen points. Section 4 of this draft starts from the <a href="counterexample.html">653-set bound</a> and treats the 24 odd sizes from 653 through 699. On fifteen points it needs only ten of the fifteen edges per direction established in the draft.</p>
+    <p>Section 7 gives the reproduction commands. Lean verifies selected steps in the rank and projection arguments. The completeness of the enumerations, parts of the entropy estimates and the final deduction still rely on the written proof and computations.</p>
+    <div class="links">
+      <a href="https://github.com/shenhuang343/frankl/blob/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79/formal/Frankl/UpperRanks.lean#L83">Rank comparison in Lean</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79/rows/bridge.md">Fifteen-column calculation</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79/rows/double.md">Two deleted columns</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79/rows/verification.md#rank-tails-and-fifteen-edges">Check both enumerations</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79/rows/bridge-zh.md" lang="zh">中文证明</a>
+    </div>
+  </div>
+</section>
+<section id="citation">
+  <div class="label">Citation</div>
+  <div>
+    <h2>Cite this draft</h2>
+    <p>Huang, S. (2026). <cite>Rank tails, projections and a 701-set bound for Frankl's conjecture</cite>. <a href="https://shenhuang343.github.io/frankl/frankl-projections.html">Research draft, version 1</a>, 28 December 2026.</p>
+    <div class="links">
+      <a href="frankl-projections-v1.bib" download>Download BibTeX</a>
+      <a href="frankl-projections-v1.ris" download>Download RIS</a>
+      <a href="https://github.com/shenhuang343/frankl/tree/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79">Code at the cited revision</a>
+    </div>
+  </div>
+</section>
+<section id="related">
+  <div class="label">Related work</div>
+  <div>
+    <h2>What changes in the 731-set preprint?</h2>
+    <p>The <a href="frankl-731.html">731-set follow-up</a> considers the next fifteen odd sizes, from 701 through 729. It uses pairs of rows that become edges after deleting a column. The proposed lower bound on the third-largest degree among distinct incidence columns rises from 350 to 365.</p>
+    <div class="links">
+      <a href="frankl-731.html">731-set preprint and citation</a>
+      <a href="counterexample.html#lifted-pairs">History of the size bounds</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+<a href="https://github.com/shenhuang343/frankl">shenhuang343/frankl</a>
+<a href="./#drafts">All repository drafts</a>
+<a href="https://orcid.org/0009-0009-0442-9959">ORCID 0009-0009-0442-9959</a>
+</footer>
+</body>
+</html>

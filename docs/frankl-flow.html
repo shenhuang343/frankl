@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A flow criterion and finite witnesses for Frankl-completeness | Shenhao Huang</title>
+<meta name="description" content="A flow test for Frankl-completeness of arbitrary set systems and a bound of n² + 1 points for a union-closed extension witnessing failure.">
+<meta name="author" content="Shenhao Huang">
+<link rel="canonical" href="https://shenhuang343.github.io/frankl/frankl-flow.html">
+<link rel="alternate" type="application/pdf" href="frankl-flow-v1.pdf" title="Draft in PDF">
+<link rel="alternate" type="application/x-bibtex" href="frankl-flow-v1.bib" title="BibTeX citation">
+<link rel="alternate" type="application/x-research-info-systems" href="frankl-flow-v1.ris" title="RIS citation">
+<link rel="stylesheet" href="style.css">
+<meta name="citation_title" content="A flow criterion and finite witnesses for Frankl-completeness">
+<meta name="citation_author" content="Huang, Shenhao">
+<meta name="citation_author_orcid" content="https://orcid.org/0009-0009-0442-9959">
+<meta name="citation_publication_date" content="2026/12/28">
+<meta name="citation_pdf_url" content="https://shenhuang343.github.io/frankl/frankl-flow-v1.pdf">
+<meta name="citation_abstract_html_url" content="https://shenhuang343.github.io/frankl/frankl-flow.html">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="Frankl-completeness; union-closed sets; maximum flow; Poonen; finite witnesses; Lean">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shenhuang343.github.io/frankl/frankl-flow.html">
+<meta property="og:title" content="A flow criterion and finite witnesses for Frankl-completeness">
+<meta property="og:description" content="A flow test for Frankl-completeness of arbitrary set systems and a bound of n² + 1 points for a union-closed extension witnessing failure.">
+<meta property="og:image" content="https://shenhuang343.github.io/frankl/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Frankl’s union-closed sets conjecture — research drafts by Shenhao Huang with Codex">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://shenhuang343.github.io/frankl/frankl-flow.html#draft",
+  "url": "https://shenhuang343.github.io/frankl/frankl-flow.html",
+  "mainEntityOfPage": "https://shenhuang343.github.io/frankl/frankl-flow.html",
+  "name": "A flow criterion and finite witnesses for Frankl-completeness",
+  "headline": "A flow criterion and finite witnesses for Frankl-completeness",
+  "author": {
+    "@type": "Person",
+    "name": "Shenhao Huang",
+    "identifier": "https://orcid.org/0009-0009-0442-9959",
+    "url": "https://orcid.org/0009-0009-0442-9959"
+  },
+  "creditText": "Shenhao Huang with Codex",
+  "version": "1",
+  "datePublished": "2026-12-28",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "abstract": "Which prescribed sets guarantee a point of their own ground in at least half the members of every union-closed extension? For arbitrary intersections among the prescribed sets on n marked points, we give an equivalent linear program with O(n² · 2ⁿ) variables and constraints. For fixed weights, it consists of n separate flows. We prove that every failure of Frankl-completeness can be witnessed on at most n² + 1 points in total. For triples, twelve new points suffice independently of the number of components. We also give a system of six quadruples on seven points passing the restricted tests of Morris and Vaughan strictly and failing the full criterion.",
+  "keywords": [
+    "Frankl-completeness",
+    "union-closed sets",
+    "maximum flow",
+    "Poonen",
+    "finite witnesses",
+    "Lean"
+  ],
+  "creativeWorkStatus": "Draft",
+  "genre": "Research draft",
+  "isBasedOn": "https://github.com/shenhuang343/frankl/tree/015caef9fbef80fe93170ea751bf0346d97194d76c3f5e2019fd632631970c64",
+  "citation": [
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Union-closed families",
+      "url": "https://doi.org/10.1016/0097-3165(92)90068-6"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Frankl-complete triple systems and sharp marked frequencies",
+      "url": "https://hexagonmath.org/2612.06648v2"
+    }
+  ],
+  "pageStart": 1,
+  "pageEnd": 12,
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://shenhuang343.github.io/frankl/frankl-flow-v1.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+</script>
+</head>
+<body>
+<header>
+<a class="brand" href="./"><span aria-hidden="true">∪</span>Frankl notes</a>
+<nav aria-label="Research guides">
+<a href="./">Overview</a>
+<a href="./#drafts">All drafts</a>
+<a href="#evidence">Proofs</a>
+<a href="#citation">Cite</a>
+<a href="zh.html#drafts" lang="zh">中文</a>
+</nav>
+<a href="https://github.com/shenhuang343/frankl">GitHub</a>
+</header>
+<main class="article">
+<div class="hero" id="draft">
+  <div class="kicker">Repository draft v1 · Union-closed sets</div>
+  <h1 class="citation_title">A flow criterion and finite witnesses for Frankl-completeness</h1>
+  <div class="by">
+    <a href="https://orcid.org/0009-0009-0442-9959" rel="author" class="citation_author">Shenhao Huang</a>
+    <time datetime="2026-12-28">28 December 2026</time>
+  </div>
+  <p class="lead"><strong>Abstract.</strong> Which prescribed sets guarantee a point of their own ground in at least half the members of every union-closed extension? For arbitrary intersections among the prescribed sets on <i>n</i> marked points, we give an equivalent linear program with <i>O</i>(<i>n</i>² · 2ⁿ) variables and constraints. For fixed weights, it consists of <i>n</i> separate flows. We prove that every failure of Frankl-completeness can be witnessed on at most <i>n</i>² + 1 points in total. For triples, twelve new points suffice independently of the number of components. We also give a system of six quadruples on seven points passing the restricted tests of Morris and Vaughan strictly and failing the full criterion.</p>
+  <div class="actions">
+    <a class="primary" href="frankl-flow-v1.pdf">Read the draft (12-page PDF)</a>
+    <a href="frankl-flow-v1.tex" download>LaTeX source</a>
+    <a href="frankl-flow-v1.bib" download>BibTeX</a>
+    <a href="frankl-flow-v1.ris" download>RIS</a>
+  </div>
+</div>
+<p class="status note">OpenAI Codex developed the arguments and generated most of the text. This research draft has not undergone independent human peer review. The general conjecture remains open.</p>
+<section id="evidence">
+  <div class="label">Proof and scope</div>
+  <div>
+    <h2>Why does it matter which point is frequent?</h2>
+    <p>Frankl-completeness requires at least one of the original points to occur in half or more of the sets. In the example in Section 1, a single triple extends to a union-closed family of 49 sets. Each original point occurs in just 24 sets. Only the new points reach the threshold.</p>
+    <p>Section 10 lists the Lean proofs for the flow criterion and finite witnesses. The construction using twelve extra points for triples relies on a classification of seven connected types. A separate program checks that classification.</p>
+    <div class="links">
+      <a href="https://github.com/shenhuang343/frankl/blob/015caef9fbef80fe93170ea751bf0346d97194d76c3f5e2019fd632631970c64/formal/Frankl/FaceNetwork.lean#L79-L86">Flow criterion in Lean</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/015caef9fbef80fe93170ea751bf0346d97194d76c3f5e2019fd632631970c64/formal/Frankl/SmallWitness.lean#L61">Witness bound in Lean</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/015caef9fbef80fe93170ea751bf0346d97194d76c3f5e2019fd632631970c64/fc/algorithm.md">Solver and certificates</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/015caef9fbef80fe93170ea751bf0346d97194d76c3f5e2019fd632631970c64/fc/verification.md#triple-extensions">Checks for triples</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/015caef9fbef80fe93170ea751bf0346d97194d76c3f5e2019fd632631970c64/fc/proof-zh.md" lang="zh">中文证明</a>
+    </div>
+  </div>
+</section>
+<section id="citation">
+  <div class="label">Citation</div>
+  <div>
+    <h2>Cite this draft</h2>
+    <p>Huang, S. (2026). <cite>A flow criterion and finite witnesses for Frankl-completeness</cite>. <a href="https://shenhuang343.github.io/frankl/frankl-flow.html">Research draft, version 1</a>, 28 December 2026.</p>
+    <div class="links">
+      <a href="frankl-flow-v1.bib" download>Download BibTeX</a>
+      <a href="frankl-flow-v1.ris" download>Download RIS</a>
+      <a href="https://github.com/shenhuang343/frankl/tree/015caef9fbef80fe93170ea751bf0346d97194d76c3f5e2019fd632631970c64">Code at the cited revision</a>
+    </div>
+  </div>
+</section>
+<section id="related">
+  <div class="label">Related work</div>
+  <div>
+    <h2>How does the flow test use Poonen’s criterion?</h2>
+    <p>The draft tests the weights in <a href="https://doi.org/10.1016/0097-3165(92)90068-6">Poonen’s criterion</a> by solving one flow problem per marked point. It uses Poonen’s <a href="https://math.mit.edu/~poonen/papers/errata.pdf#page=2">correction to Theorem 1</a>. The prescribed sets may intersect arbitrarily. The following preprints study more specific classes of set systems.</p>
+    <div class="links">
+      <a href="fc-computable.html">Computing the threshold for linear systems</a>
+      <a href="fc-exact-average.html">Exact average degrees</a>
+      <a href="fc-minimal.html">Minimal Frankl-complete systems</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+<a href="https://github.com/shenhuang343/frankl">shenhuang343/frankl</a>
+<a href="./#drafts">All repository drafts</a>
+<a href="https://orcid.org/0009-0009-0442-9959">ORCID 0009-0009-0442-9959</a>
+</footer>
+</body>
+</html>

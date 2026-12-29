@@ -1,0 +1,17 @@
+TY  - UNPB
+AU  - Huang, Shenhao
+TI  - Rank tails, projections and a 701-set bound for Frankl's conjecture
+PY  - 2026
+DA  - 2026/12/28
+ET  - v1
+M3  - Research draft
+UR  - https://shenhuang343.github.io/frankl/frankl-projections.html
+L1  - https://shenhuang343.github.io/frankl/frankl-projections-v1.pdf
+AB  - We give a computer-assisted argument that a counterexample to Frankl's union-closed sets conjecture needs at least 701 members and at least three distinct incidence columns of degree at least 350. The main combinatorial estimate compares the average set size on each upper rank tail of a stable family with the corresponding average in the Boolean cube, under a local shadow condition. We apply it after deleting columns and identifying equal rows. For a globally minimum counterexample containing the empty set, with the number of columns minimized second, deletion of any one of fifteen columns would cost at least fifteen rows. Deletion of any two of sixteen columns would cost at least seventeen rows. The size argument uses only ten of the fifteen edges and a single entropy calculation on fifteen columns from 653 to 699 members. It does not require a theorem excluding every size on fifteen points. The finite certificates and partial Lean formalizations are linked below. This primarily AI-generated manuscript has not undergone independent human peer review.
+N1  - Primarily AI-generated research draft. No independent human peer review.
+KW  - union-closed sets
+KW  - Frankl conjecture
+KW  - rank distribution
+KW  - projections
+KW  - entropy
+ER  -

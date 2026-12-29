@@ -7,6 +7,7 @@
 <meta name="description" content="How augmented cube density of at least 127947/3200000 yields a strict majority, with the partition algebra exception, certificate checks and the Lean proof scope.">
 <meta name="author" content="Shenhao Huang">
 <link rel="canonical" href="https://shenhuang343.github.io/frankl/density.html">
+<link rel="alternate" type="application/pdf" href="frankl-density-v1.pdf" title="Paper in PDF">
 <link rel="alternate" type="application/x-bibtex" href="frankl-density-v1.bib" title="BibTeX citation">
 <link rel="alternate" type="application/x-research-info-systems" href="frankl-density-v1.ris" title="RIS citation">
 <meta name="citation_title" content="A density threshold below 4% for Frankl's union-closed sets conjecture">
@@ -51,6 +52,30 @@
   ],
   "creativeWorkStatus": "Preprint",
   "isBasedOn": "https://doi.org/10.5281/zenodo.25703331",
+  "citation": [
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Union-closed families of sets",
+      "url": "https://doi.org/10.1016/j.jcta.2012.10.005"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Two results on union-closed families",
+      "url": "https://arxiv.org/abs/1708.01434"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Frankl's conjecture at cube density 5/48 and with bounded numbers of generators",
+      "url": "https://hexagonmath.org/2612.08211v1"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Frankl's conjecture at cube density 3/50",
+      "url": "https://hexagonmath.org/2612.08301v2"
+    }
+  ],
+  "pageStart": 1,
+  "pageEnd": 17,
   "encoding": {
     "@type": "MediaObject",
     "contentUrl": "https://shenhuang343.github.io/frankl/frankl-density-v1.pdf",
@@ -82,10 +107,10 @@
 <a class="source" href="https://github.com/shenhuang343/frankl">GitHub</a>
 </header>
 <main class="article">
-<div class="hero">
+<div class="hero" id="preprint">
   <div class="kicker">Hexagon preprint v1 · Density and strict majority</div>
-  <h1>A density threshold below 4% for Frankl's union-closed sets conjecture</h1>
-  <div class="by"><a href="https://orcid.org/0009-0009-0442-9959">Shenhao Huang</a><time datetime="2026-12-28">28 December 2026</time><span>17 pages</span></div>
+  <h1 class="citation_title">A density threshold below 4% for Frankl's union-closed sets conjecture</h1>
+  <div class="by"><a href="https://orcid.org/0009-0009-0442-9959" rel="author" class="citation_author">Shenhao Huang</a><time datetime="2026-12-28">28 December 2026</time><span>17 pages</span></div>
   <p class="lead"><strong>Abstract.</strong> For a finite union-closed family with nonempty union, a sufficient augmented cube density for strict majority is 127947/3200000, with partition algebras as the only exceptions. We give a weighted form. Two downsets control the score in each section and the distribution of generators across sections. Exact finite certificates combine these estimates. On sixteen active elements the resulting upper bounds for a strict counterexample are 2,583 sets for odd size and 2,568 for even size, counting the empty set.</p>
   <div class="actions"><a class="primary" href="frankl-density-v1.pdf">Read the paper (PDF)</a>
     <a href="https://hexagonmath.org/2612.10095v1">Hexagon 2612.10095v1</a>
@@ -121,8 +146,9 @@
   <div class="label">Earlier work</div>
   <div>
     <h2>From shadow bounds to two downsets</h2>
-    <p><a href="https://doi.org/10.1016/j.jcta.2012.10.005">Balla, Bollobás and Eccles</a> proved the conjecture for density at least 2/3. <a href="https://arxiv.org/abs/1708.01434">Karpas</a> gives a sufficient density of 1/2 − <i>c</i> for an absolute positive constant <i>c</i>. The draft follows the ordering used by <a href="https://hexagonmath.org/2612.08211v1">Aguilera (5/48)</a> and <a href="https://hexagonmath.org/2612.08301v2">Long (3/50)</a>. Taking complements turns unions into intersections.</p>
-    <p>The <a href="https://github.com/shenhuang343/frankl/blob/main/projection/README.md">preceding version</a> uses two downsets in a later section to constrain earlier ones. The <a href="https://github.com/shenhuang343/frankl/blob/main/envelope/lines.md">two-downset estimate</a> now also bounds contributions from sections six to eight directly.</p>
+    <p><a href="https://doi.org/10.1016/j.jcta.2012.10.005">Balla, Bollobás and Eccles</a> proved the conjecture for density at least 2/3. <a href="https://arxiv.org/abs/1708.01434">Karpas</a> gives a sufficient density of 1/2 − <i>c</i> for an absolute positive constant <i>c</i>. The draft follows the ordering used by <a href="https://hexagonmath.org/2612.08211v1">Aguilera (5/48)</a> and <a href="https://hexagonmath.org/2612.08301v2">Long (3/50)</a>.</p>
+    <p>Taking complements gives an intersection-closed family. Within each section, the first downset is its shadow, consisting of all subsets of its members. Each subset generates the intersection of the members containing it. The second downset consists of members that no proper subset generates.</p>
+    <p>The <a href="https://github.com/shenhuang343/frankl/blob/main/projection/README.md">preceding version</a> uses later sections to constrain earlier ones. The new <a href="https://github.com/shenhuang343/frankl/blob/main/envelope/lines.md">two-downset estimate</a> also bounds the sum of set sizes in sections six to eight directly. Both this estimate and the separate <a href="ellis-stability.html">subcube stability result</a> use edge isoperimetry on the Boolean cube.</p>
   </div>
 </section>
 <section id="checks">

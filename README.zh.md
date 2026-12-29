@@ -10,7 +10,19 @@
 
 给定有限个互不相同的有限集，其中至少一个非空，且任意两个集合的并仍在其中。是否总有一个元素出现在至少一半的集合中？这就是 Frankl 猜想（弗兰克尔猜想），也称并封闭集猜想、并闭集猜想或并封闭集族猜想。**一般情形仍未解决。** 这些由 AI 辅助撰写的研究稿尚未经独立人工同行评审。
 
-**Frankl 完备性的流判据与有限见证** · [12 页英文研究稿](docs/frankl-flow-v1.pdf) · [TeX 源码](docs/frankl-flow-v1.tex) · [稿件对应的证明与代码](https://github.com/shenhuang343/frankl/tree/015caef9fbef80fe93170ea751bf0346d97194d76c3f5e2019fd632631970c64) · [复算说明](fc/verification.md#flow-preprint)
+## 按研究问题查找
+
+| 研究方向 | 主要结论与证明 |
+| --- | --- |
+| 反例至少有多少个集合？ | 从 [653 集](https://shenhuang343.github.io/frankl/counterexample.html) 经 [701 集](https://shenhuang343.github.io/frankl/frankl-projections.html) 到 [731 集](https://shenhuang343.github.io/frankl/frankl-731.html)。这里数的是集合，底集大小另见[十四点证明](rows/fourteen-zh.md)。 |
+| 哪些条件保证出现高频元素？ | [略低于 4% 的立方体密度阈值](https://shenhuang343.github.io/frankl/density.html)和 [Reimer 下界加 8/5 的平均大小判据](https://shenhuang343.github.io/frankl/frankl-average.html)分别限制集合数和平均集大小。 |
+| 如何判定 Frankl 完备族（FC 族）？ | 从 [Poonen 判据与网络流](https://shenhuang343.github.io/frankl/frankl-flow.html)入手，再看线性超图的[精确平均度](https://shenhuang343.github.io/frankl/fc-exact-average.html)、[阈值算法](https://shenhuang343.github.io/frankl/fc-computable.html)和[极小完备族](https://shenhuang343.github.io/frankl/fc-minimal.html)。 |
+| 布尔立方体的边等周不等式有多稳定？ | [Ellis 猜想 11](https://shenhuang343.github.io/frankl/ellis-stability.html)研究边界接近下界时，集合离最近的子立方体有多远。 |
+| 如何改进并封闭集族的熵估计？ | 查看 [Chase–Lovett 二元熵余项](https://shenhuang343.github.io/frankl/entropy-remainder.html)、[Lean 证明范围](https://shenhuang343.github.io/frankl/entropy.html)和[元素频率下界](signals/README.md)。 |
+
+## 研究进展
+
+**[Frankl 完备性的流判据与有限见证](https://shenhuang343.github.io/frankl/frankl-flow.html)** · [12 页英文研究稿](docs/frankl-flow-v1.pdf) · [TeX 源码](docs/frankl-flow-v1.tex) · [稿件对应的证明与代码](https://github.com/shenhuang343/frankl/tree/015caef9fbef80fe93170ea751bf0346d97194d76c3f5e2019fd632631970c64) · [复算说明](fc/verification.md#flow-preprint)
 
 **任意指定集合族的 Frankl 完备性判据** · [中文证明](fc/proof-zh.md) · [英文证明](fc/README.md) · [Lean 等价定理](formal/Frankl/FaceNetwork.lean) · [算法和整数证书](fc/algorithm.md) · [核验范围](fc/verification.md)
 
@@ -50,9 +62,9 @@
 
 **反例至少含 653 个集合** · [12 页英文预印本](https://shenhuang343.github.io/frankl/frankl-653-v1.pdf) · [摘要和源码](https://shenhuang343.github.io/frankl/counterexample.html) · [BibTeX](docs/frankl-653-v1.bib) · [RIS](docs/frankl-653-v1.ris)
 
-**反例至少含 701 个集合，十六列极小反例删两列至少损失 17 行** · [19 页英文研究稿](docs/frankl-projections-v1.pdf) · [TeX 源码](docs/frankl-projections-v1.tex) · [论文引用版本的代码和证书](https://github.com/shenhuang343/frankl/tree/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79)
+**[反例至少含 701 个集合，十六列极小反例删两列至少损失 17 行](https://shenhuang343.github.io/frankl/frankl-projections.html)** · [19 页英文研究稿](docs/frankl-projections-v1.pdf) · [TeX 源码](docs/frankl-projections-v1.tex) · [论文引用版本的代码和证书](https://github.com/shenhuang343/frankl/tree/7eae5bef290ca57fe8a057e341245ee8175aaf35fe9df0231cfe422629d2de79)
 
-**Frankl 猜想在 Reimer 平均大小下界附近成立，附加常数为 8/5** · [15 页英文研究稿](docs/frankl-average-v1.pdf) · [TeX 源码](docs/frankl-average-v1.tex) · [中文证明](average/levels-zh.md) · [引用版本的代码和形式化证明](https://github.com/shenhuang343/frankl/tree/b9f114a64c9e790c19724d04522aef0ea55107f3b2d584a020aedac24547c4bf)
+**[Frankl 猜想在 Reimer 平均大小下界附近成立，附加常数为 8/5](https://shenhuang343.github.io/frankl/frankl-average.html)** · [15 页英文研究稿](docs/frankl-average-v1.pdf) · [TeX 源码](docs/frankl-average-v1.tex) · [中文证明](average/levels-zh.md) · [引用版本的代码和形式化证明](https://github.com/shenhuang343/frankl/tree/b9f114a64c9e790c19724d04522aef0ea55107f3b2d584a020aedac24547c4bf)
 
 从极小反例入手，可先读[十四点的另一证明](rows/fourteen-zh.md)、[653 行推导](rows/fifteen-zh.md)、[685 行推导](rows/seventh-zh.md)、[701 行推导](rows/ten-zh.md)和[不调用十五点排除定理的 731 行推导](rows/band-zh.md)。若关注香农熵方法，[二元熵余项](rows/golden-zh.md)有完整的 Lean 证明。[短标签估计](signals/proof-zh.md)给出了另一种带条件的频率下界。
 

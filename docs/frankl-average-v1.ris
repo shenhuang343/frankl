@@ -1,0 +1,18 @@
+TY  - UNPB
+AU  - Huang, Shenhao
+TI  - Frankl's conjecture near Reimer's average set size bound
+PY  - 2026
+DA  - 2026/12/28
+ET  - v1
+M3  - Research draft
+UR  - https://shenhuang343.github.io/frankl/frankl-average.html
+L1  - https://shenhuang343.github.io/frankl/frankl-average-v1.pdf
+AB  - A finite union-closed family with a nonempty member has an element in at least half its members if the mean set size is at most ½ log₂ m + 8/5, where m is the number of members. One may adjoin the empty set before testing this condition. The proof first reduces strict failure to a small upper shadow on every nonempty subset of the ground set. We estimate the mean on one face by tracking where the level sets of the reciprocal generator counts cross one sixth of the cube. Thirteen rational mixtures give linear bounds in all dimensions. For increasing families satisfying the shadow condition the exact infimum of the excess over Reimer's bound is 1 + ½ log₂ 3, even with an arbitrary lower cutoff on family size. Lean proofs cover both results.
+N1  - Primarily AI-generated research draft. No independent human peer review.
+KW  - union-closed sets
+KW  - Frankl conjecture
+KW  - Reimer
+KW  - average set size
+KW  - cube boundary
+KW  - Lean
+ER  -
