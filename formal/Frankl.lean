@@ -126,3 +126,4 @@ public import Frankl.MeanModels
 public import Frankl.FifteenEighths
 public import Frankl.SevenObstruction
 public import Frankl.MarkedGap
+public import Frankl.SectionEquality

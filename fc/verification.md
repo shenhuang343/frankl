@@ -475,3 +475,29 @@ python3 -IBS fc/check_prices.py | diff -u fc/check_prices.txt -
 [Code](check_prices.py) · [Output](check_prices.txt). The three binary trees cover the domain by complementary non-strict inequalities. At each leaf the program intersects pairs of bounding lines and retains only feasible intersections. The polygon is bounded, so these vertices give the exact ranges. For each affine lower bound it checks the endpoints and all interior breakpoints of the piecewise linear lower approximation described in the [table](identities.md). Each displayed identity has total degree at most two. The values at $(0,0),(1,0),(2,0),(0,1),(0,2),(1,1)$ determine it uniquely by restriction to the axes and then determination of the mixed coefficient. These checks use exact fractions even at points outside the region. The sign argument uses the bounds inside each region.
 
 The checker tests the 18 large-direction identities, including the 28 supporting lines used there. It does not verify the face transfer, the other ranges or the equality classification. Those steps are included in the Lean proofs.
+
+## Section bounds
+
+[Proof](sections.md) · [中文证明](sections-zh.md) · [Identities](section-identities.md) · [Program](check_sections.py) · [Output](check_sections.txt)
+
+The 112 statements in `Frankl.DeepFC` include the three restrictions within a section, the profile lines, the small-direction estimate, the 44 large-direction comparisons, the single-face transfer, the density threshold and the equality cases. See [formal checks](../formal/README.md). The program below uses only the Python 3.10 standard library. It checks that the three restrictions are used within their proved ranges. Their proofs are in [SectionGap](../formal/Frankl/SectionGap.lean).
+
+```sh
+set -eo pipefail
+python3 -IBS fc/check_sections.py | diff -u fc/check_sections.txt -
+```
+
+As in the [earlier subdivision](#piecewise-prices), the program computes exact polygon ranges and checks the quadratic identities at six determining points. It checks 45 affine profile bounds with the eight-step lower approximation at endpoints and at all interior breakpoints on the grid of denominator 1536. The 44 identities use 55 positive coefficients and 202 nonnegative products. The only zero constant occurs in C16 whose first two terms already bound a positive multiple of $(1/2-d)^2$. The program checks this algebra separately from Lean. It does not read or verify the Lean sources.
+
+## Prescribed internal rows
+
+[Proof](atoms.md) · [中文证明](atoms-zh.md) · [Program](check_atoms.py) · [Output](check_atoms.txt)
+
+The 89 statements in `Frankl.AtomFC` prove the quantitative bound on minimal rows, the deletion condition, the residual test, the converse construction with its size bound and the consequences for density. The equivalences allowing unrestricted new columns use an infinite type for labels. The finite construction fits in any prescribed ambient set with at least $n^2+3$ additional columns.
+
+```sh
+set -eo pipefail
+python3 -IBS fc/check_atoms.py | diff -u fc/check_atoms.txt -
+```
+
+The separate exhaustive check lists all 5,100 union-closed families on one through four labelled columns, including empty families and unused columns. In each case it computes the two conditions. The residual FC decisions have either a weight certificate over all stable tests or a directly verified extension. Independently, for the original family the program finds a nonnegative weight with positive internal score and nonnegative scores on every stable test in 4,996 cases. Such a weight proves strict majority because the internal family is prescribed exactly and all other fibres have nonnegative scores. In the remaining 104 cases it constructs and checks an actual extension with the required counts. All decisions agree. Binary weights and a short construction search suffice in this small range. Neither restriction is assumed in the general theorem. The extra five-column example illustrates correction of unequal internal pair counts.

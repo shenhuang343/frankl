@@ -1,0 +1,7 @@
+A 11/40 3/8 12 cells
+B 3/8 33/80 15 cells
+C 33/80 2/3 17 cells
+45 profile lines checked with grid denominator 1536
+All three section bounds used within their proved domains
+44 identities, 55 positive margin coefficients, 202 nonnegative products
+1 zero residuals and 43 positive residuals

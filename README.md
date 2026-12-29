@@ -26,6 +26,10 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 
 **[A network criterion for Frankl-completeness](fc/README.md)** reduces arbitrary prescribed sets on $n$ marks to a linear program with $O(n^2 2^n)$ variables and constraints. The fixed-weight version preserves each feasible vector. [Lean equivalences](formal/Frankl/FaceNetwork.lean) · [中文证明](fc/proof-zh.md) · [Exact solver and certificates](fc/algorithm.md) · [Checks](fc/verification.md)
 
+**[When a specified internal family forces a strict majority](fc/atoms.md)**. A deletion condition and one FC test decide whether an extension can keep every marked column at or below half while retaining exactly the prescribed internal rows. Whenever possible, at most $n^2+3$ new columns suffice. [Lean equivalence](formal/Frankl/PatternCriterion.lean) · [5,100 small families](fc/check_atoms.txt)
+
+**[Internal density 11/40 forces FC](fc/sections.md)**. The bound applies to any marked cube of dimension at least two. For the actual internal density of an extension, $[11/40,1/2)$ forces a strict majority. [44 identities](fc/section-identities.md) · [Lean classification](formal/Frankl/SectionEquality.lean)
+
 **[Marked density 5/18 and the equality cases](fc/prices.md)**. If unions of the prescribed rows fill at least $5/18$ of a marked cube of dimension at least two, every extension has an abundant marked column. If no mark is a strict majority, the extension has internal density $1$ or $1/2$. Its internal rows form a full cube, omit one column, or have precisely one pair constrained to occur together. [Classification](fc/equality.md) · [18 identities](fc/identities.md) · [Lean](formal/Frankl/MarkedGap.lean)
 
 **[Frankl-completeness at internal density 17/60](fc/density.md)**. If the unions of prescribed rows fill at least $17/60$ of a cube on two or more marked columns, every union-closed extension has an abundant column among those marks. There are non-FC systems of $27\cdot 2^k+1$ rows on $7+k$ columns. [Lean theorem](formal/Frankl/UnionDensity.lean) · [Examples](formal/Frankl/SevenObstruction.lean) · [Small dimensions](fc/verification.md#internal-density)
@@ -121,7 +125,7 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 
 ## Lean 4 and Mathlib
 
-The [audit](formal/Audit.lean) lists 4744 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
+The [audit](formal/Audit.lean) lists 4945 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
 
 | Lean declaration | Scope |
 | --- | --- |

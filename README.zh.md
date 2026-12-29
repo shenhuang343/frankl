@@ -26,6 +26,10 @@
 
 **任意指定集合族的 Frankl 完备性判据** · [中文证明](fc/proof-zh.md) · [英文证明](fc/README.md) · [Lean 等价定理](formal/Frankl/FaceNetwork.lean) · [算法和整数证书](fc/algorithm.md) · [核验范围](fc/verification.md)
 
+**[固定内部族时严格多数的充要判据](fc/atoms-zh.md)**。一次短行删除检查和一次完备性测试，即可判定能否保持指定的全部内部行不变，让所有标记列至多出现一半。若能，至多用 $n^2+3$ 个新列即可。[Lean 等价定理](formal/Frankl/PatternCriterion.lean) · [5,100 个小例核验](fc/check_atoms.txt)
+
+**[内部密度达到 11/40 即完备](fc/sections-zh.md)**。结论适用于至少两列的任意标记立方体。若扩张实际的内部密度落在 $[11/40,1/2)$，必有标记列严格过半。[44 个恒等式](fc/section-identities.md) · [Lean 分类](formal/Frankl/SectionEquality.lean)
+
 **[内部密度 5/18 与取等分类](fc/prices-zh.md)**。若给定行的所有并填满某个至少两列的标记立方体的 $5/18$ 以上，每个并封闭扩张都至少有一个标记列出现一半以上。若这些列没有严格过半的，扩张的内部密度只能为 $1$ 或 $1/2$，内部族只能是完整立方体、缺一列或恰有一对总是同时出现的列。[分类证明](fc/equality-zh.md) · [18 个恒等式](fc/identities.md) · [Lean](formal/Frankl/MarkedGap.lean)
 
 **[内部密度达到 17/60 即完备](fc/density-zh.md)**。给定行的所有并若填满某个至少两列的子立方体的 $17/60$ 以上，则在每个并封闭扩张中，这组列里都有一列出现至少一半。在 $7+k$ 列上有 $27\cdot2^k+1$ 行的不完备族。[Lean 定理](formal/Frankl/UnionDensity.lean) · [构造](formal/Frankl/SevenObstruction.lean) · [小维数核验](fc/verification.md#internal-density)
@@ -114,7 +118,7 @@
 | 横截数为 $t$，空行处非零的 $d$ 次多项式，其非零行在任一横截集上至少留下 $2^{t-d}$ 个互异投影 | [多项式定理](free/polynomial-zh.md) · [内部计数](free/residues-zh.md) | [Trace polynomials](free/polynomial.md) · [Internal row counts](free/residues.md) | [Lean](formal/Frankl/TracePolynomial.lean) · [四份证书](free/residues.txt) |
 | 十列取六列自由至 1,094 行 | [十列取六](free/six_in_ten-zh.md) | [Six free among ten](free/six_in_ten.md) | [整数和有理数核算](free/six_in_ten.txt) |
 | 十二列取七列自由至 750 行，十四列取八列至 800 行，另有十三及十六列结论 | [外部行对](free/pairs-zh.md) | [Nested pairs](free/pairs.md) | [两次核算](free/pairs.txt) |
-| 4744 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [4744 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
+| 4945 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [4945 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
 
 <details>
 <summary>更多中文证明与核验入口</summary>
@@ -123,7 +127,7 @@
 
 </details>
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 4744 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 4945 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -652,6 +656,18 @@ $$
 [中文证明](fc/prices-zh.md) · [取等分类](fc/equality-zh.md) · [English](fc/prices.md) · [Lean 密度定理](formal/Frankl/FiveEighteenths.lean) · [Lean 分类](formal/Frankl/DenseEquality.lean) · [核验范围](fc/verification.md#piecewise-prices)
 
 令 $M=2^{n-1}$。若至少有两列、每列至少出现 $5M/18$ 次，任意两列中至少一列出现的行数都达到 $5M/12$，则可给出现 $r_i$ 次的列赋整数权重 $\min(30M,\max(9M+48r_i,72r_i))$。对截集的布尔导数应用边等周估计，得到额外的平方和下界。18 个区域的精确比较中，只有一个区域的常数余量为零。这给出了取等时的结构限制。在整个扩张中，凡有对应单元素行的标记列都可自由增删，余下的至多两列只在内部行中受到上述分类的约束。
+
+## 63. 截面中的最大方向与内部密度
+
+[中文证明](fc/sections-zh.md) · [English](fc/sections.md) · [Lean 密度定理](formal/Frankl/ElevenFortieths.lean) · [Lean 严格多数](formal/Frankl/SectionEquality.lean) · [核验范围](fc/verification.md#section-bounds)
+
+沿归一化边界最大的方向切开递增截集后，每个截面内部的最大方向边界都至多为原来的两倍。结合三条截面下界与新的分段权重，把完备性充分条件降到 $11/40$。例如九列时，给定行的并达到 141 条就足够。若扩张中没有标记列严格过半，达到阈值后实际内部密度只能为 $1/2$ 或 $1$。
+
+## 64. 固定内部族与严格多数
+
+[中文证明](fc/atoms-zh.md) · [English](fc/atoms.md) · [Lean 判据](formal/Frankl/PatternCriterion.lean) · [程序](fc/check_atoms.py) · [核验范围](fc/verification.md#prescribed-internal-rows)
+
+要求扩张的全部内部行恰为指定并封闭族。若存在扩张使所有标记列出现次数都至多一半，则每条单点行和二元行都能从族中的每一行中删去，且去掉这些短行覆盖的列后，余下的内部族不完备。反向也成立，且未覆盖列可同时严格低于一半。证明给出大小至少为三的每个非空极小行在加权不等式中的正系数，以及保持全部内部行的显式扩张。
 
 ## 核验方法 · Reproduction
 

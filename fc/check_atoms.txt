@@ -1,0 +1,8 @@
+n families force-strict allow-pattern maximum-layers-used
+1 4 1 3 1
+2 14 8 6 1
+3 122 105 17 6
+4 4960 4882 78 22
+Total 5100 4996 104
+Five columns with unequal internal pair counts
+256 rows, counts 128 128 127 127 127

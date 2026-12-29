@@ -9529,3 +9529,406 @@ import Frankl
 #check Frankl.EqualFaces.strict_gap
 #check Frankl.EqualFaces.all_free
 #check Frankl.EqualFaces.product
+
+#print axioms Frankl.DeepFC.side_base
+#print axioms Frankl.DeepFC.side_large
+#print axioms Frankl.DeepFC.two_sides
+#print axioms Frankl.DeepFC.central
+#print axioms Frankl.DeepFC.guard_shape
+#print axioms Frankl.DeepFC.guard_cube
+#print axioms Frankl.DeepFC.stack_sides
+#print axioms Frankl.DeepFC.sides_maximum
+#print axioms Frankl.DeepFC.weight_mono
+#print axioms Frankl.DeepFC.weight_floor
+#print axioms Frankl.DeepFC.weight_low
+#print axioms Frankl.DeepFC.weight_middle
+#print axioms Frankl.DeepFC.weight_high
+#print axioms Frankl.DeepFC.middle_remainder
+#print axioms Frankl.DeepFC.cubic
+#print axioms Frankl.DeepFC.root_gap
+#print axioms Frankl.DeepFC.tiny_direction
+#print axioms Frankl.DeepFC.line2
+#print axioms Frankl.DeepFC.line6
+#print axioms Frankl.DeepFC.line26
+#print axioms Frankl.DeepFC.line60
+#print axioms Frankl.DeepFC.line69
+#print axioms Frankl.DeepFC.line78
+#print axioms Frankl.DeepFC.line86
+#print axioms Frankl.DeepFC.line96
+#print axioms Frankl.DeepFC.line120
+#print axioms Frankl.DeepFC.line125
+#print axioms Frankl.DeepFC.line127
+#print axioms Frankl.DeepFC.line155
+#print axioms Frankl.DeepFC.line186
+#print axioms Frankl.DeepFC.line234
+#print axioms Frankl.DeepFC.line244
+#print axioms Frankl.DeepFC.line254
+#print axioms Frankl.DeepFC.line265
+#print axioms Frankl.DeepFC.line366
+#print axioms Frankl.DeepFC.line389
+#print axioms Frankl.DeepFC.line417
+#print axioms Frankl.DeepFC.line427
+#print axioms Frankl.DeepFC.line497
+#print axioms Frankl.DeepFC.line514
+#print axioms Frankl.DeepFC.cellA1
+#print axioms Frankl.DeepFC.cellA2
+#print axioms Frankl.DeepFC.cellA3
+#print axioms Frankl.DeepFC.cellA4
+#print axioms Frankl.DeepFC.cellA5
+#print axioms Frankl.DeepFC.cellA6
+#print axioms Frankl.DeepFC.cellA7
+#print axioms Frankl.DeepFC.cellA8
+#print axioms Frankl.DeepFC.cellA9
+#print axioms Frankl.DeepFC.cellA10
+#print axioms Frankl.DeepFC.cellA11
+#print axioms Frankl.DeepFC.cellA12
+#print axioms Frankl.DeepFC.blockA
+#print axioms Frankl.DeepFC.cellB1
+#print axioms Frankl.DeepFC.cellB2
+#print axioms Frankl.DeepFC.cellB3
+#print axioms Frankl.DeepFC.cellB4
+#print axioms Frankl.DeepFC.cellB5
+#print axioms Frankl.DeepFC.cellB6
+#print axioms Frankl.DeepFC.cellB7
+#print axioms Frankl.DeepFC.cellB8
+#print axioms Frankl.DeepFC.cellB9
+#print axioms Frankl.DeepFC.cellB10
+#print axioms Frankl.DeepFC.cellB11
+#print axioms Frankl.DeepFC.cellB12
+#print axioms Frankl.DeepFC.cellB13
+#print axioms Frankl.DeepFC.cellB14
+#print axioms Frankl.DeepFC.cellB15
+#print axioms Frankl.DeepFC.blockB
+#print axioms Frankl.DeepFC.cellC1
+#print axioms Frankl.DeepFC.cellC2
+#print axioms Frankl.DeepFC.cellC3
+#print axioms Frankl.DeepFC.cellC4
+#print axioms Frankl.DeepFC.cellC5
+#print axioms Frankl.DeepFC.cellC6
+#print axioms Frankl.DeepFC.cellC7
+#print axioms Frankl.DeepFC.cellC8
+#print axioms Frankl.DeepFC.cellC9
+#print axioms Frankl.DeepFC.cellC10
+#print axioms Frankl.DeepFC.cellC11
+#print axioms Frankl.DeepFC.cellC12
+#print axioms Frankl.DeepFC.cellC13
+#print axioms Frankl.DeepFC.cellC14
+#print axioms Frankl.DeepFC.cellC15
+#print axioms Frankl.DeepFC.cellC16
+#print axioms Frankl.DeepFC.cellC17
+#print axioms Frankl.DeepFC.blockC
+#print axioms Frankl.DeepFC.no_deficit
+#print axioms Frankl.DeepFC.comparison
+#print axioms Frankl.DeepFC.sum_weights
+#print axioms Frankl.DeepFC.compare_sum
+#print axioms Frankl.DeepFC.Hits.floor
+#print axioms Frankl.DeepFC.both_fees
+#print axioms Frankl.DeepFC.charges
+#print axioms Frankl.DeepFC.face_bound
+#print axioms Frankl.DeepFC.faces
+#print axioms Frankl.DeepFC.complete
+#print axioms Frankl.DeepFC.min_hits
+#print axioms Frankl.DeepFC.density
+#print axioms Frankl.DeepFC.whole
+#print axioms Frankl.DeepFC.sparse
+#print axioms Frankl.DeepFC.augmented
+#print axioms Frankl.DeepFC.union_density
+#print axioms Frankl.DeepFC.strict
+#print axioms Frankl.DeepFC.every_ground
+#print axioms Frankl.DeepFC.rich_empty
+#print axioms Frankl.DeepFC.no_clean
+#print axioms Frankl.DeepFC.strict_gap
+#print axioms Frankl.DeepFC.half_or_more
+#print axioms Frankl.DeepFC.promote
+#print axioms Frankl.DeepFC.sizes
+#print axioms Frankl.DeepFC.classification
+#print axioms Frankl.AtomFC.Atom.push
+#print axioms Frankl.AtomFC.Atom.arrow
+#print axioms Frankl.AtomFC.Atom.generators
+#print axioms Frankl.AtomFC.coefficient
+#print axioms Frankl.AtomFC.gain_min
+#print axioms Frankl.AtomFC.Atom.profit_bound
+#print axioms Frankl.AtomFC.profit_floor
+#print axioms Frankl.AtomFC.atoms_top
+#print axioms Frankl.AtomFC.top_direction
+#print axioms Frankl.AtomFC.top_payment
+#print axioms Frankl.AtomFC.atom_bound
+#print axioms Frankl.AtomFC.extension_bound
+#print axioms Frankl.AtomFC.cover_weight
+#print axioms Frankl.AtomFC.atoms_exist
+#print axioms Frankl.AtomFC.mem_atoms
+#print axioms Frankl.AtomFC.image_weight
+#print axioms Frankl.AtomFC.minimum_cover
+#print axioms Frankl.AtomFC.atom_mass
+#print axioms Frankl.AtomFC.minimum_margin
+#print axioms Frankl.AtomFC.forced_by_certificate
+#print axioms Frankl.AtomFC.strict_majority
+#print axioms Frankl.AtomFC.remaining_incomplete
+#print axioms Frankl.AtomFC.mem_covered
+#print axioms Frankl.AtomFC.covered_sub
+#print axioms Frankl.AtomFC.tiny_form
+#print axioms Frankl.AtomFC.small_retract
+#print axioms Frankl.AtomFC.necessary_delete
+#print axioms Frankl.AtomFC.necessary_rest
+#print axioms Frankl.AtomFC.Deletable.remove
+#print axioms Frankl.AtomFC.Deletable.project
+#print axioms Frankl.AtomFC.Mate.symm
+#print axioms Frankl.AtomFC.two_le
+#print axioms Frankl.AtomFC.Mate.first
+#print axioms Frankl.AtomFC.Deletable.choose_mate
+#print axioms Frankl.AtomFC.Mate.short
+#print axioms Frankl.AtomFC.Mate.unique
+#print axioms Frankl.AtomFC.Mate.implication
+#print axioms Frankl.AtomFC.pair_total
+#print axioms Frankl.AtomFC.Mate.balance
+#print axioms Frankl.AtomFC.layer_fit
+#print axioms Frankl.AtomFC.layer_closed
+#print axioms Frankl.AtomFC.Mate.layer_in
+#print axioms Frankl.AtomFC.missing_layer
+#print axioms Frankl.AtomFC.layer_pair
+#print axioms Frankl.AtomFC.layer_upper
+#print axioms Frankl.AtomFC.Deletable.matching
+#print axioms Frankl.AtomFC.Matching.fixed
+#print axioms Frankl.AtomFC.Matching.cancel
+#print axioms Frankl.AtomFC.occurs_bound
+#print axioms Frankl.AtomFC.scale_bound
+#print axioms Frankl.AtomFC.mark_upper
+#print axioms Frankl.AtomFC.adjusted_bound
+#print axioms Frankl.AtomFC.unit_decrease
+#print axioms Frankl.AtomFC.parts
+#print axioms Frankl.AtomFC.apart
+#print axioms Frankl.AtomFC.test_lift
+#print axioms Frankl.AtomFC.test_zero
+#print axioms Frankl.AtomFC.test_fall
+#print axioms Frankl.AtomFC.scale_fit
+#print axioms Frankl.AtomFC.copy_fit
+#print axioms Frankl.AtomFC.choice_fit
+#print axioms Frankl.AtomFC.value_sum
+#print axioms Frankl.AtomFC.plan
+#print axioms Frankl.AtomFC.merge_exact
+#print axioms Frankl.AtomFC.encode_exact
+#print axioms Frankl.AtomFC.encode_fixed
+#print axioms Frankl.AtomFC.names_size
+#print axioms Frankl.AtomFC.with_base
+#print axioms Frankl.AtomFC.Pattern.half
+#print axioms Frankl.AtomFC.realize_on
+#print axioms Frankl.AtomFC.covered_balance
+#print axioms Frankl.AtomFC.bit_bound
+#print axioms Frankl.AtomFC.necessary
+#print axioms Frankl.AtomFC.bounded_pattern
+#print axioms Frankl.AtomFC.fixed_iff
+#print axioms Frankl.AtomFC.exact_iff
+#print axioms Frankl.AtomFC.strict_iff
+#print axioms Frankl.AtomFC.short_subset
+#print axioms Frankl.AtomFC.all_differences
+#print axioms Frankl.AtomFC.omit_column
+#print axioms Frankl.AtomFC.half_count
+#print axioms Frankl.AtomFC.short_power
+#print axioms Frankl.AtomFC.restricted_closed
+#print axioms Frankl.AtomFC.residual_clean
+#print axioms Frankl.AtomFC.residual_density
+#print axioms Frankl.AtomFC.short_or_residual
+#print axioms Frankl.AtomFC.power_excluded
+#print axioms Frankl.AtomFC.intermediate
+#print axioms Frankl.AtomFC.reduce_density
+#check Frankl.DeepFC.side_base
+#check Frankl.DeepFC.side_large
+#check Frankl.DeepFC.two_sides
+#check Frankl.DeepFC.central
+#check Frankl.DeepFC.guard_shape
+#check Frankl.DeepFC.guard_cube
+#check Frankl.DeepFC.stack_sides
+#check Frankl.DeepFC.sides_maximum
+#check Frankl.DeepFC.weight_mono
+#check Frankl.DeepFC.weight_floor
+#check Frankl.DeepFC.weight_low
+#check Frankl.DeepFC.weight_middle
+#check Frankl.DeepFC.weight_high
+#check Frankl.DeepFC.middle_remainder
+#check Frankl.DeepFC.cubic
+#check Frankl.DeepFC.root_gap
+#check Frankl.DeepFC.tiny_direction
+#check Frankl.DeepFC.line2
+#check Frankl.DeepFC.line6
+#check Frankl.DeepFC.line26
+#check Frankl.DeepFC.line60
+#check Frankl.DeepFC.line69
+#check Frankl.DeepFC.line78
+#check Frankl.DeepFC.line86
+#check Frankl.DeepFC.line96
+#check Frankl.DeepFC.line120
+#check Frankl.DeepFC.line125
+#check Frankl.DeepFC.line127
+#check Frankl.DeepFC.line155
+#check Frankl.DeepFC.line186
+#check Frankl.DeepFC.line234
+#check Frankl.DeepFC.line244
+#check Frankl.DeepFC.line254
+#check Frankl.DeepFC.line265
+#check Frankl.DeepFC.line366
+#check Frankl.DeepFC.line389
+#check Frankl.DeepFC.line417
+#check Frankl.DeepFC.line427
+#check Frankl.DeepFC.line497
+#check Frankl.DeepFC.line514
+#check Frankl.DeepFC.cellA1
+#check Frankl.DeepFC.cellA2
+#check Frankl.DeepFC.cellA3
+#check Frankl.DeepFC.cellA4
+#check Frankl.DeepFC.cellA5
+#check Frankl.DeepFC.cellA6
+#check Frankl.DeepFC.cellA7
+#check Frankl.DeepFC.cellA8
+#check Frankl.DeepFC.cellA9
+#check Frankl.DeepFC.cellA10
+#check Frankl.DeepFC.cellA11
+#check Frankl.DeepFC.cellA12
+#check Frankl.DeepFC.blockA
+#check Frankl.DeepFC.cellB1
+#check Frankl.DeepFC.cellB2
+#check Frankl.DeepFC.cellB3
+#check Frankl.DeepFC.cellB4
+#check Frankl.DeepFC.cellB5
+#check Frankl.DeepFC.cellB6
+#check Frankl.DeepFC.cellB7
+#check Frankl.DeepFC.cellB8
+#check Frankl.DeepFC.cellB9
+#check Frankl.DeepFC.cellB10
+#check Frankl.DeepFC.cellB11
+#check Frankl.DeepFC.cellB12
+#check Frankl.DeepFC.cellB13
+#check Frankl.DeepFC.cellB14
+#check Frankl.DeepFC.cellB15
+#check Frankl.DeepFC.blockB
+#check Frankl.DeepFC.cellC1
+#check Frankl.DeepFC.cellC2
+#check Frankl.DeepFC.cellC3
+#check Frankl.DeepFC.cellC4
+#check Frankl.DeepFC.cellC5
+#check Frankl.DeepFC.cellC6
+#check Frankl.DeepFC.cellC7
+#check Frankl.DeepFC.cellC8
+#check Frankl.DeepFC.cellC9
+#check Frankl.DeepFC.cellC10
+#check Frankl.DeepFC.cellC11
+#check Frankl.DeepFC.cellC12
+#check Frankl.DeepFC.cellC13
+#check Frankl.DeepFC.cellC14
+#check Frankl.DeepFC.cellC15
+#check Frankl.DeepFC.cellC16
+#check Frankl.DeepFC.cellC17
+#check Frankl.DeepFC.blockC
+#check Frankl.DeepFC.no_deficit
+#check Frankl.DeepFC.comparison
+#check Frankl.DeepFC.sum_weights
+#check Frankl.DeepFC.compare_sum
+#check Frankl.DeepFC.Hits.floor
+#check Frankl.DeepFC.both_fees
+#check Frankl.DeepFC.charges
+#check Frankl.DeepFC.face_bound
+#check Frankl.DeepFC.faces
+#check Frankl.DeepFC.complete
+#check Frankl.DeepFC.min_hits
+#check Frankl.DeepFC.density
+#check Frankl.DeepFC.whole
+#check Frankl.DeepFC.sparse
+#check Frankl.DeepFC.augmented
+#check Frankl.DeepFC.union_density
+#check Frankl.DeepFC.strict
+#check Frankl.DeepFC.every_ground
+#check Frankl.DeepFC.rich_empty
+#check Frankl.DeepFC.no_clean
+#check Frankl.DeepFC.strict_gap
+#check Frankl.DeepFC.half_or_more
+#check Frankl.DeepFC.promote
+#check Frankl.DeepFC.sizes
+#check Frankl.DeepFC.classification
+#check Frankl.AtomFC.Atom.push
+#check Frankl.AtomFC.Atom.arrow
+#check Frankl.AtomFC.Atom.generators
+#check Frankl.AtomFC.coefficient
+#check Frankl.AtomFC.gain_min
+#check Frankl.AtomFC.Atom.profit_bound
+#check Frankl.AtomFC.profit_floor
+#check Frankl.AtomFC.atoms_top
+#check Frankl.AtomFC.top_direction
+#check Frankl.AtomFC.top_payment
+#check Frankl.AtomFC.atom_bound
+#check Frankl.AtomFC.extension_bound
+#check Frankl.AtomFC.cover_weight
+#check Frankl.AtomFC.atoms_exist
+#check Frankl.AtomFC.mem_atoms
+#check Frankl.AtomFC.image_weight
+#check Frankl.AtomFC.minimum_cover
+#check Frankl.AtomFC.atom_mass
+#check Frankl.AtomFC.minimum_margin
+#check Frankl.AtomFC.forced_by_certificate
+#check Frankl.AtomFC.strict_majority
+#check Frankl.AtomFC.remaining_incomplete
+#check Frankl.AtomFC.mem_covered
+#check Frankl.AtomFC.covered_sub
+#check Frankl.AtomFC.tiny_form
+#check Frankl.AtomFC.small_retract
+#check Frankl.AtomFC.necessary_delete
+#check Frankl.AtomFC.necessary_rest
+#check Frankl.AtomFC.Deletable.remove
+#check Frankl.AtomFC.Deletable.project
+#check Frankl.AtomFC.Mate.symm
+#check Frankl.AtomFC.two_le
+#check Frankl.AtomFC.Mate.first
+#check Frankl.AtomFC.Deletable.choose_mate
+#check Frankl.AtomFC.Mate.short
+#check Frankl.AtomFC.Mate.unique
+#check Frankl.AtomFC.Mate.implication
+#check Frankl.AtomFC.pair_total
+#check Frankl.AtomFC.Mate.balance
+#check Frankl.AtomFC.layer_fit
+#check Frankl.AtomFC.layer_closed
+#check Frankl.AtomFC.Mate.layer_in
+#check Frankl.AtomFC.missing_layer
+#check Frankl.AtomFC.layer_pair
+#check Frankl.AtomFC.layer_upper
+#check Frankl.AtomFC.Deletable.matching
+#check Frankl.AtomFC.Matching.fixed
+#check Frankl.AtomFC.Matching.cancel
+#check Frankl.AtomFC.occurs_bound
+#check Frankl.AtomFC.scale_bound
+#check Frankl.AtomFC.mark_upper
+#check Frankl.AtomFC.adjusted_bound
+#check Frankl.AtomFC.unit_decrease
+#check Frankl.AtomFC.parts
+#check Frankl.AtomFC.apart
+#check Frankl.AtomFC.test_lift
+#check Frankl.AtomFC.test_zero
+#check Frankl.AtomFC.test_fall
+#check Frankl.AtomFC.scale_fit
+#check Frankl.AtomFC.copy_fit
+#check Frankl.AtomFC.choice_fit
+#check Frankl.AtomFC.value_sum
+#check Frankl.AtomFC.plan
+#check Frankl.AtomFC.merge_exact
+#check Frankl.AtomFC.encode_exact
+#check Frankl.AtomFC.encode_fixed
+#check Frankl.AtomFC.names_size
+#check Frankl.AtomFC.with_base
+#check Frankl.AtomFC.Pattern.half
+#check Frankl.AtomFC.realize_on
+#check Frankl.AtomFC.covered_balance
+#check Frankl.AtomFC.bit_bound
+#check Frankl.AtomFC.necessary
+#check Frankl.AtomFC.bounded_pattern
+#check Frankl.AtomFC.fixed_iff
+#check Frankl.AtomFC.exact_iff
+#check Frankl.AtomFC.strict_iff
+#check Frankl.AtomFC.short_subset
+#check Frankl.AtomFC.all_differences
+#check Frankl.AtomFC.omit_column
+#check Frankl.AtomFC.half_count
+#check Frankl.AtomFC.short_power
+#check Frankl.AtomFC.restricted_closed
+#check Frankl.AtomFC.residual_clean
+#check Frankl.AtomFC.residual_density
+#check Frankl.AtomFC.short_or_residual
+#check Frankl.AtomFC.power_excluded
+#check Frankl.AtomFC.intermediate
+#check Frankl.AtomFC.reduce_density

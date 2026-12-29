@@ -19408,6 +19408,910 @@ Frankl.EqualFaces.product.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.C
   (n : 2 ≤ V.card) (u : 5 * 2 ^ V.card ≤ 18 * (P ∩ V.powerset).card) (cover : ∀ i ∈ V, ∃ X ∈ P ∩ V.powerset, i ∈ X)
   (dist : ∀ i ∈ V, ∀ j ∈ V.erase i, ∃ X ∈ P ∩ V.powerset, ¬(i ∈ X ↔ j ∈ X)) (s : P ⊆ H)
   (c : Frankl.LocalWeights.Joined H) (r : Frankl.EqualFaces.AtMostHalf V H) (x : X ∈ H) (y : Y ⊆ V) : X \ V ∪ Y ∈ H
+'Frankl.DeepFC.side_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.side_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.two_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.guard_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.guard_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.stack_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.sides_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.weight_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.weight_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.weight_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.weight_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.weight_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.middle_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.root_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.tiny_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.line2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.line6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.line26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.line60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.line69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.line78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.line86' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.line96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.line120' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.line125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.line127' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.line155' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.line186' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.line234' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.line244' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.line254' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.line265' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.line366' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.line389' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.line417' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.line427' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.line497' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.line514' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellA1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellA2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellA3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellA4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellA5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellA6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellA7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellA8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellA9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellA10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellA11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellA12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.blockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellB1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellB2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellB3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellB4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellB5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellB6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellB7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellB8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellB9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellB10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellB11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellB12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellB13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellB14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellB15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.blockB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellC1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellC2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellC3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellC4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellC5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellC6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellC7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellC8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellC9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellC10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellC11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellC12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellC13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellC14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellC15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellC16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.cellC17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.blockC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.no_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.sum_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.compare_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.Hits.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.both_fees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.face_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.min_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.augmented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.union_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.every_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.rich_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.no_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.half_or_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.promote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.DeepFC.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.Atom.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.Atom.arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.Atom.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.gain_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.Atom.profit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.profit_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.atoms_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.top_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.top_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.atom_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.extension_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.cover_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.atoms_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.mem_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.image_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.minimum_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.atom_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.minimum_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.forced_by_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.strict_majority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.remaining_incomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.mem_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.covered_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.tiny_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.small_retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.necessary_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.necessary_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.Deletable.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.Deletable.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.Mate.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.Mate.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.Deletable.choose_mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.Mate.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.Mate.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.Mate.implication' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.pair_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.Mate.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.layer_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.layer_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.Mate.layer_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.missing_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.layer_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.layer_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.Deletable.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.Matching.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.Matching.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.occurs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.scale_bound' depends on axioms: [propext, Quot.sound]
+'Frankl.AtomFC.mark_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.adjusted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.unit_decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.test_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.test_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.test_fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.scale_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.copy_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.choice_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.value_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.merge_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.encode_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.encode_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.names_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.with_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.Pattern.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.realize_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.covered_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.bit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.bounded_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.short_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.all_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.omit_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.half_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.short_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.restricted_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.residual_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.residual_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.short_or_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.power_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.AtomFC.reduce_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.DeepFC.side_base {x a : ℝ} (g : Frankl.FinerFC.Admissible x a) (l : 1 / 32 ≤ x) (u : x ≤ 1 / 12) :
+  2 * x + 3 / 32 ≤ a
+Frankl.DeepFC.side_large {x a : ℝ} (g : Frankl.FinerFC.Admissible x a) (l : 1 / 12 ≤ x) (u : x ≤ 41 / 96) :
+  x + 3 / 16 ≤ a
+Frankl.DeepFC.two_sides {h d a b : ℝ} (m : 1 / 6 ≤ d) (u : d ≤ 3 / 8) (l : 13 / 32 ≤ h) (_r : h ≤ 19 / 32)
+  (p : h ≤ 1 / 2) (v : Frankl.FinerFC.Admissible (h - d) a) (w : Frankl.FinerFC.Admissible (1 - h - d) b) :
+  45 / 64 ≤ d + (a + b) / 2
+Frankl.DeepFC.central {h d s t : ℝ} (k : Frankl.FinerFC.Shape h s t d) (l : 13 / 32 ≤ h) (r : h ≤ 19 / 32)
+  (u : d ≤ 3 / 8) : 45 / 64 ≤ s
+Frankl.DeepFC.guard_shape {h d s t e : ℝ} (k : Frankl.FinerFC.Shape h s t e) (m : e ≤ 2 * d) : Frankl.DeepFC.Guard h d s
+Frankl.DeepFC.guard_cube.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {d : ℝ}
+  (p : A ⊆ V.powerset) (r : Frankl.Rising V A) (u : ∀ j ∈ V, Frankl.SingleFace.mark j A ≤ 2 * d * 2 ^ V.card) :
+  Frankl.DeepFC.Guard ((2 ^ V.card - ↑(Finset.card A)) / 2 ^ V.card) d (Frankl.FinerFC.total V A / 2 ^ V.card)
+Frankl.DeepFC.stack_sides.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (o : i ∉ V) (p : A ⊆ V.powerset) (q : B ⊆ V.powerset) (r : Frankl.Rising V A) (u : Frankl.Rising V B)
+  (k :
+    ∀ j ∈ insert i V,
+      Frankl.SingleFace.mark j (Frankl.EdgeStability.stack i A B) ≤
+        Frankl.SingleFace.mark i (Frankl.EdgeStability.stack i A B)) :
+  Frankl.DeepFC.Sides
+    ((2 ^ (insert i V).card - ↑(Finset.card (Frankl.EdgeStability.stack i A B))) / 2 ^ (insert i V).card)
+    (Frankl.SingleFace.mark i (Frankl.EdgeStability.stack i A B) / 2 ^ (insert i V).card)
+    (Frankl.FinerFC.total (insert i V) (Frankl.EdgeStability.stack i A B) / 2 ^ (insert i V).card)
+Frankl.DeepFC.sides_maximum.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (p : P ⊆ V.powerset) (r : Frankl.Rising V P) (hi : i ∈ V)
+  (k : ∀ j ∈ V, Frankl.SingleFace.mark j P ≤ Frankl.SingleFace.mark i P) :
+  Frankl.DeepFC.Sides ((2 ^ V.card - ↑(Finset.card P)) / 2 ^ V.card) (Frankl.SingleFace.mark i P / 2 ^ V.card)
+    (Frankl.FinerFC.total V P / 2 ^ V.card)
+Frankl.DeepFC.weight_mono : Monotone Frankl.DeepFC.weight
+Frankl.DeepFC.weight_floor {h : ℝ} (l : 11 / 40 ≤ h) : 268 ≤ Frankl.DeepFC.weight h
+Frankl.DeepFC.weight_low {h : ℝ} (l : h ≤ 3 / 8) : Frankl.DeepFC.weight h = 114 + 560 * h
+Frankl.DeepFC.weight_middle {h : ℝ} (l : 3 / 8 ≤ h) (u : h ≤ 33 / 80) : Frankl.DeepFC.weight h = -36 + 960 * h
+Frankl.DeepFC.weight_high {h : ℝ} (l : 33 / 80 ≤ h) : Frankl.DeepFC.weight h = 360
+Frankl.DeepFC.middle_remainder {h : ℝ} (l : 3 / 8 ≤ h) (u : h ≤ 2 / 3) :
+  Frankl.DeepFC.weight h - 560 * h ≤ 129 ∧ 747 / 80 ≤ 2 * h * (205 - 280 * h) - (Frankl.DeepFC.weight h - 560 * h) / 2
+Frankl.DeepFC.cubic {d : ℝ} (n : 0 ≤ d) : 0 < 747 / 80 - 129 * d + (384 + 448 * d) * d ^ 2
+Frankl.DeepFC.root_gap {h d : ℝ} (l : 11 / 40 ≤ h) (u : h ≤ 2 / 3) (n : 0 ≤ d) :
+  0 <
+    (1 - h) *
+        (2 * h * (205 - 280 * h) - (Frankl.DeepFC.weight h - 560 * h) / 2 - (Frankl.DeepFC.weight h - 560 * h) * d) +
+      (345 - 280 * h + 280 * d) * d ^ 2
+Frankl.DeepFC.tiny_direction {h s t d y : ℝ} (l : 11 / 40 ≤ h) (u : h ≤ 2 / 3) (k : Frankl.FinerFC.Shape h s t d)
+  (a : Frankl.FinerFC.Admissible (2 * d) y) (g : 4 * h * (1 - h) + y / 4 - d + 2 * d ^ 2 ≤ s + 2 * t) (v : d ≤ 1 / 6) :
+  (Frankl.DeepFC.weight h - 560 * h) * (1 - h) < Frankl.DeepFC.basic h s d y
+Frankl.DeepFC.line2 {x y : ℝ} (p : Frankl.FinerFC.Admissible x y) (_l : 0 ≤ x) (_u : x ≤ 1 / 6) : 3 * x ≤ y
+Frankl.DeepFC.line6 {x y : ℝ} (p : Frankl.FinerFC.Admissible x y) (_l : 0 ≤ x) (_u : x ≤ 1 / 3) : 2 * x ≤ y
+Frankl.DeepFC.line26 {x y : ℝ} (p : Frankl.FinerFC.Admissible x y) (_l : 1 / 8 ≤ x) (_u : x ≤ 5 / 24) :
+  2 * x + 1 / 8 ≤ y
+Frankl.DeepFC.line60 {x y : ℝ} (p : Frankl.FinerFC.Admissible x y) (_l : 5 / 12 ≤ x) (_u : x ≤ 23 / 48) :
+  17 / 16 - x ≤ y
+Frankl.DeepFC.line69 {x y : ℝ} (p : Frankl.FinerFC.Admissible x y) (_l : 19 / 48 ≤ x) (_u : x ≤ 7 / 16) :
+  17 / 16 - x ≤ y
+Frankl.DeepFC.line78 {x y : ℝ} (p : Frankl.FinerFC.Admissible x y) (_l : 11 / 48 ≤ x) (_u : x ≤ 1 / 4) : 1 - 2 * x ≤ y
+Frankl.DeepFC.line86 {x y : ℝ} (p : Frankl.FinerFC.Admissible x y) (_l : 35 / 96 ≤ x) (_u : x ≤ 3 / 8) :
+  7 / 4 - 3 * x ≤ y
+Frankl.DeepFC.line96 {x y : ℝ} (p : Frankl.FinerFC.Admissible x y) (_l : 19 / 48 ≤ x) (_u : x ≤ 23 / 48) :
+  17 / 16 - x ≤ y
+Frankl.DeepFC.line120 {x y : ℝ} (p : Frankl.FinerFC.Admissible x y) (_l : 37 / 96 ≤ x) (_u : x ≤ 41 / 96) : 21 / 32 ≤ y
+Frankl.DeepFC.line125 {x y : ℝ} (p : Frankl.FinerFC.Admissible x y) (_l : 61 / 96 ≤ x) (_u : x ≤ 65 / 96) : 21 / 32 ≤ y
+Frankl.DeepFC.line127 {x y : ℝ} (p : Frankl.FinerFC.Admissible x y) (_l : 9 / 16 ≤ x) (_u : x ≤ 29 / 48) :
+  x + 1 / 16 ≤ y
+Frankl.DeepFC.line155 {x y : ℝ} (p : Frankl.FinerFC.Admissible x y) (_l : 17 / 48 ≤ x) (_u : x ≤ 3 / 8) :
+  11 / 8 - 2 * x ≤ y
+Frankl.DeepFC.line186 {x y : ℝ} (p : Frankl.FinerFC.Admissible x y) (_l : 3 / 8 ≤ x) (_u : x ≤ 37 / 96) :
+  3 * x - 1 / 2 ≤ y
+Frankl.DeepFC.line234 {x y : ℝ} (p : Frankl.FinerFC.Admissible x y) (_l : 49 / 96 ≤ x) (_u : x ≤ 13 / 24) :
+  2 * x - 15 / 32 ≤ y
+Frankl.DeepFC.line244 {x y : ℝ} (p : Frankl.FinerFC.Admissible x y) (_l : 37 / 192 ≤ x) (_u : x ≤ 41 / 192) :
+  x + 21 / 64 ≤ y
+Frankl.DeepFC.line254 {x y : ℝ} (p : Frankl.FinerFC.Admissible x y) (_l : 3 / 8 ≤ x) (_u : x ≤ 19 / 48) :
+  2 * x - 1 / 8 ≤ y
+Frankl.DeepFC.line265 {x y : ℝ} (p : Frankl.FinerFC.Admissible x y) (_l : 5 / 8 ≤ x) (_u : x ≤ 31 / 48) :
+  2 * x - 5 / 8 ≤ y
+Frankl.DeepFC.line366 {x y : ℝ} (p : Frankl.FinerFC.Admissible x y) (_l : 43 / 192 ≤ x) (_u : x ≤ 47 / 192) :
+  49 / 64 - x ≤ y
+Frankl.DeepFC.line389 {x y : ℝ} (p : Frankl.FinerFC.Admissible x y) (_l : 29 / 48 ≤ x) (_u : x ≤ 5 / 8) :
+  15 / 8 - 2 * x ≤ y
+Frankl.DeepFC.line417 {x y : ℝ} (p : Frankl.FinerFC.Admissible x y) (_l : 97 / 192 ≤ x) (_u : x ≤ 25 / 48) :
+  3 * x - 63 / 64 ≤ y
+Frankl.DeepFC.line427 {x y : ℝ} (p : Frankl.FinerFC.Admissible x y) (_l : 139 / 384 ≤ x) (_u : x ≤ 143 / 384) :
+  177 / 128 - 2 * x ≤ y
+Frankl.DeepFC.line497 {x y : ℝ} (p : Frankl.FinerFC.Admissible x y) (_l : 115 / 192 ≤ x) (_u : x ≤ 119 / 192) :
+  81 / 64 - x ≤ y
+Frankl.DeepFC.line514 {x y : ℝ} (p : Frankl.FinerFC.Admissible x y) (_l : 145 / 384 ≤ x) (_u : x ≤ 149 / 384) :
+  2 * x - 15 / 128 ≤ y
+Frankl.DeepFC.cellA1 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (_g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 11 / 40 ≤ h) (hu : h ≤ 55 / 192)
+  (dl : 39 / 160 ≤ d) (du : d ≤ 4 / 15) (vl : 1 / 120 ≤ h - d) (vu : h - d ≤ 1 / 32) (wl : 83 / 160 ≤ h + d)
+  (wu : h + d ≤ 13 / 24) (r : Frankl.DeepFC.Deficit h s d y (114 + 560 * h)) : False
+Frankl.DeepFC.cellA2 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (_f : Frankl.FinerFC.Admissible (h + d) b) (c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 11 / 40 ≤ h) (hu : h ≤ 7 / 24)
+  (dl : 23 / 120 ≤ d) (du : d ≤ 5 / 24) (vl : 1 / 15 ≤ h - d) (vu : h - d ≤ 1 / 12) (wl : 7 / 15 ≤ h + d)
+  (wu : h + d ≤ 1 / 2) (r : Frankl.DeepFC.Deficit h s d y (114 + 560 * h)) : False
+Frankl.DeepFC.cellA3 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (_f : Frankl.FinerFC.Admissible (h + d) b) (c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (_hl : 11 / 40 ≤ h) (hu : h ≤ 5 / 16)
+  (dl : 5 / 24 ≤ d) (du : d ≤ 15 / 64) (vl : 13 / 320 ≤ h - d) (vu : h - d ≤ 1 / 12) (wl : 29 / 60 ≤ h + d)
+  (wu : h + d ≤ 13 / 24) (r : Frankl.DeepFC.Deficit h s d y (114 + 560 * h)) : False
+Frankl.DeepFC.cellA4 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (c : Frankl.DeepFC.Guard (h + d) d b)
+  (_g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 11 / 40 ≤ h) (hu : h ≤ 107 / 384)
+  (dl : 15 / 64 ≤ d) (_du : d ≤ 77 / 320) (vl : 11 / 320 ≤ h - d) (vu : h - d ≤ 1 / 24) (wl : 163 / 320 ≤ h + d)
+  (wu : h + d ≤ 33 / 64) (r : Frankl.DeepFC.Deficit h s d y (114 + 560 * h)) : False
+Frankl.DeepFC.cellA5 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (c : Frankl.DeepFC.Guard (h + d) d b)
+  (_g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 53 / 192 ≤ h) (hu : h ≤ 9 / 32)
+  (dl : 15 / 64 ≤ d) (_du : d ≤ 91 / 384) (vl : 1 / 24 ≤ h - d) (vu : h - d ≤ 3 / 64) (wl : 49 / 96 ≤ h + d)
+  (wu : h + d ≤ 33 / 64) (r : Frankl.DeepFC.Deficit h s d y (114 + 560 * h)) : False
+Frankl.DeepFC.cellA6 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (_g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 11 / 40 ≤ h) (hu : h ≤ 7 / 24)
+  (_dl : 15 / 64 ≤ d) (_du : d ≤ 1 / 4) (vl : 1 / 32 ≤ h - d) (vu : h - d ≤ 11 / 192) (wl : 33 / 64 ≤ h + d)
+  (wu : h + d ≤ 17 / 32) (r : Frankl.DeepFC.Deficit h s d y (114 + 560 * h)) : False
+Frankl.DeepFC.cellA7 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (_g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 7 / 24 ≤ h) (hu : h ≤ 19 / 64)
+  (dl : 15 / 64 ≤ d) (_du : d ≤ 23 / 96) (vl : 5 / 96 ≤ h - d) (vu : h - d ≤ 1 / 16) (wl : 101 / 192 ≤ h + d)
+  (wu : h + d ≤ 17 / 32) (r : Frankl.DeepFC.Deficit h s d y (114 + 560 * h)) : False
+Frankl.DeepFC.cellA8 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (_g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 9 / 32 ≤ h) (hu : h ≤ 59 / 192)
+  (dl : 15 / 64 ≤ d) (_du : d ≤ 49 / 192) (vl : 1 / 32 ≤ h - d) (vu : h - d ≤ 7 / 96) (wl : 17 / 32 ≤ h + d)
+  (wu : h + d ≤ 13 / 24) (r : Frankl.DeepFC.Deficit h s d y (114 + 560 * h)) : False
+Frankl.DeepFC.cellA9 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (_g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 11 / 40 ≤ h) (hu : h ≤ 1 / 3)
+  (_dl : 11 / 48 ≤ d) (du : d ≤ 7 / 24) (vl : 0 ≤ h - d) (vu : h - d ≤ 1 / 12) (wl : 13 / 24 ≤ h + d)
+  (wu : h + d ≤ 7 / 12) (r : Frankl.DeepFC.Deficit h s d y (114 + 560 * h)) : False
+Frankl.DeepFC.cellA10 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (_hl : 11 / 40 ≤ h) (hu : h ≤ 5 / 16)
+  (dl : 1 / 6 ≤ d) (du : d ≤ 11 / 48) (vl : 1 / 12 ≤ h - d) (vu : h - d ≤ 7 / 48) (wl : 53 / 120 ≤ h + d)
+  (wu : h + d ≤ 13 / 24) (r : Frankl.DeepFC.Deficit h s d y (114 + 560 * h)) : False
+Frankl.DeepFC.cellA11 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 5 / 16 ≤ h) (hu : h ≤ 3 / 8)
+  (dl : 1 / 6 ≤ d) (du : d ≤ 1 / 4) (vl : 1 / 12 ≤ h - d) (vu : h - d ≤ 5 / 24) (wl : 23 / 48 ≤ h + d)
+  (wu : h + d ≤ 7 / 12) (r : Frankl.DeepFC.Deficit h s d y (114 + 560 * h)) : False
+Frankl.DeepFC.cellA12 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (_hl : 7 / 24 ≤ h) (hu : h ≤ 3 / 8)
+  (dl : 5 / 24 ≤ d) (du : d ≤ 3 / 8) (vl : 0 ≤ h - d) (vu : h - d ≤ 1 / 6) (wl : 7 / 12 ≤ h + d) (wu : h + d ≤ 3 / 4)
+  (r : Frankl.DeepFC.Deficit h s d y (114 + 560 * h)) : False
+Frankl.DeepFC.blockA {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (l : 11 / 40 ≤ h) (u : h ≤ 3 / 8) (m : 1 / 6 ≤ d)
+  (n : d ≤ h) (_t : h + d ≤ 1) (r : Frankl.DeepFC.Deficit h s d y (114 + 560 * h)) : False
+Frankl.DeepFC.cellB1 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (_hl : 3 / 8 ≤ h) (hu : h ≤ 33 / 80)
+  (dl : 3 / 16 ≤ d) (du : d ≤ 11 / 48) (vl : 7 / 48 ≤ h - d) (vu : h - d ≤ 3 / 16) (wl : 9 / 16 ≤ h + d)
+  (wu : h + d ≤ 77 / 120) (r : Frankl.DeepFC.Deficit h s d y (-36 + 960 * h)) : False
+Frankl.DeepFC.cellB2 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (_g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (_hl : 3 / 8 ≤ h) (_hu : h ≤ 33 / 80)
+  (dl : 11 / 48 ≤ d) (du : d ≤ 7 / 24) (vl : 1 / 12 ≤ h - d) (vu : h - d ≤ 11 / 60) (wl : 29 / 48 ≤ h + d)
+  (wu : h + d ≤ 169 / 240) (r : Frankl.DeepFC.Deficit h s d y (-36 + 960 * h)) : False
+Frankl.DeepFC.cellB3 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (_hl : 3 / 8 ≤ h) (hu : h ≤ 79 / 192)
+  (dl : 1 / 6 ≤ d) (du : d ≤ 13 / 64) (vl : 3 / 16 ≤ h - d) (vu : h - d ≤ 11 / 48) (wl : 13 / 24 ≤ h + d)
+  (wu : h + d ≤ 19 / 32) (r : Frankl.DeepFC.Deficit h s d y (-36 + 960 * h)) : False
+Frankl.DeepFC.cellB4 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (_hl : 25 / 64 ≤ h) (hu : h ≤ 33 / 80)
+  (dl : 37 / 192 ≤ d) (du : d ≤ 5 / 24) (vl : 3 / 16 ≤ h - d) (vu : h - d ≤ 5 / 24) (wl : 19 / 32 ≤ h + d)
+  (wu : h + d ≤ 149 / 240) (r : Frankl.DeepFC.Deficit h s d y (-36 + 960 * h)) : False
+Frankl.DeepFC.cellB5 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (_hl : 77 / 192 ≤ h) (hu : h ≤ 79 / 192)
+  (dl : 3 / 16 ≤ d) (du : d ≤ 19 / 96) (vl : 5 / 24 ≤ h - d) (vu : h - d ≤ 7 / 32) (wl : 19 / 32 ≤ h + d)
+  (wu : h + d ≤ 29 / 48) (r : Frankl.DeepFC.Deficit h s d y (-36 + 960 * h)) : False
+Frankl.DeepFC.cellB6 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (_hl : 13 / 32 ≤ h) (hu : h ≤ 33 / 80)
+  (dl : 37 / 192 ≤ d) (du : d ≤ 49 / 240) (vl : 5 / 24 ≤ h - d) (vu : h - d ≤ 7 / 32) (wl : 29 / 48 ≤ h + d)
+  (wu : h + d ≤ 37 / 60) (r : Frankl.DeepFC.Deficit h s d y (-36 + 960 * h)) : False
+Frankl.DeepFC.cellB7 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (_hl : 13 / 32 ≤ h) (hu : h ≤ 33 / 80)
+  (dl : 35 / 192 ≤ d) (du : d ≤ 3 / 16) (vl : 7 / 32 ≤ h - d) (vu : h - d ≤ 11 / 48) (wl : 19 / 32 ≤ h + d)
+  (wu : h + d ≤ 3 / 5) (r : Frankl.DeepFC.Deficit h s d y (-36 + 960 * h)) : False
+Frankl.DeepFC.cellB8 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 13 / 32 ≤ h) (hu : h ≤ 33 / 80)
+  (dl : 3 / 16 ≤ d) (du : d ≤ 37 / 192) (vl : 7 / 32 ≤ h - d) (vu : h - d ≤ 9 / 40) (wl : 19 / 32 ≤ h + d)
+  (wu : h + d ≤ 29 / 48) (r : Frankl.DeepFC.Deficit h s d y (-36 + 960 * h)) : False
+Frankl.DeepFC.cellB9 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (_hl : 79 / 192 ≤ h) (hu : h ≤ 33 / 80)
+  (dl : 23 / 120 ≤ d) (du : d ≤ 31 / 160) (vl : 7 / 32 ≤ h - d) (vu : h - d ≤ 53 / 240) (wl : 29 / 48 ≤ h + d)
+  (wu : h + d ≤ 97 / 160) (r : Frankl.DeepFC.Deficit h s d y (-36 + 960 * h)) : False
+Frankl.DeepFC.cellB10 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 19 / 48 ≤ h) (hu : h ≤ 33 / 80)
+  (dl : 5 / 24 ≤ d) (du : d ≤ 7 / 32) (vl : 3 / 16 ≤ h - d) (vu : h - d ≤ 49 / 240) (wl : 29 / 48 ≤ h + d)
+  (wu : h + d ≤ 5 / 8) (r : Frankl.DeepFC.Deficit h s d y (-36 + 960 * h)) : False
+Frankl.DeepFC.cellB11 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (_hl : 13 / 32 ≤ h) (hu : h ≤ 33 / 80)
+  (dl : 17 / 80 ≤ d) (du : d ≤ 9 / 40) (vl : 3 / 16 ≤ h - d) (vu : h - d ≤ 1 / 5) (wl : 5 / 8 ≤ h + d)
+  (wu : h + d ≤ 51 / 80) (r : Frankl.DeepFC.Deficit h s d y (-36 + 960 * h)) : False
+Frankl.DeepFC.cellB12 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (_f : Frankl.FinerFC.Admissible (h + d) b) (c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (_hl : 19 / 48 ≤ h) (hu : h ≤ 33 / 80)
+  (dl : 1 / 6 ≤ d) (du : d ≤ 35 / 192) (vl : 11 / 48 ≤ h - d) (vu : h - d ≤ 59 / 240) (wl : 9 / 16 ≤ h + d)
+  (wu : h + d ≤ 19 / 32) (r : Frankl.DeepFC.Deficit h s d y (-36 + 960 * h)) : False
+Frankl.DeepFC.cellB13 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (_hl : 79 / 192 ≤ h) (hu : h ≤ 33 / 80)
+  (dl : 29 / 160 ≤ d) (du : d ≤ 11 / 60) (vl : 11 / 48 ≤ h - d) (vu : h - d ≤ 37 / 160) (wl : 19 / 32 ≤ h + d)
+  (wu : h + d ≤ 143 / 240) (r : Frankl.DeepFC.Deficit h s d y (-36 + 960 * h)) : False
+Frankl.DeepFC.cellB14 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (_g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (_hl : 3 / 8 ≤ h) (hu : h ≤ 33 / 80)
+  (_dl : 7 / 24 ≤ d) (du : d ≤ 1 / 3) (vl : 1 / 24 ≤ h - d) (vu : h - d ≤ 29 / 240) (wl : 2 / 3 ≤ h + d)
+  (wu : h + d ≤ 179 / 240) (r : Frankl.DeepFC.Deficit h s d y (-36 + 960 * h)) : False
+Frankl.DeepFC.cellB15 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (_g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 3 / 8 ≤ h) (hu : h ≤ 33 / 80)
+  (dl : 1 / 3 ≤ d) (du : d ≤ 33 / 80) (vl : 0 ≤ h - d) (vu : h - d ≤ 19 / 240) (wl : 17 / 24 ≤ h + d)
+  (wu : h + d ≤ 33 / 40) (r : Frankl.DeepFC.Deficit h s d y (-36 + 960 * h)) : False
+Frankl.DeepFC.blockB {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (l : 3 / 8 ≤ h) (u : h ≤ 33 / 80) (m : 1 / 6 ≤ d)
+  (n : d ≤ h) (_t : h + d ≤ 1) (r : Frankl.DeepFC.Deficit h s d y (-36 + 960 * h)) : False
+Frankl.DeepFC.cellC1 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (_g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 33 / 80 ≤ h) (_hu : h ≤ 11 / 24)
+  (dl : 79 / 240 ≤ d) (_du : d ≤ 5 / 12) (vl : 0 ≤ h - d) (vu : h - d ≤ 1 / 12) (wl : 89 / 120 ≤ h + d)
+  (wu : h + d ≤ 5 / 6) (r : Frankl.DeepFC.Deficit h s d y 360) : False
+Frankl.DeepFC.cellC2 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (_f : Frankl.FinerFC.Admissible (h + d) b) (c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 33 / 80 ≤ h) (hu : h ≤ 27 / 64)
+  (dl : 1 / 6 ≤ d) (du : d ≤ 29 / 160) (vl : 37 / 160 ≤ h - d) (vu : h - d ≤ 1 / 4) (wl : 139 / 240 ≤ h + d)
+  (wu : h + d ≤ 19 / 32) (r : Frankl.DeepFC.Deficit h s d y 360) : False
+Frankl.DeepFC.cellC3 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 33 / 80 ≤ h) (hu : h ≤ 41 / 96)
+  (dl : 49 / 240 ≤ d) (du : d ≤ 7 / 32) (vl : 31 / 160 ≤ h - d) (vu : h - d ≤ 5 / 24) (wl : 37 / 60 ≤ h + d)
+  (wu : h + d ≤ 31 / 48) (r : Frankl.DeepFC.Deficit h s d y 360) : False
+Frankl.DeepFC.cellC4 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (_g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 33 / 80 ≤ h) (_hu : h ≤ 7 / 16)
+  (dl : 7 / 32 ≤ d) (_du : d ≤ 11 / 48) (vl : 11 / 60 ≤ h - d) (vu : h - d ≤ 5 / 24) (wl : 101 / 160 ≤ h + d)
+  (wu : h + d ≤ 2 / 3) (r : Frankl.DeepFC.Deficit h s d y 360) : False
+Frankl.DeepFC.cellC5 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 33 / 80 ≤ h) (hu : h ≤ 27 / 64)
+  (dl : 31 / 160 ≤ d) (du : d ≤ 5 / 24) (vl : 5 / 24 ≤ h - d) (vu : h - d ≤ 7 / 32) (wl : 97 / 160 ≤ h + d)
+  (wu : h + d ≤ 5 / 8) (r : Frankl.DeepFC.Deficit h s d y 360) : False
+Frankl.DeepFC.cellC6 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 33 / 80 ≤ h) (hu : h ≤ 5 / 12)
+  (dl : 11 / 60 ≤ d) (du : d ≤ 3 / 16) (vl : 9 / 40 ≤ h - d) (vu : h - d ≤ 11 / 48) (wl : 143 / 240 ≤ h + d)
+  (wu : h + d ≤ 29 / 48) (r : Frankl.DeepFC.Deficit h s d y 360) : False
+Frankl.DeepFC.cellC7 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 33 / 80 ≤ h) (hu : h ≤ 5 / 12)
+  (dl : 3 / 16 ≤ d) (du : d ≤ 19 / 96) (vl : 7 / 32 ≤ h - d) (vu : h - d ≤ 11 / 48) (wl : 3 / 5 ≤ h + d)
+  (wu : h + d ≤ 59 / 96) (r : Frankl.DeepFC.Deficit h s d y 360) : False
+Frankl.DeepFC.cellC8 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 5 / 12 ≤ h) (hu : h ≤ 41 / 96)
+  (dl : 3 / 16 ≤ d) (du : d ≤ 13 / 64) (vl : 7 / 32 ≤ h - d) (vu : h - d ≤ 11 / 48) (wl : 29 / 48 ≤ h + d)
+  (wu : h + d ≤ 5 / 8) (r : Frankl.DeepFC.Deficit h s d y 360) : False
+Frankl.DeepFC.cellC9 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 5 / 12 ≤ h) (hu : h ≤ 43 / 96)
+  (dl : 19 / 96 ≤ d) (du : d ≤ 11 / 48) (vl : 5 / 24 ≤ h - d) (vu : h - d ≤ 11 / 48) (wl : 5 / 8 ≤ h + d)
+  (wu : h + d ≤ 2 / 3) (r : Frankl.DeepFC.Deficit h s d y 360) : False
+Frankl.DeepFC.cellC10 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 33 / 80 ≤ h) (hu : h ≤ 5 / 12)
+  (dl : 17 / 96 ≤ d) (du : d ≤ 3 / 16) (vl : 11 / 48 ≤ h - d) (vu : h - d ≤ 23 / 96) (wl : 19 / 32 ≤ h + d)
+  (wu : h + d ≤ 29 / 48) (r : Frankl.DeepFC.Deficit h s d y 360) : False
+Frankl.DeepFC.cellC11 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 5 / 12 ≤ h) (hu : h ≤ 7 / 16)
+  (dl : 11 / 64 ≤ d) (du : d ≤ 3 / 16) (vl : 11 / 48 ≤ h - d) (vu : h - d ≤ 1 / 4) (wl : 19 / 32 ≤ h + d)
+  (wu : h + d ≤ 5 / 8) (r : Frankl.DeepFC.Deficit h s d y 360) : False
+Frankl.DeepFC.cellC12 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (_hl : 5 / 12 ≤ h) (hu : h ≤ 11 / 24)
+  (dl : 3 / 16 ≤ d) (du : d ≤ 7 / 32) (vl : 11 / 48 ≤ h - d) (vu : h - d ≤ 1 / 4) (wl : 29 / 48 ≤ h + d)
+  (wu : h + d ≤ 2 / 3) (r : Frankl.DeepFC.Deficit h s d y 360) : False
+Frankl.DeepFC.cellC13 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (_g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 33 / 80 ≤ h) (_hu : h ≤ 7 / 16)
+  (dl : 11 / 48 ≤ d) (_du : d ≤ 61 / 240) (vl : 19 / 120 ≤ h - d) (vu : h - d ≤ 5 / 24) (wl : 77 / 120 ≤ h + d)
+  (wu : h + d ≤ 2 / 3) (r : Frankl.DeepFC.Deficit h s d y 360) : False
+Frankl.DeepFC.cellC14 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (_g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (hl : 33 / 80 ≤ h) (_hu : h ≤ 13 / 24)
+  (dl : 5 / 24 ≤ d) (_du : d ≤ 3 / 8) (vl : 1 / 12 ≤ h - d) (vu : h - d ≤ 1 / 4) (wl : 2 / 3 ≤ h + d)
+  (wu : h + d ≤ 5 / 6) (r : Frankl.DeepFC.Deficit h s d y 360) : False
+Frankl.DeepFC.cellC15 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (_hl : 5 / 12 ≤ h) (hu : h ≤ 2 / 3)
+  (dl : 1 / 6 ≤ d) (du : d ≤ 7 / 24) (vl : 1 / 4 ≤ h - d) (vu : h - d ≤ 1 / 2) (wl : 7 / 12 ≤ h + d)
+  (wu : h + d ≤ 5 / 6) (r : Frankl.DeepFC.Deficit h s d y 360) : False
+Frankl.DeepFC.cellC16 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (_g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (_hl : 5 / 12 ≤ h) (hu : h ≤ 2 / 3)
+  (_dl : 1 / 4 ≤ d) (du : d ≤ 1 / 2) (vl : 0 ≤ h - d) (vu : h - d ≤ 1 / 3) (wl : 5 / 6 ≤ h + d) (wu : h + d ≤ 1)
+  (r : Frankl.DeepFC.Deficit h s d y 360) : False
+Frankl.DeepFC.cellC17 {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (_c : Frankl.DeepFC.Guard (h + d) d b)
+  (_g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (_hl : 7 / 12 ≤ h) (hu : h ≤ 2 / 3)
+  (dl : 1 / 6 ≤ d) (du : d ≤ 1 / 3) (vl : 1 / 3 ≤ h - d) (vu : h - d ≤ 1 / 2) (wl : 5 / 6 ≤ h + d) (wu : h + d ≤ 1)
+  (r : Frankl.DeepFC.Deficit h s d y 360) : False
+Frankl.DeepFC.blockC {y h d s a b : ℝ} (e : Frankl.FinerFC.Admissible (h - d) a)
+  (f : Frankl.FinerFC.Admissible (h + d) b) (c : Frankl.DeepFC.Guard (h + d) d b)
+  (g : Frankl.FinerFC.Admissible (2 * d) y) (z : s = d + (a + b) / 2) (l : 33 / 80 ≤ h) (u : h ≤ 2 / 3) (m : 1 / 6 ≤ d)
+  (n : d ≤ h) (t : h + d ≤ 1) (r : Frankl.DeepFC.Deficit h s d y 360) : False
+Frankl.DeepFC.no_deficit {h s t d y : ℝ} (l : 11 / 40 ≤ h) (u : h ≤ 2 / 3) (k : Frankl.FinerFC.Shape h s t d)
+  (j : Frankl.DeepFC.Sides h d s) (g : Frankl.FinerFC.Admissible (2 * d) y)
+  (e : 4 * h * (1 - h) + y / 4 - d + 2 * d ^ 2 ≤ s + 2 * t) : ¬Frankl.DeepFC.Deficit h s d y (Frankl.DeepFC.weight h)
+Frankl.DeepFC.comparison {h s t d x z : ℝ} (l : 11 / 40 ≤ x) (b : x ≤ h) (u : h ≤ 1) (k : Frankl.FinerFC.Shape h s t d)
+  (j : Frankl.DeepFC.Sides h d s) (q : Frankl.SharpFC.Bonus h s t d) (c : Frankl.DeepFC.Costs h s t d z) :
+  Frankl.DeepFC.weight x * (1 - h) ≤ z ∧ (z ≤ Frankl.DeepFC.weight x * (1 - h) → h = 1 ∨ d = 1 / 2)
+Frankl.DeepFC.sum_weights.{u_1} {α : Type u_1} {V : Finset α} {i : α} {h : ℝ} {g q : α → ℝ} (iV : i ∈ V)
+  (pos : ∀ j ∈ V, 0 ≤ g j) (lo : ∀ j ∈ V, 268 ≤ q j) (mid : ∀ j ∈ V, 345 - 280 * h + 280 * g j ≤ q j)
+  (hi : 360 - 480 * h + 480 * g i ≤ q i) :
+  Frankl.DeepFC.Costs h (∑ j ∈ V, g j) (∑ j ∈ V, g j ^ 2) (g i) (∑ j ∈ V, q j * g j)
+Frankl.DeepFC.compare_sum.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {q : α → ℝ}
+  (p : P ⊆ V.powerset) (r : Frankl.Rising V P) (v : V.Nonempty) {x : ℝ} (l : 11 / 40 ≤ x)
+  (u : x ≤ (2 ^ V.card - ↑(Finset.card P)) / 2 ^ V.card) (lo : ∀ j ∈ V, 268 ≤ q j)
+  (mid :
+    ∀ j ∈ V,
+      345 - 280 * ((2 ^ V.card - ↑(Finset.card P)) / 2 ^ V.card) + 280 * (Frankl.SingleFace.mark j P / 2 ^ V.card) ≤
+        q j)
+  (hi :
+    ∀ j ∈ V,
+      360 - 480 * ((2 ^ V.card - ↑(Finset.card P)) / 2 ^ V.card) + 480 * (Frankl.SingleFace.mark j P / 2 ^ V.card) ≤
+        q j) :
+  Frankl.DeepFC.weight x * ↑(Finset.card P) ≤ Frankl.SingleFace.cost V q P ∧
+    (Frankl.SingleFace.cost V q P ≤ Frankl.DeepFC.weight x * ↑(Finset.card P) →
+      P = ∅ ∨ ∃ i ∈ V, 2 * Frankl.SingleFace.mark i P = 2 ^ V.card)
+Frankl.DeepFC.Hits.floor.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (h : Frankl.DeepFC.Hits V P) (hi : i ∈ V) : 11 / 40 ≤ Frankl.SharpFC.fraction V P i
+Frankl.DeepFC.both_fees {x h d : ℝ} (v : d ≤ h) (f : 33 / 80 - (h - d) / 2 ≤ x) :
+  345 - 280 * h + 280 * d ≤ Frankl.DeepFC.weight x ∧ 360 - 480 * h + 480 * d ≤ Frankl.DeepFC.weight x
+Frankl.DeepFC.charges.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {V : Finset α} {i j : α}
+  (p : P ⊆ V.powerset) (k : Frankl.DeepFC.Hits V P) (hi : i ∈ V) (a : A ⊆ Frankl.StopEvents.avoid V P ∅ i)
+  (hj : j ∈ V.erase i) :
+  have M := 2 ^ (V.erase i).card;
+  345 - 280 * ((M - ↑(Finset.card A)) / M) + 280 * (Frankl.SingleFace.mark j A / M) ≤
+      Frankl.DeepFC.weight (Frankl.SharpFC.fraction V P j) ∧
+    360 - 480 * ((M - ↑(Finset.card A)) / M) + 480 * (Frankl.SingleFace.mark j A / M) ≤
+      Frankl.DeepFC.weight (Frankl.SharpFC.fraction V P j)
+Frankl.DeepFC.face_bound.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (p : P ⊆ V.powerset) (k : Frankl.DeepFC.Hits V P) (n : 2 ≤ V.card) (hi : i ∈ V)
+  (a : A ⊆ Frankl.StopEvents.avoid V P ∅ i) (r : Frankl.Rising (V.erase i) A) :
+  Frankl.DeepFC.fees V P i * ↑(Finset.card A) ≤ Frankl.SingleFace.cost (V.erase i) (Frankl.DeepFC.fees V P) A ∧
+    (Frankl.SingleFace.cost (V.erase i) (Frankl.DeepFC.fees V P) A ≤ Frankl.DeepFC.fees V P i * ↑(Finset.card A) →
+      A = ∅ ∨ ∃ j ∈ V.erase i, 2 * Frankl.SingleFace.mark j A = 2 ^ (V.erase i).card)
+Frankl.DeepFC.faces.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} (p : P ⊆ V.powerset)
+  (k : Frankl.DeepFC.Hits V P) (n : 2 ≤ V.card) : Frankl.SingleFace.FaceTest V P (Frankl.DeepFC.fees V P)
+Frankl.DeepFC.complete.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (k : Frankl.DeepFC.Hits V P) (n : 2 ≤ V.card) : Frankl.SingleFace.FC V P
+Frankl.DeepFC.min_hits.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (d : 11 * 2 ^ V.card ≤ 40 * Finset.card P)
+  (one : ∀ i ∈ V, 40 * (P ∩ (V.erase i).powerset).card ≤ 11 * 2 ^ (V.erase i).card)
+  (two :
+    ∀ i ∈ V, ∀ j ∈ V.erase i, 40 * (P ∩ ((V.erase i).erase j).powerset).card ≤ 11 * 2 ^ ((V.erase i).erase j).card) :
+  Frankl.DeepFC.Hits V P
+Frankl.DeepFC.density.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} (n : 2 ≤ V.card)
+  (h : 11 * 2 ^ V.card ≤ 40 * (P ∩ V.powerset).card) : Frankl.SingleFace.FC V P
+Frankl.DeepFC.whole.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} (p : P ⊆ V.powerset)
+  (n : 2 ≤ V.card) (h : 11 * 2 ^ V.card ≤ 40 * Finset.card P) : Frankl.SingleFace.FC V P
+Frankl.DeepFC.sparse.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (f : ¬Frankl.SingleFace.FC V P) (n : 2 ≤ V.card) : 40 * (P ∩ V.powerset).card < 11 * 2 ^ V.card
+Frankl.DeepFC.augmented.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α} (n : 2 ≤ V.card)
+  (d : 11 * 2 ^ V.card ≤ 40 * (Frankl.FinerFC.unions P ∩ V.powerset).card) (c : Frankl.LocalWeights.Joined H)
+  (s : P ⊆ H) : ∃ i ∈ V, (insert ∅ H).card ≤ 2 * {x ∈ H | i ∈ x}.card
+Frankl.DeepFC.union_density.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (n : 2 ≤ V.card) (d : 11 * 2 ^ V.card ≤ 40 * (Frankl.FinerFC.unions P ∩ V.powerset).card) : Frankl.SingleFace.FC V P
+Frankl.DeepFC.strict.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α} (n : 2 ≤ V.card)
+  (d : 11 * 2 ^ V.card ≤ 40 * (Frankl.FinerFC.unions P ∩ V.powerset).card) (c : Frankl.LocalWeights.Joined H)
+  (s : P ⊆ H) (e : ∅ ∉ H) : ∃ i ∈ V, Finset.card H < 2 * {x ∈ H | i ∈ x}.card
+Frankl.DeepFC.every_ground.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V W : Finset α}
+  (f : ¬Frankl.SingleFace.FC V P) (w : W ⊆ V) (n : 2 ≤ W.card) :
+  40 * (Frankl.FinerFC.unions P ∩ W.powerset).card < 11 * 2 ^ W.card
+Frankl.DeepFC.rich_empty.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α} (n : 2 ≤ V.card)
+  (d : Frankl.DeepFC.Rich V H) (c : Frankl.LocalWeights.Joined H) (r : Frankl.EqualFaces.AtMostHalf V H) : ∅ ∈ H
+Frankl.DeepFC.no_clean.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α} (n : 2 ≤ V.card)
+  (d : Frankl.DeepFC.Rich V H) (c : Frankl.LocalWeights.Joined H) (r : Frankl.EqualFaces.AtMostHalf V H)
+  (z : Frankl.AtomFC.NoSmall V H) : False
+Frankl.DeepFC.strict_gap.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (d : Frankl.DeepFC.Rich V H) (u : 2 * (H ∩ V.powerset).card < 2 ^ V.card) (c : Frankl.LocalWeights.Joined H) :
+  ∃ i ∈ V, Finset.card H < 2 * {x ∈ H | i ∈ x}.card
+Frankl.DeepFC.half_or_more.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (d : Frankl.DeepFC.Rich V H) (c : Frankl.LocalWeights.Joined H) (r : Frankl.EqualFaces.AtMostHalf V H) :
+  2 ^ V.card ≤ 2 * (H ∩ V.powerset).card
+Frankl.DeepFC.promote.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (d : Frankl.DeepFC.Rich V H) (c : Frankl.LocalWeights.Joined H) (r : Frankl.EqualFaces.AtMostHalf V H) :
+  Frankl.EqualFaces.Dense V H
+Frankl.DeepFC.sizes.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α} (n : 2 ≤ V.card)
+  (d : Frankl.DeepFC.Rich V H) (c : Frankl.LocalWeights.Joined H) (r : Frankl.EqualFaces.AtMostHalf V H) :
+  (H ∩ V.powerset).card = 2 ^ V.card ∨ 2 * (H ∩ V.powerset).card = 2 ^ V.card
+Frankl.DeepFC.classification.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (n : 2 ≤ V.card) (d : Frankl.DeepFC.Rich V H) (c : Frankl.LocalWeights.Joined H)
+  (r : Frankl.EqualFaces.AtMostHalf V H) :
+  ∅ ∈ H ∧
+    ((Frankl.EqualFaces.rest V H).card ≤ 1 ∨ (Frankl.EqualFaces.rest V H).card = 2 ∧ Frankl.EqualFaces.rest V H ∈ H) ∧
+      (∀ X ⊆ V,
+          X ∈ H ↔
+            X ⊆ Frankl.EqualFaces.free V H ∨ (Frankl.EqualFaces.rest V H).card = 2 ∧ Frankl.EqualFaces.rest V H ⊆ X) ∧
+        ∀ X ∈ H, ∀ Y ⊆ Frankl.EqualFaces.free V H, X \ Frankl.EqualFaces.free V H ∪ Y ∈ H
+Frankl.AtomFC.Atom.push.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {X Y U V : Finset α}
+  (h : H ⊆ V.powerset) (a : Frankl.AtomFC.Atom H X) (g : Y ∈ Frankl.gens (Frankl.StopEvents.dual V H) (V \ X))
+  (u : U ⊆ X) (p : U.Nonempty) : Y ∪ U ∈ Frankl.gens (Frankl.StopEvents.dual V H) V
+Frankl.AtomFC.Atom.arrow.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {X V : Finset α} {i : α}
+  (h : H ⊆ V.powerset) (a : Frankl.AtomFC.Atom H X) (hi : i ∈ X) :
+  V \ X ∈ Frankl.arrows (Frankl.StopEvents.dual V H) V i
+Frankl.AtomFC.Atom.generators.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {X V : Finset α}
+  (h : H ⊆ V.powerset) (a : Frankl.AtomFC.Atom H X) :
+  (Frankl.gens (Frankl.StopEvents.dual V H) (V \ X)).card * (2 ^ X.card - 1) ≤
+    (Frankl.gens (Frankl.StopEvents.dual V H) V).card
+Frankl.AtomFC.coefficient {r : ℕ} (h : 3 ≤ r) : 7 * (2 * r - 1) ≤ 5 * (2 ^ r - 1)
+Frankl.AtomFC.gain_min {n : ℕ} (h : 3 ≤ n) : 2 / 7 ≤ Frankl.AtomFC.gain n
+Frankl.AtomFC.Atom.profit_bound.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {X V : Finset α} {i : α}
+  (h : H ⊆ V.powerset) (a : Frankl.AtomFC.Atom H X) (hi : i ∈ X) :
+  Frankl.AtomFC.gain X.card ≤ Frankl.Classes.profit (Frankl.StopEvents.dual V H) i (V \ X) V
+Frankl.AtomFC.profit_floor.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (c : Frankl.Closed A) (v : V ∈ A) (e : V.erase i ∉ A) (X : Finset α) : 0 ≤ Frankl.Classes.profit A i X V
+Frankl.AtomFC.atoms_top.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {T : Frankl.CubeFamily α} (h : H ⊆ V.powerset) (c : Frankl.LocalWeights.Joined H) (e : ∅ ∈ H)
+  (t : ∀ X ∈ T, Frankl.AtomFC.Atom H X ∧ 3 ≤ X.card) (hi : i ∈ V) :
+  (∑ X ∈ T, if i ∈ X then Frankl.AtomFC.gain X.card else 0) ≤
+    ∑ Z ∈ Frankl.StopEvents.dual V H, Frankl.Classes.profit (Frankl.StopEvents.dual V H) i Z V
+Frankl.AtomFC.top_direction.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {E : α → Frankl.CubeFamily α} (c : Frankl.Closed A) (m : Frankl.Classes.Matches V A E) (h : A ⊆ V.powerset)
+  (v : V ∈ A) (i : α) : ∑ X ∈ A, Frankl.Classes.profit A i X V ≤ ∑ y ∈ V.powerset, Frankl.Classes.resid V A E y i
+Frankl.AtomFC.top_payment.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {E : α → Frankl.CubeFamily α} {q : α → ℝ} (c : Frankl.Closed A) (m : Frankl.Classes.Matches V A E)
+  (h : A ⊆ V.powerset) (v : V ∈ A) (p : ∀ i ∈ V, 0 ≤ q i)
+  (t :
+    ∀ j ∈ V,
+      E j ⊆ (V.erase j).powerset ∧ Frankl.Rising (V.erase j) (E j) ∧ Frankl.SingleFace.Pays (V.erase j) q (q j) (E j)) :
+  ∑ i ∈ V, q i * ∑ X ∈ A, Frankl.Classes.profit A i X V ≤ -Frankl.SingleFace.score V q A
+Frankl.AtomFC.atom_bound.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α}
+  {T : Frankl.CubeFamily α} {q : α → ℝ} (h : H ⊆ V.powerset) (s : Frankl.LocalWeights.Stable P H) (e : ∅ ∈ H)
+  (p : ∀ i ∈ V, 0 ≤ q i) (f : Frankl.SingleFace.FaceTest V P q) (t : ∀ X ∈ T, Frankl.AtomFC.Atom H X ∧ 3 ≤ X.card) :
+  ∑ X ∈ T, Frankl.AtomFC.gain X.card * ∑ i ∈ X, q i ≤ Frankl.SingleFace.score V q H
+Frankl.AtomFC.extension_bound.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α}
+  {T : Frankl.CubeFamily α} {q : α → ℝ} (k : P ⊆ V.powerset) (s : P ⊆ H) (c : Frankl.LocalWeights.Joined H) (e : ∅ ∈ H)
+  (p : ∀ i ∈ V, 0 ≤ q i) (f : Frankl.SingleFace.FaceTest V P q)
+  (t : ∀ X ∈ T, Frankl.AtomFC.Atom (H ∩ V.powerset) X ∧ 3 ≤ X.card) :
+  ∑ X ∈ T, Frankl.AtomFC.gain X.card * ∑ i ∈ X, q i ≤ Frankl.SingleFace.score V q H
+Frankl.AtomFC.cover_weight.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {U V : Finset α} {i : α}
+  {q : α → ℝ} (p : ∀ j ∈ V, 0 ≤ q j) (f : Frankl.SingleFace.FaceTest V P q) (hi : i ∈ V) (u : U ⊆ V.erase i)
+  (t : ∀ X ∈ P, i ∈ X → ¬Disjoint U X) : q i ≤ ∑ j ∈ U, q j
+Frankl.AtomFC.atoms_exist.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {X : Finset α} (x : X ∈ H)
+  (a : X.Nonempty) : ∃ Y ⊆ X, Frankl.AtomFC.Atom H Y
+Frankl.AtomFC.mem_atoms.{u_1} {α : Type u_1} {H : Frankl.CubeFamily α} {X : Finset α} :
+  X ∈ Frankl.AtomFC.atoms H ↔ Frankl.AtomFC.Atom H X
+Frankl.AtomFC.image_weight.{u_1} {α : Type u_1} [DecidableEq α] {T : Frankl.CubeFamily α} {q : α → ℝ} {g : Finset α → α}
+  (p : ∀ X ∈ T, 0 ≤ q (g X)) : ∑ j ∈ Finset.image g T, q j ≤ ∑ X ∈ T, q (g X)
+Frankl.AtomFC.minimum_cover.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {q : α → ℝ} (k : H ⊆ V.powerset) (d : P ⊆ H) (p : ∀ j ∈ V, 0 ≤ q j) (f : Frankl.SingleFace.FaceTest V P q)
+  (hi : i ∈ V) {g : Finset α → α} (u : ∀ X ∈ Frankl.AtomFC.atoms H, g X ∈ X) :
+  q i ≤ ∑ X ∈ Frankl.AtomFC.atoms H, q (g X)
+Frankl.AtomFC.atom_mass.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {q : α → ℝ} {k : ℕ} (h : H ⊆ V.powerset) (d : P ⊆ H) (p : ∀ j ∈ V, 0 ≤ q j) (f : Frankl.SingleFace.FaceTest V P q)
+  (hi : i ∈ V) (r : ∀ X ∈ Frankl.AtomFC.atoms H, k ≤ X.card) : ↑k * q i ≤ ∑ X ∈ Frankl.AtomFC.atoms H, ∑ j ∈ X, q j
+Frankl.AtomFC.minimum_margin.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {q : α → ℝ} {k : ℕ} (p : P ⊆ V.powerset) (s : P ⊆ H) (c : Frankl.LocalWeights.Joined H) (e : ∅ ∈ H)
+  (u : ∀ j ∈ V, 0 ≤ q j) (f : Frankl.SingleFace.FaceTest V P q) (hi : i ∈ V) (b : 3 ≤ k)
+  (l : ∀ X ∈ Frankl.AtomFC.atoms (H ∩ V.powerset), k ≤ X.card) : 2 / 7 * (↑k * q i) ≤ Frankl.SingleFace.score V q H
+Frankl.AtomFC.forced_by_certificate.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (a : Frankl.SingleFace.Certificate V P) (s : P ⊆ H) (c : Frankl.LocalWeights.Joined H)
+  (r : Frankl.EqualFaces.AtMostHalf V H) (t : Frankl.AtomFC.NoSmall V H) : False
+Frankl.AtomFC.strict_majority.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α}
+  [Infinite α] (p : P ⊆ V.powerset) (a : Frankl.SingleFace.FC V P) (s : P ⊆ H) (c : Frankl.LocalWeights.Joined H)
+  (t : Frankl.AtomFC.NoSmall V H) : ∃ i ∈ V, Finset.card H < 2 * {x ∈ H | i ∈ x}.card
+Frankl.AtomFC.remaining_incomplete.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  [Infinite α] (c : Frankl.LocalWeights.Joined H) (r : Frankl.EqualFaces.AtMostHalf V H)
+  (t : Frankl.AtomFC.NoSmall V H) : ¬Frankl.SingleFace.FC V (H ∩ V.powerset)
+Frankl.AtomFC.mem_covered.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i : α} :
+  i ∈ Frankl.AtomFC.covered P ↔ ∃ X ∈ P, X.card ≤ 2 ∧ i ∈ X
+Frankl.AtomFC.covered_sub.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) : Frankl.AtomFC.covered P ⊆ V
+Frankl.AtomFC.tiny_form.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {i : α} (a : i ∈ X) (b : X.card ≤ 2) :
+  ∃ j, X = {i, j}
+Frankl.AtomFC.small_retract.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {X Y V : Finset α}
+  (c : Frankl.LocalWeights.Joined H) (r : Frankl.EqualFaces.AtMostHalf V H) (x : X ∈ H) (s : X ⊆ V) (b : X.card ≤ 2)
+  (y : Y ∈ H) : Y \ X ∈ H
+Frankl.AtomFC.necessary_delete.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (c : Frankl.LocalWeights.Joined H) (r : Frankl.EqualFaces.AtMostHalf V H) : Frankl.AtomFC.Deletable (H ∩ V.powerset)
+Frankl.AtomFC.necessary_rest.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α}
+  (c : Frankl.LocalWeights.Joined H) (r : Frankl.EqualFaces.AtMostHalf V H) (u : P = H ∩ V.powerset) :
+  ¬Frankl.SingleFace.Certificate (Frankl.AtomFC.leftOver V P) (P ∩ (Frankl.AtomFC.leftOver V P).powerset)
+Frankl.AtomFC.Deletable.remove.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {Y : Finset α}
+  (d : Frankl.AtomFC.Deletable P) (a : A ⊆ P) (b : ∀ X ∈ A, X.card ≤ 2) (y : Y ∈ P) : Y \ Finset.biUnion A id ∈ P
+Frankl.AtomFC.Deletable.project.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {Y : Finset α}
+  (d : Frankl.AtomFC.Deletable P) (y : Y ∈ P) : Y \ Frankl.AtomFC.covered P ∈ P
+Frankl.AtomFC.Mate.symm.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i j : α}
+  (a : Frankl.AtomFC.Mate P i j) : Frankl.AtomFC.Mate P j i
+Frankl.AtomFC.two_le.{u_1} {α : Type u_1} [DecidableEq α] (i j : α) : {i, j}.card ≤ 2
+Frankl.AtomFC.Mate.first.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i j : α}
+  (a : Frankl.AtomFC.Mate P i j) : i ∈ Frankl.AtomFC.covered P
+Frankl.AtomFC.Deletable.choose_mate.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i : α}
+  (d : Frankl.AtomFC.Deletable P) (a : i ∈ Frankl.AtomFC.covered P) :
+  ∃ j ∈ Frankl.AtomFC.covered P, Frankl.AtomFC.Mate P i j
+Frankl.AtomFC.Mate.short.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X : Finset α} {i j : α}
+  (m : Frankl.AtomFC.Mate P i j) (d : Frankl.AtomFC.Deletable P) (x : X ∈ P) (a : X.card ≤ 2) (u : i ∈ X) : j ∈ X
+Frankl.AtomFC.Mate.unique.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i j k : α}
+  (m : Frankl.AtomFC.Mate P i j) (d : Frankl.AtomFC.Deletable P) (n : Frankl.AtomFC.Mate P i k) : j = k
+Frankl.AtomFC.Mate.implication.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {Y : Finset α} {i j : α}
+  (m : Frankl.AtomFC.Mate P i j) (d : Frankl.AtomFC.Deletable P) (y : Y ∈ P) (a : Y ⊆ Frankl.AtomFC.covered P)
+  (u : i ∈ Y) : j ∈ Y
+Frankl.AtomFC.pair_total.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i j : α}
+  (c : Frankl.LocalWeights.Joined P) (d : Frankl.AtomFC.Deletable P) (v : {i, j} ∈ P) :
+  Frankl.AtomFC.occurs P i + Frankl.AtomFC.occurs P j = Finset.card P
+Frankl.AtomFC.Mate.balance.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i j : α}
+  (m : Frankl.AtomFC.Mate P i j) (c : Frankl.LocalWeights.Joined P) (d : Frankl.AtomFC.Deletable P) :
+  Frankl.SingleFace.mark i P = ↑(Frankl.AtomFC.occurs P i) - ↑(Frankl.AtomFC.occurs P j)
+Frankl.AtomFC.layer_fit.{u_1} {α : Type u_1} [DecidableEq α] {U V : Finset α} {i j : α} :
+  Frankl.AtomFC.layer V U i j ⊆ V.powerset
+Frankl.AtomFC.layer_closed.{u_1} {α : Type u_1} [DecidableEq α] (V U : Finset α) (i j : α) :
+  Frankl.LocalWeights.Joined (Frankl.AtomFC.layer V U i j)
+Frankl.AtomFC.Mate.layer_in.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i j : α}
+  (m : Frankl.AtomFC.Mate P i j) (p : P ⊆ V.powerset) (d : Frankl.AtomFC.Deletable P) :
+  P ⊆ Frankl.AtomFC.layer V (Frankl.AtomFC.covered P) i j
+Frankl.AtomFC.missing_layer.{u_1} {α : Type u_1} [DecidableEq α] {U V : Finset α} {i j : α} (u : U ⊆ V) (hi : i ∈ U)
+  (ne : i ≠ j) : V.powerset \ Frankl.AtomFC.layer V U i j = Frankl.Restricted.box {{i}} (U \ {i, j}).powerset
+Frankl.AtomFC.layer_pair.{u_1} {α : Type u_1} [DecidableEq α] {U V : Finset α} {i j l : α} (u : U ⊆ V) (hi : i ∈ U)
+  (hj : j ∈ U) (hl : l ∈ U) :
+  Frankl.SingleFace.mark l (Frankl.AtomFC.layer V U i j) =
+    (if l = j then ↑(Frankl.AtomFC.scale U) else 0) - if l = i then ↑(Frankl.AtomFC.scale U) else 0
+Frankl.AtomFC.layer_upper.{u_1} {α : Type u_1} [DecidableEq α] {U V : Finset α} {i j l : α} (u : U ⊆ V) (hi : i ∈ U)
+  (hl : l ∈ V) : Frankl.SingleFace.mark l (Frankl.AtomFC.layer V U i j) ≤ 2 ^ U.card
+Frankl.AtomFC.Deletable.matching.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (d : Frankl.AtomFC.Deletable P) : ∃ g, Frankl.AtomFC.Matching P g
+Frankl.AtomFC.Matching.fixed.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i : α} {g : α → α}
+  (m : Frankl.AtomFC.Matching P g) (d : Frankl.AtomFC.Deletable P) (u : i ∈ Frankl.AtomFC.covered P) : g (g i) = i
+Frankl.AtomFC.Matching.cancel.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {g : α → α}
+  {l : α} (m : Frankl.AtomFC.Matching P g) (p : P ⊆ V.powerset) (c : Frankl.LocalWeights.Joined P)
+  (d : Frankl.AtomFC.Deletable P) (u : l ∈ Frankl.AtomFC.covered P) : Frankl.AtomFC.adjusted V P g l = 0
+Frankl.AtomFC.occurs_bound.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (i : α) : Frankl.AtomFC.occurs P i ≤ 2 ^ V.card
+Frankl.AtomFC.scale_bound.{u_1} {α : Type u_1} (U : Finset α) : Frankl.AtomFC.scale U ≤ 2 ^ U.card
+Frankl.AtomFC.mark_upper.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (i : α) : Frankl.SingleFace.mark i P ≤ 2 ^ V.card
+Frankl.AtomFC.adjusted_bound.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {l : α}
+  (p : P ⊆ V.powerset) (g : α → α) (u : l ∈ V) :
+  Frankl.AtomFC.adjusted V P g l < ↑(Frankl.AtomFC.repetitions V P) * 2 ^ (Frankl.AtomFC.covered P).card
+Frankl.AtomFC.unit_decrease.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {W : Finset α}
+  (p : P ⊆ W.powerset) (f : ¬Frankl.SingleFace.Certificate W P) :
+  ∃ T a,
+    (∀ i ∈ W, Frankl.SingleFace.Simple W P i (T i)) ∧
+      (∀ i ∈ W, a i ≤ 2 ^ (W.card - 1) ^ 2) ∧ ∀ j ∈ W, ∑ i ∈ W, ↑(a i) * Frankl.SingleFace.mark j (T i) ≤ -1
+Frankl.AtomFC.parts.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} (p : P ⊆ V.powerset) :
+  Frankl.AtomFC.leftOver V P ∪ Frankl.AtomFC.covered P = V
+Frankl.AtomFC.apart.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (P : Frankl.CubeFamily α) :
+  Disjoint (Frankl.AtomFC.leftOver V P) (Frankl.AtomFC.covered P)
+Frankl.AtomFC.test_lift.{u_1} {α : Type u_1} [DecidableEq α] {B P : Frankl.CubeFamily α} {V W : Finset α} {i : α}
+  (p : P ⊆ V.powerset) (d : Frankl.AtomFC.Deletable P) (u : Frankl.AtomFC.leftOver V P = W)
+  (t : Frankl.SingleFace.Simple W (P ∩ W.powerset) i B) :
+  Frankl.Restricted.box B (Frankl.AtomFC.covered P).powerset ⊆ V.powerset ∧
+    Frankl.LocalWeights.Joined (Frankl.Restricted.box B (Frankl.AtomFC.covered P).powerset) ∧
+      P ⊆ Frankl.Restricted.box B (Frankl.AtomFC.covered P).powerset
+Frankl.AtomFC.test_zero.{u_1} {α : Type u_1} [DecidableEq α] {B P : Frankl.CubeFamily α} {V W : Finset α} {j : α}
+  (u : Frankl.AtomFC.leftOver V P = W) (b : B ⊆ W.powerset) (h : j ∈ Frankl.AtomFC.covered P) :
+  Frankl.SingleFace.mark j (Frankl.Restricted.box B (Frankl.AtomFC.covered P).powerset) = 0
+Frankl.AtomFC.test_fall.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V W : Finset α} {j : α}
+  {T : α → Frankl.CubeFamily α} {a : α → ℕ} (u : Frankl.AtomFC.leftOver V P = W) (b : ∀ i ∈ W, T i ⊆ W.powerset)
+  (hj : j ∈ W) (h : ∑ i ∈ W, ↑(a i) * Frankl.SingleFace.mark j (T i) ≤ -1) :
+  ∑ i ∈ W,
+      ↑(Frankl.AtomFC.repetitions V P * a i) *
+        Frankl.SingleFace.mark j (Frankl.Restricted.box (T i) (Frankl.AtomFC.covered P).powerset) ≤
+    -↑(Frankl.AtomFC.repetitions V P) * 2 ^ (Frankl.AtomFC.covered P).card
+Frankl.AtomFC.scale_fit.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (P : Frankl.CubeFamily α) :
+  Frankl.AtomFC.scale (Frankl.AtomFC.covered P) - 1 ≤ 2 ^ Frankl.AtomFC.bits V P
+Frankl.AtomFC.copy_fit.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α} {a : α → ℕ}
+  (p : P ⊆ V.powerset) (b : ∀ i ∈ Frankl.AtomFC.leftOver V P, a i ≤ 2 ^ ((Frankl.AtomFC.leftOver V P).card - 1) ^ 2)
+  (hi : i ∈ V) : Frankl.AtomFC.copies V P a i ≤ 2 ^ Frankl.AtomFC.bits V P
+Frankl.AtomFC.choice_fit.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {T : α → Frankl.CubeFamily α} {g : α → α} (p : P ⊆ V.powerset) (d : Frankl.AtomFC.Deletable P)
+  (m : Frankl.AtomFC.Matching P g)
+  (t :
+    ∀ i ∈ Frankl.AtomFC.leftOver V P,
+      Frankl.SingleFace.Simple (Frankl.AtomFC.leftOver V P) (P ∩ (Frankl.AtomFC.leftOver V P).powerset) i (T i))
+  (hi : i ∈ V) :
+  Frankl.AtomFC.choice V P g T i ⊆ V.powerset ∧
+    Frankl.LocalWeights.Joined (Frankl.AtomFC.choice V P g T i) ∧ P ⊆ Frankl.AtomFC.choice V P g T i
+Frankl.AtomFC.value_sum.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (g : α → α) (a : α → ℕ) (T : α → Frankl.CubeFamily α) (j : α) :
+  Frankl.AtomFC.value V P (Frankl.AtomFC.copies V P a) (Frankl.AtomFC.choice V P g T) j =
+    Frankl.AtomFC.adjusted V P g j +
+      ∑ i ∈ Frankl.AtomFC.leftOver V P,
+        ↑(Frankl.AtomFC.repetitions V P * a i) *
+          Frankl.SingleFace.mark j (Frankl.Restricted.box (T i) (Frankl.AtomFC.covered P).powerset)
+Frankl.AtomFC.plan.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} (p : P ⊆ V.powerset)
+  (c : Frankl.LocalWeights.Joined P) (d : Frankl.AtomFC.Deletable P)
+  (f : ¬Frankl.SingleFace.Certificate (Frankl.AtomFC.leftOver V P) (P ∩ (Frankl.AtomFC.leftOver V P).powerset)) :
+  ∃ a T, Frankl.AtomFC.Valid V P a T
+Frankl.AtomFC.merge_exact.{u_1, u_2} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {U V : Finset α}
+  {β : Type u_2} {J : Finset β} {T D : β → Frankl.CubeFamily α} {M : Finset α}
+  (g : Frankl.SmallExtension.Traces J M D B) (d : Disjoint U M) (v : V ⊆ U) (a : A ⊆ V.powerset)
+  (t : ∀ i ∈ J, T i ⊆ U.powerset) : Frankl.SmallExtension.mergeRows U J A B T D ∩ V.powerset = A
+Frankl.AtomFC.encode_exact.{u_1, u_2} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V W : Finset α}
+  {β : Type u_2} {J : Finset β} {T : β → Frankl.CubeFamily α} {m : β → ℕ} {M : Finset α} {r : ℕ} (a : A ⊆ V.powerset)
+  (k : Frankl.LocalWeights.Joined A) (t : ∀ i ∈ J, T i ⊆ V.powerset ∧ Frankl.LocalWeights.Joined (T i) ∧ A ⊆ T i)
+  (d : Disjoint V W) (e : Disjoint (V ∪ W) M) (h : 0 < r) (l : J.card ≤ M.card.choose r)
+  (w : ∀ i ∈ J, m i ≤ 2 ^ W.card) :
+  ∃ F ⊆ (V ∪ W ∪ M).powerset,
+    Frankl.LocalWeights.Joined F ∧
+      F ∩ V.powerset = A ∧
+        ∀ j ∈ V,
+          Frankl.SingleFace.mark j F = Frankl.SingleFace.mark j A + ∑ i ∈ J, ↑(m i) * Frankl.SingleFace.mark j (T i)
+Frankl.AtomFC.encode_fixed.{u_1, u_2} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {β : Type u_2} {J : Finset β} {T : β → Frankl.CubeFamily α} {m : β → ℕ} {L : Finset α} {r b s : ℕ}
+  (a : A ⊆ V.powerset) (k : Frankl.LocalWeights.Joined A)
+  (t : ∀ i ∈ J, T i ⊆ V.powerset ∧ Frankl.LocalWeights.Joined (T i) ∧ A ⊆ T i) (v : V ⊆ L)
+  (n : V.card + (b + s) ≤ L.card) (h : 0 < r) (l : J.card ≤ s.choose r) (w : ∀ i ∈ J, m i ≤ 2 ^ b) :
+  ∃ F ⊆ L.powerset,
+    Frankl.LocalWeights.Joined F ∧
+      F ∩ V.powerset = A ∧
+        ∀ j ∈ V,
+          Frankl.SingleFace.mark j F = Frankl.SingleFace.mark j A + ∑ i ∈ J, ↑(m i) * Frankl.SingleFace.mark j (T i)
+Frankl.AtomFC.names_size.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) : (Frankl.AtomFC.names V).card = V.card + 1
+Frankl.AtomFC.with_base.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {a : α → ℕ}
+  {T : α → Frankl.CubeFamily α} {L : Finset α} {r s : ℕ} (b : Frankl.AtomFC.Valid V P a T) (p : P ⊆ V.powerset)
+  (c : Frankl.LocalWeights.Joined P) (v : V ⊆ L) (n : V.card + (Frankl.AtomFC.bits V P + s) ≤ L.card) (h : 0 < r)
+  (l : V.card + 1 ≤ s.choose r) :
+  ∃ F ⊆ L.powerset,
+    Frankl.LocalWeights.Joined F ∧
+      F ∩ V.powerset = P ∧ ∀ j ∈ V, Frankl.SingleFace.mark j F = Frankl.AtomFC.value V P a T j
+Frankl.AtomFC.Pattern.half.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α}
+  (u : Frankl.AtomFC.Pattern V P H) : Frankl.EqualFaces.AtMostHalf V H
+Frankl.AtomFC.realize_on.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V L : Finset α} {r s : ℕ}
+  (p : P ⊆ V.powerset) (c : Frankl.LocalWeights.Joined P) (d : Frankl.AtomFC.Deletable P)
+  (f : ¬Frankl.SingleFace.Certificate (Frankl.AtomFC.leftOver V P) (P ∩ (Frankl.AtomFC.leftOver V P).powerset))
+  (v : V ⊆ L) (n : V.card + (Frankl.AtomFC.bits V P + s) ≤ L.card) (h : 0 < r) (l : V.card + 1 ≤ s.choose r) :
+  ∃ F ⊆ L.powerset, Frankl.AtomFC.Pattern V P F
+Frankl.AtomFC.covered_balance.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (c : Frankl.LocalWeights.Joined P) (d : Frankl.AtomFC.Deletable P)
+  (z : Frankl.AtomFC.leftOver V P = ∅) : Frankl.AtomFC.Pattern V P P
+Frankl.AtomFC.bit_bound.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (z : (Frankl.AtomFC.leftOver V P).Nonempty) :
+  Frankl.AtomFC.bits V P + (V.card + 1) ≤ V.card ^ 2 + 3
+Frankl.AtomFC.necessary.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α}
+  (c : Frankl.LocalWeights.Joined H) (u : H ∩ V.powerset = P) (r : Frankl.EqualFaces.AtMostHalf V H) :
+  Frankl.AtomFC.Criterion V P
+Frankl.AtomFC.bounded_pattern.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V L : Finset α}
+  (p : P ⊆ V.powerset) (c : Frankl.LocalWeights.Joined P) (a : Frankl.AtomFC.Criterion V P) (v : V ⊆ L)
+  (n : V.card + (V.card ^ 2 + 3) ≤ L.card) : ∃ F ⊆ L.powerset, Frankl.AtomFC.Pattern V P F
+Frankl.AtomFC.fixed_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V L : Finset α}
+  (p : P ⊆ V.powerset) (c : Frankl.LocalWeights.Joined P) (v : V ⊆ L) (n : V.card + (V.card ^ 2 + 3) ≤ L.card) :
+  (∃ F ⊆ L.powerset, Frankl.AtomFC.Pattern V P F) ↔ Frankl.AtomFC.Criterion V P
+Frankl.AtomFC.exact_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} [Infinite α]
+  (p : P ⊆ V.powerset) (c : Frankl.LocalWeights.Joined P) :
+  (∃ H, Frankl.LocalWeights.Joined H ∧ H ∩ V.powerset = P ∧ Frankl.EqualFaces.AtMostHalf V H) ↔
+    Frankl.AtomFC.Criterion V P
+Frankl.AtomFC.strict_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} [Infinite α]
+  (p : P ⊆ V.powerset) (c : Frankl.LocalWeights.Joined P) :
+  (∀ (H : Finset (Finset α)),
+      Frankl.LocalWeights.Joined H → H ∩ V.powerset = P → ∃ i ∈ V, H.card < 2 * {x ∈ H | i ∈ x}.card) ↔
+    ¬Frankl.AtomFC.Deletable P ∨
+      Frankl.SingleFace.FC (Frankl.AtomFC.leftOver V P) (P ∩ (Frankl.AtomFC.leftOver V P).powerset)
+Frankl.AtomFC.short_subset.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {Y : Finset α} {i : α}
+  (d : Frankl.AtomFC.Deletable P) (a : Frankl.AtomFC.Supported P) (y : Y ∈ P) (u : i ∈ Y) :
+  ∃ X ∈ P, X.card ≤ 2 ∧ i ∈ X ∧ X ⊆ Y
+Frankl.AtomFC.all_differences.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X Y : Finset α}
+  (d : Frankl.AtomFC.Deletable P) (a : Frankl.AtomFC.Supported P) (x : X ∈ P) (y : Y ∈ P) : Y \ X ∈ P
+Frankl.AtomFC.omit_column.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} (d : Frankl.AtomFC.Deletable P)
+  (a : Frankl.AtomFC.Supported P) (c : Frankl.LocalWeights.Joined P) (i : α) :
+  Frankl.AtomFC.Deletable ({x ∈ P | i ∉ x}) ∧
+    Frankl.AtomFC.Supported ({x ∈ P | i ∉ x}) ∧ Frankl.LocalWeights.Joined ({x ∈ P | i ∉ x})
+Frankl.AtomFC.half_count.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i : α}
+  (d : Frankl.AtomFC.Deletable P) (a : Frankl.AtomFC.Supported P) (c : Frankl.LocalWeights.Joined P)
+  (hi : i ∈ Frankl.AtomFC.covered P) : Finset.card P = 2 * {x ∈ P | i ∉ x}.card
+Frankl.AtomFC.short_power.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} (d : Frankl.AtomFC.Deletable P)
+  (a : Frankl.AtomFC.Supported P) (c : Frankl.LocalWeights.Joined P) (e : ∅ ∈ P) : ∃ k, Finset.card P = 2 ^ k
+Frankl.AtomFC.restricted_closed.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α}
+  (c : Frankl.LocalWeights.Joined H) (V : Finset α) : Frankl.LocalWeights.Joined (H ∩ V.powerset)
+Frankl.AtomFC.residual_clean.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (H : Frankl.CubeFamily α) :
+  Frankl.AtomFC.NoSmall (Frankl.AtomFC.leftOver V (H ∩ V.powerset)) H
+Frankl.AtomFC.residual_density.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (c : Frankl.LocalWeights.Joined H) (r : Frankl.EqualFaces.AtMostHalf V H) (a b : ℕ)
+  (v : a * 2 ^ V.card ≤ b * (H ∩ V.powerset).card) :
+  have W := Frankl.AtomFC.leftOver V (H ∩ V.powerset);
+  a * 2 ^ W.card ≤ b * (H ∩ W.powerset).card
+Frankl.AtomFC.short_or_residual.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (c : Frankl.LocalWeights.Joined H) (r : Frankl.EqualFaces.AtMostHalf V H) (u : Finset.Nonempty (H ∩ V.powerset)) :
+  (∃ k, (H ∩ V.powerset).card = 2 ^ k) ∨ 3 ≤ (Frankl.AtomFC.leftOver V (H ∩ V.powerset)).card
+Frankl.AtomFC.power_excluded {n k : ℕ} (a : 2 ^ n < 4 * 2 ^ k) (b : 2 * 2 ^ k < 2 ^ n) : False
+Frankl.AtomFC.intermediate.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (c : Frankl.LocalWeights.Joined H) (r : Frankl.EqualFaces.AtMostHalf V H) (a : 2 ^ V.card < 4 * (H ∩ V.powerset).card)
+  (b : 2 * (H ∩ V.powerset).card < 2 ^ V.card) : 3 ≤ (Frankl.AtomFC.leftOver V (H ∩ V.powerset)).card
+Frankl.AtomFC.reduce_density.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α} [Infinite α]
+  (c : Frankl.LocalWeights.Joined H) (r : Frankl.EqualFaces.AtMostHalf V H) (a : 2 ^ V.card < 4 * (H ∩ V.powerset).card)
+  (b : 2 * (H ∩ V.powerset).card < 2 ^ V.card) :
+  ∃ W ⊆ V,
+    3 ≤ W.card ∧
+      Frankl.AtomFC.NoSmall W H ∧
+        ¬Frankl.SingleFace.FC W (H ∩ W.powerset) ∧
+          (H ∩ V.powerset).card * 2 ^ W.card ≤ 2 ^ V.card * (H ∩ W.powerset).card
 replaying Frankl
 replaying Frankl.TraceSteps
 replaying Frankl.RealizedCritical
@@ -19415,6 +20319,7 @@ replaying Frankl.SignalSign
 replaying Frankl.FloorMinimum
 replaying Frankl.LimitRates
 replaying Frankl.LinkCode
+replaying Frankl.StableCopies
 replaying Frankl.FaceAlternative
 replaying Frankl.IntegerScores
 replaying Frankl.SixShape
@@ -19447,8 +20352,10 @@ replaying Frankl.FibreBias
 replaying Frankl.ShortestPetal
 replaying Frankl.ReadD4
 replaying Frankl.NewSmall
+replaying Frankl.ResidualDensity
 replaying Frankl.SplitLines
 replaying Frankl.TripleD3
+replaying Frankl.ExactCounts
 replaying Frankl.Slice
 replaying Frankl.ForkBases
 replaying Frankl.CouplingGain
@@ -19459,12 +20366,14 @@ replaying Frankl.ReadTable
 replaying Frankl.TestLists
 replaying Frankl.SignatureBands
 replaying Frankl.Hidden
+replaying Frankl.ResidualTests
 replaying Frankl.ProfileTargets
 replaying Frankl.SignalGram
 replaying Frankl.DenseProfile
 replaying Frankl.BoxExtension
 replaying Frankl.Cone
 replaying Frankl.TraceTotals
+replaying Frankl.BiasAddition
 replaying Frankl.CutChord
 replaying Frankl.DoubleProjection
 replaying Frankl.MeanConcentration
@@ -19477,6 +20386,7 @@ replaying Frankl.EarlyProjection
 replaying Frankl.RotationCounts
 replaying Frankl.IncidenceCover
 replaying Frankl.TableBudget
+replaying Frankl.AtomGain
 replaying Frankl.PairEnergy
 replaying Frankl.FreshBlock
 replaying Frankl.SliceChords
@@ -19492,6 +20402,7 @@ replaying Frankl.LevelSegments
 replaying Frankl.TopInterval
 replaying Frankl.BlockLevels
 replaying Frankl.Dozen
+replaying Frankl.StrictAtoms
 replaying Frankl.RemoteBoost
 replaying Frankl.SlotEquality
 replaying Frankl.FullCriterion
@@ -19511,6 +20422,7 @@ replaying Frankl.CommonLoss
 replaying Frankl.StoppedFibre
 replaying Frankl.FourLevels
 replaying Frankl.DegreeShift
+replaying Frankl.PairLayer
 replaying Frankl.ReadP2
 replaying Frankl.ProfileLines
 replaying Frankl.CentralEntries
@@ -19572,6 +20484,7 @@ replaying Frankl.InitialRows
 replaying Frankl.TrianglePrice
 replaying Frankl.WeightedCuts
 replaying Frankl.ShadowLift
+replaying Frankl.ExactPlan
 replaying Frankl.GridValue
 replaying Frankl.RankBoundary
 replaying Frankl.ClassLines
@@ -19595,6 +20508,7 @@ replaying Frankl.TableMean
 replaying Frankl.QuarterSmall
 replaying Frankl.EightFaces
 replaying Frankl.RelativeWaste
+replaying Frankl.BiasDirections
 replaying Frankl.SidePair
 replaying Frankl.TemplateBudget
 replaying Frankl.DensePower
@@ -19605,7 +20519,9 @@ replaying Frankl.HeightBands
 replaying Frankl.RankLoss
 replaying Frankl.PriceLists
 replaying Frankl.TraceLines
+replaying Frankl.ExactExtension
 replaying Frankl.DenseEdge
+replaying Frankl.TwoLists
 replaying Frankl.TraceSlabs2
 replaying Frankl.FiveBottom
 replaying Frankl.GoldenLogs
@@ -19616,6 +20532,7 @@ replaying Frankl.SectionCaps
 replaying Frankl.Clipped
 replaying Frankl.SignalChain
 replaying Frankl.TriangleSupport
+replaying Frankl.LayerBalance
 replaying Frankl.Transversal
 replaying Frankl.ExternalPairs
 replaying Frankl.SignalFamily
@@ -19627,6 +20544,7 @@ replaying Frankl.Facets
 replaying Frankl.IntegralSlack
 replaying Frankl.ReadP3
 replaying Frankl.MarkedArrow
+replaying Frankl.ExactBias
 replaying Frankl.FinitePrices
 replaying Frankl.DenseUpper
 replaying Frankl.CentralArithmetic
@@ -19680,6 +20598,7 @@ replaying Frankl.BlockLine17
 replaying Frankl.CentralMatching
 replaying Frankl.CutCost
 replaying Frankl.QuadWitness
+replaying Frankl.SectionWeights
 replaying Frankl.QuarterCuts
 replaying Frankl.MixedCounts
 replaying Frankl.SecondSum
@@ -19689,6 +20608,7 @@ replaying Frankl.DyadicDensity
 replaying Frankl.FourSums
 replaying Frankl.TwinRemainder
 replaying Frankl.SixTail
+replaying Frankl.SectionFaces
 replaying Frankl.SlotTotals
 replaying Frankl.PriceClosure
 replaying Frankl.LayerOne
@@ -19711,6 +20631,7 @@ replaying Frankl.LocalWeights
 replaying Frankl.ListWitness
 replaying Frankl.PriceFaces
 replaying Frankl.MarkedEntry
+replaying Frankl.ParitySteps
 replaying Frankl.PairWindows
 replaying Frankl.SignalRoot
 replaying Frankl.RootFraction
@@ -19720,6 +20641,7 @@ replaying Frankl.ListPrices
 replaying Frankl.CubeStability
 replaying Frankl.LabelRow
 replaying Frankl.GoldenPair
+replaying Frankl.NearColumns
 replaying Frankl.Projection
 replaying Frankl.TriangleAverage
 replaying Frankl.BlockTrace
@@ -19728,7 +20650,9 @@ replaying Frankl.GapSpectrum
 replaying Frankl.WeakBias
 replaying Frankl.TableCriteria
 replaying Frankl.LiftComponent
+replaying Frankl.CommonDrop
 replaying Frankl.RelabelTests
+replaying Frankl.ElevenFortieths
 replaying Frankl.ColumnPrices
 replaying Frankl.KeepPositions
 replaying Frankl.CubeSigns
@@ -19760,6 +20684,7 @@ replaying Frankl.PetalSquare
 replaying Frankl.IntervalBudget
 replaying Frankl.GeneratorMean
 replaying Frankl.DeletionLists
+replaying Frankl.AtomCover
 replaying Frankl.LeastCopies
 replaying Frankl.Stabilize
 replaying Frankl.UpperRanks
@@ -19788,6 +20713,7 @@ replaying Frankl.MiddleWidth
 replaying Frankl.QuarterBase
 replaying Frankl.TripleP1
 replaying Frankl.TraceReduction
+replaying Frankl.AtomTransfer
 replaying Frankl.ShadowBudget
 replaying Frankl.ExitFlow
 replaying Frankl.StrictBudget
@@ -19817,6 +20743,7 @@ replaying Frankl.DoubleTrace
 replaying Frankl.FreeDirection
 replaying Frankl.InsideDensity
 replaying Frankl.BlockTail
+replaying Frankl.BiasBudget
 replaying Frankl.FaceMatrix
 replaying Frankl.StabilityRate
 replaying Frankl.SlotBound
@@ -19838,6 +20765,7 @@ replaying Frankl.TwelvePoints
 replaying Frankl.UniformMargins
 replaying Frankl.AllRates
 replaying Frankl.BoundedSpend
+replaying Frankl.PatternCriterion
 replaying Frankl.TwiceEdge
 replaying Frankl.SparseShadow
 replaying Frankl.Credit
@@ -19855,6 +20783,7 @@ replaying Frankl.RankMatching
 replaying Frankl.LayerTwo
 replaying Frankl.GoldenCurve
 replaying Frankl.BalancedEnergy
+replaying Frankl.ShortAlgebra
 replaying Frankl.StopTail
 replaying Frankl.TwoDegrees
 replaying Frankl.DoubleBudget
@@ -19864,6 +20793,7 @@ replaying Frankl.ProfileScales
 replaying Frankl.TableLift
 replaying Frankl.TriangleWedge
 replaying Frankl.MeanInterval
+replaying Frankl.SectionGap
 replaying Frankl.GridFeed
 replaying Frankl.CriticalSystem
 replaying Frankl.QuarterTest
@@ -19888,6 +20818,7 @@ replaying Frankl.FloorFeasible
 replaying Frankl.Information
 replaying Frankl.BlockAssembly
 replaying Frankl.JointRow
+replaying Frankl.ExactLabels
 replaying Frankl.ThirdCone
 replaying Frankl.ShortDemand
 replaying Frankl.CentralTable
@@ -19897,7 +20828,9 @@ replaying Frankl.TwicePoint
 replaying Frankl.ThreeMarks
 replaying Frankl.Fibre
 replaying Frankl.OneFace
+replaying Frankl.SectionSum
 replaying Frankl.StopProfile
+replaying Frankl.SectionLines
 replaying Frankl.BalancedPairs
 replaying Frankl.SmallInternal
 replaying Frankl.InsideBound
@@ -19934,6 +20867,7 @@ replaying Frankl.ShatteredPairs
 replaying Frankl.LiftProfile
 replaying Frankl.FeedbackEntropy
 replaying Frankl.LinkSplit
+replaying Frankl.SectionEquality
 replaying Frankl.SignalRolle
 replaying Frankl.InternalBalance
 replaying Frankl.Allocation
@@ -20002,6 +20936,7 @@ replaying Frankl.ExitRule
 replaying Frankl.DenseSix
 replaying Frankl.QuarterShort
 replaying Frankl.FaceExtensions
+replaying Frankl.MiddleRegion
 replaying Frankl.TwoMarks
 replaying Frankl.Geometry
 replaying Frankl.QuarterMiddle
@@ -20013,15 +20948,18 @@ replaying Frankl.NineFifths
 replaying Frankl.DegreePlan
 replaying Frankl.SingletonLevel
 replaying Frankl.DenseFill
+replaying Frankl.ShortRows
 replaying Frankl.TriangleMean
 replaying Frankl.ReachRows
 replaying Frankl.SectionMoments
+replaying Frankl.ShortBlocks
 replaying Frankl.FiveEighteenths
 replaying Frankl.CutMix
 replaying Frankl.RateError
 replaying Frankl.IntegerCopies
 replaying Frankl.SignalDiagonal
 replaying Frankl.SignalKernel
+replaying Frankl.HighRegion
 replaying Frankl.SixUnique
 replaying Frankl.SparseMorris
 replaying Frankl.RelativeDelete
@@ -20052,6 +20990,7 @@ replaying Frankl.SignedSupport
 replaying Frankl.WeightedMatch
 replaying Frankl.PetalBound
 replaying Frankl.QuarterBound
+replaying Frankl.LowRegion
 replaying Frankl.Envelope
 replaying Frankl.DegreeCorrection
 replaying Frankl.LabelExtension
@@ -20066,6 +21005,7 @@ replaying Frankl.ParallelCopies
 replaying Frankl.ShadowProduct
 replaying Frankl.FifteenEighths
 replaying Frankl.TraceAccounting
+replaying Frankl.SectionCost
 replaying Frankl.PrefixReserve
 replaying Frankl.ProfileSides
 replaying Frankl.TraceMasks

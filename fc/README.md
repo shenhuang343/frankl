@@ -4,6 +4,10 @@
 
 [A flow criterion and finite witnesses for Frankl-completeness](../docs/frankl-flow-v1.pdf) · [Source](../docs/frankl-flow-v1.tex) · [Rebuild and check the tables](verification.md#flow-preprint)
 
+**[Prescribed internal rows and strict majority](atoms.md)**. Deletion of short rows and a single residual FC test characterize when all marked columns can stay at or below half. The extension can keep exactly the prescribed internal family. [中文](atoms-zh.md) · [Lean](../formal/Frankl/PatternCriterion.lean) · [Checks](verification.md#prescribed-internal-rows)
+
+**[Internal density 11/40 forces FC](sections.md)**. A restriction on the largest direction inside a section improves the density and strict majority thresholds. [中文](sections-zh.md) · [Identities](section-identities.md) · [Lean](../formal/Frankl/SectionEquality.lean) · [Checks](verification.md#section-bounds)
+
 **[Internal density 5/18 and the equality cases](prices.md)**. A bound from the Boolean derivative lowers the threshold. If no marked column is a strict majority in an extension, its internal cube is full, omits one column or has one pair of columns occurring together. [Classification](equality.md) · [中文证明](prices-zh.md) · [中文分类](equality-zh.md) · [Lean](../formal/Frankl/MarkedGap.lean) · [Checks](verification.md#piecewise-prices)
 
 **[Internal density 17/60 forces FC](density.md)**. An explicit weight vector from column counts suffices on a minimal qualifying cube. The proof uses an extra term in the second moment estimate, obtained by splitting along the largest direction. [中文](density-zh.md) · [Lean](../formal/Frankl/SeventeenSixtieths.lean) · [Examples](../formal/Frankl/SevenObstruction.lean) · [Checks](verification.md#internal-density)
