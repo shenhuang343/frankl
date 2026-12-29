@@ -46,7 +46,6 @@ noncomputable def Plan.score (s t : ℝ) := p.value s+p.flag s t
 structure Plan.Valid : Prop where
   pos : 0 < p.x
   order : p.x ≤ p.y
-  ratio : 3*(p.y+1) ≤ 4*p.x
   threshold : ∀ s : ℝ, s = 0 ∨ s = 1 → ∃ n : ℤ, p.t s = n
   integers : ∀ u : ℝ, (∃ m : ℤ, u = m) → ∃ n : ℤ, p.L u = n
   limits : ∀ s : ℝ, s = 0 ∨ s = 1 → 0 ≤ p.U s ∧ p.U s ≤ p.change

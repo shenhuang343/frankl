@@ -111,3 +111,4 @@ public import Frankl.ExpansionGap
 public import Frankl.BalancedEnergy
 public import Frankl.CentralEntries
 public import Frankl.ExactAverage
+public import Frankl.NewSmall

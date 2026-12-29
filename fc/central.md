@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文](central-zh.md) · [Sufficiency in Lean](../formal/Frankl/CentralArithmetic.lean) · [The 13,575 sets](seven_uniform.txt) · [Verification](verification.md#exact-averages)
 
+[Tighter intervals for four, five, six and eight](quad.md) include three explicit systems with integer point weights.
+
 [The direct construction](lift.md) gives another proof of sharpness with a [Lean theorem on the least upper bound](../formal/Frankl/ExactAverage.lean).
 
 ## 1. The threshold and the smallest examples

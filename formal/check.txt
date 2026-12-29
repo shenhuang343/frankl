@@ -13024,8 +13024,9 @@ Frankl.FourLevels.total.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeF
     ↑V.card * p.bill + ∑ X ∈ P, Frankl.FactorCosts.cross (Frankl.FourLevels.score p P a h) X
 Frankl.FourLevels.complete.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {r a h : ℕ}
   {p : Frankl.FourLevels.Plan} (v : V.Nonempty) (s : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P)
-  (f : Frankl.FactorCosts.Uniform P r) (z : 3 ≤ r) (q : p.Valid) (g : p.k = ↑r + 1) (u : p.a = ↑a) (e : p.h = ↑h)
-  (d : p.D = Frankl.DegreeBound.den r) (m : ↑V.card * p.bill ≤ ↑(Finset.card P) * p.rate) : Frankl.SingleFace.FC V P
+  (f : Frankl.FactorCosts.Uniform P r) (z : 3 ≤ r) (q : p.Valid) (ratio : 3 * (p.y + 1) ≤ 4 * p.x) (g : p.k = ↑r + 1)
+  (u : p.a = ↑a) (e : p.h = ↑h) (d : p.D = Frankl.DegreeBound.den r)
+  (m : ↑V.card * p.bill ≤ ↑(Finset.card P) * p.rate) : Frankl.SingleFace.FC V P
 Frankl.FourLevels.Index.shift (q : Frankl.FourLevels.Index) : q.plan.change = 2 * q.F
 Frankl.FourLevels.Index.U₀ (q : Frankl.FourLevels.Index) (h : 0 < q.h) : q.plan.U 0 = q.F + 1
 Frankl.FourLevels.Index.U₁ (q : Frankl.FourLevels.Index) (h : 0 < q.h) : q.plan.U 1 = q.F - 1
@@ -13429,6 +13430,192 @@ Frankl.FourLevels.exact_average {r : ℕ} (z : 6 ≤ r) (d : (r + 1) * r ∣ 2 *
   IsLUB (Frankl.FourLevels.nonFCMeans r) (Frankl.FourLevels.target r)
 Frankl.FourLevels.exact_seven : IsLUB (Frankl.FourLevels.nonFCMeans 6) (95025 / 9068)
 Frankl.FourLevels.exact_nineteen : IsLUB (Frankl.FourLevels.nonFCMeans 18) (1053461539790709 / 72335739415)
+'Frankl.FourLevels.fourth_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.short_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.tiny_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.short_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.select_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.distinct_selections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.all_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.quad_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.quad_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.rounded_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.scaled_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.quad_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.need_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.need_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.Selected.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.quad_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.quad_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.quad_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.quadruple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.simple_quadruple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.test124' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.input124' does not depend on any axioms
+'Frankl.FourLevels.strict_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.rows_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.simple_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.encoded_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.link_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.list_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.four_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.four_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.four_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.valid5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.sufficient5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.valid6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.sufficient6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.valid8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FourLevels.sufficient8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.FourLevels.fourth_charge {w d x t v : ℝ} (b : 0 < w) (s : 0 ≤ x) (m : x ≤ d) (u : w ≤ 7 * t)
+  (h : 3 / 2 * t ≤ 7 * v) : 3 / 14 * x ^ 2 ≤ 7 * v * (d ^ 2 / w)
+Frankl.FourLevels.short_fee {A B C a b c v w z : ℝ} (p : 0 < v) (q : 0 < w) (r : 0 < z) (h : 7 / 3 * (w + z) ≤ A)
+  (i : 7 / 3 * (v + z) ≤ B) (j : 7 / 3 * (v + w) ≤ C) :
+  14 / 3 * (a * b + a * c + b * c) ≤ A * (a ^ 2 / v) + B * (b ^ 2 / w) + C * (c ^ 2 / z)
+Frankl.FourLevels.tiny_choice {w a b c u : ℝ} (q : 0 < b) (r : 0 < c) (g : 7 * (a + b) < w) (h : u < a)
+  (t : 7 / 3 * (a + b - a + c) ≤ 7 * u ∨ w + (c + (a + b)) - a ≤ 7 * u) : 7 / 3 * (b + c) ≤ 7 * u
+Frankl.FourLevels.short_bound.{u_1} {α : Type u_1} [DecidableEq α] {X Y : Finset α} {j : α} {y : α → ℝ} {x : ℝ}
+  {a b t : α} (u : X.card = 4) (w : 0 ≤ y) (g : ∀ i ∈ X, 0 < y i)
+  (p : ∀ i ∈ X, Frankl.DegreeBound.rate y (X.erase i) < y i) (f : Frankl.DegreeBound.Core y X Y j) (s : Y.card = 2)
+  (ab : a ≠ b) (m : Y = {a, b}) (tx : t ∈ X) (S : X.erase t = insert j Y) (l : 0 ≤ x) (c : α → ℝ)
+  (cl : ∀ i ∈ X, x ≤ c i) :
+  Frankl.FourLevels.shortLimit x (c a) (c b) (c j) ≤
+    ∑ i ∈ X, Frankl.DegreeBound.costAt 3 y c X i + (c a ^ 2 + c b ^ 2 + c j ^ 2)
+Frankl.FourLevels.select_core.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {y : α → ℝ} (u : X.card = 4)
+  (w : 0 ≤ y) (g : ∀ i ∈ X, 0 < y i) (p : ∀ i ∈ X, Frankl.DegreeBound.rate y (X.erase i) < y i) :
+  ∃ R, Frankl.FourLevels.Selected y X R
+Frankl.FourLevels.distinct_selections.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {y : α → ℝ} (p : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P) {f : Finset α → Finset α}
+  (h : ∀ X ∈ P, Frankl.FourLevels.Selected y X (f X)) : Set.InjOn f ↑P
+Frankl.FourLevels.all_types (i j k : Frankl.FourLevels.Kind) :
+  have a := Frankl.FourLevels.level i;
+  have b := Frankl.FourLevels.level j;
+  have c := Frankl.FourLevels.level k;
+  have d :=
+    Frankl.FourLevels.demand (Frankl.FourLevels.toZ i.1 + Frankl.FourLevels.toZ j.1 + Frankl.FourLevels.toZ k.1)
+      (Frankl.FourLevels.toZ i.2 + Frankl.FourLevels.toZ j.2 + Frankl.FourLevels.toZ k.2);
+  14000000 * d ≤ 14 * (1527 * (a + b) + 1000 * c) ^ 2 + 3000000 * 45169 ^ 2 ∧
+    3 * d ≤ 3 * (a ^ 2 + b ^ 2 + c ^ 2) + 14 * (a * b + a * c + b * c)
+Frankl.FourLevels.quad_coefficients :
+  Frankl.FourLevels.quad.G 0 = 40457 / 250 ∧
+    Frankl.FourLevels.quad.change = 22859 / 1250 ∧
+      Frankl.FourLevels.quad.U 0 = 4829 / 625 ∧
+        Frankl.FourLevels.quad.U 1 = 9793 / 1250 ∧
+          Frankl.FourLevels.quad.W = 7542227011 / 6250000 ∧
+            Frankl.FourLevels.quad.unitPay = 607287621 / 3125000 ∧
+              Frankl.FourLevels.quad.rate = 18359860091 / 3125000 ∧ Frankl.FourLevels.quad.bill = 20791297533 / 6250000
+Frankl.FourLevels.quad_scaled (s z : ℤ) : 6250000 * Frankl.FourLevels.quad.need ↑s ↑z = ↑(Frankl.FourLevels.demand s z)
+Frankl.FourLevels.rounded_tag {s z : ℝ} (h : s = 0 ∨ s = 1) (u : z = 0 ∨ z = 1) :
+  ∃ i,
+    ↑(Frankl.FourLevels.toZ i.1) = s ∧
+      ↑(Frankl.FourLevels.toZ i.2) = z ∧ ↑(Frankl.FourLevels.level i) = 2500 * (Frankl.FourLevels.quad.value s + z)
+Frankl.FourLevels.scaled_short (i j k : Frankl.FourLevels.Kind) :
+  Frankl.FourLevels.quad.need
+      (↑(Frankl.FourLevels.toZ i.1) + ↑(Frankl.FourLevels.toZ j.1) + ↑(Frankl.FourLevels.toZ k.1))
+      (↑(Frankl.FourLevels.toZ i.2) + ↑(Frankl.FourLevels.toZ j.2) + ↑(Frankl.FourLevels.toZ k.2)) ≤
+    Frankl.FourLevels.shortLimit Frankl.FourLevels.quad.x (↑(Frankl.FourLevels.level i) / 2500)
+      (↑(Frankl.FourLevels.level j) / 2500) (↑(Frankl.FourLevels.level k) / 2500)
+Frankl.FourLevels.quad_short {a b d u v w : ℝ} (aa : a = 0 ∨ a = 1) (bb : b = 0 ∨ b = 1) (dd : d = 0 ∨ d = 1)
+  (uu : u = 0 ∨ u = 1) (vv : v = 0 ∨ v = 1) (ww : w = 0 ∨ w = 1) :
+  Frankl.FourLevels.quad.need (a + b + d) (u + v + w) ≤
+    Frankl.FourLevels.shortLimit Frankl.FourLevels.quad.x (Frankl.FourLevels.quad.value a + u)
+      (Frankl.FourLevels.quad.value b + v) (Frankl.FourLevels.quad.value d + w)
+Frankl.FourLevels.need_three.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} (P : Frankl.CubeFamily α)
+  (h : X.card = 3) :
+  ∑ i ∈ X, Frankl.FourLevels.due Frankl.FourLevels.quad P 2 1 X i + Frankl.FourLevels.quad.rate -
+        ↑X.card * Frankl.FourLevels.quad.unitPay +
+      Frankl.FactorCosts.squares (Frankl.FourLevels.score Frankl.FourLevels.quad P 2 1) X =
+    Frankl.FourLevels.quad.need (∑ i ∈ X, Frankl.DegreeBound.bit P 2 i)
+      (∑ i ∈ X, Frankl.FourLevels.flag Frankl.FourLevels.quad P 2 1 i)
+Frankl.FourLevels.need_limit.{u_1} {α : Type u_1} [DecidableEq α] (P : Frankl.CubeFamily α) (a b j : α) (e : a ≠ b)
+  (m : j ∉ {a, b}) :
+  have s := Frankl.FourLevels.score Frankl.FourLevels.quad P 2 1;
+  have T := {j, a, b};
+  ∑ i ∈ T, Frankl.FourLevels.due Frankl.FourLevels.quad P 2 1 T i + Frankl.FourLevels.quad.rate -
+        ↑T.card * Frankl.FourLevels.quad.unitPay +
+      Frankl.FactorCosts.squares s T ≤
+    Frankl.FourLevels.shortLimit Frankl.FourLevels.quad.x (s a) (s b) (s j)
+Frankl.FourLevels.Selected.account.{u_1} {α : Type u_1} [DecidableEq α] {X Y : Finset α} {y : α → ℝ}
+  (h : Frankl.FourLevels.Selected y X Y) (v : Frankl.FourLevels.quad.Valid) (P : Frankl.CubeFamily α) :
+  ∑ i ∈ Y, Frankl.FourLevels.due Frankl.FourLevels.quad P 2 1 Y i + Frankl.FourLevels.quad.rate -
+      ↑Y.card * Frankl.FourLevels.quad.unitPay ≤
+    ∑ i ∈ X, Frankl.DegreeBound.costAt 3 y (Frankl.FourLevels.score Frankl.FourLevels.quad P 2 1) X i
+Frankl.FourLevels.budget.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} (Q : Frankl.CubeFamily α)
+  (s : Q ⊆ V.powerset) (v : Frankl.FourLevels.quad.Valid) :
+  Frankl.DegreeBound.den 3 * Frankl.FactorCosts.squares (Frankl.FourLevels.score Frankl.FourLevels.quad Q 2 1) V -
+      ↑V.card * Frankl.FourLevels.quad.bill ≤
+    ∑ Y ∈ Q,
+      (∑ i ∈ Y, Frankl.FourLevels.due Frankl.FourLevels.quad Q 2 1 Y i - ↑Y.card * Frankl.FourLevels.quad.unitPay)
+Frankl.FourLevels.quad_compare.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {y : α → ℝ}
+  (p : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P) (v : Frankl.FourLevels.quad.Valid)
+  {f : Finset α → Finset α} (h : ∀ X ∈ P, Frankl.FourLevels.Selected y X (f X)) :
+  have c := Frankl.FourLevels.score Frankl.FourLevels.quad (Finset.image f P) 2 1;
+  Frankl.DegreeBound.den 3 * Frankl.FactorCosts.squares c V + ↑(Finset.card P) * Frankl.FourLevels.quad.rate ≤
+    ↑V.card * Frankl.FourLevels.quad.bill + ∑ X ∈ P, ∑ i ∈ X, Frankl.DegreeBound.costAt 3 y c X i
+Frankl.FourLevels.quad_test.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (n : V.Nonempty) (p : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P) (u : Frankl.FactorCosts.Uniform P 3)
+  (v : Frankl.FourLevels.quad.Valid)
+  (m : ↑V.card * Frankl.FourLevels.quad.bill ≤ ↑(Finset.card P) * Frankl.FourLevels.quad.rate) :
+  Frankl.SingleFace.FC V P
+Frankl.FourLevels.quad_valid : Frankl.FourLevels.quad.Valid
+Frankl.FourLevels.quadruple.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (n : V.Nonempty) (p : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P) (u : Frankl.FactorCosts.Uniform P 3)
+  (m : 41582595066 * V.card ≤ 18359860091 * (4 * Finset.card P)) : Frankl.SingleFace.FC V P
+Frankl.FourLevels.simple_quadruple.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (n : V.Nonempty) (p : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P) (u : Frankl.FactorCosts.Uniform P 3)
+  (m : 419 * V.card ≤ 740 * Finset.card P) : Frankl.SingleFace.FC V P
+Frankl.FourLevels.test124 :
+  (List.range 219).all (Frankl.FourLevels.testRow Frankl.FourLevels.fourList Frankl.FourLevels.potential) = true
+Frankl.FourLevels.input124 :
+  Frankl.FourLevels.fourList.length = 124 ∧ Frankl.FourLevels.fourList.all (Frankl.FourLevels.validList 219) = true
+Frankl.FourLevels.strict_obstruction.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  [Infinite α] {r : ℕ} {w : α → ℝ} (h : V.Nonempty) (p : P ⊆ V.powerset) (u : Frankl.FactorCosts.Uniform P r)
+  (z : 0 < r) (f : ∀ i ∈ V, 0 ≤ w i) (b : ∀ i ∈ V, Frankl.Critical.neighbours P w i < Frankl.DegreeBound.den r * w i) :
+  ¬Frankl.SingleFace.FC V P
+Frankl.FourLevels.rows_valid {n : ℕ} {L : List (List ℕ)} (v : L.all (Frankl.FourLevels.validList n) = true)
+  (E : List ℕ) : E ∈ L → E.Nodup ∧ E.toFinset.card = 4 ∧ E.toFinset ⊆ Finset.range n
+Frankl.FourLevels.simple_rows {n : ℕ} {L : List (List ℕ)} (v : L.all (Frankl.FourLevels.validList n) = true)
+  (g : ∀ i < n, (Frankl.FourLevels.linksAt i L).Nodup) :
+  List.Pairwise Frankl.FourLevels.Cross (List.map List.toFinset L)
+Frankl.FourLevels.encoded_properties {n : ℕ} {L : List (List ℕ)} (v : L.all (Frankl.FourLevels.validList n) = true)
+  (g : ∀ i < n, (Frankl.FourLevels.linksAt i L).Nodup) :
+  (List.map List.toFinset L).Nodup ∧
+    Finset.card (Frankl.FourLevels.encode L) = L.length ∧
+      Frankl.FourLevels.encode L ⊆ (Finset.range n).powerset ∧
+        Frankl.FactorCosts.Uniform (Frankl.FourLevels.encode L) 3 ∧
+          Frankl.FactorCosts.SimpleLinks (Finset.range n) (Frankl.FourLevels.encode L)
+Frankl.FourLevels.link_total {n : ℕ} {L : List (List ℕ)} (v : L.all (Frankl.FourLevels.validList n) = true)
+  (f : (List.map List.toFinset L).Nodup) (i : ℕ) (w : ℕ → ℕ) :
+  ∑ X ∈ Frankl.FourLevels.encode L with i ∈ X, ∑ j ∈ X.erase i, w j = (List.map w (Frankl.FourLevels.linksAt i L)).sum
+Frankl.FourLevels.list_witness {n : ℕ} {L : List (List ℕ)} {w : ℕ → ℕ} (z : 0 < n)
+  (v : L.all (Frankl.FourLevels.validList n) = true) (t : (List.range n).all (Frankl.FourLevels.testRow L w) = true) :
+  ↑L.length * 4 / ↑n ∈ Frankl.FourLevels.nonFCMeans 3
+Frankl.FourLevels.four_lower : 496 / 219 ∈ Frankl.FourLevels.nonFCMeans 3
+Frankl.FourLevels.four_upper {t : ℝ} (h : t ∈ Frankl.FourLevels.nonFCMeans 3) : t < 41582595066 / 18359860091
+Frankl.FourLevels.four_interval :
+  496 / 219 ≤ sSup (Frankl.FourLevels.nonFCMeans 3) ∧ sSup (Frankl.FourLevels.nonFCMeans 3) ≤ 41582595066 / 18359860091
+Frankl.FourLevels.concrete {p : Frankl.FourLevels.Plan} (t₀ t₁ L₀ L₁ : ℤ) (a : 0 < p.x ∧ p.x ≤ p.y)
+  (e : p.t₀ = ↑t₀ ∧ p.t₁ = ↑t₁ ∧ p.L₀ = ↑L₀ ∧ p.L₁ = ↑L₁)
+  (u : 0 ≤ p.U 0 ∧ p.U 0 ≤ p.change ∧ 0 ≤ p.U 1 ∧ p.U 1 ≤ p.change)
+  (b :
+    2 * p.y + 1 ≤ p.G 0 ∧
+      p.G 0 - 2 * p.x - 1 ≤ p.unitPay + p.x ^ 2 ∧
+        p.unitPay + p.y ^ 2 ≤ p.W ∧ 0 ≤ (p.y - p.x) ^ 2 - (p.L₁ - p.L₀) ^ 2 + p.U 1 - p.U 0) :
+  p.Valid
+Frankl.FourLevels.valid5 : Frankl.FourLevels.plan5.Valid
+Frankl.FourLevels.sufficient5.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (v : V.Nonempty) (p : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P) (u : Frankl.FactorCosts.Uniform P 4)
+  (m : 8563856063095 * V.card ≤ 2313397814353 * (5 * Finset.card P)) : Frankl.SingleFace.FC V P
+Frankl.FourLevels.valid6 : Frankl.FourLevels.plan6.Valid
+Frankl.FourLevels.sufficient6.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (v : V.Nonempty) (p : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P) (u : Frankl.FactorCosts.Uniform P 5)
+  (m : 355523420572767 * V.card ≤ 57530186186254 * (6 * Finset.card P)) : Frankl.SingleFace.FC V P
+Frankl.FourLevels.valid8 : Frankl.FourLevels.plan8.Valid
+Frankl.FourLevels.sufficient8.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (v : V.Nonempty) (p : P ⊆ V.powerset) (l : Frankl.FactorCosts.SimpleLinks V P) (u : Frankl.FactorCosts.Uniform P 7)
+  (m : 111957308295166743 * V.card ≤ 6172840277277527 * (8 * Finset.card P)) : Frankl.SingleFace.FC V P
 replaying Frankl
 replaying Frankl.RealizedCritical
 replaying Frankl.SignalSign
@@ -13455,6 +13642,7 @@ replaying Frankl.TestRotation
 replaying Frankl.CellMatching
 replaying Frankl.ShortestPetal
 replaying Frankl.ReadD4
+replaying Frankl.NewSmall
 replaying Frankl.SplitLines
 replaying Frankl.TripleD3
 replaying Frankl.Slice
@@ -13508,6 +13696,7 @@ replaying Frankl.SharpSplit
 replaying Frankl.SevenRolle
 replaying Frankl.SplitLimit
 replaying Frankl.ZeroTrace
+replaying Frankl.NewQuad
 replaying Frankl.RowPower
 replaying Frankl.PathTables
 replaying Frankl.Window
@@ -13588,6 +13777,7 @@ replaying Frankl.OrthogonalDet
 replaying Frankl.PriceInterpolation
 replaying Frankl.UpperProfile
 replaying Frankl.TripleP2
+replaying Frankl.QuadSystem
 replaying Frankl.SliceCosts
 replaying Frankl.SignalLog
 replaying Frankl.SixInternal
@@ -13610,6 +13800,7 @@ replaying Frankl.Intrinsic
 replaying Frankl.DyadicWitness
 replaying Frankl.CentralMatching
 replaying Frankl.CutCost
+replaying Frankl.QuadWitness
 replaying Frankl.MixedCounts
 replaying Frankl.SecondSum
 replaying Frankl.GoldenRemainder
@@ -13618,6 +13809,7 @@ replaying Frankl.SixTail
 replaying Frankl.SlotTotals
 replaying Frankl.LayerOne
 replaying Frankl.RareBlock
+replaying Frankl.CoreSelection
 replaying Frankl.ShiftCapacity
 replaying Frankl.MorrisTests
 replaying Frankl.Prefix
@@ -13750,6 +13942,7 @@ replaying Frankl.LayerExtra
 replaying Frankl.Information
 replaying Frankl.JointRow
 replaying Frankl.ThirdCone
+replaying Frankl.ShortDemand
 replaying Frankl.CentralTable
 replaying Frankl.TwicePoint
 replaying Frankl.ThreeMarks
@@ -13775,6 +13968,7 @@ replaying Frankl.LayerPrice
 replaying Frankl.CodedWitness
 replaying Frankl.Pairing
 replaying Frankl.RegularThreshold
+replaying Frankl.QuadData
 replaying Frankl.ClassWeights
 replaying Frankl.Distances
 replaying Frankl.BlockProduct
@@ -13790,6 +13984,7 @@ replaying Frankl.CubeStack
 replaying Frankl.CommonMixture
 replaying Frankl.LinearMorris
 replaying Frankl.EdgeMoment
+replaying Frankl.TripleCharge
 replaying Frankl.IdealDistance
 replaying Frankl.BlockKernel
 replaying Frankl.TripleP3
@@ -13806,6 +14001,7 @@ replaying Frankl.CubeApprox
 replaying Frankl.PackedLinks
 replaying Frankl.CutDense
 replaying Frankl.GeneratorSum
+replaying Frankl.QuadArithmetic
 replaying Frankl.CutCriterion
 replaying Frankl.FaceTransfer
 replaying Frankl.LineCosts

@@ -6448,3 +6448,82 @@ import Frankl
 #check Frankl.FourLevels.exact_average
 #check Frankl.FourLevels.exact_seven
 #check Frankl.FourLevels.exact_nineteen
+
+#print axioms Frankl.FourLevels.fourth_charge
+#print axioms Frankl.FourLevels.short_fee
+#print axioms Frankl.FourLevels.tiny_choice
+#print axioms Frankl.FourLevels.short_bound
+#print axioms Frankl.FourLevels.select_core
+#print axioms Frankl.FourLevels.distinct_selections
+#print axioms Frankl.FourLevels.all_types
+#print axioms Frankl.FourLevels.quad_coefficients
+#print axioms Frankl.FourLevels.quad_scaled
+#print axioms Frankl.FourLevels.rounded_tag
+#print axioms Frankl.FourLevels.scaled_short
+#print axioms Frankl.FourLevels.quad_short
+#print axioms Frankl.FourLevels.need_three
+#print axioms Frankl.FourLevels.need_limit
+#print axioms Frankl.FourLevels.Selected.account
+#print axioms Frankl.FourLevels.budget
+#print axioms Frankl.FourLevels.quad_compare
+#print axioms Frankl.FourLevels.quad_test
+#print axioms Frankl.FourLevels.quad_valid
+#print axioms Frankl.FourLevels.quadruple
+#print axioms Frankl.FourLevels.simple_quadruple
+#print axioms Frankl.FourLevels.test124
+#print axioms Frankl.FourLevels.input124
+#print axioms Frankl.FourLevels.strict_obstruction
+#print axioms Frankl.FourLevels.rows_valid
+#print axioms Frankl.FourLevels.simple_rows
+#print axioms Frankl.FourLevels.encoded_properties
+#print axioms Frankl.FourLevels.link_total
+#print axioms Frankl.FourLevels.list_witness
+#print axioms Frankl.FourLevels.four_lower
+#print axioms Frankl.FourLevels.four_upper
+#print axioms Frankl.FourLevels.four_interval
+#print axioms Frankl.FourLevels.concrete
+#print axioms Frankl.FourLevels.valid5
+#print axioms Frankl.FourLevels.sufficient5
+#print axioms Frankl.FourLevels.valid6
+#print axioms Frankl.FourLevels.sufficient6
+#print axioms Frankl.FourLevels.valid8
+#print axioms Frankl.FourLevels.sufficient8
+#check Frankl.FourLevels.fourth_charge
+#check Frankl.FourLevels.short_fee
+#check Frankl.FourLevels.tiny_choice
+#check Frankl.FourLevels.short_bound
+#check Frankl.FourLevels.select_core
+#check Frankl.FourLevels.distinct_selections
+#check Frankl.FourLevels.all_types
+#check Frankl.FourLevels.quad_coefficients
+#check Frankl.FourLevels.quad_scaled
+#check Frankl.FourLevels.rounded_tag
+#check Frankl.FourLevels.scaled_short
+#check Frankl.FourLevels.quad_short
+#check Frankl.FourLevels.need_three
+#check Frankl.FourLevels.need_limit
+#check Frankl.FourLevels.Selected.account
+#check Frankl.FourLevels.budget
+#check Frankl.FourLevels.quad_compare
+#check Frankl.FourLevels.quad_test
+#check Frankl.FourLevels.quad_valid
+#check Frankl.FourLevels.quadruple
+#check Frankl.FourLevels.simple_quadruple
+#check Frankl.FourLevels.test124
+#check Frankl.FourLevels.input124
+#check Frankl.FourLevels.strict_obstruction
+#check Frankl.FourLevels.rows_valid
+#check Frankl.FourLevels.simple_rows
+#check Frankl.FourLevels.encoded_properties
+#check Frankl.FourLevels.link_total
+#check Frankl.FourLevels.list_witness
+#check Frankl.FourLevels.four_lower
+#check Frankl.FourLevels.four_upper
+#check Frankl.FourLevels.four_interval
+#check Frankl.FourLevels.concrete
+#check Frankl.FourLevels.valid5
+#check Frankl.FourLevels.sufficient5
+#check Frankl.FourLevels.valid6
+#check Frankl.FourLevels.sufficient6
+#check Frankl.FourLevels.valid8
+#check Frankl.FourLevels.sufficient8

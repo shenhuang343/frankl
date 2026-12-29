@@ -342,3 +342,22 @@ In the definition of `nonFCMeans r` the union of the edges is required to be non
 * [EqualIncidence](../formal/Frankl/EqualIncidence.lean) computes the mean on that component. [RealizedCritical](../formal/Frankl/RealizedCritical.lean) verifies the eigenvector and all assumptions of [CriticalSystem](../formal/Frankl/CriticalSystem.lean), and shows one-edge deletion preserves support. The theorem on the least upper bound then uses the Archimedean property of the reals.
 
 In particular the lower bound at the supremum no longer relies on a written existence argument. The proof here permits a very large number of copies. It does not formalize the separate claims about the smallest scale and every multiple of it, or the stability argument of Section 7 in [the note](central.md). The file and arithmetic checks for the smaller explicit example remain separate from this construction.
+
+## Small uniformities
+
+[English proof](quad.md) · [中文证明](quad-zh.md) · [Lean bounds](../formal/Frankl/NewSmall.lean) · [Exact arithmetic output](check_quads.txt)
+
+The additional 39 audited statements in `Frankl.FourLevels` include the upper bounds for $k=4,5,6,8$ and the two-sided interval `four_interval` for $k=4$.
+
+* [TripleCharge](../formal/Frankl/TripleCharge.lean) and [CoreSelection](../formal/Frankl/CoreSelection.lean) choose subsets before the new degrees are known. [QuadArithmetic](../formal/Frankl/QuadArithmetic.lean) proves the two comparisons for every ordered triple of bit pairs by `decide +kernel` and passes from integers to reals. [ShortDemand](../formal/Frankl/ShortDemand.lean) and [QuadSystem](../formal/Frankl/QuadSystem.lean) use the original costs even when the incidence count uses only three points. [NewQuad](../formal/Frankl/NewQuad.lean) gives the two sufficient integer inequalities.
+* In [FourLevels](../formal/Frankl/FourLevels.lean) the coefficient conditions now stand on their own. [FourSums](../formal/Frankl/FourSums.lean) takes the ratio condition as an explicit hypothesis when applying the quadratic criterion. [CentralValidity](../formal/Frankl/CentralValidity.lean) supplies that proof in the divisible case. Its sufficient condition is unchanged.
+* [QuadData](../formal/Frankl/QuadData.lean) checks the 124 rows and the 219 lists of neighbors by kernel reduction. [QuadWitness](../formal/Frankl/QuadWitness.lean) derives distinctness, support, size, linearity and non-FC from these checks. The proof `strict_obstruction` works at all uniformities. [NewSmall](../formal/Frankl/NewSmall.lean) combines the four-uniform results and checks three further upper bounds.
+
+Run from the root with Python 3.10 or later.
+
+```sh
+python3 -IBS fc/check_quads.py | diff -u fc/check_quads.txt -
+python3 -IBS fc/integer_lifts.py | diff -u fc/integer_lifts.txt -
+```
+
+The [first checker](check_quads.py) recomputes the coefficients, verifies both short-choice comparisons in all 64 cases, and checks sizes, point pairs and all strict inequalities from the three lists. It compares the numerical entries in the four-uniform text files with the Lean input. For five and six the data checks use Python integers only. The [second checker](integer_lifts.py) verifies the previous lower example used for eight. The searches used to find the data and the selection of near-optimal rational test weights are outside these proofs.

@@ -56,9 +56,8 @@ lemma Good.ints (a : Good q) :
 lemma Good.valid (a : Good q) : q.plan.Valid := by
   have b : 0 < q.x := by linarith only [a.x,a.F]
   obtain ⟨l,m,h⟩ := a.ints
-  refine ⟨b,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+  refine ⟨b,?_,?_,?_,?_,?_,?_,?_,?_⟩
   · dsimp [Index.plan];linarith only [a.F]
-  · dsimp [Index.plan];linarith only [a.x,a.F]
   · intro s hs
     rcases hs with rfl|rfl
     · simpa [Plan.t,Index.plan] using l
@@ -129,7 +128,8 @@ theorem Good.sufficient {r a h : ℕ} (v : V.Nonempty) (s : P ⊆ V.powerset)
   have z : 3 ≤ r := by
     have b : (3:ℝ) ≤ r := by linarith only [w.k,g]
     exact_mod_cast b
-  refine complete v s l f z w.valid (a:=a) (h:=h) g u e d ?_
+  refine complete v s l f z w.valid
+    (by dsimp only [Index.plan];linarith only [w.x,w.F]) (a:=a) (h:=h) g u e d ?_
   rw [← g,← d,w.threshold] at m
   have y : #V*q.fraction ≤ (#P:ℝ) := by
     apply le_of_mul_le_mul_left _ w.kpos

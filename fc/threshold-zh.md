@@ -2,6 +2,8 @@
 
 **AI 研究稿，未经独立人工同行评审。** [English](threshold.md) · [Lean 二次型判据](../formal/Frankl/RayleighPrice.lean) · [核验范围](verification.md#average-degree) · [代码与例子](average_degree.py)
 
+[四、五、六、八元的新界](quad-zh.md)另有更紧的有理数区间和三组逐点核验的实例。
+
 **[进一步的取整改进](integer-zh.md)** 求出 $U_k$ 误差的主项，对每个 $k\ge5$ 给出严格更强的充分界，把充分界与上确界的差缩小到 $O(1/(k8^k))$。
 
 若集合族 $P$ 中任意两条不同的边至多有一个公共点，称它为**线性族**。如果在每个含有 $P$ 的有限并封闭扩张中，原点集 $V=\bigcup P$ 总有一个点至少出现一半，就称 $P$ 是 **Frankl 完备的**，简记为 FC。扩张允许使用新点。以下假设 $P$ 非空。

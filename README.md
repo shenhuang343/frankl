@@ -12,6 +12,8 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 
 **[A network criterion for Frankl-completeness](fc/README.md)** reduces arbitrary prescribed sets on $n$ marks to a linear program with $O(n^2 2^n)$ variables and constraints. The fixed-weight version preserves each feasible vector. [Lean equivalences](formal/Frankl/FaceNetwork.lean) · [中文证明](fc/proof-zh.md) · [Exact solver and certificates](fc/algorithm.md) · [Checks](fc/verification.md)
 
+**[Linear quadruples](fc/quad.md)** are Frankl-complete when $419n\le740m$. A non-FC system on 219 points places the threshold in an interval of width below $0.00002431$. [Lean interval](formal/Frankl/NewSmall.lean) · [Four, five, six and eight](fc/check_quads.txt) · [Verification scope](fc/verification.md#small-uniformities)
+
 **[A Lean proof of the exact supremum](formal/Frankl/ExactAverage.lean)** covers all $k\ge7$ with $\binom{k}{2}\mid 2^{k-1}-1$, including $\tau_7=95025/9068$ and $\tau_{19}=1053461539790709/72335739415$. [Direct construction](fc/lift.md) · [中文](fc/lift-zh.md) · [Scope](fc/verification.md#sharpness-in-lean)
 
 **[Sharp average degrees for linear systems](fc/central.md)** include $\tau_7=95025/9068$ and an exact formula whenever $k\ge7$ and $\binom{k}{2}\mid 2^{k-1}-1$. There are connected minimal FC examples at every permitted size. [Lean upper bound](formal/Frankl/CentralArithmetic.lean) · [All 13,575 seven-element sets](fc/seven_uniform.txt) · [Independent check](fc/check_seven.py) · [中文](fc/central-zh.md) · [Scope](fc/verification.md#exact-averages)
@@ -76,7 +78,7 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 
 ## Lean 4 and Mathlib
 
-The [audit](formal/Audit.lean) lists 3210 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
+The [audit](formal/Audit.lean) lists 3249 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
 
 | Lean declaration | Scope |
 | --- | --- |

@@ -92,7 +92,7 @@ lemma total (s : P ⊆ V.powerset) (f : Uniform P r)
   linarith only [b,c]
 
 theorem complete (v : V.Nonempty) (s : P ⊆ V.powerset) (l : SimpleLinks V P)
-    (f : Uniform P r) (z : 3 ≤ r) (q : p.Valid)
+    (f : Uniform P r) (z : 3 ≤ r) (q : p.Valid) (ratio : 3*(p.y+1) ≤ 4*p.x)
     (g : p.k = r+1) (u : p.a = (a:ℝ)) (e : p.h = (h:ℝ)) (d : p.D = den r)
     (m : #V*p.bill ≤ #P*p.rate) : FC V P := by
   have t : ∀ i, p.x ≤ score p P a h i ∧ score p P a h i ≤ p.y+1 :=
@@ -103,7 +103,7 @@ theorem complete (v : V.Nonempty) (s : P ⊆ V.powerset) (l : SimpleLinks V P)
   · intro X _ _
     refine ⟨fun j _ => q.pos.le.trans (t j).1,?_⟩
     intro j _ k _
-    linarith only [q.ratio,(t j).2,(t k).1]
+    linarith only [ratio,(t j).2,(t k).1]
   rw [← d]
   linarith only [m,total s f q g u e]
 
