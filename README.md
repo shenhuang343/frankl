@@ -12,6 +12,8 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 
 **[A network criterion for Frankl-completeness](fc/README.md)** reduces arbitrary prescribed sets on $n$ marks to a linear program with $O(n^2 2^n)$ variables and constraints. The fixed-weight version preserves each feasible vector. [Lean equivalences](formal/Frankl/FaceNetwork.lean) · [中文证明](fc/proof-zh.md) · [Exact solver and certificates](fc/algorithm.md) · [Checks](fc/verification.md)
 
+**[One price function characterizes the threshold](fc/shares.md)**. A nonnegative superadditive function on the unit interval suffices to test all rows. A finite LP with $M$ variables converges to the same minimum as $M$ grows. [Lean minimum](formal/Frankl/ScalarPrice.lean) · [Finite LP](formal/Frankl/FinitePrices.lean) · [Checks](fc/verification.md#independent-weights)
+
 **[The average degree threshold is computable for every $k\ge3$](fc/computable.md)**. The proof gives a finite rational linear program with a prescribed absolute error. The worst-case size is exponential in $a\log a$ at fixed $k$, with $a$ proportional to the reciprocal error. [Lean bounds](formal/Frankl/MeanInterval.lean) · [Generate a program](fc/weight_program.py) · [Verification scope](fc/verification.md#computing-the-threshold)
 
 **[Linear quadruples](fc/quad.md)** are Frankl-complete when $419n\le740m$. A non-FC system on 219 points places the threshold in an interval of width below $0.00002431$. [Lean interval](formal/Frankl/NewSmall.lean) · [Four, five, six and eight](fc/check_quads.txt) · [Verification scope](fc/verification.md#small-uniformities)
@@ -80,7 +82,7 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 
 ## Lean 4 and Mathlib
 
-The [audit](formal/Audit.lean) lists 3346 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
+The [audit](formal/Audit.lean) lists 3458 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
 
 | Lean declaration | Scope |
 | --- | --- |

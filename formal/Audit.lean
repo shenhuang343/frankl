@@ -6722,3 +6722,228 @@ import Frankl
 #check Frankl.FiniteThreshold.compress_mean
 #check Frankl.FiniteThreshold.approximation
 #check Frankl.FiniteThreshold.arbitrary_accuracy
+
+#print axioms Frankl.FiniteThreshold.next_injective
+#print axioms Frankl.FiniteThreshold.layer_pos
+#print axioms Frankl.FiniteThreshold.layer_next
+#print axioms Frankl.FiniteThreshold.box_card
+#print axioms Frankl.FiniteThreshold.box_limit
+#print axioms Frankl.FiniteThreshold.LocalRows.cost_nonneg
+#print axioms Frankl.FiniteThreshold.LocalRows.row_card
+#print axioms Frankl.FiniteThreshold.LocalRows.pin_inj
+#print axioms Frankl.FiniteThreshold.LocalRows.price_eq
+#print axioms Frankl.FiniteThreshold.LocalRows.total
+#print axioms Frankl.FiniteThreshold.LocalRows.bound
+#print axioms Frankl.FiniteThreshold.LocalRows.mean_le
+#print axioms Frankl.FiniteThreshold.local_upper
+#print axioms Frankl.FiniteThreshold.into_local
+#print axioms Frankl.FiniteThreshold.local_exact
+#print axioms Frankl.FiniteThreshold.offer_empty
+#print axioms Frankl.FiniteThreshold.chosen_bound
+#print axioms Frankl.FiniteThreshold.adjacent_bound
+#print axioms Frankl.FiniteThreshold.comparable
+#print axioms Frankl.FiniteThreshold.rate_positive
+#print axioms Frankl.FiniteThreshold.chosen_share
+#print axioms Frankl.FiniteThreshold.LocalRows.group_bound
+#print axioms Frankl.FiniteThreshold.LocalRows.offer_at
+#print axioms Frankl.FiniteThreshold.LocalRows.fav_valid
+#print axioms Frankl.FiniteThreshold.LocalRows.before
+#print axioms Frankl.FiniteThreshold.LocalRows.afford
+#print axioms Frankl.FiniteThreshold.LocalRows.fav_lt
+#print axioms Frankl.FiniteThreshold.LocalRows.group_lower
+#print axioms Frankl.FiniteThreshold.LocalRows.fav_lower
+#print axioms Frankl.FiniteThreshold.LocalRows.menu'_valid
+#print axioms Frankl.FiniteThreshold.LocalRows.reduced_efficient
+#print axioms Frankl.FiniteThreshold.LocalRows.degree
+#print axioms Frankl.FiniteThreshold.sum_integral
+#print axioms Frankl.FiniteThreshold.sum_slack
+#print axioms Frankl.FiniteThreshold.ceil_capacity
+#print axioms Frankl.FiniteThreshold.LocalRows.menu_bound
+#print axioms Frankl.FiniteThreshold.LocalRows.integer_cost
+#print axioms Frankl.FiniteThreshold.LocalRows.round_share
+#print axioms Frankl.FiniteThreshold.grid_subset
+#print axioms Frankl.FiniteThreshold.grid_covers
+#print axioms Frankl.FiniteThreshold.grid_sandwich
+#print axioms Frankl.FiniteThreshold.grid_accuracy
+#print axioms Frankl.FiniteThreshold.grid_limit
+#print axioms Frankl.FiniteThreshold.payment_cont
+#print axioms Frankl.FiniteThreshold.finite_loss
+#print axioms Frankl.FiniteThreshold.unscaled_loss
+#print axioms Frankl.FiniteThreshold.bounded_loss
+#print axioms Frankl.FiniteThreshold.cap_square
+#print axioms Frankl.FiniteThreshold.overrun_step
+#print axioms Frankl.FiniteThreshold.play
+#print axioms Frankl.FiniteThreshold.overrun_negative
+#print axioms Frankl.FiniteThreshold.negative_combination
+#print axioms Frankl.FiniteThreshold.nonnegative_prices_iff
+#print axioms Frankl.FiniteThreshold.Basket.zero_count
+#print axioms Frankl.FiniteThreshold.Basket.continuous
+#print axioms Frankl.FiniteThreshold.Basket.total_extend
+#print axioms Frankl.FiniteThreshold.split_lists
+#print axioms Frankl.FiniteThreshold.comparison_price
+#print axioms Frankl.FiniteThreshold.pay_left
+#print axioms Frankl.FiniteThreshold.pay_right
+#print axioms Frankl.FiniteThreshold.local_prices
+#print axioms Frankl.FiniteThreshold.list_prices
+#print axioms Frankl.FiniteThreshold.Basket.count_join
+#print axioms Frankl.FiniteThreshold.Basket.matching
+#print axioms Frankl.FiniteThreshold.Basket.distribute
+#print axioms Frankl.FiniteThreshold.LabelRow.live_nonempty
+#print axioms Frankl.FiniteThreshold.active_count
+#print axioms Frankl.FiniteThreshold.loc_price
+#print axioms Frankl.FiniteThreshold.loc_size
+#print axioms Frankl.FiniteThreshold.allowed_singletons
+#print axioms Frankl.FiniteThreshold.assign
+#print axioms Frankl.FiniteThreshold.loc_fee
+#print axioms Frankl.FiniteThreshold.empty_capacity
+#print axioms Frankl.FiniteThreshold.respects_lists
+#print axioms Frankl.FiniteThreshold.price_exists
+#print axioms Frankl.FiniteThreshold.LocalRows.slice_price
+#print axioms Frankl.FiniteThreshold.LocalRows.row_score
+#print axioms Frankl.FiniteThreshold.LocalRows.point_score
+#print axioms Frankl.FiniteThreshold.limits_of_price
+#print axioms Frankl.FiniteThreshold.price_iff
+#print axioms Frankl.FiniteThreshold.Basket.pair_sum
+#print axioms Frankl.FiniteThreshold.empty_menu
+#print axioms Frankl.FiniteThreshold.menu_cap
+#print axioms Frankl.FiniteThreshold.majorant_range
+#print axioms Frankl.FiniteThreshold.raises
+#print axioms Frankl.FiniteThreshold.majorant_super
+#print axioms Frankl.FiniteThreshold.closure_price
+#print axioms Frankl.FiniteThreshold.super_pay
+#print axioms Frankl.FiniteThreshold.price_of_super
+#print axioms Frankl.FiniteThreshold.super_iff
+#print axioms Frankl.FiniteThreshold.cash_feeds
+#print axioms Frankl.FiniteThreshold.cash_limits
+#print axioms Frankl.FiniteThreshold.cash_lower
+#print axioms Frankl.FiniteThreshold.scalar_minimum
+#print axioms Frankl.FiniteThreshold.tick_pos
+#print axioms Frankl.FiniteThreshold.tick_lt
+#print axioms Frankl.FiniteThreshold.tick_sum
+#print axioms Frankl.FiniteThreshold.LocalRows.reduced_cost
+#print axioms Frankl.FiniteThreshold.LocalRows.grid_after
+#print axioms Frankl.FiniteThreshold.LocalRows.feed_grid
+#print axioms Frankl.FiniteThreshold.grid_limits
+#print axioms Frankl.FiniteThreshold.grid_lower
+#print axioms Frankl.FiniteThreshold.restrict_grid
+#print axioms Frankl.FiniteThreshold.grid_super
+#print axioms Frankl.FiniteThreshold.price_of_grid
+#print axioms Frankl.FiniteThreshold.grid_minimum
+#print axioms Frankl.FiniteThreshold.demand_bound
+#print axioms Frankl.FiniteThreshold.code_iff
+#print axioms Frankl.FiniteThreshold.code_bound
+#print axioms Frankl.FiniteThreshold.Basket.expand
+#print axioms Frankl.FiniteThreshold.grid_lp_iff
+#print axioms Frankl.FiniteThreshold.finite_program
+#check Frankl.FiniteThreshold.next_injective
+#check Frankl.FiniteThreshold.layer_pos
+#check Frankl.FiniteThreshold.layer_next
+#check Frankl.FiniteThreshold.box_card
+#check Frankl.FiniteThreshold.box_limit
+#check Frankl.FiniteThreshold.LocalRows.cost_nonneg
+#check Frankl.FiniteThreshold.LocalRows.row_card
+#check Frankl.FiniteThreshold.LocalRows.pin_inj
+#check Frankl.FiniteThreshold.LocalRows.price_eq
+#check Frankl.FiniteThreshold.LocalRows.total
+#check Frankl.FiniteThreshold.LocalRows.bound
+#check Frankl.FiniteThreshold.LocalRows.mean_le
+#check Frankl.FiniteThreshold.local_upper
+#check Frankl.FiniteThreshold.into_local
+#check Frankl.FiniteThreshold.local_exact
+#check Frankl.FiniteThreshold.offer_empty
+#check Frankl.FiniteThreshold.chosen_bound
+#check Frankl.FiniteThreshold.adjacent_bound
+#check Frankl.FiniteThreshold.comparable
+#check Frankl.FiniteThreshold.rate_positive
+#check Frankl.FiniteThreshold.chosen_share
+#check Frankl.FiniteThreshold.LocalRows.group_bound
+#check Frankl.FiniteThreshold.LocalRows.offer_at
+#check Frankl.FiniteThreshold.LocalRows.fav_valid
+#check Frankl.FiniteThreshold.LocalRows.before
+#check Frankl.FiniteThreshold.LocalRows.afford
+#check Frankl.FiniteThreshold.LocalRows.fav_lt
+#check Frankl.FiniteThreshold.LocalRows.group_lower
+#check Frankl.FiniteThreshold.LocalRows.fav_lower
+#check Frankl.FiniteThreshold.LocalRows.menu'_valid
+#check Frankl.FiniteThreshold.LocalRows.reduced_efficient
+#check Frankl.FiniteThreshold.LocalRows.degree
+#check Frankl.FiniteThreshold.sum_integral
+#check Frankl.FiniteThreshold.sum_slack
+#check Frankl.FiniteThreshold.ceil_capacity
+#check Frankl.FiniteThreshold.LocalRows.menu_bound
+#check Frankl.FiniteThreshold.LocalRows.integer_cost
+#check Frankl.FiniteThreshold.LocalRows.round_share
+#check Frankl.FiniteThreshold.grid_subset
+#check Frankl.FiniteThreshold.grid_covers
+#check Frankl.FiniteThreshold.grid_sandwich
+#check Frankl.FiniteThreshold.grid_accuracy
+#check Frankl.FiniteThreshold.grid_limit
+#check Frankl.FiniteThreshold.payment_cont
+#check Frankl.FiniteThreshold.finite_loss
+#check Frankl.FiniteThreshold.unscaled_loss
+#check Frankl.FiniteThreshold.bounded_loss
+#check Frankl.FiniteThreshold.cap_square
+#check Frankl.FiniteThreshold.overrun_step
+#check Frankl.FiniteThreshold.play
+#check Frankl.FiniteThreshold.overrun_negative
+#check Frankl.FiniteThreshold.negative_combination
+#check Frankl.FiniteThreshold.nonnegative_prices_iff
+#check Frankl.FiniteThreshold.Basket.zero_count
+#check Frankl.FiniteThreshold.Basket.continuous
+#check Frankl.FiniteThreshold.Basket.total_extend
+#check Frankl.FiniteThreshold.split_lists
+#check Frankl.FiniteThreshold.comparison_price
+#check Frankl.FiniteThreshold.pay_left
+#check Frankl.FiniteThreshold.pay_right
+#check Frankl.FiniteThreshold.local_prices
+#check Frankl.FiniteThreshold.list_prices
+#check Frankl.FiniteThreshold.Basket.count_join
+#check Frankl.FiniteThreshold.Basket.matching
+#check Frankl.FiniteThreshold.Basket.distribute
+#check Frankl.FiniteThreshold.LabelRow.live_nonempty
+#check Frankl.FiniteThreshold.active_count
+#check Frankl.FiniteThreshold.loc_price
+#check Frankl.FiniteThreshold.loc_size
+#check Frankl.FiniteThreshold.allowed_singletons
+#check Frankl.FiniteThreshold.assign
+#check Frankl.FiniteThreshold.loc_fee
+#check Frankl.FiniteThreshold.empty_capacity
+#check Frankl.FiniteThreshold.respects_lists
+#check Frankl.FiniteThreshold.price_exists
+#check Frankl.FiniteThreshold.LocalRows.slice_price
+#check Frankl.FiniteThreshold.LocalRows.row_score
+#check Frankl.FiniteThreshold.LocalRows.point_score
+#check Frankl.FiniteThreshold.limits_of_price
+#check Frankl.FiniteThreshold.price_iff
+#check Frankl.FiniteThreshold.Basket.pair_sum
+#check Frankl.FiniteThreshold.empty_menu
+#check Frankl.FiniteThreshold.menu_cap
+#check Frankl.FiniteThreshold.majorant_range
+#check Frankl.FiniteThreshold.raises
+#check Frankl.FiniteThreshold.majorant_super
+#check Frankl.FiniteThreshold.closure_price
+#check Frankl.FiniteThreshold.super_pay
+#check Frankl.FiniteThreshold.price_of_super
+#check Frankl.FiniteThreshold.super_iff
+#check Frankl.FiniteThreshold.cash_feeds
+#check Frankl.FiniteThreshold.cash_limits
+#check Frankl.FiniteThreshold.cash_lower
+#check Frankl.FiniteThreshold.scalar_minimum
+#check Frankl.FiniteThreshold.tick_pos
+#check Frankl.FiniteThreshold.tick_lt
+#check Frankl.FiniteThreshold.tick_sum
+#check Frankl.FiniteThreshold.LocalRows.reduced_cost
+#check Frankl.FiniteThreshold.LocalRows.grid_after
+#check Frankl.FiniteThreshold.LocalRows.feed_grid
+#check Frankl.FiniteThreshold.grid_limits
+#check Frankl.FiniteThreshold.grid_lower
+#check Frankl.FiniteThreshold.restrict_grid
+#check Frankl.FiniteThreshold.grid_super
+#check Frankl.FiniteThreshold.price_of_grid
+#check Frankl.FiniteThreshold.grid_minimum
+#check Frankl.FiniteThreshold.demand_bound
+#check Frankl.FiniteThreshold.code_iff
+#check Frankl.FiniteThreshold.code_bound
+#check Frankl.FiniteThreshold.Basket.expand
+#check Frankl.FiniteThreshold.grid_lp_iff
+#check Frankl.FiniteThreshold.finite_program

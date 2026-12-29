@@ -380,3 +380,25 @@ python3 -IBS fc/weight_program.py --lp 3 27 > /tmp/triples.lp
 ```
 
 For $B=2,6,26,27$ the checker enumerates the valid rows and bounds the total score on all point paths by integer dynamic programming. It also substitutes the proposed path solution into every generated equality before normalization. For $B=27$ this includes 710 row types and 1,305 equations. Section 7 proves the unbounded part $B\ge27$ analytically. Numerical optimization is unnecessary for these claims. No assertion of practical performance at the general worst-case cutoff is made.
+
+## Independent weights
+
+[English proof](shares.md) · [中文证明](shares-zh.md) · [Real labels](../formal/Frankl/ScalarPrice.lean) · [Finite price LP](../formal/Frankl/FinitePrices.lean) · [Program](share_program.py) · [Results](share_program.txt)
+
+The 112 additional audited statements in `Frankl.FiniteThreshold` cover the independent-weight reduction, the error estimate and both minimum statements. The formal parameter `r` is $k-1$.
+
+* [BoxExtension](../formal/Frankl/BoxExtension.lean), [LocalRows](../formal/Frankl/LocalRows.lean), [LocalMean](../formal/Frankl/LocalMean.lean) and [IndependentMean](../formal/Frankl/IndependentMean.lean) prove equality of suprema. The proof of `local_exact` uses the previous integer approximation in the direction from systems to independent tables.
+* [MinimumShare](../formal/Frankl/MinimumShare.lean), [KeepPositions](../formal/Frankl/KeepPositions.lean) and [ReducedRows](../formal/Frankl/ReducedRows.lean) bound the number of assignments after one reduction. [RoundShare](../formal/Frankl/RoundShare.lean) and [GridValue](../formal/Frankl/GridValue.lean) prove the explicit grid comparison and convergence for all sufficiently large denominators.
+* [UniformLoss](../formal/Frankl/UniformLoss.lean) and [IntegralAlternative](../formal/Frankl/IntegralAlternative.lean) prove the integral alternative. [PriceLists](../formal/Frankl/PriceLists.lean), [ListComparison](../formal/Frankl/ListComparison.lean) and [ListPrices](../formal/Frankl/ListPrices.lean) turn this into simultaneous prices on arbitrary labels.
+* [AssignList](../formal/Frankl/AssignList.lean), [LabelRow](../formal/Frankl/LabelRow.lean) and [AssembleRows](../formal/Frankl/AssembleRows.lean) match labels and construct tables. [PackedPrice](../formal/Frankl/PackedPrice.lean) and [SlicePrice](../formal/Frankl/SlicePrice.lean) give the two directions. [PriceClosure](../formal/Frankl/PriceClosure.lean) constructs a superadditive majorant. [ScalarPrice](../formal/Frankl/ScalarPrice.lean) proves `scalar_minimum` for real upper labels in $[0,1)$ and all active lengths.
+* [GridFeed](../formal/Frankl/GridFeed.lean) and [GridCap](../formal/Frankl/GridCap.lean) specialize the pricing theorem to a fixed grid. [FinitePrices](../formal/Frankl/FinitePrices.lean) proves `finite_program`, the minimum over a finite list of integer linear constraints. Validity of a row code is defined by existence of a witnessing row. The file proves finiteness abstractly. The algorithm to decide membership, omit redundant constraints and generate LP text is justified separately in Sections 4 and 7.
+
+The optional right-continuity assertion, testing only full-length rows, the path formula for triples and the two-part test for four positions are written proofs. Use Python 3.10 or later from the root.
+
+```sh
+python3 -IBS fc/share_program.py | diff -u fc/share_program.txt -
+python3 -IBS fc/share_program.py --check-four
+python3 -IBS fc/share_program.py --lp 3 61 > /tmp/share61.lp
+```
+
+The first command compares the triple feasibility formula with elimination up to denominator 18. It verifies the path and integral score certificates for $1\le M\le122$, including every minimal admissible last label and all possible point totals. The output records the starts of constant ranges and the paths there. The second command compares the two four-position tests on all 20,349 sorted label lists for $2\le M\le18$. The last command emits a sample LP. Numerical solutions play no role in these proofs.

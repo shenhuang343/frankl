@@ -1,0 +1,26 @@
+M 1 path [] mean 0
+M 3 path [2] mean 1
+M 7 path [3, 6] mean 6/5
+M 8 path [4] mean 1
+M 9 path [4, 8] mean 6/5
+M 19 path [7, 11, 18] mean 9/7
+M 20 path [8, 12] mean 6/5
+M 21 path [8, 12, 19] mean 9/7
+M 23 path [9, 14] mean 6/5
+M 24 path [9, 14, 22] mean 9/7
+M 61 path [21, 30, 39, 60] mean 4/3
+M 62 path [22, 31, 41] mean 9/7
+M 67 path [23, 33, 43, 66] mean 4/3
+M 68 path [24, 34, 44] mean 9/7
+M 69 path [24, 34, 44, 67] mean 4/3
+M 70 path [24, 35, 46] mean 9/7
+M 73 path [25, 36, 47, 72] mean 4/3
+M 74 path [26, 37, 48] mean 9/7
+M 75 path [26, 37, 48, 73] mean 4/3
+M 78 path [27, 39, 51] mean 9/7
+M 79 path [27, 39, 51, 78] mean 4/3
+M 80 path [28, 40, 52] mean 9/7
+M 81 path [28, 40, 52, 79] mean 4/3
+M 86 path [30, 43, 56] mean 9/7
+M 87 path [30, 43, 56, 85] mean 4/3
+All M >= 123 follow by rounding the path at M = 61.

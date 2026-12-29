@@ -14051,6 +14051,431 @@ Frankl.FiniteThreshold.arbitrary_accuracy {r : ℕ} (h : 2 ≤ r) {ε : ℝ} (po
   ∃ B,
     Frankl.FiniteThreshold.approx r ↑B ≤ Frankl.FiniteThreshold.threshold r ∧
       Frankl.FiniteThreshold.threshold r < Frankl.FiniteThreshold.approx r ↑B + ε
+'Frankl.FiniteThreshold.next_injective' depends on axioms: [propext, Quot.sound]
+'Frankl.FiniteThreshold.layer_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.layer_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.box_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.box_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.cost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.row_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.pin_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.price_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.mean_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.local_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.into_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.local_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.offer_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.chosen_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.adjacent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.comparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.rate_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.chosen_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.group_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.offer_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.fav_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.afford' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.fav_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.group_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.fav_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.menu'_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.reduced_efficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.sum_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.sum_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.ceil_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.menu_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.integer_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.round_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.grid_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.grid_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.grid_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.grid_accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.grid_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.payment_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.finite_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.unscaled_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.bounded_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.cap_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.overrun_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.play' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.overrun_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.negative_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.nonnegative_prices_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.Basket.zero_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.Basket.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.Basket.total_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.split_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.comparison_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.pay_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.pay_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.local_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.list_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.Basket.count_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.Basket.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.Basket.distribute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LabelRow.live_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.active_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.loc_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.loc_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.allowed_singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.assign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.loc_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.empty_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.respects_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.price_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.slice_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.row_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.point_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.limits_of_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.price_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.Basket.pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.empty_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.menu_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.majorant_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.raises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.majorant_super' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.closure_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.super_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.price_of_super' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.super_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.cash_feeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.cash_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.cash_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.scalar_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.tick_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.tick_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.tick_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.reduced_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.grid_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.LocalRows.feed_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.grid_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.grid_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.restrict_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.grid_super' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.price_of_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.grid_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.demand_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.code_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.code_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.Basket.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.grid_lp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.FiniteThreshold.finite_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.FiniteThreshold.next_injective {σ : Type} [DecidableEq σ] {a : ℕ} (i : σ) :
+  Function.Injective (Frankl.FiniteThreshold.next i)
+Frankl.FiniteThreshold.layer_pos {σ : Type} [Fintype σ] {a : ℕ} {w : σ → ℝ} (h : ∀ (i : σ), 0 < w i)
+  (x : Frankl.FiniteThreshold.Box σ a) : 0 < Frankl.FiniteThreshold.layer w x
+Frankl.FiniteThreshold.layer_next {σ : Type} [Fintype σ] [DecidableEq σ] {a : ℕ} (w : σ → ℝ) (i : σ)
+  (x : Frankl.FiniteThreshold.Box σ a) :
+  Frankl.FiniteThreshold.layer w (Frankl.FiniteThreshold.next i x) = Frankl.FiniteThreshold.layer w x * w i
+Frankl.FiniteThreshold.box_card {a : ℕ} (σ : Type) [Fintype σ] [DecidableEq σ] :
+  Fintype.card (Frankl.FiniteThreshold.Box σ a) = a ^ Fintype.card σ
+Frankl.FiniteThreshold.box_limit {m n : ℝ} {d : ℕ} (h : ∀ (a : ℕ), m * ↑a ^ d ≤ n * (↑a + 1) ^ d) : m ≤ n
+Frankl.FiniteThreshold.LocalRows.cost_nonneg {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α]
+  [DecidableEq β] {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) (i : ι) : 0 ≤ p.cost i
+Frankl.FiniteThreshold.LocalRows.row_card {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  [Fintype σ] [DecidableEq σ] {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) (a : ℕ)
+  (x : β × Frankl.FiniteThreshold.Box σ a) : {j | p.row a j = x}.card = r + 1
+Frankl.FiniteThreshold.LocalRows.pin_inj {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  [Fintype σ] [DecidableEq σ] {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) (a : ℕ)
+  (x : α × Frankl.FiniteThreshold.Box σ (a + 1)) : Set.InjOn Prod.fst ↑({j ∈ p.used a | p.pin a j = x})
+Frankl.FiniteThreshold.LocalRows.price_eq {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  [Fintype σ] [DecidableEq σ] {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) (a : ℕ)
+  (j : ι × Frankl.FiniteThreshold.Box σ a) :
+  Frankl.FactorCosts.price (p.val a ∘ p.pin a) (p.take a j) = p.val a (p.pin a j) * p.cost j.1
+Frankl.FiniteThreshold.LocalRows.total {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  [Fintype σ] [DecidableEq σ] {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) (a : ℕ)
+  (x : α × Frankl.FiniteThreshold.Box σ (a + 1)) :
+  ∑ j ∈ p.used a with p.pin a j = x, Frankl.FactorCosts.price (p.val a ∘ p.pin a) (p.take a j) < p.val a x
+Frankl.FiniteThreshold.LocalRows.bound {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  [Fintype σ] [DecidableEq σ] {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) [Fintype α] [Fintype β] {v : ℝ}
+  (z : 0 < r) (d : 0 ≤ v) (u : v ∈ upperBounds (Frankl.FourLevels.nonFCMeans r)) :
+  ↑(Fintype.card β) * (↑r + 1) ≤ v * ↑(Fintype.card α)
+Frankl.FiniteThreshold.LocalRows.mean_le {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  [Fintype σ] [DecidableEq σ] {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) [Fintype α] [Fintype β]
+  (z : 2 ≤ r) [Nonempty α] : ↑(Fintype.card β) * (↑r + 1) / ↑(Fintype.card α) ≤ Frankl.FiniteThreshold.threshold r
+Frankl.FiniteThreshold.local_upper {r : ℕ} (h : 2 ≤ r) :
+  Frankl.FiniteThreshold.threshold r ∈ upperBounds (Frankl.FiniteThreshold.localValues r)
+Frankl.FiniteThreshold.into_local (r : ℕ) (B : ℝ) :
+  Frankl.FiniteThreshold.values r B ⊆ Frankl.FiniteThreshold.localValues r
+Frankl.FiniteThreshold.local_exact {r : ℕ} (h : 2 ≤ r) :
+  IsLUB (Frankl.FiniteThreshold.localValues r) (Frankl.FiniteThreshold.threshold r)
+Frankl.FiniteThreshold.offer_empty.{u_1} {α : Type u_1} [DecidableEq α] {X W : Finset α} (h : W ⊆ X) (y : α → ℝ) :
+  Frankl.DegreeBound.den W.card * Frankl.DegreeBound.rate y X ≤ ∑ i ∈ W, y i
+Frankl.FiniteThreshold.chosen_bound.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {i : α} {y : α → ℝ}
+  (h : X.Nonempty) (z : i ∈ Frankl.DegreeBound.petal y X) :
+  y i ≤ 2 ^ ((Frankl.DegreeBound.petal y X).erase i).card * Frankl.DegreeBound.rate y X
+Frankl.FiniteThreshold.adjacent_bound.{u_1} {α : Type u_1} [DecidableEq α] {X U : Finset α} {j : α} {y : α → ℝ}
+  (h : X.Nonempty) (e : X ⊆ U) (v : j ∈ Frankl.DegreeBound.petal y X)
+  (z : Frankl.DegreeBound.rate y (U.erase j) < y j) :
+  2 ^ ((Frankl.DegreeBound.petal y X).erase j).card * Frankl.DegreeBound.rate y (U.erase j) <
+    Frankl.DegreeBound.den (Frankl.DegreeBound.petal y X).card * Frankl.DegreeBound.rate y X
+Frankl.FiniteThreshold.comparable.{u_1} {α : Type u_1} [DecidableEq α] {X U : Finset α} {j : α} {r : ℕ} {y : α → ℝ}
+  (h : X.Nonempty) (e : X ⊆ U) (z : Frankl.DegreeBound.rate y (U.erase j) < y j) (a : 0 < Frankl.DegreeBound.rate y X)
+  (l : X.card = r + 1) (m : 0 < r) :
+  2 ^ r * Frankl.DegreeBound.rate y (U.erase j) < Frankl.DegreeBound.den (r + 1) * Frankl.DegreeBound.rate y X
+Frankl.FiniteThreshold.rate_positive.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {y : α → ℝ} (h : X.Nonempty)
+  (v : ∀ i ∈ X, 0 < y i) : 0 < Frankl.DegreeBound.rate y X
+Frankl.FiniteThreshold.chosen_share.{u_1} {α : Type u_1} [DecidableEq α] {U : Finset α} {i j : α} {r : ℕ} {y : α → ℝ}
+  (u : U.card = r + 1) (h : 2 ≤ r) (v : ∀ i ∈ U, 0 < y i) (z : ∀ i ∈ U, Frankl.DegreeBound.rate y (U.erase i) < y i)
+  (b : j ∈ U) (c : i ∈ Frankl.DegreeBound.petal y (U.erase j)) :
+  y i < Frankl.DegreeBound.den r * Frankl.DegreeBound.rate y (U.erase i)
+Frankl.FiniteThreshold.LocalRows.group_bound {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α]
+  [DecidableEq β] {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) (y : β) : (p.group y).card ≤ r + 1
+Frankl.FiniteThreshold.LocalRows.offer_at {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) (i : ι) : p.menu i ⊆ (p.group (p.line i)).erase i
+Frankl.FiniteThreshold.LocalRows.fav_valid {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) (i : ι) :
+  (p.fav i).Nonempty ∧
+    p.fav i ⊆ (p.group (p.line i)).erase i ∧
+      Frankl.FactorCosts.price (p.w ∘ p.slot) (p.fav i) ≤ Frankl.FactorCosts.price (p.w ∘ p.slot) (p.menu i)
+Frankl.FiniteThreshold.LocalRows.before {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) : p.keep ⊆ p.live
+Frankl.FiniteThreshold.LocalRows.afford {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) (i : ι) (h : i ∈ p.live) : p.cost i < 1
+Frankl.FiniteThreshold.LocalRows.fav_lt {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) (x : β) (i : ι) (h : i ∈ p.group x) :
+  Frankl.DegreeBound.rate (p.w ∘ p.slot) ((p.group x).erase i) < p.w (p.slot i)
+Frankl.FiniteThreshold.LocalRows.group_lower {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α]
+  [DecidableEq β] {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) (x : β) (i : ι) (h : i ∈ p.group x) :
+  3 ≤ (p.group x).card
+Frankl.FiniteThreshold.LocalRows.fav_lower {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) (i : ι) (h : i ∈ p.keep) :
+  p.w (p.slot i) < Frankl.DegreeBound.den r * Frankl.FactorCosts.price (p.w ∘ p.slot) (p.fav i)
+Frankl.FiniteThreshold.LocalRows.menu'_valid {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α]
+  [DecidableEq β] {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) (i : ι) :
+  (p.menu' i).Nonempty ∧ p.menu' i ⊆ p.keep ∧ ∀ j ∈ p.menu' i, p.line j = p.line i ∧ j ≠ i
+Frankl.FiniteThreshold.LocalRows.reduced_efficient {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α]
+  [DecidableEq β] {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) : p.reduced.efficient
+Frankl.FiniteThreshold.LocalRows.degree {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) (z : 2 ≤ r) (g : p.efficient) (x : α) :
+  ↑{i ∈ p.live | p.pt i = x}.card < Frankl.DegreeBound.den r
+Frankl.FiniteThreshold.sum_integral.{u_1} {α : Type u_1} {X : Finset α} {g : α → ℝ} (e : ∀ i ∈ X, ∃ n, g i = ↑n) :
+  ∃ n, ∑ i ∈ X, g i = ↑n
+Frankl.FiniteThreshold.sum_slack.{u_1} {α : Type u_1} {X : Finset α} {T : ℝ} {g : α → ℝ} (z : 0 < T) (u : ∃ n, T = ↑n)
+  (e : ∀ i ∈ X, ∃ n, T * g i = ↑n) (s : ∑ i ∈ X, g i < 1) : T * ∑ i ∈ X, g i + 1 ≤ T
+Frankl.FiniteThreshold.ceil_capacity.{u_1} {α : Type u_1} {X : Finset α} {T : ℝ} {M : ℕ} {g : α → ℝ} (z : 0 < T)
+  (u : ∃ n, T = ↑n) (e : ∀ i ∈ X, ∃ n, T * g i = ↑n) (v : ∀ i ∈ X, 0 ≤ g i) (s : ∑ i ∈ X, g i < 1)
+  (l : ↑X.card * T < ↑M) : ∑ i ∈ X, ⌈↑M * g i⌉₊ < M
+Frankl.FiniteThreshold.LocalRows.menu_bound {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) (i : ι) : 0 < (p.menu i).card ∧ (p.menu i).card ≤ r
+Frankl.FiniteThreshold.LocalRows.integer_cost {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α]
+  [DecidableEq β] {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) {q B : ℝ} {w : α → ℝ}
+  (c : Frankl.FiniteThreshold.Common q r) (v : ∀ (i : ι), p.w (p.slot i) = w (p.pt i))
+  (a : ∀ (x : α), ∃ n, w x = ↑n ∧ ↑n ≤ B) (i : ι) : ∃ m, q * w (p.pt i) * p.cost i = ↑m
+Frankl.FiniteThreshold.LocalRows.round_share {M : ℕ} {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α]
+  [DecidableEq β] {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) {q B : ℝ} {w : α → ℝ} (h : 2 ≤ r)
+  (c : Frankl.FiniteThreshold.Common q r) (f : p.efficient) (v : ∀ (i : ι), p.w (p.slot i) = w (p.pt i))
+  (a : ∀ (x : α), 0 < w x ∧ ∃ n, w x = ↑n ∧ ↑n ≤ B) (g : Frankl.DegreeBound.den r * (q * B) ≤ ↑M) : p.grid M
+Frankl.FiniteThreshold.grid_subset (r M : ℕ) :
+  Frankl.FiniteThreshold.gridValues r M ⊆ Frankl.FiniteThreshold.localValues r
+Frankl.FiniteThreshold.grid_covers {r M : ℕ} {q B : ℝ} (h : 2 ≤ r) (c : Frankl.FiniteThreshold.Common q r)
+  (g : Frankl.DegreeBound.den r * (q * B) ≤ ↑M) :
+  Frankl.FiniteThreshold.values r B ⊆ Frankl.FiniteThreshold.gridValues r M
+Frankl.FiniteThreshold.grid_sandwich {r M : ℕ} {q B : ℝ} (h : 2 ≤ r) (c : Frankl.FiniteThreshold.Common q r)
+  (g : Frankl.DegreeBound.den r * (q * B) ≤ ↑M) :
+  Frankl.FiniteThreshold.approx r B ≤ Frankl.FiniteThreshold.gridMean r M ∧
+    Frankl.FiniteThreshold.gridMean r M ≤ Frankl.FiniteThreshold.threshold r
+Frankl.FiniteThreshold.grid_accuracy {r M a t : ℕ} {q : ℝ} (h : 2 ≤ r) (c : Frankl.FiniteThreshold.Common q r)
+  (z : 0 < a) (e : a ≤ 2 ^ t) (g : Frankl.DegreeBound.den r * (q * Frankl.FiniteThreshold.ceiling r a t q) ≤ ↑M) :
+  Frankl.FiniteThreshold.gridMean r M ≤ Frankl.FiniteThreshold.threshold r ∧
+    Frankl.FiniteThreshold.threshold r ≤
+      Frankl.FiniteThreshold.gridMean r M + (Frankl.DegreeBound.den r / ↑r + 2 * (↑r + 1)) / ↑a
+Frankl.FiniteThreshold.grid_limit {r : ℕ} (h : 2 ≤ r) :
+  Filter.Tendsto (Frankl.FiniteThreshold.gridMean r) Filter.atTop (nhds (Frankl.FiniteThreshold.threshold r))
+Frankl.FiniteThreshold.payment_cont {T : Type} [Fintype T] (f : T → ℝ) : Continuous fun p => ∑ i, p i * f i
+Frankl.FiniteThreshold.finite_loss.{u_2} {T : Type} {E : Type u_2} [Fintype T] [DecidableEq T] [Nonempty T]
+  {L : E → T → ℝ} (h : ∀ p ∈ Frankl.SingleFace.simplex Finset.univ, ∃ j, ∑ i, p i * L j i < 0) :
+  ∃ F, F.Nonempty ∧ ∃ u, 0 < u ∧ ∀ p ∈ Frankl.SingleFace.simplex Finset.univ, ∃ j ∈ F, ∑ i, p i * L j i ≤ -u
+Frankl.FiniteThreshold.unscaled_loss.{u_2} {T : Type} {E : Type u_2} [Fintype T] {L : E → T → ℝ} {u : ℝ} {F : Finset E}
+  (l : F.Nonempty) (h : ∀ p ∈ Frankl.SingleFace.simplex Finset.univ, ∃ j ∈ F, ∑ i, p i * L j i ≤ -u) (z : T → ℝ)
+  (g : ∀ (i : T), 0 ≤ z i) : ∃ j ∈ F, ∑ i, z i * (L j i + u) ≤ 0
+Frankl.FiniteThreshold.bounded_loss.{u_2} {T : Type} {E : Type u_2} [Fintype T] [DecidableEq T] [Nonempty T]
+  {L : E → T → ℝ} (h : ∀ p ∈ Frankl.SingleFace.simplex Finset.univ, ∃ j, ∑ i, p i * L j i < 0) :
+  ∃ u b,
+    0 < u ∧ 0 ≤ b ∧ ∀ (z : T → ℝ), (∀ (i : T), 0 ≤ z i) → ∃ j, ∑ i, z i * (L j i + u) ≤ 0 ∧ ∑ i, (L j i + u) ^ 2 ≤ b
+Frankl.FiniteThreshold.cap_square (x y : ℝ) : max (x + y) 0 ^ 2 ≤ max x 0 ^ 2 + 2 * max x 0 * y + y ^ 2
+Frankl.FiniteThreshold.overrun_step {T : Type} [Fintype T] {b : ℝ} {x y : T → ℝ} (m : ∑ i, max (x i) 0 * y i ≤ 0)
+  (v : ∑ i, y i ^ 2 ≤ b) : (Frankl.FiniteThreshold.overrun fun i => x i + y i) ≤ Frankl.FiniteThreshold.overrun x + b
+Frankl.FiniteThreshold.play.{u_2} {T : Type} {E : Type u_2} [Fintype T] {L : E → T → ℝ} {u b : ℝ}
+  (c : Frankl.FiniteThreshold.control L u b) (n : ℕ) :
+  ∃ f, Frankl.FiniteThreshold.overrun (Frankl.FiniteThreshold.loadAt L u f) ≤ ↑n * b
+Frankl.FiniteThreshold.overrun_negative.{u_2} {T : Type} {E : Type u_2} [Fintype T] {L : E → T → ℝ} {u b : ℝ} {n : ℕ}
+  {f : Fin n → E} (z : 0 < u) (a : 0 ≤ b) (e : b / u ^ 2 < ↑n)
+  (h : Frankl.FiniteThreshold.overrun (Frankl.FiniteThreshold.loadAt L u f) ≤ ↑n * b) (i : T) : ∑ j, L (f j) i < 0
+Frankl.FiniteThreshold.negative_combination.{u_2} {T : Type} {E : Type u_2} [Fintype T] {L : E → T → ℝ} [DecidableEq T]
+  [Nonempty T] (h : ¬∃ p ∈ Frankl.SingleFace.simplex Finset.univ, ∀ (j : E), 0 ≤ ∑ i, p i * L j i) :
+  ∃ n f, ∀ (i : T), ∑ j, L (f j) i < 0
+Frankl.FiniteThreshold.nonnegative_prices_iff.{u_2} {T : Type} {E : Type u_2} [Fintype T] {L : E → T → ℝ}
+  [DecidableEq T] [Nonempty T] :
+  (∃ p ∈ Frankl.SingleFace.simplex Finset.univ, ∀ (j : E), 0 ≤ ∑ i, p i * L j i) ↔
+    ∀ (n : ℕ) (f : Fin n → E), ∃ i, 0 ≤ ∑ j, L (f j) i
+Frankl.FiniteThreshold.Basket.zero_count {T : Type} [DecidableEq T] (x : Frankl.FiniteThreshold.Basket T) {t : T}
+  (h : t ∉ x.labels) : x.count t = 0
+Frankl.FiniteThreshold.Basket.continuous {T : Type} (x : Frankl.FiniteThreshold.Basket T) : Continuous x.total
+Frankl.FiniteThreshold.Basket.total_extend {T : Type} [DecidableEq T] {S : Finset T}
+  (x : Frankl.FiniteThreshold.Basket T) (p : ↥S → ℝ) :
+  x.total (Frankl.FiniteThreshold.extendZero S p) = ∑ t, p t * ↑(x.count ↑t)
+Frankl.FiniteThreshold.split_lists.{u_2, u_3} {R : Type u_2} {C : Type u_3} {n : ℕ} (f : Fin n → R ⊕ C)
+  (g : R ⊕ C → ℝ) :
+  ∑ i, g (f i) =
+    ∑ i, g (Sum.inl (Frankl.FiniteThreshold.lvalue f i)) + ∑ i, g (Sum.inr (Frankl.FiniteThreshold.rvalue f i))
+Frankl.FiniteThreshold.comparison_price.{u_2, u_3} {T : Type} [DecidableEq T] {R : Type u_2} {C : Type u_3}
+  {d : R → Frankl.FiniteThreshold.Basket T} {b : C → Frankl.FiniteThreshold.Basket T} {k v : ℝ} (S : Finset T)
+  (h : Frankl.FiniteThreshold.Respects d b k v) :
+  ∃ p ∈ Frankl.SingleFace.simplex Finset.univ,
+    ∀ (l : Frankl.FiniteThreshold.Inside d S ⊕ C), 0 ≤ ∑ i, p i * Frankl.FiniteThreshold.balance d b k v S l i
+Frankl.FiniteThreshold.pay_left.{u_2, u_3} {T : Type} [DecidableEq T] {R : Type u_2} {C : Type u_3}
+  {d : R → Frankl.FiniteThreshold.Basket T} {b : C → Frankl.FiniteThreshold.Basket T} {k v : ℝ} {S : Finset T}
+  {p : Option ↥S → ℝ} (i : Frankl.FiniteThreshold.Inside d S) :
+  ∑ t, p t * Frankl.FiniteThreshold.balance d b k v S (Sum.inl i) t =
+    (d ↑i).total (Frankl.FiniteThreshold.extendZero S fun t => p (some t)) - k * p none
+Frankl.FiniteThreshold.pay_right.{u_2, u_3} {T : Type} [DecidableEq T] {R : Type u_2} {C : Type u_3}
+  {d : R → Frankl.FiniteThreshold.Basket T} {b : C → Frankl.FiniteThreshold.Basket T} {k v : ℝ} {S : Finset T}
+  {p : Option ↥S → ℝ} (j : C) :
+  ∑ t, p t * Frankl.FiniteThreshold.balance d b k v S (Sum.inr j) t =
+    v * p none - (b j).total (Frankl.FiniteThreshold.extendZero S fun t => p (some t))
+Frankl.FiniteThreshold.local_prices.{u_2, u_3} {T : Type} [DecidableEq T] {R : Type u_2} {C : Type u_3}
+  {d : R → Frankl.FiniteThreshold.Basket T} {b : C → Frankl.FiniteThreshold.Basket T} {k v : ℝ}
+  (h : Frankl.FiniteThreshold.Respects d b k v) (a : Frankl.FiniteThreshold.Singles b) (S : Finset T) :
+  ∃ p ∈ Set.Icc 0 fun x => v, (∀ (i : R), (d i).labels ⊆ S → k ≤ (d i).total p) ∧ ∀ (j : C), (b j).total p ≤ v
+Frankl.FiniteThreshold.list_prices.{u_2, u_3} {T : Type} [DecidableEq T] {R : Type u_2} {C : Type u_3}
+  {d : R → Frankl.FiniteThreshold.Basket T} {b : C → Frankl.FiniteThreshold.Basket T} {k v : ℝ}
+  (h : Frankl.FiniteThreshold.Respects d b k v) (a : Frankl.FiniteThreshold.Singles b) :
+  ∃ p, Frankl.FiniteThreshold.ValidPrice d b k v p
+Frankl.FiniteThreshold.Basket.count_join {T : Type} [DecidableEq T] {I : Type} [Fintype I]
+  (f : I → Frankl.FiniteThreshold.Basket T) (t : T) :
+  (Frankl.FiniteThreshold.Basket.join f).count t = ∑ i, (f i).count t
+Frankl.FiniteThreshold.Basket.matching {T : Type} [DecidableEq T] {x y : Frankl.FiniteThreshold.Basket T}
+  (h : ∀ (t : T), x.count t ≤ y.count t) : ∃ e, ∀ (i : x.slots), y.draw (e i) = x.draw i
+Frankl.FiniteThreshold.Basket.distribute {T : Type} [DecidableEq T] {I : Type} [Fintype I]
+  {x : Frankl.FiniteThreshold.Basket T} [DecidableEq I] {c : T → ℝ} {f : I → Frankl.FiniteThreshold.Basket T}
+  (h : ∀ (t : T), x.count t ≤ ∑ i, (f i).count t) (a : ∀ (t : T), 0 ≤ c t) :
+  ∃ g, ∀ (i : I), ∑ j with g j = i, c (x.draw j) ≤ (f i).total c
+Frankl.FiniteThreshold.LabelRow.live_nonempty {T : Type} {c : T → ℝ} {r : ℕ} (e : Frankl.FiniteThreshold.LabelRow r c) :
+  e.live.Nonempty
+Frankl.FiniteThreshold.active_count {T : Type} {c : T → ℝ} {r : ℕ} {I : Type} [Fintype I]
+  (f : I → Frankl.FiniteThreshold.LabelRow r c) [DecidableEq T] (t : T) :
+  (Frankl.FiniteThreshold.activeList f).count t = ∑ i, (f i).demand.count t
+Frankl.FiniteThreshold.loc_price {T : Type} {c : T → ℝ} {r : ℕ} {I : Type} [DecidableEq I]
+  (f : I → Frankl.FiniteThreshold.LabelRow r c) (j : Frankl.FiniteThreshold.Locations f) :
+  Frankl.FactorCosts.price (Frankl.FiniteThreshold.locWeight f) (Frankl.FiniteThreshold.locChoice f j) =
+    Frankl.FactorCosts.price (f j.fst).w ((f j.fst).menu j.snd)
+Frankl.FiniteThreshold.loc_size {T : Type} {c : T → ℝ} {r : ℕ} {I : Type} [Fintype I] [DecidableEq I]
+  (f : I → Frankl.FiniteThreshold.LabelRow r c) (i : I) : {j | j.fst = i}.card = r + 1
+Frankl.FiniteThreshold.allowed_singletons {T : Type} {c : T → ℝ} (h : ∀ (t : T), c t < 1) :
+  Frankl.FiniteThreshold.Singles fun x => ↑x
+Frankl.FiniteThreshold.assign {T : Type} {c : T → ℝ} {r : ℕ} {I J : Type} [Fintype I] [DecidableEq I] [Fintype J]
+  [DecidableEq J] (f : I → Frankl.FiniteThreshold.LabelRow r c) [DecidableEq T] [Nonempty J]
+  (g : J → Frankl.FiniteThreshold.Allowed c) (a : ∀ (t : T), 0 ≤ c t)
+  (h : ∀ (t : T), ∑ i, (f i).demand.count t ≤ ∑ j, (↑(g j)).count t) :
+  ∃ owner, ∀ (x : J), ∑ j ∈ Frankl.FiniteThreshold.keepLoc f with owner j = x, c (Frankl.FiniteThreshold.atLoc f j) < 1
+Frankl.FiniteThreshold.loc_fee {T : Type} {c : T → ℝ} {r : ℕ} {I : Type} [DecidableEq I]
+  (f : I → Frankl.FiniteThreshold.LabelRow r c) (j : Frankl.FiniteThreshold.Locations f) (a : j.snd ∈ (f j.fst).live) :
+  Frankl.FactorCosts.price (Frankl.FiniteThreshold.locWeight f ∘ id) (Frankl.FiniteThreshold.locChoice f j) /
+      Frankl.FiniteThreshold.locWeight f j ≤
+    c (Frankl.FiniteThreshold.atLoc f j)
+Frankl.FiniteThreshold.empty_capacity {T : Type} [DecidableEq T] {c : T → ℝ} {r : ℕ} {A B : Type} [Fintype A]
+  [Fintype B] [IsEmpty B] (f : A → Frankl.FiniteThreshold.LabelRow r c) (g : B → Frankl.FiniteThreshold.Allowed c)
+  (h : ∀ (t : T), ∑ i, (f i).demand.count t ≤ ∑ j, (↑(g j)).count t) : IsEmpty A
+Frankl.FiniteThreshold.respects_lists {T : Type} [DecidableEq T] {c : T → ℝ} {r : ℕ} {v : ℝ}
+  (h : Frankl.FiniteThreshold.Limits r c v) (a : ∀ (t : T), 0 ≤ c t) :
+  Frankl.FiniteThreshold.Respects (fun x => x.demand) (fun x => ↑x) (↑r + 1) v
+Frankl.FiniteThreshold.price_exists {T : Type} [DecidableEq T] {c : T → ℝ} {r : ℕ} {v : ℝ}
+  (h : Frankl.FiniteThreshold.Limits r c v) (a : ∀ (t : T), 0 ≤ c t) (g : ∀ (t : T), c t < 1) :
+  ∃ p, Frankl.FiniteThreshold.Prices r c p v
+Frankl.FiniteThreshold.LocalRows.slice_price {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α]
+  [DecidableEq β] {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) (x : β) (i : { i // p.line i = x }) :
+  Frankl.FactorCosts.price (fun j => p.w (p.slot ↑j)) (Finset.subtype (fun j => p.line j = x) (p.menu ↑i)) =
+    Frankl.FactorCosts.price (p.w ∘ p.slot) (p.menu ↑i)
+Frankl.FiniteThreshold.LocalRows.row_score {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) {T : Type} {c q : T → ℝ} {v : ℝ} {l : ι → T}
+  (a : Frankl.FiniteThreshold.Prices r c q v) (h : ∀ i ∈ p.live, p.cost i ≤ c (l i)) (x : β) :
+  ↑r + 1 ≤ ∑ i ∈ p.live with p.line i = x, q (l i)
+Frankl.FiniteThreshold.LocalRows.point_score {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α]
+  [DecidableEq β] {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) {T : Type} {c q : T → ℝ} {v : ℝ} {l : ι → T}
+  (a : Frankl.FiniteThreshold.Prices r c q v) (u : ∀ (x : α), ∑ i ∈ p.live with p.pt i = x, c (l i) < 1) (x : α) :
+  ∑ i ∈ p.live with p.pt i = x, q (l i) ≤ v
+Frankl.FiniteThreshold.limits_of_price {r : ℕ} {T : Type} {c q : T → ℝ} {v : ℝ}
+  (a : Frankl.FiniteThreshold.Prices r c q v) : Frankl.FiniteThreshold.Limits r c v
+Frankl.FiniteThreshold.price_iff {r : ℕ} {T : Type} {c : T → ℝ} {v : ℝ} [DecidableEq T] (h : ∀ (t : T), 0 ≤ c t)
+  (u : ∀ (t : T), c t < 1) : Frankl.FiniteThreshold.Limits r c v ↔ ∃ q, Frankl.FiniteThreshold.Prices r c q v
+Frankl.FiniteThreshold.Basket.pair_sum {T : Type} (a b : Frankl.FiniteThreshold.Basket T) (q : T → ℝ) :
+  (a.pair b).total q = a.total q + b.total q
+Frankl.FiniteThreshold.empty_menu {T : Type} {x : ℝ} (c q : T → ℝ) (h : 0 ≤ x) :
+  0 ∈ Frankl.FiniteThreshold.menuValues c q x
+Frankl.FiniteThreshold.menu_cap {T : Type} {c q : T → ℝ} {r : ℕ} {v x : ℝ} (p : Frankl.FiniteThreshold.Prices r c q v)
+  (u : x < 1) : v ∈ upperBounds (Frankl.FiniteThreshold.menuValues c q x)
+Frankl.FiniteThreshold.majorant_range {T : Type} {c q : T → ℝ} {r : ℕ} {v x : ℝ}
+  (p : Frankl.FiniteThreshold.Prices r c q v) (t : 0 ≤ x) (u : x < 1) :
+  0 ≤ Frankl.FiniteThreshold.majorant c q x ∧ Frankl.FiniteThreshold.majorant c q x ≤ v
+Frankl.FiniteThreshold.raises {T : Type} {c q : T → ℝ} {r : ℕ} {v : ℝ} (p : Frankl.FiniteThreshold.Prices r c q v)
+  (w : T) (h : c w < 1) : q w ≤ Frankl.FiniteThreshold.majorant c q (c w)
+Frankl.FiniteThreshold.majorant_super {T : Type} {c q : T → ℝ} {r : ℕ} {v x y : ℝ}
+  (p : Frankl.FiniteThreshold.Prices r c q v) (t : 0 ≤ x) (u : 0 ≤ y) (e : x + y < 1) :
+  Frankl.FiniteThreshold.majorant c q x + Frankl.FiniteThreshold.majorant c q y ≤
+    Frankl.FiniteThreshold.majorant c q (x + y)
+Frankl.FiniteThreshold.closure_price {T : Type} {c q : T → ℝ} {r : ℕ} {v : ℝ} (h : ∀ (t : T), c t < 1)
+  (p : Frankl.FiniteThreshold.Prices r c q v) :
+  Frankl.FiniteThreshold.SuperPrice r c (Frankl.FiniteThreshold.majorant c q) v
+Frankl.FiniteThreshold.super_pay.{u_1} {α : Type u_1} {S : Finset α} {T : Type} {c : T → ℝ} {r : ℕ} {v : ℝ} {g : ℝ → ℝ}
+  (p : Frankl.FiniteThreshold.SuperPrice r c g v) (z : α → ℝ) (w : ∀ (i : α), 0 ≤ z i) (h : ∑ i ∈ S, z i < 1) :
+  ∑ i ∈ S, g (z i) ≤ g (∑ i ∈ S, z i)
+Frankl.FiniteThreshold.price_of_super {T : Type} {c : T → ℝ} {r : ℕ} {v : ℝ} {g : ℝ → ℝ} (a : ∀ (t : T), 0 ≤ c t)
+  (h : ∀ (t : T), c t < 1) (p : Frankl.FiniteThreshold.SuperPrice r c g v) : Frankl.FiniteThreshold.Prices r c (g ∘ c) v
+Frankl.FiniteThreshold.super_iff {T : Type} {c : T → ℝ} {r : ℕ} {v : ℝ} [DecidableEq T] (a : ∀ (t : T), 0 ≤ c t)
+  (h : ∀ (t : T), c t < 1) : Frankl.FiniteThreshold.Limits r c v ↔ ∃ g, Frankl.FiniteThreshold.SuperPrice r c g v
+Frankl.FiniteThreshold.cash_feeds {r : ℕ} {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) : Frankl.FiniteThreshold.Feeds Frankl.FiniteThreshold.cash p
+Frankl.FiniteThreshold.cash_limits {r : ℕ} (h : 2 ≤ r) :
+  Frankl.FiniteThreshold.Limits r Frankl.FiniteThreshold.cash (Frankl.FiniteThreshold.threshold r)
+Frankl.FiniteThreshold.cash_lower {r : ℕ} {v : ℝ} (h : 2 ≤ r)
+  (u : Frankl.FiniteThreshold.Limits r Frankl.FiniteThreshold.cash v) (a : 0 ≤ v) :
+  Frankl.FiniteThreshold.threshold r ≤ v
+Frankl.FiniteThreshold.scalar_minimum {r : ℕ} (h : 2 ≤ r) :
+  IsLeast {v | ∃ g, Frankl.FiniteThreshold.SuperPrice r Frankl.FiniteThreshold.cash g v}
+    (Frankl.FiniteThreshold.threshold r)
+Frankl.FiniteThreshold.tick_pos {M : ℕ} (i : Fin M) : 0 ≤ Frankl.FiniteThreshold.tick M i
+Frankl.FiniteThreshold.tick_lt {M : ℕ} (i : Fin M) : Frankl.FiniteThreshold.tick M i < 1
+Frankl.FiniteThreshold.tick_sum {α : Type} {M : ℕ} (z : 0 < M) (S : Finset α) (l : α → Fin M) :
+  ∑ i ∈ S, Frankl.FiniteThreshold.tick M (l i) < 1 ↔ ∑ i ∈ S, ↑(l i) < M
+Frankl.FiniteThreshold.LocalRows.reduced_cost {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α]
+  [DecidableEq β] {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) (i : ι) (h : i ∈ p.live) :
+  p.reduced.cost i ≤ p.cost i
+Frankl.FiniteThreshold.LocalRows.grid_after {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) {M : ℕ} (z : 0 < M)
+  (h : Frankl.FiniteThreshold.Feeds (Frankl.FiniteThreshold.tick M) p) : p.reduced.grid M
+Frankl.FiniteThreshold.LocalRows.feed_grid {ι α β σ : Type} [Fintype ι] [DecidableEq ι] [DecidableEq α] [DecidableEq β]
+  {r : ℕ} (p : Frankl.FiniteThreshold.LocalRows r ι α β σ) {M : ℕ} (z : 0 < M) (g : p.grid M) :
+  Frankl.FiniteThreshold.Feeds (Frankl.FiniteThreshold.tick M) p
+Frankl.FiniteThreshold.grid_limits {r M : ℕ} (h : 2 ≤ r) (z : 0 < M) :
+  Frankl.FiniteThreshold.Limits r (Frankl.FiniteThreshold.tick M) (Frankl.FiniteThreshold.gridMean r M)
+Frankl.FiniteThreshold.grid_lower {r M : ℕ} {v : ℝ} (z : 0 < M)
+  (u : Frankl.FiniteThreshold.Limits r (Frankl.FiniteThreshold.tick M) v) (a : 0 ≤ v) :
+  Frankl.FiniteThreshold.gridMean r M ≤ v
+Frankl.FiniteThreshold.restrict_grid {r M : ℕ} {v : ℝ} {g : ℝ → ℝ}
+  (a : Frankl.FiniteThreshold.SuperPrice r (Frankl.FiniteThreshold.tick M) g v) :
+  Frankl.FiniteThreshold.GridPrice r (g ∘ Frankl.FiniteThreshold.tick M) v
+Frankl.FiniteThreshold.grid_super.{u_1} {α : Type u_1} {S : Finset α} {r M : ℕ} {v : ℝ} {p : Fin M → ℝ}
+  (a : Frankl.FiniteThreshold.GridPrice r p v) (q : α → Fin M) (h : ∑ i ∈ S, ↑(q i) < M) :
+  ∑ i ∈ S, p (q i) ≤ p ⟨∑ i ∈ S, ↑(q i), h⟩
+Frankl.FiniteThreshold.price_of_grid {r M : ℕ} {v : ℝ} {p : Fin M → ℝ} (z : 0 < M)
+  (a : Frankl.FiniteThreshold.GridPrice r p v) : Frankl.FiniteThreshold.Prices r (Frankl.FiniteThreshold.tick M) p v
+Frankl.FiniteThreshold.grid_minimum {r M : ℕ} (h : 2 ≤ r) (z : 0 < M) :
+  IsLeast {v | ∃ p, Frankl.FiniteThreshold.GridPrice r p v} (Frankl.FiniteThreshold.gridMean r M)
+Frankl.FiniteThreshold.demand_bound {r M : ℕ} (e : Frankl.FiniteThreshold.LabelRow r (Frankl.FiniteThreshold.tick M))
+  (i : Fin M) : e.demand.count i < r + 2
+Frankl.FiniteThreshold.code_iff {r M : ℕ} {w : Fin M → Fin (r + 2)} :
+  w ∈ Frankl.FiniteThreshold.validCodes r M ↔ ∃ e, Frankl.FiniteThreshold.integerRow e = w
+Frankl.FiniteThreshold.code_bound (r M : ℕ) : (Frankl.FiniteThreshold.validCodes r M).card ≤ (r + 2) ^ M
+Frankl.FiniteThreshold.Basket.expand {T : Type} [Fintype T] [DecidableEq T] (x : Frankl.FiniteThreshold.Basket T)
+  (p : T → ℝ) : x.total p = ∑ i, ↑(x.count i) * p i
+Frankl.FiniteThreshold.grid_lp_iff {r M : ℕ} {v : ℝ} {p : Fin M → ℝ} :
+  Frankl.FiniteThreshold.GridPrice r p v ↔ Frankl.FiniteThreshold.GridLP r p v
+Frankl.FiniteThreshold.finite_program {r M : ℕ} (h : 2 ≤ r) (z : 0 < M) :
+  IsLeast {v | ∃ p, Frankl.FiniteThreshold.GridLP r p v} (Frankl.FiniteThreshold.gridMean r M)
 replaying Frankl
 replaying Frankl.RealizedCritical
 replaying Frankl.SignalSign
@@ -14063,6 +14488,7 @@ replaying Frankl.FourRealization
 replaying Frankl.RoundedScores
 replaying Frankl.MassLines
 replaying Frankl.SecondMargins
+replaying Frankl.ListComparison
 replaying Frankl.CouplingCost
 replaying Frankl.CommonSlope
 replaying Frankl.First
@@ -14073,6 +14499,7 @@ replaying Frankl.PetalPay
 replaying Frankl.RepeatedMark
 replaying Frankl.GapLines
 replaying Frankl.LeafLoss
+replaying Frankl.IntegralAlternative
 replaying Frankl.TestRotation
 replaying Frankl.CellMatching
 replaying Frankl.ShortestPetal
@@ -14091,6 +14518,7 @@ replaying Frankl.TestLists
 replaying Frankl.SignatureBands
 replaying Frankl.Hidden
 replaying Frankl.SignalGram
+replaying Frankl.BoxExtension
 replaying Frankl.Cone
 replaying Frankl.TraceTotals
 replaying Frankl.CutChord
@@ -14156,9 +14584,11 @@ replaying Frankl.Rising
 replaying Frankl.FewMarks
 replaying Frankl.RealExpansion
 replaying Frankl.StopRanks
+replaying Frankl.IndependentMean
 replaying Frankl.SparseBound
 replaying Frankl.SignalTree
 replaying Frankl.ShortRotations
+replaying Frankl.PackedPrice
 replaying Frankl.IntegerResidual
 replaying Frankl.Subcubes
 replaying Frankl.BlockMinimum
@@ -14166,6 +14596,7 @@ replaying Frankl.SparseVaughan
 replaying Frankl.InitialRows
 replaying Frankl.TrianglePrice
 replaying Frankl.ShadowLift
+replaying Frankl.GridValue
 replaying Frankl.RankBoundary
 replaying Frankl.ClassLines
 replaying Frankl.BinaryAverage
@@ -14181,6 +14612,7 @@ replaying Frankl.TightCriterion
 replaying Frankl.SuffixFeedback
 replaying Frankl.TableMean
 replaying Frankl.EightFaces
+replaying Frankl.RelativeWaste
 replaying Frankl.SidePair
 replaying Frankl.TemplateBudget
 replaying Frankl.BoundarySum
@@ -14188,6 +14620,7 @@ replaying Frankl.ThirdSharp
 replaying Frankl.MinimumProjection
 replaying Frankl.HeightBands
 replaying Frankl.RankLoss
+replaying Frankl.PriceLists
 replaying Frankl.FiveBottom
 replaying Frankl.GoldenLogs
 replaying Frankl.AsymmetricGap
@@ -14206,11 +14639,13 @@ replaying Frankl.Facets
 replaying Frankl.IntegralSlack
 replaying Frankl.ReadP3
 replaying Frankl.MarkedArrow
+replaying Frankl.FinitePrices
 replaying Frankl.CentralArithmetic
 replaying Frankl.SecondScale
 replaying Frankl.LayerCases
 replaying Frankl.RotationPadding
 replaying Frankl.MarkedWeight
+replaying Frankl.SlicePrice
 replaying Frankl.TestMatrix
 replaying Frankl.BlockRate
 replaying Frankl.EvenLimits
@@ -14224,8 +14659,10 @@ replaying Frankl.SliceCosts
 replaying Frankl.SignalLog
 replaying Frankl.SixInternal
 replaying Frankl.SmallLevel
+replaying Frankl.MinimumShare
 replaying Frankl.StopEvents
 replaying Frankl.MomentGap
+replaying Frankl.DirectedSites
 replaying Frankl.CommonMean
 replaying Frankl.Intake
 replaying Frankl.ThreeRoles
@@ -14249,6 +14686,7 @@ replaying Frankl.GoldenRemainder
 replaying Frankl.FourSums
 replaying Frankl.SixTail
 replaying Frankl.SlotTotals
+replaying Frankl.PriceClosure
 replaying Frankl.LayerOne
 replaying Frankl.RareBlock
 replaying Frankl.CoreSelection
@@ -14268,7 +14706,9 @@ replaying Frankl.ListWitness
 replaying Frankl.MarkedEntry
 replaying Frankl.SignalRoot
 replaying Frankl.RootFraction
+replaying Frankl.ListPrices
 replaying Frankl.CubeStability
+replaying Frankl.LabelRow
 replaying Frankl.GoldenPair
 replaying Frankl.Projection
 replaying Frankl.TriangleAverage
@@ -14278,8 +14718,10 @@ replaying Frankl.WeakBias
 replaying Frankl.TableCriteria
 replaying Frankl.LiftComponent
 replaying Frankl.RelabelTests
+replaying Frankl.KeepPositions
 replaying Frankl.CubeSigns
 replaying Frankl.FullPrice
+replaying Frankl.RoundShare
 replaying Frankl.CutTransfer
 replaying Frankl.CouplingRate
 replaying Frankl.Delayed
@@ -14307,6 +14749,7 @@ replaying Frankl.SignalSplit
 replaying Frankl.WitnessChains
 replaying Frankl.GroupProducts
 replaying Frankl.LocalLabels
+replaying Frankl.LocalRows
 replaying Frankl.TriangleFrame
 replaying Frankl.RankDefect
 replaying Frankl.CutSlabs
@@ -14321,6 +14764,7 @@ replaying Frankl.ShadowBudget
 replaying Frankl.ExitFlow
 replaying Frankl.StrictBudget
 replaying Frankl.DegreeRemainder
+replaying Frankl.UniformLoss
 replaying Frankl.RayleighPrice
 replaying Frankl.CubeOutside
 replaying Frankl.DyadicCube
@@ -14332,6 +14776,7 @@ replaying Frankl.ShadowCriterion
 replaying Frankl.TraceAffine
 replaying Frankl.TraceClasses
 replaying Frankl.WeightedBit
+replaying Frankl.DirectedCover
 replaying Frankl.RetainedLoss
 replaying Frankl.LayerMix
 replaying Frankl.FreeDirection
@@ -14358,6 +14803,7 @@ replaying Frankl.SparseShadow
 replaying Frankl.Credit
 replaying Frankl.TraceFC
 replaying Frankl.ShadowScores
+replaying Frankl.AssembleRows
 replaying Frankl.TripleD4
 replaying Frankl.Grouping
 replaying Frankl.BiasStep
@@ -14374,6 +14820,7 @@ replaying Frankl.Shortfall
 replaying Frankl.TableLift
 replaying Frankl.TriangleWedge
 replaying Frankl.MeanInterval
+replaying Frankl.GridFeed
 replaying Frankl.CriticalSystem
 replaying Frankl.FourCharges
 replaying Frankl.SparseCharge
@@ -14410,10 +14857,12 @@ replaying Frankl.MaxRatio
 replaying Frankl.GeneratorLevels
 replaying Frankl.HeightRepeat
 replaying Frankl.UniformFailure
+replaying Frankl.AssignList
 replaying Frankl.Tilt
 replaying Frankl.LayerPrice
 replaying Frankl.CodedWitness
 replaying Frankl.Pairing
+replaying Frankl.ReducedRows
 replaying Frankl.RegularThreshold
 replaying Frankl.QuadData
 replaying Frankl.ClassWeights
@@ -14430,6 +14879,7 @@ replaying Frankl.TripleD2
 replaying Frankl.RoundPaths
 replaying Frankl.CubeStack
 replaying Frankl.CommonMixture
+replaying Frankl.ScalarPrice
 replaying Frankl.LinearMorris
 replaying Frankl.EdgeMoment
 replaying Frankl.TripleCharge
@@ -14452,7 +14902,9 @@ replaying Frankl.GeneratorSum
 replaying Frankl.QuadArithmetic
 replaying Frankl.CutCriterion
 replaying Frankl.FaceTransfer
+replaying Frankl.GridCap
 replaying Frankl.LineCosts
+replaying Frankl.DistanceLayers
 replaying Frankl.EmptyTilt
 replaying Frankl.SignalSharp
 replaying Frankl.CyclicGrid
@@ -14480,6 +14932,7 @@ replaying Frankl.DenseShadow
 replaying Frankl.Flexible
 replaying Frankl.Majorant
 replaying Frankl.CompleteTest
+replaying Frankl.LocalMean
 replaying Frankl.UniformEvents
 replaying Frankl.PaymentTable
 replaying Frankl.TwoBases
