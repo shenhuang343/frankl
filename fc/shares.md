@@ -1,8 +1,10 @@
 # One price function for the average degree threshold
 
+[Preprint · Hexagon 2612.10849v1](https://hexagonmath.org/2612.10849v1)
+
 **AI research draft without independent human peer review.** [中文](shares-zh.md) · [Lean reduction](../formal/Frankl/IndependentMean.lean) · [Lean minimum](../formal/Frankl/ScalarPrice.lean) · [Lean finite LP](../formal/Frankl/FinitePrices.lean) · [Generate an LP](share_program.py) · [Checks](verification.md#independent-weights)
 
-[A sharper uniform error estimate](relative.md) reduces the sufficient grid size in Section 5.
+A [sharper uniform error estimate](relative.md), omitted from v1, reduces the grid size required in Section 5.
 
 ## 1. A scalar dual formula
 

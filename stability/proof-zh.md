@@ -1,5 +1,7 @@
 # Ellis 子立方体稳定性问题中的二进距离
 
+[英文预印本 · Hexagon 2612.10844v1](https://hexagonmath.org/2612.10844v1)
+
 **AI 研究稿，未经独立人工同行评审。** [English](README.md) · [Lean 定理](../formal/Frankl/DyadicWitness.lean) · [原文与形式化的对应、复验命令](verification.md)
 
 本文证明 [David Ellis《Almost isoperimetric subsets of the discrete cube》猜想 11](https://arxiv.org/pdf/1310.8179#page=17) 中的公式。问题来自研究 [Frankl 猜想的低平均大小情形](../average/gap-zh.md)时用到的下集稳定性估计。以下论证适用于立方体中任意顶点集。一般的 Frankl 猜想仍未解决。

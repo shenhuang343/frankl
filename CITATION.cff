@@ -1,10 +1,22 @@
 cff-version: 1.2.0
 message: >-
-  Please cite the archived technical note using its version DOI.
+  Please cite the archived technical note using the version DOI for the
+  2026-12-28 snapshot. Cite the Hexagon preprints separately.
   For the density threshold, cite https://hexagonmath.org/2612.10095v1.
   For the 653-set bound, cite https://hexagonmath.org/2612.10096v1.
-  For the sharp Chase–Lovett remainder and contact point, cite the separate
-  Hexagon preprint at https://hexagonmath.org/2612.10038v1.
+  For the sharp Chase–Lovett remainder and contact point, cite
+  https://hexagonmath.org/2612.10038v1.
+  Five further preprints appeared on 2026-12-29.
+  For sharp edge stability and Ellis's Conjecture 11, cite
+  https://hexagonmath.org/2612.10844v1.
+  For projection lifts and the 731-set bound, cite
+  https://hexagonmath.org/2612.10847v1.
+  For exact average-degree thresholds in linear set systems, cite
+  https://hexagonmath.org/2612.10848v1.
+  For the algorithm to compute the Frankl-completeness threshold, cite
+  https://hexagonmath.org/2612.10849v1.
+  For minimal Frankl-complete systems at the least possible maximum degree,
+  cite https://hexagonmath.org/2612.10850v1.
   Project credit is "Shenhao Huang with Codex".
   For a specific result, cite the note title, theorem or section, assumptions
   and the permanent link to the revision used.

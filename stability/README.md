@@ -1,5 +1,7 @@
 # The dyadic values in Ellis's subcube stability problem
 
+[Preprint · Hexagon 2612.10844v1](https://hexagonmath.org/2612.10844v1)
+
 **AI research draft without independent human peer review.** [中文证明](proof-zh.md) · [Lean theorem](../formal/Frankl/DyadicWitness.lean) · [Verification and statement audit](verification.md)
 
 This note proves the formula in [David Ellis, *Almost isoperimetric subsets of the discrete cube*, Conjecture 11](https://arxiv.org/pdf/1310.8179#page=17). The question arose here while estimating the distance of a downset to a cube in a [low-average case of Frankl's conjecture](../average/gap.md). The proofs below work for arbitrary subsets of the cube. They leave the general union-closed sets conjecture open.

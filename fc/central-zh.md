@@ -1,5 +1,7 @@
 # 一类线性集合族的精确平均度阈值
 
+[英文预印本 · Hexagon 2612.10848v1](https://hexagonmath.org/2612.10848v1)
+
 **AI 研究稿，未经独立人工同行评审。** [English](central.md) · [Lean 充分性定理](../formal/Frankl/CentralArithmetic.lean) · [全部 13,575 个七元集](seven_uniform.txt) · [核验范围](verification.md#exact-averages)
 
 [四、五、六、八元的新界](quad-zh.md)另有更紧的有理数区间和三组逐点核验的实例。

@@ -1,5 +1,7 @@
 # 两个简化测试在最小可能最大度数上仍可同时失效
 
+[英文预印本 · Hexagon 2612.10850v1](https://hexagonmath.org/2612.10850v1)
+
 **未经独立人工同行评审的 AI 研究稿。** [English](degree.md) · [测试定义](uniform-zh.md) · [核心构造](critical-zh.md) · [核验范围](verification.md#degree-counterexamples)
 
 **定理。** 固定 $k\ge4$，令 $r=k-1,\ D=2^r-1,\ d=\lceil D/r\rceil$。存在任意大的连通、线性、$k$ 部的 $k$ 元生成族，最大度数恰为 $d$，严格通过 Morris 和 Vaughan 两个测试，却不完备。关联图的最短圈长可以任意大。所有点的度数只有一和 $d$ 两种。

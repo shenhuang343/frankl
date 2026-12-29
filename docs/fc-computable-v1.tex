@@ -1,0 +1,1027 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=25mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{pine}{HTML}{006453}
+\definecolor{ink}{HTML}{122F35}
+\usepackage[colorlinks=true,allcolors=pine,pdfencoding=auto,
+ pdftitle={Computing the Frankl-completeness threshold for linear set systems},
+ pdfauthor={Shenhao Huang},pdfsubject={Research draft, version 1. Primarily AI-generated, without independent human peer review.},
+ pdfkeywords={Frankl-completeness, union-closed sets, linear systems, average degree, superadditive functions, linear programming, Lean}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Linear systems \enspace / \enspace Average degree and Frankl-completeness}
+\fancyhead[R]{\sffamily\small Shenhao Huang}
+\fancyfoot[L]{\small\sffamily\color{pine}Preprint v1 \enspace / \enspace 29 December 2026 \enspace / \enspace No independent human peer review}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rev}{4dae46b2d95d8808e1bd28dad5875a4a81df3027c6b1a202bc14c7fad6ac5402}
+\newcommand{\src}[2]{\href{https://github.com/shenhuang343/frankl/blob/\rev/#1}{#2}}
+\newcommand{\tree}{\href{https://github.com/shenhuang343/frankl/tree/\rev}{source tree}}
+\newcommand{\sid}[1]{\src{formal/Frankl/#1.lean}{\texttt{#1}}}
+\newcommand{\ep}{\varnothing}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\bbQ}{\mathbb Q}
+\newcommand{\bbR}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\noindent{\sffamily\small\bfseries\color{pine} EXTREMAL SET THEORY \quad / \quad RESEARCH PREPRINT \quad / \quad v1}
+\par\medskip
+\noindent{\color{ink}\LARGE\bfseries Computing the Frankl-completeness threshold\\[3pt]for linear set systems}\par\medskip
+\noindent\href{https://orcid.org/0009-0009-0442-9959}{\textbf{Shenhao Huang}}
+\hfill 29 December 2026\par\medskip
+\hrule
+\begin{abstract}
+A set system is Frankl-complete if every union-closed extension has
+a point of the original support in at least half its members.
+We study the supremum of the average degrees of linear systems of
+$k$-sets that fail this property. For every $k\ge3$ the supremum is
+the minimum cap of a single nonnegative superadditive function on the
+open unit interval subject to inequalities on one edge at a time.
+The main step allows the weight of a point to vary independently
+between its occurrences without changing the supremum.
+We give finite rational linear programs with an explicit error bound
+uniform in the system size, proving computability to any prescribed
+absolute precision. For triples we determine the optimum at every
+grid denominator. The grid values converge to $4/3$ but can decrease
+when the denominator increases.
+\end{abstract}
+\noindent{\small\textbf{Status.} Primarily AI-generated with OpenAI Codex.
+No independent human peer review. Section~\ref{sec:checks} describes the
+scope of the Lean proofs and numerical checks.}
+\par\medskip\hrule
+
+\section{The question and the two main theorems}
+
+A system $\Pp$ consists of $m>0$ distinct finite sets called edges.
+Its support $V=\bigcup\Pp$ has $n$ points. A finite family $\F$ of
+finite sets is a \emph{union-closed extension} if it contains all
+edges and the union of every two of its members. It may use points
+outside $V$. We call $\Pp$ \emph{Frankl-complete} (FC) if each such
+extension has a point in $V$ occurring in at least half its members.
+An extension witnessing failure can have very frequent points outside
+$V$. The general union-closed sets conjecture remains open.
+
+Fix $k\ge3$. We consider \emph{linear} systems, in which two distinct
+edges meet in at most one point, with all edges of size $k$.
+Our parameter is
+\[
+ \tau_k=\sup\{km/n:\Pp\text{ is a non-FC linear system of }k\text{-sets}\}.
+\]
+It concerns systems of arbitrary finite size. A mean degree greater
+than $\tau_k$ guarantees FC. We need no convention about whether the
+supremum can occur in the defining set.
+
+Poonen's criterion \cite{poonen,errata} and Pulaj's cutting planes
+\cite{pulaj} address the decision problem for a fixed system.
+For linear systems, Long \cite{linear} obtained a local weight
+criterion with a polynomial-size linear program, the sufficient
+mean degree $(2^{k-1}-1)/(k-1)$, and the sharp triple bound.
+The later classification in \cite{triples} covers arbitrary systems of
+triples. The present problem asks for a single certificate that
+controls \emph{all} finite linear systems at a given uniformity.
+We develop the arguments in the
+\src{fc/shares.md}{price} and \src{fc/computable.md}{integer approximation}
+notes of \cite{project}.
+
+Write $r=k-1$, $D_j=2^j-1$, $D=D_r$ and $U=D/r$.
+A \emph{row} of length $2\le h\le k$ has positive real weights
+$y_1,\ldots,y_h$ and a nonempty choice
+$S_i\subseteq\{1,\ldots,h\}\setminus\{i\}$ at every position.
+The \emph{share} of position $i$ is
+\begin{equation}\label{eq:share}
+ t_i=\frac{\sum_{j\in S_i}y_j}{D_{|S_i|}y_i}.
+\end{equation}
+We use only rows with $t_i<1$ at each position. A row of length
+two is impossible since its two shares would have product one.
+
+\begin{theorem}[One function]\label{thm:one}
+The number $\tau_k$ is the minimum $v\ge0$ for which a function
+$\phi:(0,1)\to[0,v]$ satisfies
+\begin{align}
+ \phi(x+y)&\ge \phi(x)+\phi(y)
+   &&(x,y>0,\ x+y<1),\label{eq:super}\\
+ \sum_{i=1}^k\phi(t_i)&\ge k
+   &&(\text{every row of length } k).\label{eq:row}
+\end{align}
+One may require right continuity. Equivalently, test all row lengths
+$2\le h\le k$ with the same right hand side $k$.
+\end{theorem}
+
+Here is the finite counterpart. Fix a denominator $M\ge2$.
+A list $e=(a_1,\ldots,a_h)$ of labels from $\{1,\ldots,M-1\}$ is
+\emph{admissible} if a row of length $h$ has $Mt_i\le a_i$ at every
+position. Let $G_k(M)$ be the minimum in the following program
+with $M$ real variables.
+\begin{equation}\label{eq:grid}
+\begin{array}{ll}
+ \text{minimize} & v\\
+ \text{subject to} & p_a\ge0\quad(1\le a<M),\qquad p_{M-1}\le v,\\
+ & p_a+p_b\le p_{a+b}\quad(a,b\ge1,\ a+b<M),\\
+ & \sum_{i=1}^{h}p_{a_i}\ge k\quad(\text{all admissible lists},\ 2\le h\le k).
+\end{array}
+\end{equation}
+
+\begin{theorem}[Uniform approximation]\label{thm:two}
+Let $Q=\operatorname{lcm}(D_1,\ldots,D_r)$. Given an integer $a\ge2$,
+put
+\[
+ s=a\ceil{\log_2 a},\qquad B=(s+1)(3Q)^s D^{s+1+ka}.
+\]
+Then for every $M\ge DQB$,
+\begin{equation}\label{eq:err}
+ G_k(M)\le\tau_k\le G_k(M)+\frac{U+2k}{a}.
+\end{equation}
+The LP \eqref{eq:grid} can be constructed using rational arithmetic.
+In particular $\tau_k$ is computable uniformly in $k$.
+\end{theorem}
+
+For absolute error at most a positive rational $\epsilon$, take
+$a=\max(2,\ceil{(U+2k)/\epsilon})$. The sufficient cutoff is large.
+At fixed $k$, the program at $M=DQB$ has size $\exp(O_k(a\log a))$.
+For triples, much smaller grids can be exact. Section~\ref{sec:triple}
+shows that $G_3(61)=4/3$, $G_3(62)=9/7$ and $G_3(M)=4/3$ for all
+$M\ge87$. Both the infinite and finite prices are useful because of
+a distinction between two roles of point weights. They determine
+shares locally on an edge, but contributions from different edges
+compete for capacity at a point. We first separate these roles.
+
+\section{From an extension to strict inequalities}\label{sec:strict}
+
+For nonnegative weights $b$ on $V$, write $b(S)=\sum_{j\in S}b_j$ and put
+\[
+ B_i(X;b)=\min_{\ep\ne S\subseteq X\setminus\{i\}}
+                  \frac{b(S)}{D_{|S|}},\qquad
+ T_i(b)=\sum_{X\ni i} B_i(X;b).
+\]
+We give the local reduction, following Long \cite[Theorem~1]{linear},
+to specify the strictness needed in the later constructions.
+
+\begin{lemma}[Strict potential]\label{lem:strict}
+A linear system is non-FC if and only if there is a vector $b>0$
+with $T_i(b)<b_i$ for every $i$.
+Equivalently, for each incidence one can choose a nonempty
+$S_{Xi}\subseteq X\setminus\{i\}$ such that
+\begin{equation}\label{eq:strict}
+ \sum_{X\ni i} \frac{b(S_{Xi})}{D_{|S_{Xi}|}}<b_i\qquad(i\in V).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First suppose $f\ge0$, $\sum_i f_i=1$, and $f_i\le T_i(f)$ everywhere.
+We recall Long's charging argument giving FC.
+Choose $0\le c_{Xi}\le B_i(X;f)$ with $\sum_{X\ni i}c_{Xi}=f_i$.
+In an extension, pair sets differing only at $i$. For an unpaired
+set $A$ missing $i$, send each charge $c_{Xi}$ to a minimal extension
+member $Y$ with $A\cup\{i\}\subseteq Y\subseteq A\cup X$. Such a member
+exists by union closure. Its difference $P=Y\setminus A$ has at least
+two points, all in $X$. We show that all charges arriving at $Y$ can
+be paid by the weights of its unpaired occurrences.
+
+On $Y$, write $u\preceq v$ if every extension member contained in $Y$
+that contains $u$ also contains $v$. Collapse equivalence classes to
+obtain a partial order. The difference $P$ is downward closed since
+$A$ is a member. Also $i\preceq v$ for $v\in P$, since otherwise the
+union with $A$ of a member witnessing failure gives a smaller candidate
+for $Y$. The class $C$ of $i$ is therefore minimal, and every point of
+$P$ has $C$ as the unique minimal class below it. Let $R_C$ consist of
+the points of $V\cap Y$ with this property. These sets are disjoint,
+and $C\subseteq P\subseteq X\cap R_C$. For $j\in R_C$, if some member
+of $C$ differs from $j$ then $Y\setminus\{j\}$ is absent, so $j$ pays
+as an unpaired occurrence.
+
+Write $b'=|C|$, $W=X\cap R_C$, $h=|W|$. For fixed $X,i,Y$, each
+choice of $P$ specifies $A$. If $b'=1$, at most $D_{h-1}$ charges
+arrive, with total at most $f(W\setminus\{i\})$ when $h\ge2$ and none
+when $h=1$. The sets $W\setminus\{i\}$ are disjoint over $X\ni i$.
+If $b'\ge2$, at most one edge $X$ contains $C$. For each $i\in C$,
+there are at most $2^{h-b'}$ charges. Take a cyclic permutation $\pi$
+of $C$ with one cycle. The two choices $W\setminus\{i\}$ and
+$\{\pi(i)\}$ yield
+\[
+ 2^{h-1} c_{Xi}\le f(W)-f_i+f_{\pi(i)}.
+\]
+Thus the total for $C$ is at most $b'2^{1-b'} f(W)\le f(W)$.
+This proves the payment claim. Summation shows that the weighted
+occurrences are at least the weighted omissions, so a point in $V$
+occurs at least half the time.
+
+Consequently, in a non-FC system no such $f$ exists. To get
+simultaneous strict inequalities, on the probability simplex apply
+Brouwer's fixed point theorem to
+\[
+ x\longmapsto\frac{T(x)+\delta\one}{\sum_i T_i(x)+n\delta}
+ \qquad(\delta>0).
+\]
+This is continuous since each minimum is finite. At a fixed point $b$
+we have $b>0$ and $T(b)+\delta\one=\lambda b$. If along a sequence
+$\delta\downarrow0$ the multipliers were at least one, a limit point
+of the fixed points would satisfy $f\le T(f)$. Thus for small $\delta$
+we obtain the desired $T(b)<b$.
+
+Conversely suppose \eqref{eq:strict} holds. No $f$ as above exists,
+since at a positive maximum of $f_i/b_i$ monotonicity and homogeneity
+give $T_i(f)<f_i$. For completeness we explain how infeasibility gives
+an extension. For any $i$ and any choices $S_{Xi}$ at $i$, let
+$\mathcal H$ consist of all subsets of $V$ omitting $i$ and those
+containing $i$ and some whole $S_{Xi}$. It is union-closed and contains
+the system. Put $\beta_j(\mathcal H)=2|\{A\in\mathcal H:j\in A\}|-|\mathcal H|$.
+The choices lie in disjoint sets by linearity. If $L$ counts the
+deleted subsets of $V$, then $L>0$ and
+\[
+ \frac{\beta(\mathcal H)}{L}
+ =-e_i+\sum_{X\ni i}\frac{\one_{S_{Xi}}}{D_{|S_{Xi}|}},
+\]
+where $e_i$ is the coordinate vector. Indeed on each block of size $s$
+the deleted sets use all $D_s$ proper subsets equally often, and there
+is one extra proper subset omitting any specified element.
+
+The minimum dot product of a probability vector $f$ with these
+vectors over all choices and centers is $\min_i(T_i(f)-f_i)$.
+Its maximum is strictly negative by compactness. Finite minimax gives
+a convex combination of the vectors strictly negative in every
+coordinate. Absorb the positive denominators, approximate the
+coefficients by nonnegative rationals, and clear denominators.
+We obtain a list $\mathcal H_1,\ldots,\mathcal H_l$ whose total balance
+is strictly negative. Repeat the list until $l\ge2$ and this still
+holds after adding the balance of the union closure $\mathcal A$ of
+$\Pp\cup\{\ep\}$. On $l$ new points $Z=\{z_1,\ldots,z_l\}$ use
+$\mathcal A$ with empty exterior trace, $\mathcal H_j$ with trace
+$Z\setminus\{z_j\}$, and $2^V$ with trace $Z$. These layers are
+union-closed together since $\mathcal A\subseteq\mathcal H_j$ and
+distinct nontrivial proper traces used here unite to $Z$. The final
+layer has zero balance on $V$, giving the required witness.
+\end{proof}
+
+\subsection{A universal bound on the mean}
+
+In any row with all shares below one, no minimum charge can use a
+singleton. Indeed write $B_i=\min_S y(S)/D_{|S|}<y_i$. If
+$B_i=y_j$, take a minimizing set $S_j$ at $j$. If it contains $i$,
+replace $i$ by $j$ to get a cheaper offer at $i$, since $y_i>y_j$
+and $B_j<y_j$. Otherwise $S_j\cup\{j\}$ gives a cheaper offer
+since $D_{|S_j|}+1\le D_{|S_j|+1}$.
+
+\begin{lemma}[Long's mean bound, strict case]\label{lem:mean}
+Every non-FC linear system of $k$-sets satisfies $km/n<U$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:strict} it suffices to prove
+$D\sum_i B_i/y_i\ge r(r+1)$ on each edge with $y_i=b_i$.
+Then summing the shares over all edges gives at least $mkr/D$
+and strictly less than $n$.
+We include the argument of \cite[Section~3]{linear} for the relevant
+case. Sort $y_1\le\cdots\le y_k$. Let $s$ be the smallest size used by
+any minimizer on this edge, so $2\le s\le r$. Put $q=s+1$ and
+$A=\sum_{i\le s} y_i$. Then
+\[
+ B_q=A/D_s,\qquad D B_i+y_i\ge D B_q+y_q\quad (i\le s).
+\]
+Indeed for fixed size use the smallest available weights. Move the
+center of a minimizing size-$s$ offer to $q$. If it was at least $q$,
+the numerator at $s$ is unchanged and higher-size numerators can only
+increase. For a center $i<q$ all numerators at sizes at least $s$
+drop by $y_q-y_i$, giving the largest quotient drop at $s$. A
+smaller size cannot win at $q$ by definition of $s$. Moving back to
+any $i\le s$ increases the minimizing-size numerator there, relative
+to $q$ at that same size, by $y_q-y_i$.
+
+With $R=D/D_s$, Cauchy's inequality and the arithmetic-geometric
+mean inequality give
+\[
+ D\sum_i B_i/y_i
+ \ \ge\ (RA+y_q)s^2/A+RA/y_q-s
+ \ \ge\ s^2R+2s\sqrt R-s.
+\]
+At $r=s$ this is $s(s+1)$. At $r=s+1$ it dominates $r(r+1)$ by
+$R>2$ for $s\ge3$, and by $R=7/3$ for $s=2$. Each subsequent increment
+of $r$ more than doubles $R$. The bound grows by at least
+$s^2 2^{r-s}\ge2(r+1)$, starting at $r=s+1$ and then by induction.
+\end{proof}
+
+A single $k$-set has a strict potential with all weights one, since
+$r<D$. Thus $1\le\tau_k\le U$.
+
+\section{Separating occurrences of a point}\label{sec:tables}
+
+An \emph{independent table} has $m$ rows of lengths between $2$ and $k$
+as in \eqref{eq:share} and $n>0$ points. Each position has an owner
+among the points. An owner may repeat within a row, and two positions
+with the same owner may have different weights. The total share at
+every point must be strictly less than one. Unused points are allowed.
+The value is $km/n$ even if some rows are short. We allow $m=0$, of
+value zero. A \emph{common-weight table} has a single positive real
+weight per point used at all its positions.
+
+\begin{proposition}[Independent weights]\label{prop:independent}
+The supremum of table values is $\tau_k$ for both kinds of tables.
+\end{proposition}
+\begin{proof}
+A non-FC linear system with its potential and choices from
+Lemma~\ref{lem:strict} is a common-weight table, using its points
+as owners. We prove two converse comparisons, both for suprema.
+
+\smallskip
+\noindent\emph{A common-weight table gives linear systems.}
+Start with a nonempty table and take $L$ disjoint copies. Pad every
+row to length $k$ using one common extra owner for all padding positions
+across all copies. Each new position chooses a single original position
+of its row. Keep all old choices and assign the extra owner more weight
+than the sum of all charges made to it. This works because none of the
+new charges depends on that weight.
+
+Let $I$ index the individual positions after padding and take the
+finite group $A=(\mathbb Z/3\mathbb Z)^I$ with basis vectors $e_j$.
+Replace every point and row by copies indexed by $A$. Position $j$
+of row copy $(X,g)$ now has owner
+\[
+             (v_j,g+e_j),
+\]
+where $v_j$ was its owner before this replacement. Each point copy
+receives exactly one copy of each position of its original point.
+All comparisons therefore persist. Each row has distinct owners.
+If an ordered pair of distinct points is shared by two rows, then
+$e_i-e_j=e_{i'}-e_{j'}$ for two pairs of distinct positions. The two
+nonzero coordinates and their signs force $i=i'$ and $j=j'$. These
+indices already specify the original row, and then its group labels
+coincide as well. The new system is linear with distinct edges.
+By Lemma~\ref{lem:strict} it is non-FC on its support. It has $|A|Lm$
+edges and uses at most $|A|(Ln+1)$ points, so
+\[
+                  \tau_k\ge\frac{kLm}{Ln+1}.
+\]
+Let $L$ tend to infinity.
+
+\smallskip
+\noindent\emph{An independent table gives common weights.}
+Let $w_1,\ldots,w_d$ be the distinct positive weights used in a nonempty
+table. For $N\ge1$, take row copies indexed by
+$z\in\{0,\ldots,N-1\}^d$ and point copies indexed by
+$x\in\{0,\ldots,N\}^d$. Every point in layer $x$ gets the weight
+\[
+                  g(x)=\prod_{\nu=1}^d w_\nu^{x_\nu}.
+\]
+A position of weight $w_\nu$ and owner $p$ in layer $z$ is assigned
+to $(p,z+e_\nu)$, now with ordinary integer coordinate vectors.
+Its new weight $g(z+e_\nu)=g(z)w_\nu$ scales with the same factor
+$g(z)$ as the rest of its row. Thus all shares remain unchanged.
+For each original position, injectivity of translation means at most
+one copy reaches any fixed point copy. The strict capacity inequalities
+survive. The first comparison now gives
+\[
+              \tau_k\ge\frac{km}{n}\left(\frac{N}{N+1}\right)^d .
+\]
+Letting $N$ tend to infinity proves the claim.
+\end{proof}
+
+The first replacement removes unwanted intersections. The second
+loses a boundary layer of points in exchange for independent weights.
+Neither comparison requires a table to be realizable with its
+original number of points.
+
+\subsection{Reducing the number of paid positions}
+
+For rounding later, it is essential that one point cannot be
+charged an unbounded number of times. We may enforce this by
+changing the individual rows without reducing their number.
+
+\begin{lemma}[Share reduction]\label{lem:reduce}
+In each row of length $h$, choose minimizing sets $S_i$ as in
+Section~\ref{sec:strict}. Keep precisely the positions in
+$\bigcup_i S_i$ and retain their choices. At least two positions
+remain, and each surviving share is strictly greater than
+$1/D_{h-1}$. No share has increased. In particular a point of the
+resulting table owns at most $D-1$ positions.
+\end{lemma}
+\begin{proof}
+Put $l=h-1\ge2$. Let $i\in S_j$, $s=|S_j|$ and $p=|S_i|$.
+By minimality at $j$, deleting $i$ yields
+\[
+              y_i\le(D_s-D_{s-1})B_j=2^{s-1}B_j .
+\]
+Here $s\ge2$ by the singleton argument. If $j\notin S_i$, then $S_i$
+is available at $j$, so $B_j\le B_i$ and $y_i<D_l B_i$.
+Otherwise $S_i\setminus\{j\}$ is available at $j$, giving
+\[
+        D_p B_i\ge y_j+D_{p-1}B_j>2^{p-1}B_j.
+\]
+Since $D_u/2^{u-1}$ increases in $u$, we have
+$2^{s-1}D_p\le2^{p-1}D_l$. Again $y_i<D_l B_i$.
+Every surviving position keeps its entire minimizing choice, so the
+result is a row and pays at most the original shares. The claim
+follows from $D_l\le D$ and strict point capacities.
+\end{proof}
+
+\section{A finite dual and a scalar minimum}\label{sec:dual}
+We interpret the program \eqref{eq:grid} by rounding the independent
+shares.
+
+\begin{proposition}\label{prop:grid}
+$G_k(M)$ equals the maximum table value under the additional
+restriction at each point $v$ that
+\begin{equation}\label{eq:rounded}
+        \sum_{\text{positions owned by } v}\ceil{Mt_i}\le M-1 .
+\end{equation}
+In particular $G_k(M)\le\tau_k$.
+\end{proposition}
+\begin{proof}
+Let $\mathcal E$ consist of the admissible lists of labels. Let
+$\mathcal C$ consist of multisets of labels of sum at most $M-1$,
+including the empty multiset. Write $N_e(a)$ for the number of
+occurrences of label $a$ in $e$ and use the same notation for
+multisets. Form the finite program
+\[
+\begin{array}{ll}
+ \text{maximize}& k\sum_{e\in\mathcal E} u_e\\
+ \text{subject to} &
+ u_e,z_c\ge0,\qquad \sum_{c\in\mathcal C}z_c=1,\\[2pt]
+ &\displaystyle\sum_{e\in\mathcal E} N_e(a)u_e\le
+                   \sum_{c\in\mathcal C} N_c(a)z_c\qquad(1\le a<M).
+\end{array}
+\]
+Rounding each share up to a label and counting the resulting rows and
+point multisets, divided by $n$, gives a feasible solution.
+Conversely take a rational solution and clear denominators by a factor
+$n$. Use $nz_c$ points with capacity list $c$ and $nu_e$ copies
+of row $e$ with any witnessing weights and choices. For each label,
+match the corresponding row positions injectively into the available
+occurrences at points. The ceilings of the realized shares are no
+larger than the assigned labels, proving \eqref{eq:rounded}. This
+matching need not synchronize any weights because the table is
+independent. The program is feasible using the empty multiset and
+bounded since $\sum_e u_e\le M-1$. A rational optimum exists.
+
+The ordinary LP dual minimizes $v$ with nonnegative label prices
+$p_a$, the row inequalities in \eqref{eq:grid}, and a cap
+$\sum_{a\in c}p_a\le v$ for each $c\in\mathcal C$ counted with
+multiplicity. Replace $p_a$ by
+\[
+        p'_a=\max_{c:\,\sum_{j\in c}j\le a}\ \sum_{j\in c}p_j .
+\]
+Singletons show $p'_a\ge p_a$, and concatenation proves
+superadditivity. Also $p'_{M-1}\le v$. Conversely, superadditivity
+and nonnegativity imply monotonicity, hence every solution of
+\eqref{eq:grid} satisfies all point caps. Finite LP duality proves
+the equality. Apply Proposition~\ref{prop:independent} for the bound.
+\end{proof}
+
+\subsection{Constructing the constraints}\label{sec:construct}
+For a fixed list and fixed choices, admissibility is the feasibility
+of the rational linear inequalities
+\[
+       y_i\ge1,\qquad a_iD_{|S_i|}y_i\ge M\sum_{j\in S_i}y_j .
+\]
+The lower bounds follow by scaling. There are only finitely many
+choices, depending on $k$. Sort each list. For fixed first $h-1$
+labels one needs only the smallest feasible last label, since prices
+are nondecreasing. Feasibility is monotone in the last label, allowing
+binary search. Thus \eqref{eq:grid} needs $O(M^2)$ pair constraints
+and $O_k(M^{k-1})$ row constraints, generated by
+$O_k(M^{k-1}\log M)$ feasibility tests in at most $k$ variables.
+This directly gives a finite rational LP without an oracle.
+
+Two reductions explain the implementation. If some
+$a_i\le M/D_{h-1}$, Lemma~\ref{lem:reduce} deletes that position and
+leaves a shorter admissible list. Its constraint implies the original
+one since prices are nonnegative. Apply this repeatedly if needed.
+Also sort the weights in increasing order. If $y_i\le y_j$, any
+offer for $i$ gives one at $j$ of no greater cost by replacing $j$
+with $i$ if necessary. Thus $B_i/y_i\ge B_j/y_j$. Assign the largest
+labels to the largest minimum shares, using the smallest other weights
+at each chosen size. This sorted assignment is feasible whenever a
+matching of labels to these shares exists, by sorting both lists.
+Testing the resulting choices without imposing weight order is safe.
+Any solution still witnesses admissibility.
+
+\subsection{Passage to real shares}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+A nonnegative superadditive function is nondecreasing.
+If its cap is $v$, then $l\phi(x)\le v$ for every positive integer
+$l$ with $lx<1$, so $\phi(x)\to0$ as $x\downarrow0$.
+Pad any shorter row to length $k$ by adding positions of weight
+tending to infinity, each choosing one original position. The old
+shares are unchanged, and every new share tends to zero. The row
+inequality follows by taking the limit. For any independent table,
+sum prices by rows to obtain at least $km$. Sum by points and use
+superadditivity and the strict capacity to get at most $nv$.
+Proposition~\ref{prop:independent} yields $\tau_k\le v$.
+
+Conversely put $v=\tau_k$ and consider the compact product
+$[0,v]^{\bbQ\cap(0,1)}$. Seek prices $p(q)$ satisfying superadditivity
+on the rationals and the inequality $\sum_i p(q_i)\ge k$ for every
+row of any allowed length and every rational choice $1>q_i\ge t_i$.
+These conditions are closed. Each finite subsystem has a common
+denominator $M\ge2$, and hence a solution by
+Proposition~\ref{prop:grid}. Indeed take $p(a/M)=p_a$ from
+\eqref{eq:grid} and extend arbitrarily on unused coordinates.
+Compactness gives simultaneous rational-label prices.
+
+Define
+\[
+ \phi(x)=\inf\{p(q):x<q<1,\ q\in\bbQ\}.
+\]
+It is nondecreasing and right-continuous, since every rational strictly
+above $x$ remains above all sufficiently close right neighbours.
+If $1>q>x+y$ is rational, choose rational $q_1>x$, $q_2>y$ with
+$q_1+q_2=q$. Then $p(q)\ge\phi(x)+\phi(y)$. Taking the infimum proves
+\eqref{eq:super}. Approximate the shares of each row independently
+from above by rational labels. Taking infima preserves the row
+inequality, proving attainment with the stated regularity.
+\end{proof}
+
+The compactness argument by itself supplies no numerical rate.
+The next step gives a quantitative margin for the strict capacities.
+
+\section{A bounded integer potential}\label{sec:integer}
+
+Let $L_k(B)$ denote the supremum of values of common-weight tables with
+integer weights in $[1,B]$. It is a lower bound on $\tau_k$ by
+Proposition~\ref{prop:independent}. We prove a complementary inequality
+that does not depend on the number of points in a system.
+
+\begin{proposition}\label{prop:integer}
+For the parameters of Theorem~\ref{thm:two},
+\[
+          L_k(B)\le \tau_k\le L_k(B)+(U+2k)/a.
+\]
+\end{proposition}
+\begin{proof}
+Fix a non-FC system with $m$ edges and $n$ points. We will keep
+the $n$ points and delete at most $m/a+2n/a$ edges. Positions of
+a surviving edge may be dropped to make a shorter row. It is
+important here that a short row still contributes $k$ to the numerator
+of the table value.
+
+\paragraph{Control of the weight range.}
+Normalize a strict potential \eqref{eq:strict} by $\min b_i=1$.
+Let the integer $h_i\ge0$ be given by $D^{h_i}\le b_i<D^{h_i+1}$.
+A selected point $j\in S_{Xi}$ satisfies $b_j<Db_i$ and hence
+$h_j\le h_i+1$. Put $\ell=ka$. For a shift $u\in\{0,\ldots,\ell-1\}$
+partition points into bands indexed by
+$v_i=\lfloor(h_i+u)/\ell\rfloor$.
+Delete every edge with some $h_i+u\equiv\ell-1\pmod\ell$.
+Each incidence causes deletion at one shift. Since there are $km$
+incidences, some shift deletes at most $m/a$ edges.
+
+Fix such a shift. In each surviving edge retain the positions in its
+lowest occupied band. Every choice made by these positions stays
+within the band. It cannot cross upwards by the one-step estimate
+and the deletion, and the row has no lower point. In particular
+at least two positions survive. Now replace $b_i$ by
+$y_i=b_iD^{u-\ell v_i}$. This scales each retained charge by the
+same factor as its owner's weight, while discarded positions make
+no charges. Thus all inequalities remain strict and
+\[
+                   1\le y_i\le H,\qquad H=D^{ka}.
+\]
+
+\paragraph{A matrix of charges.}
+Let $A$ be the nonnegative $n$ by $n$ matrix such that each position
+of owner $i$ contributes $1/D_{|S_{Xi}|}$ to entry $A_{ij}$ for every
+$j\in S_{Xi}$. Then $Ay<y$, the matrix $QA$ is integral, and each
+positive entry of $A$ is at least $1/D$. For each $i$ let $T_i^*$
+be the set of points reachable in at most $s$ steps from $i$, including
+$i$ itself, with a step $p\to q$ whenever $A_{pq}>0$.
+We will arrange a quantitative slack somewhere in each $T_i^*$.
+
+\paragraph{Large reachable sets.}
+There is a set $Z$ of at most $2n/a$ points meeting every $T_i^*$
+of size greater than $s$. Select each point independently with
+probability $1/a$, then add $i$ if its large set was missed.
+The expected size is at most
+\[
+        n/a+n(1-1/a)^s\le 2n/a,
+\]
+using $(1-1/a)^a\le1/2$ and $s=a\ceil{\log_2 a}$.
+For each $j\in Z$ with a nonzero row of $A$, mark one table row
+charging $j$. Delete all marked table rows, obtaining a charge matrix
+$N\le A$. Then $y_j-(Ny)_j\ge1/D$ for all $j\in Z$, including those
+with an initially zero matrix row.
+
+\paragraph{Small reachable sets.}
+If $d=|T_i^*|\le s$, then $T_i^*$ is closed under outgoing steps.
+Otherwise a shortest path to the exterior has length at least $s+1$
+and at least $s+1$ distinct vertices before its endpoint. Restrict
+to the $d$ points and put $Y=\operatorname{diag}(y)$ on this set.
+The matrix $R=Y^{-1}(I-A)Y$ has strictly positive row sums,
+nonpositive off-diagonal entries and diagonal entries at most one.
+Hence it is strictly diagonally dominant and nonsingular. Its
+determinant equals that of the restricted $I-A$, so
+$|\det R|\ge Q^{-d}$.
+
+At least one row sum of $R$ is at least $(3Q)^{-d}$.
+Otherwise replace its first column by $(3Q)^d R\one$.
+By multilinearity this makes the absolute determinant at least $3^d$.
+Before replacement every row has squared norm at most two, since
+the absolute off-diagonal sum is less than the diagonal.
+After replacement each row has squared norm at most three. Hadamard's
+bound contradicts the determinant lower bound. Thus some $j\in T_i^*$
+satisfies
+\[
+       y_j-(Ny)_j\ge y_j-(Ay)_j\ge y_j(3Q)^{-d}\ge(3Q)^{-s}.
+\]
+
+\paragraph{Transmission along the original paths.}
+In every $T_i^*$ there is now a $j$ with
+$y_j-(Ny)_j\ge(3Q)^{-s}/D$. Put $g_l=y-N^l y$ for $l\ge0$.
+These vectors are nonnegative and coordinatewise nondecreasing in $l$,
+since $Ny\le y$. Moreover
+\[
+        g_{l+1}-Ag_l=(y-Ay)+(A-N)N^l y\ge0.
+\]
+Using $A$ in this estimate is essential because a path may traverse
+a deleted incidence. If the path from $i$ to $j$ has length $d'\le s$,
+then
+\[
+ (g_{s+1})_i\ge (A^{d'}g_1)_i
+         \ge D^{-s}(3Q)^{-s}/D=1/C,\qquad C=(3Q)^sD^{s+1}.
+\]
+Set $x=C\sum_{l=0}^s N^l y$. We have $1\le x_i\le C(s+1)H=B$
+and $x-Nx=Cg_{s+1}\ge\one$. Thus $w_i=\lfloor x_i\rfloor$ satisfies
+\[
+                       Nw\le Nx\le x-\one<w.
+\]
+The strict inequalities now hold with bounded positive integers.
+
+\paragraph{Cost of deletion.}
+The $m'$ remaining rows and the original $n$ points form a table
+counted in $L_k(B)$. By Lemma~\ref{lem:mean},
+\[
+  \frac{km}{n}\le\frac{km'}{n}+\frac{km/n+2k}{a}
+         \le L_k(B)+\frac{U+2k}{a}.
+\]
+Taking the supremum proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+Apply Lemma~\ref{lem:reduce} once to any table counted in $L_k(B)$.
+The shares now charged at a point of weight $w$ are multiples of
+$1/(Qw)$. Strict capacity leaves unused share at least $1/(Qw)$.
+Rounding shares upwards to multiples of $1/M$ adds less than $D/M$
+in total because fewer than $D$ positions remain there. For every
+$M\ge DQB$ the resulting total is still strictly less than one.
+This is \eqref{eq:rounded}, so
+\[
+               L_k(B)\le G_k(M)\le\tau_k .
+\]
+Proposition~\ref{prop:integer} proves \eqref{eq:err}.
+The finite enumeration in Section~\ref{sec:construct} and exact rational
+linear programming give the algorithm.
+\end{proof}
+
+\subsection{A second finite linear program}\label{sec:network}
+
+The proof also gives a direct way to compute $L_k(B)$, with no need
+to enumerate general incidence systems. For every sorted list of
+$2$ to $k$ weights in $\{1,\ldots,B\}$ choose least charges. For each
+position store a pair $(w,c)$ of its weight and its least charge
+times $Q$. This is a positive integer cost, obtained by trying the
+smallest other weights of each possible choice size. Discard lists
+with any $c\ge Qw$. For each retained list $e$ let $u_e\ge0$ be
+its multiplicity per point.
+
+For every $w$ use a directed network of states
+$0,\ldots,Qw-1$. Allow nonnegative mass $z_w$ to enter state zero
+with $\sum_w z_w=1$, and let flow stop at any state. For each pair
+$(w,c)$ occurring on a retained list use arcs $i\to i+c$ wherever
+$i+c<Qw$. Balance input and output at each state including stopped
+flow. For each pair $(w,c)$ require the total flow on its arcs to
+equal $\sum_e u_e N_e(w,c)$ with $N_e$ the multiplicity of that pair.
+Maximize $k\sum_e u_e$.
+
+An integer-weight table can adopt minimizing choices and send the
+charges on each point along a path in any order. Divide by the number
+of points to obtain feasibility. Conversely the networks are acyclic,
+so total arc flow is bounded by $QB$, bounding the objective.
+A rational optimum exists since the empty table is feasible. Clear
+denominators and split the integral flow into unit paths. Give each
+path one point of its network weight, and match its arcs to positions
+on copies of lists by arbitrary bijections preserving the pairs.
+This realizes the optimum with common weights, proving that the
+program has value $L_k(B)$. There are $O(Q^2B^3)$ arcs and
+$O_k(B^k)$ possible lists. This network is an alternative to the
+price grid, with a different finite parameter.
+
+\section{Triples at every resolution}\label{sec:triple}
+
+The values of both finite programs can be given explicitly for
+$k=3$. These computations illustrate how optimizing integer point
+weights differs from rounding their shares. The limiting value
+$\tau_3=4/3$ agrees with Long's results \cite{linear,triples}.
+
+\subsection{Integer weights}
+
+\begin{proposition}\label{prop:L3}
+For positive integer $B$,
+\[
+ L_3(B)=
+ \begin{cases}
+ 1&1\le B\le2,\\
+ 6/5&3\le B\le6,\\
+ 9/7&7\le B\le26,\\
+ 4/3&B\ge27 .
+ \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+For each $d=1,2,3,4$ take $d$ consecutive triples in the given
+list of $2d+1$ point weights, starting at positions $1,3,\ldots,2d-1$.
+Use both other points at each position. The last column is the
+smallest residual $3w-\sum c$ over the points, where $c$ is the sum
+of the two other weights in an incident triple.
+\begin{center}
+\begin{tabular}{@{}clcc@{}}
+\toprule
+$d$ & Point weights & $3d/(2d+1)$ & Minimum residual\\
+\midrule
+1 & $1,1,1$ & $1$ & 1\\
+2 & $2,2,3,2,2$ & $6/5$ & 1\\
+3 & $4,4,7,5,7,4,4$ & $9/7$ & 1\\
+4 & $12,12,23,17,27,17,23,12,12$ & $4/3$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+All capacities are therefore strict. The maximum weights give the
+claimed lower bounds at the left endpoints.
+
+For upper bounds, minimize the charges. By the singleton argument
+every position uses both others. If the weights are $u\le v\le w$,
+then $v+w<3u$ and $w<2u$. At every position with weight $x$ and
+other-weight sum $c$ we have $x<c<3x$. Thus each point can take
+at most two positions. Call a position \emph{single} if $c\ge2x-1$.
+No other position can be placed at its point since an additional
+charge would cost at least $x+1$. Each triple has a single since
+the sums of the $c$'s equal twice the sums of the $x$'s.
+For $B\le2$ all positions are single.
+
+For $B\le6$ a triple cannot have two nonsingles. If it did, these
+would include the two largest weights, giving $u+w\le2v-2$.
+Hence $v\ge u+2$ and $2v\le v+w\le3u-1$. This implies $u\ge5$
+and $v\ge7$. Charging two units for a single and one otherwise
+therefore costs at least five per triple and at most two per point.
+
+For $B\le26$ charge a single three units. Charge each nonsingle
+two units if $5c\ge7x+11$ and one otherwise. Two positions costing
+two units each at a point imply $5(3x-1)\ge14x+22$ and $x\ge27$,
+which is impossible. A row having two nonsingles pays two units
+for each of them. Indeed let $T$ be the sum of its weights. For
+either nonsingle, the other nonsingle has weight at least $(T+2)/3$
+and the third position has weight at least $(T+1)/4$. So
+$c\ge(7T+11)/12$, exactly the two-unit condition. The charge is
+at least seven per triple and at most three per point.
+
+Finally the following rule needs no bound or integrality on weights.
+For a minimized share $t=c/(3x)$ charge respectively $1,2,3,4$
+units on
+\[
+ (1/3,4/9),\quad [4/9,5/9),\quad [5/9,2/3),\quad [2/3,1).
+\]
+Two shares at a point sum to less than one, so the point pays at
+most four units. On every triple $\sum_i(1+3t_i)^{-1}=1$ since the
+summands are fractions of total weight. If the sorted charges summed
+to at most eight they would be bounded coordinatewise by one of
+$(1,3,4)$, $(2,2,4)$, $(2,3,3)$. The corresponding strict lower bounds
+for that sum of fractions are
+\[
+           3/7+1/3+1/4,\qquad 3/8+3/8+1/4,\qquad 3/8+2/3.
+\]
+All are at least one, a contradiction. Every triple costs at least
+nine. Summing the charges in both ways yields all four bounds and,
+by Proposition~\ref{prop:independent}, the claimed limiting value.
+\end{proof}
+
+\subsection{The grid optimum}
+
+A triple of labels $x,y,z$ is admissible exactly when
+\begin{equation}\label{eq:test}
+       \frac{M}{M+3x}+\frac{M}{M+3y}+\frac{M}{M+3z}\le1.
+\end{equation}
+Indeed after minimizing, these summands are lower bounds for the
+fractions of total weight. Conversely allocate a unit of weight
+subject to those lower bounds and choose both other positions.
+
+\newpage
+\begin{theorem}\label{thm:grid3}
+For $M\ge2$ the value $G_3(M)$ is $3d/(2d+1)$ with $d$ given below.
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+$d$ & Denominators $M$\\
+\midrule
+0 & 2\\
+1 & 3--6, 8\\
+2 & 7, 9--18, 20, 23\\
+3 & 19, 21, 22, 24--60, 62--66, 68, 70--72, 74, 78, 80, 86\\
+4 & 61, 67, 69, 73, 75--77, 79, 81--85, all $M\ge87$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\begin{proof}
+Write $b=M-1$ and let $f(x)$ be the smallest feasible $z$ for
+$(x,b,z)$, returning $M$ if none exists, also for $x=0$.
+By \eqref{eq:test} this nonincreasing function is
+\[
+ f(x)=
+ \begin{cases}
+ M & 9xb\le M^2,\\[2pt]
+ \displaystyle\min\left(M,
+ \ceil{\frac{M^2(2M+3(x+b))}{3(9xb-M^2)}}\right)&9xb>M^2.
+ \end{cases}
+\]
+Use $q_0=0$ and $q_{j+1}=f(b-q_j)$ up to the first $M$.
+For every initial segment $q_1,\ldots,q_l<M$, the rows
+\[
+                 (b-q_{j-1},b,q_j),\qquad 1\le j\le l,
+\]
+give a table on $2l+1$ points. Join the last position of each
+row to the first of its successor, using distinct points otherwise.
+The joined labels sum to $b$. A segment of length five would
+give value $15/11>4/3$, excluded by the preceding four-unit bound.
+Consequently the process stops after some $d\le4$ terms below $M$.
+Those terms increase strictly by monotonicity of the recursion and
+the impossibility of repetition. We have $G_3(M)\ge 3d/(2d+1)$.
+If $d=0$, even $(b,b,b)$ is inadmissible and equality follows.
+
+For $d>0$ put $P(x)=|\{j:1\le j\le d,\ q_j\le x\}|$. Score a label by
+\[
+ S(x)=
+ \begin{cases}
+ 0 & x<q_1,\\
+ 2d & x\ge q_1,\ x>b-q_1,\\
+ P(x)+d-P(b-x)& q_1\le x\le b-q_1.
+ \end{cases}
+\]
+Each label of a feasible triple exceeds $M/3$, since otherwise
+its summand in \eqref{eq:test} is at least $1/2$ and each other
+summand exceeds $1/4$. Thus $q_1>M/3$, so at any point at most
+two labels score positively.
+If two do, each is in the third case and the combined score cannot
+exceed that for complementary labels $x,b-x$, which is $2d$.
+A single label also scores at most $2d$.
+
+On an admissible triple every label is at least $q_1$.
+By \eqref{eq:test} the largest is at least $2M/3>b-q_1$ and
+scores $2d$. Let the others be $x,y$. Taking $j=P(b-x)$
+gives $q_j\le b-x$, with our convention for $q_0$, and hence
+\[
+             y\ge f(x)\ge f(b-q_j)=q_{j+1}.
+\]
+Thus $j<d$ and $P(y)\ge P(b-x)+1$. Interchanging $x,y$ gives
+the companion inequality. Since $S(x)\ge P(x)+d-P(b-x)$ on used
+labels, the row scores at least $4d+2$. Double counting yields the
+upper bound in the theorem.
+
+\newpage
+For clarity the finite evaluation can be reproduced by this integer
+loop. Each printed pair gives the start of a constant range.
+\begin{verbatim}
+previous = -1
+for M in range(2, 123):
+    b = M-1
+    q = d = 0
+    while True:
+        x = b-q
+        h = 3*(9*x*b-M*M)
+        if h <= 0: break
+        q = (M*M*(2*M+3*(x+b))+h-1)//h
+        if q >= M: break
+        d += 1
+    if d != previous: print(M, d)
+    previous = d
+\end{verbatim}
+For $M\ge123$, use the path for denominator $61$ with
+$(q_1,q_2,q_3,q_4)=(21,30,39,60)$. Round its label fractions upward
+to multiples of $1/M$. Every point initially pays at most $60/61$
+and gains less than $2/M<1/61$, so the same four rows work.
+\end{proof}
+
+Thus the sequence of lower bounds need not be monotone in $M$.
+There is monotonicity along multiples, since a feasible rounded
+table at denominator $M$ still fits at any multiple of $M$.
+
+\section{Checks and scope}\label{sec:checks}
+
+\subsection{A separate four-position feasibility check}
+
+The implementation of the grid enumeration can also be tested without
+using the triple formula. For a list of four labels write
+$a\ge b\ge c\ge d$ for the labels divided by $M$.
+The corresponding weights may be taken as $u\le v\le w\le z$ by
+Section~\ref{sec:construct}. The exact feasibility test is that
+at least one of the following inequalities holds, with repeated entries
+counted separately.
+\begin{align}
+ \sum_{\xi\in(a,b,c)}\min\left\{\frac1{1+3\xi},
+          \frac{1+1/(7d)}{1+7\xi}\right\}&\le1,\label{eq:fourA}\\
+ \sum_{\xi\in(a,b)}\min\left\{\frac{1+1/(3c)}{1+3\xi},
+          \frac{1+1/(3c)+1/(3d)}{1+7\xi}\right\}&\le1.\label{eq:fourB}
+\end{align}
+If $z$ uses all three others, normalize $u+v+w=1$. Then $z\ge1/(7d)$.
+At each of the first three positions a choice of two can take the
+two others among them, while a choice of three includes $z$. The
+respective lower bounds on the position's weight give
+\eqref{eq:fourA}. If a minimizing pair is used at $z$, then
+$(u+v)/3\le(u+v+w)/7$ gives $w\ge4(u+v)/3$. Thus the pair $u,v$
+also minimizes at $w$, using $z\ge w$. Normalize $u+v=1$. Then
+$w\ge1/(3c)$ and $z\ge1/(3d)$. Testing a pair with $w$, or testing
+all three others, gives \eqref{eq:fourB}. Conversely set $z$ or
+both $w,z$ at the indicated lower bounds and distribute the normalized
+unit among the remaining positions subject to the displayed minima.
+The choices giving those minima still work even if the reconstructed
+weights have changed order.
+
+\newpage
+\subsection{Files and reproducibility}
+
+The \tree\ in \cite{project} includes
+\src{fc/share_program.py}{the grid generator} and
+\src{fc/weight_program.py}{the weight generator}.
+From that repository root run the following with Python 3.10 or later.
+Only the standard library is used.
+\begin{verbatim}
+python3 -IBS fc/share_program.py | diff -u fc/share_program.txt -
+python3 -IBS fc/share_program.py --check-four
+python3 -IBS fc/weight_program.py | diff -u fc/weight_program.txt -
+python3 -IBS fc/share_program.py --lp 3 61 > share61.lp
+python3 -IBS fc/weight_program.py --lp 3 27 > weight27.lp
+\end{verbatim}
+The first two commands check the triple and quadruple tests against
+integer Fourier--Motzkin elimination through $M=18$, including
+$20{,}349$ sorted quadruple lists. The first also checks the score
+bounds and paths through $M=122$. The third tests the integer
+certificates at $B=2,6,26,27$, including the point bounds by dynamic
+programming and the flow equalities on the paths. The last two commands
+emit example LPs. The price example has 578 row inequalities and the
+integer example has 710 row types and $1{,}305$ equalities.
+Both example optima equal $4/3$ by Section~\ref{sec:triple}. No floating-point optimum is needed in the proofs.
+
+\paragraph{Formalization.}
+The \src{fc/verification.md}{project audit notes} use $r=k-1$.
+The Lean files \sid{PetalDeficit} and \sid{StrictFailure} give the
+strict-potential implications. \sid{IndependentMean} proves equality
+of suprema. The integer approximation \sid{MeanInterval} treats
+the value defined by tables. \sid{GridValue} gives the grid comparison
+and convergence. The minimum statements are
+\texttt{scalar\_minimum} in \sid{ScalarPrice} and
+\texttt{finite\_program} in \sid{FinitePrices}. The formal proof uses
+an alternative argument with integral multiplicities and compactness.
+It takes all lengths and uses upper labels, allowing also label zero
+with price zero. The finite set of admissible multiplicity vectors
+is specified by existence of a row. The reduction to full length,
+right continuity, the network formulation of $L_k(B)$, the enumeration
+algorithm and the explicit small-uniformity tests here are written
+arguments. The code checks are distinct from the Lean statements.
+No complete formal verification of this manuscript is claimed.
+
+\paragraph{Provenance.}
+OpenAI Codex developed mathematical arguments and verification code
+and generated most of the text in this project of Shenhao Huang.
+The manuscript is a research draft without independent human peer review.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{project}
+S.~Huang with Codex, \emph{Frankl's union-closed sets conjecture},
+\href{https://github.com/shenhuang343/frankl/tree/\rev}{project revision
+\texttt{4dae46b2d95d}}, 29 December 2026.
+The relevant technical notes are
+\src{fc/computable.md}{\emph{Computing the average degree threshold at
+every uniformity}} and \src{fc/shares.md}{\emph{One price function for
+the average degree threshold}}.
+\bibitem{linear}
+C.~D.~Long, \emph{Frankl-completeness of linear set systems},
+\href{https://hexagonmath.org/2612.01186v1}{Hexagon 2612.01186v1} (2026).
+\bibitem{triples}
+C.~D.~Long, \emph{Frankl-complete triple systems and sharp marked
+frequencies},
+\href{https://hexagonmath.org/2612.06648v2}{Hexagon 2612.06648v2} (2026).
+\bibitem{poonen}
+B.~Poonen, \emph{Union-closed families}, J. Combin. Theory Ser. A
+\textbf{59} (1992), 253--268.
+\href{https://doi.org/10.1016/0097-3165(92)90068-6}{doi:10.1016/0097-3165(92)90068-6}.
+\bibitem{errata}
+B.~Poonen, \emph{Remarks and errata},
+\href{https://math.mit.edu/~poonen/papers/errata.pdf\#page=2}{correction to
+\emph{Union-closed families}}, Theorem~1, condition 2.
+\bibitem{pulaj}
+J.~Pulaj, \emph{Cutting planes for families implying Frankl's conjecture},
+\href{https://arxiv.org/abs/1702.05947v2}{arXiv:1702.05947v2} (2018).
+\end{thebibliography}
+\endgroup
+\end{document}

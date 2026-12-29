@@ -1,0 +1,18 @@
+TY  - UNPB
+AU  - Huang, Shenhao
+TI  - Computing the Frankl-completeness threshold for linear set systems
+PY  - 2026
+DA  - 2026/12/29
+ET  - v1
+M3  - Preprint
+DB  - Hexagon
+AN  - hexagon:2612.10849v1
+UR  - https://hexagonmath.org/2612.10849v1
+L1  - https://shenhuang343.github.io/frankl/fc-computable-v1.pdf
+AB  - A set system is Frankl-complete if every union-closed extension has a point of the original support in at least half its members. We study the supremum of the average degrees of linear systems of k-sets that fail this property. For every k >= 3 the supremum is the minimum cap of a single nonnegative superadditive function on the open unit interval subject to inequalities on one edge at a time. The main step allows the weight of a point to vary independently between its occurrences without changing the supremum. We give finite rational linear programs with an explicit error bound uniform in the system size, proving computability to any prescribed absolute precision. For triples we determine the optimum at every grid denominator. The grid values converge to 4/3 but can decrease when the denominator increases.
+N1  - Primarily AI-generated text. Some parts checked and understood by a human. No independent human peer review.
+KW  - Frankl-completeness
+KW  - hypergraphs
+KW  - linear programming
+KW  - superadditivity
+ER  -

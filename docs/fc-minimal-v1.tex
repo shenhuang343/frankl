@@ -1,0 +1,580 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=25mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{pine}{HTML}{006453}
+\definecolor{ink}{HTML}{122F35}
+\usepackage[colorlinks=true,allcolors=pine,pdfencoding=auto,
+ pdftitle={Minimal Frankl-complete systems at the least possible maximum degree},
+ pdfauthor={Shenhao Huang},pdfsubject={Research draft, version 1. Primarily AI-generated, without independent human peer review.},
+ pdfkeywords={Frankl-completeness, union-closed sets, linear hypergraphs, girth, Morris, Vaughan}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Frankl-completeness \enspace / \enspace Minimal systems}
+\fancyhead[R]{\sffamily\small Shenhao Huang}
+\fancyfoot[L]{\small\sffamily\color{pine}Preprint v1 \enspace / \enspace 29 December 2026 \enspace / \enspace No independent human peer review}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rev}{4dae46b2d95d8808e1bd28dad5875a4a81df3027c6b1a202bc14c7fad6ac5402}
+\newcommand{\src}[2]{\href{https://github.com/shenhuang343/frankl/blob/\rev/#1}{#2}}
+\newcommand{\tree}{\href{https://github.com/shenhuang343/frankl/tree/\rev}{source tree}}
+
+\newcommand{\sid}[1]{\src{formal/Frankl/#1.lean}{\texttt{#1}}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\noindent{\sffamily\small\bfseries\color{pine} EXTREMAL SET THEORY \quad / \quad RESEARCH PREPRINT \quad / \quad v1}
+\par\medskip
+\noindent{\color{ink}\LARGE\bfseries Minimal Frankl-complete systems at the\\[3pt]least possible maximum degree}\par\medskip
+\noindent\href{https://orcid.org/0009-0009-0442-9959}{\textbf{Shenhao Huang}}
+\hfill 29 December 2026\par\medskip
+\hrule\smallskip
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{abstract}
+Fix $k\ge4$. We construct arbitrarily large connected minimal
+Frankl-complete systems of $k$-sets whose maximum degree is
+$\lceil(2^{k-1}-1)/(k-1)\rceil$, the smallest possible even if
+intersections are unrestricted. Every proper subsystem fails the
+restricted inequalities of Morris. At the same maximum degree we also
+construct systems that pass both the Morris and Vaughan tests strictly
+yet fail Frankl-completeness. Both constructions are linear and
+$k$-partite, with arbitrarily large incidence girth. An equality
+criterion for the matrix of pair degrees proves minimality. Changing
+one local count and adding private points separates the two
+restricted tests from the full condition.
+\end{abstract}
+\noindent{\small\textbf{Status.} Primarily AI-generated research preprint.
+No independent human peer review. Selected statements have Lean proofs.
+The passage from local counts to hypergraphs is a written argument.}
+
+\section{Two phenomena at one degree}\label{sec:main}
+A system $\PP$ consists of distinct $k$-element sets called edges.
+Its support is $V=\bigcup\PP$. A finite family $\FF$ of finite sets
+is union-closed if it contains the union of each pair of its members.
+A point is abundant in $\FF$ if it occurs in at least half the members.
+We call $\PP$ \emph{Frankl-complete} (FC) if every union-closed
+$\FF\supseteq\PP$ has an abundant point in $V$. The extension may
+use new points. A non-FC example allows an extension in which
+all the points of $V$ fall short of half. New points may still
+be abundant, so this does not refute Frankl's conjecture.
+
+All minimality and deletion statements refer to the prescribed
+edges. For each subsystem we recompute the support. The incidence
+graph has the points and the edges as its two vertex classes.
+Connectivity and girth refer to this graph. Linearity means that two
+different edges share at most one point. In a $k$-partite system each
+edge meets each of $k$ fixed parts once. The degree of a point counts
+its incident edges. Put
+\[
+ r=k-1,\qquad D=2^r-1,\qquad d=\lceil D/r\rceil .
+\]
+
+\begin{theorem}\label{thm:critical}
+Every nonempty FC system of $k$-sets has maximum degree at least $d$.
+For each $k\ge4$ there exist arbitrarily large connected linear
+$k$-partite minimal FC systems of maximum degree $d$ and arbitrarily
+large girth. Their point degrees belong to $\{d-1,d\}$.
+Every nonempty proper subsystem fails even the weak Morris test.
+\end{theorem}
+\begin{theorem}\label{thm:separate}
+For each $k\ge4$ there exist arbitrarily large connected linear
+$k$-partite non-FC systems of maximum degree $d$ and arbitrarily large
+girth passing both the Morris and Vaughan tests strictly.
+Their point degrees belong to $\{1,d\}$. No nonempty system with
+smaller maximum degree passes either weak test.
+\end{theorem}
+
+\paragraph{Background.}
+Poonen's criterion~\cite{poonen,errata} uses a common weight vector
+for a collection of tests. Morris and Vaughan proposed restricting
+that collection to one test per point. Pulaj~\cite[Section 5]{pulaj}
+gave counterexamples using mixed sizes. Long~\cite[Proposition 3]{triples}
+proved sufficiency of the Morris inequalities for triples, and his
+classification bounds the size of minimal triple systems.
+For linear hypergraphs Long~\cite[Theorem 1 and Section 4]{linear}
+gave a local criterion, the regular degree threshold and a star of
+twelve quadruples passing Morris's test while failing FC.
+The \src{docs/frankl-flow-v1.pdf}{flow preprint} in this project
+gives an example with six quadruples on seven points. Here we minimize
+maximum degree for every $k\ge4$ while imposing linearity, partiteness
+and a girth requirement. These quantifiers are useful even if one
+only wants a separation at $k=4$.
+
+\paragraph{Strategy.}
+Let $A_{ij}$ count the edges through distinct points $i,j$, with
+$A_{ii}=0$. Every nonnegative Morris vector $q$ satisfies $Aq\ge Dq$.
+For a connected system with $Aw=Dw$ and $w>0$, equality propagates
+to every coordinate of any candidate vector. We use the degree vector
+for $w$. With two adjacent degrees the equations prescribe only
+numbers of high-degree neighbours. We realize these numbers by matching
+incidences and taking graph covers. For Theorem~\ref{thm:separate} we
+lower the count at low points by one, attach leaves, and exploit the
+fact that full FC weights must vanish on these leaves. One residue
+class needs two different kinds of low points.
+
+\section{Restricted tests and a necessary matrix inequality}
+For $i\in V$ let $H_i$ consist of all subsets omitting $i$ and all
+subsets of $V$ containing an edge through $i$. Write
+\[
+ h_i=|H_i|,\qquad Q_{ij}=2|\{X\in H_i:j\in X\}|-h_i.
+\]
+Each $H_i$ is union-closed and contains $\PP$ and $\varnothing$.
+Taking the union closure of the generators with the empty union
+leaves $H_i$ unchanged, since a union containing $i$ uses an
+edge through $i$. We use the conventions of
+\cite[Questions 1 and 2]{pulaj}.
+\begin{itemize}
+\item The Morris test asks for a nonzero nonnegative integer vector
+$q$ with $Qq\ge0$. We also allow real entries when proving impossibility.
+Strict passage will mean $q>0$ and $Qq>0$ entrywise with integer $q$.
+\item The Vaughan test asks for $y\ge0$ with $\sum_j y_j\le1$ and
+$\sum_j y_j|\{X\in H_i:j\in X\}|=h_i/2$ at every $i$.
+Equivalently $Qy=(1-\sum_j y_j)h$. For strict passage we give a
+positive rational $y$ with $\sum_j y_j<1$.
+\end{itemize}
+A Vaughan vector is nonzero since every $h_i>0$. It satisfies the
+weak real Morris inequalities.
+
+\begin{lemma}\label{lem:needed}
+An FC system on nonempty support admits a nonzero $q\ge0$ with
+$Qq\ge0$.
+\end{lemma}
+\begin{proof}
+We recall the common-weight argument of~\cite{linear}. If no probability
+vector works, the convex hull of the rows of $Q$ contains a vector
+strictly negative in every entry. Indeed otherwise separation from
+the open negative orthant would give a nonzero nonnegative vector with
+nonnegative scalar product against each row. Approximate the convex
+coefficients by rationals and clear denominators. We obtain a list
+of families $B_1,\ldots,B_t$ drawn from the $H_i$, with repetitions,
+whose total balance vector is strictly negative. By repetition we may
+take $t\ge2$ with the sum still negative after adding the balances of
+the union closure $B_0$ of $\PP$ including $\varnothing$.
+
+For $t$ new points $T=\{u_1,\ldots,u_t\}$ take the rows of $B_0$,
+the rows $X\cup(T\setminus\{u_s\})$ for $X\in B_s$, and all rows
+$X\cup T$ for $X\subseteq V$. The distinct proper nonempty tags
+unite in pairs to $T$, and $B_0\subseteq B_s$ for every $s$.
+Thus the family is union-closed. The full tag contributes zero
+balance on $V$, contradicting FC.
+\end{proof}
+
+\begin{lemma}\label{lem:necessary}
+For $k\ge2$ and arbitrary intersections, $Qq\ge0$ and $q\ge0$
+imply $Dq\le Aq$. The inequality at $i$ is strict if some $j$ with
+$q_j>0$ belongs to two different edges through $i$.
+\end{lemma}
+\begin{proof}
+The missing rows of $H_i$ contain $i$ and avoid containing any full
+petal $X\setminus\{i\}$ with $i\in X\in\PP$. Complement their other
+bits on $V\setminus\{i\}$ to obtain the increasing event $\mathcal E$
+of hitting every such petal. For $j\ne i$ let $u_j$ be the fraction
+containing $j$ minus the fraction omitting $j$ in $\mathcal E$.
+Subtracting the missing balances from the zero balances of the cube
+gives $q_i\le\sum_{j\ne i}u_jq_j$.
+
+For fixed $j$ impose first the constraints from petals omitting $j$.
+The bias is then zero. At a later step let $W$ be the next petal
+containing $j$, and let the current family have size $m$ and
+$j$-bias $u\ge0$, nonnegative by monotonicity. The $z$ discarded
+sets avoid $W$. Adjoin arbitrary subsets of $W\setminus\{j\}$ to
+these sets. This produces $2^{r-1}z$ distinct old sets omitting $j$,
+so $2^r z\le m(1-u)$. With $\rho=1/D$ the new bias satisfies
+\[
+ \frac{mu+z}{m-z}\le\frac{u+\rho}{1+\rho u}\le u+\rho .
+\]
+The last step is strict when $u>0$. If at least two petals involve $j$,
+then at the last step either the old bias is positive, or it already
+falls short of the positive sum of the preceding bounds. Hence
+$u_j\le A_{ij}/D$, strictly for a repeated pair. Summing proves
+the lemma.
+\end{proof}
+
+At a maximum entry of any nonzero $q\ge0$ with $Qq\ge0$ we therefore
+have $D\le r\Delta$, where $\Delta$ denotes maximum degree.
+This proves both degree lower bounds.
+
+\section{Classification at equality}
+For $q\ge0$ put $q(T)=\sum_{i\in T}q_i$ and
+$p_q(T)=q(T)/(2^{|T|}-1)$ for a nonempty set $T$.
+We use Long's criterion~\cite[Theorem 1]{linear}. For a linear
+system of sets of size at least two, FC is equivalent to the existence
+of $q\ge0$, $q\ne0$, with
+\begin{equation}\label{eq:long}
+ q_i\le\sum_{X\ni i}\min_{\varnothing\ne T\subseteq X\setminus\{i\}}
+ p_q(T)\qquad(i\in V).
+\end{equation}
+The scale of $q$ is immaterial. Taking full petals gives $Dq\le Aq$
+for uniform systems. We need the freedom to use smaller subsets to
+rule out witnesses supported on leaves.
+
+\begin{proposition}\label{prop:equality}
+Let $\PP$ be nonempty, connected and $k$-uniform, $k\ge2$. Suppose
+$w>0$ satisfies $Aw=Dw$. Then $\PP$ is FC if and only if it is linear
+and each full petal minimizes $p_w$ over its nonempty subsets.
+Every proper subsystem fails the weak Morris test, and every nonzero
+nonnegative vector passing that test on $\PP$ is proportional to $w$.
+\end{proposition}
+\begin{proof}
+For $\PP'\subseteq\PP$ let $A'$ be the pair matrix extended by zeros
+on points lost in deletion. Extend by zeros also any nonzero weak
+Morris vector $q$ for $\PP'$. At a point $i$ where $q_i/w_i$ has
+maximum $c>0$, Lemma~\ref{lem:necessary} gives
+\[
+ Dq_i\le(A'q)_i\le c(A'w)_i\le c(Aw)_i=Dq_i.
+\]
+Since $k\ge2$ and $w>0$, equality requires every incident edge to
+survive and every neighbour to attain the same ratio. Propagation
+gives $\PP'=\PP$ and $q=cw$. The empty system has no such vector.
+
+If $\PP$ is FC, Lemma~\ref{lem:needed} supplies $q$. A repeated pair
+would give strict inequality by Lemma~\ref{lem:necessary}. Hence the
+system is linear. Any vector satisfying~\eqref{eq:long} also has
+$Dq\le Aq$, so the same argument makes it proportional to $w$.
+The full petals already give equality at each point. The sum of
+their minima can reach that value only if each full petal is a
+minimizer. Conversely, if this holds, $w$ satisfies~\eqref{eq:long}.
+\end{proof}
+
+If $\max w_i\le2\min w_i$, every full petal is a minimizer. Adding
+one element to a set of size $s\ge1$ increases the numerator by a
+factor at most $1+2/s$, whereas the denominator triples for $s=1$
+and more than doubles for $s\ge2$. This will apply to degree weights.
+
+\paragraph{A direct illustration at $k=4$.}
+Take a cycle on $4t$ points with the matching of opposite points,
+$t\ge1$. For each of its $6t$ graph edges $e_j$, $0\le j<6t$, add
+private points $u_j,v_j$ and use the quadruple $e_j\cup\{u_j,v_j\}$.
+Also use, with subscripts modulo $6t$,
+\[
+ \{u_{2i},u_{2i+1},v_{2i+2},v_{2i+3}\}\quad(0\le i<3t).
+\]
+These last quadruples partition the new points and separate $u_j$
+from $v_j$. The system on $16t$ points is linear and connected.
+The degrees are three and two. Taking these as weights gives edge
+sums ten and eight. The sums of neighbouring weights are $3(10-3)=21$
+and $(10-2)+(8-2)=14$. Since $D=7$, Proposition~\ref{prop:equality}
+shows that all $9t$ quadruples are essential.
+
+\section{Prescribing the neighbour counts}\label{sec:slots}
+Assume henceforth $r\ge3$. Write
+\[
+ D=ar+h,\qquad 1\le h<r,\qquad b=r-h,\qquad d=a+1.
+\]
+Indeed $r\nmid2^r-1$. This follows by parity for even $r$.
+For odd $r$ let $p$ be its smallest prime factor. Divisibility
+would make the order of $2$ modulo $p$ divide both $r$ and $p-1$,
+which are coprime. Order one is impossible. Also $a\ge2$.
+
+Use low points of degree $a$ and high points of degree $d$.
+For $\delta\in\{0,1\}$ require each low point to have $x=ah-\delta$
+high neighbours and each high point to have $dh$ high neighbours.
+For the degree vector $w$, an incident edge contributes $ra$ plus
+the number of other high points in the edge. Thus
+\begin{equation}\label{eq:defect}
+ (Aw-Dw)_i=
+ \begin{cases}
+   -\delta & \text{at low points},\\
+   0 & \text{at high points}.
+ \end{cases}
+\end{equation}
+We first arrange individual incidence counts. We then realize them
+in an actual linear system.
+
+An edge has type $j$ if it contains $j$ high points. Put
+\[
+ c=\left\lfloor\frac{a+\delta}{h+1}\right\rfloor,\qquad
+ z=a+\delta-(h+1)c,\qquad u=hc-\delta.
+\]
+Use the following counts of incident edges, where the integer $e$
+may vary among the high points.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Point & Type $0$ & Type $h$ & Type $h+1$ & Type $k$\\
+\midrule
+Low & $c$ & $z$ & $u$ & $0$\\
+High & $0$ & $be$ & $d-(b+1)e$ & $e$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rows sum to $a$ and $d$. The respective high-neighbour counts
+are $hz+(h+1)u=x$ and $(h-1)be+h(d-(b+1)e)+re=dh$.
+
+\paragraph{Balancing incidences.}
+Let the numbers $\ell$ and $H$ of low and high points and the
+average $\bar e$ of the high parameters satisfy
+\[
+ \frac{H}{\ell}=\frac{x}{db},\qquad
+ \bar e=\frac{zdh}{(b+1)x}.
+\]
+Counting mixed edges from either point class now gives the same totals,
+\[
+ \frac{\ell z}{b+1}=\frac{Hb\bar e}{h},\qquad
+ \frac{\ell u}{b}=\frac{H(d-(b+1)\bar e)}{h+1}.
+\]
+The second identity uses $hz+(h+1)u=x$.
+The two pure types need $\ell c/k$ and $H\bar e/k$ edges.
+
+We check $u\ge0$, $x>0$ and $\bar e\le\lfloor d/(b+1)\rfloor$.
+For $3\le r\le6$ the two right columns list $(c,\bar e)$.
+\begin{center}
+\begin{tabular}{@{}rrrcc@{}}
+\toprule
+$r$ & $a$ & $h$ & $\delta=0$ & $\delta=1$\\
+\midrule
+3 & 2 & 1 & $(1,0)$ & $(1,1)$\\
+4 & 3 & 3 & $(0,2)$ & $(1,0)$\\
+5 & 6 & 1 & $(3,0)$ & $(3,7/25)$\\
+6 & 10 & 3 & $(2,11/20)$ & $(2,99/116)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $r\ge7$ we have $2^r-1\ge2r^2$ by induction, hence
+$a\ge2r$, $c\ge1$ and $x\ge2h^2$. Since $z\le h$ and
+$\lfloor y\rfloor\ge y/2$ for $y\ge1$, we have
+\[
+ zdh\le h^2d\le (b+1)x\left\lfloor d/(b+1)\right\rfloor .
+\]
+Use the floor and ceiling of $\bar e$ in the proportions giving
+that average. Scale the populations to make the proportions and all
+edge totals integral. For each type and each point class, match its
+incidences to the positions on the corresponding edge nodes by a
+bijection. We have a finite bipartite multigraph, possibly with
+repeated incidences.
+
+\section{Realizing the counts}\label{sec:lift}
+We record the construction in some detail since the local equations
+alone leave open the possibility of repeated points in a single edge
+or repeated pairs in different edges.
+
+\paragraph{The parts.}
+Label the $k$ incidences at each edge node bijectively by the residues
+modulo $k$. Make $k$ copies of each node. An incidence labelled $j$
+now joins edge copy $t$ to point copy $t+j$ for every $t$.
+The point indices give the parts. Each edge meets each part once
+and each point retains its incidence counts. In particular the graph
+is simple. Keep a connected component. Its minimum degree is at
+least two, so there is an incidence outside a spanning tree.
+
+\paragraph{Removing repeated pairs.}
+Orient incidences from point to edge and choose any integer
+$N>r(d-1)$. Give each incidence a residue $s$ modulo $N$. In the
+cover, this incidence will join point copy $i$ to edge copy $i+s$
+for each $i$. Assign zero to a spanning tree and one to a single
+incidence outside it. The tree connects each layer and the extra
+incidence connects consecutive layers. The only cycle among the
+assigned incidences has nonzero signed sum.
+
+Assign the remaining incidences one at a time. Each previously
+assigned three-step path between the endpoints forbids one residue,
+the one that would give zero signed sum on the resulting four-cycle.
+Starting at the edge node there are at most $r$ choices for the
+first step, at most $d-1$ for the second and at most one for the
+last by simplicity. A permissible residue therefore exists.
+
+A four-cycle in the cover would project to a closed walk without an
+immediate reversal, also at the join, by the local bijection on
+incidences. In a simple bipartite graph such a walk of length four
+is a four-cycle. Its signed sum would be zero, a contradiction.
+Thus the edge nodes now describe distinct $k$-sets meeting pairwise
+in at most one point. All the local counts and the parts persist.
+
+\paragraph{Increasing the girth.}
+If the resulting incidence graph has girth $g$, repeat the construction
+with a number of layers larger than the total number of $g$-cycles
+and at least two. At each step forbid zero signed sum on all
+$g$-cycles being completed. Any closed walk of length at most $g$
+without immediate reversal would have to be a $g$-cycle, since a
+shortest segment between repeated vertices would otherwise be a
+shorter cycle. Hence the girth increases, and the graph stays
+connected. We may iterate as often as required.
+
+\begin{proof}[Completion of Theorem~\ref{thm:critical}]
+Use $\delta=0$. Equation~\eqref{eq:defect} gives $Aw=Dw$, and
+$d/a\le2$ gives the full-petal condition. Apply
+Proposition~\ref{prop:equality}. The initial $N$ can be arbitrarily
+large. Lemma~\ref{lem:necessary} gives the lower bound.
+\end{proof}
+
+\section{Strict passage of both restricted tests}
+\subsection{The linear equations}
+Return to the notation $H_i,h_i,Q$ of Section~2. Assume the system is
+linear and put $n=|V|$.
+Write $s_i$ for the degree and $p_i=(D/(D+1))^{s_i}$. Linearity makes the petals at $i$ disjoint. The rows missing from $H_i$ have $i$ present and omit at least one element of each petal, hence number $m_i=2^{n-1}p_i$. A coordinate in a petal has balance $-1$ among the $D$ proper subsets of that petal. A free coordinate has zero balance. Subtracting from the full cube gives
+\[
+ Q_i q=\frac{m_i}{D}\big((Aq)_i-Dq_i\big),\qquad
+ h_i=2^n-m_i .
+\]
+In particular, with
+\[
+ B(s)=D\left(2\left(\frac{D+1}{D}\right)^s-1\right),
+\]
+a positive rational vector $q$ with
+\begin{equation}\label{eq:scores}
+ (Aq)_i-Dq_i=\sigma B(s_i)\quad(i\in V) 
+\end{equation}
+satisfies $Q_iq=\sigma h_i$. For $\sigma>0$, clearing denominators gives strict Morris scores. The vector $q/(\sum_j q_j+\sigma)$ satisfies Vaughan's equations and its sum is less than one. If $\sigma=0$ this gives weak inequalities and a Vaughan solution of sum one.
+
+Put $D=ar+h$, $1\le h<r$, $d=a+1$, $b=r-h$, $x=ah-1$ and
+\[
+ G=D-r+1=ar-(b-1),\qquad C=B(d),\qquad E=B(1)=D+2.
+\]
+
+
+\subsection{Three classes}
+
+Take a core from Sections~\ref{sec:slots} and~\ref{sec:lift} with $\delta=1$. High points have degree $d$ and $dh$ high neighbours, low points have degree $a$ and $x$ high neighbours. At each low point attach one edge with $r$ new private leaves. This preserves the $k$ parts by using each other part once. It preserves linearity, connectivity and the girth of the incidence graph. All original core points now have degree $d$.
+
+Give high, low and leaf points the respective values $U,L,F$. Subtracting $D$ times the value at the point from the sum at its neighbours gives the following three entries.
+\begin{equation}\label{eq:three}
+ b(dL-aU),\qquad x(U-L)-hL+rF,\qquad L-GF . 
+\end{equation}
+For example the first type has $db$ low neighbours. A leaf sees its own low point and $r-1$ other leaves.
+
+\paragraph{Why FC fails.} In any feasible common weighting the leaves must all have weight zero. At a leaf of largest weight $m$, use the other $r-1$ leaves in its only edge in~\eqref{eq:long}. This gives $m\le (r-1)m/(2^{r-1}-1)$, hence $m=0$ as $r\ge3$.
+
+To rule out the remaining weights take $M=x+r+1$ and the strictly positive comparison vector
+\[
+ (U,L,F)=(dM+1,aM,1).
+\]
+At the two types of core point the first two entries in~\eqref{eq:three} are $-ab$ and $-1$. For any nonzero feasible weighting $q$, take the largest ratio to this comparison vector. The maximum is positive, so it occurs at a core point. At that point $Aq\ge Dq$ is impossible by comparison with the strictly negative entry.
+
+\paragraph{Why the restricted tests pass.} In~\eqref{eq:three} the weights $(dG,aG,a)$ give $(0,b-1,0)$. To solve~\eqref{eq:scores} put $t=b-1$ and take
+\[
+ F=(ar-1)C+bE,\qquad L=GF+btE,\qquad
+ U=L+\frac{L-tC}{a}.
+\]
+All entries are positive since $G\ge1$ and $ar-1\ge t$. The first and third entries in~\eqref{eq:three} give $btC$ and $btE$. Multiplying the middle one by $a$ gives
+\[
+ -L-xtC+arF=t(F-bE-xC)=abtC.
+\]
+Thus $\sigma=bt$. This proves the strict claim for $b\ge2$. For $b=1$ this gives only a weak solution. The next construction splits the low points to create strict slack.
+
+\subsection{Five classes when the remainder is maximal}
+
+Now $h=r-1$, so $rd=2^r$. Thus $r$ is a power of two and $r\ge4$. If $r=2^m$ then $2m\le 2^m=r$, giving $r^2\mid2^r$, so $d/r$ is integral. Also $a\ge3$.
+
+Split low points into two classes, plus and minus. In the core use these incidences at each point.
+\begin{itemize}
+\item At each high point use one edge containing $h$ high and two plus points, $d-2$ edges each containing $r$ high and one minus point, and one all-high edge.
+\item A plus point uses $a$ edges of the first type. A minus point uses $x/r$ edges of the second type and $d/r$ all-minus edges. These numbers are integers with sum $a$ because $x=ar-d$.
+\end{itemize}
+For $H$ high points take $2H/(ah)$ plus points and $(d-2)H/x$ minus points. Indeed the first type gives $H/h$ edges, each with two plus positions. The second gives $(d-2)H/r$ edges, each with one minus position. Scale $H$ to clear all denominators including the pure edge counts. Match the positions and use the construction in Section~\ref{sec:lift}. Keep a connected component and attach one edge with $r$ new leaves to every low point as before. The two mixed types ensure that each component contains all types of points.
+
+In these local formulas $V$ denotes a scalar weight. Use weights $(U,V,L,W,F)$ in order on high, plus, minus, plus leaves and minus leaves. The five left sides of~\eqref{eq:scores} are
+\begin{equation}\label{eq:five}
+ \begin{aligned}
+ &2V+(d-2)L-aU,\\
+ &(x+1)(U-V)-hV+rW,\\
+ &x(U-L)-hL+rF,\\
+ &V-GW,\qquad L-GF .
+ \end{aligned} 
+\end{equation}
+Here $G=ar$. All leaf weights again vanish in a feasible FC weighting. Put $M=x+1$, $K=r+1$. The comparison vector
+\[
+ ((dM+1)K,(aM+1)K,aMK,1,1)
+\]
+has the three core entries $(2-a)K,-hK+r,-1$ in~\eqref{eq:five}, all negative. The same maximum ratio contradiction rules out FC.
+
+For the positive solution put
+\[
+ \begin{aligned}
+ Y&=aC+E,& T&=xC+Y,\\
+ V_0&=d(x+1)T-2Y,& L_0&=V_0-T.
+ \end{aligned}
+\]
+Use
+\[
+ (U,V,L,W,F)=
+ \left(r(dL_0+2Y),\,GV_0,\,GL_0,\,V_0-2xE,\,L_0-2xE\right).
+\]
+Since $T>Y>E$ and $d\ge4$, $L_0>(d(x+1)-3)T>2xE$. Hence all entries are positive. The last two entries of~\eqref{eq:five} are $2xGE$. For the first one use $V_0-L_0=T$ to get $2G(T-Y)=2xGC$. For the two remaining identities, subtract the term $2xGC$ and divide by $r$. The results reduce respectively to
+\[
+ \begin{aligned}
+ &(x+1)(2Y-dT)+V_0-2xY=0,\\
+ &2xY-2xY=0.
+ \end{aligned}
+\]
+Therefore~\eqref{eq:scores} holds with $\sigma=2xG>0$. This finishes the construction for all $k\ge4$ and proves Theorem~\ref{thm:separate}.
+
+\section{Examples and reproducibility}
+
+For $k=4$ use \src{fc/examples/hundred.json}{100 points and 39 quadruples}. The four high points form a quadruple and each lies in two more quadruples with three low points apiece. Partition the 24 low points into six quadruples separating the three low points from each previous edge. Give each low point three private leaves in its third quadruple. In the supplied example one reads
+\[
+ Q(33135,22317,4287)^{\mathsf T}=98\,(h_i)_{i\in V},
+\]
+where the three weights are repeated on their respective classes. The divisor for Vaughan's solution is 976,910. The comparison vector is $(16,10,1)$. See the \src{fc/examples/hundred.blocks.json}{block certificate}.
+
+For $k=5$ the \src{fc/examples/strict.json}{strict example} has 605 points, 280 edges, and degrees four and one. There are 180 high points, 40 plus points, 45 minus points and respectively 160 and 180 leaves. The five values are $(520514336,399900960,388593456,32407080,31464788)$. The factor multiplying $(h_i)$ is 648,000 and the Vaughan divisor is 138,024,767,040. The comparison vector is $(185,140,135,1,1)$. See the \src{fc/examples/strict.blocks.json}{block certificate}.
+
+Both examples are checked by inclusion-exclusion over the incident edges for each restricted row. The separate negative verifier checks every point by enumerating local subsets of at most four points.
+
+\paragraph{Scope of the checks.}
+The \tree{} at commit \texttt{4dae46b2d95d} contains the
+\src{fc/critical.md}{critical construction}, the
+\src{fc/degree.md}{strict construction} and the
+\src{fc/verification.md}{reproduction instructions}.
+The following commands use the Python standard library, from the
+root of that tree.
+\begin{verbatim}
+python3 -IBS fc/critical.py
+python3 -IBS fc/degree.py
+python3 -IBS fc/strict_degree.py
+python3 -IBS fc/check_blocks.py fc/examples/hundred.json \
+    fc/examples/hundred.blocks.json
+python3 -IBS fc/check_blocks.py fc/examples/strict.json \
+    fc/examples/strict.blocks.json
+\end{verbatim}
+The examples illustrate strict passage. We do not rely on them
+for the existence of systems with unbounded girth.
+
+Selected Lean files treat the equality criterion
+(\sid{TightCriterion}), the two-degree argument
+(\sid{TwoDegrees}), the arithmetic of the slots
+(\sid{SlotBound}, \sid{SlotTotals}) and the equations for strict
+passage (\sid{SparseVaughan}, \sid{StrictBudget}, \sid{MixedCounts}).
+These results use specified local hypotheses. The matching of
+incidences and the covers in Section~\ref{sec:lift} are written
+proofs. There is no claim of an end-to-end formalization of either
+existence theorem.
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed the arguments and generated most of the text,
+formal proofs and computational checks for this project. The paper
+has not undergone independent human peer review.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{linear}
+C.~D.~Long, \emph{Frankl-completeness of linear set systems},
+\href{https://hexagonmath.org/2612.01186v1}{Hexagon 2612.01186v1} (2026).
+\bibitem{triples}
+C.~D.~Long, \emph{Frankl-complete triple systems and sharp marked
+frequencies},
+\href{https://hexagonmath.org/2612.06648v2}{Hexagon 2612.06648v2} (2026).
+\bibitem{poonen}
+B.~Poonen, \emph{Union-closed families}, J. Combin. Theory Ser. A
+\textbf{59} (1992), 253--268.
+\href{https://doi.org/10.1016/0097-3165(92)90068-6}{doi:10.1016/0097-3165(92)90068-6}.
+\bibitem{errata}
+B.~Poonen, \emph{Remarks and errata},
+\href{https://math.mit.edu/~poonen/papers/errata.pdf\#page=2}{correction to
+\emph{Union-closed families}}, Theorem~1, condition 2.
+\bibitem{pulaj}
+J.~Pulaj, \emph{Cutting planes for families implying Frankl's conjecture},
+\href{https://arxiv.org/abs/1702.05947v2}{arXiv:1702.05947v2} (2018).
+\end{thebibliography}
+\endgroup
+\end{document}

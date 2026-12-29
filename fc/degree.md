@@ -1,5 +1,7 @@
 # Failure of both restricted tests at the smallest possible maximum degree
 
+[Preprint · Hexagon 2612.10850v1](https://hexagonmath.org/2612.10850v1)
+
 **AI research draft without independent human peer review.** [中文](degree-zh.md) · [Definitions](uniform.md) · [Construction of the core](critical.md) · [Checks](verification.md#degree-counterexamples)
 
 **Theorem.** Fix $k\ge4$, set $r=k-1$, $D=2^r-1$, $d=\lceil D/r\rceil$. There are arbitrarily large connected linear $k$-partite systems of $k$-sets, of maximum degree $d$, that pass **both** the Morris and Vaughan tests strictly but are not Frankl-complete. Their incidence graphs can have arbitrarily large girth. Every point has degree one or $d$.

@@ -1,0 +1,18 @@
+TY  - UNPB
+AU  - Huang, Shenhao
+TI  - Sharp edge stability on the discrete cube and Ellis's Conjecture 11
+PY  - 2026
+DA  - 2026/12/29
+ET  - v1
+M3  - Preprint
+DB  - Hexagon
+AN  - hexagon:2612.10844v1
+UR  - https://hexagonmath.org/2612.10844v1
+L1  - https://shenhuang343.github.io/frankl/ellis-stability-v1.pdf
+AB  - For a nonempty subset of the discrete cube let its excess be the difference between its edge boundary and the logarithmic isoperimetric lower bound. We prove that the excess is at least (3 log2(3) - 4) times the symmetric difference from a nearest subcube, with best possible coefficient. If the set has size m a power of two and excess below m/2, we find a subcube of the same size at distance at most the excess. This gives the formula f(2^(-j))=j * 2^(-j) in Ellis's Conjecture 11 for every positive integer j. The minimum is attained in dimension j+2.
+N1  - Primarily AI-generated text. Some parts checked and understood by a human. No independent human peer review.
+KW  - discrete cube
+KW  - edge isoperimetry
+KW  - stability
+KW  - subcubes
+ER  -

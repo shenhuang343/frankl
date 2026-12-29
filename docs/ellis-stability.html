@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharp edge stability on the discrete cube and Ellis's Conjecture 11 | Shenhao Huang</title>
+<meta name="description" content="Sharp subcube stability and the dyadic values of Ellis’s function for every positive index, with a Lean 4 proof and finite checks.">
+<meta name="author" content="Shenhao Huang">
+<link rel="canonical" href="https://shenhuang343.github.io/frankl/ellis-stability.html">
+<link rel="alternate" type="application/x-bibtex" href="ellis-stability-v1.bib" title="BibTeX citation">
+<link rel="alternate" type="application/x-research-info-systems" href="ellis-stability-v1.ris" title="RIS citation">
+<link rel="stylesheet" href="style.css">
+<meta name="citation_title" content="Sharp edge stability on the discrete cube and Ellis's Conjecture 11">
+<meta name="citation_author" content="Huang, Shenhao">
+<meta name="citation_author_orcid" content="https://orcid.org/0009-0009-0442-9959">
+<meta name="citation_author_institution" content="Southwest Petroleum University">
+<meta name="citation_publication_date" content="2026/12/29">
+<meta name="citation_pdf_url" content="https://shenhuang343.github.io/frankl/ellis-stability-v1.pdf">
+<meta name="citation_abstract_html_url" content="https://shenhuang343.github.io/frankl/ellis-stability.html">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="discrete cube; edge isoperimetry; stability; subcubes">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shenhuang343.github.io/frankl/ellis-stability.html">
+<meta property="og:title" content="Sharp edge stability on the discrete cube and Ellis's Conjecture 11">
+<meta property="og:description" content="Sharp subcube stability and the dyadic values of Ellis’s function for every positive index, with a Lean 4 proof and finite checks.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://shenhuang343.github.io/frankl/ellis-stability.html#preprint",
+  "url": "https://shenhuang343.github.io/frankl/ellis-stability.html",
+  "mainEntityOfPage": "https://shenhuang343.github.io/frankl/ellis-stability.html",
+  "name": "Sharp edge stability on the discrete cube and Ellis's Conjecture 11",
+  "headline": "Sharp edge stability on the discrete cube and Ellis's Conjecture 11",
+  "author": {
+    "@type": "Person",
+    "name": "Shenhao Huang",
+    "identifier": "https://orcid.org/0009-0009-0442-9959",
+    "url": "https://orcid.org/0009-0009-0442-9959",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Southwest Petroleum University"
+    }
+  },
+  "version": "1",
+  "identifier": "hexagon:2612.10844v1",
+  "sameAs": "https://hexagonmath.org/2612.10844v1",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "datePublished": "2026-12-29",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "abstract": "For a nonempty subset of the discrete cube let its excess be the difference between its edge boundary and the logarithmic isoperimetric lower bound. We prove that the excess is at least (3 log2(3) - 4) times the symmetric difference from a nearest subcube, with best possible coefficient. If the set has size m a power of two and excess below m/2, we find a subcube of the same size at distance at most the excess. This gives the formula f(2^(-j))=j * 2^(-j) in Ellis's Conjecture 11 for every positive integer j. The minimum is attained in dimension j+2.",
+  "keywords": [
+    "discrete cube",
+    "edge isoperimetry",
+    "stability",
+    "subcubes"
+  ],
+  "creativeWorkStatus": "Preprint",
+  "isBasedOn": "https://github.com/shenhuang343/frankl/tree/4dae46b2d95d8808e1bd28dad5875a4a81df3027c6b1a202bc14c7fad6ac5402",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://shenhuang343.github.io/frankl/ellis-stability-v1.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+</script>
+</head>
+<body>
+<header>
+<a class="brand" href="./"><span aria-hidden="true">∪</span>Frankl notes</a>
+<nav aria-label="Research guides">
+<a href="./">Overview</a>
+<a href="./#preprints">All preprints</a>
+<a href="#evidence">Proofs</a>
+<a href="#citation">Cite</a>
+<a href="zh.html#preprints" lang="zh">中文</a>
+</nav>
+<a href="https://github.com/shenhuang343/frankl">GitHub</a>
+</header>
+<main class="article">
+<div class="hero">
+  <div class="kicker">Hexagon preprint v1 · Discrete cube</div>
+  <h1>Sharp edge stability on the discrete cube and Ellis's Conjecture 11</h1>
+  <div class="by">
+    <a href="https://orcid.org/0009-0009-0442-9959" rel="author">Shenhao Huang</a>
+    <span>Southwest Petroleum University</span>
+    <time datetime="2026-12-29">29 December 2026</time>
+  </div>
+  <p class="lead"><strong>Abstract.</strong> For a nonempty subset of the discrete cube let its excess be the difference between its edge boundary and the logarithmic isoperimetric lower bound. We prove that the excess is at least (3 log₂ 3 − 4) times the symmetric difference from a nearest subcube, with best possible coefficient. If the set has size m a power of two and excess below m/2, we find a subcube of the same size at distance at most the excess. This gives the formula <i>f</i>(2<sup>−<i>j</i></sup>) = <i>j</i> · 2<sup>−<i>j</i></sup> in Ellis's Conjecture 11 for every positive integer j. The minimum is attained in dimension j+2.</p>
+  <div class="actions">
+    <a class="primary" href="ellis-stability-v1.pdf">Read the paper (6-page PDF)</a>
+    <a href="https://hexagonmath.org/2612.10844v1">Hexagon 2612.10844v1</a>
+    <a href="ellis-stability-v1.tex" download>LaTeX source</a>
+    <a href="ellis-stability-v1.bib" download>BibTeX</a>
+    <a href="ellis-stability-v1.ris" download>RIS</a>
+  </div>
+</div>
+<p class="status note">The text was primarily generated with OpenAI Codex. A human checked and understood some parts. This preprint has not undergone independent human peer review. The paper and source are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<section id="evidence">
+  <div class="label">Proof and scope</div>
+  <div>
+    <h2>What changes when the subcube size is fixed?</h2>
+    <p>The lower bound only needs to test subcubes with the same number of vertices as the given set. The construction attaining equality must pass the distance test for subcubes of every size. The result concerns arbitrary subsets of a discrete cube, without a union-closure assumption.</p>
+    <p>Section 6 compares the mathematical definitions with the Lean statements for the minimum, the example attaining it and the optimal linear constant.</p>
+    <div class="links">
+      <a href="https://github.com/shenhuang343/frankl/blob/4dae46b2d95d8808e1bd28dad5875a4a81df3027c6b1a202bc14c7fad6ac5402/stability/README.md">Proof notes</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/4dae46b2d95d8808e1bd28dad5875a4a81df3027c6b1a202bc14c7fad6ac5402/stability/proof-zh.md" lang="zh">中文证明</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/4dae46b2d95d8808e1bd28dad5875a4a81df3027c6b1a202bc14c7fad6ac5402/formal/Frankl/DyadicWitness.lean">Lean minimum</a>
+      <a href="https://github.com/shenhuang343/frankl/blob/4dae46b2d95d8808e1bd28dad5875a4a81df3027c6b1a202bc14c7fad6ac5402/stability/verification.md">Verification</a>
+    </div>
+  </div>
+</section>
+<section id="citation">
+  <div class="label">Citation</div>
+  <div>
+    <h2>Cite this preprint</h2>
+    <p>Huang, S. (2026). <cite>Sharp edge stability on the discrete cube and Ellis's Conjecture 11</cite>. <a href="https://hexagonmath.org/2612.10844v1">Hexagon 2612.10844v1</a>.</p>
+    <div class="links">
+      <a href="ellis-stability-v1.bib" download>Download BibTeX</a>
+      <a href="ellis-stability-v1.ris" download>Download RIS</a>
+      <a href="https://github.com/shenhuang343/frankl/tree/4dae46b2d95d8808e1bd28dad5875a4a81df3027c6b1a202bc14c7fad6ac5402">Code at the cited revision</a>
+    </div>
+  </div>
+</section>
+<section id="related">
+  <div class="label">Related work</div>
+  <div>
+    <h2>Further reading</h2>
+    <div class="links">
+      <a href="https://arxiv.org/abs/1310.8179">Ellis’s Conjecture 11</a>
+      <a href="./#average">Average size and Reimer’s bound</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+<a href="https://github.com/shenhuang343/frankl">shenhuang343/frankl</a>
+<a href="./#preprints">All Hexagon preprints</a>
+<a href="https://orcid.org/0009-0009-0442-9959">ORCID 0009-0009-0442-9959</a>
+</footer>
+</body>
+</html>

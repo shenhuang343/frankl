@@ -1,5 +1,7 @@
 # 任意元数下平均度阈值的计算
 
+[英文预印本 · Hexagon 2612.10849v1](https://hexagonmath.org/2612.10849v1)。后续的[网格误差改进](relative-zh.md)和[上界规划](bracket-zh.md)未收入此版。
+
 **AI 研究稿，未经独立人工同行评审。** [English](computable.md) · [Lean 误差界](../formal/Frankl/MeanInterval.lean) · [生成线性规划](weight_program.py) · [核验范围](verification.md#computing-the-threshold)
 
 ## 1. 统一算法

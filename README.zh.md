@@ -2,9 +2,11 @@
 
 [English overview](README.md) · [中文导读](https://shenhuang343.github.io/frankl/zh.html) · [英文技术说明（24 页）](https://shenhuang343.github.io/frankl/Frankl-union-closed-sets.pdf) · [一页摘要](docs/Frankl-Shenhao-Huang.pdf) · [复算](#reproduction) · [Lean 4 / Mathlib](formal/README.md) · [引用](#citation)
 
-**Hexagon 预印本** · [密度阈值](https://hexagonmath.org/2612.10095) · [653 集下界](https://hexagonmath.org/2612.10096) · [Chase–Lovett 余项](https://hexagonmath.org/2612.10038)
+**[Hexagon 预印本](#hexagon-preprints)** · [731 集下界](https://hexagonmath.org/2612.10847) · [Ellis 猜想 11](https://hexagonmath.org/2612.10844) · [精确平均度阈值](https://hexagonmath.org/2612.10848) · [阈值可计算性](https://hexagonmath.org/2612.10849) · [极小 Frankl 完备族](https://hexagonmath.org/2612.10850)
 
-**Shenhao Huang with Codex** · [ORCID 0009-0009-0442-9959](https://orcid.org/0009-0009-0442-9959) · 研究稿 · 2026 年 12 月 28 日 · [Zenodo DOI](https://doi.org/10.5281/zenodo.25703331)
+**此前三篇** · [密度阈值](https://hexagonmath.org/2612.10095) · [653 集下界](https://hexagonmath.org/2612.10096) · [Chase–Lovett 余项](https://hexagonmath.org/2612.10038)
+
+**Shenhao Huang with Codex** · [ORCID 0009-0009-0442-9959](https://orcid.org/0009-0009-0442-9959) · 研究稿 · 2026 年 12 月 · [Zenodo DOI](https://doi.org/10.5281/zenodo.25703331)
 
 给定有限个互不相同的有限集，其中至少一个非空，且任意两个集合的并仍在其中。是否总有一个元素出现在至少一半的集合中？这就是 Frankl 猜想（弗兰克尔猜想），也称并封闭集猜想、并闭集猜想或并封闭集族猜想。**一般情形仍未解决。** 这些由 AI 辅助撰写的研究稿尚未经独立人工同行评审。
 
@@ -18,13 +20,13 @@
 
 **[一个单变量计分函数刻画线性族平均度阈值](fc/shares-zh.md)**。只需一个非负超可加函数，逐行计分即可。含 $M$ 个变量的有限规划随 $M$ 增大收敛到同一最小值。[Lean 最小值](formal/Frankl/ScalarPrice.lean) · [有限规划](formal/Frankl/FinitePrices.lean) · [核验范围](fc/verification.md#independent-weights)
 
-**[任意 $k\ge3$ 的线性族平均度阈值都可计算](fc/computable-zh.md)**。给定绝对误差，可构造满足要求的有限有理线性规划。固定 $k$ 时，最坏规模为 $\exp(O_k(a\log a))$，其中 $a$ 与误差的倒数成正比。[Lean 双边估计](formal/Frankl/MeanInterval.lean) · [生成规划](fc/weight_program.py) · [核验范围](fc/verification.md#computing-the-threshold)
+**[任意 $k\ge3$ 的线性族平均度阈值都可计算](fc/computable-zh.md)**。给定绝对误差，可构造满足要求的有限有理线性规划。固定 $k$ 时，最坏规模为 $\exp(O_k(a\log a))$，其中 $a$ 与误差的倒数成正比。[Lean 双边估计](formal/Frankl/MeanInterval.lean) · [生成规划](fc/weight_program.py) · [核验范围](fc/verification.md#computing-the-threshold) · [预印本与引用](https://shenhuang343.github.io/frankl/fc-computable.html)
 
 **[线性四元族只要 $419n\le740m$ 就完备](fc/quad-zh.md)**。219 点的不完备实例把阈值限制在宽度小于 $0.00002431$ 的区间。另有五、六、八元的改进。[Lean 区间定理](formal/Frankl/NewSmall.lean) · [精确复算](fc/check_quads.txt) · [核验范围](fc/verification.md#small-uniformities)
 
 **[精确上确界的 Lean 证明](formal/Frankl/ExactAverage.lean)** 覆盖 $k\ge7$ 且 $\binom{k}{2}\mid 2^{k-1}-1$ 的所有情形，含 $\tau_7=95025/9068$ 和 $\tau_{19}=1053461539790709/72335739415$。[直接构造](fc/lift-zh.md) · [核验范围](fc/verification.md#sharpness-in-lean)
 
-**[一类线性集合族的精确平均度阈值](fc/central-zh.md)** 给出 $\tau_7=95025/9068$，以及 $k\ge7$、$\binom{k}{2}\mid 2^{k-1}-1$ 时的一般公式。每个允许的规模都有连通的极小完备实例。[Lean 充分性](formal/Frankl/CentralArithmetic.lean) · [全部 13,575 个七元集](fc/seven_uniform.txt) · [独立检查程序](fc/check_seven.py) · [核验范围](fc/verification.md#exact-averages)
+**[一类线性集合族的精确平均度阈值](fc/central-zh.md)** 给出 $\tau_7=95025/9068$，以及 $k\ge7$、$\binom{k}{2}\mid 2^{k-1}-1$ 时的一般公式。每个允许的规模都有连通的极小完备实例。[Lean 充分性](formal/Frankl/CentralArithmetic.lean) · [全部 13,575 个七元集](fc/seven_uniform.txt) · [独立检查程序](fc/check_seven.py) · [核验范围](fc/verification.md#exact-averages) · [预印本与引用](https://shenhuang343.github.io/frankl/fc-exact-average.html)
 
 **[边上的第二次取整修正](fc/second-zh.md)** 使平均度充分界与真实阈值相差 $O(k^2/32^k)$，每个 $k\ge5$ 都比第一次修正严格更强。[Lean 充分性](formal/Frankl/SecondBound.lean) · [逐项误差估计](formal/Frankl/RateControl.lean) · [下界的条件判据](formal/Frankl/BalancedEnergy.lean) · [核验范围](fc/verification.md#second-correction)
 
@@ -38,7 +40,7 @@
 
 **最大度数达到必要下界时，两个简化测试仍可同时严格通过却不完备** · [证明](fc/degree-zh.md) · [Lean 定理](formal/Frankl/MixedCounts.lean) · [具体例子和核验范围](fc/verification.md#degree-counterexamples)
 
-**任意大的极小完备族** · [每个 $k\ge4$ 的确定性构造](fc/critical-zh.md) · [等号情形的刻画](formal/Frankl/TightCriterion.lean) · [核验范围](fc/verification.md#minimal-systems)
+**任意大的极小完备族** · [每个 $k\ge4$ 的确定性构造](fc/critical-zh.md) · [等号情形的刻画](formal/Frankl/TightCriterion.lean) · [核验范围](fc/verification.md#minimal-systems) · [预印本与引用](https://shenhuang343.github.io/frankl/fc-minimal.html)
 
 **每个固定的 $k\ge4$ 都存在没有小完备子族的完备生成族** · [中文证明](fc/sparse-zh.md) · [局部网络](fc/components-zh.md) · [Lean 证明范围](fc/verification.md#sparse-systems)
 
@@ -437,7 +439,7 @@ $$
 
 ## 34. 从 701 行到 731 行
 
-[中文证明](rows/band-zh.md) · [English](rows/band.md) · [完整复算命令](rows/verification.md#extension-to-731) · [还原投影边](formal/Frankl/LiftEdges.lean) · [保留散度](formal/Frankl/RetainedLoss.lean)
+[中文证明](rows/band-zh.md) · [English](rows/band.md) · [完整复算命令](rows/verification.md#extension-to-731) · [还原投影边](formal/Frankl/LiftEdges.lean) · [保留散度](formal/Frankl/RetainedLoss.lean) · [预印本与引用](https://shenhuang343.github.io/frankl/frankl-731.html)
 
 对十五列，把完整边用于末位之前的条件熵。十六列用第 27 节的删两列结论，把投影中新增的边还原为原族中端点不相交的行对。至少十七列时选九个自由末位，若不能选出九个，就用内部行数和保留下来的散度再估计八个末位。三种列数范围均排除了 701 至 729 的十五个奇数。由此严格反例至少有 **731 行**，互异非零列中第三大度数至少为 **365**。
 
@@ -457,7 +459,7 @@ $$
 
 ## 37. 从平均行大小问题到 Ellis 的子立方体稳定性猜想
 
-[中文证明](stability/proof-zh.md) · [English](stability/README.md) · [原题与形式化的对应](stability/verification.md) · [Lean](formal/Frankl/DyadicWitness.lean)
+[中文证明](stability/proof-zh.md) · [English](stability/README.md) · [原题与形式化的对应](stability/verification.md) · [Lean](formal/Frankl/DyadicWitness.lean) · [预印本与引用](https://shenhuang343.github.io/frankl/ellis-stability.html)
 
 针对 [Ellis 猜想 11](https://arxiv.org/pdf/1310.8179#page=17)，证明每个正整数 $j$ 都满足 $f(2^{-j})=j/2^j$，且下确界能达到。中间结果对任意非空顶点集成立，给出到最近子立方体的距离与边界超额之间的最优线性系数 $3\log_2 3-4$。这里子立方体允许任意固定位取值。这个问题源自第 36 节的下集估计。
 
@@ -708,11 +710,20 @@ Huang, S. (2026). *Partial results on Frankl's union-closed sets conjecture* (Ve
 
 引用这份快照时请使用上面的版本 DOI。引用整个项目时可使用[全部版本的 DOI](https://doi.org/10.5281/zenodo.25703330)。
 
-引用密度阈值时，请引用 *A density threshold below 4% for Frankl's union-closed sets conjecture*（[Hexagon 2612.10095v1](https://hexagonmath.org/2612.10095v1)）。[BibTeX](docs/frankl-density-v1.bib) · [RIS](docs/frankl-density-v1.ris)
+### Hexagon preprints
 
-引用653 集下界时，请引用 *Counterexamples to Frankl's union-closed sets conjecture need at least 653 sets*（[Hexagon 2612.10096v1](https://hexagonmath.org/2612.10096v1)）。[BibTeX](docs/frankl-653-v1.bib) · [RIS](docs/frankl-653-v1.ris)
+下列预印本均由 Shenhao Huang 署名。点击标题可阅读摘要和核验说明。引用具体结果时，请使用对应的 Hexagon 版本号。
 
-引用最优接触点与更窄的系数区间时，请引用预印本 *A sharp remainder for the Chase–Lovett binary entropy inequality*（[Hexagon 2612.10038v1](https://hexagonmath.org/2612.10038v1)）。[BibTeX](docs/entropy-remainder-v1.bib) · [RIS](docs/entropy-remainder-v1.ris)
+| 预印本 | Hexagon | 文件 | 引用 |
+| --- | --- | --- | --- |
+| [Projection lifts and a 731-set bound for Frankl's conjecture](https://shenhuang343.github.io/frankl/frankl-731.html) | [2612.10847v1](https://hexagonmath.org/2612.10847v1) | [PDF](https://shenhuang343.github.io/frankl/frankl-731-v1.pdf) · [TeX](docs/frankl-731-v1.tex) | [BibTeX](docs/frankl-731-v1.bib) · [RIS](docs/frankl-731-v1.ris) |
+| [Sharp edge stability on the discrete cube and Ellis's Conjecture 11](https://shenhuang343.github.io/frankl/ellis-stability.html) | [2612.10844v1](https://hexagonmath.org/2612.10844v1) | [PDF](https://shenhuang343.github.io/frankl/ellis-stability-v1.pdf) · [TeX](docs/ellis-stability-v1.tex) | [BibTeX](docs/ellis-stability-v1.bib) · [RIS](docs/ellis-stability-v1.ris) |
+| [Sharp average degrees for Frankl-completeness of linear set systems](https://shenhuang343.github.io/frankl/fc-exact-average.html) | [2612.10848v1](https://hexagonmath.org/2612.10848v1) | [PDF](https://shenhuang343.github.io/frankl/fc-exact-average-v1.pdf) · [TeX](docs/fc-exact-average-v1.tex) | [BibTeX](docs/fc-exact-average-v1.bib) · [RIS](docs/fc-exact-average-v1.ris) |
+| [Computing the Frankl-completeness threshold for linear set systems](https://shenhuang343.github.io/frankl/fc-computable.html) | [2612.10849v1](https://hexagonmath.org/2612.10849v1) | [PDF](https://shenhuang343.github.io/frankl/fc-computable-v1.pdf) · [TeX](docs/fc-computable-v1.tex) | [BibTeX](docs/fc-computable-v1.bib) · [RIS](docs/fc-computable-v1.ris) |
+| [Minimal Frankl-complete systems at the least possible maximum degree](https://shenhuang343.github.io/frankl/fc-minimal.html) | [2612.10850v1](https://hexagonmath.org/2612.10850v1) | [PDF](https://shenhuang343.github.io/frankl/fc-minimal-v1.pdf) · [TeX](docs/fc-minimal-v1.tex) | [BibTeX](docs/fc-minimal-v1.bib) · [RIS](docs/fc-minimal-v1.ris) |
+| [A density threshold below 4% for Frankl's union-closed sets conjecture](https://shenhuang343.github.io/frankl/density.html) | [2612.10095v1](https://hexagonmath.org/2612.10095v1) | [PDF](https://shenhuang343.github.io/frankl/frankl-density-v1.pdf) · [TeX](docs/frankl-density-v1.tex) | [BibTeX](docs/frankl-density-v1.bib) · [RIS](docs/frankl-density-v1.ris) |
+| [Counterexamples to Frankl's union-closed sets conjecture need at least 653 sets](https://shenhuang343.github.io/frankl/counterexample.html) | [2612.10096v1](https://hexagonmath.org/2612.10096v1) | [PDF](https://shenhuang343.github.io/frankl/frankl-653-v1.pdf) · [TeX](docs/frankl-653-v1.tex) | [BibTeX](docs/frankl-653-v1.bib) · [RIS](docs/frankl-653-v1.ris) |
+| [A sharp remainder for the Chase–Lovett binary entropy inequality](https://shenhuang343.github.io/frankl/entropy-remainder.html) | [2612.10038v1](https://hexagonmath.org/2612.10038v1) | [PDF](https://shenhuang343.github.io/frankl/entropy-remainder-v1.pdf) · [TeX](docs/entropy-remainder-v1.tex) | [BibTeX](docs/entropy-remainder-v1.bib) · [RIS](docs/entropy-remainder-v1.ris) |
 
 Use the version DOI above to cite this snapshot. For the project as a whole, use the [DOI for all versions](https://doi.org/10.5281/zenodo.25703330).
 

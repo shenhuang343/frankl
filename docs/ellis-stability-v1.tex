@@ -1,0 +1,430 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=25mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{pine}{HTML}{006453}
+\definecolor{ink}{HTML}{122F35}
+\usepackage[colorlinks=true,allcolors=pine,pdfencoding=auto,
+ pdftitle={Sharp edge stability on the discrete cube and Ellis's Conjecture 11},
+ pdfauthor={Shenhao Huang},pdfsubject={Research draft, version 1. Primarily AI-generated, without independent human peer review.},
+ pdfkeywords={edge isoperimetry, discrete cube, stability, subcubes, Ellis conjecture, Lean 4}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Discrete cube \enspace / \enspace Sharp edge stability}
+\fancyhead[R]{\sffamily\small Shenhao Huang}
+\fancyfoot[L]{\small\sffamily\color{pine}Preprint v1 \enspace / \enspace 29 December 2026 \enspace / \enspace No independent human peer review}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rev}{4dae46b2d95d8808e1bd28dad5875a4a81df3027c6b1a202bc14c7fad6ac5402}
+\newcommand{\src}[2]{\href{https://github.com/shenhuang343/frankl/blob/\rev/#1}{#2}}
+\newcommand{\tree}{\href{https://github.com/shenhuang343/frankl/tree/\rev}{source tree}}
+
+\newcommand{\sid}[1]{\src{formal/Frankl/#1.lean}{\texttt{#1}}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\noindent{\sffamily\small\bfseries\color{pine} EXTREMAL COMBINATORICS \quad / \quad RESEARCH PREPRINT \quad / \quad v1}
+\par\medskip
+\noindent{\color{ink}\LARGE\bfseries Sharp edge stability on the discrete cube\\[3pt]and Ellis's Conjecture 11}\par\medskip
+\noindent\href{https://orcid.org/0009-0009-0442-9959}{\textbf{Shenhao Huang}}
+\hfill 29 December 2026\par\medskip
+\hrule\smallskip
+\begin{abstract}
+For a nonempty subset of the discrete cube let its excess be the difference
+between its edge boundary and the logarithmic isoperimetric lower bound.
+We prove that the excess is at least $3\log_2 3-4$ times the symmetric
+difference from a nearest subcube, with best possible coefficient.
+If the set has size $m$ a power of two and excess below $m/2$, we find
+a subcube of the same size at distance at most the excess. This gives
+the formula $f(2^{-j})=j2^{-j}$ in Ellis's Conjecture~11 for every
+positive integer $j$. The minimum is attained in dimension $j+2$.
+\end{abstract}
+\noindent{\small\textbf{Status.} Primarily AI-generated research preprint.
+No independent human peer review. Section~\ref{sec:lean} gives the
+Lean statements and the scope of the computational checks.}
+
+\section{Distance to a subcube}
+Write $Q_n=\{0,1\}^n$ and join vertices that differ in one coordinate.
+For $\varnothing\ne A\subseteq Q_n$ write $m=|A|$, let $e(A)$ count
+unordered internal edges, and let $\partial A$ consist of edges with
+exactly one endpoint in $A$. All logarithms are to base two.
+Counting incidences gives the excess
+\[
+ E(A)=|\partial A|-m\log(2^n/m)=m\log m-2e(A).
+\]
+A subcube is obtained by fixing any number of bits to specified values.
+This includes the full cube and individual vertices. Put
+$D(A,B)=|A\triangle B|$ and $D_*(A)=\min_C D(A,C)$, minimizing over
+all subcubes of $Q_n$. Ellis~\cite{ellis} asks for the function
+\[
+ f(\delta)=\inf\left\{\frac{E(A)}{m}\ \middle|\
+ \begin{array}{l}
+ n,d\ge0,\quad A\subseteq Q_n,\quad m=|A|=2^d,\\
+ D(A,C)\ge\delta m\text{ for every subcube } C\subseteq Q_n
+ \end{array}\right\}.
+\]
+At $\delta=1$ the admissible class is empty since a singleton in $A$
+has distance $m-1$. Allowing $n=0$ makes no difference for $\delta>0$.
+
+\begin{theorem}[Ellis's dyadic formula]\label{thm:main}
+For every integer $j\ge1$, the minimum in the definition of $f(2^{-j})$
+exists and equals $j/2^j$. It is attained for $n=j+2$, $d=j+1$.
+The lower bound still holds if the distance condition is required only
+for subcubes of cardinality $m$.
+\end{theorem}
+
+Ellis proved the formula for sufficiently large $j$, gave the upper
+construction in Remark~4 and asked for the unrestricted formula in
+Conjecture~11 of the arXiv version of~\cite{ellis}. His same-size argument
+leads to a bound of the form $x\log(1/x)$, where $x$ denotes relative
+distance. The obstacle at small $j$ is locating a suitable cube before
+this bound can be applied.
+
+\begin{theorem}[Unrestricted cardinality]\label{thm:linear}
+Every nonempty $A\subseteq Q_n$ satisfies
+\[
+ E(A)\ge\gamma D_*(A),\qquad \gamma=3\log 3-4 .
+\]
+No larger constant works for all $A$.
+\end{theorem}
+
+\begin{theorem}[Prescribed cardinality]\label{thm:equal}
+Let $m=2^d$. If $E(A)<m/2$, some $d$-dimensional subcube $C$ satisfies
+$D(A,C)\le E(A)$.
+\end{theorem}
+
+The approximation in Theorem~\ref{thm:linear} permits a change of size.
+For comparison, Ellis, Keller and Lifshitz~\cite[Theorem 1.5]{ekl}
+approximate by a cube automorphism of an initial lexicographic segment
+of the prescribed size, measuring excess above the exact minimum
+boundary at that size. For powers of two the two notions of excess agree.
+In our argument the change of size can be controlled quite precisely.
+If $E(A)<m/2$ and $m=2^d$, Theorem~\ref{thm:linear} leaves just two
+possible sizes for the approximating cube. The main step is to show that
+a cube of size $m/2$ can be enlarged along a single coordinate. We then
+use the exact binary edge profile to pass to all dyadic distances.
+
+\section{A sharp linear estimate by splitting}
+\begin{proof}[Proof of Theorem~\ref{thm:linear}]
+We use $3/4<\gamma<1$, which follows from $3^{12}>2^{19}$ and
+$3^3<2^5$. Proceed by induction on $n$, the assertion for $n=0$ being
+immediate. Split in one coordinate and identify the two faces with
+$Q_{n-1}$. Call their sections $P,Q$, with $a=|P|\ge b=|Q|$.
+If $b=0$ we may use a subcube in the first face, since the excess is
+unchanged. Otherwise let $k=|P\cap Q|$.
+
+A best subcube for $P$ used only in its own face costs $D_*(P)+b$.
+We can also use it in both faces at cost at most $2D_*(P)+D(P,Q)$
+by the triangle inequality. Interchanging $P,Q$ gives two further
+choices. Averaging the bounds for the duplicated cubes and comparing
+with the single-face choices yields
+\begin{equation}\label{eq:dist}
+ D_*(A)\le D_*(P)+D_*(Q)+\min\{b,a+b-2k\}.
+\end{equation}
+With $p=b/m$ and binary entropy $h(p)=-p\log p-(1-p)\log(1-p)$,
+extended continuously to the endpoints,
+\[
+ E(A)-E(P)-E(Q)=m h(p)-2k .
+\]
+On $[0,1/2]$ we have
+$h(p)-2p\ge\gamma\min\{p,1-2p\}$.
+Indeed equality holds at $0,1/3,1/2$, and the right side is affine
+between consecutive points while the left side is concave. Hence
+\[
+ m h(p)-2k
+ \ge\gamma\min\{b,a-b\}+2(b-k)
+ \ge\gamma\min\{b,a+b-2k\}.
+\]
+Using the induction hypothesis on each face and~\eqref{eq:dist}
+proves the inequality. For sharpness remove one vertex from $Q_2$.
+The three remaining vertices span two edges, have excess $\gamma$,
+and are at distance one from the full square. A distance of zero
+is impossible by cardinality.
+\end{proof}
+
+\section{The binary edge profile}
+For $k\ge0$ let $F(k)$ count the ones in the binary expansions of
+$0,\ldots,k-1$. We record the required part of the edge-isoperimetric
+theorem~\cite{harper,lindsey,bernstein,hart}, including a proof to make
+the estimates at small dimensions explicit.
+
+\begin{lemma}\label{lem:binary}
+Any set of $k$ vertices of a cube spans at most $F(k)$ edges.
+The first $k$ binary integers attain the bound.
+\end{lemma}
+\begin{proof}
+Splitting into even and odd integers gives
+\[
+ F(2a)=2F(a)+a,\qquad F(2a+1)=F(a)+F(a+1)+a .
+\]
+Inducting on $a+b$ yields
+$F(a+b)\ge F(a)+F(b)+\min(a,b)$.
+A zero argument is immediate. For $a=2x,b=2y$ double the inequality
+at $(x,y)$. For $a=2x,b=2y+1$ add the inequalities at $(x,y)$ and
+$(x,y+1)$. For $a=2x+1,b=2y+1$ use $(x+1,y)$ and $(x,y+1)$.
+In the last case the recurrences supply one extra unit, and the
+sum of the two minima is at least $2\min(x,y)$.
+Now induct on dimension, splitting the vertex set into faces of
+sizes $a,b$. There are at most $\min(a,b)$ links across the split.
+For equality in the binary initial segment count edges at their
+larger endpoint, which has one earlier neighbour for each one-bit.
+\end{proof}
+
+For $N=2^r$ set $\Phi_N(k)=rk-2F(k)$, allowing $k>N$ in the
+definition. This is the minimum boundary in $Q_r$ when $0\le k\le N$.
+Complementing the last $k$ binary integers in the $r$-cube bitwise,
+and then considering the first $k$ integers with a new leading one,
+gives
+\begin{equation}\label{eq:reflect}
+ \Phi_N(N-k)=\Phi_N(k),\qquad
+ \Phi_N(N+k)=\Phi_N(k)-2k\qquad (0\le k\le N).
+\end{equation}
+Also $\Phi_N(k)=k+\Phi_{N/2}(k)$ for $N\ge2$.
+
+\begin{lemma}\label{lem:profile}
+For integers $k\ge0$ the following bounds hold on the indicated ranges.
+\begin{align}
+ \Phi_N(k)&\ge k\quad(3k\le2N),\qquad
+ \Phi_N(k)\ge 2k\quad(3k\le N),\qquad
+ \Phi_N(k)\ge3k\quad(6k\le N),\label{eq:slopes}\\
+ \Phi_N(k)&\ge N/2 &&\hspace{-25mm}(N/6\le k\le2N/3),\label{eq:plateau}\\
+ \Phi_N(k)&\ge\min\{4k,N/4+k\} &&\hspace{-25mm}(0\le k\le N/4).\label{eq:small}
+\end{align}
+\end{lemma}
+\begin{proof}
+For the first two bounds proceed simultaneously by induction from
+$N=1$. On $k\le N/2$, nonnegativity of $\Phi_{N/2}$ gives the first
+bound. For $k\le N/3$ apply the first bound at size $N/2$ to get the
+second at size $N$. For $N/2< k\le2N/3$ set $t=k-N/2\le N/6$.
+Then $\Phi_N(k)=k+\Phi_{N/2}(t)-2t\ge k$ by induction.
+A further recursion gives the third slope.
+
+For~\eqref{eq:plateau}, on $[N/6,N/4]$ use
+$k+\Phi_{N/2}(N/2-k)\ge N/2$. On the next three intervals with
+endpoints $N/4,N/3,N/2,2N/3$ use $2k$, $N-k$ and $k$, respectively.
+For~\eqref{eq:small} write $\Phi_N(k)=2k+\Phi_{N/4}(k)$.
+Use the second slope at size $N/4$ up to $N/12$, then the first
+slope at $N/4-k$ by reflection. When a smaller cube is unavailable
+the conclusions follow by inspection for $N=1,2$.
+\end{proof}
+
+\section{Enlarging a half-size subcube}\label{sec:half}
+Assume $m=2^d$ and $E(A)<m/2$. Theorem~\ref{thm:linear} supplies
+a subcube $C$ with $D(A,C)<2m/3$. As $||C|-m|\le D(A,C)$ and the
+two cardinalities are powers of two, only $m$ and $m/2$ are possible
+for $|C|$. We treat the second case.
+
+\begin{lemma}\label{lem:gain}
+Let $|C|=N=m/2$ and $D(A,C)<2m/3$. If $E(A)<N$, some enlargement
+of $C$ obtained by freeing one fixed coordinate contains more than
+$3N/2$ vertices of $A$.
+\end{lemma}
+\begin{proof}
+Write $N=2^r$ and $t=|C\setminus A|$. The outside part $A\setminus C$
+has size $N+t$. The distance $N+2t<4N/3$ gives $6t<N$.
+Suppose every such enlargement contains at most $3N/2$ vertices of $A$.
+Call a disagreement with a fixed coordinate of $C$ a deviation.
+We must account for both internal edges of the outside part and its
+links to $C$. A vertex outside $C$ has at most one neighbour in $C$.
+
+\paragraph{All deviation counts are at most $N/2$.}
+Order the fixed coordinates arbitrarily and partition $A\setminus C$
+by the location of the first deviation. Each part has size $b\le N/2$
+and therefore at most $(r-1)b/2$ internal edges by
+Lemma~\ref{lem:binary} and~\eqref{eq:slopes}. Charge an edge between
+different parts to the endpoint whose first deviation is earlier,
+placing $A\cap C$ last. Such an edge must correct the first deviating
+bit, so each outside vertex receives at most one charge. Thus
+\[
+ 2e(A)\le 2F(N-t)+(r+1)(N+t)
+        =r(N-t)-\Phi_N(t)+(r+1)(N+t).
+\]
+It follows that $E(A)\ge N-t+\Phi_N(t)\ge N$, a contradiction.
+
+\paragraph{Some deviation count $u$ exceeds $N/2$.}
+Split the cube at that coordinate. The deviating face has $u$ vertices
+of $A$ and the matching face contains $A\cap C$ and $v=N+t-u$
+other vertices of $A$. Write $k$ for the number of links across the split.
+We have
+\begin{equation}\label{eq:links}
+ k\le u,\qquad k\le v+N/2+t .
+\end{equation}
+Indeed, at most $v$ links land outside $C$ in the matching face.
+All others use a deviating vertex of the enlargement, where at most
+$3N/2-(N-t)$ such vertices are available. Within the matching face
+there are at most $v$ edges between its two parts, hence
+\[
+ 2e(A)\le 2F(N-t)+2F(v)+2v+2F(u)+2k .
+\]
+Substituting the profile shows that $E(A)\ge N$ will follow from
+\begin{equation}\label{eq:target}
+ 2v+2k\le N+\Phi_N(t)+\Phi_N(u)+\Phi_N(v).
+\end{equation}
+
+Here $v<2N/3$ and $\Phi_N(t)\ge3t$. For $N/2<u\le N$ we have
+$N-u=v-t$. By reflection and~\eqref{eq:plateau}--\eqref{eq:small},
+\[
+ \Phi_N(u)\ge\min\{4(v-t),\,N/4+v-t,\,N/2\}.
+\]
+If $u>N$, then $0<u-N\le t$ and~\eqref{eq:reflect}
+gives $\Phi_N(u)=\Phi_N(u-N)-2(u-N)\ge0$.
+We verify~\eqref{eq:target} over three ranges.
+\begin{itemize}
+\item For $v\le N/6$ we have $\Phi_N(v)\ge3v$ and $\Phi_N(u)\ge v-t$.
+The right side of~\eqref{eq:target} is at least $N+4v+2t$, as required
+by the second bound of~\eqref{eq:links}.
+\item For $N/6\le v\le N/4$ use $\Phi_N(v)\ge N/2$ and
+$\Phi_N(u)\ge4v-N/2-t$. Each term in the minimum dominates this
+last expression by $3t\le N/2$ and $4v\le N$. The same lower bound
+$N+4v+2t$ follows.
+\item For $N/4\le v\le2N/3$ both $\Phi_N(v)\ge N/2$ and
+$\Phi_N(u)\ge N/2-t$ hold. For the first term in the minimum use
+$4v-3t\ge N/2$. Thus the right side is at least $2N+2t=2(v+u)$,
+which suffices by $k\le u$.
+\end{itemize}
+This proves~\eqref{eq:target} and gives the remaining contradiction.
+\end{proof}
+
+\section{The equal-size estimate and attainment}
+\begin{proof}[Proof of Theorem~\ref{thm:equal}]
+If the first approximating subcube has size $m/2$, the enlargement
+in Lemma~\ref{lem:gain} has size $m$ and distance less than $m/2$.
+In either case we now have a cube $C$ of size $m$ at distance less
+than $2m/3$. Write $q=|C\setminus A|=|A\setminus C|$, so $3q<m$.
+The two parts of $A$ have at most $q$ links between them. Therefore
+\begin{equation}\label{eq:cost}
+ e(A)\le F(m-q)+F(q)+q,\qquad
+ E(A)\ge 2\Phi_m(q)-2q\ge 2q=D(A,C).
+\end{equation}
+The last comparison uses the second bound in~\eqref{eq:slopes}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Since $j2^{-j}\le1/2$, we may assume $E(A)<m/2$ for the lower bound.
+Choose $C$ as in the preceding proof. Applying the distance assumption
+only to this $C$ gives
+\[
+ 2^{-j}\le x=2q/m<1/2 .
+\]
+In particular the case $j=1$ is already impossible under the strict
+excess assumption. As the initial segment of size $q$ spans $F(q)$
+edges, Theorem~\ref{thm:linear} gives $2F(q)\le q\log q$. Thus
+\[
+ E(A)/m\ge x\log(1/x).
+\]
+This is the same-size estimate in the argument of
+Ellis~\cite[Theorem 9 and Remark 3]{ellis}. The right side is concave
+on $[2^{-j},1/2]$ and takes endpoint values $j2^{-j}$ and $1/2$,
+giving the claimed lower bound.
+
+For attainment take $d=j+1$ and $n=d+1$. Identify vertices with
+subsets of $[n]=\{1,\ldots,n\}$. In the subcube $C=2^{[d]}$ replace
+$[d]$ by $\{d+1\}$ to form $A$. This is a singleton exchange as in
+Ellis~\cite[Remark 4]{ellis}. We lose $d$ edges and gain one, whence
+$E(A)=2j$ and $D(A,C)=2=m/2^j$. A different subcube of the same
+size meets $C$ in at most $m/2$ vertices, so its distance from $A$
+is at least $m-2\ge2$. A different size alone forces distance at least
+$m/2\ge2$. Thus all subcubes satisfy the required constraint.
+\end{proof}
+
+\begin{corollary}
+For $1/4\le\delta\le1/2$ one has $f(\delta)=1/2$.
+\end{corollary}
+\begin{proof}
+The feasible class shrinks as $\delta$ increases. Theorem~\ref{thm:main}
+gives the same value at the two endpoints.
+\end{proof}
+
+\paragraph{An integer alternative.}
+One can finish the lower bound directly from~\eqref{eq:cost}.
+Assume $3q\le m$ and $2^{j+1}q\ge m$. Induct on $d$ to bound
+$2\Phi_m(q)-2q$ from below by $jm/2^j$. There is no instance at
+$m=1$. If $6q\ge m$, the two lower bounds $2q$ and $m/2$ on
+$\Phi_m(q)$ add to at least $2q+m/2$. Otherwise $j\ge2$, and the
+same $q$ satisfies the hypotheses at $(m/2,j-1)$. The increase of the
+left side on doubling is $2q\ge m/2^j$, precisely the increment needed
+in the inductive lower bound. This explains the integer comparison
+in the formal proof. Neither argument determines $f$ throughout
+$(1/2,1)$.
+
+\section{Formal statements and finite checks}\label{sec:lean}
+This paper develops the \src{stability/README.md}{subcube note} in
+the author's \tree. The question arose in studying average sizes
+of union-closed families. No closure assumption occurs in the results
+here. We distinguish two quantifiers in the Lean development.
+The lower bound in \sid{DyadicCube} and \sid{CubeBoundary} needs the
+distance hypothesis only for cubes of the prescribed size.
+The infimum and its witness in \sid{DyadicWitness} test all sizes.
+
+The Lean vertices are subsets of a finite ground $V$. A subcube
+fixes the coordinates off a free subset of $V$. Counting ordered
+internal pairs gives $2e(A)$ and counting pairs from $A$ to its
+complement gives $|\partial A|$. The normalized boundary in the
+power-of-two case is $|\partial A|/|A|-(|V|-d)$. Taking finite
+subsets of the natural numbers as grounds realizes every finite
+dimension. In the namespace \texttt{Frankl.EdgeStability},
+\texttt{dyadic\_minimum} asserts a least element and
+\texttt{ellis\_eleven} identifies the infimum.
+The unrestricted bound uses \sid{CubeStability} and
+\texttt{sharp\_rate} supplies optimality. See the
+\src{stability/verification.md}{statement audit} for the correspondence.
+
+From the linked revision, with the pinned Lean toolchain, run
+\begin{verbatim}
+cd formal
+lake exe cache get
+lake build Frankl.DyadicWitness
+\end{verbatim}
+Two supplementary finite checks run from the repository root.
+\begin{verbatim}
+python3 -IBS stability/check.py
+g++ -std=c++20 -O3 stability/cubes.cpp -o cubes
+./cubes
+\end{verbatim}
+The \src{stability/check.txt}{Python transcript} covers all nonempty
+families through dimension four, $2\,177\,939$ numerical instances
+of the large-deviation case and the examples through $j=16$.
+The \src{stability/cubes.txt}{C++ transcript} checks powers of two
+through dimension five, translating a member to the origin. At $n=5$
+and $m=16$ this leaves $300\,540\,195$ iterations.
+These checks are separate from the proof for all dimensions.
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed the arguments and generated most of the
+exposition, formal proofs and computational checks for this project.
+This preprint has not undergone independent human peer review.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{bernstein}
+A.~J.~Bernstein, Maximally connected arrays on the $n$-cube,
+\emph{SIAM J. Appl. Math.} \textbf{15} (1967), 1485--1489.
+\bibitem{ellis}
+D.~Ellis, \href{https://doi.org/10.1017/S0963548311000083}{Almost
+isoperimetric subsets of the discrete cube}, \emph{Combin. Probab.
+Comput.} \textbf{20} (2011), 363--380. Numbering follows
+\href{https://arxiv.org/abs/1310.8179}{arXiv:1310.8179}.
+\bibitem{ekl}
+D.~Ellis, N.~Keller and N.~Lifshitz, On the structure of subsets of
+the discrete cube with small edge boundary, \emph{Discrete Analysis}
+(2018), paper 9, 29 pp.
+\href{https://arxiv.org/abs/1612.06680}{arXiv:1612.06680}.
+\bibitem{harper}
+L.~H.~Harper, Optimal assignments of numbers to vertices,
+\emph{J. Soc. Indust. Appl. Math.} \textbf{12} (1964), 131--135.
+\bibitem{hart}
+S.~Hart, A note on the edges of the $n$-cube,
+\emph{Discrete Math.} \textbf{14} (1976), 157--163.
+\bibitem{lindsey}
+J.~H.~Lindsey II, Assignment of numbers to vertices,
+\emph{Amer. Math. Monthly} \textbf{71} (1964), 508--516.
+\end{thebibliography}
+\endgroup
+\end{document}

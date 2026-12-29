@@ -1,0 +1,18 @@
+TY  - UNPB
+AU  - Huang, Shenhao
+TI  - Minimal Frankl-complete systems at the least possible maximum degree
+PY  - 2026
+DA  - 2026/12/29
+ET  - v1
+M3  - Preprint
+DB  - Hexagon
+AN  - hexagon:2612.10850v1
+UR  - https://hexagonmath.org/2612.10850v1
+L1  - https://shenhuang343.github.io/frankl/fc-minimal-v1.pdf
+AB  - Fix k >= 4. We construct arbitrarily large connected minimal Frankl-complete systems of k-sets whose maximum degree is ceil((2^(k-1)-1)/(k-1)), the smallest possible even if intersections are unrestricted. Every proper subsystem fails the restricted inequalities of Morris. At the same maximum degree we also construct systems that pass both the Morris and Vaughan tests strictly yet fail Frankl-completeness. Both constructions are linear and k-partite, with arbitrarily large incidence girth. An equality criterion for the matrix of pair degrees proves minimality. Changing one local count and adding private points separates the two restricted tests from the full condition.
+N1  - Primarily AI-generated text. Some parts checked and understood by a human. No independent human peer review.
+KW  - Frankl-completeness
+KW  - girth
+KW  - linear hypergraphs
+KW  - maximum degree
+ER  -

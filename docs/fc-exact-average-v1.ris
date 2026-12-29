@@ -1,0 +1,18 @@
+TY  - UNPB
+AU  - Huang, Shenhao
+TI  - Sharp average degrees for Frankl-completeness of linear set systems
+PY  - 2026
+DA  - 2026/12/29
+ET  - v1
+M3  - Preprint
+DB  - Hexagon
+AN  - hexagon:2612.10848v1
+UR  - https://hexagonmath.org/2612.10848v1
+L1  - https://shenhuang343.github.io/frankl/fc-exact-average-v1.pdf
+AB  - A prescribed system of sets is Frankl-complete if every union-closed extension has a point of the original support in at least half its members. For linear systems of seven-element sets, the sharp sufficient average degree for Frankl-completeness is 95025/9068. More generally, for k >= 7 with the binomial coefficient C(k,2) dividing 2^(k-1)-1, we determine the exact supremum of the average degrees of non-complete linear k-uniform systems. A quadratic test uses four point weights to account for two integer constraints. We realize the resulting equality conditions at every size allowed by the reduced edge-to-point ratio. Each connected realization loses completeness on deletion of any edge. We also give a stability estimate for systems approaching the supremum from below.
+N1  - Primarily AI-generated text. Some parts checked and understood by a human. No independent human peer review.
+KW  - Frankl-completeness
+KW  - average degree
+KW  - extremal set theory
+KW  - linear hypergraphs
+ER  -

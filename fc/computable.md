@@ -1,5 +1,7 @@
 # Computing the average degree threshold at every uniformity
 
+[Preprint · Hexagon 2612.10849v1](https://hexagonmath.org/2612.10849v1). The [sharper grid estimate](relative.md) and [second bounding program](bracket.md) are outside the scope of v1.
+
 **AI research draft without independent human peer review.** [中文](computable-zh.md) · [Lean error bound](../formal/Frankl/MeanInterval.lean) · [Generate an LP](weight_program.py) · [Verification scope](verification.md#computing-the-threshold)
 
 ## 1. A uniform algorithm

@@ -2,7 +2,9 @@
 
 [中文全文 · 并封闭集猜想（并闭集猜想）](README.zh.md) · [Project page](https://shenhuang343.github.io/frankl/) · [Technical note (24-page PDF)](https://shenhuang343.github.io/frankl/Frankl-union-closed-sets.pdf) · [One-page summary](https://shenhuang343.github.io/frankl/Frankl-Shenhao-Huang.pdf) · [Reproduction](#reproduction) · [Cite](#citation)
 
-**Hexagon preprints** · [Density threshold](https://hexagonmath.org/2612.10095) · [653-set bound](https://hexagonmath.org/2612.10096) · [Chase–Lovett remainder](https://hexagonmath.org/2612.10038)
+**[Hexagon preprints](#hexagon-preprints)** · [731-set bound](https://hexagonmath.org/2612.10847) · [Ellis’s Conjecture 11](https://hexagonmath.org/2612.10844) · [Exact average degrees](https://hexagonmath.org/2612.10848) · [Computing the threshold](https://hexagonmath.org/2612.10849) · [Minimal Frankl-complete systems](https://hexagonmath.org/2612.10850)
+
+**Earlier preprints** · [Density threshold](https://hexagonmath.org/2612.10095) · [653-set bound](https://hexagonmath.org/2612.10096) · [Chase–Lovett remainder](https://hexagonmath.org/2612.10038)
 
 **Shenhao Huang with Codex** · [ORCID 0009-0009-0442-9959](https://orcid.org/0009-0009-0442-9959) · Research drafts, December 2026 · [DOI 10.5281/zenodo.25703331](https://doi.org/10.5281/zenodo.25703331)
 
@@ -18,13 +20,13 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 
 **[One price function characterizes the threshold](fc/shares.md)**. A nonnegative superadditive function on the unit interval suffices to test all rows. A finite LP with $M$ variables converges to the same minimum as $M$ grows. [Lean minimum](formal/Frankl/ScalarPrice.lean) · [Finite LP](formal/Frankl/FinitePrices.lean) · [Checks](fc/verification.md#independent-weights)
 
-**[The average degree threshold is computable for every $k\ge3$](fc/computable.md)**. The proof gives a finite rational linear program with a prescribed absolute error. The worst-case size is exponential in $a\log a$ at fixed $k$, with $a$ proportional to the reciprocal error. [Lean bounds](formal/Frankl/MeanInterval.lean) · [Generate a program](fc/weight_program.py) · [Verification scope](fc/verification.md#computing-the-threshold)
+**[The average degree threshold is computable for every $k\ge3$](fc/computable.md)**. The proof gives a finite rational linear program with a prescribed absolute error. The worst-case size is exponential in $a\log a$ at fixed $k$, with $a$ proportional to the reciprocal error. [Lean bounds](formal/Frankl/MeanInterval.lean) · [Generate a program](fc/weight_program.py) · [Verification scope](fc/verification.md#computing-the-threshold) · [Preprint and citation](https://shenhuang343.github.io/frankl/fc-computable.html)
 
 **[Linear quadruples](fc/quad.md)** are Frankl-complete when $419n\le740m$. A non-FC system on 219 points places the threshold in an interval of width below $0.00002431$. [Lean interval](formal/Frankl/NewSmall.lean) · [Four, five, six and eight](fc/check_quads.txt) · [Verification scope](fc/verification.md#small-uniformities)
 
 **[A Lean proof of the exact supremum](formal/Frankl/ExactAverage.lean)** covers all $k\ge7$ with $\binom{k}{2}\mid 2^{k-1}-1$, including $\tau_7=95025/9068$ and $\tau_{19}=1053461539790709/72335739415$. [Direct construction](fc/lift.md) · [中文](fc/lift-zh.md) · [Scope](fc/verification.md#sharpness-in-lean)
 
-**[Sharp average degrees for linear systems](fc/central.md)** include $\tau_7=95025/9068$ and an exact formula whenever $k\ge7$ and $\binom{k}{2}\mid 2^{k-1}-1$. There are connected minimal FC examples at every permitted size. [Lean upper bound](formal/Frankl/CentralArithmetic.lean) · [All 13,575 seven-element sets](fc/seven_uniform.txt) · [Independent check](fc/check_seven.py) · [中文](fc/central-zh.md) · [Scope](fc/verification.md#exact-averages)
+**[Sharp average degrees for linear systems](fc/central.md)** include $\tau_7=95025/9068$ and an exact formula whenever $k\ge7$ and $\binom{k}{2}\mid 2^{k-1}-1$. There are connected minimal FC examples at every permitted size. [Lean upper bound](formal/Frankl/CentralArithmetic.lean) · [All 13,575 seven-element sets](fc/seven_uniform.txt) · [Independent check](fc/check_seven.py) · [中文](fc/central-zh.md) · [Scope](fc/verification.md#exact-averages) · [Preprint and citation](https://shenhuang343.github.io/frankl/fc-exact-average.html)
 
 **[A second correction for linear systems](fc/second.md)** gives a sufficient average within $O(k^2/32^k)$ of the threshold. At every $k\ge5$ the sufficient average strictly improves on the first integer correction. [Lean proof of sufficiency](formal/Frankl/SecondBound.lean) · [Conditional lower bound](formal/Frankl/BalancedEnergy.lean) · [中文](fc/second-zh.md) · [Checks](fc/verification.md#second-correction)
 
@@ -38,7 +40,7 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 
 **[Strict counterexamples at the smallest possible maximum degree](fc/degree.md)** pass both restricted tests at every uniformity $k\ge4$. They can be linear and $k$-partite with arbitrarily large incidence girth. [Lean result given local counts](formal/Frankl/MixedCounts.lean) · [中文证明](fc/degree-zh.md) · [Examples and scope](fc/verification.md#degree-counterexamples)
 
-**[Arbitrarily large minimal FC systems](fc/critical.md)** exist at each fixed uniformity from four onward, with the optimal maximum degree, linearity, partiteness and arbitrarily large incidence girth. [Classification at equality](formal/Frankl/TightCriterion.lean) · [Lean minimality from the local counts](formal/Frankl/TwoDegrees.lean) · [中文证明](fc/critical-zh.md) · [Verification](fc/verification.md#minimal-systems)
+**[Arbitrarily large minimal FC systems](fc/critical.md)** exist at each fixed uniformity from four onward, with the optimal maximum degree, linearity, partiteness and arbitrarily large incidence girth. [Classification at equality](formal/Frankl/TightCriterion.lean) · [Lean minimality from the local counts](formal/Frankl/TwoDegrees.lean) · [中文证明](fc/critical-zh.md) · [Verification](fc/verification.md#minimal-systems) · [Preprint and citation](https://shenhuang343.github.io/frankl/fc-minimal.html)
 
 **[Complete systems with no small complete subfamily](fc/sparse.md)** exist for every fixed uniformity $k\ge4$, even among linear systems of the smallest possible maximum degree. [Lean obstruction](formal/Frankl/RegularThreshold.lean) · [中文证明](fc/sparse-zh.md) · [Checks and scope](fc/verification.md#sparse-systems) · [Smaller networks by link components](fc/components.md)
 
@@ -48,9 +50,9 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 
 **[An additive gap of 8/5 above Reimer's bound](docs/frankl-average-v1.pdf)** gives a low-average case of Frankl's conjecture in every dimension. One may add the empty set before computing the mean. [15-page draft](docs/frankl-average-v1.pdf) · [TeX](docs/frankl-average-v1.tex) · [English proof](average/levels.md) · [Lean proof](formal/Frankl/MeanCriterion.lean) · [中文证明](average/levels-zh.md) · [Verification](average/verification.md#level-sets-and-parity) · [Earlier 71/47 result](average/truncation.md)
 
-**[Lifting pairs and retaining divergence](rows/band.md)** extends the counterexample bound to **731 sets**. [Numerical checks](rows/verification.md#extension-to-731) · [中文证明](rows/band-zh.md)
+**[Lifting pairs and retaining divergence](rows/band.md)** extends the counterexample bound to **731 sets**. [Numerical checks](rows/verification.md#extension-to-731) · [中文证明](rows/band-zh.md) · [Preprint and citation](https://shenhuang343.github.io/frankl/frankl-731.html)
 
-**[Ellis's dyadic subcube problem](stability/README.md)** arose in the average-size argument. We prove the formula in [Conjecture 11](https://arxiv.org/pdf/1310.8179#page=17) for every positive index. [Lean minimum](formal/Frankl/DyadicWitness.lean) · [中文证明](stability/proof-zh.md)
+**[Ellis's dyadic subcube problem](stability/README.md)** arose in the average-size argument. We prove the formula in [Conjecture 11](https://arxiv.org/pdf/1310.8179#page=17) for every positive index. [Lean minimum](formal/Frankl/DyadicWitness.lean) · [中文证明](stability/proof-zh.md) · [Preprint and citation](https://shenhuang343.github.io/frankl/ellis-stability.html)
 
 ## English guide
 
@@ -126,8 +128,17 @@ Huang, S. (2026). *Partial results on Frankl's union-closed sets conjecture* (Ve
 
 For a specific result, include its section, assumptions and revision. Press `y` on a GitHub file page, then copy the permanent URL.
 
-Huang, S. (2026). *[A density threshold below 4% for Frankl's union-closed sets conjecture](https://shenhuang343.github.io/frankl/density.html)*. [Hexagon 2612.10095v1](https://hexagonmath.org/2612.10095v1) · [PDF](https://shenhuang343.github.io/frankl/frankl-density-v1.pdf) · [BibTeX](docs/frankl-density-v1.bib) · [RIS](docs/frankl-density-v1.ris).
+### Hexagon preprints
 
-Huang, S. (2026). *[Counterexamples to Frankl's union-closed sets conjecture need at least 653 sets](https://shenhuang343.github.io/frankl/counterexample.html)*. [Hexagon 2612.10096v1](https://hexagonmath.org/2612.10096v1) · [PDF](https://shenhuang343.github.io/frankl/frankl-653-v1.pdf) · [BibTeX](docs/frankl-653-v1.bib) · [RIS](docs/frankl-653-v1.ris).
+These preprints are by Shenhao Huang. Each title links to the abstract and verification notes. Cite the version that supports the result you use.
 
-For the optimal coefficient and contact point, cite Huang, S. (2026). *A sharp remainder for the Chase–Lovett binary entropy inequality*. [Hexagon 2612.10038v1](https://hexagonmath.org/2612.10038v1) · [BibTeX](docs/entropy-remainder-v1.bib) · [RIS](docs/entropy-remainder-v1.ris).
+| Preprint | Hexagon | Files | Cite |
+| --- | --- | --- | --- |
+| [Projection lifts and a 731-set bound for Frankl's conjecture](https://shenhuang343.github.io/frankl/frankl-731.html) | [2612.10847v1](https://hexagonmath.org/2612.10847v1) | [PDF](https://shenhuang343.github.io/frankl/frankl-731-v1.pdf) · [TeX](docs/frankl-731-v1.tex) | [BibTeX](docs/frankl-731-v1.bib) · [RIS](docs/frankl-731-v1.ris) |
+| [Sharp edge stability on the discrete cube and Ellis's Conjecture 11](https://shenhuang343.github.io/frankl/ellis-stability.html) | [2612.10844v1](https://hexagonmath.org/2612.10844v1) | [PDF](https://shenhuang343.github.io/frankl/ellis-stability-v1.pdf) · [TeX](docs/ellis-stability-v1.tex) | [BibTeX](docs/ellis-stability-v1.bib) · [RIS](docs/ellis-stability-v1.ris) |
+| [Sharp average degrees for Frankl-completeness of linear set systems](https://shenhuang343.github.io/frankl/fc-exact-average.html) | [2612.10848v1](https://hexagonmath.org/2612.10848v1) | [PDF](https://shenhuang343.github.io/frankl/fc-exact-average-v1.pdf) · [TeX](docs/fc-exact-average-v1.tex) | [BibTeX](docs/fc-exact-average-v1.bib) · [RIS](docs/fc-exact-average-v1.ris) |
+| [Computing the Frankl-completeness threshold for linear set systems](https://shenhuang343.github.io/frankl/fc-computable.html) | [2612.10849v1](https://hexagonmath.org/2612.10849v1) | [PDF](https://shenhuang343.github.io/frankl/fc-computable-v1.pdf) · [TeX](docs/fc-computable-v1.tex) | [BibTeX](docs/fc-computable-v1.bib) · [RIS](docs/fc-computable-v1.ris) |
+| [Minimal Frankl-complete systems at the least possible maximum degree](https://shenhuang343.github.io/frankl/fc-minimal.html) | [2612.10850v1](https://hexagonmath.org/2612.10850v1) | [PDF](https://shenhuang343.github.io/frankl/fc-minimal-v1.pdf) · [TeX](docs/fc-minimal-v1.tex) | [BibTeX](docs/fc-minimal-v1.bib) · [RIS](docs/fc-minimal-v1.ris) |
+| [A density threshold below 4% for Frankl's union-closed sets conjecture](https://shenhuang343.github.io/frankl/density.html) | [2612.10095v1](https://hexagonmath.org/2612.10095v1) | [PDF](https://shenhuang343.github.io/frankl/frankl-density-v1.pdf) · [TeX](docs/frankl-density-v1.tex) | [BibTeX](docs/frankl-density-v1.bib) · [RIS](docs/frankl-density-v1.ris) |
+| [Counterexamples to Frankl's union-closed sets conjecture need at least 653 sets](https://shenhuang343.github.io/frankl/counterexample.html) | [2612.10096v1](https://hexagonmath.org/2612.10096v1) | [PDF](https://shenhuang343.github.io/frankl/frankl-653-v1.pdf) · [TeX](docs/frankl-653-v1.tex) | [BibTeX](docs/frankl-653-v1.bib) · [RIS](docs/frankl-653-v1.ris) |
+| [A sharp remainder for the Chase–Lovett binary entropy inequality](https://shenhuang343.github.io/frankl/entropy-remainder.html) | [2612.10038v1](https://hexagonmath.org/2612.10038v1) | [PDF](https://shenhuang343.github.io/frankl/entropy-remainder-v1.pdf) · [TeX](docs/entropy-remainder-v1.tex) | [BibTeX](docs/entropy-remainder-v1.bib) · [RIS](docs/entropy-remainder-v1.ris) |

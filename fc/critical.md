@@ -1,5 +1,7 @@
 # Arbitrarily large minimal complete systems at the minimum maximum degree
 
+[Preprint · Hexagon 2612.10850v1](https://hexagonmath.org/2612.10850v1)
+
 **AI research draft without independent human peer review.** [中文](critical-zh.md) · [Local inequalities](sparse.md) · [Computational checks](verification.md#minimal-systems)
 
 Let $P$ consist of distinct $k$-sets, its edges. An FC system forces some point of its support to occur in at least half the rows of every finite union-closed extension. The extension may have new points. A system is linear if any two distinct edges meet in at most one point. It is minimal FC if it is FC and every proper subcollection fails to be FC on its own support.

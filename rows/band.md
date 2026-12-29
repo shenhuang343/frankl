@@ -1,5 +1,7 @@
 # Lifting pairs and retaining divergence in a 731-member bound
 
+[Preprint · Hexagon 2612.10847v1](https://hexagonmath.org/2612.10847v1)
+
 **AI research draft without independent human peer review.** [中文证明](band-zh.md) · [Reproduction](verification.md#extension-to-731) · [Suffix log](band-suffix.txt) · [Row audit](band-audit.txt)
 
 **Theorem.** If a finite union-closed family with nonempty union has all its point degrees strictly below half its size, it has at least **731 members**. At least three distinct nonzero incidence columns have degree at least **365**.

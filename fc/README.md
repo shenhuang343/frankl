@@ -8,7 +8,7 @@
 
 **[Smaller grids for a given error](relative.md)**. For fixed $k$ the number of variables and constraints is at most $\exp(O_k(1/\varepsilon))$. The proof uses a directed covering lemma with optimal radius. [中文](relative-zh.md) · [Lean interval](../formal/Frankl/UniformGrid.lean) · [Checks](verification.md#relative-margins)
 
-**[One price function determines the threshold](shares.md)**. Weights can be chosen separately on each row. The infinite minimum and the finite grid LP both have Lean proofs. [中文](shares-zh.md) · [Real labels](../formal/Frankl/ScalarPrice.lean) · [Finite LP](../formal/Frankl/FinitePrices.lean) · [Checks](verification.md#independent-weights)
+**[One price function determines the threshold](shares.md)**. Weights can be chosen separately on each row. The infinite minimum and the finite grid LP both have Lean proofs. The [Hexagon 2612.10849v1](https://hexagonmath.org/2612.10849v1) preprint covers the scalar formula and computability. The sharper grid estimate and upper program above are separate results. [中文](shares-zh.md) · [Real labels](../formal/Frankl/ScalarPrice.lean) · [Finite LP](../formal/Frankl/FinitePrices.lean) · [Checks](verification.md#independent-weights)
 
 **[Computing the threshold](computable.md)** at every uniformity $k\ge3$ by a finite rational linear program with a prescribed error. For triples the weight cutoffs are exactly 3, 7 and 27. [中文](computable-zh.md) · [Lean estimate](../formal/Frankl/MeanInterval.lean) · [LP generator](weight_program.py) · [Checks](verification.md#computing-the-threshold)
 
@@ -16,7 +16,7 @@
 
 **[The formal least upper bound](../formal/Frankl/ExactAverage.lean)** uses an [alternative realization](lift.md) by finite groups. It includes arbitrarily large connected minimal FC examples at the threshold and their single-edge deletions. [中文](lift-zh.md) · [Scope](verification.md#sharpness-in-lean)
 
-**[Exact average degree thresholds](central.md)** for $k\ge7$ with $\binom{k}{2}\mid2^{k-1}-1$, including $k=7,19,43$. The proof gives the smallest realizations and a stability estimate. [中文](central-zh.md) · [Lean upper bound](../formal/Frankl/CentralArithmetic.lean) · [Seven-element sets](seven_uniform.txt) · [Checks](verification.md#exact-averages)
+**[Exact average degree thresholds](central.md)** for $k\ge7$ with $\binom{k}{2}\mid2^{k-1}-1$, including $k=7,19,43$. The proof gives the smallest realizations and a stability estimate. See the [Hexagon 2612.10848v1](https://hexagonmath.org/2612.10848v1) preprint. [中文](central-zh.md) · [Lean upper bound](../formal/Frankl/CentralArithmetic.lean) · [Seven-element sets](seven_uniform.txt) · [Checks](verification.md#exact-averages)
 
 **[The second correction](second.md)** retains the integer information in the edge sums. Its sufficient average is within $O(k^2/32^k)$ of the true threshold. [中文证明](second-zh.md) · [Lean upper bound](../formal/Frankl/SecondBound.lean) · [Exact energy](../formal/Frankl/BalancedEnergy.lean) · [Checks](verification.md#second-correction)
 
@@ -30,7 +30,7 @@
 
 **[The two restricted tests at optimal degree](degree.md).** They can fail strictly even on linear systems of the smallest admissible maximum degree and arbitrarily large incidence girth. [中文证明](degree-zh.md) · [Verification](verification.md#degree-counterexamples)
 
-**[Minimal FC systems](critical.md).** For every $k\ge4$ we give arbitrarily large linear $k$-partite examples at the smallest possible maximum degree. Deleting any one edge destroys FC. [中文证明](critical-zh.md) · [Verification](verification.md#minimal-systems)
+**[Minimal FC systems](critical.md).** For every $k\ge4$ we give arbitrarily large linear $k$-partite examples at the smallest possible maximum degree. Deleting any one edge destroys FC. The [Hexagon 2612.10850v1](https://hexagonmath.org/2612.10850v1) preprint covers both the minimal systems and the strict counterexamples above. [中文证明](critical-zh.md) · [Verification](verification.md#minimal-systems)
 
 **[Sparse systems](sparse.md).** For $k\ge4$ there are large linear regular FC systems with no FC subsystem up to a positive fraction of their size. The [local algorithm](components.md) needs only the components of individual links. [中文证明](sparse-zh.md) · [中文算法](components-zh.md) · [Verification](verification.md#sparse-systems)
 

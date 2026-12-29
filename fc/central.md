@@ -1,5 +1,7 @@
 # Sharp average degrees for a class of linear set systems
 
+[Preprint · Hexagon 2612.10848v1](https://hexagonmath.org/2612.10848v1)
+
 **AI research draft without independent human peer review.** [中文](central-zh.md) · [Sufficiency in Lean](../formal/Frankl/CentralArithmetic.lean) · [The 13,575 sets](seven_uniform.txt) · [Verification](verification.md#exact-averages)
 
 [Tighter intervals for four, five, six and eight](quad.md) include three explicit systems with integer point weights.

@@ -1,0 +1,18 @@
+TY  - UNPB
+AU  - Huang, Shenhao
+TI  - Projection lifts and a 731-set bound for Frankl's conjecture
+PY  - 2026
+DA  - 2026/12/29
+ET  - v1
+M3  - Preprint
+DB  - Hexagon
+AN  - hexagon:2612.10847v1
+UR  - https://hexagonmath.org/2612.10847v1
+L1  - https://shenhuang343.github.io/frankl/frankl-731-v1.pdf
+AB  - Suppose a finite union-closed family has nonempty union and every point occurs in strictly fewer than half its members. We argue that such a counterexample to Frankl's conjecture has at least 731 members and at least three distinct incidence columns of degree at least 365. The computer-assisted proof treats the fifteen odd sizes from 701 to 729. On sixteen points a second projection provides pairs that can differ in two coordinates. We lift these pairs in a fixed order that preserves both their input entropy and a simultaneous estimate of their output entropy. In larger dimensions a change of reference measure lets us use an internal row count without losing the divergence needed for the pair estimates. On fifteen points we use fifteen edges per direction even before the last seven positions. The argument depends on earlier size and projection bounds and on finite inequality checks. It leaves the general conjecture open.
+N1  - Primarily AI-generated text. Some parts checked and understood by a human. No independent human peer review.
+KW  - Frankl conjecture
+KW  - entropy method
+KW  - projections
+KW  - union-closed sets
+ER  -

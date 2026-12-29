@@ -1,8 +1,10 @@
 # 一个单变量计分函数刻画平均度阈值
 
+[英文预印本 · Hexagon 2612.10849v1](https://hexagonmath.org/2612.10849v1)
+
 **AI 研究稿，未经独立人工同行评审。** [English](shares.md) · [Lean 等价定理](../formal/Frankl/IndependentMean.lean) · [Lean 最小值](../formal/Frankl/ScalarPrice.lean) · [Lean 有限规划](../formal/Frankl/FinitePrices.lean) · [生成线性规划](share_program.py) · [核验范围](verification.md#independent-weights)
 
-[更强的统一误差界](relative-zh.md)减小了第五节给出的网格分母上界。
+后续的[统一误差界](relative-zh.md)减小了第五节给出的网格分母上界，未收入此版。
 
 ## 1. 单变量对偶公式
 

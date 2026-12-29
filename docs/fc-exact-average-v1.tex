@@ -1,0 +1,902 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=25mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{pine}{HTML}{006453}
+\definecolor{ink}{HTML}{122F35}
+\usepackage[colorlinks=true,allcolors=pine,pdfencoding=auto,
+ pdftitle={Sharp average degrees for Frankl-completeness of linear set systems},
+ pdfauthor={Shenhao Huang},pdfsubject={Research draft, version 1. Primarily AI-generated, without independent human peer review.},
+ pdfkeywords={Frankl-completeness, union-closed sets, linear hypergraphs, degree thresholds, integer rounding, Lean}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Frankl-completeness \enspace / \enspace Sharp average degrees}
+\fancyhead[R]{\sffamily\small Shenhao Huang}
+\fancyfoot[L]{\small\sffamily\color{pine}Preprint v1 \enspace / \enspace 29 December 2026 \enspace / \enspace No independent human peer review}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rev}{4dae46b2d95d8808e1bd28dad5875a4a81df3027c6b1a202bc14c7fad6ac5402}
+\newcommand{\src}[2]{\href{https://github.com/shenhuang343/frankl/blob/\rev/#1}{#2}}
+\newcommand{\tree}{\href{https://github.com/shenhuang343/frankl/tree/\rev}{source tree}}
+\newcommand{\lean}[1]{\src{formal/Frankl/#1.lean}{\texttt{#1}}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ep}{\varnothing}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\typ}{\{0,1\}^2}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\av}{\overline{d}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\noindent{\sffamily\small\bfseries\color{pine} EXTREMAL SET THEORY \quad / \quad RESEARCH PREPRINT \quad / \quad v1}
+\par\medskip
+\noindent{\color{ink}\LARGE\bfseries Sharp average degrees for\\[3pt]Frankl-completeness of linear set systems}\par\medskip
+\noindent\href{https://orcid.org/0009-0009-0442-9959}{\textbf{Shenhao Huang}}
+\hfill 29 December 2026\par\medskip
+\hrule\smallskip
+\begin{abstract}
+A prescribed system of sets is Frankl-complete if every union-closed extension
+has a point of the original support in at least half its members. For linear
+systems of seven-element sets, the sharp sufficient average degree for
+Frankl-completeness is $95025/9068$. More generally, for $k\ge7$ with
+$\binom{k}{2}$ dividing $2^{k-1}-1$, we determine the exact supremum of
+the average degrees of non-complete linear $k$-uniform systems. A quadratic
+test uses four point weights to account for two integer constraints.
+We realize the resulting equality conditions at every size allowed by the
+reduced edge-to-point ratio. Each connected realization loses completeness
+on deletion of any edge. We also give a stability estimate for systems
+approaching the supremum from below.
+\end{abstract}
+\noindent{\small\textbf{Status.} Primarily AI-generated research preprint.
+The supremum theorem has a Lean formalization. The minimum-size and
+stability arguments require separate review. No independent human peer review.}
+
+\section{The threshold}
+Let $P$ be a nonempty finite collection of distinct $k$-element sets,
+called edges. Put $V=\bigcup P$, $n=|V|$, $m=|P|$ and
+$\av(P)=km/n$. The system is \emph{linear} if any two distinct edges
+meet in at most one point. Connectivity refers to the bipartite
+incidence graph on $V$ and $P$.
+
+An extension is a finite family $\cF$ of finite sets containing $P$ and
+closed under pairwise unions. Extra points are allowed. Call $P$
+\emph{Frankl-complete} (FC) if in every extension some point of $V$
+belongs to at least half the members. Call $P$ \emph{minimal FC} if it
+is FC and each proper subsystem fails to be FC on its own support.
+The empty system has no point to witness completeness. The failure
+of FC permits abundant extra points and leaves the general union-closed
+sets conjecture open.
+
+Write $\tau_k=\sup\{\av(P):P\text{ linear, }k\text{-uniform and non-FC}\}$.
+Throughout let $r=k-1$, $D_s=2^s-1$ and $D=D_r$.
+\begin{theorem}\label{thm:main}
+Suppose $k\ge7$ and $\binom{k}{2}\mid D$. Then
+\begin{equation}\label{eq:main}
+ \boxed{\displaystyle \tau_k=\frac{D}{k-1}-
+   \frac{k-1}{k+1}\frac{kD}{4D^2-k}.}
+\end{equation}
+Every linear $k$-uniform system of average degree at least $\tau_k$ is
+FC. Write $\tau_k/k=m_0/n_0$ in lowest terms. For every positive
+integer $t$ there is a connected linear minimal FC system with
+$tn_0$ points and $tm_0$ edges. Deleting any one edge preserves its
+support and gives a non-FC system of average degree $\tau_k-k/(tn_0)$.
+\end{theorem}
+
+For example,
+\[
+ \tau_7=\frac{95025}{9068},\qquad
+ \tau_{19}=\frac{1053461539790709}{72335739415}.
+\]
+At $k=7$ this says that $9068m\ge13575n$ suffices. One cannot lower
+the required average even though every system exactly at that average
+is FC. A smallest realization has $9\,068$ points and $13\,575$ edges.
+Its construction and the numerical checks appear below.
+The admissible $k$ through $3000$ are
+$7,19,43,127,163,379,487,883,1459,2647$.
+We make no assumption about how often the divisibility holds.
+
+\paragraph{Context.}
+Poonen's criterion \cite{poonen,errata} tests a common weight vector
+against families stable under union with the generators.
+For linear systems, Long \cite[Theorems 1 and 2]{long} gives a local
+criterion and proves sufficiency of $D/r$ in the uniform case. His
+bound also applies to fractional pair packings. We treat linear systems.
+The improvement in \eqref{eq:main} is of order $k\,2^{-k}$.
+For general $k$ the \src{fc/second.md}{two-step rounding argument}
+in \cite{project} provides estimates. It does not imply that the
+expression in \eqref{eq:main} is exact without the hypothesis.
+
+\paragraph{Approach.}
+The quadratic test of Section~\ref{sec:quad} has enough freedom to
+adapt to integer degrees. Near $D/r$ the relevant degrees are the two
+adjacent integers. On an edge we count the higher-degree points. At a
+point we then count the incident edges with the larger of two target
+counts. This second distinction produces four point types. We choose
+their weights so that a lower bound for the quadratic form has
+nonnegative integer-rounding errors, yet admits equality at a positive
+eigenvector. Margins of a $4\times4$ incidence table determine a
+realization. Two constructions separate the exact supremum from the
+question of smallest order.
+
+\section{Local weights and a quadratic test}\label{sec:quad}
+The proofs here include the ingredients we need from the local
+criterion of Long \cite{long}. For $q\ge0$ on $V$ put
+\[
+ q(W)=\sum_{j\in W}q_j,\qquad
+ \beta_i(E;q)=\min_{\ep\ne W\subseteq E\setminus\{i\}}
+             \frac{q(W)}{D_{|W|}},\qquad
+ T_i(q)=\sum_{E\ni i}\beta_i(E;q).
+\]
+The set $E\setminus\{i\}$ is the petal of $E$ at $i$.
+
+\begin{lemma}[Local criterion and alternative]\label{lem:local}
+For linear $P$ with $k\ge2$, completeness is equivalent to the existence
+of $q\ge0$, $\sum_i q_i=1$, satisfying $q_i\le T_i(q)$ for all $i$.
+In the non-FC case there is a positive vector $y$ with $T_i(y)<y_i$
+for every $i$.
+\end{lemma}
+\begin{proof}
+We first give the sufficiency argument by charging missing points
+\cite[Section 2]{long}. Given such a $q$, choose
+$0\le a_{iE}\le\beta_i(E;q)$ summing to $q_i$ at each point.
+In an extension $\cF$ pair opposite rows in direction $i\in V$
+whenever both are present. An unpaired omission of $i$ is a deficit
+of weight $q_i$, an unpaired occurrence a credit of that weight.
+For each deficit $(X,i)$ and each $E\ni i$, send $a_{iE}$ to an
+inclusion-minimal row $Y$ satisfying
+\[
+ X\cup\{i\}\subseteq Y\subseteq X\cup E.
+\]
+The upper endpoint is available by union closure. Put $B=Y\setminus X$.
+Then $i\in B\subseteq E$ and $|B|\ge2$.
+
+Fix a receiving row $Y$. Say $i$ forces $j$ if every row contained
+in $Y$ that contains $i$ also contains $j$. For each assignment its
+center $i$ forces every $j\in B$. Indeed, uniting a row witnessing
+failure with $X$ would contradict minimality. Now suppose two
+assignments to $Y$ have overlapping differences $B,B'$. Since the
+first center forces a point omitted by $X'=Y\setminus B'$, the
+first center belongs to $B'$, and conversely the second belongs
+to $B$. Hence the two centers force each other.
+
+Partition the centers at $Y$ into classes $C$ by mutual forcing,
+and write $R_C$ for the union of all differences with center in $C$.
+These unions are disjoint by the overlap argument. Each difference
+contains its center's entire class since $X$ omits the center. Thus
+$C\subseteq B\subseteq E\cap R_C$. By transitivity each member of $C$ forces every point of $R_C$. A point $j\in R_C$ forced by
+a distinct point of $C$ gives a credit at $Y$, as $Y\setminus\{j\}$
+would violate the forcing relation.
+
+If $C=\{i\}$, fix an edge $E$ contributing an assignment.
+For $U=E\cap R_C$ there are at most $D_{|U|-1}$ possibilities for $B$,
+each determining $X$. Thus $q(U\setminus\{i\})$ pays the charges.
+These sets are disjoint across edges by linearity. If $b=|C|\ge2$,
+only one edge can contain $C$. Put $U=E\cap R_C$ and $p=|U|$.
+There are at most $2^{p-b}$ possibilities for $B$ at each $i\in C$.
+With $\pi$ a cycle on $C$, test $U\setminus\{i\}$ and $\{\pi(i)\}$
+to get
+\[
+ 2^{p-1}a_{iE}\le q(U)-q_i+q_{\pi(i)}.
+\]
+Summing shows that all assignments through $C$ cost at most
+$b\,2^{1-b}q(U)\le q(R_C)$. Thus total credit covers total deficit,
+and some marked point has frequency at least one half.
+
+Now suppose the displayed system of inequalities has no solution.
+Minimize $\max_i(q_i-T_i(q))$ on the probability simplex.
+By continuity its value $\epsilon$ is positive at a minimizer $y$.
+At $(y+\delta e_i)/(1+\delta)$ with $\delta>0$ all differences
+other than the $i$th are at most $\epsilon/(1+\delta)$, by
+monotonicity and homogeneity. The $i$th must therefore be at
+least $\epsilon$. Letting $\delta$ tend to zero gives
+$y_i-T_i(y)=\epsilon$ for every $i$, in particular $y_i>0$.
+
+For each $i$ choose minimizing sets $W_E$ for its incident edges.
+Take as $H_i$ all subsets of $V$ omitting $i$ and those containing
+$i$ and some entire $W_E$. This union-closed family contains $P$.
+Write $b_j(H)=2|\{X\in H:j\in X\}|-|H|$. The deleted rows of the
+cube contain $i$ and use arbitrary proper subsets of the disjoint
+$W_E$. If their number is $L_i$, the balances are
+\[
+ b_i(H_i)=-L_i,\qquad b_j(H_i)=L_i/D_{|W_E|}\quad(j\in W_E),
+\]
+with all other balances zero. Hence $\sum_j y_j b_j(H_i)=-L_i\epsilon$.
+
+For completeness we recall the extension argument of \cite{flow}.
+Start with $\cF=\bigcap_i H_i$. As long as a marked point $i$ has
+$b_i(\cF)\ge0$, let $S=\bigcup\cF$ and introduce a fresh point $u$.
+Add all rows
+\[
+ \{u\}\cup X,\qquad X\in H_i\cup(2^S\setminus2^V).
+\]
+The rows inside $V$ remain in every $H_i$. A union involving $u$
+either has a further exterior point or has its part inside $V$
+in $H_i$, so closure persists. The increment of the balance vector
+is $b(H_i)$ since both cubes have zero marked balances. Only $i$
+can lose balance, and it started that step nonnegative. Consequently
+every balance remains at least $-2^n$ while the $y$-weighted sum
+drops by at least $\epsilon$ per step. Termination gives an extension
+with every marked balance negative, proving the lemma.
+\end{proof}
+
+\subsection{A cone of test vectors}
+Let $M_P$ be the symmetric matrix with zero diagonal whose $(i,j)$
+entry for $i\ne j$ counts edges containing both points. Put
+\begin{equation}\label{eq:Q}
+ \cQ(c)=c^{\mathsf T}(M_P-D\,\mathrm{Id})c
+   =\sum_{E\in P}\left[c(E)^2-\sum_{i\in E}c_i^2\right]
+      -D\sum_{i\in V}c_i^2 .
+\end{equation}
+A feasible vector in Lemma~\ref{lem:local} satisfies $M_Pq\ge Dq$,
+by using full petals in the minima. Thus $\cQ(q)\ge0$ is necessary.
+The following partial converse permits us to use a different vector
+for the quadratic form.
+
+\begin{proposition}\label{prop:quad}
+Let $P$ be linear with $k\ge7$. If $c\ne0$ is nonnegative, $3c_i\le4c_j$
+whenever $i,j$ share an edge, and $\cQ(c)\ge0$, then $P$ is FC.
+\end{proposition}
+\begin{proof}
+Suppose $P$ is non-FC and take $y$ from Lemma~\ref{lem:local}.
+On each edge $E$ abbreviate $\beta_i=\beta_i(E;y)$. We claim
+\begin{equation}\label{eq:edge-test}
+ D\sum_{i\in E} c_i^2\beta_i/y_i\ \ge\
+ c(E)^2-\sum_{i\in E}c_i^2.
+\end{equation}
+This extends the edge estimate of \cite[Section 3]{long} to varying
+$c_i$. We may scale $c$ on this edge alone so $1\le c_i\le4/3$,
+unless all entries are zero and there is nothing to prove.
+
+Order the points by $y_1\le\cdots\le y_k$. Let $s$ be the smallest
+size of any set attaining one of the minima $\beta_i$. Put $I=[s]$,
+$q=s+1$, $A=y(I)$, $C=c(I)$ and $\lambda=\sqrt{D/D_s}$.
+Then
+\[
+ \beta_q=A/D_s,\qquad D\beta_i+y_i\ge D\beta_q+y_q\quad(i\in I).
+\]
+Indeed, for a fixed size use the lightest allowed points. If a center
+attaining size $s$ has index at least $q$, changing the center to $q$
+leaves the numerator at size $s$ unchanged and can only raise it at
+larger sizes. If that center is $i\in I$, the change subtracts
+$y_q-y_i$ from the numerator at each size at least $s$. The quotient
+decreases most at size $s$. In either case some minimum for $q$ occurs
+at a size at least $s$ by definition, proving the first assertion.
+For $i\in I$ use its minimizing size $t\ge s$. Its numerator exceeds
+that for $q$ by $y_q-y_i$, and $D_t\le D$ gives the second assertion.
+
+After adding $\sum_{i\in E}c_i^2$ on the left of \eqref{eq:edge-test},
+the part on $I\cup\{q\}$ alone is at least
+\[
+ (\lambda^2 A+y_q)\left(\sum_{i\in I}c_i^2/y_i+c_q^2/y_q\right)
+ \ge (\lambda C+c_q)^2
+\]
+by Cauchy's inequality. For $b=r-s$ it remains to check
+$s(\lambda-1)\ge4b/3$, since $C\ge s$ and the remaining $b$ points
+have weight at most $4b/3$. After squaring, this is
+\[
+ (3s+4b)^2D_s\le(3s)^2D_{s+b}.
+\]
+Equality holds at $b=0$. For $s\ge4$ start at $b=1$, using
+$(3s+4)^2\le2(3s)^2$. For $s=1,2,3$ start at $b=6-s$, using
+$23^2\le9\cdot63$, $22^2\cdot3\le36\cdot63$ and
+$21^2\cdot7\le81\cdot63$. At each subsequent step the left side
+grows by a factor at most $(1+4/16)^2<2$ and the right side more
+than doubles. This proves \eqref{eq:edge-test}. Summing over edges
+and using $T_i(y)<y_i$ at every point shows $\cQ(c)<0$.
+\end{proof}
+
+\begin{lemma}\label{lem:min}
+Suppose $P$ is connected and $M_PY=DY$ for some positive vector $Y$.
+If $P$ is linear and FC, then it is minimal FC.
+\end{lemma}
+\begin{proof}
+For any nonempty FC subsystem $P'$ take its feasible $q$ from
+Lemma~\ref{lem:local}, extending $q$ and $M_{P'}$ by zero.
+Choose $i$ maximizing $q_i/Y_i=\alpha>0$. Then
+\[
+ Dq_i\le(M_{P'}q)_i\le\alpha(M_{P'}Y)_i
+       \le\alpha(M_PY)_i=Dq_i.
+\]
+All edges at $i$ survive, and every neighbor has the same maximal
+ratio. Connectivity gives $P'=P$.
+\end{proof}
+
+\section{Four weights and an integer lower bound}\label{sec:four}
+We derive a lower bound for \eqref{eq:Q} that is affine in $m,n$.
+For a point $i$ let $d_i$ denote its degree. Fix nonnegative integers
+$a,h$. The first bit $s_i=\ind_{d_i>a}$ counts the higher degree
+class. For each edge and point set
+\[
+ u_E=\sum_{i\in E}s_i-h,\qquad t(i)=\sum_{E\ni i}u_E.
+\]
+Fix integers $t_0,t_1$ and reals $0<x\le y$ with $3(y+1)\le4x$.
+Write $x_s=x+(y-x)s$ and put
+\[
+ z_i=\ind_{t(i)>t_{s_i}},\qquad Y_i=x_{s_i}+z_i .
+\]
+The aim is for equality to allow $d_i\in\{a,a+1\}$ and $u_E\in\{0,1\}$.
+In that case $t(i)$ counts precisely the incident edges with $h+1$
+higher-degree points.
+
+Define the following constants, where $T$ is the edge weight before
+adding the bits $z_i$ and $G$ is the slope of a line below the square
+at the allowed integer arguments.
+\begin{align*}
+ T(v)&=kx+(h+v)(y-x),&
+ G(v)&=2(T(v)+h)+1,\\
+ \cA(v)&=T(v)^2-h(h+1),&
+ g&=G(1)-G(0)=2(y-x).
+\end{align*}
+Define the incidence and degree coefficients by
+\begin{equation}\label{eq:params}
+\begin{aligned}
+ U_s&=(a+s)G(0)-(D+a+s)(2x_s+1)+g(t_s+1),\\
+ C_s&=-(D+a+s)x_s^2-U_s t_s,\\
+ W&=\cA(1)-\cA(0)+(k-h-1)U_0+(h+1)U_1,\\
+ p&=C_1-C_0+(a+1)W,\\
+ R&=\cA(0)-hW+kp,\qquad B=ap-C_0,\\
+ H&=(y-x)^2+U_1-U_0 .
+\end{aligned}
+\end{equation}
+\begin{lemma}\label{lem:plan}
+Suppose that
+\begin{equation}\label{eq:conditions}
+\begin{gathered}
+ 0\le U_s\le g\quad(s=0,1),\qquad G(0)\ge2y+1,\qquad H\ge0,\\
+ p+x^2\ge G(0)-2x-1,\qquad W\ge p+y^2 .
+\end{gathered}
+\end{equation}
+Then
+\begin{equation}\label{eq:plan}
+ \cQ(Y)\ge Rm-Bn .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Give each incidence $(i,E)$ the value
+\[
+ b(i,E)=G(u_E)z_i+Ws_i-U_{s_i}u_E-Y_i^2 .
+\]
+For the point $i$ write $s=s_i$, $z=z_i$, $d=d_i$ and $t=t(i)$.
+The point remainder $\sum_{E\ni i}b(i,E)-DY_i^2-dp+B$ is
+\begin{align*}
+ &\begin{cases}
+ U_s(t_s-t),&z=0,\\
+ (g-U_s)(t-t_s-1),&z=1
+ \end{cases}\\
+ &\quad+
+ \begin{cases}
+ (a-d)\big[p+x^2-(G(0)-2x-1)z\big],&s=0,\\
+ (d-a-1)\big[W-p-y^2+(G(0)-2y-1)z\big],&s=1 .
+ \end{cases}
+\end{align*}
+Indeed the first term is the value obtained formally at degree
+$a+s$ with $t$ held fixed, and the second is the correction for
+the actual degree. Both are nonnegative by \eqref{eq:conditions}
+and integrality of $t$.
+
+For $E$ write $v=u_E$, $Z=\sum_{i\in E}z_i$. The edge remainder
+equals
+\begin{align*}
+ Y(E)^2-\sum_{i\in E}Y_i^2-\sum_{i\in E}b(i,E)-\cA(0)+hW
+   &=(Z-h)(Z-h-1)+H v(v-1).
+\end{align*}
+To see this expand $Y(E)=T(v)+Z$. The term involving $Z$ is obtained
+from $Z^2-(2h+1)Z$ by adding $h(h+1)$. The remaining quadratic in
+$v$ vanishes at $0,1$ by the choice of $W$ and has leading coefficient
+$H$. The product of two consecutive integers is nonnegative even when
+both are negative. Summing the two kinds of remainders gives exactly
+$\cQ(Y)-Rm+Bn$ since $\sum_i d_i=km$.
+\end{proof}
+
+\subsection{A choice of parameters giving the threshold}\label{sec:parameters}
+Assume the hypotheses of Theorem~\ref{thm:main}. We can write
+\begin{equation}\label{eq:hu}
+ k=2h+1,\qquad D=kh(2u+1),\qquad h\ge3\text{ odd},\quad u\ge1 .
+\end{equation}
+Indeed, $r$ cannot divide $2^r-1$. This is clear for even $r$.
+Otherwise, for the least prime divisor $p_*$ of $r$ the order of $2$
+modulo $p_*$ would divide both $p_*-1$ and $r$, hence would be one,
+which is impossible. If $k$ were even, $r$ would divide $\binom{k}{2}$
+and thus $D$. Since $k$ is odd, $kh=\binom{k}{2}$ divides the odd
+number $D$. Finally $D>\binom{k}{2}$ at $k=7$ and the ratio increases
+thereafter, since $D$ more than doubles at each step while the binomial
+coefficient grows by the factor $(k+1)/(k-1)$.
+
+Put
+\begin{equation}\label{eq:xvalues}
+\begin{aligned}
+ A&=h(2u+1)=D/k,& F&=(k+1)A,& a&=ku+h,\\
+ \ell&=(A-1)/2,& J&=4kA^2-1,& X&=(F+1)(a+\ell/h).
+\end{aligned}
+\end{equation}
+Then $D=2ha+h$ and $a=\lfloor D/r\rfloor$. In Lemma~\ref{lem:plan} take
+\[
+ x=X,\quad y=X+F,\quad t_0=\ell,\quad t_1=\ell+u+1 .
+\]
+We have $F\ge72$ and $X\ge10(F+1)$, so $3(y+1)\le4x$ and
+$G(0)\ge2y+1$. Substituting \eqref{eq:xvalues} into
+\eqref{eq:params} gives
+\begin{equation}\label{eq:identities}
+\begin{aligned}
+ g&=2F,\qquad U_s=F+1-2s,\qquad H=F^2-2,\\
+ p+x^2-G(0)+2x+1&=(F-1)^2(F+1),\\
+ W-p-y^2&=F^2(F-1),\\
+ 2hR&=(h+1)^2(F^2-1)J,\\
+ 4hB&=(h+1)(F^2-1)\big[(h+1)(2u+1)J-2hA\big].
+\end{aligned}
+\end{equation}
+One can verify these identities with just the variables $h,u$ by
+clearing denominators using $2hX=(F+1)(2ha+A-1)$.
+Thus \eqref{eq:conditions} holds and $R>0$. Since $4D^2-k=kJ$,
+\[
+ \frac{kB}{R}=\frac{k(2u+1)}{2}-\frac{khA}{(h+1)J}
+ =\frac{D}{k-1}-\frac{k-1}{k+1}\frac{kD}{4D^2-k}=:\theta.
+\]
+If $\av(P)\ge\theta$, then $Rm\ge Bn$ and Lemma~\ref{lem:plan} gives
+$\cQ(Y)\ge0$. Proposition~\ref{prop:quad} proves FC, including equality.
+
+\section{Incidence counts at equality}\label{sec:pattern}
+We seek linear realizations where both local remainders vanish and
+$Y$ is an eigenvector of $M_P$ with eigenvalue $D$. Label points by
+$(s,z)\in\typ$ and edges by $(j,o)\in\typ$. At any object prescribe
+the total incidence count, and the counts of opposite objects with
+first or second bit one, as follows.
+\begin{equation}\label{eq:table}
+\begin{array}{lccc}
+\toprule
+\text{Object} &\text{Degree} &\text{First bit one} &\text{Second bit one}\\
+\midrule
+\text{Point }(s,z)&a+s&\ell+(u+1)s+z&\ell+s+(u+s)z\\
+\text{Edge }(j,o)&k&h+j&h+o\\
+\bottomrule
+\end{array}
+\end{equation}
+The last two counts may overlap. The first two entries of the point
+row and both edge margins ensure that $s=s_i$, $u_E=j$,
+$t(i)=t_s+z$ and $Z=h+o$. Thus $z=z_i$ and all remainders in
+Lemma~\ref{lem:plan} are zero.
+
+\begin{lemma}\label{lem:realise}
+In any linear realization of \eqref{eq:table}, each connected component
+is minimal FC of average degree $\theta$.
+\end{lemma}
+\begin{proof}
+The weight $Y_i=X+Fs+z$ sums to $T_*+Fj+o$ on an edge of type $(j,o)$,
+where $T_*=kX+hF+h$. The last point margin was chosen so that
+\begin{equation}\label{eq:eig}
+ (a+s)T_*+F(\ell+(u+1)s+z)+\ell+s+(u+s)z
+       =(D+a+s)(X+Fs+z).
+\end{equation}
+Indeed substitute \eqref{eq:xvalues}, using $s^2=s$. Subtracting
+$(a+s)Y_i$ shows that $M_PY=DY$. This holds separately in each
+component. There $\cQ(Y)=0$ and the remainders vanish, so
+$Rm=Bn$ with the component's own counts. Sufficiency at $\theta$ and
+Lemma~\ref{lem:min} give the assertion.
+\end{proof}
+
+\subsection{A positive integer table}
+We give explicit numbers of objects and incidences. In both parts
+order the types as $00,01,10,11$. Put $B_\pm=2D\pm(h+1)$.
+Use the following point populations $N_i$ and edge populations $M_c$,
+where the indices in this subsection refer to types.
+\begin{equation}\label{eq:pops}
+\begin{aligned}
+ N_{00}&=(F+h-1)B_+,& N_{01}&=(h+1)(2A+1)B_-,\\
+ N_{10}&=(F-h+1)B_-,& N_{11}&=(h+1)(2A-1)B_+,\\
+\end{aligned}
+\end{equation}
+\begin{equation}\label{eq:epops}
+\begin{aligned}
+ M_{00}&=(h+1)\big[h(2u+1)(2u+3)-u-1\big]B_+,\\
+ M_{01}&=\big[h(h+1)(4u^2-1)-h(u+1)+u-1\big]B_-,\\
+ M_{10}&=(h+1)\big[h(2u-1)(2u+1)+u\big]B_-,\\
+ M_{11}&=\big[h(h+1)(2u+1)(2u+3)+hu-u-2\big]B_+ .
+\end{aligned}
+\end{equation}
+Their sums are
+\[
+ N=4(h+1)J,\qquad M=2\big[(h+1)(2u+1)J-2hA\big],\qquad
+ \frac{M}{N}=\frac{B}{R}.
+\]
+For point type $i=(s,z)$ let $(d_i,t'_i,w_i)$ be its three entries
+in \eqref{eq:table}. In the array $(C_{ic})$ of incidence counts, set
+\[
+ b_i=\left(\frac{h+1}{2}-s(1-z)\right)M_{01},\qquad
+ (C_{ic})_c=\big((d_i-t'_i)N_i-b_i,\ b_i,\
+       (t'_i-w_i)N_i+b_i,\ w_iN_i-b_i\big).
+\]
+Each row has total $d_iN_i$, last two entries summing to $t'_iN_i$,
+and second and fourth entries summing to $w_iN_i$. Down a column
+$c=(j,o)$ the corresponding three sums are
+$kM_c,(h+j)M_c,(h+o)M_c$. These identities follow by substituting
+\eqref{eq:pops} and \eqref{eq:epops}. For instance the numbers
+$b_i/M_{01}$ are equal except for the third, which is lower by one.
+Thus the total is $k$, and the two margins are $h,h+1$ in this
+normalized column.
+
+Here is a finite polynomial check of positivity. In the formulas
+for $N_i,M_c,C_{ic}$ substitute $h=3+v$ and $u=1+w$.
+For each entry expand in monomials $v^p w^q$. The table gives
+the ranges starting at zero and the minimum coefficient over the
+entire indicated rectangle, across all entries of that kind.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Entries & Number & Max.\ $p$ & Max.\ $q$ & Minimum coefficient\\
+\midrule
+$N_i$    & 4 & 4 & 2 & 32\\
+$M_c$    & 4 & 4 & 3 & 32\\
+$C_{ic}$ &16 & 5 & 3 & 16\\
+\bottomrule
+\end{tabular}
+\end{center}
+The expansion can be done by replacing each $h^\alpha u^\beta$
+by coefficients $\binom{\alpha}{p}3^{\alpha-p}\binom{\beta}{q}$
+for $p\le\alpha$, $q\le\beta$. The
+\src{fc/central_coefficients.py}{exact coefficient calculation}
+also checks all margin identities. All entries are integers, since
+$h$ is odd and $\ell$ integral.
+
+\subsection{Splitting into individual positions}\label{sec:split}
+A nonnegative $2\times2$ integer array with total and two bit
+margins $L(d,t,w)$ can be split among $L$ objects with common
+integer requirements $(d,t,w)$. In the order above, the counts at
+each object must have the form
+\[
+ (d-t-b,\ b,\ t-w+b,\ w-b),\qquad
+ \max(0,w-t)\le b\le\min(w,d-t).
+\]
+The average $01$ count lies in this interval. Assign its floor and
+ceiling so as to obtain the given total $01$ count. Both are admissible
+since the endpoints are integral. This realizes all four totals and
+rounds the average of every cell up or down at each object.
+
+Apply this to each row of $C$ on its $N_i$ points and independently
+to each column on its $M_c$ edges. In cell $(i,c)$ match the two
+lists of $C_{ic}$ positions by any bijection. The result is a
+bipartite incidence multigraph satisfying \eqref{eq:table} with
+multiplicity. We next eliminate multiple incidences and repeated
+pairs of points.
+
+\section{Sharpness by a finite group construction}\label{sec:lift}
+The following construction works at large order with no search for a
+special matching. Let $I$ denote the positions of the multigraph,
+with point map $p$ and edge-label map $e$. For a positive integer $L$
+copy both sides by the group
+\[
+ G=(\mathbb Z/L\mathbb Z)\times(\mathbb Z/3\mathbb Z)^I .
+\]
+For $b\in I$ write $\delta_b$ for the corresponding unit vector and
+set
+\[
+ d_b=\big(\ind_{s(p(b))=j(e(b))},\,\delta_b\big).
+\]
+At each label $(E,g)$ use the edge
+\[
+ \widehat E(E,g)=\{(p(b),g+d_b): e(b)=E\}.
+\]
+All positions are distinct within each edge. For distinct $b,c$ the
+difference $\delta_b-\delta_c$ determines the ordered pair $(b,c)$
+by the locations of $1$ and $-1$. Thus the group coordinates of two
+points on the same edge determine the two positions, hence $E$ and
+then $g$. No two edges have a repeated pair and all edges are distinct.
+Conversely each position $b$ belonging to a point $x$ gives exactly
+one edge through $(x,g)$ with label $(e(b),g-d_b)$, distinct across
+those positions. This proves \eqref{eq:table} in the lifted system.
+
+Every component has at least $L$ points. Indeed at a point of type
+$(s,z)$ there are edges of both first bits since
+\[
+ 0<\ell+(u+1)s+z<a+s .
+\]
+For the upper bound use $a-\ell-u-1=hu+(h-1)/2>0$.
+Choose an incident edge of first bit $1-s$. On this edge choose a
+point of first bit $1-s$, possible since $0<h+j<k$. The first offset
+changes from zero to one, increasing the cyclic coordinate by one.
+This walk can continue until every residue is visited.
+
+By Lemma~\ref{lem:realise}, any component is minimal FC of average
+degree $\theta$. Deleting one edge preserves support since
+$a\ge10$. The resulting non-FC system on $n$ points has average
+degree $\theta-k/n\ge\theta-k/L$. Letting $L$ increase proves
+\eqref{eq:main}.
+
+\section{The smallest possible scale}\label{sec:small}
+The group construction can be very large. To reach $n_0$ points we
+first reduce the counts, then use exchanges preserving the types of
+all incidences. This proves the remaining assertion of
+Theorem~\ref{thm:main}.
+
+\subsection{Common divisor}
+Let $v=(h+1)/2$, $c_*=\gcd(v,2u+1)$ and $g_*=\gcd(N,M)$. Then
+\[
+ g_*=\begin{cases}4c_*&v\text{ even},\\8c_*&v\text{ odd}.\end{cases}
+\]
+Indeed, $g_*/4=\gcd(2vJ,v(2u+1)J-hA)$. The second argument is
+coprime to $J$ because $h\mid A$ and $J=4kA^2-1$.
+Its gcd with $v$ is $c_*$ since $\gcd(v,h)=1$.
+Its parity is opposite to that of $v$, proving the formula.
+Now $B_\pm=2(kA\pm v)$ are divisible by $2c_*$, and by $4c_*$
+when $v$ is odd, as $c_*$ is odd. All their multipliers in
+\eqref{eq:pops}--\eqref{eq:epops} are even. Thus $g_*$ divides all
+$N_i,M_c$ and hence all $C_{ic}$. Divide the three arrays by $g_*$
+to obtain $n_i,m_c,C'_{ic}$ with totals $n_0=N/g_*$ and $m_0=M/g_*$
+on the two sides. The ratio $m_0/n_0$ is reduced, so every system
+of average $\theta$ must have a multiple of $n_0$ points.
+Repeat the splitting of Section~\ref{sec:split} on these smaller
+arrays.
+
+\subsection{Exchanges}
+Put $d=a+1$. A point occurs in at most $d$ positions, and an edge
+label has $k$ positions. The closed neighborhood of a point consists
+of itself and all points sharing an edge with it. Its size is at most
+$1+rd$, even with repetitions.
+
+Take a position of point $x$ in edge $E$, in cell $(i,c)$. We exchange
+$x$ with the point $y$ at another position of the same cell, in an
+edge $E'$. Forbid the following choices.
+\begin{enumerate}
+\item The point $y$ belongs to the closed neighborhood of a point at
+some other position of $E$.
+\item Some position of $E'$ other than the candidate position contains
+a point in the closed neighborhood of $x$.
+\end{enumerate}
+These exclusions also rule out $E'=E$ and $x=y$. The first excludes at
+most $rd(1+rd)$ choices, counting points and then occurrences.
+For the second there are at most $d(1+rd)$ occurrences of a neighbor,
+each with $r$ other positions on its edge. Thus it suffices that
+\begin{equation}\label{eq:exchange}
+ C'_{ic}>2rd(1+rd).
+\end{equation}
+
+First choose a repeated $x$ in $E$, whenever possible.
+An allowed exchange increases the number of distinct points on $E$
+and does not decrease that number on $E'$. Hence this step terminates.
+Now choose a pair occurring in at least two edges and let $x$ be one
+of its points on one of those edges. An allowed exchange introduces
+only pairs that were previously absent. Nor do the two lists of new
+pairs overlap, since $x$ was unique on $E$ and $y$ was unique on $E'$.
+The sum over pairs of the excess multiplicity above one decreases.
+Thus the procedure ends with distinct linear edges. The incidence
+counts by type at every individual point and edge have been preserved.
+
+When $k\ge19$ we have $h\ge9$ and $u\ge766$, since the ratio
+$D/\binom{k}{2}$ is increasing and equals $1533$ at $19$.
+Use $g_*\le4(h+1)$ and expand
+\[
+ C_{ic}-4(h+1)\,2rd(1+rd)
+\]
+at $h=9+v$, $u=766+w$. For each of the sixteen entries all $24$
+coefficients with exponents in $[0,5]\times[0,3]$ are positive,
+with overall minimum $16$. This is checked by the same binomial
+expansion as in Section~\ref{sec:pattern}. Hence
+\eqref{eq:exchange} holds.
+
+\subsection{The seven-uniform case}
+Of $7\le k<19$ the only admissible value is $7$. Here
+$h=3,u=1,a=10,F=72$ and the four values of $3Y$ are
+$2482,2485,2698,2701$. We have
+\[
+ (n_i)_i=(2405,2318,2135,2210),\qquad
+ (m_c)_c=(5590,915,1220,5850)
+\]
+and the reduced table is
+\[
+ C'=\begin{pmatrix}
+ 12600&1830&1830&7790\\
+ 9760&1830&1830&9760\\
+ 9760&915&3050&9760\\
+ 7010&1830&1830&13640
+ \end{pmatrix}.
+\]
+The splitting procedure bounds the number of positions of type $i$
+on any edge of type $c$ by $\lceil C'_{ic}/m_c\rceil\le3$.
+Conversely each point occupies at most $L_c$ positions on edges of
+type $c$, with $L_c=2$ for the middle columns and $L_c=7$ for the
+outer columns, by $\lceil C'_{ic}/n_i\rceil$.
+
+In the first exclusion count only neighbors of type $i$, at most
+$1+3d$ per position. In the second each neighbor occurs at most
+$L_c$ times on edges of type $c$, with at most three choices of
+partner of type $i$. Thus together the exclusions cost at most
+\[
+ L_c\big[r(1+3d)+3(1+rd)\big]=405L_c.
+\]
+The middle columns have minimum $915>810$ and the outer columns
+minimum $7010>2835$. This proves the required exchanges can be made
+also at $k=7$.
+
+\subsection{Connectivity and every multiple}
+Each component has average $\theta$ by Lemma~\ref{lem:realise}
+and therefore at least $n_0$ points. This forces the realization
+at the reduced size to be connected. Its bipartite incidence graph
+has minimum degree at least two. Choose one incidence on a cycle,
+so its removal leaves a connected graph. In $t$ copies of the graph
+remove this incidence in each copy and reconnect its edge endpoint
+to its point endpoint in the next copy cyclically. The new graph
+is connected. The edges above distinct original edges can share at
+most one point, and the edges above any one edge are disjoint since
+each position acts by a permutation of the copies. Counts in
+\eqref{eq:table} persist. Lemma~\ref{lem:realise} and the deletion
+argument of Section~\ref{sec:lift} now finish the proof of
+Theorem~\ref{thm:main}.
+
+\section{Stability and spectral equality}\label{sec:stability}
+For fixed admissible $k$ the proof controls the incidence data of a
+non-FC system near the bound. Retain the parameters in
+Section~\ref{sec:parameters} and the bits from Section~\ref{sec:four}.
+Define
+\[
+ \rho_i=(M_PY)_i-DY_i,\qquad
+ \eta=\frac{1}{h(D+a+1)},\qquad
+ \Delta=Bn-Rm.
+\]
+Let $S$ be the sum of the point and edge remainders in
+Lemma~\ref{lem:plan}, so that $\cQ(Y)=S-\Delta$.
+
+\begin{theorem}\label{thm:stability}
+For a non-FC linear system,
+\begin{equation}\label{eq:stable}
+ \frac12 S+\eta\sum_i|\rho_i|<\Delta .
+\end{equation}
+With the types specified below, all but $O_k(\Delta)$ points and edges
+satisfy \eqref{eq:table}. The exceptional points have total degree
+$O_k(\Delta)$. Each point type $i$ occurs $nN_i/N+O_k(\Delta)$ times
+and each edge type $c$ occurs $nM_c/N+O_k(\Delta)$ times.
+
+Among linear systems with largest eigenvalue of $M_P$ at most $D$,
+the average is at most $\theta$. Equality holds in this class precisely
+for systems admitting \eqref{eq:table}, with the stated proportions exact.
+\end{theorem}
+\begin{proof}
+Since $hY_i$ is integral, each nonzero $|\rho_i|$ is at least $1/h$.
+Put $v_i=\eta\sgn(\rho_i)$, taking $\sgn(0)=0$. The perturbed vector
+$Y+v$ is positive with ratio at most $4/3$, since
+$X\ge10(F+1)$ and $\eta\le1$. Dropping the nonnegative edge squares
+from \eqref{eq:Q} gives
+\[
+ \cQ(v)\ge-\eta^2\sum_{\rho_i\ne0}(D+d_i)
+ \ge-\eta\sum_i|\rho_i|-\eta^2\sum_i|d_i-a-s_i|.
+\]
+The degree term of the point remainder is at least
+$(F-1)^2(F+1)|d_i-a-s_i|$ by \eqref{eq:identities}.
+Thus the last loss is at most $S/2$. Now expand
+$\cQ(Y+v)=\cQ(Y)+2\eta\sum_i|\rho_i|+\cQ(v)$ and apply the strict
+negativity required by Proposition~\ref{prop:quad}. This proves
+\eqref{eq:stable}.
+
+Use the bits $s_i,z_i$ for points. For an edge use $(u_E,Z-h)$
+when both entries are bits, replacing the pair by $(0,0)$ otherwise.
+Such a replacement costs at least two in $S$. Incorrect degrees cost
+at least one per unit of deviation, which also bounds the sum of
+these degrees by $O_k(\Delta)$. There are at most $k$ affected points
+per replaced edge. At points of correct degree with no replacement
+incident, an incorrect first-bit total costs at least $F-1$ by the
+point remainder. If this total is also correct then $\rho_i$ is the
+discrepancy in the second-bit total by \eqref{eq:eig}. These bounds
+prove the local claims.
+
+Let $s,z,b$ count points with first bit one, second bit one, and
+both bits one, respectively. Use $j,o,c$ for the corresponding edge
+counts. Counting incidences gives the following relations up to
+additive errors $O_k(\Delta)$, denoted by $\simeq$.
+\[
+\begin{aligned}
+ s&\simeq km-an,& j&\simeq (a+1)s-hm,\\
+ z&\simeq kj-\ell n-(u+1)s,&
+ b&\simeq (h+1)j-(\ell+u+1)s,\\
+ o&\simeq az+b-hm,& c&\simeq (\ell+1)s+(u+1)b-ho .
+\end{aligned}
+\]
+For instance, the fourth relation counts incidences with both
+first bits one. The last counts incidences with point first bit and
+edge second bit one. The bounds on exceptional incidences justify
+the errors. These equations determine the six counts successively.
+Replacing $m$ by $nM/N$ costs $O_k(\Delta)$ since $M/N=B/R$.
+The populations of Section~\ref{sec:pattern} scaled by $n/N$ solve
+the resulting exact equations. This proves the asserted proportions.
+
+If the largest eigenvalue is at most $D$, the form $\cQ$ is
+nonpositive. Lemma~\ref{lem:plan} gives $\Delta\ge0$ and the
+perturbation gives the weak version of \eqref{eq:stable}.
+At $\av(P)=\theta$ we have $\Delta=0$, forcing the table exactly.
+Conversely the table implies $M_PY=DY$ and for every real vector $v$
+\[
+ \cQ(v)=-\sum_{E\in P}\sum_{\{i,j\}\subseteq E,\,i\ne j}
+ Y_iY_j\left(\frac{v_i}{Y_i}-\frac{v_j}{Y_j}\right)^2\le0 ,
+\]
+where each unordered pair is counted once within each edge.
+The mean follows from Lemma~\ref{lem:realise}.
+\end{proof}
+Here $\Delta/n=(R/k)(\theta-\av(P))$, so in any non-FC sequence
+with average tending to the threshold, the fraction of exceptional
+incidences tends to zero. The equality assertion uses the spectral
+hypothesis and does not classify all minimal FC systems.
+
+\section{Verification and provenance}
+All file links below point to the fixed \tree{} of \cite{project}.
+For the arithmetic and finite example, run the following at the
+repository root with Python 3.10 or newer and standard shell utilities.
+\begin{verbatim}
+python3 -IBS fc/central.py | diff -u fc/central.txt -
+python3 -IBS fc/central_coefficients.py | diff -u fc/central_coefficients.txt -
+python3 -IBS fc/central.py --sets | cmp fc/seven_uniform.txt -
+python3 -IBS fc/check_seven.py | diff -u fc/check_seven.txt -
+\end{verbatim}
+The \src{fc/central.py}{first program} scans through $k=3000$,
+evaluates the counts at each admissible value and can generate the
+\src{fc/seven_uniform.txt}{seven-uniform edge list}. The
+\src{fc/central_coefficients.py}{polynomial calculation} uses exact
+rational coefficients for both positivity checks. The
+\src{fc/check_seven.py}{separate verifier} reads the list and
+reconstructs the point and edge types from the sets. It finds
+$285\,075$ distinct unordered point pairs, reaches all $9\,068$ points,
+and confirms that each weighted neighbor sum is $63$ times the point
+weight. See the \src{fc/check_seven.txt}{recorded output}. These
+computations use no search over union-closed extensions.
+
+\paragraph{Formal statements.}
+The project uses \src{formal/lean-toolchain}{Lean 4.37.1}.
+The \src{formal/Audit.lean}{audit} includes the statements and
+axiom checks. The file \lean{ExactAverage} gives
+\texttt{strict\_upper}, \texttt{approximants}, \texttt{exact\_average},
+\texttt{exact\_seven} and \texttt{exact\_nineteen} in namespace
+\texttt{Frankl.FourLevels}. Its parameter $r$ is $k-1$. The set of
+means ranges over nonempty finite systems on infinite ambient types
+to allow arbitrary finite extensions. In particular the two numerical
+least upper bounds are the specializations $r=6$ and $r=18$.
+
+The upper bound uses \lean{RayleighPrice}, \lean{FourLevels},
+\lean{FourSums} and \lean{CentralArithmetic}. The populations are
+treated in \lean{CentralTable} and \lean{CentralEntries}. For sharpness
+the formal proof uses a group construction as in
+Section~\ref{sec:lift}, with \lean{FourRealization},
+\lean{EqualIncidence} and \lean{RealizedCritical}. The arguments
+in Sections~\ref{sec:small} and \ref{sec:stability} on the reduced
+scale, all multiples, and stability are separate written arguments.
+The \src{fc/verification.md}{verification notes} describe the scope
+in detail. We rebuilt \lean{ExactAverage} and inspected the axioms of
+the three supremum statements for this version.
+
+\paragraph{AI disclosure.}
+This paper develops results from the project of Shenhao Huang
+\cite{project}. OpenAI Codex contributed to the mathematical arguments,
+formalization and verification code and generated most of this text.
+This version has not undergone independent human peer review.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{flow}
+S.~Huang, \emph{A flow criterion and finite witnesses for
+Frankl-completeness}, \src{docs/frankl-flow-v1.pdf}{research preprint},
+28 December 2026.
+\bibitem{project}
+S.~Huang with Codex, \emph{Frankl's union-closed sets conjecture},
+\href{https://github.com/shenhuang343/frankl/tree/\rev}{GitHub revision
+\texttt{4dae46b2d95d}}. See especially the
+\src{fc/threshold.md}{quadratic criterion},
+\src{fc/central.md}{sharp average degrees} and
+\src{fc/lift.md}{direct construction}.
+\bibitem{long}
+C.~D.~Long, \emph{Frankl-completeness of linear set systems},
+\href{https://hexagonmath.org/2612.01186v1}{Hexagon 2612.01186v1} (2026).
+\bibitem{poonen}
+B.~Poonen, \emph{Union-closed families}, J. Combin. Theory Ser. A
+\textbf{59} (1992), 253--268.
+\href{https://doi.org/10.1016/0097-3165(92)90068-6}{doi:10.1016/0097-3165(92)90068-6}.
+\bibitem{errata}
+B.~Poonen, \emph{Remarks and errata},
+\href{https://math.mit.edu/~poonen/papers/errata.pdf\#page=2}{correction to
+\emph{Union-closed families}}, Theorem~1, condition 2.
+\end{thebibliography}
+\endgroup
+\end{document}

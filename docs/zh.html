@@ -43,8 +43,9 @@
     <p class="by"><strong>Shenhao Huang with Codex</strong> <a href="https://orcid.org/0009-0009-0442-9959" rel="author">ORCID 0009-0009-0442-9959</a> <time datetime="2026-12-28">2026 年 12 月 28 日</time></p>
     <p class="lead">给定一个由有限集组成的有限集族，至少有一个成员非空，任意两个成员的并仍在族中。是否一定有某个元素出现在至少一半的成员中？</p>
     <div class="actions">
-      <a class="primary" href="https://github.com/shenhuang343/frankl/blob/main/README.zh.md">阅读全部 20 节中文说明</a>
+      <a class="primary" href="https://github.com/shenhuang343/frankl/blob/main/README.zh.md">阅读完整中文说明</a>
       <a href="Frankl-union-closed-sets.pdf">英文技术说明（24 页）</a>
+      <a href="#preprints">8 篇预印本</a>
       <a href="#citation">引用</a>
     </div>
   </div>
@@ -54,6 +55,55 @@
   </figure>
 </div>
 <p class="status note">这就是 Frankl 猜想（并闭集猜想、并封闭集族猜想）。一般情形仍未解决。这里的研究稿由 AI 辅助完成，尚未经独立人工同行评审。</p>
+<section id="preprints">
+  <div class="label">论文目录</div>
+  <div>
+    <h2>八篇 Hexagon 预印本</h2>
+    <p class="note">点击标题可查看摘要、证明、TeX 源码和引用文件。</p>
+    <ul class="paper-list">
+      <li>
+        <a href="frankl-731.html">731 集下界</a>
+        <a href="https://hexagonmath.org/2612.10847v1" aria-label="Hexagon 2612.10847v1">2612.10847v1</a>
+        <a href="frankl-731-v1.pdf" aria-label="731 集下界 PDF">PDF</a>
+      </li>
+      <li>
+        <a href="ellis-stability.html">Ellis 猜想 11</a>
+        <a href="https://hexagonmath.org/2612.10844v1" aria-label="Hexagon 2612.10844v1">2612.10844v1</a>
+        <a href="ellis-stability-v1.pdf" aria-label="Ellis 猜想 11 PDF">PDF</a>
+      </li>
+      <li>
+        <a href="fc-exact-average.html">精确平均度阈值</a>
+        <a href="https://hexagonmath.org/2612.10848v1" aria-label="Hexagon 2612.10848v1">2612.10848v1</a>
+        <a href="fc-exact-average-v1.pdf" aria-label="精确平均度阈值 PDF">PDF</a>
+      </li>
+      <li>
+        <a href="fc-computable.html">阈值可计算性</a>
+        <a href="https://hexagonmath.org/2612.10849v1" aria-label="Hexagon 2612.10849v1">2612.10849v1</a>
+        <a href="fc-computable-v1.pdf" aria-label="阈值可计算性 PDF">PDF</a>
+      </li>
+      <li>
+        <a href="fc-minimal.html">极小 Frankl 完备族</a>
+        <a href="https://hexagonmath.org/2612.10850v1" aria-label="Hexagon 2612.10850v1">2612.10850v1</a>
+        <a href="fc-minimal-v1.pdf" aria-label="极小 Frankl 完备族 PDF">PDF</a>
+      </li>
+      <li>
+        <a href="density.html">低于 4% 的密度阈值</a>
+        <a href="https://hexagonmath.org/2612.10095v1" aria-label="Hexagon 2612.10095v1">2612.10095v1</a>
+        <a href="frankl-density-v1.pdf" aria-label="低于 4% 的密度阈值 PDF">PDF</a>
+      </li>
+      <li>
+        <a href="counterexample.html">653 集下界</a>
+        <a href="https://hexagonmath.org/2612.10096v1" aria-label="Hexagon 2612.10096v1">2612.10096v1</a>
+        <a href="frankl-653-v1.pdf" aria-label="653 集下界 PDF">PDF</a>
+      </li>
+      <li>
+        <a href="entropy-remainder.html">Chase–Lovett 余项</a>
+        <a href="https://hexagonmath.org/2612.10038v1" aria-label="Hexagon 2612.10038v1">2612.10038v1</a>
+        <a href="entropy-remainder-v1.pdf" aria-label="Chase–Lovett 余项 PDF">PDF</a>
+      </li>
+    </ul>
+  </div>
+</section>
 <section id="density">
   <div class="label">01　立方体密度</div>
   <div>
@@ -78,7 +128,7 @@
     <p><strong>至少 653 个集合。</strong> 在已有的行数估计之后，对十五列只需另行排除 601 至 651 的 26 个奇数。这条路线不调用完整的十五点排除定理，也没有排除十五列上更大的反例。</p>
     <p><strong>后续研究稿将下界提高到 685 个集合。</strong> 十五列极小反例的每个方向都至少有七条完整边。结合十二列中能取七列自由的结果，排除 653 至 683 的十六个候选奇数。该稿保留了预印本中不调用完整十五点排除定理的做法，尚未经独立人工同行评审。</p>
     <p><strong>利用完整边把同一路线推到 701 个集合。</strong> 在排序停止后，对每一层以上的行证明平均大小下界，再对完整边的基行取补、枚举交偏序。十五列极小反例的每个方向至少有十五条完整边。其中十条足以把行数下界提高到 701，第三大度数下界提高到 350。较早的条件证明另用 Long 的十五点排除。两条推导都仍需独立人工同行评审。</p>
-    <p><strong>进一步排除 701 至 729 的十五个奇数，得到 731 个集合。</strong> 在十五列的中间位上使用完整边，十六列时还原投影边，列数更大时保留散度来估计末位。第三大度数下界提高到 365。这份 AI 研究稿未经独立人工同行评审。</p>
+    <p><strong><a href="frankl-731.html">731 集预印本</a>进一步排除 701 至 729 的十五个奇数。</strong> 在十五列的中间位上使用完整边，十六列时还原投影边，列数更大时保留散度来估计末位。第三大度数下界提高到 365。这份 AI 研究稿未经独立人工同行评审。</p>
     <div class="links">
       <a href="https://github.com/shenhuang343/frankl/blob/main/rows/band-zh.md">731 行证明</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/rows/verification.md#extension-to-731">复算步骤</a>
@@ -128,6 +178,7 @@
     <h2><a href="frankl-average-v1.pdf">集合的平均大小接近 Reimer 下界时会怎样？</a></h2>
     <p>设并封闭族有 <i>m</i> 个集合，至少一个非空。若平均大小至多为 ½ log₂ <i>m</i> + 8/5，就有元素出现在至少一半的集合中。也可以先补入空集，再计算集合数和平均大小。这一判据已有 Lean 证明。</p>
     <div class="links">
+      <a href="ellis-stability.html">Ellis 猜想 11 与子立方体稳定性</a>
       <a href="frankl-average-v1.pdf">平均大小（15 页英文研究稿）</a>
       <a href="frankl-average-v1.tex">TeX 源码</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/average/levels-zh.md">中文证明</a>
@@ -143,8 +194,10 @@
     <p>在 <i>n</i> 个标记点上指定一些集合，允许扩张时增加新点。是否每个并封闭扩张中都有一个原标记点至少出现一半？这个问题可以用一个线性规划判定。不完备时，至多用 <i>n</i>² + 1 个点就能见证失败。若指定集合全是三元集，增加 12 个点就够了。</p>
     <p>流判据和点数的二次上界已有 Lean 证明。三元族的结果使用 Long 的分类，七类分量的构造已形式化。这些研究稿尚未经独立人工同行评审。</p>
     <p>对任意两条边至多交于一点的 <i>k</i> 元族，平均度达到一定值就能保证完备。取整修正后的充分界与不完备族平均度上确界的差为 O(<i>k</i>²/32<sup><i>k</i></sup>)。充分界已有 Lean 证明，构造和渐近估计采用书面证明。</p>
-    <p>七元族的精确阈值为 95025/9068。一个连通的极小完备族在 9,068 个点上达到这个值。上确界和任意大实例的构造已有 Lean 证明，最小规模另有书面论证。</p>
+    <p>七元族的<a href="fc-exact-average.html">精确阈值</a>为 95025/9068。一个连通的极小完备族在 9,068 个点上达到这个值。上确界和任意大实例的构造已有 Lean 证明，最小规模另有书面论证。</p>
     <div class="links">
+      <a href="fc-computable.html">平均度阈值的可计算性</a>
+      <a href="fc-minimal.html">最优最大度下的极小完备族</a>
       <a href="frankl-flow-v1.pdf">流判据与有限见证（12 页英文研究稿）</a>
       <a href="frankl-flow-v1.tex">TeX 源码</a>
       <a href="https://github.com/shenhuang343/frankl/blob/main/fc/proof-zh.md">中文证明</a>
