@@ -26,6 +26,8 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 
 **[A network criterion for Frankl-completeness](fc/README.md)** reduces arbitrary prescribed sets on $n$ marks to a linear program with $O(n^2 2^n)$ variables and constraints. The fixed-weight version preserves each feasible vector. [Lean equivalences](formal/Frankl/FaceNetwork.lean) · [中文证明](fc/proof-zh.md) · [Exact solver and certificates](fc/algorithm.md) · [Checks](fc/verification.md)
 
+**[Prescribing the exact difference from half](fc/bias.md)**. A union-closed family fails FC precisely when every integer vector of common parity can be realized as the differences between counts of rows containing and missing each marked column. The internal rows stay fixed. For $n\ge13$ a total of $n^2+1$ columns suffices for all marked differences to equal $-1$. [Lean equivalence](formal/Frankl/ExactBias.lean) · [Construction](fc/bias.py) · [Two 17-column examples](fc/signed_seven.txt)
+
 **[When a specified internal family forces a strict majority](fc/atoms.md)**. A deletion condition and one FC test decide whether an extension can keep every marked column at or below half while retaining exactly the prescribed internal rows. Whenever possible, at most $n^2+3$ new columns suffice. [Lean equivalence](formal/Frankl/PatternCriterion.lean) · [5,100 small families](fc/check_atoms.txt)
 
 **[Internal density 11/40 forces FC](fc/sections.md)**. The bound applies to any marked cube of dimension at least two. For the actual internal density of an extension, $[11/40,1/2)$ forces a strict majority. [44 identities](fc/section-identities.md) · [Lean classification](formal/Frankl/SectionEquality.lean)
@@ -125,7 +127,7 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 
 ## Lean 4 and Mathlib
 
-The [audit](formal/Audit.lean) lists 4945 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
+The [audit](formal/Audit.lean) lists 5007 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
 
 | Lean declaration | Scope |
 | --- | --- |

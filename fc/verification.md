@@ -501,3 +501,27 @@ python3 -IBS fc/check_atoms.py | diff -u fc/check_atoms.txt -
 ```
 
 The separate exhaustive check lists all 5,100 union-closed families on one through four labelled columns, including empty families and unused columns. In each case it computes the two conditions. The residual FC decisions have either a weight certificate over all stable tests or a directly verified extension. Independently, for the original family the program finds a nonnegative weight with positive internal score and nonnegative scores on every stable test in 4,996 cases. Such a weight proves strict majority because the internal family is prescribed exactly and all other fibres have nonnegative scores. In the remaining 104 cases it constructs and checks an actual extension with the required counts. All decisions agree. Binary weights and a short construction search suffice in this small range. Neither restriction is assumed in the general theorem. The extra five-column example illustrates correction of unequal internal pair counts.
+
+## Exact marked biases
+
+[Proof](bias.md) · [中文证明](bias-zh.md) · [Constructor](bias.py) · [Independent count checker](check_bias.py) · [Small cases](bias_cases.txt) · [Nested chains](signed_seven.txt)
+
+The 62 statements in `Frankl.SignedFC` include both the group argument and the effective construction, its integer bounds and the final quadratic column count. The theorem assumes a prescribed union-closed internal family. Its first characterization permits arbitrarily many new labels. The size proof works with a prescribed finite supply of labels satisfying the displayed inequalities. The two specific 17-column examples and the optimization of the copy counts are checked separately in Python.
+
+From the repository root with Python 3.10 or later and the standard library, run
+
+```sh
+set -eo pipefail
+python3 -IBS fc/bias_cases.py | diff -u fc/bias_cases.txt -
+python3 -IBS fc/signed_seven.py | diff -u fc/signed_seven.txt -
+for x in pulaj six
+do
+  f=fc/examples/$x
+  python3 -IBS fc/bias.py "$f.json" "$f.blocks.json" | diff -u "$f.bias.json" -
+  python3 -IBS fc/check_bias.py "$f.json" "$f.blocks.json" "$f.bias.json" --expand
+done
+```
+
+The [small tests](bias_cases.py) use all 40 non-FC labelled union-closed families on one through four marks. They check the summed biases for every vector of common parity in $[-3,3]^n$, for a total of 11,212 targets. Two extensions per family are reconstructed as literal sets and tested for closure. The tests reject a mixed-parity target whenever $n>1$. For the two seven-column inputs the script also checks direct and rounded counts and rejects mutated target, size, count, label and column data. The count checker reuses the existing negative certificate verification and independently evaluates the resulting layer counts. Its `--expand` mode constructs all rows and checks closure by generation. The generic examples above expand to 187,337 and 211,565 rows.
+
+The [specialized examples](signed_seven.py) use short lists of additional rows found by integer programming. The checker takes only the two original inputs, verified test families, counts and additional rows. It explicitly tests every pair within each modified test, verifies nesting, reconstructs each extension, checks its union closure by generation and compares the actual internal rows and all 17 column counts. No search or optimization software is needed for verification. These are existence bounds, with no minimality assumption.

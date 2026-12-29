@@ -127,3 +127,4 @@ public import Frankl.FifteenEighths
 public import Frankl.SevenObstruction
 public import Frankl.MarkedGap
 public import Frankl.SectionEquality
+public import Frankl.NearColumns

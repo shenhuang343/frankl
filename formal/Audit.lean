@@ -9932,3 +9932,128 @@ import Frankl
 #check Frankl.AtomFC.power_excluded
 #check Frankl.AtomFC.intermediate
 #check Frankl.AtomFC.reduce_density
+
+#print axioms Frankl.SignedFC.to_mark
+#print axioms Frankl.SignedFC.Adds.zero
+#print axioms Frankl.SignedFC.Adds.congr
+#print axioms Frankl.SignedFC.Adds.add
+#print axioms Frankl.SignedFC.Adds.mul
+#print axioms Frankl.SignedFC.Adds.sum
+#print axioms Frankl.SignedFC.pad_for_test
+#print axioms Frankl.SignedFC.test
+#print axioms Frankl.SignedFC.bias_fibres
+#print axioms Frankl.SignedFC.from_extension
+#print axioms Frankl.SignedFC.high_stable
+#print axioms Frankl.SignedFC.high_bias
+#print axioms Frankl.SignedFC.positive_steps
+#print axioms Frankl.SignedFC.dominate
+#print axioms Frankl.SignedFC.all_scaled
+#print axioms Frankl.SignedFC.Adds.invert
+#print axioms Frankl.SignedFC.Adds.neg
+#print axioms Frankl.SignedFC.omit_row
+#print axioms Frankl.SignedFC.erase_bias
+#print axioms Frankl.SignedFC.ones
+#print axioms Frankl.SignedFC.no_one
+#print axioms Frankl.SignedFC.twos
+#print axioms Frankl.SignedFC.Adds.signed
+#print axioms Frankl.SignedFC.SameParity.sub
+#print axioms Frankl.SignedFC.parity
+#print axioms Frankl.SignedFC.any_increment
+#print axioms Frankl.SignedFC.realise
+#print axioms Frankl.SignedFC.Attains.parity
+#print axioms Frankl.SignedFC.exact_bias
+#print axioms Frankl.SignedFC.near_half
+#print axioms Frankl.SignedFC.all_iff
+#print axioms Frankl.SignedFC.scaled_one
+#print axioms Frankl.SignedFC.ones_bound
+#print axioms Frankl.SignedFC.common_drop
+#print axioms Frankl.SignedFC.drop_tests
+#print axioms Frankl.SignedFC.copy_test
+#print axioms Frankl.SignedFC.code_layers
+#print axioms Frankl.SignedFC.stable_layers
+#print axioms Frankl.SignedFC.width_pos
+#print axioms Frankl.SignedFC.width_le
+#print axioms Frankl.SignedFC.incomplete_size
+#print axioms Frankl.SignedFC.pay_uniform
+#print axioms Frankl.SignedFC.bounded_form
+#print axioms Frankl.SignedFC.basic_budget
+#print axioms Frankl.SignedFC.form_cost
+#print axioms Frankl.SignedFC.form_pay
+#print axioms Frankl.SignedFC.both_size
+#print axioms Frankl.SignedFC.install_bound
+#print axioms Frankl.SignedFC.install_sum
+#print axioms Frankl.SignedFC.encode_two
+#print axioms Frankl.SignedFC.puncture_stable
+#print axioms Frankl.SignedFC.puncture_sum
+#print axioms Frankl.SignedFC.product_amount
+#print axioms Frankl.SignedFC.fixed_counts
+#print axioms Frankl.SignedFC.bounded_exact
+#print axioms Frankl.SignedFC.bounded_near
+#print axioms Frankl.SignedFC.strip
+#print axioms Frankl.SignedFC.fit_large
+#print axioms Frankl.SignedFC.fit_small
+#print axioms Frankl.SignedFC.fits_ambient
+#print axioms Frankl.SignedFC.controlled
+#print axioms Frankl.SignedFC.large
+#check Frankl.SignedFC.to_mark
+#check Frankl.SignedFC.Adds.zero
+#check Frankl.SignedFC.Adds.congr
+#check Frankl.SignedFC.Adds.add
+#check Frankl.SignedFC.Adds.mul
+#check Frankl.SignedFC.Adds.sum
+#check Frankl.SignedFC.pad_for_test
+#check Frankl.SignedFC.test
+#check Frankl.SignedFC.bias_fibres
+#check Frankl.SignedFC.from_extension
+#check Frankl.SignedFC.high_stable
+#check Frankl.SignedFC.high_bias
+#check Frankl.SignedFC.positive_steps
+#check Frankl.SignedFC.dominate
+#check Frankl.SignedFC.all_scaled
+#check Frankl.SignedFC.Adds.invert
+#check Frankl.SignedFC.Adds.neg
+#check Frankl.SignedFC.omit_row
+#check Frankl.SignedFC.erase_bias
+#check Frankl.SignedFC.ones
+#check Frankl.SignedFC.no_one
+#check Frankl.SignedFC.twos
+#check Frankl.SignedFC.Adds.signed
+#check Frankl.SignedFC.SameParity.sub
+#check Frankl.SignedFC.parity
+#check Frankl.SignedFC.any_increment
+#check Frankl.SignedFC.realise
+#check Frankl.SignedFC.Attains.parity
+#check Frankl.SignedFC.exact_bias
+#check Frankl.SignedFC.near_half
+#check Frankl.SignedFC.all_iff
+#check Frankl.SignedFC.scaled_one
+#check Frankl.SignedFC.ones_bound
+#check Frankl.SignedFC.common_drop
+#check Frankl.SignedFC.drop_tests
+#check Frankl.SignedFC.copy_test
+#check Frankl.SignedFC.code_layers
+#check Frankl.SignedFC.stable_layers
+#check Frankl.SignedFC.width_pos
+#check Frankl.SignedFC.width_le
+#check Frankl.SignedFC.incomplete_size
+#check Frankl.SignedFC.pay_uniform
+#check Frankl.SignedFC.bounded_form
+#check Frankl.SignedFC.basic_budget
+#check Frankl.SignedFC.form_cost
+#check Frankl.SignedFC.form_pay
+#check Frankl.SignedFC.both_size
+#check Frankl.SignedFC.install_bound
+#check Frankl.SignedFC.install_sum
+#check Frankl.SignedFC.encode_two
+#check Frankl.SignedFC.puncture_stable
+#check Frankl.SignedFC.puncture_sum
+#check Frankl.SignedFC.product_amount
+#check Frankl.SignedFC.fixed_counts
+#check Frankl.SignedFC.bounded_exact
+#check Frankl.SignedFC.bounded_near
+#check Frankl.SignedFC.strip
+#check Frankl.SignedFC.fit_large
+#check Frankl.SignedFC.fit_small
+#check Frankl.SignedFC.fits_ambient
+#check Frankl.SignedFC.controlled
+#check Frankl.SignedFC.large

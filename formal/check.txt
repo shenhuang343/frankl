@@ -20312,6 +20312,274 @@ Frankl.AtomFC.reduce_density.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.
       Frankl.AtomFC.NoSmall W H ∧
         ¬Frankl.SingleFace.FC W (H ∩ W.powerset) ∧
           (H ∩ V.powerset).card * 2 ^ W.card ≤ 2 ^ V.card * (H ∩ W.powerset).card
+'Frankl.SignedFC.to_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.Adds.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.Adds.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.Adds.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.Adds.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.Adds.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.pad_for_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.bias_fibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.from_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.high_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.high_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.positive_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.dominate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.all_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.Adds.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.Adds.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.omit_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.erase_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.no_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.twos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.Adds.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.SameParity.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.any_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.realise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.Attains.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.exact_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.near_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.scaled_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.ones_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.common_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.drop_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.copy_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.code_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.stable_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.width_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.width_le' depends on axioms: [propext, Quot.sound]
+'Frankl.SignedFC.incomplete_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.pay_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.bounded_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.basic_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.form_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.form_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.both_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.install_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.install_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.encode_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.puncture_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.puncture_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.product_amount' depends on axioms: [propext, Quot.sound]
+'Frankl.SignedFC.fixed_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.bounded_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.bounded_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.fit_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.fit_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.fits_ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.controlled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SignedFC.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.SignedFC.to_mark.{u_1} {α : Type u_1} [DecidableEq α] (B : Frankl.CubeFamily α) (i : α) :
+  ↑(Frankl.SignedFC.bias B i) = Frankl.SingleFace.mark i B
+Frankl.SignedFC.Adds.zero.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (P : Frankl.CubeFamily α) :
+  Frankl.SignedFC.Adds V P fun x => 0
+Frankl.SignedFC.Adds.congr.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z y : α → ℤ}
+  (a : Frankl.SignedFC.Adds V P z) (e : ∀ i ∈ V, z i = y i) : Frankl.SignedFC.Adds V P y
+Frankl.SignedFC.Adds.add.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z y : α → ℤ}
+  (a : Frankl.SignedFC.Adds V P z) (b : Frankl.SignedFC.Adds V P y) : Frankl.SignedFC.Adds V P fun i => z i + y i
+Frankl.SignedFC.Adds.mul.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z : α → ℤ}
+  (a : Frankl.SignedFC.Adds V P z) (m : ℕ) : Frankl.SignedFC.Adds V P fun i => ↑m * z i
+Frankl.SignedFC.Adds.sum.{u_1, u_2} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {β : Type u_2} (J : Finset β) {w : β → α → ℤ} (a : ∀ j ∈ J, Frankl.SignedFC.Adds V P (w j)) :
+  Frankl.SignedFC.Adds V P fun i => ∑ j ∈ J, w j i
+Frankl.SignedFC.pad_for_test.{u_1} {α : Type u_1} [DecidableEq α] {A B P : Frankl.CubeFamily α} {V S : Finset α}
+  (d : V ⊆ S) (b : B ⊆ V.powerset) (k : Frankl.LocalWeights.Stable P B) (a : A ⊆ S.powerset) (t : A ∩ V.powerset = P) :
+  Frankl.LocalWeights.Stable A (Frankl.SingleFace.padded V S B)
+Frankl.SignedFC.test.{u_1} {α : Type u_1} [DecidableEq α] {B P : Frankl.CubeFamily α} {V : Finset α} [Infinite α]
+  (b : B ⊆ V.powerset) (k : Frankl.LocalWeights.Stable P B) : Frankl.SignedFC.Adds V P (Frankl.SignedFC.bias B)
+Frankl.SignedFC.bias_fibres.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} (H : Frankl.CubeFamily α)
+  (u : i ∈ V) :
+  ∑ Z ∈ Finset.image (fun x => x \ V) H, Frankl.SignedFC.bias (Frankl.LocalWeights.fibre H V Z) i =
+    Frankl.SignedFC.bias H i
+Frankl.SignedFC.from_extension.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α}
+  [Infinite α] (p : P ⊆ V.powerset) (a : P ⊆ H) (c : Frankl.LocalWeights.Joined H) :
+  Frankl.SignedFC.Adds V P (Frankl.SignedFC.bias H)
+Frankl.SignedFC.high_stable.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (i : α) : Frankl.LocalWeights.Stable P (Frankl.SignedFC.high V i)
+Frankl.SignedFC.high_bias.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i j : α} (hi : i ∈ V) (hj : j ∈ V) :
+  2 * Frankl.SignedFC.bias (Frankl.SignedFC.high V i) j = if j = i then 2 ^ V.card else 0
+Frankl.SignedFC.positive_steps.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z : α → ℤ}
+  [Infinite α] (p : P ⊆ V.powerset) (g : ∀ i ∈ V, 0 ≤ z i) : Frankl.SignedFC.Adds V P fun i => 2 ^ V.card * z i
+Frankl.SignedFC.dominate.{u_1} {α : Type u_1} {V : Finset α} {y : α → ℤ} (g : ∀ i ∈ V, y i < 0) (z : α → ℤ) :
+  ∃ m, ∀ i ∈ V, ↑m * y i ≤ z i
+Frankl.SignedFC.all_scaled.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} [Infinite α]
+  (p : P ⊆ V.powerset) (d : ¬Frankl.SingleFace.FC V P) (z : α → ℤ) : Frankl.SignedFC.Adds V P fun i => 2 ^ V.card * z i
+Frankl.SignedFC.Adds.invert.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z : α → ℤ}
+  {n : ℕ} (a : Frankl.SignedFC.Adds V P z) (u : 0 < n) (b : Frankl.SignedFC.Adds V P fun i => ↑n * -z i) :
+  Frankl.SignedFC.Adds V P fun i => -z i
+Frankl.SignedFC.Adds.neg.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z : α → ℤ}
+  [Infinite α] (a : Frankl.SignedFC.Adds V P z) (p : P ⊆ V.powerset) (d : ¬Frankl.SingleFace.FC V P) :
+  Frankl.SignedFC.Adds V P fun i => -z i
+Frankl.SignedFC.omit_row.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X V : Finset α}
+  (p : P ⊆ V.powerset) (r : X.card ≤ 1) (l : ∀ Y ∈ P, Y ⊆ X → Y = ∅) : Frankl.LocalWeights.Stable P (V.powerset.erase X)
+Frankl.SignedFC.erase_bias.{u_1} {α : Type u_1} [DecidableEq α] {X V : Finset α} {i : α} (s : X ⊆ V) (hi : i ∈ V) :
+  Frankl.SignedFC.bias (V.powerset.erase X) i = if i ∈ X then -1 else 1
+Frankl.SignedFC.ones.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} [Infinite α]
+  (p : P ⊆ V.powerset) : Frankl.SignedFC.Adds V P fun x => 1
+Frankl.SignedFC.no_one.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (d : ¬Frankl.SingleFace.FC V P) (hi : i ∈ V) : {i} ∉ P
+Frankl.SignedFC.twos.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α} [Infinite α]
+  (p : P ⊆ V.powerset) (d : ¬Frankl.SingleFace.FC V P) (hi : i ∈ V) :
+  Frankl.SignedFC.Adds V P fun j => if j = i then 2 else 0
+Frankl.SignedFC.Adds.signed.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z : α → ℤ}
+  [Infinite α] (a : Frankl.SignedFC.Adds V P z) (p : P ⊆ V.powerset) (d : ¬Frankl.SingleFace.FC V P) (k : ℤ) :
+  Frankl.SignedFC.Adds V P fun i => k * z i
+Frankl.SignedFC.SameParity.sub.{u_1} {α : Type u_1} {V : Finset α} {z y : α → ℤ} (a : Frankl.SignedFC.SameParity V z)
+  (b : Frankl.SignedFC.SameParity V y) : Frankl.SignedFC.SameParity V fun i => z i - y i
+Frankl.SignedFC.parity.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (H : Frankl.CubeFamily α) :
+  Frankl.SignedFC.SameParity V (Frankl.SignedFC.bias H)
+Frankl.SignedFC.any_increment.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z : α → ℤ}
+  [Infinite α] (p : P ⊆ V.powerset) (d : ¬Frankl.SingleFace.FC V P) (t : Frankl.SignedFC.SameParity V z) :
+  Frankl.SignedFC.Adds V P z
+Frankl.SignedFC.realise.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z : α → ℤ}
+  (p : P ⊆ V.powerset) (c : Frankl.LocalWeights.Joined P)
+  (a : Frankl.SignedFC.Adds V P fun i => z i - Frankl.SignedFC.bias P i) : Frankl.SignedFC.Attains V P z
+Frankl.SignedFC.Attains.parity.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z : α → ℤ}
+  (a : Frankl.SignedFC.Attains V P z) : Frankl.SignedFC.SameParity V z
+Frankl.SignedFC.exact_bias.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z : α → ℤ}
+  [Infinite α] (p : P ⊆ V.powerset) (c : Frankl.LocalWeights.Joined P) (d : ¬Frankl.SingleFace.FC V P) :
+  Frankl.SignedFC.Attains V P z ↔ Frankl.SignedFC.SameParity V z
+Frankl.SignedFC.near_half.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} [Infinite α]
+  (p : P ⊆ V.powerset) (c : Frankl.LocalWeights.Joined P) :
+  ¬Frankl.SingleFace.FC V P ↔
+    ∃ H, Frankl.LocalWeights.Joined H ∧ H ∩ V.powerset = P ∧ ∀ i ∈ V, 2 * {x ∈ H | i ∈ x}.card + 1 = H.card
+Frankl.SignedFC.all_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} [Infinite α]
+  (p : P ⊆ V.powerset) (c : Frankl.LocalWeights.Joined P) :
+  (∀ (y : α → ℤ), Frankl.SignedFC.Attains V P y ↔ Frankl.SignedFC.SameParity V y) ↔ ¬Frankl.SingleFace.FC V P
+Frankl.SignedFC.scaled_one.{u_2} {ι : Type u_2} [Fintype ι] {m : ℕ} {B : ℝ} (u : 0 < B) (s : Fintype.card ι ≤ m ^ 2)
+  (h : 0 < m) : (B / ↑m) • 1 ⬝ᵥ (B / ↑m) • 1 ≤ B ^ 2
+Frankl.SignedFC.ones_bound.{u_2} {ι : Type u_2} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℝ} {m : ℕ} {B : ℝ}
+  (u : 0 < B) (s : Fintype.card ι ≤ m ^ 2) (h : 0 < m) (x : ∀ (i : ι), M i ⬝ᵥ M i ≤ B ^ 2) (i : ι) :
+  B * |M.transpose.cramer 1 i| ≤ ↑m * B ^ Fintype.card ι
+Frankl.SignedFC.common_drop.{u_2} {ι : Type u_2} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℝ} {m : ℕ} (k : ι)
+  (s : Frankl.SmallExtension.StrictRows M) (a : ∀ (i : ι), Frankl.SmallExtension.ParityRow (M i))
+  (x : ∀ (i : ι), M i ⬝ᵥ M i ≤ (2 ^ (Fintype.card ι - 1)) ^ 2) (l : Fintype.card ι ≤ m ^ 2) :
+  ∃ D c,
+    0 < D ∧
+      D ≤ 2 ^ (Fintype.card ι - 1) ^ 2 ∧
+        (∀ (i : ι), 2 ^ (Fintype.card ι - 1) * c i ≤ m * 2 ^ (Fintype.card ι - 1) ^ 2) ∧
+          ∀ (j : ι), ∑ i, ↑(c i) * M i j = ↑D
+Frankl.SignedFC.drop_tests.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {m : ℕ}
+  (p : P ⊆ V.powerset) (v : V.Nonempty) (f : ¬Frankl.SingleFace.Certificate V P) (l : V.card ≤ m ^ 2) :
+  ∃ T a D,
+    (∀ i ∈ V, Frankl.SingleFace.Simple V P i (T i)) ∧
+      0 < D ∧
+        D ≤ 2 ^ (V.card - 1) ^ 2 ∧
+          (∀ i ∈ V, 2 ^ (V.card - 1) * a i ≤ m * 2 ^ (V.card - 1) ^ 2) ∧
+            ∀ j ∈ V, ∑ i ∈ V, ↑(a i) * Frankl.SignedFC.bias (T i) j = -↑D
+Frankl.SignedFC.copy_test.{u_1} {α : Type u_1} [DecidableEq α] {A B C : Frankl.CubeFamily α}
+  (c : Frankl.LocalWeights.Stable A B) (k : Frankl.LocalWeights.Joined C) :
+  Frankl.LocalWeights.Stable A (Frankl.Restricted.box B C)
+Frankl.SignedFC.code_layers.{u_1, u_2} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V W : Finset α}
+  {β : Type u_2} {J : Finset β} {T : β → Frankl.CubeFamily α} {m : β → ℕ} {M : Finset α} {r : ℕ} (a : A ⊆ V.powerset)
+  (k : Frankl.LocalWeights.Joined A) (t : ∀ i ∈ J, T i ⊆ V.powerset ∧ Frankl.LocalWeights.Stable A (T i))
+  (d : Disjoint V W) (e : Disjoint (V ∪ W) M) (h : 0 < r) (l : J.card ≤ M.card.choose r)
+  (w : ∀ i ∈ J, m i ≤ 2 ^ W.card) :
+  ∃ F ⊆ (V ∪ W ∪ M).powerset,
+    Frankl.LocalWeights.Joined F ∧
+      F ∩ V.powerset = A ∧
+        ∀ j ∈ V, Frankl.SignedFC.bias F j = Frankl.SignedFC.bias A j + ∑ i ∈ J, ↑(m i) * Frankl.SignedFC.bias (T i) j
+Frankl.SignedFC.stable_layers.{u_1, u_2} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {β : Type u_2} {J : Finset β} {T : β → Frankl.CubeFamily α} {m : β → ℕ} {L : Finset α} {r b s : ℕ}
+  (a : A ⊆ V.powerset) (k : Frankl.LocalWeights.Joined A)
+  (t : ∀ i ∈ J, T i ⊆ V.powerset ∧ Frankl.LocalWeights.Stable A (T i)) (v : V ⊆ L) (n : V.card + (b + s) ≤ L.card)
+  (h : 0 < r) (l : J.card ≤ s.choose r) (w : ∀ i ∈ J, m i ≤ 2 ^ b) :
+  ∃ F ⊆ L.powerset,
+    Frankl.LocalWeights.Joined F ∧
+      F ∩ V.powerset = A ∧
+        ∀ j ∈ V, Frankl.SignedFC.bias F j = Frankl.SignedFC.bias A j + ∑ i ∈ J, ↑(m i) * Frankl.SignedFC.bias (T i) j
+Frankl.SignedFC.width_pos.{u_1} {α : Type u_1} (V : Finset α) : 0 < Frankl.SignedFC.width V
+Frankl.SignedFC.width_le.{u_1} {α : Type u_1} (V : Finset α) : Frankl.SignedFC.width V ≤ Frankl.SignedFC.bound V
+Frankl.SignedFC.incomplete_size.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : P ⊆ V.powerset) (d : ¬Frankl.SingleFace.FC V P) : Finset.card P ≤ Frankl.SignedFC.width V
+Frankl.SignedFC.pay_uniform {D E : ℕ} (d : 0 < D) {u : ℤ} (g : u ≤ ↑E) (h : -↑E ≤ u) :
+  ∃ c v, c ≤ E ∧ v ≤ max E D ∧ ↑v - ↑c * ↑D = u
+Frankl.SignedFC.bounded_form.{u_1} {α : Type u_1} {V : Finset α} {z : α → ℤ} {a : ℕ}
+  (t : Frankl.SignedFC.SameParity V z) (g : ∀ i ∈ V, |z i| ≤ ↑(a * Frankl.SignedFC.width V)) :
+  Frankl.SignedFC.Form V a z
+Frankl.SignedFC.basic_budget.{u_1} {α : Type u_1} {V : Finset α} {m a : ℕ} (v : V.Nonempty) (g : V.card ≤ m ^ 2) :
+  Frankl.SignedFC.totalCost V a ≤ Frankl.SignedFC.budget V m a ∧ Frankl.SignedFC.bound V ≤ Frankl.SignedFC.budget V m a
+Frankl.SignedFC.form_cost.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z : α → ℤ}
+  {a : ℕ} (p : P ⊆ V.powerset) (d : ¬Frankl.SingleFace.FC V P) (v : V.Nonempty) (t : Frankl.SignedFC.Form V a z) :
+  ∃ u r,
+    -↑(Frankl.SignedFC.totalCost V a) ≤ u ∧
+      u ≤ ↑(Frankl.SignedFC.totalCost V a) ∧
+        (∀ i ∈ V, r i ≤ Frankl.SignedFC.totalCost V a) ∧
+          ∀ j ∈ V, z j = Frankl.SignedFC.bias P j + u + ∑ i ∈ V, ↑(r i) - 2 * ↑(r j)
+Frankl.SignedFC.form_pay.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z : α → ℤ}
+  {m a : ℕ} (p : P ⊆ V.powerset) (d : ¬Frankl.SingleFace.FC V P) (v : V.Nonempty) (t : Frankl.SignedFC.Form V a z)
+  (g : V.card ≤ m ^ 2) {D : ℕ} (l : 0 < D) (h : D ≤ Frankl.SignedFC.bound V) :
+  ∃ c b r,
+    c ≤ Frankl.SignedFC.totalCost V a ∧
+      b ≤ Frankl.SignedFC.budget V m a ∧
+        (∀ i ∈ V, r i ≤ Frankl.SignedFC.budget V m a) ∧
+          ∀ j ∈ V, z j = Frankl.SignedFC.bias P j + ↑b - ↑c * ↑D + ∑ i ∈ V, ↑(r i) - 2 * ↑(r j)
+Frankl.SignedFC.both_size.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) :
+  (Frankl.SignedFC.both V).card = 2 * V.card + 1
+Frankl.SignedFC.install_bound.{u_1, u_2} {α : Type u_1} [DecidableEq α] {V : Finset α} {β : Type u_2} {a : β}
+  {R F : α → β} {ok : β → Prop} (w : ok a) (p : ∀ i ∈ V, ok (R i)) (q : ∀ i ∈ V, ok (F i)) (j : Option (α × Bool)) :
+  j ∈ Frankl.SignedFC.both V → ok (Frankl.SignedFC.install a R F j)
+Frankl.SignedFC.install_sum.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (c : ℕ) (u e : α → ℕ)
+  (B : Frankl.CubeFamily α) (T D : α → Frankl.CubeFamily α) (j : α) :
+  ∑ i ∈ Frankl.SignedFC.both V,
+      ↑(Frankl.SignedFC.install c u e i) * Frankl.SignedFC.bias (Frankl.SignedFC.install B T D i) j =
+    ↑c * Frankl.SignedFC.bias B j + ∑ i ∈ V, ↑(u i) * Frankl.SignedFC.bias (T i) j +
+      ∑ i ∈ V, ↑(e i) * Frankl.SignedFC.bias (D i) j
+Frankl.SignedFC.encode_two.{u_1} {α : Type u_1} [DecidableEq α] {B P : Frankl.CubeFamily α} {V L : Finset α}
+  {r b s c : ℕ} {u e : α → ℕ} {T D : α → Frankl.CubeFamily α} (p : P ⊆ V.powerset) (k : Frankl.LocalWeights.Joined P)
+  (w : B ⊆ V.powerset ∧ Frankl.LocalWeights.Stable P B)
+  (t : ∀ i ∈ V, T i ⊆ V.powerset ∧ Frankl.LocalWeights.Stable P (T i))
+  (d : ∀ i ∈ V, D i ⊆ V.powerset ∧ Frankl.LocalWeights.Stable P (D i)) (v : V ⊆ L) (n : V.card + (b + s) ≤ L.card)
+  (h : 0 < r) (l : 2 * V.card + 1 ≤ s.choose r) (q : c ≤ 2 ^ b) (a : ∀ i ∈ V, u i ≤ 2 ^ b) (x : ∀ i ∈ V, e i ≤ 2 ^ b) :
+  ∃ F ⊆ L.powerset,
+    Frankl.LocalWeights.Joined F ∧
+      F ∩ V.powerset = P ∧
+        ∀ j ∈ V,
+          Frankl.SignedFC.bias F j =
+            Frankl.SignedFC.bias P j +
+              (↑c * Frankl.SignedFC.bias B j + ∑ i ∈ V, ↑(u i) * Frankl.SignedFC.bias (T i) j +
+                ∑ i ∈ V, ↑(e i) * Frankl.SignedFC.bias (D i) j)
+Frankl.SignedFC.puncture_stable.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (p : P ⊆ V.powerset) (d : ¬Frankl.SingleFace.FC V P) (hi : i ∈ V) :
+  Frankl.SignedFC.puncture V i ⊆ V.powerset ∧ Frankl.LocalWeights.Stable P (Frankl.SignedFC.puncture V i)
+Frankl.SignedFC.puncture_sum.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {j : α} (r : α → ℕ) (hj : j ∈ V) :
+  ∑ i ∈ V, ↑(r i) * Frankl.SignedFC.bias (Frankl.SignedFC.puncture V i) j = ∑ i ∈ V, ↑(r i) - 2 * ↑(r j)
+Frankl.SignedFC.product_amount.{u_1} {α : Type u_1} {V : Finset α} {m a r c : ℕ} (u : c ≤ Frankl.SignedFC.totalCost V a)
+  (l : Frankl.SignedFC.width V * r ≤ m * Frankl.SignedFC.bound V) : c * r ≤ Frankl.SignedFC.budget V m a
+Frankl.SignedFC.fixed_counts.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V L : Finset α}
+  {v b s m a : ℕ} {z : α → ℤ} (p : P ⊆ V.powerset) (f : Frankl.LocalWeights.Joined P) (d : ¬Frankl.SingleFace.FC V P)
+  (n : V.Nonempty) (g : V.card ≤ m ^ 2) (t : Frankl.SignedFC.Form V a z) (u : V ⊆ L) (l : V.card + (b + s) ≤ L.card)
+  (y : Frankl.SignedFC.budget V m a ≤ 2 ^ b) (q : 0 < v) (e : 2 * V.card + 1 ≤ s.choose v) :
+  ∃ F ⊆ L.powerset, Frankl.LocalWeights.Joined F ∧ F ∩ V.powerset = P ∧ ∀ j ∈ V, Frankl.SignedFC.bias F j = z j
+Frankl.SignedFC.bounded_exact.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V L : Finset α}
+  {v b s m a : ℕ} {z : α → ℤ} (p : P ⊆ V.powerset) (f : Frankl.LocalWeights.Joined P) (d : ¬Frankl.SingleFace.FC V P)
+  (n : V.Nonempty) (g : V.card ≤ m ^ 2) (t : Frankl.SignedFC.SameParity V z)
+  (h : ∀ i ∈ V, |z i| ≤ ↑(a * Frankl.SignedFC.width V)) (u : V ⊆ L) (l : V.card + ((V.card - 1) ^ 2 + b + s) ≤ L.card)
+  (y : V.card * (a + 1) * m ≤ 2 ^ b) (q : 0 < v) (e : 2 * V.card + 1 ≤ s.choose v) :
+  ∃ F ⊆ L.powerset, Frankl.LocalWeights.Joined F ∧ F ∩ V.powerset = P ∧ ∀ j ∈ V, Frankl.SignedFC.bias F j = z j
+Frankl.SignedFC.bounded_near.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V L : Finset α}
+  {v b s m : ℕ} (p : P ⊆ V.powerset) (f : Frankl.LocalWeights.Joined P) (d : ¬Frankl.SingleFace.FC V P) (n : V.Nonempty)
+  (g : V.card ≤ m ^ 2) (u : V ⊆ L) (l : V.card + ((V.card - 1) ^ 2 + b + s) ≤ L.card) (y : V.card * m ≤ 2 ^ b)
+  (q : 0 < v) (e : 2 * V.card + 1 ≤ s.choose v) :
+  ∃ F ⊆ L.powerset, Frankl.LocalWeights.Joined F ∧ F ∩ V.powerset = P ∧ ∀ j ∈ V, 2 * {x ∈ F | j ∈ x}.card + 1 = F.card
+Frankl.SignedFC.strip (k : ℕ) :
+  14 + 2 * k ≤ (4 + k) ^ 2 ∧ (14 + 2 * k) * (4 + k) ≤ 2 ^ (6 + k) ∧ 2 * (14 + 2 * k) + 1 ≤ (7 + k).choose 3
+Frankl.SignedFC.fit_large {n : ℕ} (v : 13 ≤ n) : Frankl.SignedFC.Fits n (n ^ 2 + 1)
+Frankl.SignedFC.fit_small {n : ℕ} (v : 1 ≤ n) (u : n ≤ 12) : Frankl.SignedFC.Fits n (n ^ 2 + 6)
+Frankl.SignedFC.fits_ambient {n : ℕ} (v : 1 ≤ n) : Frankl.SignedFC.Fits n (Frankl.SignedFC.ambient n)
+Frankl.SignedFC.controlled.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V L : Finset α}
+  (p : P ⊆ V.powerset) (f : Frankl.LocalWeights.Joined P) (d : ¬Frankl.SingleFace.FC V P) (n : V.Nonempty) (u : V ⊆ L)
+  (l : Frankl.SignedFC.ambient V.card ≤ L.card) :
+  ∃ F ⊆ L.powerset, Frankl.LocalWeights.Joined F ∧ F ∩ V.powerset = P ∧ ∀ j ∈ V, 2 * {x ∈ F | j ∈ x}.card + 1 = F.card
+Frankl.SignedFC.large.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V L : Finset α}
+  (p : P ⊆ V.powerset) (f : Frankl.LocalWeights.Joined P) (d : ¬Frankl.SingleFace.FC V P) (n : 13 ≤ V.card) (u : V ⊆ L)
+  (l : V.card ^ 2 + 1 ≤ L.card) :
+  ∃ F ⊆ L.powerset, Frankl.LocalWeights.Joined F ∧ F ∩ V.powerset = P ∧ ∀ j ∈ V, 2 * {x ∈ F | j ∈ x}.card + 1 = F.card
 replaying Frankl
 replaying Frankl.TraceSteps
 replaying Frankl.RealizedCritical
@@ -20356,6 +20624,7 @@ replaying Frankl.ResidualDensity
 replaying Frankl.SplitLines
 replaying Frankl.TripleD3
 replaying Frankl.ExactCounts
+replaying Frankl.OutsideTop
 replaying Frankl.Slice
 replaying Frankl.ForkBases
 replaying Frankl.CouplingGain
@@ -20373,9 +20642,11 @@ replaying Frankl.DenseProfile
 replaying Frankl.BoxExtension
 replaying Frankl.Cone
 replaying Frankl.TraceTotals
+replaying Frankl.BlockToggle
 replaying Frankl.BiasAddition
 replaying Frankl.CutChord
 replaying Frankl.DoubleProjection
+replaying Frankl.ExchangeStep
 replaying Frankl.MeanConcentration
 replaying Frankl.TriangleSort
 replaying Frankl.SignalCap
@@ -20399,6 +20670,7 @@ replaying Frankl.ColumnWeights
 replaying Frankl.LargeCuts
 replaying Frankl.CouplingVariation
 replaying Frankl.LevelSegments
+replaying Frankl.PureRays
 replaying Frankl.TopInterval
 replaying Frankl.BlockLevels
 replaying Frankl.Dozen
@@ -20415,6 +20687,7 @@ replaying Frankl.CommonKL
 replaying Frankl.LevelTable
 replaying Frankl.Moments
 replaying Frankl.SparseEnergy
+replaying Frankl.RaySystem
 replaying Frankl.PetalComparison
 replaying Frankl.MeanInduction
 replaying Frankl.Tent
@@ -20488,6 +20761,7 @@ replaying Frankl.ExactPlan
 replaying Frankl.GridValue
 replaying Frankl.RankBoundary
 replaying Frankl.ClassLines
+replaying Frankl.SplitPairs
 replaying Frankl.TraceSlabs1
 replaying Frankl.BinaryAverage
 replaying Frankl.OppositeRows
@@ -20517,6 +20791,7 @@ replaying Frankl.ThirdSharp
 replaying Frankl.MinimumProjection
 replaying Frankl.HeightBands
 replaying Frankl.RankLoss
+replaying Frankl.FiveRows
 replaying Frankl.PriceLists
 replaying Frankl.TraceLines
 replaying Frankl.ExactExtension
@@ -20592,9 +20867,13 @@ replaying Frankl.ReadP4
 replaying Frankl.UniformGrid
 replaying Frankl.TraceCases20
 replaying Frankl.Transfer
+replaying Frankl.PairPatterns
+replaying Frankl.UpperPartners
 replaying Frankl.Intrinsic
 replaying Frankl.DyadicWitness
+replaying Frankl.FullTop
 replaying Frankl.BlockLine17
+replaying Frankl.BalancedSteps
 replaying Frankl.CentralMatching
 replaying Frankl.CutCost
 replaying Frankl.QuadWitness
@@ -20616,6 +20895,7 @@ replaying Frankl.RareBlock
 replaying Frankl.CoreSelection
 replaying Frankl.ShiftCapacity
 replaying Frankl.MorrisTests
+replaying Frankl.PairDomains
 replaying Frankl.Prefix
 replaying Frankl.CutIntegral
 replaying Frankl.HeightPayment
@@ -20644,12 +20924,14 @@ replaying Frankl.GoldenPair
 replaying Frankl.NearColumns
 replaying Frankl.Projection
 replaying Frankl.TriangleAverage
+replaying Frankl.PayingPair
 replaying Frankl.BlockTrace
 replaying Frankl.CubeMetric
 replaying Frankl.GapSpectrum
 replaying Frankl.WeakBias
 replaying Frankl.TableCriteria
 replaying Frankl.LiftComponent
+replaying Frankl.UniversalSharp
 replaying Frankl.CommonDrop
 replaying Frankl.RelabelTests
 replaying Frankl.ElevenFortieths
@@ -20687,6 +20969,7 @@ replaying Frankl.DeletionLists
 replaying Frankl.AtomCover
 replaying Frankl.LeastCopies
 replaying Frankl.Stabilize
+replaying Frankl.SingleBlock
 replaying Frankl.UpperRanks
 replaying Frankl.CompleteRows
 replaying Frankl.DeficitEnergy
@@ -20715,6 +20998,7 @@ replaying Frankl.TripleP1
 replaying Frankl.TraceReduction
 replaying Frankl.AtomTransfer
 replaying Frankl.ShadowBudget
+replaying Frankl.BiasDivisibility
 replaying Frankl.ExitFlow
 replaying Frankl.StrictBudget
 replaying Frankl.DegreeRemainder
@@ -20763,7 +21047,10 @@ replaying Frankl.MissingRow
 replaying Frankl.StopScore
 replaying Frankl.TwelvePoints
 replaying Frankl.UniformMargins
+replaying Frankl.PayingBlocks
+replaying Frankl.PairProducts
 replaying Frankl.AllRates
+replaying Frankl.TwoThree
 replaying Frankl.BoundedSpend
 replaying Frankl.PatternCriterion
 replaying Frankl.TwiceEdge
@@ -20800,6 +21087,7 @@ replaying Frankl.QuarterTest
 replaying Frankl.QuarterKnots
 replaying Frankl.FourCharges
 replaying Frankl.SparseCharge
+replaying Frankl.BlockTests
 replaying Frankl.DenseError
 replaying Frankl.RankTransfer
 replaying Frankl.SpectralError
@@ -20810,11 +21098,13 @@ replaying Frankl.WindowValues
 replaying Frankl.BalanceTable
 replaying Frankl.TightEntry
 replaying Frankl.WeightSecants
+replaying Frankl.PairObstruction
 replaying Frankl.HalfProfile
 replaying Frankl.PairSlope
 replaying Frankl.CutBudget
 replaying Frankl.LayerExtra
 replaying Frankl.FloorFeasible
+replaying Frankl.Switchable
 replaying Frankl.Information
 replaying Frankl.BlockAssembly
 replaying Frankl.JointRow
@@ -20833,6 +21123,7 @@ replaying Frankl.StopProfile
 replaying Frankl.SectionLines
 replaying Frankl.BalancedPairs
 replaying Frankl.SmallInternal
+replaying Frankl.UniversalCriterion
 replaying Frankl.InsideBound
 replaying Frankl.TestBudget
 replaying Frankl.FifthGrid
@@ -20845,9 +21136,11 @@ replaying Frankl.QuotaSplit
 replaying Frankl.PeelColumn
 replaying Frankl.BasePattern
 replaying Frankl.MaxRatio
+replaying Frankl.NoPairs
 replaying Frankl.GeneratorLevels
 replaying Frankl.MarkedGap
 replaying Frankl.HeightRepeat
+replaying Frankl.WholeChoices
 replaying Frankl.UniformFailure
 replaying Frankl.AssignList
 replaying Frankl.Tilt
@@ -20868,6 +21161,7 @@ replaying Frankl.LiftProfile
 replaying Frankl.FeedbackEntropy
 replaying Frankl.LinkSplit
 replaying Frankl.SectionEquality
+replaying Frankl.PairChains
 replaying Frankl.SignalRolle
 replaying Frankl.InternalBalance
 replaying Frankl.Allocation
@@ -20875,6 +21169,7 @@ replaying Frankl.TraceTransform
 replaying Frankl.TripleD2
 replaying Frankl.ThreeFaces
 replaying Frankl.RoundPaths
+replaying Frankl.PayingSingleton
 replaying Frankl.CubeStack
 replaying Frankl.CommonMixture
 replaying Frankl.PairCover
@@ -20900,6 +21195,7 @@ replaying Frankl.RateGrid
 replaying Frankl.MinimumColumn
 replaying Frankl.LaterTrace
 replaying Frankl.TraceSlabs0
+replaying Frankl.PairSlacks
 replaying Frankl.TriangleBits
 replaying Frankl.CommonThreshold
 replaying Frankl.TraceCharts2
@@ -20917,6 +21213,7 @@ replaying Frankl.PairRates
 replaying Frankl.CutCriterion
 replaying Frankl.FaceTransfer
 replaying Frankl.GridCap
+replaying Frankl.UncoveredStep
 replaying Frankl.LineCosts
 replaying Frankl.DistanceLayers
 replaying Frankl.EmptyTilt
@@ -20935,21 +21232,25 @@ replaying Frankl.IntervalLoss
 replaying Frankl.ExitRule
 replaying Frankl.DenseSix
 replaying Frankl.QuarterShort
+replaying Frankl.EvenTransfer
 replaying Frankl.FaceExtensions
 replaying Frankl.MiddleRegion
 replaying Frankl.TwoMarks
 replaying Frankl.Geometry
 replaying Frankl.QuarterMiddle
+replaying Frankl.OddBlocks
 replaying Frankl.EdgeSignature
 replaying Frankl.InsideSharp
 replaying Frankl.TriangleOrder
 replaying Frankl.OutsideRate
+replaying Frankl.NeutralCriterion
 replaying Frankl.NineFifths
 replaying Frankl.DegreePlan
 replaying Frankl.SingletonLevel
 replaying Frankl.DenseFill
 replaying Frankl.ShortRows
 replaying Frankl.TriangleMean
+replaying Frankl.RaySums
 replaying Frankl.ReachRows
 replaying Frankl.SectionMoments
 replaying Frankl.ShortBlocks
@@ -20959,6 +21260,7 @@ replaying Frankl.RateError
 replaying Frankl.IntegerCopies
 replaying Frankl.SignalDiagonal
 replaying Frankl.SignalKernel
+replaying Frankl.PadBlocks
 replaying Frankl.HighRegion
 replaying Frankl.SixUnique
 replaying Frankl.SparseMorris
@@ -20972,6 +21274,7 @@ replaying Frankl.LocalMean
 replaying Frankl.UniformEvents
 replaying Frankl.TraceRegion
 replaying Frankl.PaymentTable
+replaying Frankl.CoinReduction
 replaying Frankl.TwoBases
 replaying Frankl.WeightedRanks
 replaying Frankl.ParityDivisor
@@ -20983,6 +21286,7 @@ replaying Frankl.Atoms
 replaying Frankl.BareThree
 replaying Frankl.DegreeWindow
 replaying Frankl.SignalFifth
+replaying Frankl.SectionDifferences
 replaying Frankl.MiddleTags
 replaying Frankl.ShadowBarrier
 replaying Frankl.Branches

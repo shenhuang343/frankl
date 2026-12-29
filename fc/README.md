@@ -4,6 +4,8 @@
 
 [A flow criterion and finite witnesses for Frankl-completeness](../docs/frankl-flow-v1.pdf) · [Source](../docs/frankl-flow-v1.tex) · [Rebuild and check the tables](verification.md#flow-preprint)
 
+**[Prescribing every marked count relative to half](bias.md)**. A union-closed family fails FC if and only if every common-parity integer bias vector is possible with precisely this internal family. For example, every marked column can be absent from exactly one more row than it is present in. [中文](bias-zh.md) · [Lean](../formal/Frankl/ExactBias.lean) · [Checks](verification.md#exact-marked-biases)
+
 **[Prescribed internal rows and strict majority](atoms.md)**. Deletion of short rows and a single residual FC test characterize when all marked columns can stay at or below half. The extension can keep exactly the prescribed internal family. [中文](atoms-zh.md) · [Lean](../formal/Frankl/PatternCriterion.lean) · [Checks](verification.md#prescribed-internal-rows)
 
 **[Internal density 11/40 forces FC](sections.md)**. A restriction on the largest direction inside a section improves the density and strict majority thresholds. [中文](sections-zh.md) · [Identities](section-identities.md) · [Lean](../formal/Frankl/SectionEquality.lean) · [Checks](verification.md#section-bounds)

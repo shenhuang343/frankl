@@ -4,6 +4,8 @@
 
 [流判据与有限见证（12 页英文稿）](../docs/frankl-flow-v1.pdf) · [TeX 源码](../docs/frankl-flow-v1.tex) · [复编与表格复算](verification.md#flow-preprint)
 
+[逐列指定相对于一半的差值](bias-zh.md) · [有限规模上界](../formal/Frankl/NearColumns.lean) · [两个 17 列的构造](signed_seven.py)
+
 [指定全部内部行时严格多数的充要判据](atoms-zh.md) · [内部密度 11/40 与取等分类](sections-zh.md) · [44 个恒等式](section-identities.md)
 
 指定一些集合后，能否保证每个包含它们的有限并封闭族中，都有一个**原底集内的元素**至少出现一半？下面把这个问题化为共用同一组元素权重的 $n$ 个网络流问题。指定集合之间的交集不受限制。若事先固定权重，化简前后这组权重的可行性也完全相同。

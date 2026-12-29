@@ -1,0 +1,14 @@
+n nonFC targets expanded largest-extra
+1 2 14 4 3
+2 2 50 4 5
+3 4 364 8 7
+4 32 10784 64 9
+total 40 11212 80
+example method base n internal extra rows
+pulaj direct with-empty 7 14 21 91985837
+pulaj search with-empty 7 14 12 187337
+pulaj search no-empty 7 13 13 335427
+six direct with-empty 7 16 25 1370979801
+six search with-empty 7 16 12 211565
+six search no-empty 7 15 12 207581
+Integer size bounds checked for n = 1 through 1024
