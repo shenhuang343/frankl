@@ -4,6 +4,10 @@
 
 [流判据与有限见证（12 页英文稿）](../docs/frankl-flow-v1.pdf) · [TeX 源码](../docs/frankl-flow-v1.tex) · [复编与表格复算](verification.md#flow-preprint)
 
+[最小正差值的九倍下界与取等结构](ninefold-zh.md) · [Lean 最优界](../formal/Frankl/FreshMinimum.lean) · [取等分类](../formal/Frankl/RayRigidity.lean)
+
+[从至多一半到同时恰好一半](neutral-zh.md) · [统一倍数的完整分类](multipliers-zh.md) · [Lean 最优性](../formal/Frankl/UniversalSharp.lean)
+
 [逐列指定相对于一半的差值](bias-zh.md) · [有限规模上界](../formal/Frankl/NearColumns.lean) · [两个 17 列的构造](signed_seven.py)
 
 [指定全部内部行时严格多数的充要判据](atoms-zh.md) · [内部密度 11/40 与取等分类](sections-zh.md) · [44 个恒等式](section-identities.md)

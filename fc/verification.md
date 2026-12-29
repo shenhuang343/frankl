@@ -525,3 +525,33 @@ done
 The [small tests](bias_cases.py) use all 40 non-FC labelled union-closed families on one through four marks. They check the summed biases for every vector of common parity in $[-3,3]^n$, for a total of 11,212 targets. Two extensions per family are reconstructed as literal sets and tested for closure. The tests reject a mixed-parity target whenever $n>1$. For the two seven-column inputs the script also checks direct and rounded counts and rejects mutated target, size, count, label and column data. The count checker reuses the existing negative certificate verification and independently evaluates the resulting layer counts. Its `--expand` mode constructs all rows and checks closure by generation. The generic examples above expand to 187,337 and 211,565 rows.
 
 The [specialized examples](signed_seven.py) use short lists of additional rows found by integer programming. The checker takes only the two original inputs, verified test families, counts and additional rows. It explicitly tests every pair within each modified test, verifies nesting, reconstructs each extension, checks its union closure by generation and compares the actual internal rows and all 17 column counts. No search or optimization software is needed for verification. These are existence bounds, with no minimality assumption.
+
+## Ties and multipliers
+
+[Exact ties](neutral.md) · [中文](neutral-zh.md) · [Multipliers](multipliers.md) · [中文](multipliers-zh.md) · [Calculator](multipliers.py) · [Count checks](check_multipliers.txt) · [Examples](multiplier_examples.txt)
+
+The general classification includes the eligibility test, the reversible increments, the parity condition, the necessary and sufficient multiplier conditions, the exact minimum and the last gap. These are proved in Lean using 102 selected statements in `Frankl.NeutralFC` and 125 in `Frankl.UniversalFC`. This concerns exact internal rows and allows any finite number of unmarked columns. The marked set is finite. The ambient type is infinite for the constructions. The original conjecture remains open. Neither result bounds the frequencies of the new columns.
+
+The code is separate from Lean. Run with Python 3.10 or later and the standard library.
+
+```sh
+set -eo pipefail
+python3 -IBS fc/check_multipliers.py | diff -u fc/check_multipliers.txt -
+python3 -IBS fc/multiplier_examples.py | diff -u fc/multiplier_examples.txt -
+python3 -IBS fc/multipliers.py 0 4 0 26
+```
+
+The first script checks all 65,536 families on two specified pairs, including all 98 nested choices of the 17 families closed under block toggles and unions. It enumerates possible count differences for products through 14 pairs. Independent additive enumeration checks the parity recursion for ranks 0 through 10 on the indicated intervals. The last interval ends at 237,220. The second script constructs six finite families, tests every union of two rows, checks exact internal rows and counts every column. Add `--json-out path.json` to export the full families with column 1 in the low bit. The third command computes the generators and one decomposition. Its parameters assume eligibility and do not check that assumption.
+
+## Ninefold bound
+
+[Proof](ninefold.md) · [中文](ninefold-zh.md) · [Script](check_ninefold.py) · [Expected results](check_ninefold.txt)
+
+The 187 selected statements in `Frankl.SharpRay` include the sharp lower bounds on rows and added columns and a simultaneous construction (`sharp_both`). The lower bounds `System.bound` and `System.fresh` do not need additional labels available in advance. The construction uses an embedding of six distinct labels, four for two marked pairs and two fresh, away from all further blocks. For equality the Lean statements prove that exactly one auxiliary pair splits, that removing unsplit factors leaves 36 rows, and that the three projections have the form `TwoTraces` with two incomparable tags (`System.equality`). The interpretation of these equations as the four rows of the table, substitution of general incomparable tags for singleton tags, the added-column frequencies, and Section 6 on arbitrary positive biases with one new column are given in prose.
+
+```sh
+set -eo pipefail
+python3 -IBS fc/check_ninefold.py | diff -u fc/check_ninefold.txt -
+```
+
+The script uses the Python 3.10 standard library or later. It separately enumerates all 65,535 nonempty four-column families, finds 124 satisfying the toggle and closure conditions, and checks the possible top layers. Among 236 lists within the row budget it finds only the two reflected equality patterns. It expands and tests 20 examples with up to 576 rows, checking every pairwise union. Pass `--json-out path.json` to export the examples. For Section 6 it enumerates all product projections allowed by toggling the auxiliary pairs, for one through five pairs with no singleton blocks. The five-pair case has 2,221,252 choices. This finite calculation uses the projection factorization from the proof and does not establish the general formula.

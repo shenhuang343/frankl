@@ -26,6 +26,10 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 
 **[A network criterion for Frankl-completeness](fc/README.md)** reduces arbitrary prescribed sets on $n$ marks to a linear program with $O(n^2 2^n)$ variables and constraints. The fixed-weight version preserves each feasible vector. [Lean equivalences](formal/Frankl/FaceNetwork.lean) · [中文证明](fc/proof-zh.md) · [Exact solver and certificates](fc/algorithm.md) · [Checks](fc/verification.md)
 
+**[The sharp ninefold bound and all equality cases](fc/ninefold.md)**. Fix all unions of $s$ singletons and $p\ge2$ disjoint pairs as the exact internal rows. For the least positive bias on one paired column, with all other marks tied, the minimum size is nine times the internal size. Two new columns are necessary and sufficient. [Lean bounds](formal/Frankl/FreshMinimum.lean) · [Lean rigidity](formal/Frankl/RayRigidity.lean) · [Examples](fc/check_ninefold.txt)
+
+**[Simultaneous ties](fc/neutral.md) and [all universal bias multipliers](fc/multipliers.md)**. With the internal rows fixed, an extension where every marked column is at most half exists exactly when one exists with every marked column at half. For $n\ge1$ the sharp uniform multiplier for all admissible integer targets across these families is $2^{n-1}$. [Lean classification](formal/Frankl/UniversalCriterion.lean) · [Calculator](fc/multipliers.py) · [Explicit examples](fc/multiplier_examples.txt)
+
 **[Prescribing the exact difference from half](fc/bias.md)**. A union-closed family fails FC precisely when every integer vector of common parity can be realized as the differences between counts of rows containing and missing each marked column. The internal rows stay fixed. For $n\ge13$ a total of $n^2+1$ columns suffices for all marked differences to equal $-1$. [Lean equivalence](formal/Frankl/ExactBias.lean) · [Construction](fc/bias.py) · [Two 17-column examples](fc/signed_seven.txt)
 
 **[When a specified internal family forces a strict majority](fc/atoms.md)**. A deletion condition and one FC test decide whether an extension can keep every marked column at or below half while retaining exactly the prescribed internal rows. Whenever possible, at most $n^2+3$ new columns suffice. [Lean equivalence](formal/Frankl/PatternCriterion.lean) · [5,100 small families](fc/check_atoms.txt)
@@ -127,7 +131,7 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 
 ## Lean 4 and Mathlib
 
-The [audit](formal/Audit.lean) lists 5007 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
+The [audit](formal/Audit.lean) lists 5421 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
 
 | Lean declaration | Scope |
 | --- | --- |

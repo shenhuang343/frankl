@@ -26,6 +26,10 @@
 
 **任意指定集合族的 Frankl 完备性判据** · [中文证明](fc/proof-zh.md) · [英文证明](fc/README.md) · [Lean 等价定理](formal/Frankl/FaceNetwork.lean) · [算法和整数证书](fc/algorithm.md) · [核验范围](fc/verification.md)
 
+**[九倍下界和全部取等结构](fc/ninefold-zh.md)**。固定内部行为单点块和至少两对列的所有整块并。让某一对的一端取最小正差值，其余标记列恰好取半。最少行数为内部行数的九倍，最少新增两列，两者能同时达到。[Lean 最优界](formal/Frankl/FreshMinimum.lean) · [取等分类](formal/Frankl/RayRigidity.lean) · [实例](fc/check_ninefold.txt)
+
+**[所有标记列同时取半](fc/neutral-zh.md)与[统一倍数的完整分类](fc/multipliers-zh.md)**。固定内部行时，若有扩张使所有标记列至多出现一半，就有扩张使它们同时恰好出现一半。对 $n\ge1$ 个标记列，在所有满足前提的内部族上统一实现短行条件允许的整数差值，最小倍数为 $2^{n-1}$。[Lean 分类](formal/Frankl/UniversalCriterion.lean) · [算例](fc/multiplier_examples.txt)
+
 **[逐列精确指定差值](fc/bias-zh.md)**。并封闭族不完备当且仅当任意同奇偶性的整数向量都能实现为各标记列的出现行数减去缺失行数，同时保持内部族不变。若 $n\ge13$，总共 $n^2+1$ 列足以同时实现全 $-1$。[Lean 定理](formal/Frankl/ExactBias.lean) · [构造器](fc/bias.py) · [两个 17 列例子](fc/signed_seven.txt)
 
 **[固定内部族时严格多数的充要判据](fc/atoms-zh.md)**。一次短行删除检查和一次完备性测试，即可判定能否保持指定的全部内部行不变，让所有标记列至多出现一半。若能，至多用 $n^2+3$ 个新列即可。[Lean 等价定理](formal/Frankl/PatternCriterion.lean) · [5,100 个小例核验](fc/check_atoms.txt)
@@ -120,7 +124,7 @@
 | 横截数为 $t$，空行处非零的 $d$ 次多项式，其非零行在任一横截集上至少留下 $2^{t-d}$ 个互异投影 | [多项式定理](free/polynomial-zh.md) · [内部计数](free/residues-zh.md) | [Trace polynomials](free/polynomial.md) · [Internal row counts](free/residues.md) | [Lean](formal/Frankl/TracePolynomial.lean) · [四份证书](free/residues.txt) |
 | 十列取六列自由至 1,094 行 | [十列取六](free/six_in_ten-zh.md) | [Six free among ten](free/six_in_ten.md) | [整数和有理数核算](free/six_in_ten.txt) |
 | 十二列取七列自由至 750 行，十四列取八列至 800 行，另有十三及十六列结论 | [外部行对](free/pairs-zh.md) | [Nested pairs](free/pairs.md) | [两次核算](free/pairs.txt) |
-| 5007 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [5007 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
+| 5421 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [5421 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
 
 <details>
 <summary>更多中文证明与核验入口</summary>
@@ -129,7 +133,7 @@
 
 </details>
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 5007 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 5421 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -676,6 +680,18 @@ $$
 [中文证明](fc/bias-zh.md) · [English](fc/bias.md) · [Lean 等价定理](formal/Frankl/ExactBias.lean) · [有限界](formal/Frankl/NearColumns.lean) · [核验范围](fc/verification.md#exact-marked-biases)
 
 当固定的内部并封闭族不完备时，稳定测试族的差值向量的全部有限和构成一个群。删去空行或单点行的立方体给出所有同奇偶性向量的生成元。另一种证明给出了需要的新列数。用 17 列分别构造出 44,403 行和 43,371 行的两个并封闭族，其七个标记列都各自出现总行数减一再除以二的次数。每个新列都严格过半。
+
+## 66. 同时取半和所有可用的统一倍数
+
+[整数判据](fc/neutral-zh.md) · [完整分类](fc/multipliers-zh.md) · [Lean 最优性](formal/Frankl/UniversalSharp.lean) · [核验范围](fc/verification.md#ties-and-multipliers)
+
+若固定内部族允许所有标记列同时取半，记单点块数为 $s$，真正的二元块数为 $p$。在短行条件都取等时，单点列以外的差值能被 $2^s$ 整除且除后同奇偶，恰好刻画了可实现的向量。当 $p\ge1$ 时，令 $r=\max(p-2,0)$，所有统一倍数正好是 $2^{s+1+r-j}3^j$（$0\le j\le r$）的非负整数线性组合中的正数。例如四对的情形最小值为 8，22 仍不行，24 起的每个偶数都可以。
+
+## 67. 最小正差值要多少行
+
+[证明与取等结构](fc/ninefold-zh.md) · [Lean](formal/Frankl/RayRigidity.lean) · [核验范围](fc/verification.md#ninefold-bound)
+
+若 $s$ 个单点块和 $p\ge2$ 对列的整块并恰为全部内部行，目标对的一端取差值 $2^{s+p-1}$，其余标记列同时取半，则最少有 $9\cdot2^{s+p}$ 行。所有行数取等的情形恰好拆开一个辅助块，移去其余辅助块的直积因子后，剩下四层，分别为 4、6、10、16 行。文末还给出了只增加一列时可实现的正差值清单，后者尚未形式化。
 
 ## 核验方法 · Reproduction
 

@@ -20580,6 +20580,1572 @@ Frankl.SignedFC.large.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFam
   (p : P ⊆ V.powerset) (f : Frankl.LocalWeights.Joined P) (d : ¬Frankl.SingleFace.FC V P) (n : 13 ≤ V.card) (u : V ⊆ L)
   (l : V.card ^ 2 + 1 ≤ L.card) :
   ∃ F ⊆ L.powerset, Frankl.LocalWeights.Joined F ∧ F ∩ V.powerset = P ∧ ∀ j ∈ V, 2 * {x ∈ F | j ∈ x}.card + 1 = F.card
+'Frankl.NeutralFC.Neutral.minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.Neutral.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.Neutral.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.neutral_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.Eligible.has_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.Eligible.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.switch_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.Eligible.switch_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.layer_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.Eligible.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.Eligible.reversible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.BothWays.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.BothWays.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.BothWays.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.BothWays.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.BothWays.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.BothWays.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.odd_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.Eligible.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.self_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.in_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.free_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.free_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.Paired.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.Paired.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.pair_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.covered_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.twins_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.twins_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.twins_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.twins_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.twins_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.twin_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.pick_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.pair_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.twins_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.box_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.box_bias_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.BlockTest.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.Balanced.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.full_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.cube_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.full_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.empty_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.pair_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.pair_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.states_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.states_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.states_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.states_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.states_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.odd_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.Eligible.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.Eligible.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.pad_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.bias_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.pad_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.BlockTest.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.BlockTest.inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.Balanced.lift_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.Balanced.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.odd_empty' depends on axioms: [propext, Quot.sound]
+'Frankl.NeutralFC.odd_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.odd_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.odd_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.with_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.free_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.free_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.odd_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.outside_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.outer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.pair_of_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.outside_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.outside_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.pair_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.pair_twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.without_twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.odd_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.neutral_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.fill_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.exchange_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.exchange_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.even_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.Neutral.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.factor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.Neutral.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.divisible_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.OnGrid.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.OnGrid.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.singleton_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.singleton_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.grid_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.base_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.grid_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.neutral_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.adds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.neutral_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.grid_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.Eligible.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.all_equal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.NeutralFC.increments_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Product23.one' depends on axioms: [propext]
+'Frankl.UniversalFC.Product23.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Product23.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Product23.cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Coins.scale' depends on axioms: [propext]
+'Frankl.UniversalFC.Coins.base' depends on axioms: [propext]
+'Frankl.UniversalFC.Coins.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Coins.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Coins.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Coins.weaken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Coins.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Coins.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Coins.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Coins.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Product23.minimal' depends on axioms: [propext]
+'Frankl.UniversalFC.Coins.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.last_product' depends on axioms: [propext]
+'Frankl.UniversalFC.first_product' depends on axioms: [propext]
+'Frankl.UniversalFC.Product23.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.reduce_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.three_odd' depends on axioms: [propext]
+'Frankl.UniversalFC.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.last_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.conductor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.both_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Toggle.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Toggle.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Toggle.section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Toggle.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Toggle.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Toggle.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Toggle.empty_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Toggle.one_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.half_sub_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.nested_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.all_singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.remove_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Multiple.zero' depends on axioms: [propext]
+'Frankl.UniversalFC.Multiple.add' depends on axioms: [propext]
+'Frankl.UniversalFC.Multiple.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.internal_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.sections_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.sections_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.count_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.absent_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.drop_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.full_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.empty_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.slack_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.slack_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.toggle_if_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Toggle.absent_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Toggle.drop_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.admissible_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.admissible_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.free_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.after_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.single_pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.pairs_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.some_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.pair_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.binary_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.binary_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.binary_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.choose_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.with_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Pays.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Pays.cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.mandatory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.mandatory_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.mandatory_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.mandatory_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.augment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.missing_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.extra_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.extra_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.five_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.paying_twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.paying_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Pays.neutral_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.add_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.grid_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.grid_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.pair_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.singleton_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.singleton_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.free_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.combine_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.bias_free_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.single_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.pair_core_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.four_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.singleton_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.of_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.generator_works' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Universal.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Universal.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.pairs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.no_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.single_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.outside_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.outside_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.outside_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.pure_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.pure_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.pure_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.use_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.pure_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.pure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.necessary_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.level_zero' depends on axioms: [propext]
+'Frankl.UniversalFC.universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.least_works' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.least_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.width_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.uniform_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.cofinite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.Universal.multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.all_but_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.near_cube_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.UniversalFC.all_families_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.swap_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.mixed_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.mixed_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.mixed_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.mixed_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.SwapBlock.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.no_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.SwapBlock.factorize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.SwapBlock.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.support_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.support_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.support_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.support_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.rest_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.has_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.subtract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.include' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.in_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.orbit_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.orbit_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.orbit_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.mixed_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.two_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.two_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Split.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Split.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Split.board_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Split.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.preserve_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.outside_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.outside_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.holds_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.join_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Split.all_present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.top_print' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.union_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Split.partners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Split.high_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Split.one_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Split.first_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Split.outside_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Split.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.UpperCube.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Split.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.side_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.side_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.side_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.side_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.side_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.mem_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.mixed_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.same_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.partition_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.partition_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.partition_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.cut_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.cut_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.cut_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.cut_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.three_slacks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.absent_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.through_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.singleton_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.out_of_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.exact_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.layer_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.layer_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.layer_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.SwapBlock.sdiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.bias_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.block_chunk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.SwapBlock.at_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.SwapBlock.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.SwapBlock.intact_at_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Pieces.addA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.mixed_pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Pieces.all_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Pieces.to_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Pieces.A_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Pieces.fourB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.layer_pair_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Pieces.fourA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.no_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Pieces.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Pieces.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Pieces.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Pieces.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Pieces.mid_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Pieces.mid_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Pieces.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Pieces.mid_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.cut_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.size_two_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.missing_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Pieces.include_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Pieces.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Pieces.six_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Pieces.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.one_auxiliary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.six_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.six_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.six_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.six_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.all_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.all_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.all_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.all_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.all_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Blocks.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Blocks.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Blocks.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Blocks.intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.all_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.two_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Blocks.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Blocks.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.rename_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.first_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.six_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.labels_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.block_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.labels_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.labels_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.rename_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.restrict_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.box_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.two_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.board_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.internal_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.build_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.family_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.build_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.build_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.separate_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.extra_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.separate_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.aux_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.base_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.aux_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.base_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.ExactRay.system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.ExactRay.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.old_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.other_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.build_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.extra_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.ninefold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.outside_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.base_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.single_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Split.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.outside_removed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.sharp_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.UpperCube.in_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Split.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.separates_remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.separates_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.unique_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Pieces.zero_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Pieces.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Pieces.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.NoInnerSplit.out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Pieces.mid_toggle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.only_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.binary_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.left_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.Pieces.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.TwoTraces.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.TwoTraces.union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.TwoTraces.incomparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.restrict_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.restrict_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.SharpRay.System.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.NeutralFC.Neutral.minus.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {z y : α → ℤ}
+  (a : Frankl.NeutralFC.Neutral P z) (b : Frankl.NeutralFC.Neutral P y) : Frankl.NeutralFC.Neutral P fun i => z i - y i
+Frankl.NeutralFC.Neutral.mul.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {z : α → ℤ}
+  (a : Frankl.NeutralFC.Neutral P z) (u : ℤ) : Frankl.NeutralFC.Neutral P fun i => u * z i
+Frankl.NeutralFC.Neutral.transfer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {z y : α → ℤ}
+  (a : Frankl.NeutralFC.Neutral P z) (b : ∀ i ∈ Frankl.AtomFC.covered P, z i = y i) : Frankl.NeutralFC.Neutral P y
+Frankl.NeutralFC.neutral_base.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (h : Frankl.NeutralFC.Eligible V P) : Frankl.NeutralFC.Neutral P (Frankl.SignedFC.bias P)
+Frankl.NeutralFC.Eligible.has_negative.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  [Infinite α] (h : Frankl.NeutralFC.Eligible V P) :
+  ∃ z, Frankl.SignedFC.Adds V P z ∧ (∀ i ∈ Frankl.AtomFC.covered P, z i = 0) ∧ ∀ i ∈ Frankl.AtomFC.leftOver V P, z i < 0
+Frankl.NeutralFC.Eligible.fill.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {z y : α → ℤ} [Infinite α] (h : Frankl.NeutralFC.Eligible V P) (x : Frankl.SignedFC.Adds V P y)
+  (e : ∀ i ∈ Frankl.AtomFC.covered P, y i = z i) : Frankl.SignedFC.Adds V P fun i => 2 ^ V.card * z i
+Frankl.NeutralFC.switch_sum.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {j : α} {z : α → ℤ}
+  {g : α → α} (d : Frankl.AtomFC.Deletable P) (m : Frankl.AtomFC.Matching P g)
+  (a : ∀ i ∈ Frankl.AtomFC.covered P, z i + z (g i) = 0) (u : j ∈ Frankl.AtomFC.covered P) :
+  ∑ i ∈ Frankl.AtomFC.covered P, ↑(-z i).toNat * Frankl.NeutralFC.switch i (g i) j = z j
+Frankl.NeutralFC.Eligible.switch_layer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {i j : α} [Infinite α] (h : Frankl.NeutralFC.Eligible V P) (m : Frankl.AtomFC.Mate P i j) :
+  Frankl.SignedFC.Adds V P (Frankl.SignedFC.bias (Frankl.AtomFC.layer V (Frankl.AtomFC.covered P) i j))
+Frankl.NeutralFC.layer_value.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i j l : α}
+  (h : Frankl.NeutralFC.Eligible V P) (m : Frankl.AtomFC.Mate P i j) (v : l ∈ Frankl.AtomFC.covered P) :
+  Frankl.SignedFC.bias (Frankl.AtomFC.layer V (Frankl.AtomFC.covered P) i j) l =
+    ↑(Frankl.AtomFC.scale (Frankl.AtomFC.covered P)) * Frankl.NeutralFC.switch i j l
+Frankl.NeutralFC.Eligible.power.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {z : α → ℤ} [Infinite α] (h : Frankl.NeutralFC.Eligible V P) (a : Frankl.NeutralFC.Neutral P z) :
+  Frankl.SignedFC.Adds V P fun i => 2 ^ (V.card + ((Frankl.AtomFC.covered P).card - 2)) * z i
+Frankl.NeutralFC.Eligible.reversible.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {z : α → ℤ} [Infinite α] (h : Frankl.NeutralFC.Eligible V P) (a : Frankl.NeutralFC.Neutral P z)
+  (t : Frankl.SignedFC.Adds V P z) : Frankl.NeutralFC.BothWays V P z
+Frankl.NeutralFC.BothWays.add.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {z y : α → ℤ} (a : Frankl.NeutralFC.BothWays V P z) (b : Frankl.NeutralFC.BothWays V P y) :
+  Frankl.NeutralFC.BothWays V P fun i => z i + y i
+Frankl.NeutralFC.BothWays.neg.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z : α → ℤ}
+  (a : Frankl.NeutralFC.BothWays V P z) : Frankl.NeutralFC.BothWays V P fun i => -z i
+Frankl.NeutralFC.BothWays.sub.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {z y : α → ℤ} (a : Frankl.NeutralFC.BothWays V P z) (b : Frankl.NeutralFC.BothWays V P y) :
+  Frankl.NeutralFC.BothWays V P fun i => z i - y i
+Frankl.NeutralFC.BothWays.mul.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z : α → ℤ}
+  (a : Frankl.NeutralFC.BothWays V P z) (u : ℤ) : Frankl.NeutralFC.BothWays V P fun i => u * z i
+Frankl.NeutralFC.BothWays.congr.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {z y : α → ℤ} (a : Frankl.NeutralFC.BothWays V P z) (b : ∀ i ∈ V, z i = y i) : Frankl.NeutralFC.BothWays V P y
+Frankl.NeutralFC.BothWays.sum.{u_1, u_2} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {β : Type u_2} (J : Finset β) {w : β → α → ℤ} (a : ∀ j ∈ J, Frankl.NeutralFC.BothWays V P (w j)) :
+  Frankl.NeutralFC.BothWays V P fun i => ∑ j ∈ J, w j i
+Frankl.NeutralFC.odd_step.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z : α → ℤ}
+  {k : ℤ} (o : Odd k) (t : Frankl.NeutralFC.BothWays V P fun i => k * z i) {n : ℕ}
+  (w : Frankl.NeutralFC.BothWays V P fun i => 2 ^ n * z i) : Frankl.NeutralFC.BothWays V P z
+Frankl.NeutralFC.Eligible.odd.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z : α → ℤ}
+  [Infinite α] (h : Frankl.NeutralFC.Eligible V P) (a : Frankl.NeutralFC.Neutral P z) {k : ℤ} (o : Odd k)
+  (t : Frankl.NeutralFC.BothWays V P fun i => k * z i) : Frankl.NeutralFC.BothWays V P z
+Frankl.NeutralFC.self_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i : α} :
+  Frankl.AtomFC.Mate P i i ↔ {i} ∈ P
+Frankl.NeutralFC.in_free.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∈ Frankl.EqualFaces.free V P) : Frankl.AtomFC.Mate P i i
+Frankl.NeutralFC.free_covered.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (P : Frankl.CubeFamily α) :
+  Frankl.EqualFaces.free V P ⊆ Frankl.AtomFC.covered P
+Frankl.NeutralFC.free_paired.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (d : Frankl.AtomFC.Deletable P) (V : Finset α) : Frankl.NeutralFC.Paired P (Frankl.EqualFaces.free V P)
+Frankl.NeutralFC.Paired.remove.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {U W : Finset α}
+  (t : Frankl.NeutralFC.Paired P U) (a : Frankl.NeutralFC.Paired P W) : Frankl.NeutralFC.Paired P (U \ W)
+Frankl.NeutralFC.Paired.combine.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {U W : Finset α}
+  (t : Frankl.NeutralFC.Paired P U) (a : Frankl.NeutralFC.Paired P W) : Frankl.NeutralFC.Paired P (U ∪ W)
+Frankl.NeutralFC.pair_paired.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i j : α}
+  (d : Frankl.AtomFC.Deletable P) (m : Frankl.AtomFC.Mate P i j) : Frankl.NeutralFC.Paired P {i, j}
+Frankl.NeutralFC.covered_paired.{u_1} {α : Type u_1} [DecidableEq α] (P : Frankl.CubeFamily α) :
+  Frankl.NeutralFC.Paired P (Frankl.AtomFC.covered P)
+Frankl.NeutralFC.twins_paired.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α}
+  (d : Frankl.AtomFC.Deletable P) (V : Finset α) : Frankl.NeutralFC.Paired P (Frankl.NeutralFC.twinsOf V P)
+Frankl.NeutralFC.twins_split.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (P : Frankl.CubeFamily α) :
+  Frankl.NeutralFC.twinsOf V P ∪ Frankl.EqualFaces.free V P = Frankl.AtomFC.covered P
+Frankl.NeutralFC.twins_disjoint.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (P : Frankl.CubeFamily α) :
+  Disjoint (Frankl.NeutralFC.twinsOf V P) (Frankl.EqualFaces.free V P)
+Frankl.NeutralFC.twins_sub.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (P : Frankl.CubeFamily α) :
+  Frankl.NeutralFC.twinsOf V P ⊆ Frankl.AtomFC.covered P
+Frankl.NeutralFC.twins_mem.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i j : α}
+  (m : Frankl.AtomFC.Mate P i j) (e : i ≠ j) (V : Finset α) : i ∈ Frankl.NeutralFC.twinsOf V P
+Frankl.NeutralFC.twin_ne.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i j : α}
+  (h : Frankl.NeutralFC.Eligible V P) (m : Frankl.AtomFC.Mate P i j) (u : i ∈ Frankl.NeutralFC.twinsOf V P) : i ≠ j
+Frankl.NeutralFC.pick_pair.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {U V : Finset α}
+  (h : Frankl.NeutralFC.Eligible V P) (a : Frankl.NeutralFC.Paired P U) (b : U ⊆ Frankl.NeutralFC.twinsOf V P)
+  (v : U.Nonempty) : ∃ i j, Frankl.AtomFC.Mate P i j ∧ i ≠ j ∧ {i, j} ⊆ U
+Frankl.NeutralFC.pair_trace.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {Y : Finset α} {i j : α}
+  (d : Frankl.AtomFC.Deletable P) (m : Frankl.AtomFC.Mate P i j) (y : Y ∈ P) (s : Y ⊆ Frankl.AtomFC.covered P) :
+  Y ∩ {i, j} = ∅ ∨ Y ∩ {i, j} = {i, j}
+Frankl.NeutralFC.twins_even.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {U V : Finset α}
+  (h : Frankl.NeutralFC.Eligible V P) (a : Frankl.NeutralFC.Paired P U) (b : U ⊆ Frankl.NeutralFC.twinsOf V P) :
+  2 * (U.card / 2) = U.card
+Frankl.NeutralFC.box_bias.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {U W : Finset α} {i : α}
+  (t : Disjoint U W) (p : A ⊆ U.powerset) (q : B ⊆ W.powerset) (u : i ∈ U) :
+  Frankl.SignedFC.bias (Frankl.Restricted.box A B) i = ↑(Finset.card B) * Frankl.SignedFC.bias A i
+Frankl.NeutralFC.box_bias_right.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {U W : Finset α}
+  {i : α} (t : Disjoint U W) (p : A ⊆ U.powerset) (q : B ⊆ W.powerset) (u : i ∈ W) :
+  Frankl.SignedFC.bias (Frankl.Restricted.box A B) i = ↑(Finset.card A) * Frankl.SignedFC.bias B i
+Frankl.NeutralFC.BlockTest.product.{u_1} {α : Type u_1} [DecidableEq α] {A B P : Frankl.CubeFamily α} {U W : Finset α}
+  (a : Frankl.NeutralFC.BlockTest P U A) (b : Frankl.NeutralFC.BlockTest P W B) :
+  Frankl.NeutralFC.BlockTest P (U ∪ W) (Frankl.Restricted.box A B)
+Frankl.NeutralFC.Balanced.product.{u_1} {α : Type u_1} [DecidableEq α] {A B P : Frankl.CubeFamily α} {U W : Finset α}
+  (a : Frankl.NeutralFC.Balanced P U A) (b : Frankl.NeutralFC.Balanced P W B) (d : Disjoint U W) :
+  Frankl.NeutralFC.Balanced P (U ∪ W) (Frankl.Restricted.box A B)
+Frankl.NeutralFC.full_test.{u_1} {α : Type u_1} [DecidableEq α] (P : Frankl.CubeFamily α) (U : Finset α) :
+  Frankl.NeutralFC.BlockTest P U U.powerset
+Frankl.NeutralFC.cube_zero.{u_1} {α : Type u_1} [DecidableEq α] {U : Finset α} {i : α} (hi : i ∈ U) :
+  Frankl.SignedFC.bias U.powerset i = 0
+Frankl.NeutralFC.full_balanced.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {U : Finset α}
+  (d : Frankl.NeutralFC.Paired P U) : Frankl.NeutralFC.Balanced P U U.powerset
+Frankl.NeutralFC.empty_balanced.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {U : Finset α}
+  (d : Frankl.NeutralFC.Paired P U) : Frankl.NeutralFC.Balanced P U ∅
+Frankl.NeutralFC.pair_block.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {i j : α}
+  (d : Frankl.AtomFC.Deletable P) (m : Frankl.AtomFC.Mate P i j) (a : A ⊆ {i, j}.powerset) (u : {i, j} ∈ A)
+  (c : Frankl.LocalWeights.Joined A) : Frankl.NeutralFC.BlockTest P {i, j} A
+Frankl.NeutralFC.pair_balanced.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {i j : α}
+  (d : Frankl.AtomFC.Deletable P) (m : Frankl.AtomFC.Mate P i j) (a : Frankl.NeutralFC.BlockTest P {i, j} A)
+  (u : Frankl.SignedFC.bias A i + Frankl.SignedFC.bias A j = 0) : Frankl.NeutralFC.Balanced P {i, j} A
+Frankl.NeutralFC.states_closed.{u_1} {α : Type u_1} [DecidableEq α] (i j : α) :
+  Frankl.LocalWeights.Joined (Frankl.NeutralFC.states i j)
+Frankl.NeutralFC.states_size.{u_1} {α : Type u_1} [DecidableEq α] {i j : α} (e : i ≠ j) :
+  Finset.card (Frankl.NeutralFC.states i j) = 3
+Frankl.NeutralFC.states_part.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i j : α}
+  (d : Frankl.AtomFC.Deletable P) (m : Frankl.AtomFC.Mate P i j) :
+  Frankl.NeutralFC.BlockTest P {i, j} (Frankl.NeutralFC.states i j)
+Frankl.NeutralFC.states_value.{u_1} {α : Type u_1} [DecidableEq α] {i j : α} (e : i ≠ j) {l : α} (u : l ∈ {i, j}) :
+  Frankl.SignedFC.bias (Frankl.NeutralFC.states i j) l = if l = i then 1 else -1
+Frankl.NeutralFC.states_balanced.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i j : α}
+  (d : Frankl.AtomFC.Deletable P) (m : Frankl.AtomFC.Mate P i j) (e : i ≠ j) :
+  Frankl.NeutralFC.Balanced P {i, j} (Frankl.NeutralFC.states i j)
+Frankl.NeutralFC.odd_test.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {U V : Finset α}
+  (h : Frankl.NeutralFC.Eligible V P) (a : Frankl.NeutralFC.Paired P U) (b : U ⊆ Frankl.NeutralFC.twinsOf V P) :
+  ∃ B, Frankl.NeutralFC.Balanced P U B ∧ Odd (Finset.card B)
+Frankl.NeutralFC.Eligible.core.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (h : Frankl.NeutralFC.Eligible V P) : Frankl.NeutralFC.Region V P (Frankl.AtomFC.covered P)
+Frankl.NeutralFC.Eligible.extra.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (h : Frankl.NeutralFC.Eligible V P) (hi : i ∈ Frankl.AtomFC.leftOver V P) :
+  Frankl.NeutralFC.Region V P (Frankl.AtomFC.covered P ∪ {i})
+Frankl.NeutralFC.pad_inner.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {U V : Finset α} {i : α}
+  (d : U ⊆ V) (a : A ⊆ U.powerset) (u : i ∈ U) :
+  Frankl.SignedFC.bias (Frankl.SingleFace.padded U V A) i = Frankl.SignedFC.bias A i
+Frankl.NeutralFC.missed.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {U : Finset α} {i : α}
+  (a : A ⊆ U.powerset) (n : i ∉ U) : Frankl.SignedFC.bias A i = -↑(Finset.card A)
+Frankl.NeutralFC.bias_union.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} (t : Disjoint A B)
+  (i : α) : Frankl.SignedFC.bias (A ∪ B) i = Frankl.SignedFC.bias A i + Frankl.SignedFC.bias B i
+Frankl.NeutralFC.pad_outer.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {U V : Finset α} {i : α}
+  (d : U ⊆ V) (a : A ⊆ U.powerset) (u : i ∈ V) (n : i ∉ U) :
+  Frankl.SignedFC.bias (Frankl.SingleFace.padded U V A) i = 2 ^ U.card - ↑(Finset.card A)
+Frankl.NeutralFC.BlockTest.lift.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {U V : Finset α}
+  (a : Frankl.NeutralFC.BlockTest P U A) (h : Frankl.NeutralFC.Eligible V P) (b : Frankl.NeutralFC.Region V P U) :
+  Frankl.LocalWeights.Stable P (Frankl.SingleFace.padded U V A)
+Frankl.NeutralFC.BlockTest.inc.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {U V : Finset α}
+  [Infinite α] (a : Frankl.NeutralFC.BlockTest P U A) (h : Frankl.NeutralFC.Eligible V P)
+  (b : Frankl.NeutralFC.Region V P U) : Frankl.SignedFC.Adds V P (Frankl.SignedFC.bias (Frankl.SingleFace.padded U V A))
+Frankl.NeutralFC.Balanced.lift_bias.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {U V : Finset α}
+  (a : Frankl.NeutralFC.Balanced P U A) (b : Frankl.NeutralFC.Region V P U) :
+  Frankl.NeutralFC.Neutral P (Frankl.SignedFC.bias (Frankl.SingleFace.padded U V A))
+Frankl.NeutralFC.Balanced.both.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {U V : Finset α}
+  [Infinite α] (a : Frankl.NeutralFC.Balanced P U A) (h : Frankl.NeutralFC.Eligible V P)
+  (b : Frankl.NeutralFC.Region V P U) :
+  Frankl.NeutralFC.BothWays V P (Frankl.SignedFC.bias (Frankl.SingleFace.padded U V A))
+Frankl.NeutralFC.odd_empty.{u_1} {α : Type u_1} : Odd (Frankl.NeutralFC.gap ∅ ∅)
+Frankl.NeutralFC.odd_gap.{u_1} {α : Type u_1} {A : Frankl.CubeFamily α} {U : Finset α} (v : U.Nonempty)
+  (o : Odd (Finset.card A)) : Odd (Frankl.NeutralFC.gap U A)
+Frankl.NeutralFC.odd_bias.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} (o : Odd (Finset.card A))
+  (i : α) : Odd (Frankl.SignedFC.bias A i)
+Frankl.NeutralFC.odd_core.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (h : Frankl.NeutralFC.Eligible V P) :
+  ∃ A,
+    Frankl.NeutralFC.Balanced P (Frankl.NeutralFC.twinsOf V P) A ∧
+      Odd (Frankl.NeutralFC.gap (Frankl.NeutralFC.twinsOf V P) A) ∧
+        ∀ i ∈ Frankl.NeutralFC.twinsOf V P, Odd (Frankl.SignedFC.bias A i)
+Frankl.NeutralFC.with_free.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {V : Finset α}
+  (h : Frankl.NeutralFC.Eligible V P) (b : Frankl.NeutralFC.Balanced P (Frankl.NeutralFC.twinsOf V P) A) :
+  Frankl.NeutralFC.Balanced P (Frankl.AtomFC.covered P) (Frankl.Restricted.box A (Frankl.EqualFaces.free V P).powerset)
+Frankl.NeutralFC.free_gap.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {V : Finset α}
+  (a : A ⊆ (Frankl.NeutralFC.twinsOf V P).powerset) :
+  Frankl.NeutralFC.gap (Frankl.AtomFC.covered P) (Frankl.Restricted.box A (Frankl.EqualFaces.free V P).powerset) =
+    Frankl.NeutralFC.factor V P * Frankl.NeutralFC.gap (Frankl.NeutralFC.twinsOf V P) A
+Frankl.NeutralFC.free_bias.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (h : Frankl.NeutralFC.Eligible V P) (b : Frankl.NeutralFC.Balanced P (Frankl.NeutralFC.twinsOf V P) A)
+  (o : Odd (Frankl.NeutralFC.gap (Frankl.NeutralFC.twinsOf V P) A))
+  (f : ∀ i ∈ Frankl.NeutralFC.twinsOf V P, Odd (Frankl.SignedFC.bias A i)) (hi : i ∈ Frankl.EqualFaces.rest V P) :
+  ∃ w,
+    Frankl.SignedFC.bias
+        (Frankl.SingleFace.padded (Frankl.AtomFC.covered P) V
+          (Frankl.Restricted.box A (Frankl.EqualFaces.free V P).powerset))
+        i =
+      Frankl.NeutralFC.factor V P * (2 * w + 1)
+Frankl.NeutralFC.odd_block.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (h : Frankl.NeutralFC.Eligible V P) :
+  ∃ A,
+    Frankl.NeutralFC.Balanced P (Frankl.AtomFC.covered P) A ∧
+      (∃ w, Odd w ∧ Frankl.NeutralFC.gap (Frankl.AtomFC.covered P) A = Frankl.NeutralFC.factor V P * w) ∧
+        ∀ i ∈ Frankl.EqualFaces.rest V P,
+          ∃ r,
+            Frankl.SignedFC.bias (Frankl.SingleFace.padded (Frankl.AtomFC.covered P) V A) i =
+              Frankl.NeutralFC.factor V P * (2 * r + 1)
+Frankl.NeutralFC.outside_paired.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i : α}
+  (u : i ∉ Frankl.AtomFC.covered P) : Frankl.NeutralFC.Paired P {i}
+Frankl.NeutralFC.outer_gap.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∈ Frankl.AtomFC.leftOver V P) (b : Frankl.NeutralFC.Balanced P (Frankl.AtomFC.covered P) A) :
+  Frankl.NeutralFC.gap (Frankl.AtomFC.covered P ∪ {i}) (Frankl.Restricted.box A {i}.powerset) =
+    2 * Frankl.NeutralFC.gap (Frankl.AtomFC.covered P) A
+Frankl.NeutralFC.pair_of_lifts.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {V : Finset α} {i l : α}
+  (h : Frankl.NeutralFC.Eligible V P) (hi : i ∈ Frankl.AtomFC.leftOver V P)
+  (b : Frankl.NeutralFC.Balanced P (Frankl.AtomFC.covered P) A) (hl : l ∈ V) :
+  2 * Frankl.SignedFC.bias (Frankl.SingleFace.padded (Frankl.AtomFC.covered P) V A) l -
+      Frankl.SignedFC.bias
+        (Frankl.SingleFace.padded (Frankl.AtomFC.covered P ∪ {i}) V (Frankl.Restricted.box A {i}.powerset)) l =
+    2 * Frankl.NeutralFC.gap (Frankl.AtomFC.covered P) A * Frankl.NeutralFC.unitAt i l
+Frankl.NeutralFC.outside_neutral.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (hi : i ∈ Frankl.AtomFC.leftOver V P) : Frankl.NeutralFC.Neutral P (Frankl.NeutralFC.unitAt i)
+Frankl.NeutralFC.outside_step.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  [Infinite α] (h : Frankl.NeutralFC.Eligible V P) (hi : i ∈ Frankl.AtomFC.leftOver V P) :
+  Frankl.NeutralFC.BothWays V P fun l => 2 * Frankl.NeutralFC.factor V P * Frankl.NeutralFC.unitAt i l
+Frankl.NeutralFC.pair_inside.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i j : α}
+  (m : Frankl.AtomFC.Mate P i j) : {i, j} ⊆ Frankl.AtomFC.covered P
+Frankl.NeutralFC.pair_twins.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i j : α}
+  (m : Frankl.AtomFC.Mate P i j) (e : i ≠ j) (V : Finset α) : {i, j} ⊆ Frankl.NeutralFC.twinsOf V P
+Frankl.NeutralFC.without_twins.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {U V : Finset α}
+  (u : U ⊆ Frankl.NeutralFC.twinsOf V P) :
+  Frankl.NeutralFC.twinsOf V P \ U ∪ Frankl.EqualFaces.free V P = Frankl.AtomFC.covered P \ U
+Frankl.NeutralFC.odd_complement.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i j : α}
+  (h : Frankl.NeutralFC.Eligible V P) (m : Frankl.AtomFC.Mate P i j) (e : i ≠ j) :
+  ∃ B,
+    Frankl.NeutralFC.Balanced P (Frankl.AtomFC.covered P \ {i, j}) B ∧
+      ∃ w, Odd w ∧ ↑(Finset.card B) = Frankl.NeutralFC.factor V P * w
+Frankl.NeutralFC.neutral_switch.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i j : α}
+  (d : Frankl.AtomFC.Deletable P) (m : Frankl.AtomFC.Mate P i j) :
+  Frankl.NeutralFC.Neutral P (Frankl.NeutralFC.switch i j)
+Frankl.NeutralFC.fill_pair.{u_1} {α : Type u_1} [DecidableEq α] {A B P : Frankl.CubeFamily α} {i j : α}
+  (m : Frankl.AtomFC.Mate P i j) (b : Frankl.NeutralFC.Balanced P (Frankl.AtomFC.covered P \ {i, j}) B)
+  (a : Frankl.NeutralFC.Balanced P {i, j} A) :
+  Frankl.NeutralFC.Balanced P (Frankl.AtomFC.covered P) (Frankl.Restricted.box A B)
+Frankl.NeutralFC.exchange_value.{u_1} {α : Type u_1} [DecidableEq α] {B P : Frankl.CubeFamily α} {V : Finset α}
+  {i j : α} (h : Frankl.NeutralFC.Eligible V P) (m : Frankl.AtomFC.Mate P i j) (e : i ≠ j)
+  (b : Frankl.NeutralFC.Balanced P (Frankl.AtomFC.covered P \ {i, j}) B) {l : α} (u : l ∈ V) :
+  Frankl.SignedFC.bias
+        (Frankl.SingleFace.padded (Frankl.AtomFC.covered P) V (Frankl.Restricted.box (Frankl.NeutralFC.states j i) B))
+        l -
+      Frankl.SignedFC.bias
+        (Frankl.SingleFace.padded (Frankl.AtomFC.covered P) V (Frankl.Restricted.box (Frankl.NeutralFC.states i j) B))
+        l =
+    2 * ↑(Finset.card B) * Frankl.NeutralFC.switch i j l
+Frankl.NeutralFC.exchange_step.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i j : α}
+  [Infinite α] (h : Frankl.NeutralFC.Eligible V P) (m : Frankl.AtomFC.Mate P i j) :
+  Frankl.NeutralFC.BothWays V P fun l => 2 * Frankl.NeutralFC.factor V P * Frankl.NeutralFC.switch i j l
+Frankl.NeutralFC.even_transfer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z : α → ℤ}
+  [Infinite α] (h : Frankl.NeutralFC.Eligible V P) (a : Frankl.NeutralFC.Neutral P z) :
+  Frankl.NeutralFC.BothWays V P fun l => 2 * Frankl.NeutralFC.factor V P * z l
+Frankl.NeutralFC.Neutral.vanish.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {z : α → ℤ} (a : Frankl.NeutralFC.Neutral P z) (u : i ∈ Frankl.EqualFaces.free V P) : z i = 0
+Frankl.NeutralFC.factor_pos.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (P : Frankl.CubeFamily α) :
+  0 < Frankl.NeutralFC.factor V P
+Frankl.NeutralFC.Neutral.cancel.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {z y : α → ℤ} (h : Frankl.NeutralFC.Eligible V P) (a : Frankl.NeutralFC.Neutral P z) {k : ℤ} (t : k ≠ 0)
+  (e : ∀ i ∈ V, z i = k * y i) : Frankl.NeutralFC.Neutral P y
+Frankl.NeutralFC.divisible_transfer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {z : α → ℤ} [Infinite α] (h : Frankl.NeutralFC.Eligible V P) (a : Frankl.NeutralFC.Neutral P z)
+  (b : ∀ i ∈ Frankl.EqualFaces.rest V P, ∃ r, z i = 2 * Frankl.NeutralFC.factor V P * r) :
+  Frankl.NeutralFC.BothWays V P z
+Frankl.NeutralFC.OnGrid.sub.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z y : α → ℤ}
+  (a : Frankl.NeutralFC.OnGrid V P z) (b : Frankl.NeutralFC.OnGrid V P y) :
+  Frankl.NeutralFC.OnGrid V P fun i => z i - y i
+Frankl.NeutralFC.OnGrid.mul.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z : α → ℤ}
+  (a : Frankl.NeutralFC.OnGrid V P z) (k : ℤ) : Frankl.NeutralFC.OnGrid V P fun i => k * z i
+Frankl.NeutralFC.singleton_product.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {S : Finset α}
+  (c : Frankl.LocalWeights.Joined H) (a : ∀ i ∈ S, {i} ∈ H) (r : Frankl.EqualFaces.AtMostHalf S H) :
+  ∃ B, H = Frankl.Restricted.box B S.powerset ∧ ∀ X ∈ B, Disjoint X S
+Frankl.NeutralFC.singleton_factor.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {S : Finset α}
+  (c : Frankl.LocalWeights.Joined H) (a : ∀ i ∈ S, {i} ∈ H) (r : Frankl.EqualFaces.AtMostHalf S H) :
+  ∃ B,
+    Finset.card H = Finset.card B * 2 ^ S.card ∧
+      ∀ i ∉ S, Frankl.SignedFC.bias H i = 2 ^ S.card * Frankl.SignedFC.bias B i
+Frankl.NeutralFC.grid_required.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z : α → ℤ}
+  (h : Frankl.SignedFC.Attains V P z) (v : ∀ i ∈ Frankl.EqualFaces.free V P, z i = 0) : Frankl.NeutralFC.OnGrid V P z
+Frankl.NeutralFC.base_grid.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (h : Frankl.NeutralFC.Eligible V P) : Frankl.NeutralFC.OnGrid V P (Frankl.SignedFC.bias P)
+Frankl.NeutralFC.grid_transfer.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z : α → ℤ}
+  [Infinite α] (h : Frankl.NeutralFC.Eligible V P) (a : Frankl.NeutralFC.Neutral P z)
+  (g : Frankl.NeutralFC.OnGrid V P z) : Frankl.NeutralFC.BothWays V P z
+Frankl.NeutralFC.neutral_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z : α → ℤ}
+  [Infinite α] (h : Frankl.NeutralFC.Eligible V P) (a : Frankl.NeutralFC.Neutral P z) :
+  Frankl.SignedFC.Attains V P z ↔ Frankl.NeutralFC.OnGrid V P z
+Frankl.NeutralFC.adds_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {z : α → ℤ}
+  [Infinite α] (h : Frankl.NeutralFC.Eligible V P) (a : Frankl.NeutralFC.Neutral P z) :
+  Frankl.SignedFC.Adds V P z ↔ Frankl.NeutralFC.OnGrid V P z
+Frankl.NeutralFC.neutral_zero.{u_1} {α : Type u_1} [DecidableEq α] (P : Frankl.CubeFamily α) :
+  Frankl.NeutralFC.Neutral P fun x => 0
+Frankl.NeutralFC.grid_zero.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (P : Frankl.CubeFamily α) :
+  Frankl.NeutralFC.OnGrid V P fun x => 0
+Frankl.NeutralFC.Eligible.tie.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} [Infinite α]
+  (h : Frankl.NeutralFC.Eligible V P) : Frankl.SignedFC.Attains V P fun x => 0
+Frankl.NeutralFC.all_equal_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  [Infinite α] (p : P ⊆ V.powerset) (c : Frankl.LocalWeights.Joined P) :
+  (Frankl.SignedFC.Attains V P fun x => 0) ↔
+    ∃ H, Frankl.LocalWeights.Joined H ∧ H ∩ V.powerset = P ∧ Frankl.EqualFaces.AtMostHalf V H
+Frankl.NeutralFC.increments_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {z : α → ℤ} [Infinite α] (h : Frankl.NeutralFC.Eligible V P) :
+  Frankl.SignedFC.Adds V P z ↔ Frankl.SignedFC.Attains V P z
+Frankl.UniversalFC.Product23.one : Frankl.UniversalFC.Product23 0 1
+Frankl.UniversalFC.Product23.double {r x : ℕ} (h : Frankl.UniversalFC.Product23 r x) :
+  Frankl.UniversalFC.Product23 (r + 1) (2 * x)
+Frankl.UniversalFC.Product23.triple {r x : ℕ} (h : Frankl.UniversalFC.Product23 r x) :
+  Frankl.UniversalFC.Product23 (r + 1) (3 * x)
+Frankl.UniversalFC.Product23.cases {r x : ℕ} (h : Frankl.UniversalFC.Product23 (r + 1) x) :
+  ∃ y, Frankl.UniversalFC.Product23 r y ∧ (x = 2 * y ∨ x = 3 * y)
+Frankl.UniversalFC.Coins.scale {r x : ℕ} (h : Frankl.UniversalFC.Coins r x) (n : ℕ) : Frankl.UniversalFC.Coins r (n * x)
+Frankl.UniversalFC.Coins.base (n : ℕ) : Frankl.UniversalFC.Coins 0 n
+Frankl.UniversalFC.Coins.double {r x : ℕ} (h : Frankl.UniversalFC.Coins r x) : Frankl.UniversalFC.Coins (r + 1) (2 * x)
+Frankl.UniversalFC.Coins.triple {r x : ℕ} (h : Frankl.UniversalFC.Coins r x) : Frankl.UniversalFC.Coins (r + 1) (3 * x)
+Frankl.UniversalFC.Coins.small {r x a : ℕ} (h : Frankl.UniversalFC.Coins r x) (u : 2 ≤ a) (v : a ≤ 4) :
+  Frankl.UniversalFC.Coins (r + 1) (a * x)
+Frankl.UniversalFC.Coins.weaken {r x : ℕ} (h : Frankl.UniversalFC.Coins (r + 1) x) : Frankl.UniversalFC.Coins r x
+Frankl.UniversalFC.Coins.lower {r x : ℕ} (h : Frankl.UniversalFC.Coins r x) : Frankl.UniversalFC.Coins (r - 1) x
+Frankl.UniversalFC.Coins.extend {r x a : ℕ} (h : Frankl.UniversalFC.Coins (r - 1) x) (u : 2 ≤ a) (v : a ≤ 4) :
+  Frankl.UniversalFC.Coins r (a * x)
+Frankl.UniversalFC.Coins.delta {r x y a b : ℕ} (h : Frankl.UniversalFC.Coins r y)
+  (w : Frankl.UniversalFC.Coins (r - 1) (y - x)) (k : x ≤ y) (t : a = 0 ∨ 2 ≤ a) (u : a ≤ b) (v : b ≤ 4) :
+  Frankl.UniversalFC.Coins r (b * y - a * x)
+Frankl.UniversalFC.Coins.total.{u_2} {r : ℕ} {β : Type u_2} {f : β → ℕ} (D : Finset β)
+  (e : ∀ i ∈ D, Frankl.UniversalFC.Coins r (f i)) : Frankl.UniversalFC.Coins r (∑ i ∈ D, f i)
+Frankl.UniversalFC.Product23.minimal {r x : ℕ} (h : Frankl.UniversalFC.Product23 r x) : 2 ^ r ≤ x
+Frankl.UniversalFC.Coins.minimal {r x : ℕ} (h : Frankl.UniversalFC.Coins r x) : x = 0 ∨ 2 ^ r ≤ x
+Frankl.UniversalFC.last_product (r : ℕ) : Frankl.UniversalFC.Product23 r (3 ^ r)
+Frankl.UniversalFC.first_product (r : ℕ) : Frankl.UniversalFC.Product23 r (2 ^ r)
+Frankl.UniversalFC.Product23.split {r x : ℕ} (h : Frankl.UniversalFC.Product23 (r + 1) x) :
+  x = 3 ^ (r + 1) ∨ ∃ y, Frankl.UniversalFC.Product23 r y ∧ x = 2 * y
+Frankl.UniversalFC.reduce_iff {r x : ℕ} :
+  Frankl.UniversalFC.Coins (r + 1) x ↔ ∃ a, Frankl.UniversalFC.Coins r a ∧ (x = 2 * a ∨ x = 2 * a + 3 ^ (r + 1))
+Frankl.UniversalFC.three_odd (r : ℕ) : Odd (3 ^ r)
+Frankl.UniversalFC.width (r : ℕ) : 4 * 2 ^ r ≤ 3 ^ (r + 1) + 1
+Frankl.UniversalFC.above {r x : ℕ} (h : 3 ^ (r + 1) < x + 4 * 2 ^ r) : Frankl.UniversalFC.Coins r x
+Frankl.UniversalFC.last_gap {r x : ℕ} (h : 3 ^ (r + 1) = x + 4 * 2 ^ r) : ¬Frankl.UniversalFC.Coins r x
+Frankl.UniversalFC.conductor {r x : ℕ} : (∀ y ≥ x, Frankl.UniversalFC.Coins r y) ↔ 3 ^ (r + 1) < x + 4 * 2 ^ r
+Frankl.UniversalFC.both_in.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {U : Finset α} {i j : α}
+  (a : Frankl.NeutralFC.Paired P U) (v : i ∈ U) (m : Frankl.AtomFC.Mate P i j) : {i, j} ⊆ U
+Frankl.UniversalFC.Toggle.mono.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {U W : Finset α}
+  (t : Frankl.UniversalFC.Toggle P U A) (v : W ⊆ U) : Frankl.UniversalFC.Toggle P W A
+Frankl.UniversalFC.Toggle.restrict.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {U W : Finset α}
+  (t : Frankl.UniversalFC.Toggle P U A) (v : W ⊆ U) (p : Frankl.NeutralFC.Paired P W) :
+  Frankl.UniversalFC.Toggle P W (A ∩ W.powerset)
+Frankl.UniversalFC.Toggle.section.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {U : Finset α}
+  (t : Frankl.UniversalFC.Toggle P U A) (p : Frankl.NeutralFC.Paired P U) (Z : Finset α) :
+  Frankl.UniversalFC.Toggle P U (Frankl.LocalWeights.fibre A U Z)
+Frankl.UniversalFC.Toggle.remove.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {X U W : Finset α}
+  (t : Frankl.UniversalFC.Toggle P U A) (d : Frankl.AtomFC.Deletable P) (v : W ⊆ U) (p : Frankl.NeutralFC.Paired P W)
+  (b : W ⊆ Frankl.AtomFC.covered P) (x : X ∈ A) : X \ W ∈ A
+Frankl.UniversalFC.Toggle.product.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {U W : Finset α}
+  (t : Frankl.UniversalFC.Toggle P U A) (d : Frankl.AtomFC.Deletable P) (p : Frankl.NeutralFC.Paired P U)
+  (b : U ⊆ Frankl.AtomFC.covered P) (v : W ⊆ U) (q : Frankl.NeutralFC.Paired P W) (f : A ⊆ U.powerset) :
+  A = Frankl.Restricted.box (A ∩ W.powerset) (A ∩ (U \ W).powerset)
+Frankl.UniversalFC.Toggle.count.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {U W : Finset α}
+  (t : Frankl.UniversalFC.Toggle P U A) (d : Frankl.AtomFC.Deletable P) (p : Frankl.NeutralFC.Paired P U)
+  (b : U ⊆ Frankl.AtomFC.covered P) (v : W ⊆ U) (q : Frankl.NeutralFC.Paired P W) (f : A ⊆ U.powerset) :
+  Finset.card A = (A ∩ W.powerset).card * (A ∩ (U \ W).powerset).card
+Frankl.UniversalFC.Toggle.empty_mem.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {U : Finset α}
+  (t : Frankl.UniversalFC.Toggle P U A) (d : Frankl.AtomFC.Deletable P) (p : Frankl.NeutralFC.Paired P U)
+  (b : U ⊆ Frankl.AtomFC.covered P) (f : A ⊆ U.powerset) (n : Finset.Nonempty A) : ∅ ∈ A
+Frankl.UniversalFC.Toggle.one_pair.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {U : Finset α}
+  {i j : α} (t : Frankl.UniversalFC.Toggle P U A) (d : Frankl.AtomFC.Deletable P) (p : Frankl.NeutralFC.Paired P U)
+  (b : U ⊆ Frankl.AtomFC.covered P) (f : A ⊆ U.powerset) (m : Frankl.AtomFC.Mate P i j) (u : i ∈ U) :
+  ((A ∩ {i, j}.powerset).card = 0 ∨ 2 ≤ (A ∩ {i, j}.powerset).card) ∧ (A ∩ {i, j}.powerset).card ≤ 4
+Frankl.UniversalFC.half_sub_pair.{u_1} {α : Type u_1} [DecidableEq α] {U : Finset α} {i j : α} (u : {i, j} ⊆ U)
+  (e : i ≠ j) : U.card / 2 = (U \ {i, j}).card / 2 + 1
+Frankl.UniversalFC.nested_products.{u_1} {α : Type u_1} [DecidableEq α] {A B P : Frankl.CubeFamily α} {U V : Finset α}
+  (h : Frankl.NeutralFC.Eligible V P) (a : Frankl.UniversalFC.Toggle P U A) (b : Frankl.UniversalFC.Toggle P U B)
+  (f : A ⊆ B) (g : B ⊆ U.powerset) (p : Frankl.NeutralFC.Paired P U) (w : U ⊆ Frankl.NeutralFC.twinsOf V P) :
+  Frankl.UniversalFC.Coins (U.card / 2) (Finset.card B) ∧
+    Frankl.UniversalFC.Coins (U.card / 2 - 1) (Finset.card B - Finset.card A)
+Frankl.UniversalFC.all_singletons.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {U V : Finset α}
+  (h : Frankl.NeutralFC.Eligible V P) (a : Frankl.UniversalFC.Toggle P U A) (p : Frankl.NeutralFC.Paired P U)
+  (v : Frankl.EqualFaces.free V P ⊆ U) (b : U ⊆ Frankl.AtomFC.covered P) (f : A ⊆ U.powerset) (n : Finset.Nonempty A) :
+  A ∩ (Frankl.EqualFaces.free V P).powerset = (Frankl.EqualFaces.free V P).powerset
+Frankl.UniversalFC.remove_free.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {U V : Finset α}
+  (h : Frankl.NeutralFC.Eligible V P) (a : Frankl.UniversalFC.Toggle P U A) (p : Frankl.NeutralFC.Paired P U)
+  (v : Frankl.EqualFaces.free V P ⊆ U) (b : U ⊆ Frankl.AtomFC.covered P) (f : A ⊆ U.powerset) :
+  Finset.card A = 2 ^ (Frankl.EqualFaces.free V P).card * (A ∩ (U \ Frankl.EqualFaces.free V P).powerset).card
+Frankl.UniversalFC.Multiple.zero (k r : ℕ) : Frankl.UniversalFC.Multiple k r 0
+Frankl.UniversalFC.Multiple.add {r k x y : ℕ} (a : Frankl.UniversalFC.Multiple k r x)
+  (b : Frankl.UniversalFC.Multiple k r y) : Frankl.UniversalFC.Multiple k r (x + y)
+Frankl.UniversalFC.Multiple.total.{u_2} {r k : ℕ} {β : Type u_2} {f : β → ℕ} (D : Finset β)
+  (e : ∀ i ∈ D, Frankl.UniversalFC.Multiple k r (f i)) : Frankl.UniversalFC.Multiple k r (∑ i ∈ D, f i)
+Frankl.UniversalFC.internal_difference.{u_1} {α : Type u_1} [DecidableEq α] {A B P : Frankl.CubeFamily α}
+  {U V : Finset α} (h : Frankl.NeutralFC.Eligible V P) (a : Frankl.UniversalFC.Toggle P U A)
+  (b : Frankl.UniversalFC.Toggle P U B) (f : A ⊆ B) (g : B ⊆ U.powerset) (p : Frankl.NeutralFC.Paired P U)
+  (v : Frankl.EqualFaces.free V P ⊆ U) (u : U ⊆ Frankl.AtomFC.covered P) :
+  Frankl.UniversalFC.Multiple (2 ^ (Frankl.EqualFaces.free V P).card) ((U \ Frankl.EqualFaces.free V P).card / 2 - 1)
+    (Finset.card B - Finset.card A)
+Frankl.UniversalFC.sections_sub.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {Z U : Finset α}
+  (f : A ⊆ B) : Frankl.LocalWeights.fibre A U Z ⊆ Frankl.LocalWeights.fibre B U Z
+Frankl.UniversalFC.sections_card.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} (f : A ⊆ B)
+  (U : Finset α) : ∑ Z ∈ Finset.image (fun x => x \ U) B, (Frankl.LocalWeights.fibre A U Z).card = Finset.card A
+Frankl.UniversalFC.count_difference.{u_1} {α : Type u_1} [DecidableEq α] {A B P : Frankl.CubeFamily α} {U V : Finset α}
+  (h : Frankl.NeutralFC.Eligible V P) (a : Frankl.UniversalFC.Toggle P U A) (b : Frankl.UniversalFC.Toggle P U B)
+  (f : A ⊆ B) (p : Frankl.NeutralFC.Paired P U) (v : Frankl.EqualFaces.free V P ⊆ U) (u : U ⊆ Frankl.AtomFC.covered P) :
+  Frankl.UniversalFC.Multiple (2 ^ (Frankl.EqualFaces.free V P).card) ((U \ Frankl.EqualFaces.free V P).card / 2 - 1)
+    (Finset.card B - Finset.card A)
+Frankl.UniversalFC.absent_sub.{u_1} {α : Type u_1} [DecidableEq α] (H : Frankl.CubeFamily α) (T : Finset α) :
+  Frankl.UniversalFC.absent H T ⊆ Frankl.UniversalFC.drop H T
+Frankl.UniversalFC.drop_card.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {U : Finset α}
+  (c : Frankl.LocalWeights.Joined H) (t : U ∈ H) : (Frankl.UniversalFC.drop H U).card = {x ∈ H | U ⊆ x}.card
+Frankl.UniversalFC.full_cols.{u_1} {α : Type u_1} [DecidableEq α] (H : Frankl.CubeFamily α) (i j : α) :
+  {x ∈ H | {i, j} ⊆ x} = Frankl.DenseFC.col H i ∩ Frankl.DenseFC.col H j
+Frankl.UniversalFC.empty_cols.{u_1} {α : Type u_1} [DecidableEq α] (H : Frankl.CubeFamily α) (i j : α) :
+  Frankl.UniversalFC.absent H {i, j} = H \ (Frankl.DenseFC.col H i ∪ Frankl.DenseFC.col H j)
+Frankl.UniversalFC.slack_eq.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {i j : α}
+  (c : Frankl.LocalWeights.Joined H) (t : {i, j} ∈ H) :
+  Frankl.SignedFC.bias H i + Frankl.SignedFC.bias H j =
+    2 * ↑((Frankl.UniversalFC.drop H {i, j}).card - (Frankl.UniversalFC.absent H {i, j}).card)
+Frankl.UniversalFC.slack_nonneg.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {i j : α}
+  (c : Frankl.LocalWeights.Joined H) (t : {i, j} ∈ H) : 0 ≤ Frankl.SignedFC.bias H i + Frankl.SignedFC.bias H j
+Frankl.UniversalFC.toggle_if_tight.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {U : Finset α}
+  (c : Frankl.LocalWeights.Joined H) (f : P ⊆ H)
+  (u : ∀ i ∈ U, ∀ (j : α), Frankl.AtomFC.Mate P i j → Frankl.SignedFC.bias H i + Frankl.SignedFC.bias H j = 0) :
+  Frankl.UniversalFC.Toggle P U H
+Frankl.UniversalFC.Toggle.absent_side.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {U W : Finset α}
+  (t : Frankl.UniversalFC.Toggle P U H) (p : Frankl.NeutralFC.Paired P U) (d : Disjoint U W) :
+  Frankl.UniversalFC.Toggle P U (Frankl.UniversalFC.absent H W)
+Frankl.UniversalFC.Toggle.drop_side.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {U W : Finset α}
+  (t : Frankl.UniversalFC.Toggle P U H) (p : Frankl.NeutralFC.Paired P U) (d : Disjoint U W) :
+  Frankl.UniversalFC.Toggle P U (Frankl.UniversalFC.drop H W)
+Frankl.UniversalFC.admissible_unit.{u_1} {α : Type u_1} [DecidableEq α] (P : Frankl.CubeFamily α) (i : α) :
+  Frankl.UniversalFC.Admissible P (Frankl.NeutralFC.unitAt i)
+Frankl.UniversalFC.admissible_needed.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {z : α → ℤ} (e : Frankl.SignedFC.Attains V P z) (p : P ⊆ V.powerset) : Frankl.UniversalFC.Admissible P z
+Frankl.UniversalFC.free_complement.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {U V : Finset α}
+  (w : U ⊆ Frankl.NeutralFC.twinsOf V P) : Frankl.EqualFaces.free V P ⊆ Frankl.AtomFC.covered P \ U
+Frankl.UniversalFC.after_pair.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i j : α}
+  (u : {i, j} ⊆ Frankl.NeutralFC.twinsOf V P) (e : i ≠ j) :
+  ((Frankl.AtomFC.covered P \ {i, j}) \ Frankl.EqualFaces.free V P).card / 2 - 1 = Frankl.UniversalFC.pairCount V P - 2
+Frankl.UniversalFC.single_pair_sum.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {i j : α} {z : α → ℤ} (h : Frankl.NeutralFC.Eligible V P) (m : Frankl.AtomFC.Mate P i j) (e : i ≠ j)
+  (w : Frankl.SignedFC.Attains V P z)
+  (a : ∀ l ∈ Frankl.AtomFC.covered P \ {i, j}, ∀ (k : α), Frankl.AtomFC.Mate P l k → z l + z k = 0) :
+  ∃ x,
+    Frankl.UniversalFC.Coins (Frankl.UniversalFC.pairCount V P - 2) x ∧ z i + z j = 2 * Frankl.NeutralFC.factor V P * ↑x
+Frankl.UniversalFC.pairs_positive.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (h : Frankl.NeutralFC.Eligible V P) : 0 < Frankl.UniversalFC.pairCount V P ↔ (Frankl.NeutralFC.twinsOf V P).Nonempty
+Frankl.UniversalFC.some_pair.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (h : Frankl.NeutralFC.Eligible V P) (p : 0 < Frankl.UniversalFC.pairCount V P) :
+  ∃ i j, Frankl.AtomFC.Mate P i j ∧ i ≠ j ∧ {i, j} ⊆ Frankl.NeutralFC.twinsOf V P
+Frankl.UniversalFC.pair_needed.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {n : ℕ}
+  (h : Frankl.NeutralFC.Eligible V P) (p : 0 < Frankl.UniversalFC.pairCount V P)
+  (u : Frankl.UniversalFC.Universal V P n) :
+  Frankl.UniversalFC.Multiple (2 * 2 ^ (Frankl.EqualFaces.free V P).card) (Frankl.UniversalFC.pairCount V P - 2) n
+Frankl.UniversalFC.binary_size.{u_1} {α : Type u_1} [DecidableEq α] (i j : α) :
+  Finset.card (Frankl.UniversalFC.binary i j) = 2
+Frankl.UniversalFC.binary_bias.{u_1} {α : Type u_1} [DecidableEq α] {U : Finset α} {i : α} (u : i ∈ U) :
+  Frankl.SignedFC.bias {∅, U} i = 0
+Frankl.UniversalFC.binary_balanced.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i j : α}
+  (d : Frankl.AtomFC.Deletable P) (m : Frankl.AtomFC.Mate P i j) :
+  Frankl.NeutralFC.Balanced P {i, j} (Frankl.UniversalFC.binary i j)
+Frankl.UniversalFC.choose_shape.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {U V : Finset α} {x : ℕ}
+  (h : Frankl.NeutralFC.Eligible V P) (a : Frankl.NeutralFC.Paired P U) (b : U ⊆ Frankl.NeutralFC.twinsOf V P)
+  (w : Frankl.UniversalFC.Product23 (U.card / 2) x) : ∃ A, Frankl.NeutralFC.Balanced P U A ∧ Finset.card A = x
+Frankl.UniversalFC.with_binary.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {U V : Finset α} {x n : ℕ}
+  (h : Frankl.NeutralFC.Eligible V P) (a : Frankl.NeutralFC.Paired P U) (b : U ⊆ Frankl.NeutralFC.twinsOf V P)
+  (k : n ≤ U.card / 2) (w : Frankl.UniversalFC.Product23 (U.card / 2 - n) x) :
+  ∃ A, Frankl.NeutralFC.Balanced P U A ∧ Finset.card A = 2 ^ n * x ∧ ∀ l ∈ U, 2 ^ n ∣ Frankl.SignedFC.bias A l
+Frankl.UniversalFC.Pays.product.{u_1} {α : Type u_1} [DecidableEq α] {A B P : Frankl.CubeFamily α} {U W : Finset α}
+  {i : α} {q : ℤ} (a : Frankl.UniversalFC.Pays P U A i q) (b : Frankl.NeutralFC.Balanced P W B) (d : Disjoint U W) :
+  Frankl.UniversalFC.Pays P (U ∪ W) (Frankl.Restricted.box A B) i (q * ↑(Finset.card B))
+Frankl.UniversalFC.Pays.cast.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {U : Finset α} {i : α}
+  {q : ℤ} (a : Frankl.UniversalFC.Pays P U A i q) {t : ℤ} (u : q = t) : Frankl.UniversalFC.Pays P U A i t
+Frankl.UniversalFC.mandatory.{u_1} {α : Type u_1} [DecidableEq α] (P : Frankl.CubeFamily α) (U : Finset α) :
+  Frankl.NeutralFC.BlockTest P U {U}
+Frankl.UniversalFC.mandatory_bias.{u_1} {α : Type u_1} [DecidableEq α] {U : Finset α} {l : α} (v : l ∈ U) :
+  Frankl.SignedFC.bias {U} l = 1
+Frankl.UniversalFC.mandatory_single.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i : α}
+  (d : Frankl.AtomFC.Deletable P) (m : Frankl.AtomFC.Mate P i i) : Frankl.UniversalFC.Pays P {i} {{i}} i 1
+Frankl.UniversalFC.endpoints.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i j l k : α}
+  (d : Frankl.AtomFC.Deletable P) (m : Frankl.AtomFC.Mate P i j) (e : i ≠ j) (u : l ∈ {i, j})
+  (t : Frankl.AtomFC.Mate P l k) : Frankl.NeutralFC.unitAt i l + Frankl.NeutralFC.unitAt i k = 1
+Frankl.UniversalFC.mandatory_pair.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i j : α}
+  (d : Frankl.AtomFC.Deletable P) (m : Frankl.AtomFC.Mate P i j) (e : i ≠ j) :
+  Frankl.UniversalFC.Pays P {i, j} {{i, j}} i 2
+Frankl.UniversalFC.augment.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {Z U : Finset α} {i : α}
+  {q : ℤ} (a : Frankl.NeutralFC.Balanced P U A) (b : ∅ ∈ A) (n : Z ∉ A) (s : Z ⊆ U) (c : ∀ X ∈ A, Z ∪ X ∈ insert Z A)
+  (u : i ∈ U)
+  (g :
+    ∀ l ∈ U,
+      ∀ (k : α),
+        Frankl.AtomFC.Mate P l k →
+          Frankl.SignedFC.bias {Z} l + Frankl.SignedFC.bias {Z} k =
+            q * (Frankl.NeutralFC.unitAt i l + Frankl.NeutralFC.unitAt i k)) :
+  Frankl.UniversalFC.Pays P U (insert Z A) i q
+Frankl.UniversalFC.missing_bias.{u_1} {α : Type u_1} [DecidableEq α] {U : Finset α} {i : α} (u : i ∉ U) :
+  Frankl.SignedFC.bias {U} i = -1
+Frankl.UniversalFC.extra_closed.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} (i j k l : α)
+  (x : X ∈ Frankl.Restricted.box (Frankl.UniversalFC.binary i j) (Frankl.UniversalFC.binary k l)) :
+  {i, j} ∪ {k} ∪ X ∈
+    insert ({i, j} ∪ {k}) (Frankl.Restricted.box (Frankl.UniversalFC.binary i j) (Frankl.UniversalFC.binary k l))
+Frankl.UniversalFC.extra_new.{u_1} {α : Type u_1} [DecidableEq α] {i j k l : α} (f : k ≠ l)
+  (s : Disjoint {i, j} {k, l}) :
+  {i, j} ∪ {k} ∉ Frankl.Restricted.box (Frankl.UniversalFC.binary i j) (Frankl.UniversalFC.binary k l)
+Frankl.UniversalFC.five_rows.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i j k l : α}
+  (d : Frankl.AtomFC.Deletable P) (m : Frankl.AtomFC.Mate P i j) (e : i ≠ j) (n : Frankl.AtomFC.Mate P k l) (f : k ≠ l)
+  (s : Disjoint {i, j} {k, l}) : ∃ A, Frankl.UniversalFC.Pays P ({i, j} ∪ {k, l}) A i 2 ∧ Finset.card A = 5
+Frankl.UniversalFC.paying_twins.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i j : α}
+  {x : ℕ} (h : Frankl.NeutralFC.Eligible V P) (m : Frankl.AtomFC.Mate P i j) (e : i ≠ j)
+  (w : Frankl.UniversalFC.Product23 (Frankl.UniversalFC.pairCount V P - 2) x) :
+  ∃ A, Frankl.UniversalFC.Pays P (Frankl.NeutralFC.twinsOf V P) A i (2 * ↑x)
+Frankl.UniversalFC.paying_covered.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α} {V : Finset α}
+  {i : α} {q : ℤ} (h : Frankl.NeutralFC.Eligible V P)
+  (a : Frankl.UniversalFC.Pays P (Frankl.NeutralFC.twinsOf V P) A i q) :
+  Frankl.UniversalFC.Pays P (Frankl.AtomFC.covered P) (Frankl.Restricted.box A (Frankl.EqualFaces.free V P).powerset) i
+    (q * Frankl.NeutralFC.factor V P)
+Frankl.UniversalFC.Pays.neutral_difference.{u_1} {α : Type u_1} [DecidableEq α] {A P : Frankl.CubeFamily α}
+  {V : Finset α} {i : α} {q : ℤ} (h : Frankl.NeutralFC.Eligible V P)
+  (a : Frankl.UniversalFC.Pays P (Frankl.AtomFC.covered P) A i q) :
+  Frankl.NeutralFC.Neutral P fun l =>
+    q * Frankl.NeutralFC.unitAt i l - Frankl.SignedFC.bias (Frankl.SingleFace.padded (Frankl.AtomFC.covered P) V A) l
+Frankl.UniversalFC.add_difference.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  [Infinite α] (h : Frankl.NeutralFC.Eligible V P) {y z : α → ℤ} (b : Frankl.SignedFC.Adds V P y)
+  (v : Frankl.NeutralFC.Neutral P fun l => z l - y l) (u : Frankl.NeutralFC.OnGrid V P z)
+  (w : Frankl.NeutralFC.OnGrid V P y) : Frankl.SignedFC.Adds V P z
+Frankl.UniversalFC.grid_even.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (P : Frankl.CubeFamily α) {z : α → ℤ}
+  (u : ∀ i ∈ Frankl.EqualFaces.rest V P, 2 * Frankl.NeutralFC.factor V P ∣ z i) : Frankl.NeutralFC.OnGrid V P z
+Frankl.UniversalFC.grid_scaled.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {q : ℤ}
+  (u : 2 * Frankl.NeutralFC.factor V P ∣ q) (z : α → ℤ) : Frankl.NeutralFC.OnGrid V P fun i => q * z i
+Frankl.UniversalFC.pair_ray.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i j : α}
+  {x : ℕ} [Infinite α] (h : Frankl.NeutralFC.Eligible V P) (m : Frankl.AtomFC.Mate P i j) (e : i ≠ j)
+  (w : Frankl.UniversalFC.Product23 (Frankl.UniversalFC.pairCount V P - 2) x) :
+  Frankl.SignedFC.Adds V P fun l => 2 * Frankl.NeutralFC.factor V P * ↑x * Frankl.NeutralFC.unitAt i l
+Frankl.UniversalFC.singleton_set.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {i : α}
+  (d : Frankl.AtomFC.Deletable P) (m : Frankl.AtomFC.Mate P i i) : Frankl.NeutralFC.Paired P {i}
+Frankl.UniversalFC.singleton_count.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (u : i ∈ Frankl.EqualFaces.free V P) : 2 * 2 ^ ((Frankl.EqualFaces.free V P).card - 1) = Frankl.NeutralFC.factor V P
+Frankl.UniversalFC.free_test.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (h : Frankl.NeutralFC.Eligible V P) (u : i ∈ Frankl.EqualFaces.free V P) :
+  ∃ A,
+    Frankl.UniversalFC.Pays P (Frankl.EqualFaces.free V P) A i (2 ^ ((Frankl.EqualFaces.free V P).card - 1)) ∧
+      Finset.card A = 2 ^ ((Frankl.EqualFaces.free V P).card - 1)
+Frankl.UniversalFC.combine_free.{u_1} {α : Type u_1} [DecidableEq α] {A B P : Frankl.CubeFamily α} {V : Finset α}
+  {i : α} {q : ℤ} (a : Frankl.UniversalFC.Pays P (Frankl.EqualFaces.free V P) A i q)
+  (b : Frankl.NeutralFC.Balanced P (Frankl.NeutralFC.twinsOf V P) B) :
+  Frankl.UniversalFC.Pays P (Frankl.AtomFC.covered P) (Frankl.Restricted.box A B) i (q * ↑(Finset.card B))
+Frankl.UniversalFC.bias_free_scale.{u_1} {α : Type u_1} [DecidableEq α] {A B P : Frankl.CubeFamily α} {V : Finset α}
+  {i : α} {q : ℤ} {x : ℕ} (h : Frankl.NeutralFC.Eligible V P)
+  (a : Frankl.UniversalFC.Pays P (Frankl.EqualFaces.free V P) A i q)
+  (b : Frankl.NeutralFC.Balanced P (Frankl.NeutralFC.twinsOf V P) B) (n : Finset.card A = x) {l : α}
+  (t : l ∈ Frankl.NeutralFC.twinsOf V P) :
+  Frankl.SignedFC.bias (Frankl.SingleFace.padded (Frankl.AtomFC.covered P) V (Frankl.Restricted.box A B)) l =
+    ↑x * Frankl.SignedFC.bias B l
+Frankl.UniversalFC.single_grid.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (u : i ∈ Frankl.EqualFaces.free V P) (q : ℤ) : Frankl.NeutralFC.OnGrid V P fun l => q * Frankl.NeutralFC.unitAt i l
+Frankl.UniversalFC.pair_core_size.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (h : Frankl.NeutralFC.Eligible V P) (p : 0 < Frankl.UniversalFC.pairCount V P) :
+  2 * Frankl.NeutralFC.factor V P ∣ 2 ^ (Frankl.AtomFC.covered P).card
+Frankl.UniversalFC.four_copies.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {n : ℕ} (u : i ∈ Frankl.EqualFaces.free V P) (k : n ≤ 2) :
+  ↑(2 ^ (2 - n)) * 2 ^ ((Frankl.EqualFaces.free V P).card - 1) * 2 ^ n = 2 * Frankl.NeutralFC.factor V P
+Frankl.UniversalFC.singleton_ray.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {x : ℕ} [Infinite α] (h : Frankl.NeutralFC.Eligible V P) (u : i ∈ Frankl.EqualFaces.free V P)
+  (p : 0 < Frankl.UniversalFC.pairCount V P)
+  (w : Frankl.UniversalFC.Product23 (Frankl.UniversalFC.pairCount V P - 2) x) :
+  Frankl.SignedFC.Adds V P fun l => 2 * Frankl.NeutralFC.factor V P * ↑x * Frankl.NeutralFC.unitAt i l
+Frankl.UniversalFC.coefficients.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {z : α → ℤ}
+  (d : Frankl.AtomFC.Deletable P) (a : Frankl.UniversalFC.Admissible P z) :
+  ∃ w, Frankl.NeutralFC.Neutral P fun i => z i - ↑(w i)
+Frankl.UniversalFC.combination.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {n : ℕ}
+  (r : ∀ i ∈ Frankl.AtomFC.covered P, Frankl.SignedFC.Adds V P fun l => ↑n * Frankl.NeutralFC.unitAt i l) (w : α → ℕ) :
+  Frankl.SignedFC.Adds V P fun l => ↑n * if l ∈ Frankl.AtomFC.covered P then ↑(w l) else 0
+Frankl.UniversalFC.of_rays.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {n : ℕ}
+  [Infinite α] (h : Frankl.NeutralFC.Eligible V P) (g : ∀ (u : α → ℤ), Frankl.NeutralFC.OnGrid V P fun l => ↑n * u l)
+  (r : ∀ i ∈ Frankl.AtomFC.covered P, Frankl.SignedFC.Adds V P fun l => ↑n * Frankl.NeutralFC.unitAt i l) :
+  Frankl.UniversalFC.Universal V P n
+Frankl.UniversalFC.generator_works.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {x : ℕ}
+  [Infinite α] (h : Frankl.NeutralFC.Eligible V P) (p : 0 < Frankl.UniversalFC.pairCount V P)
+  (w : Frankl.UniversalFC.Product23 (Frankl.UniversalFC.pairCount V P - 2) x) :
+  Frankl.UniversalFC.Universal V P (2 * 2 ^ (Frankl.EqualFaces.free V P).card * x)
+Frankl.UniversalFC.Universal.zero.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  [Infinite α] (h : Frankl.NeutralFC.Eligible V P) : Frankl.UniversalFC.Universal V P 0
+Frankl.UniversalFC.Universal.add.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {x y : ℕ}
+  [Infinite α] (h : Frankl.NeutralFC.Eligible V P) (a : Frankl.UniversalFC.Universal V P x)
+  (b : Frankl.UniversalFC.Universal V P y) : Frankl.UniversalFC.Universal V P (x + y)
+Frankl.UniversalFC.pairs_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {n : ℕ}
+  [Infinite α] (h : Frankl.NeutralFC.Eligible V P) (p : 0 < Frankl.UniversalFC.pairCount V P) :
+  Frankl.UniversalFC.Universal V P n ↔
+    Frankl.UniversalFC.Multiple (2 * 2 ^ (Frankl.EqualFaces.free V P).card) (Frankl.UniversalFC.pairCount V P - 2) n
+Frankl.UniversalFC.no_pairs.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (h : Frankl.NeutralFC.Eligible V P) (u : Frankl.UniversalFC.pairCount V P = 0) :
+  Frankl.EqualFaces.free V P = Frankl.AtomFC.covered P
+Frankl.UniversalFC.single_divisor.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {n : ℕ}
+  (f : Frankl.UniversalFC.Universal V P n) : 2 ^ ((Frankl.EqualFaces.free V P).card - 1) ∣ n
+Frankl.UniversalFC.outside_grid.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {n : ℕ} (f : Frankl.UniversalFC.Universal V P n) (u : i ∈ Frankl.EqualFaces.rest V P) :
+  Frankl.NeutralFC.OnGrid V P fun l => ↑n * Frankl.NeutralFC.unitAt i l
+Frankl.UniversalFC.outside_divisor.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {n : ℕ} (f : Frankl.UniversalFC.Universal V P n) (u : i ∈ Frankl.EqualFaces.rest V P) :
+  2 ^ (Frankl.EqualFaces.free V P).card ∣ n
+Frankl.UniversalFC.outside_twice.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i j : α}
+  {n : ℕ} (f : Frankl.UniversalFC.Universal V P n) (u : i ∈ Frankl.EqualFaces.rest V P)
+  (v : j ∈ Frankl.EqualFaces.rest V P) (a : i ≠ j) : 2 ^ ((Frankl.EqualFaces.free V P).card + 1) ∣ n
+Frankl.UniversalFC.pure_needed.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {n : ℕ}
+  (f : Frankl.UniversalFC.Universal V P n) :
+  Frankl.UniversalFC.pureScale (Frankl.EqualFaces.free V P).card (Frankl.EqualFaces.rest V P).card ∣ n
+Frankl.UniversalFC.pure_free (s t : ℕ) : 2 ^ (s - 1) ∣ Frankl.UniversalFC.pureScale s t
+Frankl.UniversalFC.pure_grid.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {n : ℕ}
+  (d : Frankl.UniversalFC.pureScale (Frankl.EqualFaces.free V P).card (Frankl.EqualFaces.rest V P).card ∣ n)
+  (z : α → ℤ) : Frankl.NeutralFC.OnGrid V P fun i => ↑n * z i
+Frankl.UniversalFC.use_grid.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {y z : α → ℤ}
+  (u : Frankl.NeutralFC.OnGrid V P z) (e : ∀ l ∈ Frankl.EqualFaces.rest V P, y l = z l) : Frankl.NeutralFC.OnGrid V P y
+Frankl.UniversalFC.pure_ray.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {n : ℕ} [Infinite α] (h : Frankl.NeutralFC.Eligible V P) (p : Frankl.UniversalFC.pairCount V P = 0)
+  (d : Frankl.UniversalFC.pureScale (Frankl.EqualFaces.free V P).card (Frankl.EqualFaces.rest V P).card ∣ n)
+  (hi : i ∈ Frankl.AtomFC.covered P) : Frankl.SignedFC.Adds V P fun l => ↑n * Frankl.NeutralFC.unitAt i l
+Frankl.UniversalFC.pure_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {n : ℕ}
+  [Infinite α] (h : Frankl.NeutralFC.Eligible V P) (p : Frankl.UniversalFC.pairCount V P = 0) :
+  Frankl.UniversalFC.Universal V P n ↔
+    Frankl.UniversalFC.pureScale (Frankl.EqualFaces.free V P).card (Frankl.EqualFaces.rest V P).card ∣ n
+Frankl.UniversalFC.necessary_tie.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {n : ℕ}
+  (a : Frankl.UniversalFC.Universal V P n) : Frankl.NeutralFC.Eligible V P
+Frankl.UniversalFC.level_zero (n k : ℕ) : Frankl.UniversalFC.Multiple k 0 n ↔ k ∣ n
+Frankl.UniversalFC.universal_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {n : ℕ}
+  [Infinite α] :
+  Frankl.UniversalFC.Universal V P n ↔
+    Frankl.NeutralFC.Eligible V P ∧
+      Frankl.UniversalFC.Multiple (2 ^ Frankl.UniversalFC.shift V P) (Frankl.UniversalFC.level V P) n
+Frankl.UniversalFC.least_works.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  [Infinite α] (h : Frankl.NeutralFC.Eligible V P) : Frankl.UniversalFC.Universal V P (Frankl.UniversalFC.least V P)
+Frankl.UniversalFC.least_bound.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {n : ℕ}
+  (f : Frankl.UniversalFC.Universal V P n) (v : 0 < n) : Frankl.UniversalFC.least V P ≤ n
+Frankl.UniversalFC.width_bound.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (P : Frankl.CubeFamily α)
+  (h : Frankl.NeutralFC.Eligible V P) : Frankl.UniversalFC.shift V P + Frankl.UniversalFC.level V P ≤ V.card - 1
+Frankl.UniversalFC.uniform_power.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  [Infinite α] (h : Frankl.NeutralFC.Eligible V P) : Frankl.UniversalFC.Universal V P (2 ^ (V.card - 1))
+Frankl.UniversalFC.cofinite_iff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {n : ℕ}
+  [Infinite α] (h : Frankl.NeutralFC.Eligible V P) :
+  (∀ y ≥ n, Frankl.UniversalFC.Universal V P (2 ^ Frankl.UniversalFC.shift V P * y)) ↔
+    3 ^ (Frankl.UniversalFC.level V P + 1) < n + 4 * 2 ^ Frankl.UniversalFC.level V P
+Frankl.UniversalFC.Universal.multiple.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {n x : ℕ} (h : Frankl.UniversalFC.Universal V P n) (u : n ∣ x) : Frankl.UniversalFC.Universal V P x
+Frankl.UniversalFC.all_but_one.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} (_hi : i ∈ V) :
+  Frankl.NeutralFC.Eligible V (V.erase i).powerset
+Frankl.UniversalFC.near_cube_divisor.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} {n : ℕ} (hi : i ∈ V)
+  (a : Frankl.UniversalFC.Universal V (V.erase i).powerset n) : 2 ^ (V.card - 1) ∣ n
+Frankl.UniversalFC.all_families_iff.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {n : ℕ} [Infinite α] :
+  (∀ (P : Frankl.CubeFamily α), Frankl.NeutralFC.Eligible V P → Frankl.UniversalFC.Universal V P n) ↔
+    2 ^ (V.card - 1) ∣ n
+Frankl.SharpRay.swap_block.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {i j : α}
+  (c : Frankl.LocalWeights.Joined H) (t : {i, j} ∈ H) (a : Frankl.SignedFC.bias H i + Frankl.SignedFC.bias H j = 0) :
+  Frankl.SharpRay.SwapBlock H {i, j}
+Frankl.SharpRay.mixed_formula.{u_1} {α : Type u_1} [DecidableEq α] (H : Frankl.CubeFamily α) (i j : α) :
+  Frankl.SignedFC.bias H i - Frankl.SignedFC.bias H j =
+    2 * (↑(Frankl.SharpRay.Mixed H i j).card - ↑(Frankl.SharpRay.Mixed H j i).card)
+Frankl.SharpRay.mixed_equal.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {i j : α}
+  (a : Frankl.SignedFC.bias H i = Frankl.SignedFC.bias H j) :
+  (Frankl.SharpRay.Mixed H i j).card = (Frankl.SharpRay.Mixed H j i).card
+Frankl.SharpRay.mixed_pos.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {i j : α}
+  (a : Frankl.SignedFC.bias H i = Frankl.SignedFC.bias H j) (b : (Frankl.SharpRay.Mixed H i j).Nonempty) :
+  (Frankl.SharpRay.Mixed H j i).Nonempty
+Frankl.SharpRay.mixed_member.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {X : Finset α} {i j : α} :
+  X ∈ Frankl.SharpRay.Mixed H i j ↔ X ∈ H ∧ i ∈ X ∧ j ∉ X
+Frankl.SharpRay.SwapBlock.disjoint.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {X U : Finset α}
+  (t : Frankl.SharpRay.SwapBlock H U) (x : X ∈ H) : X \ U ∈ Frankl.UniversalFC.absent H U
+Frankl.SharpRay.no_split.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {X : Finset α} {i j : α}
+  (b : Frankl.SharpRay.Mixed H i j = ∅) (a : Frankl.SignedFC.bias H i = Frankl.SignedFC.bias H j) (x : X ∈ H) :
+  Disjoint X {i, j} ∨ {i, j} ⊆ X
+Frankl.SharpRay.SwapBlock.factorize.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {U : Finset α}
+  (t : Frankl.SharpRay.SwapBlock H U) (a : ∀ X ∈ H, Disjoint X U ∨ U ⊆ X) :
+  H = Frankl.Restricted.box (Frankl.UniversalFC.absent H U) {∅, U}
+Frankl.SharpRay.SwapBlock.parts.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {U : Finset α}
+  (t : Frankl.SharpRay.SwapBlock H U) (u : U.Nonempty) (a : ∀ X ∈ H, Disjoint X U ∨ U ⊆ X) :
+  Finset.card H = 2 * (Frankl.UniversalFC.absent H U).card ∧
+    ∀ i ∉ U, Frankl.SignedFC.bias H i = 2 * Frankl.SignedFC.bias (Frankl.UniversalFC.absent H U) i
+Frankl.SharpRay.support_mem.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {i : α} :
+  i ∈ Frankl.SharpRay.supportOf C ↔ ∃ U ∈ C, i ∈ U
+Frankl.SharpRay.support_sub.{u_1} {α : Type u_1} [DecidableEq α] {A C : Frankl.CubeFamily α} (a : A ⊆ C) :
+  Frankl.SharpRay.supportOf A ⊆ Frankl.SharpRay.supportOf C
+Frankl.SharpRay.support_in.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {U : Finset α} (u : U ∈ C) :
+  U ⊆ Frankl.SharpRay.supportOf C
+Frankl.SharpRay.support_insert.{u_1} {α : Type u_1} [DecidableEq α] (U : Finset α) (C : Frankl.CubeFamily α) :
+  Frankl.SharpRay.supportOf (insert U C) = U ∪ Frankl.SharpRay.supportOf C
+Frankl.SharpRay.System.nonempty.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {U : Finset α}
+  {i j : α} (h : Frankl.SharpRay.System C H i j) (u : U ∈ C) : U.Nonempty
+Frankl.SharpRay.System.move.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {U : Finset α} {i j : α}
+  (h : Frankl.SharpRay.System C H i j) (u : U ∈ C) : Frankl.SharpRay.SwapBlock H U
+Frankl.SharpRay.System.rest_apart.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {U : Finset α}
+  {i j : α} (h : Frankl.SharpRay.System C H i j) (u : U ∈ C) : Disjoint U (Frankl.SharpRay.supportOf (Finset.erase C U))
+Frankl.SharpRay.System.has_block.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {i j : α}
+  (h : Frankl.SharpRay.System C H i j) : Finset.Nonempty C
+Frankl.SharpRay.System.empty.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {i j : α}
+  (h : Frankl.SharpRay.System C H i j) : ∅ ∈ H
+Frankl.SharpRay.System.remove.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {U : Finset α} {i j : α}
+  (h : Frankl.SharpRay.System C H i j) (u : U ∈ C) (w : ¬Frankl.SharpRay.separates H U) :
+  Frankl.SharpRay.System (Finset.erase C U) (Frankl.UniversalFC.absent H U) i j
+Frankl.SharpRay.System.hit.{u_1} {α : Type u_1} [DecidableEq α] {A C H : Frankl.CubeFamily α} {U : Finset α} {i j : α}
+  (h : Frankl.SharpRay.System C H i j) (u : U ∈ C) (b : A ⊆ C) (v : U ⊆ Frankl.SharpRay.supportOf A) : U ∈ A
+Frankl.SharpRay.System.same.{u_1} {α : Type u_1} [DecidableEq α] {A B C H : Frankl.CubeFamily α} {i j : α}
+  (h : Frankl.SharpRay.System C H i j) (a : A ⊆ C) (b : B ⊆ C)
+  (v : Frankl.SharpRay.supportOf A = Frankl.SharpRay.supportOf B) : A = B
+Frankl.SharpRay.System.subtract.{u_1} {α : Type u_1} [DecidableEq α] {A C H : Frankl.CubeFamily α} {X : Finset α}
+  {i j : α} (h : Frankl.SharpRay.System C H i j) (a : A ⊆ C) (x : X ∈ H) : X \ Frankl.SharpRay.supportOf A ∈ H
+Frankl.SharpRay.System.include.{u_1} {α : Type u_1} [DecidableEq α] {A C H : Frankl.CubeFamily α} {X : Finset α}
+  {i j : α} (h : Frankl.SharpRay.System C H i j) (a : A ⊆ C) (x : X ∈ H) : X ∪ Frankl.SharpRay.supportOf A ∈ H
+Frankl.SharpRay.in_orbit.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {X Y : Finset α} :
+  Y ∈ Frankl.SharpRay.orbit C X ↔ ∃ A ⊆ C, X ∪ Frankl.SharpRay.supportOf A = Y
+Frankl.SharpRay.orbit_off.{u_1} {α : Type u_1} [DecidableEq α] {A C : Frankl.CubeFamily α} {X : Finset α}
+  (d : Disjoint X (Frankl.SharpRay.supportOf C)) (b : A ⊆ C) :
+  (X ∪ Frankl.SharpRay.supportOf A) ∩ Frankl.SharpRay.supportOf C = Frankl.SharpRay.supportOf A
+Frankl.SharpRay.System.orbit_size.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {X : Finset α}
+  {i j : α} (h : Frankl.SharpRay.System C H i j) (d : Disjoint X (Frankl.SharpRay.supportOf C)) :
+  Finset.card (Frankl.SharpRay.orbit C X) = 2 ^ Finset.card C
+Frankl.SharpRay.System.orbit_sub.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {X : Finset α}
+  {i j : α} (h : Frankl.SharpRay.System C H i j) (x : X ∈ H) : Frankl.SharpRay.orbit C X ⊆ H
+Frankl.SharpRay.System.mixed_many.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {i j : α}
+  (h : Frankl.SharpRay.System C H i j) {a b : α} (d : Disjoint {a, b} (Frankl.SharpRay.supportOf C))
+  (u : (Frankl.SharpRay.Mixed H a b).Nonempty) : 2 ^ Finset.card C ≤ (Frankl.SharpRay.Mixed H a b).card
+Frankl.SharpRay.System.two_splits.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {i j : α}
+  (h : Frankl.SharpRay.System C H i j) : (Frankl.SharpRay.Mixed H i j).Nonempty ∧ (Frankl.SharpRay.Mixed H j i).Nonempty
+Frankl.SharpRay.System.two_base.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {i j : α}
+  (h : Frankl.SharpRay.System C H i j) : 2 * 2 ^ Finset.card C ≤ (H ∩ (Frankl.SharpRay.board C i j).powerset).card
+Frankl.SharpRay.Split.endpoints.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {U : Finset α}
+  {i j : α} (h : Frankl.SharpRay.Split C H i j) (u : U ∈ C) :
+  ∃ a b, U = {a, b} ∧ a ≠ b ∧ (Frankl.SharpRay.Mixed H a b).Nonempty ∧ (Frankl.SharpRay.Mixed H b a).Nonempty
+Frankl.SharpRay.Split.size.{u_1} {α : Type u_1} [DecidableEq α] {A C H : Frankl.CubeFamily α} {i j : α}
+  (h : Frankl.SharpRay.Split C H i j) (a : A ⊆ C) : (Frankl.SharpRay.supportOf A).card = 2 * Finset.card A
+Frankl.SharpRay.Split.board_size.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {i j : α}
+  (h : Frankl.SharpRay.Split C H i j) : (Frankl.SharpRay.board C i j).card = 2 + 2 * Finset.card C
+Frankl.SharpRay.Split.witness.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {U : Finset α} {i j : α}
+  (h : Frankl.SharpRay.Split C H i j) (u : U ∈ C) {l : α} (v : l ∈ U) : ∃ X ∈ H, X ∩ U = {l}
+Frankl.SharpRay.System.preserve_one.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {X Y U : Finset α}
+  {i j : α} (h : Frankl.SharpRay.System C H i j) (u : U ∈ C) (x : X ∈ H) (y : Y ∈ H)
+  (g : X \ Frankl.SharpRay.supportOf C ⊆ Y) : Y ∪ X ∩ U ∈ H
+Frankl.SharpRay.outside_disjoint.{u_1} {α : Type u_1} [DecidableEq α] (H : Frankl.CubeFamily α) (V : Finset α) :
+  Disjoint (Frankl.SharpRay.outside H V) V
+Frankl.SharpRay.outside_max.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {X : Finset α} (x : X ∈ H)
+  (V : Finset α) : X \ V ⊆ Frankl.SharpRay.outside H V
+Frankl.SharpRay.holds_support.{u_1} {α : Type u_1} [DecidableEq α] {A H : Frankl.CubeFamily α}
+  (c : Frankl.LocalWeights.Joined H) (u : ∅ ∈ H) (s : A ⊆ H) : Frankl.SharpRay.supportOf A ∈ H
+Frankl.SharpRay.System.upper.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {i j : α}
+  (h : Frankl.SharpRay.System C H i j) : Frankl.SharpRay.outside H (Frankl.SharpRay.board C i j) ∪ {i, j} ∈ H
+Frankl.SharpRay.join_top.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {X Y U : Finset α}
+  (c : Frankl.LocalWeights.Joined H) (y : Y ∈ H) (p : ∀ l ∈ U, Y ∪ {l} ∈ H) (a : X ⊆ U) : Y ∪ X ∈ H
+Frankl.SharpRay.upper_bound.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {X : Finset α} (x : X ∈ H)
+  (U W : Finset α) : X \ U ⊆ Frankl.SharpRay.outside H (W ∪ U) ∪ W
+Frankl.SharpRay.Split.all_present.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {X : Finset α}
+  {i j : α} (h : Frankl.SharpRay.Split C H i j) (u : X ⊆ Frankl.SharpRay.supportOf C) :
+  Frankl.SharpRay.outside H (Frankl.SharpRay.board C i j) ∪ {i, j} ∪ X ∈ H
+Frankl.SharpRay.System.top_print.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {i j : α}
+  (h : Frankl.SharpRay.System C H i j) (X : Finset α) :
+  X \ Frankl.SharpRay.supportOf C = X \ Frankl.SharpRay.board C i j ∪ X ∩ {i, j}
+Frankl.SharpRay.System.deficit.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {i j : α}
+  (h : Frankl.SharpRay.System C H i j) :
+  2 * (Frankl.UniversalFC.drop H {i, j} \ Frankl.UniversalFC.absent H {i, j}).card = 2 ^ Finset.card C
+Frankl.SharpRay.union_size.{u_1} {α : Type u_1} [DecidableEq α] {X U : Finset α} (d : Disjoint X U) :
+  (Finset.image (fun x => X ∪ x) U.powerset).card = 2 ^ U.card
+Frankl.SharpRay.different.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {X U W : Finset α}
+  (k : Disjoint X U) (d : Disjoint U W) (v : X ∪ U ∪ W ∈ H) (n : X ∪ W ∉ H) :
+  X ∪ W ∈ Frankl.UniversalFC.drop H U \ Frankl.UniversalFC.absent H U
+Frankl.SharpRay.Split.partners.{u_1} {α : Type u_1} [DecidableEq α] {A C H : Frankl.CubeFamily α} {X : Finset α}
+  {i j : α} (h : Frankl.SharpRay.Split C H i j) (a : A ⊆ C) (b : X ⊆ Frankl.SharpRay.supportOf C)
+  (d : Disjoint X (Frankl.SharpRay.supportOf A)) (g : Finset.card C ≤ (Frankl.SharpRay.supportOf A).card) :
+  Frankl.SharpRay.outside H (Frankl.SharpRay.board C i j) ∪ X ∈ H
+Frankl.SharpRay.Split.high_base.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {i j : α}
+  (h : Frankl.SharpRay.Split C H i j) : Frankl.SharpRay.outside H (Frankl.SharpRay.board C i j) ∈ H
+Frankl.SharpRay.Split.one_state.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {X U : Finset α}
+  {i j : α} (h : Frankl.SharpRay.Split C H i j) (n : 2 ≤ Finset.card C) (u : U ∈ C) (w : X ⊆ U) :
+  Frankl.SharpRay.outside H (Frankl.SharpRay.board C i j) ∪ X ∈ H
+Frankl.SharpRay.Split.first_states.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {i j : α}
+  (h : Frankl.SharpRay.Split C H i j) {l : α} (u : l ∈ {i, j}) :
+  Frankl.SharpRay.outside H (Frankl.SharpRay.board C i j) ∪ {l} ∈ H
+Frankl.SharpRay.Split.outside_nonempty.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {i j : α}
+  (h : Frankl.SharpRay.Split C H i j) : (Frankl.SharpRay.outside H (Frankl.SharpRay.board C i j)).Nonempty
+Frankl.SharpRay.Split.full.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {i j : α}
+  (h : Frankl.SharpRay.Split C H i j) (u : 2 ≤ Finset.card C) :
+  Frankl.SharpRay.UpperCube (Frankl.SharpRay.board C i j) H
+Frankl.SharpRay.UpperCube.count.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (b : Frankl.SharpRay.UpperCube V H) (n : (Frankl.SharpRay.outside H V).Nonempty) :
+  (H ∩ V.powerset).card + 2 ^ V.card ≤ Finset.card H
+Frankl.SharpRay.Split.many.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {i j : α}
+  (h : Frankl.SharpRay.Split C H i j) (u : 2 ≤ Finset.card C) : 18 * 2 ^ Finset.card C ≤ Finset.card H
+Frankl.SharpRay.peel.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {a b : α} (x : a ∈ X) (y : b ∉ X) :
+  insert a (X \ {a, b}) = X
+Frankl.SharpRay.side_inj.{u_1} {α : Type u_1} [DecidableEq α] (H : Frankl.CubeFamily α) (a b : α) :
+  Set.InjOn (fun x => x \ {a, b}) ↑(Frankl.SharpRay.Mixed H a b)
+Frankl.SharpRay.side_size.{u_1} {α : Type u_1} [DecidableEq α] (H : Frankl.CubeFamily α) (a b : α) :
+  (Frankl.SharpRay.side H a b).card = (Frankl.SharpRay.Mixed H a b).card
+Frankl.SharpRay.side_sub.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {a b : α}
+  (t : Frankl.SharpRay.SwapBlock H {a, b}) : Frankl.SharpRay.side H a b ⊆ Frankl.UniversalFC.absent H {a, b}
+Frankl.SharpRay.side_stable.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {a b : α}
+  (c : Frankl.LocalWeights.Joined H) (t : Frankl.SharpRay.SwapBlock H {a, b}) :
+  Frankl.LocalWeights.Stable (Frankl.UniversalFC.absent H {a, b}) (Frankl.SharpRay.side H a b)
+Frankl.SharpRay.side_bias.{u_1} {α : Type u_1} [DecidableEq α] {a b l : α} (H : Frankl.CubeFamily α) (v : l ∉ {a, b}) :
+  Frankl.SignedFC.bias (Frankl.SharpRay.side H a b) l = Frankl.SignedFC.bias (Frankl.SharpRay.Mixed H a b) l
+Frankl.SharpRay.mem_same.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {X : Finset α} {a b : α} :
+  X ∈ Frankl.SharpRay.same H a b ↔ X ∈ H ∧ (a ∈ X ↔ b ∈ X)
+Frankl.SharpRay.mixed_apart.{u_1} {α : Type u_1} [DecidableEq α] (H : Frankl.CubeFamily α) (a b : α) :
+  Disjoint (Frankl.SharpRay.Mixed H a b) (Frankl.SharpRay.Mixed H b a)
+Frankl.SharpRay.same_parts.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {a b : α}
+  (t : Frankl.SharpRay.SwapBlock H {a, b}) :
+  Finset.card (Frankl.SharpRay.same H a b) = 2 * (Frankl.UniversalFC.absent H {a, b}).card ∧
+    ∀ l ∉ {a, b},
+      Frankl.SignedFC.bias (Frankl.SharpRay.same H a b) l =
+        2 * Frankl.SignedFC.bias (Frankl.UniversalFC.absent H {a, b}) l
+Frankl.SharpRay.partition_eq.{u_1} {α : Type u_1} [DecidableEq α] (H : Frankl.CubeFamily α) (a b : α) :
+  Frankl.SharpRay.same H a b ∪ (Frankl.SharpRay.Mixed H a b ∪ Frankl.SharpRay.Mixed H b a) = H
+Frankl.SharpRay.partition_size.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {a b : α}
+  (t : Frankl.SharpRay.SwapBlock H {a, b}) :
+  Finset.card H =
+    2 * (Frankl.UniversalFC.absent H {a, b}).card +
+      ((Frankl.SharpRay.side H a b).card + (Frankl.SharpRay.side H b a).card)
+Frankl.SharpRay.partition_bias.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {a b l : α}
+  (t : Frankl.SharpRay.SwapBlock H {a, b}) (v : l ∉ {a, b}) :
+  Frankl.SignedFC.bias H l =
+    2 * Frankl.SignedFC.bias (Frankl.UniversalFC.absent H {a, b}) l +
+      (Frankl.SignedFC.bias (Frankl.SharpRay.side H a b) l + Frankl.SignedFC.bias (Frankl.SharpRay.side H b a) l)
+Frankl.SharpRay.cut_count.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {U : Finset α}
+  (c : Frankl.SharpRay.canAdd H U) : (Frankl.UniversalFC.drop H U).card = {x ∈ H | U ⊆ x}.card
+Frankl.SharpRay.cut_slack.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {i j : α}
+  (c : Frankl.SharpRay.canAdd H {i, j}) :
+  Frankl.SignedFC.bias H i + Frankl.SignedFC.bias H j =
+    2 * (↑(Frankl.UniversalFC.drop H {i, j}).card - ↑(Frankl.UniversalFC.absent H {i, j}).card)
+Frankl.SharpRay.cut_nat.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {i j : α}
+  (c : Frankl.SharpRay.canAdd H {i, j}) : ∃ w, Frankl.SignedFC.bias H i + Frankl.SignedFC.bias H j = 2 * ↑w
+Frankl.SharpRay.cut_tight.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {i j : α}
+  (c : Frankl.SharpRay.canAdd H {i, j}) (u : Frankl.SignedFC.bias H i + Frankl.SignedFC.bias H j = 0) :
+  Frankl.SharpRay.SwapBlock H {i, j}
+Frankl.SharpRay.three_slacks.{u_1} {α : Type u_1} [DecidableEq α] {A B H : Frankl.CubeFamily α} {i j : α}
+  (p : Frankl.SharpRay.canAdd H {i, j}) (a : Frankl.SharpRay.canAdd A {i, j}) (b : Frankl.SharpRay.canAdd B {i, j})
+  (e : 2 * Frankl.SignedFC.bias H i + (Frankl.SignedFC.bias A i + Frankl.SignedFC.bias B i) = 2)
+  (f : 2 * Frankl.SignedFC.bias H j + (Frankl.SignedFC.bias A j + Frankl.SignedFC.bias B j) = 0) :
+  Frankl.SharpRay.SwapBlock H {i, j} ∧
+    (Frankl.SignedFC.bias A i + Frankl.SignedFC.bias A j = 2 ∧ Frankl.SharpRay.SwapBlock B {i, j} ∨
+      Frankl.SignedFC.bias B i + Frankl.SignedFC.bias B j = 2 ∧ Frankl.SharpRay.SwapBlock A {i, j})
+Frankl.SharpRay.absent_closed.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α}
+  (c : Frankl.LocalWeights.Joined H) (U : Finset α) : Frankl.LocalWeights.Joined (Frankl.UniversalFC.absent H U)
+Frankl.SharpRay.through_pair.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {U : Finset α} {i j : α}
+  (t : Frankl.SharpRay.SwapBlock H U) (d : Disjoint {i, j} U) (v : (Frankl.SharpRay.Mixed H i j).Nonempty) :
+  (Frankl.SharpRay.Mixed (Frankl.UniversalFC.absent H U) i j).Nonempty
+Frankl.SharpRay.singleton_support.{u_1} {α : Type u_1} [DecidableEq α] (U : Finset α) :
+  Frankl.SharpRay.supportOf {U} = U
+Frankl.SharpRay.out_of_base.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {X : Finset α} {i j a b : α}
+  (h : Frankl.SharpRay.System {{a, b}} H i j) (x : X ∈ Frankl.SharpRay.side H a b) : ¬X ⊆ {i, j}
+Frankl.SharpRay.System.exact_pieces.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {i j a b : α}
+  (h : Frankl.SharpRay.System {{a, b}} H i j) :
+  ∃ u v,
+    {a, b} = {u, v} ∧
+      Frankl.SharpRay.Pieces (Frankl.UniversalFC.absent H {a, b}) (Frankl.SharpRay.side H u v)
+          (Frankl.SharpRay.side H v u) i j ∧
+        Finset.card H = 2 * ((Frankl.UniversalFC.absent H {a, b}).card + (Frankl.SharpRay.side H v u).card)
+Frankl.SharpRay.System.pieces.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {i j a b : α}
+  (h : Frankl.SharpRay.System {{a, b}} H i j) :
+  ∃ K A B, Frankl.SharpRay.Pieces K A B i j ∧ Finset.card H = 2 * (Finset.card K + Finset.card B)
+Frankl.SharpRay.layer_at.{u_1} {α : Type u_1} [DecidableEq α] {X Z U : Finset α} (d : Disjoint Z U) :
+  X ∈ Frankl.SharpRay.layerAt U Z ↔ X \ U = Z
+Frankl.SharpRay.layer_count.{u_1} {α : Type u_1} [DecidableEq α] {Z U : Finset α} (d : Disjoint Z U) :
+  Finset.card (Frankl.SharpRay.layerAt U Z) = 2 ^ U.card
+Frankl.SharpRay.layer_zero.{u_1} {α : Type u_1} [DecidableEq α] {Z U : Finset α} {i : α} (d : Disjoint Z U)
+  (v : i ∈ U) : Frankl.SignedFC.bias (Frankl.SharpRay.layerAt U Z) i = 0
+Frankl.SharpRay.SwapBlock.sdiff.{u_1} {α : Type u_1} [DecidableEq α] {K : Frankl.CubeFamily α} {Z U : Finset α}
+  (t : Frankl.SharpRay.SwapBlock K U) (d : Disjoint Z U) : Frankl.SharpRay.SwapBlock (K \ Frankl.SharpRay.layerAt U Z) U
+Frankl.SharpRay.bias_sub.{u_1} {α : Type u_1} [DecidableEq α] {A H : Frankl.CubeFamily α} (u : A ⊆ H) (i : α) :
+  Frankl.SignedFC.bias H i = Frankl.SignedFC.bias A i + Frankl.SignedFC.bias (H \ A) i
+Frankl.SharpRay.block_chunk.{u_1} {α : Type u_1} [DecidableEq α] {K : Frankl.CubeFamily α} {X U : Finset α}
+  (u : U.Nonempty) (s : Frankl.SharpRay.SwapBlock K U) (x : X ∈ K) : {X \ U, X ∪ U} ⊆ K ∧ Finset.card {X \ U, X ∪ U} = 2
+Frankl.SharpRay.SwapBlock.at_least.{u_1} {α : Type u_1} [DecidableEq α] {K : Frankl.CubeFamily α} {U : Finset α}
+  (s : Frankl.SharpRay.SwapBlock K U) (u : U.Nonempty) (k : Finset.Nonempty K) : 2 ≤ Finset.card K
+Frankl.SharpRay.SwapBlock.two.{u_1} {α : Type u_1} [DecidableEq α] {K : Frankl.CubeFamily α} {U : Finset α} {i : α}
+  (s : Frankl.SharpRay.SwapBlock K U) (u : U.Nonempty) (k : Finset.card K = 2) (a : i ∈ U) :
+  Frankl.SignedFC.bias K i = 0
+Frankl.SharpRay.SwapBlock.intact_at_two.{u_1} {α : Type u_1} [DecidableEq α] {K : Frankl.CubeFamily α} {X U : Finset α}
+  (s : Frankl.SharpRay.SwapBlock K U) (u : U.Nonempty) (k : Finset.card K = 2) (x : X ∈ K) : Frankl.SharpRay.intact X U
+Frankl.SharpRay.Pieces.addA.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {i j : α}
+  (p : Frankl.SharpRay.Pieces K A B i j) : Frankl.SharpRay.canAdd A {i, j}
+Frankl.SharpRay.mixed_pick.{u_1} {α : Type u_1} [DecidableEq α] {K : Frankl.CubeFamily α} {i j : α}
+  (u : (Frankl.SharpRay.Mixed K i j).Nonempty) : ∃ X ∈ K, X ∩ {i, j} = {i}
+Frankl.SharpRay.Pieces.all_top.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {i j : α}
+  (p : Frankl.SharpRay.Pieces K A B i j) : Frankl.SharpRay.UpperCube {i, j} K
+Frankl.SharpRay.Pieces.to_top.{u_1} {α : Type u_1} [DecidableEq α] {A B H K : Frankl.CubeFamily α} {X : Finset α}
+  {i j : α} (p : Frankl.SharpRay.Pieces K A B i j) (f : Frankl.LocalWeights.Stable K H) (s : H ⊆ K) (u : X ∈ H)
+  (d : Disjoint X {i, j}) : Frankl.SharpRay.layerAt {i, j} (Frankl.SharpRay.outside K {i, j}) ⊆ H
+Frankl.SharpRay.Pieces.A_pos.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {i j : α}
+  (p : Frankl.SharpRay.Pieces K A B i j) : Finset.Nonempty A
+Frankl.SharpRay.Pieces.fourB.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {i j : α}
+  (p : Frankl.SharpRay.Pieces K A B i j) : Frankl.SharpRay.layerAt {i, j} (Frankl.SharpRay.outside K {i, j}) ⊆ B
+Frankl.SharpRay.layer_pair_size.{u_1} {α : Type u_1} [DecidableEq α] {i j : α} (e : i ≠ j) (K : Frankl.CubeFamily α) :
+  Finset.card (Frankl.SharpRay.layerAt {i, j} (Frankl.SharpRay.outside K {i, j})) = 4
+Frankl.SharpRay.Pieces.fourA.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {i j : α}
+  (p : Frankl.SharpRay.Pieces K A B i j) : Frankl.SharpRay.layerAt {i, j} (Frankl.SharpRay.outside K {i, j}) ⊆ A
+Frankl.SharpRay.no_gap.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {i j : α}
+  (t : Frankl.SharpRay.SwapBlock H {i, j}) : Frankl.SignedFC.bias H i + Frankl.SignedFC.bias H j = 0
+Frankl.SharpRay.Pieces.diff.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {i j : α}
+  (p : Frankl.SharpRay.Pieces K A B i j) : A ≠ B
+Frankl.SharpRay.Pieces.six.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {i j : α}
+  (p : Frankl.SharpRay.Pieces K A B i j) : 6 ≤ Finset.card B
+Frankl.SharpRay.Pieces.rest.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {i j : α}
+  (p : Frankl.SharpRay.Pieces K A B i j) : Frankl.SharpRay.SwapBlock (K \ B) {i, j}
+Frankl.SharpRay.Pieces.inner.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {i j : α}
+  (p : Frankl.SharpRay.Pieces K A B i j) : {∅, {i, j}} ⊆ K \ B
+Frankl.SharpRay.Pieces.mid_card.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {i j : α}
+  (p : Frankl.SharpRay.Pieces K A B i j) :
+  Finset.card (Frankl.SharpRay.middle K B i j) + Finset.card B + 2 = Finset.card K
+Frankl.SharpRay.Pieces.mid_swap.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {X : Finset α}
+  {i j : α} (p : Frankl.SharpRay.Pieces K A B i j) (x : X ∈ A) (n : X ∉ B) :
+  X \ {i, j} ∈ Frankl.SharpRay.middle K B i j ∧ X ∪ {i, j} ∈ Frankl.SharpRay.middle K B i j
+Frankl.SharpRay.Pieces.extra.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {i j : α}
+  (p : Frankl.SharpRay.Pieces K A B i j) : Finset.card B + 4 ≤ Finset.card K
+Frankl.SharpRay.Pieces.mid_bias.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {i j : α}
+  (p : Frankl.SharpRay.Pieces K A B i j) :
+  Frankl.SignedFC.bias K j = Frankl.SignedFC.bias B j + Frankl.SignedFC.bias (Frankl.SharpRay.middle K B i j) j
+Frankl.SharpRay.cut_down.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {Z U : Finset α}
+  (c : Frankl.SharpRay.canAdd A U) (d : Disjoint Z U) : Frankl.SharpRay.canAdd (A \ Frankl.SharpRay.layerAt U Z) U
+Frankl.SharpRay.size_two_shape.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {i j : α}
+  (u : Finset.card A = 2) (g : Frankl.SignedFC.bias A i + Frankl.SignedFC.bias A j = 2)
+  (c : Frankl.SharpRay.canAdd A {i, j}) : ∃ X, ¬Frankl.SharpRay.intact X {i, j} ∧ A = {X, X ∪ {i, j}}
+Frankl.SharpRay.missing_two.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {i j : α}
+  (u : ¬Frankl.SharpRay.intact X {i, j}) : X \ {i, j} ∉ {X, X ∪ {i, j}}
+Frankl.SharpRay.Pieces.include_three.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {X : Finset α}
+  {i j : α} (p : Frankl.SharpRay.Pieces K A B i j) (x : X ∈ A) (n : X ∉ B) :
+  {X \ {i, j}, X, X ∪ {i, j}} ⊆ Frankl.SharpRay.middle K B i j
+Frankl.SharpRay.Pieces.finish.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {X : Finset α}
+  {i j : α} (p : Frankl.SharpRay.Pieces K A B i j) (z : Frankl.SignedFC.bias B j = 0) (a : X ∈ A) (n : X ∉ B)
+  (v : ¬Frankl.SharpRay.intact X {i, j}) (f : Finset.card {X, X ∪ {i, j}} = 2)
+  (y : Frankl.SignedFC.bias A j = Frankl.SignedFC.bias {X, X ∪ {i, j}} j) :
+  4 ≤ Finset.card (Frankl.SharpRay.middle K B i j)
+Frankl.SharpRay.Pieces.six_case.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {i j : α}
+  (p : Frankl.SharpRay.Pieces K A B i j) (b : Finset.card B = 6) : 4 ≤ Finset.card (Frankl.SharpRay.middle K B i j)
+Frankl.SharpRay.Pieces.bound.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {i j : α}
+  (p : Frankl.SharpRay.Pieces K A B i j) : 18 ≤ Finset.card K + Finset.card B
+Frankl.SharpRay.one_auxiliary.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {i j a b : α}
+  (h : Frankl.SharpRay.System {{a, b}} H i j) : 36 ≤ Finset.card H
+Frankl.SharpRay.System.bound.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {i j : α}
+  (h : Frankl.SharpRay.System C H i j) : 18 * 2 ^ Finset.card C ≤ Finset.card H
+Frankl.SharpRay.six_size : Finset.card Frankl.SharpRay.six = 36
+Frankl.SharpRay.six_core :
+  Frankl.SharpRay.six ∩ Frankl.SharpRay.four.powerset = {∅, {0, 1}, {2, 3}, Frankl.SharpRay.four}
+Frankl.SharpRay.six_bias :
+  Frankl.SignedFC.bias Frankl.SharpRay.six 0 = 2 ∧
+    Frankl.SignedFC.bias Frankl.SharpRay.six 1 = 0 ∧
+      Frankl.SignedFC.bias Frankl.SharpRay.six 2 = 0 ∧ Frankl.SignedFC.bias Frankl.SharpRay.six 3 = 0
+Frankl.SharpRay.six_closed : Frankl.LocalWeights.Joined Frankl.SharpRay.six
+Frankl.SharpRay.all_in.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {X : Finset α} :
+  X ∈ Frankl.SharpRay.allUnions C ↔ ∃ A ⊆ C, Frankl.SharpRay.supportOf A = X
+Frankl.SharpRay.all_fit.{u_1} {α : Type u_1} [DecidableEq α] (C : Frankl.CubeFamily α) :
+  Frankl.SharpRay.allUnions C ⊆ (Frankl.SharpRay.supportOf C).powerset
+Frankl.SharpRay.all_base.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {U : Finset α} (u : U ∈ C) :
+  U ∈ Frankl.SharpRay.allUnions C
+Frankl.SharpRay.all_empty.{u_1} {α : Type u_1} [DecidableEq α] (C : Frankl.CubeFamily α) :
+  ∅ ∈ Frankl.SharpRay.allUnions C
+Frankl.SharpRay.all_closed.{u_1} {α : Type u_1} [DecidableEq α] (C : Frankl.CubeFamily α) :
+  Frankl.LocalWeights.Joined (Frankl.SharpRay.allUnions C)
+Frankl.SharpRay.Blocks.split.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {U : Finset α}
+  (p : Frankl.SharpRay.Blocks C) (u : U ∈ C) : Disjoint U (Frankl.SharpRay.supportOf (Finset.erase C U))
+Frankl.SharpRay.Blocks.remove.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α}
+  (p : Frankl.SharpRay.Blocks C) (U : Finset α) : Frankl.SharpRay.Blocks (Finset.erase C U)
+Frankl.SharpRay.Blocks.add.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {U : Finset α}
+  (p : Frankl.SharpRay.Blocks C) (d : Disjoint U (Frankl.SharpRay.supportOf C)) (u : U.Nonempty) :
+  Frankl.SharpRay.Blocks (insert U C)
+Frankl.SharpRay.Blocks.intact.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {X U : Finset α}
+  (p : Frankl.SharpRay.Blocks C) (x : X ∈ Frankl.SharpRay.allUnions C) (u : U ∈ C) : Frankl.SharpRay.intact X U
+Frankl.SharpRay.all_insert.{u_1} {α : Type u_1} [DecidableEq α] (U : Finset α) (C : Frankl.CubeFamily α) :
+  Frankl.SharpRay.allUnions (insert U C) = Frankl.Restricted.box {∅, U} (Frankl.SharpRay.allUnions C)
+Frankl.SharpRay.two_fit.{u_1} {α : Type u_1} [DecidableEq α] (U : Finset α) : {∅, U} ⊆ U.powerset
+Frankl.SharpRay.Blocks.size.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α}
+  (p : Frankl.SharpRay.Blocks C) : (Frankl.SharpRay.allUnions C).card = 2 ^ Finset.card C
+Frankl.SharpRay.Blocks.zero.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {i : α}
+  (p : Frankl.SharpRay.Blocks C) (v : i ∈ Frankl.SharpRay.supportOf C) :
+  Frankl.SignedFC.bias (Frankl.SharpRay.allUnions C) i = 0
+Frankl.SharpRay.rename_inter.{u_1} {α : Type u_1} [DecidableEq α] (e : Fin 6 ↪ α) (f : Frankl.CubeFamily (Fin 6))
+  (u : Finset (Fin 6)) :
+  Frankl.RepeatedBlocks.rename e f ∩ (Finset.map e u).powerset = Frankl.RepeatedBlocks.rename e (f ∩ u.powerset)
+Frankl.SharpRay.first_four.{u_1} {α : Type u_1} [DecidableEq α] (e : Fin 6 ↪ α) :
+  Finset.map e Frankl.SharpRay.four = Frankl.SharpRay.firstPair e ∪ Frankl.SharpRay.nextPair e
+Frankl.SharpRay.six_internal.{u_1} {α : Type u_1} [DecidableEq α] (e : Fin 6 ↪ α) :
+  Frankl.RepeatedBlocks.rename e Frankl.SharpRay.six ∩
+      (Frankl.SharpRay.firstPair e ∪ Frankl.SharpRay.nextPair e).powerset =
+    {∅, Frankl.SharpRay.firstPair e, Frankl.SharpRay.nextPair e,
+      Frankl.SharpRay.firstPair e ∪ Frankl.SharpRay.nextPair e}
+Frankl.SharpRay.labels_all.{u_1} {α : Type u_1} [DecidableEq α] (e : Fin 6 ↪ α) :
+  Frankl.RepeatedBlocks.points e = Frankl.SharpRay.firstPair e ∪ Frankl.SharpRay.nextPair e ∪ Frankl.SharpRay.labels e
+Frankl.SharpRay.block_sep.{u_1} {α : Type u_1} [DecidableEq α] (e : Fin 6 ↪ α) :
+  Disjoint (Frankl.SharpRay.firstPair e) (Frankl.SharpRay.nextPair e)
+Frankl.SharpRay.labels_sep.{u_1} {α : Type u_1} [DecidableEq α] (e : Fin 6 ↪ α) :
+  Disjoint (Frankl.SharpRay.labels e) (Frankl.SharpRay.firstPair e ∪ Frankl.SharpRay.nextPair e)
+Frankl.SharpRay.labels_card.{u_1} {α : Type u_1} [DecidableEq α] (e : Fin 6 ↪ α) : (Frankl.SharpRay.labels e).card = 2
+Frankl.SharpRay.rename_bias.{u_1} {α : Type u_1} [DecidableEq α] (e : Fin 6 ↪ α) (t : Fin 6) :
+  Frankl.SignedFC.bias (Frankl.RepeatedBlocks.rename e Frankl.SharpRay.six) (e t) =
+    Frankl.SignedFC.bias Frankl.SharpRay.six t
+Frankl.SharpRay.restrict_box.{u_1} {α : Type u_1} [DecidableEq α] {A B : Frankl.CubeFamily α} {U W : Finset α}
+  (a : A ⊆ U.powerset) (b : B ⊆ W.powerset) (d : Disjoint U W) (S : Finset α) :
+  Frankl.Restricted.box A B ∩ (S ∪ W).powerset = Frankl.Restricted.box (A ∩ S.powerset) B
+Frankl.SharpRay.box_assoc.{u_1} {α : Type u_1} [DecidableEq α] (A B C : Frankl.CubeFamily α) :
+  Frankl.Restricted.box (Frankl.Restricted.box A B) C = Frankl.Restricted.box A (Frankl.Restricted.box B C)
+Frankl.SharpRay.two_product.{u_1} {α : Type u_1} [DecidableEq α] (U W : Finset α) :
+  Frankl.Restricted.box {∅, U} {∅, W} = {∅, U, W, U ∪ W}
+Frankl.SharpRay.board_eq.{u_1} {α : Type u_1} [DecidableEq α] (e : Fin 6 ↪ α) (C : Frankl.CubeFamily α) :
+  Frankl.SharpRay.board (Frankl.SharpRay.auxiliary e C) (e 0) (e 1) =
+    Frankl.SharpRay.firstPair e ∪ Frankl.SharpRay.nextPair e ∪ Frankl.SharpRay.supportOf C
+Frankl.SharpRay.internal_exact.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} (e : Fin 6 ↪ α)
+  (d : Disjoint (Frankl.RepeatedBlocks.points e) (Frankl.SharpRay.supportOf C)) :
+  Frankl.SharpRay.build e C ∩ (Frankl.SharpRay.board (Frankl.SharpRay.auxiliary e C) (e 0) (e 1)).powerset =
+    Frankl.SharpRay.baseUnion e C
+Frankl.SharpRay.build_fit.{u_1} {α : Type u_1} [DecidableEq α] (e : Fin 6 ↪ α) (C : Frankl.CubeFamily α) :
+  Frankl.SharpRay.build e C ⊆
+    (Frankl.SharpRay.board (Frankl.SharpRay.auxiliary e C) (e 0) (e 1) ∪ Frankl.SharpRay.labels e).powerset
+Frankl.SharpRay.family_closed.{u_1} {α : Type u_1} [DecidableEq α] (e : Fin 6 ↪ α) (C : Frankl.CubeFamily α)
+  (F : Frankl.CubeFamily (Fin 6)) (c : Frankl.LocalWeights.Joined F) :
+  Frankl.LocalWeights.Joined (Frankl.Restricted.box (Frankl.RepeatedBlocks.rename e F) (Frankl.SharpRay.allUnions C))
+Frankl.SharpRay.build_closed.{u_1} {α : Type u_1} [DecidableEq α] (e : Fin 6 ↪ α) (C : Frankl.CubeFamily α) :
+  Frankl.LocalWeights.Joined (Frankl.SharpRay.build e C)
+Frankl.SharpRay.build_size.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} (e : Fin 6 ↪ α)
+  (d : Disjoint (Frankl.RepeatedBlocks.points e) (Frankl.SharpRay.supportOf C)) (p : Frankl.SharpRay.Blocks C) :
+  (Frankl.SharpRay.build e C).card = 36 * 2 ^ Finset.card C
+Frankl.SharpRay.separate_aux.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {e : Fin 6 ↪ α}
+  (d : Disjoint (Frankl.RepeatedBlocks.points e) (Frankl.SharpRay.supportOf C)) :
+  Disjoint (Frankl.SharpRay.nextPair e) (Frankl.SharpRay.supportOf C)
+Frankl.SharpRay.extra_aux.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {e : Fin 6 ↪ α}
+  (d : Disjoint (Frankl.RepeatedBlocks.points e) (Frankl.SharpRay.supportOf C)) : Frankl.SharpRay.nextPair e ∉ C
+Frankl.SharpRay.separate_first.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {e : Fin 6 ↪ α}
+  (d : Disjoint (Frankl.RepeatedBlocks.points e) (Frankl.SharpRay.supportOf C)) :
+  Disjoint (Frankl.SharpRay.firstPair e) (Frankl.SharpRay.supportOf (Frankl.SharpRay.auxiliary e C))
+Frankl.SharpRay.aux_blocks.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {e : Fin 6 ↪ α}
+  (d : Disjoint (Frankl.RepeatedBlocks.points e) (Frankl.SharpRay.supportOf C)) (p : Frankl.SharpRay.Blocks C) :
+  Frankl.SharpRay.Blocks (Frankl.SharpRay.auxiliary e C)
+Frankl.SharpRay.base_blocks.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {e : Fin 6 ↪ α}
+  (d : Disjoint (Frankl.RepeatedBlocks.points e) (Frankl.SharpRay.supportOf C)) (p : Frankl.SharpRay.Blocks C) :
+  Frankl.SharpRay.Blocks (insert (Frankl.SharpRay.firstPair e) (Frankl.SharpRay.auxiliary e C))
+Frankl.SharpRay.aux_count.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {e : Fin 6 ↪ α}
+  (d : Disjoint (Frankl.RepeatedBlocks.points e) (Frankl.SharpRay.supportOf C)) :
+  Finset.card (Frankl.SharpRay.auxiliary e C) = Finset.card C + 1
+Frankl.SharpRay.base_size.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {e : Fin 6 ↪ α}
+  (d : Disjoint (Frankl.RepeatedBlocks.points e) (Frankl.SharpRay.supportOf C)) (p : Frankl.SharpRay.Blocks C) :
+  (Frankl.SharpRay.baseUnion e C).card = 4 * 2 ^ Finset.card C
+Frankl.SharpRay.ExactRay.system.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {e : Fin 6 ↪ α}
+  (s : Frankl.SharpRay.ExactRay e C H) (d : Disjoint (Frankl.RepeatedBlocks.points e) (Frankl.SharpRay.supportOf C))
+  (p : Frankl.SharpRay.Blocks C) (t : ∀ U ∈ C, ∃ a b, U = {a, b}) :
+  Frankl.SharpRay.System (Frankl.SharpRay.auxiliary e C) H (e 0) (e 1)
+Frankl.SharpRay.ExactRay.lower.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {e : Fin 6 ↪ α}
+  (s : Frankl.SharpRay.ExactRay e C H) (d : Disjoint (Frankl.RepeatedBlocks.points e) (Frankl.SharpRay.supportOf C))
+  (p : Frankl.SharpRay.Blocks C) (t : ∀ U ∈ C, ∃ a b, U = {a, b}) :
+  9 * (Frankl.SharpRay.baseUnion e C).card ≤ Finset.card H
+Frankl.SharpRay.old_mark.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {e : Fin 6 ↪ α}
+  (d : Disjoint (Frankl.RepeatedBlocks.points e) (Frankl.SharpRay.supportOf C)) (p : Frankl.SharpRay.Blocks C)
+  (t : Fin 6) :
+  Frankl.SignedFC.bias (Frankl.SharpRay.build e C) (e t) =
+    2 ^ Finset.card C * Frankl.SignedFC.bias Frankl.SharpRay.six t
+Frankl.SharpRay.other_mark.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {i : α} {e : Fin 6 ↪ α}
+  (d : Disjoint (Frankl.RepeatedBlocks.points e) (Frankl.SharpRay.supportOf C)) (p : Frankl.SharpRay.Blocks C)
+  (v : i ∈ Frankl.SharpRay.supportOf C) : Frankl.SignedFC.bias (Frankl.SharpRay.build e C) i = 0
+Frankl.SharpRay.build_exact.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {e : Fin 6 ↪ α}
+  (d : Disjoint (Frankl.RepeatedBlocks.points e) (Frankl.SharpRay.supportOf C)) (p : Frankl.SharpRay.Blocks C) :
+  Frankl.SharpRay.ExactRay e C (Frankl.SharpRay.build e C)
+Frankl.SharpRay.extra_labels.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {e : Fin 6 ↪ α}
+  (d : Disjoint (Frankl.RepeatedBlocks.points e) (Frankl.SharpRay.supportOf C)) :
+  Disjoint (Frankl.SharpRay.labels e) (Frankl.SharpRay.board (Frankl.SharpRay.auxiliary e C) (e 0) (e 1))
+Frankl.SharpRay.ninefold.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {e : Fin 6 ↪ α}
+  (d : Disjoint (Frankl.RepeatedBlocks.points e) (Frankl.SharpRay.supportOf C)) (p : Frankl.SharpRay.Blocks C) :
+  ∃ H,
+    Frankl.SharpRay.ExactRay e C H ∧
+      Finset.card H = 9 * (Frankl.SharpRay.baseUnion e C).card ∧
+        (Frankl.SharpRay.outside H (Frankl.SharpRay.board (Frankl.SharpRay.auxiliary e C) (e 0) (e 1))).card ≤ 2
+Frankl.SharpRay.outside_size.{u_1} {α : Type u_1} [DecidableEq α] (H : Frankl.CubeFamily α) (U : Finset α) :
+  Finset.card H ≤ 2 ^ (U.card + (Frankl.SharpRay.outside H U).card)
+Frankl.SharpRay.System.base_bias.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {i j : α}
+  (h : Frankl.SharpRay.System C H i j) :
+  Frankl.SignedFC.bias (H ∩ (Frankl.SharpRay.board C i j).powerset) i =
+    Frankl.SignedFC.bias (H ∩ (Frankl.SharpRay.board C i j).powerset) j
+Frankl.SharpRay.single_trace.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (h : Frankl.SharpRay.UpperCube V H) (n : (Frankl.SharpRay.outside H V).card = 1) :
+  H \ (H ∩ V.powerset) = Frankl.SharpRay.layerAt V (Frankl.SharpRay.outside H V)
+Frankl.SharpRay.Split.fresh.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {i j : α}
+  (h : Frankl.SharpRay.Split C H i j) : 2 ≤ (Frankl.SharpRay.outside H (Frankl.SharpRay.board C i j)).card
+Frankl.SharpRay.outside_removed.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {i j : α}
+  (U : Finset α) :
+  Frankl.SharpRay.outside (Frankl.UniversalFC.absent H U) (Frankl.SharpRay.board (Finset.erase C U) i j) ⊆
+    Frankl.SharpRay.outside H (Frankl.SharpRay.board C i j)
+Frankl.SharpRay.System.fresh.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {i j : α}
+  (h : Frankl.SharpRay.System C H i j) : 2 ≤ (Frankl.SharpRay.outside H (Frankl.SharpRay.board C i j)).card
+Frankl.SharpRay.sharp_both.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {e : Fin 6 ↪ α}
+  (d : Disjoint (Frankl.RepeatedBlocks.points e) (Frankl.SharpRay.supportOf C)) (p : Frankl.SharpRay.Blocks C)
+  (t : ∀ U ∈ C, ∃ a b, U = {a, b}) :
+  (∀ (H : Frankl.CubeFamily α),
+      Frankl.SharpRay.ExactRay e C H →
+        9 * (Frankl.SharpRay.baseUnion e C).card ≤ Finset.card H ∧
+          2 ≤ (Frankl.SharpRay.outside H (Frankl.SharpRay.board (Frankl.SharpRay.auxiliary e C) (e 0) (e 1))).card) ∧
+    ∃ H,
+      Frankl.SharpRay.ExactRay e C H ∧
+        Finset.card H = 9 * (Frankl.SharpRay.baseUnion e C).card ∧
+          (Frankl.SharpRay.outside H (Frankl.SharpRay.board (Frankl.SharpRay.auxiliary e C) (e 0) (e 1))).card = 2
+Frankl.SharpRay.UpperCube.in_rest.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (b : Frankl.SharpRay.UpperCube V H) (n : (Frankl.SharpRay.outside H V).Nonempty) :
+  Frankl.SharpRay.layerAt V (Frankl.SharpRay.outside H V) ⊆ H \ (H ∩ V.powerset)
+Frankl.SharpRay.Split.strict.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {i j : α}
+  (h : Frankl.SharpRay.Split C H i j) (g : 2 ≤ Finset.card C) : 18 * 2 ^ Finset.card C < Finset.card H
+Frankl.SharpRay.separates_remove.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {U W : Finset α}
+  (v : Frankl.SharpRay.separates H W) (u : Frankl.SharpRay.SwapBlock H U) (d : Disjoint U W) :
+  Frankl.SharpRay.separates (Frankl.UniversalFC.absent H U) W
+Frankl.SharpRay.separates_back.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {U W : Finset α}
+  (u : Frankl.SharpRay.separates (Frankl.UniversalFC.absent H U) W) : Frankl.SharpRay.separates H W
+Frankl.SharpRay.System.unique_split.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {i j : α}
+  (h : Frankl.SharpRay.System C H i j) (k : Finset.card H = 18 * 2 ^ Finset.card C) :
+  ∃! U, U ∈ C ∧ Frankl.SharpRay.separates H U
+Frankl.SharpRay.Pieces.zero_middle.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {i j : α}
+  (p : Frankl.SharpRay.Pieces K A B i j) (d : Finset.card (Frankl.SharpRay.middle K B i j) = 2) :
+  Frankl.SignedFC.bias (Frankl.SharpRay.middle K B i j) j = 0
+Frankl.SharpRay.Pieces.close.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {i j : α}
+  (p : Frankl.SharpRay.Pieces K A B i j) :
+  ∃ F,
+    Finset.card F + Finset.card A + 2 = Finset.card K ∧
+      Frankl.SignedFC.bias K j = Frankl.SignedFC.bias A j + Frankl.SignedFC.bias F j
+Frankl.SharpRay.Pieces.rigidity.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {i j : α}
+  (p : Frankl.SharpRay.Pieces K A B i j) (v : Finset.card K + Finset.card B = 18) :
+  Finset.card B = 6 ∧ Finset.card K = 12
+Frankl.SharpRay.NoInnerSplit.out.{u_1} {α : Type u_1} [DecidableEq α] {B K : Frankl.CubeFamily α} {X : Finset α}
+  {i j : α} (h : Frankl.SharpRay.NoInnerSplit K i j) (x : X ∈ Frankl.SharpRay.middle K B i j) : ¬X ⊆ {i, j}
+Frankl.SharpRay.Pieces.mid_toggle.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {i j : α}
+  (p : Frankl.SharpRay.Pieces K A B i j) (h : Frankl.SharpRay.NoInnerSplit K i j) :
+  Frankl.SharpRay.SwapBlock (Frankl.SharpRay.middle K B i j) {i, j}
+Frankl.SharpRay.only_layer.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {X : Finset α} {i j : α}
+  (s : Frankl.SharpRay.SwapBlock H {i, j}) (v : Finset.card H = 4) (e : i ≠ j) (t : ¬Frankl.SharpRay.intact X {i, j})
+  (a : {X \ {i, j}, X, X ∪ {i, j}} ⊆ H) : H = Frankl.SharpRay.layerAt {i, j} (X \ {i, j})
+Frankl.SharpRay.binary_form.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {U : Finset α}
+  (s : Frankl.SharpRay.SwapBlock H U) (u : U.Nonempty) (h : Finset.card H = 2) : ∃ Y, Disjoint Y U ∧ H = {Y, Y ∪ U}
+Frankl.SharpRay.left_only.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {i j : α}
+  (s : ¬Frankl.SharpRay.intact X {i, j}) (z : Frankl.SignedFC.bias {X, X ∪ {i, j}} j = 0) : X = insert i (X \ {i, j})
+Frankl.SharpRay.Pieces.traces.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {i j : α}
+  (p : Frankl.SharpRay.Pieces K A B i j) (h : Frankl.SharpRay.NoInnerSplit K i j)
+  (v : Finset.card K + Finset.card B = 18) : ∃ Y Z, Frankl.SharpRay.TwoTraces K A B i j Y Z
+Frankl.SharpRay.TwoTraces.lower.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {Y Z : Finset α}
+  {i j : α} (t : Frankl.SharpRay.TwoTraces K A B i j Y Z) :
+  Y ∈ B \ Frankl.SharpRay.roof K i j ∧ Z ∪ {i, j} ∈ A \ Frankl.SharpRay.roof K i j
+Frankl.SharpRay.TwoTraces.union.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α} {Y Z : Finset α}
+  {i j : α} (t : Frankl.SharpRay.TwoTraces K A B i j Y Z) (p : Frankl.SharpRay.Pieces K A B i j) :
+  Y ∪ Z = Frankl.SharpRay.outside K {i, j}
+Frankl.SharpRay.TwoTraces.incomparable.{u_1} {α : Type u_1} [DecidableEq α] {A B K : Frankl.CubeFamily α}
+  {Y Z : Finset α} {i j : α} (t : Frankl.SharpRay.TwoTraces K A B i j Y Z) (p : Frankl.SharpRay.Pieces K A B i j) :
+  ¬Y ⊆ Z ∧ ¬Z ⊆ Y
+Frankl.SharpRay.restrict_twice.{u_1} {α : Type u_1} [DecidableEq α] {C : Frankl.CubeFamily α} {U W : Finset α}
+  (u : U ∈ C) (d : U ≠ W) (H : Frankl.CubeFamily α) :
+  Frankl.UniversalFC.absent (Frankl.UniversalFC.absent H U) (Frankl.SharpRay.supportOf ((Finset.erase C U).erase W)) =
+    Frankl.UniversalFC.absent H (Frankl.SharpRay.supportOf (Finset.erase C W))
+Frankl.SharpRay.System.restrict_eq.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {i j : α}
+  {R : Finset α} (h : Frankl.SharpRay.System C H i j) (k : Finset.card H = 18 * 2 ^ Finset.card C) (r : R ∈ C)
+  (v : Frankl.SharpRay.separates H R) :
+  Frankl.SharpRay.System {R} (Frankl.SharpRay.core C H R) i j ∧ (Frankl.SharpRay.core C H R).card = 36
+Frankl.SharpRay.System.equality.{u_1} {α : Type u_1} [DecidableEq α] {C H : Frankl.CubeFamily α} {i j : α}
+  (h : Frankl.SharpRay.System C H i j) (k : Finset.card H = 18 * 2 ^ Finset.card C) :
+  ∃ R ∈ C,
+    Frankl.SharpRay.separates H R ∧
+      (∀ U ∈ C, U ≠ R → ∀ X ∈ H, Frankl.SharpRay.intact X U) ∧
+        ∃ a b Y Z,
+          R = {a, b} ∧
+            a ≠ b ∧
+              ¬Y ⊆ Z ∧
+                ¬Z ⊆ Y ∧
+                  have J := Frankl.SharpRay.core C H R;
+                  have F := Frankl.UniversalFC.absent J R;
+                  J.card = 36 ∧
+                    F.card = 12 ∧
+                      Frankl.SharpRay.TwoTraces F (Frankl.SharpRay.side J a b) (Frankl.SharpRay.side J b a) i j Y Z ∧
+                        Y ∪ Z = Frankl.SharpRay.outside F {i, j}
 replaying Frankl
 replaying Frankl.TraceSteps
 replaying Frankl.RealizedCritical
@@ -20599,6 +22165,7 @@ replaying Frankl.RateCells
 replaying Frankl.RoundedScores
 replaying Frankl.MassLines
 replaying Frankl.SecondMargins
+replaying Frankl.CountingSlices
 replaying Frankl.ListComparison
 replaying Frankl.CouplingCost
 replaying Frankl.CommonSlope
@@ -20630,11 +22197,13 @@ replaying Frankl.ForkBases
 replaying Frankl.CouplingGain
 replaying Frankl.Loss
 replaying Frankl.MarkScore
+replaying Frankl.TripleRates
 replaying Frankl.ReadD2
 replaying Frankl.ReadTable
 replaying Frankl.TestLists
 replaying Frankl.SignatureBands
 replaying Frankl.Hidden
+replaying Frankl.CommonFour
 replaying Frankl.ResidualTests
 replaying Frankl.ProfileTargets
 replaying Frankl.SignalGram
@@ -20646,6 +22215,7 @@ replaying Frankl.BlockToggle
 replaying Frankl.BiasAddition
 replaying Frankl.CutChord
 replaying Frankl.DoubleProjection
+replaying Frankl.TripleCompare
 replaying Frankl.ExchangeStep
 replaying Frankl.MeanConcentration
 replaying Frankl.TriangleSort
@@ -20669,6 +22239,7 @@ replaying Frankl.LinearBound
 replaying Frankl.ColumnWeights
 replaying Frankl.LargeCuts
 replaying Frankl.CouplingVariation
+replaying Frankl.DisjointProducts
 replaying Frankl.LevelSegments
 replaying Frankl.PureRays
 replaying Frankl.TopInterval
@@ -20721,6 +22292,7 @@ replaying Frankl.SignalHistory
 replaying Frankl.PlateauValues
 replaying Frankl.CopyLabels
 replaying Frankl.FourPetals
+replaying Frankl.TripleEvenLow
 replaying Frankl.BlockLift
 replaying Frankl.Finite
 replaying Frankl.BlockScores
@@ -20731,9 +22303,12 @@ replaying Frankl.CommonBlocks
 replaying Frankl.BlockOrigin
 replaying Frankl.ExpansionGap
 replaying Frankl.SeventeenSixtieths
+replaying Frankl.TripleSmall
 replaying Frankl.SecondSaving
 replaying Frankl.Rising
 replaying Frankl.FewMarks
+replaying Frankl.MinimumRows
+replaying Frankl.LastTwo
 replaying Frankl.MeanTest
 replaying Frankl.TracePotential
 replaying Frankl.RealExpansion
@@ -20741,6 +22316,9 @@ replaying Frankl.AdjacentRows
 replaying Frankl.StopRanks
 replaying Frankl.IndependentMean
 replaying Frankl.SparseBound
+replaying Frankl.TripleMargins
+replaying Frankl.TripleWeights
+replaying Frankl.TripleSingleHigh
 replaying Frankl.SignalTree
 replaying Frankl.ShortRotations
 replaying Frankl.PackedPrice
@@ -20775,6 +22353,7 @@ replaying Frankl.DisjointEvent
 replaying Frankl.FourLimits
 replaying Frankl.DirectionalBalance
 replaying Frankl.MedianCut
+replaying Frankl.TripleCapHigh
 replaying Frankl.SmallWitness
 replaying Frankl.TightCriterion
 replaying Frankl.SuffixFeedback
@@ -20811,11 +22390,13 @@ replaying Frankl.LayerBalance
 replaying Frankl.Transversal
 replaying Frankl.ExternalPairs
 replaying Frankl.SignalFamily
+replaying Frankl.TripleCensus
 replaying Frankl.SingletonLift
 replaying Frankl.FibreBudget
 replaying Frankl.Cut
 replaying Frankl.StrictFailure
 replaying Frankl.Facets
+replaying Frankl.TripleLines
 replaying Frankl.IntegralSlack
 replaying Frankl.ReadP3
 replaying Frankl.MarkedArrow
@@ -20843,10 +22424,12 @@ replaying Frankl.QuadSystem
 replaying Frankl.SliceCosts
 replaying Frankl.SignalLog
 replaying Frankl.AdjacentBound
+replaying Frankl.TripleRows
 replaying Frankl.RateIntervals
 replaying Frankl.SixInternal
 replaying Frankl.BlockKnots
 replaying Frankl.SmallLevel
+replaying Frankl.TripleEquality
 replaying Frankl.MinimumShare
 replaying Frankl.StopEvents
 replaying Frankl.MomentGap
@@ -20863,6 +22446,7 @@ replaying Frankl.DenseGap
 replaying Frankl.Harris
 replaying Frankl.ClassInduction
 replaying Frankl.CommonCoarse
+replaying Frankl.TopFour
 replaying Frankl.ReadP4
 replaying Frankl.UniformGrid
 replaying Frankl.TraceCases20
@@ -20884,12 +22468,14 @@ replaying Frankl.SecondSum
 replaying Frankl.GoldenRemainder
 replaying Frankl.DenseEquality
 replaying Frankl.DyadicDensity
+replaying Frankl.TripleFees
 replaying Frankl.FourSums
 replaying Frankl.TwinRemainder
 replaying Frankl.SixTail
 replaying Frankl.SectionFaces
 replaying Frankl.SlotTotals
 replaying Frankl.PriceClosure
+replaying Frankl.LabelTransfer
 replaying Frankl.LayerOne
 replaying Frankl.RareBlock
 replaying Frankl.CoreSelection
@@ -20981,6 +22567,7 @@ replaying Frankl.GroupProducts
 replaying Frankl.LocalLabels
 replaying Frankl.DenseExample
 replaying Frankl.LocalRows
+replaying Frankl.SixLabels
 replaying Frankl.PairLines
 replaying Frankl.TriangleFrame
 replaying Frankl.RankDefect
@@ -21018,6 +22605,7 @@ replaying Frankl.TripleP4
 replaying Frankl.ShadowCriterion
 replaying Frankl.ThirdCorners
 replaying Frankl.TraceAffine
+replaying Frankl.RayEquality
 replaying Frankl.TraceClasses
 replaying Frankl.WeightedBit
 replaying Frankl.DirectedCover
@@ -21033,6 +22621,8 @@ replaying Frankl.StabilityRate
 replaying Frankl.SlotBound
 replaying Frankl.CutTables
 replaying Frankl.QuarterInduct
+replaying Frankl.TripleBranches
+replaying Frankl.RayRigidity
 replaying Frankl.SixEdges
 replaying Frankl.ShiftedCounts
 replaying Frankl.TagLift
@@ -21058,6 +22648,8 @@ replaying Frankl.SparseShadow
 replaying Frankl.Credit
 replaying Frankl.TraceFC
 replaying Frankl.ShadowScores
+replaying Frankl.StableSlacks
+replaying Frankl.PieceRigidity
 replaying Frankl.AssembleRows
 replaying Frankl.TripleD4
 replaying Frankl.TenthScore
@@ -21080,6 +22672,7 @@ replaying Frankl.ProfileScales
 replaying Frankl.TableLift
 replaying Frankl.TriangleWedge
 replaying Frankl.MeanInterval
+replaying Frankl.SplitLayers
 replaying Frankl.SectionGap
 replaying Frankl.GridFeed
 replaying Frankl.CriticalSystem
@@ -21106,6 +22699,7 @@ replaying Frankl.LayerExtra
 replaying Frankl.FloorFeasible
 replaying Frankl.Switchable
 replaying Frankl.Information
+replaying Frankl.FourColumnCount
 replaying Frankl.BlockAssembly
 replaying Frankl.JointRow
 replaying Frankl.ExactLabels
@@ -21135,15 +22729,18 @@ replaying Frankl.NearAverage
 replaying Frankl.QuotaSplit
 replaying Frankl.PeelColumn
 replaying Frankl.BasePattern
+replaying Frankl.TripleCapLow
 replaying Frankl.MaxRatio
 replaying Frankl.NoPairs
 replaying Frankl.GeneratorLevels
+replaying Frankl.SignedParts
 replaying Frankl.MarkedGap
 replaying Frankl.HeightRepeat
 replaying Frankl.WholeChoices
 replaying Frankl.UniformFailure
 replaying Frankl.AssignList
 replaying Frankl.Tilt
+replaying Frankl.TripleDensity
 replaying Frankl.LayerPrice
 replaying Frankl.BlockCharts
 replaying Frankl.CodedWitness
@@ -21160,6 +22757,7 @@ replaying Frankl.ShatteredPairs
 replaying Frankl.LiftProfile
 replaying Frankl.FeedbackEntropy
 replaying Frankl.LinkSplit
+replaying Frankl.BaseOptimum
 replaying Frankl.SectionEquality
 replaying Frankl.PairChains
 replaying Frankl.SignalRolle
@@ -21169,6 +22767,7 @@ replaying Frankl.TraceTransform
 replaying Frankl.TripleD2
 replaying Frankl.ThreeFaces
 replaying Frankl.RoundPaths
+replaying Frankl.SplitRigidity
 replaying Frankl.PayingSingleton
 replaying Frankl.CubeStack
 replaying Frankl.CommonMixture
@@ -21177,13 +22776,16 @@ replaying Frankl.MeanSlope
 replaying Frankl.ScalarPrice
 replaying Frankl.PairRetraction
 replaying Frankl.SliceChange
+replaying Frankl.TripleEvenHigh
 replaying Frankl.LinearMorris
 replaying Frankl.EdgeMoment
 replaying Frankl.TripleCharge
+replaying Frankl.TripleRegions
 replaying Frankl.IdealDistance
 replaying Frankl.MeanDefect
 replaying Frankl.TraceCases02
 replaying Frankl.BlockKernel
+replaying Frankl.ThreePieces
 replaying Frankl.TripleP3
 replaying Frankl.PairedRows
 replaying Frankl.RankPolynomial
@@ -21199,6 +22801,7 @@ replaying Frankl.PairSlacks
 replaying Frankl.TriangleBits
 replaying Frankl.CommonThreshold
 replaying Frankl.TraceCharts2
+replaying Frankl.MiddleLayer
 replaying Frankl.RelativeSize
 replaying Frankl.SixRows
 replaying Frankl.CappedPrice
@@ -21206,6 +22809,7 @@ replaying Frankl.CubeApprox
 replaying Frankl.PackedLinks
 replaying Frankl.CutDense
 replaying Frankl.SharpGlobal
+replaying Frankl.ExactInternal
 replaying Frankl.TraceCharts1
 replaying Frankl.GeneratorSum
 replaying Frankl.QuadArithmetic
@@ -21236,6 +22840,7 @@ replaying Frankl.EvenTransfer
 replaying Frankl.FaceExtensions
 replaying Frankl.MiddleRegion
 replaying Frankl.TwoMarks
+replaying Frankl.FreshMinimum
 replaying Frankl.Geometry
 replaying Frankl.QuarterMiddle
 replaying Frankl.OddBlocks
@@ -21264,8 +22869,10 @@ replaying Frankl.PadBlocks
 replaying Frankl.HighRegion
 replaying Frankl.SixUnique
 replaying Frankl.SparseMorris
+replaying Frankl.TripleClosure
 replaying Frankl.RelativeDelete
 replaying Frankl.DenseShadow
+replaying Frankl.TripleSingleLow
 replaying Frankl.Flexible
 replaying Frankl.Majorant
 replaying Frankl.MeanKnots

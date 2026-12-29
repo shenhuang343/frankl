@@ -1,0 +1,20 @@
+four marks   nonempty families inspected 65535   stable with R toggles 124   regular 16   one defect 36
+possible regular tops carrying both split directions 1
+ordered lists within the budget 236   possible equality patterns 2
+special [0, 1, 2, 3, 5, 7, 12, 13, 14, 15]   regular [0, 3, 8, 11, 12, 15]
+special [0, 1, 2, 3, 9, 11, 12, 13, 14, 15]   regular [0, 3, 4, 7, 12, 15]
+one new column p=1   choices 8   feasible 1   biases [2]
+one new column p=2   choices 124   feasible 4   biases [4, 8]
+one new column p=3   choices 2692   feasible 13   biases [8, 16, 24, 32]
+one new column p=4   choices 72724   feasible 39   biases [16, 32, 48, 64, 96, 112, 128]
+one new column p=5   choices 2221252   feasible 113   biases [32, 64, 96, 128, 192, 224, 256, 384, 448, 480, 512]
+s=0 p=2   both orientations   36 rows   counts [19, 18, 18, 18, 26, 22]
+s=0 p=3   both orientations   72 rows   counts [38, 36, 36, 36, 36, 36, 52, 44]
+s=0 p=4   both orientations   144 rows   counts [76, 72, 72, 72, 72, 72, 72, 72, 104, 88]
+s=0 p=5   both orientations   288 rows   counts [152, 144, 144, 144, 144, 144, 144, 144, 144, 144, 208, 176]
+s=0 p=6   both orientations   576 rows   counts [304, 288, 288, 288, 288, 288, 288, 288, 288, 288, 288, 288, 416, 352]
+s=1 p=2   both orientations   72 rows   counts [38, 36, 36, 36, 36, 52, 44]
+s=1 p=4   both orientations   288 rows   counts [152, 144, 144, 144, 144, 144, 144, 144, 144, 208, 176]
+s=2 p=3   both orientations   288 rows   counts [152, 144, 144, 144, 144, 144, 144, 144, 208, 176]
+s=3 p=3   both orientations   576 rows   counts [304, 288, 288, 288, 288, 288, 288, 288, 288, 416, 352]
+s=4 p=2   both orientations   576 rows   counts [304, 288, 288, 288, 288, 288, 288, 288, 416, 352]

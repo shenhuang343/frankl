@@ -10057,3 +10057,832 @@ import Frankl
 #check Frankl.SignedFC.fits_ambient
 #check Frankl.SignedFC.controlled
 #check Frankl.SignedFC.large
+
+#print axioms Frankl.NeutralFC.Neutral.minus
+#print axioms Frankl.NeutralFC.Neutral.mul
+#print axioms Frankl.NeutralFC.Neutral.transfer
+#print axioms Frankl.NeutralFC.neutral_base
+#print axioms Frankl.NeutralFC.Eligible.has_negative
+#print axioms Frankl.NeutralFC.Eligible.fill
+#print axioms Frankl.NeutralFC.switch_sum
+#print axioms Frankl.NeutralFC.Eligible.switch_layer
+#print axioms Frankl.NeutralFC.layer_value
+#print axioms Frankl.NeutralFC.Eligible.power
+#print axioms Frankl.NeutralFC.Eligible.reversible
+#print axioms Frankl.NeutralFC.BothWays.add
+#print axioms Frankl.NeutralFC.BothWays.neg
+#print axioms Frankl.NeutralFC.BothWays.sub
+#print axioms Frankl.NeutralFC.BothWays.mul
+#print axioms Frankl.NeutralFC.BothWays.congr
+#print axioms Frankl.NeutralFC.BothWays.sum
+#print axioms Frankl.NeutralFC.odd_step
+#print axioms Frankl.NeutralFC.Eligible.odd
+#print axioms Frankl.NeutralFC.self_iff
+#print axioms Frankl.NeutralFC.in_free
+#print axioms Frankl.NeutralFC.free_covered
+#print axioms Frankl.NeutralFC.free_paired
+#print axioms Frankl.NeutralFC.Paired.remove
+#print axioms Frankl.NeutralFC.Paired.combine
+#print axioms Frankl.NeutralFC.pair_paired
+#print axioms Frankl.NeutralFC.covered_paired
+#print axioms Frankl.NeutralFC.twins_paired
+#print axioms Frankl.NeutralFC.twins_split
+#print axioms Frankl.NeutralFC.twins_disjoint
+#print axioms Frankl.NeutralFC.twins_sub
+#print axioms Frankl.NeutralFC.twins_mem
+#print axioms Frankl.NeutralFC.twin_ne
+#print axioms Frankl.NeutralFC.pick_pair
+#print axioms Frankl.NeutralFC.pair_trace
+#print axioms Frankl.NeutralFC.twins_even
+#print axioms Frankl.NeutralFC.box_bias
+#print axioms Frankl.NeutralFC.box_bias_right
+#print axioms Frankl.NeutralFC.BlockTest.product
+#print axioms Frankl.NeutralFC.Balanced.product
+#print axioms Frankl.NeutralFC.full_test
+#print axioms Frankl.NeutralFC.cube_zero
+#print axioms Frankl.NeutralFC.full_balanced
+#print axioms Frankl.NeutralFC.empty_balanced
+#print axioms Frankl.NeutralFC.pair_block
+#print axioms Frankl.NeutralFC.pair_balanced
+#print axioms Frankl.NeutralFC.states_closed
+#print axioms Frankl.NeutralFC.states_size
+#print axioms Frankl.NeutralFC.states_part
+#print axioms Frankl.NeutralFC.states_value
+#print axioms Frankl.NeutralFC.states_balanced
+#print axioms Frankl.NeutralFC.odd_test
+#print axioms Frankl.NeutralFC.Eligible.core
+#print axioms Frankl.NeutralFC.Eligible.extra
+#print axioms Frankl.NeutralFC.pad_inner
+#print axioms Frankl.NeutralFC.missed
+#print axioms Frankl.NeutralFC.bias_union
+#print axioms Frankl.NeutralFC.pad_outer
+#print axioms Frankl.NeutralFC.BlockTest.lift
+#print axioms Frankl.NeutralFC.BlockTest.inc
+#print axioms Frankl.NeutralFC.Balanced.lift_bias
+#print axioms Frankl.NeutralFC.Balanced.both
+#print axioms Frankl.NeutralFC.odd_empty
+#print axioms Frankl.NeutralFC.odd_gap
+#print axioms Frankl.NeutralFC.odd_bias
+#print axioms Frankl.NeutralFC.odd_core
+#print axioms Frankl.NeutralFC.with_free
+#print axioms Frankl.NeutralFC.free_gap
+#print axioms Frankl.NeutralFC.free_bias
+#print axioms Frankl.NeutralFC.odd_block
+#print axioms Frankl.NeutralFC.outside_paired
+#print axioms Frankl.NeutralFC.outer_gap
+#print axioms Frankl.NeutralFC.pair_of_lifts
+#print axioms Frankl.NeutralFC.outside_neutral
+#print axioms Frankl.NeutralFC.outside_step
+#print axioms Frankl.NeutralFC.pair_inside
+#print axioms Frankl.NeutralFC.pair_twins
+#print axioms Frankl.NeutralFC.without_twins
+#print axioms Frankl.NeutralFC.odd_complement
+#print axioms Frankl.NeutralFC.neutral_switch
+#print axioms Frankl.NeutralFC.fill_pair
+#print axioms Frankl.NeutralFC.exchange_value
+#print axioms Frankl.NeutralFC.exchange_step
+#print axioms Frankl.NeutralFC.even_transfer
+#print axioms Frankl.NeutralFC.Neutral.vanish
+#print axioms Frankl.NeutralFC.factor_pos
+#print axioms Frankl.NeutralFC.Neutral.cancel
+#print axioms Frankl.NeutralFC.divisible_transfer
+#print axioms Frankl.NeutralFC.OnGrid.sub
+#print axioms Frankl.NeutralFC.OnGrid.mul
+#print axioms Frankl.NeutralFC.singleton_product
+#print axioms Frankl.NeutralFC.singleton_factor
+#print axioms Frankl.NeutralFC.grid_required
+#print axioms Frankl.NeutralFC.base_grid
+#print axioms Frankl.NeutralFC.grid_transfer
+#print axioms Frankl.NeutralFC.neutral_iff
+#print axioms Frankl.NeutralFC.adds_iff
+#print axioms Frankl.NeutralFC.neutral_zero
+#print axioms Frankl.NeutralFC.grid_zero
+#print axioms Frankl.NeutralFC.Eligible.tie
+#print axioms Frankl.NeutralFC.all_equal_iff
+#print axioms Frankl.NeutralFC.increments_iff
+#print axioms Frankl.UniversalFC.Product23.one
+#print axioms Frankl.UniversalFC.Product23.double
+#print axioms Frankl.UniversalFC.Product23.triple
+#print axioms Frankl.UniversalFC.Product23.cases
+#print axioms Frankl.UniversalFC.Coins.scale
+#print axioms Frankl.UniversalFC.Coins.base
+#print axioms Frankl.UniversalFC.Coins.double
+#print axioms Frankl.UniversalFC.Coins.triple
+#print axioms Frankl.UniversalFC.Coins.small
+#print axioms Frankl.UniversalFC.Coins.weaken
+#print axioms Frankl.UniversalFC.Coins.lower
+#print axioms Frankl.UniversalFC.Coins.extend
+#print axioms Frankl.UniversalFC.Coins.delta
+#print axioms Frankl.UniversalFC.Coins.total
+#print axioms Frankl.UniversalFC.Product23.minimal
+#print axioms Frankl.UniversalFC.Coins.minimal
+#print axioms Frankl.UniversalFC.last_product
+#print axioms Frankl.UniversalFC.first_product
+#print axioms Frankl.UniversalFC.Product23.split
+#print axioms Frankl.UniversalFC.reduce_iff
+#print axioms Frankl.UniversalFC.three_odd
+#print axioms Frankl.UniversalFC.width
+#print axioms Frankl.UniversalFC.above
+#print axioms Frankl.UniversalFC.last_gap
+#print axioms Frankl.UniversalFC.conductor
+#print axioms Frankl.UniversalFC.both_in
+#print axioms Frankl.UniversalFC.Toggle.mono
+#print axioms Frankl.UniversalFC.Toggle.restrict
+#print axioms Frankl.UniversalFC.Toggle.section
+#print axioms Frankl.UniversalFC.Toggle.remove
+#print axioms Frankl.UniversalFC.Toggle.product
+#print axioms Frankl.UniversalFC.Toggle.count
+#print axioms Frankl.UniversalFC.Toggle.empty_mem
+#print axioms Frankl.UniversalFC.Toggle.one_pair
+#print axioms Frankl.UniversalFC.half_sub_pair
+#print axioms Frankl.UniversalFC.nested_products
+#print axioms Frankl.UniversalFC.all_singletons
+#print axioms Frankl.UniversalFC.remove_free
+#print axioms Frankl.UniversalFC.Multiple.zero
+#print axioms Frankl.UniversalFC.Multiple.add
+#print axioms Frankl.UniversalFC.Multiple.total
+#print axioms Frankl.UniversalFC.internal_difference
+#print axioms Frankl.UniversalFC.sections_sub
+#print axioms Frankl.UniversalFC.sections_card
+#print axioms Frankl.UniversalFC.count_difference
+#print axioms Frankl.UniversalFC.absent_sub
+#print axioms Frankl.UniversalFC.drop_card
+#print axioms Frankl.UniversalFC.full_cols
+#print axioms Frankl.UniversalFC.empty_cols
+#print axioms Frankl.UniversalFC.slack_eq
+#print axioms Frankl.UniversalFC.slack_nonneg
+#print axioms Frankl.UniversalFC.toggle_if_tight
+#print axioms Frankl.UniversalFC.Toggle.absent_side
+#print axioms Frankl.UniversalFC.Toggle.drop_side
+#print axioms Frankl.UniversalFC.admissible_unit
+#print axioms Frankl.UniversalFC.admissible_needed
+#print axioms Frankl.UniversalFC.free_complement
+#print axioms Frankl.UniversalFC.after_pair
+#print axioms Frankl.UniversalFC.single_pair_sum
+#print axioms Frankl.UniversalFC.pairs_positive
+#print axioms Frankl.UniversalFC.some_pair
+#print axioms Frankl.UniversalFC.pair_needed
+#print axioms Frankl.UniversalFC.binary_size
+#print axioms Frankl.UniversalFC.binary_bias
+#print axioms Frankl.UniversalFC.binary_balanced
+#print axioms Frankl.UniversalFC.choose_shape
+#print axioms Frankl.UniversalFC.with_binary
+#print axioms Frankl.UniversalFC.Pays.product
+#print axioms Frankl.UniversalFC.Pays.cast
+#print axioms Frankl.UniversalFC.mandatory
+#print axioms Frankl.UniversalFC.mandatory_bias
+#print axioms Frankl.UniversalFC.mandatory_single
+#print axioms Frankl.UniversalFC.endpoints
+#print axioms Frankl.UniversalFC.mandatory_pair
+#print axioms Frankl.UniversalFC.augment
+#print axioms Frankl.UniversalFC.missing_bias
+#print axioms Frankl.UniversalFC.extra_closed
+#print axioms Frankl.UniversalFC.extra_new
+#print axioms Frankl.UniversalFC.five_rows
+#print axioms Frankl.UniversalFC.paying_twins
+#print axioms Frankl.UniversalFC.paying_covered
+#print axioms Frankl.UniversalFC.Pays.neutral_difference
+#print axioms Frankl.UniversalFC.add_difference
+#print axioms Frankl.UniversalFC.grid_even
+#print axioms Frankl.UniversalFC.grid_scaled
+#print axioms Frankl.UniversalFC.pair_ray
+#print axioms Frankl.UniversalFC.singleton_set
+#print axioms Frankl.UniversalFC.singleton_count
+#print axioms Frankl.UniversalFC.free_test
+#print axioms Frankl.UniversalFC.combine_free
+#print axioms Frankl.UniversalFC.bias_free_scale
+#print axioms Frankl.UniversalFC.single_grid
+#print axioms Frankl.UniversalFC.pair_core_size
+#print axioms Frankl.UniversalFC.four_copies
+#print axioms Frankl.UniversalFC.singleton_ray
+#print axioms Frankl.UniversalFC.coefficients
+#print axioms Frankl.UniversalFC.combination
+#print axioms Frankl.UniversalFC.of_rays
+#print axioms Frankl.UniversalFC.generator_works
+#print axioms Frankl.UniversalFC.Universal.zero
+#print axioms Frankl.UniversalFC.Universal.add
+#print axioms Frankl.UniversalFC.pairs_iff
+#print axioms Frankl.UniversalFC.no_pairs
+#print axioms Frankl.UniversalFC.single_divisor
+#print axioms Frankl.UniversalFC.outside_grid
+#print axioms Frankl.UniversalFC.outside_divisor
+#print axioms Frankl.UniversalFC.outside_twice
+#print axioms Frankl.UniversalFC.pure_needed
+#print axioms Frankl.UniversalFC.pure_free
+#print axioms Frankl.UniversalFC.pure_grid
+#print axioms Frankl.UniversalFC.use_grid
+#print axioms Frankl.UniversalFC.pure_ray
+#print axioms Frankl.UniversalFC.pure_iff
+#print axioms Frankl.UniversalFC.necessary_tie
+#print axioms Frankl.UniversalFC.level_zero
+#print axioms Frankl.UniversalFC.universal_iff
+#print axioms Frankl.UniversalFC.least_works
+#print axioms Frankl.UniversalFC.least_bound
+#print axioms Frankl.UniversalFC.width_bound
+#print axioms Frankl.UniversalFC.uniform_power
+#print axioms Frankl.UniversalFC.cofinite_iff
+#print axioms Frankl.UniversalFC.Universal.multiple
+#print axioms Frankl.UniversalFC.all_but_one
+#print axioms Frankl.UniversalFC.near_cube_divisor
+#print axioms Frankl.UniversalFC.all_families_iff
+#print axioms Frankl.SharpRay.swap_block
+#print axioms Frankl.SharpRay.mixed_formula
+#print axioms Frankl.SharpRay.mixed_equal
+#print axioms Frankl.SharpRay.mixed_pos
+#print axioms Frankl.SharpRay.mixed_member
+#print axioms Frankl.SharpRay.SwapBlock.disjoint
+#print axioms Frankl.SharpRay.no_split
+#print axioms Frankl.SharpRay.SwapBlock.factorize
+#print axioms Frankl.SharpRay.SwapBlock.parts
+#print axioms Frankl.SharpRay.support_mem
+#print axioms Frankl.SharpRay.support_sub
+#print axioms Frankl.SharpRay.support_in
+#print axioms Frankl.SharpRay.support_insert
+#print axioms Frankl.SharpRay.System.nonempty
+#print axioms Frankl.SharpRay.System.move
+#print axioms Frankl.SharpRay.System.rest_apart
+#print axioms Frankl.SharpRay.System.has_block
+#print axioms Frankl.SharpRay.System.empty
+#print axioms Frankl.SharpRay.System.remove
+#print axioms Frankl.SharpRay.System.hit
+#print axioms Frankl.SharpRay.System.same
+#print axioms Frankl.SharpRay.System.subtract
+#print axioms Frankl.SharpRay.System.include
+#print axioms Frankl.SharpRay.in_orbit
+#print axioms Frankl.SharpRay.orbit_off
+#print axioms Frankl.SharpRay.System.orbit_size
+#print axioms Frankl.SharpRay.System.orbit_sub
+#print axioms Frankl.SharpRay.System.mixed_many
+#print axioms Frankl.SharpRay.System.two_splits
+#print axioms Frankl.SharpRay.System.two_base
+#print axioms Frankl.SharpRay.Split.endpoints
+#print axioms Frankl.SharpRay.Split.size
+#print axioms Frankl.SharpRay.Split.board_size
+#print axioms Frankl.SharpRay.Split.witness
+#print axioms Frankl.SharpRay.System.preserve_one
+#print axioms Frankl.SharpRay.outside_disjoint
+#print axioms Frankl.SharpRay.outside_max
+#print axioms Frankl.SharpRay.holds_support
+#print axioms Frankl.SharpRay.System.upper
+#print axioms Frankl.SharpRay.join_top
+#print axioms Frankl.SharpRay.upper_bound
+#print axioms Frankl.SharpRay.Split.all_present
+#print axioms Frankl.SharpRay.System.top_print
+#print axioms Frankl.SharpRay.System.deficit
+#print axioms Frankl.SharpRay.union_size
+#print axioms Frankl.SharpRay.different
+#print axioms Frankl.SharpRay.Split.partners
+#print axioms Frankl.SharpRay.Split.high_base
+#print axioms Frankl.SharpRay.Split.one_state
+#print axioms Frankl.SharpRay.Split.first_states
+#print axioms Frankl.SharpRay.Split.outside_nonempty
+#print axioms Frankl.SharpRay.Split.full
+#print axioms Frankl.SharpRay.UpperCube.count
+#print axioms Frankl.SharpRay.Split.many
+#print axioms Frankl.SharpRay.peel
+#print axioms Frankl.SharpRay.side_inj
+#print axioms Frankl.SharpRay.side_size
+#print axioms Frankl.SharpRay.side_sub
+#print axioms Frankl.SharpRay.side_stable
+#print axioms Frankl.SharpRay.side_bias
+#print axioms Frankl.SharpRay.mem_same
+#print axioms Frankl.SharpRay.mixed_apart
+#print axioms Frankl.SharpRay.same_parts
+#print axioms Frankl.SharpRay.partition_eq
+#print axioms Frankl.SharpRay.partition_size
+#print axioms Frankl.SharpRay.partition_bias
+#print axioms Frankl.SharpRay.cut_count
+#print axioms Frankl.SharpRay.cut_slack
+#print axioms Frankl.SharpRay.cut_nat
+#print axioms Frankl.SharpRay.cut_tight
+#print axioms Frankl.SharpRay.three_slacks
+#print axioms Frankl.SharpRay.absent_closed
+#print axioms Frankl.SharpRay.through_pair
+#print axioms Frankl.SharpRay.singleton_support
+#print axioms Frankl.SharpRay.out_of_base
+#print axioms Frankl.SharpRay.System.exact_pieces
+#print axioms Frankl.SharpRay.System.pieces
+#print axioms Frankl.SharpRay.layer_at
+#print axioms Frankl.SharpRay.layer_count
+#print axioms Frankl.SharpRay.layer_zero
+#print axioms Frankl.SharpRay.SwapBlock.sdiff
+#print axioms Frankl.SharpRay.bias_sub
+#print axioms Frankl.SharpRay.block_chunk
+#print axioms Frankl.SharpRay.SwapBlock.at_least
+#print axioms Frankl.SharpRay.SwapBlock.two
+#print axioms Frankl.SharpRay.SwapBlock.intact_at_two
+#print axioms Frankl.SharpRay.Pieces.addA
+#print axioms Frankl.SharpRay.mixed_pick
+#print axioms Frankl.SharpRay.Pieces.all_top
+#print axioms Frankl.SharpRay.Pieces.to_top
+#print axioms Frankl.SharpRay.Pieces.A_pos
+#print axioms Frankl.SharpRay.Pieces.fourB
+#print axioms Frankl.SharpRay.layer_pair_size
+#print axioms Frankl.SharpRay.Pieces.fourA
+#print axioms Frankl.SharpRay.no_gap
+#print axioms Frankl.SharpRay.Pieces.diff
+#print axioms Frankl.SharpRay.Pieces.six
+#print axioms Frankl.SharpRay.Pieces.rest
+#print axioms Frankl.SharpRay.Pieces.inner
+#print axioms Frankl.SharpRay.Pieces.mid_card
+#print axioms Frankl.SharpRay.Pieces.mid_swap
+#print axioms Frankl.SharpRay.Pieces.extra
+#print axioms Frankl.SharpRay.Pieces.mid_bias
+#print axioms Frankl.SharpRay.cut_down
+#print axioms Frankl.SharpRay.size_two_shape
+#print axioms Frankl.SharpRay.missing_two
+#print axioms Frankl.SharpRay.Pieces.include_three
+#print axioms Frankl.SharpRay.Pieces.finish
+#print axioms Frankl.SharpRay.Pieces.six_case
+#print axioms Frankl.SharpRay.Pieces.bound
+#print axioms Frankl.SharpRay.one_auxiliary
+#print axioms Frankl.SharpRay.System.bound
+#print axioms Frankl.SharpRay.six_size
+#print axioms Frankl.SharpRay.six_core
+#print axioms Frankl.SharpRay.six_bias
+#print axioms Frankl.SharpRay.six_closed
+#print axioms Frankl.SharpRay.all_in
+#print axioms Frankl.SharpRay.all_fit
+#print axioms Frankl.SharpRay.all_base
+#print axioms Frankl.SharpRay.all_empty
+#print axioms Frankl.SharpRay.all_closed
+#print axioms Frankl.SharpRay.Blocks.split
+#print axioms Frankl.SharpRay.Blocks.remove
+#print axioms Frankl.SharpRay.Blocks.add
+#print axioms Frankl.SharpRay.Blocks.intact
+#print axioms Frankl.SharpRay.all_insert
+#print axioms Frankl.SharpRay.two_fit
+#print axioms Frankl.SharpRay.Blocks.size
+#print axioms Frankl.SharpRay.Blocks.zero
+#print axioms Frankl.SharpRay.rename_inter
+#print axioms Frankl.SharpRay.first_four
+#print axioms Frankl.SharpRay.six_internal
+#print axioms Frankl.SharpRay.labels_all
+#print axioms Frankl.SharpRay.block_sep
+#print axioms Frankl.SharpRay.labels_sep
+#print axioms Frankl.SharpRay.labels_card
+#print axioms Frankl.SharpRay.rename_bias
+#print axioms Frankl.SharpRay.restrict_box
+#print axioms Frankl.SharpRay.box_assoc
+#print axioms Frankl.SharpRay.two_product
+#print axioms Frankl.SharpRay.board_eq
+#print axioms Frankl.SharpRay.internal_exact
+#print axioms Frankl.SharpRay.build_fit
+#print axioms Frankl.SharpRay.family_closed
+#print axioms Frankl.SharpRay.build_closed
+#print axioms Frankl.SharpRay.build_size
+#print axioms Frankl.SharpRay.separate_aux
+#print axioms Frankl.SharpRay.extra_aux
+#print axioms Frankl.SharpRay.separate_first
+#print axioms Frankl.SharpRay.aux_blocks
+#print axioms Frankl.SharpRay.base_blocks
+#print axioms Frankl.SharpRay.aux_count
+#print axioms Frankl.SharpRay.base_size
+#print axioms Frankl.SharpRay.ExactRay.system
+#print axioms Frankl.SharpRay.ExactRay.lower
+#print axioms Frankl.SharpRay.old_mark
+#print axioms Frankl.SharpRay.other_mark
+#print axioms Frankl.SharpRay.build_exact
+#print axioms Frankl.SharpRay.extra_labels
+#print axioms Frankl.SharpRay.ninefold
+#print axioms Frankl.SharpRay.outside_size
+#print axioms Frankl.SharpRay.System.base_bias
+#print axioms Frankl.SharpRay.single_trace
+#print axioms Frankl.SharpRay.Split.fresh
+#print axioms Frankl.SharpRay.outside_removed
+#print axioms Frankl.SharpRay.System.fresh
+#print axioms Frankl.SharpRay.sharp_both
+#print axioms Frankl.SharpRay.UpperCube.in_rest
+#print axioms Frankl.SharpRay.Split.strict
+#print axioms Frankl.SharpRay.separates_remove
+#print axioms Frankl.SharpRay.separates_back
+#print axioms Frankl.SharpRay.System.unique_split
+#print axioms Frankl.SharpRay.Pieces.zero_middle
+#print axioms Frankl.SharpRay.Pieces.close
+#print axioms Frankl.SharpRay.Pieces.rigidity
+#print axioms Frankl.SharpRay.NoInnerSplit.out
+#print axioms Frankl.SharpRay.Pieces.mid_toggle
+#print axioms Frankl.SharpRay.only_layer
+#print axioms Frankl.SharpRay.binary_form
+#print axioms Frankl.SharpRay.left_only
+#print axioms Frankl.SharpRay.Pieces.traces
+#print axioms Frankl.SharpRay.TwoTraces.lower
+#print axioms Frankl.SharpRay.TwoTraces.union
+#print axioms Frankl.SharpRay.TwoTraces.incomparable
+#print axioms Frankl.SharpRay.restrict_twice
+#print axioms Frankl.SharpRay.System.restrict_eq
+#print axioms Frankl.SharpRay.System.equality
+#check Frankl.NeutralFC.Neutral.minus
+#check Frankl.NeutralFC.Neutral.mul
+#check Frankl.NeutralFC.Neutral.transfer
+#check Frankl.NeutralFC.neutral_base
+#check Frankl.NeutralFC.Eligible.has_negative
+#check Frankl.NeutralFC.Eligible.fill
+#check Frankl.NeutralFC.switch_sum
+#check Frankl.NeutralFC.Eligible.switch_layer
+#check Frankl.NeutralFC.layer_value
+#check Frankl.NeutralFC.Eligible.power
+#check Frankl.NeutralFC.Eligible.reversible
+#check Frankl.NeutralFC.BothWays.add
+#check Frankl.NeutralFC.BothWays.neg
+#check Frankl.NeutralFC.BothWays.sub
+#check Frankl.NeutralFC.BothWays.mul
+#check Frankl.NeutralFC.BothWays.congr
+#check Frankl.NeutralFC.BothWays.sum
+#check Frankl.NeutralFC.odd_step
+#check Frankl.NeutralFC.Eligible.odd
+#check Frankl.NeutralFC.self_iff
+#check Frankl.NeutralFC.in_free
+#check Frankl.NeutralFC.free_covered
+#check Frankl.NeutralFC.free_paired
+#check Frankl.NeutralFC.Paired.remove
+#check Frankl.NeutralFC.Paired.combine
+#check Frankl.NeutralFC.pair_paired
+#check Frankl.NeutralFC.covered_paired
+#check Frankl.NeutralFC.twins_paired
+#check Frankl.NeutralFC.twins_split
+#check Frankl.NeutralFC.twins_disjoint
+#check Frankl.NeutralFC.twins_sub
+#check Frankl.NeutralFC.twins_mem
+#check Frankl.NeutralFC.twin_ne
+#check Frankl.NeutralFC.pick_pair
+#check Frankl.NeutralFC.pair_trace
+#check Frankl.NeutralFC.twins_even
+#check Frankl.NeutralFC.box_bias
+#check Frankl.NeutralFC.box_bias_right
+#check Frankl.NeutralFC.BlockTest.product
+#check Frankl.NeutralFC.Balanced.product
+#check Frankl.NeutralFC.full_test
+#check Frankl.NeutralFC.cube_zero
+#check Frankl.NeutralFC.full_balanced
+#check Frankl.NeutralFC.empty_balanced
+#check Frankl.NeutralFC.pair_block
+#check Frankl.NeutralFC.pair_balanced
+#check Frankl.NeutralFC.states_closed
+#check Frankl.NeutralFC.states_size
+#check Frankl.NeutralFC.states_part
+#check Frankl.NeutralFC.states_value
+#check Frankl.NeutralFC.states_balanced
+#check Frankl.NeutralFC.odd_test
+#check Frankl.NeutralFC.Eligible.core
+#check Frankl.NeutralFC.Eligible.extra
+#check Frankl.NeutralFC.pad_inner
+#check Frankl.NeutralFC.missed
+#check Frankl.NeutralFC.bias_union
+#check Frankl.NeutralFC.pad_outer
+#check Frankl.NeutralFC.BlockTest.lift
+#check Frankl.NeutralFC.BlockTest.inc
+#check Frankl.NeutralFC.Balanced.lift_bias
+#check Frankl.NeutralFC.Balanced.both
+#check Frankl.NeutralFC.odd_empty
+#check Frankl.NeutralFC.odd_gap
+#check Frankl.NeutralFC.odd_bias
+#check Frankl.NeutralFC.odd_core
+#check Frankl.NeutralFC.with_free
+#check Frankl.NeutralFC.free_gap
+#check Frankl.NeutralFC.free_bias
+#check Frankl.NeutralFC.odd_block
+#check Frankl.NeutralFC.outside_paired
+#check Frankl.NeutralFC.outer_gap
+#check Frankl.NeutralFC.pair_of_lifts
+#check Frankl.NeutralFC.outside_neutral
+#check Frankl.NeutralFC.outside_step
+#check Frankl.NeutralFC.pair_inside
+#check Frankl.NeutralFC.pair_twins
+#check Frankl.NeutralFC.without_twins
+#check Frankl.NeutralFC.odd_complement
+#check Frankl.NeutralFC.neutral_switch
+#check Frankl.NeutralFC.fill_pair
+#check Frankl.NeutralFC.exchange_value
+#check Frankl.NeutralFC.exchange_step
+#check Frankl.NeutralFC.even_transfer
+#check Frankl.NeutralFC.Neutral.vanish
+#check Frankl.NeutralFC.factor_pos
+#check Frankl.NeutralFC.Neutral.cancel
+#check Frankl.NeutralFC.divisible_transfer
+#check Frankl.NeutralFC.OnGrid.sub
+#check Frankl.NeutralFC.OnGrid.mul
+#check Frankl.NeutralFC.singleton_product
+#check Frankl.NeutralFC.singleton_factor
+#check Frankl.NeutralFC.grid_required
+#check Frankl.NeutralFC.base_grid
+#check Frankl.NeutralFC.grid_transfer
+#check Frankl.NeutralFC.neutral_iff
+#check Frankl.NeutralFC.adds_iff
+#check Frankl.NeutralFC.neutral_zero
+#check Frankl.NeutralFC.grid_zero
+#check Frankl.NeutralFC.Eligible.tie
+#check Frankl.NeutralFC.all_equal_iff
+#check Frankl.NeutralFC.increments_iff
+#check Frankl.UniversalFC.Product23.one
+#check Frankl.UniversalFC.Product23.double
+#check Frankl.UniversalFC.Product23.triple
+#check Frankl.UniversalFC.Product23.cases
+#check Frankl.UniversalFC.Coins.scale
+#check Frankl.UniversalFC.Coins.base
+#check Frankl.UniversalFC.Coins.double
+#check Frankl.UniversalFC.Coins.triple
+#check Frankl.UniversalFC.Coins.small
+#check Frankl.UniversalFC.Coins.weaken
+#check Frankl.UniversalFC.Coins.lower
+#check Frankl.UniversalFC.Coins.extend
+#check Frankl.UniversalFC.Coins.delta
+#check Frankl.UniversalFC.Coins.total
+#check Frankl.UniversalFC.Product23.minimal
+#check Frankl.UniversalFC.Coins.minimal
+#check Frankl.UniversalFC.last_product
+#check Frankl.UniversalFC.first_product
+#check Frankl.UniversalFC.Product23.split
+#check Frankl.UniversalFC.reduce_iff
+#check Frankl.UniversalFC.three_odd
+#check Frankl.UniversalFC.width
+#check Frankl.UniversalFC.above
+#check Frankl.UniversalFC.last_gap
+#check Frankl.UniversalFC.conductor
+#check Frankl.UniversalFC.both_in
+#check Frankl.UniversalFC.Toggle.mono
+#check Frankl.UniversalFC.Toggle.restrict
+#check Frankl.UniversalFC.Toggle.section
+#check Frankl.UniversalFC.Toggle.remove
+#check Frankl.UniversalFC.Toggle.product
+#check Frankl.UniversalFC.Toggle.count
+#check Frankl.UniversalFC.Toggle.empty_mem
+#check Frankl.UniversalFC.Toggle.one_pair
+#check Frankl.UniversalFC.half_sub_pair
+#check Frankl.UniversalFC.nested_products
+#check Frankl.UniversalFC.all_singletons
+#check Frankl.UniversalFC.remove_free
+#check Frankl.UniversalFC.Multiple.zero
+#check Frankl.UniversalFC.Multiple.add
+#check Frankl.UniversalFC.Multiple.total
+#check Frankl.UniversalFC.internal_difference
+#check Frankl.UniversalFC.sections_sub
+#check Frankl.UniversalFC.sections_card
+#check Frankl.UniversalFC.count_difference
+#check Frankl.UniversalFC.absent_sub
+#check Frankl.UniversalFC.drop_card
+#check Frankl.UniversalFC.full_cols
+#check Frankl.UniversalFC.empty_cols
+#check Frankl.UniversalFC.slack_eq
+#check Frankl.UniversalFC.slack_nonneg
+#check Frankl.UniversalFC.toggle_if_tight
+#check Frankl.UniversalFC.Toggle.absent_side
+#check Frankl.UniversalFC.Toggle.drop_side
+#check Frankl.UniversalFC.admissible_unit
+#check Frankl.UniversalFC.admissible_needed
+#check Frankl.UniversalFC.free_complement
+#check Frankl.UniversalFC.after_pair
+#check Frankl.UniversalFC.single_pair_sum
+#check Frankl.UniversalFC.pairs_positive
+#check Frankl.UniversalFC.some_pair
+#check Frankl.UniversalFC.pair_needed
+#check Frankl.UniversalFC.binary_size
+#check Frankl.UniversalFC.binary_bias
+#check Frankl.UniversalFC.binary_balanced
+#check Frankl.UniversalFC.choose_shape
+#check Frankl.UniversalFC.with_binary
+#check Frankl.UniversalFC.Pays.product
+#check Frankl.UniversalFC.Pays.cast
+#check Frankl.UniversalFC.mandatory
+#check Frankl.UniversalFC.mandatory_bias
+#check Frankl.UniversalFC.mandatory_single
+#check Frankl.UniversalFC.endpoints
+#check Frankl.UniversalFC.mandatory_pair
+#check Frankl.UniversalFC.augment
+#check Frankl.UniversalFC.missing_bias
+#check Frankl.UniversalFC.extra_closed
+#check Frankl.UniversalFC.extra_new
+#check Frankl.UniversalFC.five_rows
+#check Frankl.UniversalFC.paying_twins
+#check Frankl.UniversalFC.paying_covered
+#check Frankl.UniversalFC.Pays.neutral_difference
+#check Frankl.UniversalFC.add_difference
+#check Frankl.UniversalFC.grid_even
+#check Frankl.UniversalFC.grid_scaled
+#check Frankl.UniversalFC.pair_ray
+#check Frankl.UniversalFC.singleton_set
+#check Frankl.UniversalFC.singleton_count
+#check Frankl.UniversalFC.free_test
+#check Frankl.UniversalFC.combine_free
+#check Frankl.UniversalFC.bias_free_scale
+#check Frankl.UniversalFC.single_grid
+#check Frankl.UniversalFC.pair_core_size
+#check Frankl.UniversalFC.four_copies
+#check Frankl.UniversalFC.singleton_ray
+#check Frankl.UniversalFC.coefficients
+#check Frankl.UniversalFC.combination
+#check Frankl.UniversalFC.of_rays
+#check Frankl.UniversalFC.generator_works
+#check Frankl.UniversalFC.Universal.zero
+#check Frankl.UniversalFC.Universal.add
+#check Frankl.UniversalFC.pairs_iff
+#check Frankl.UniversalFC.no_pairs
+#check Frankl.UniversalFC.single_divisor
+#check Frankl.UniversalFC.outside_grid
+#check Frankl.UniversalFC.outside_divisor
+#check Frankl.UniversalFC.outside_twice
+#check Frankl.UniversalFC.pure_needed
+#check Frankl.UniversalFC.pure_free
+#check Frankl.UniversalFC.pure_grid
+#check Frankl.UniversalFC.use_grid
+#check Frankl.UniversalFC.pure_ray
+#check Frankl.UniversalFC.pure_iff
+#check Frankl.UniversalFC.necessary_tie
+#check Frankl.UniversalFC.level_zero
+#check Frankl.UniversalFC.universal_iff
+#check Frankl.UniversalFC.least_works
+#check Frankl.UniversalFC.least_bound
+#check Frankl.UniversalFC.width_bound
+#check Frankl.UniversalFC.uniform_power
+#check Frankl.UniversalFC.cofinite_iff
+#check Frankl.UniversalFC.Universal.multiple
+#check Frankl.UniversalFC.all_but_one
+#check Frankl.UniversalFC.near_cube_divisor
+#check Frankl.UniversalFC.all_families_iff
+#check Frankl.SharpRay.swap_block
+#check Frankl.SharpRay.mixed_formula
+#check Frankl.SharpRay.mixed_equal
+#check Frankl.SharpRay.mixed_pos
+#check Frankl.SharpRay.mixed_member
+#check Frankl.SharpRay.SwapBlock.disjoint
+#check Frankl.SharpRay.no_split
+#check Frankl.SharpRay.SwapBlock.factorize
+#check Frankl.SharpRay.SwapBlock.parts
+#check Frankl.SharpRay.support_mem
+#check Frankl.SharpRay.support_sub
+#check Frankl.SharpRay.support_in
+#check Frankl.SharpRay.support_insert
+#check Frankl.SharpRay.System.nonempty
+#check Frankl.SharpRay.System.move
+#check Frankl.SharpRay.System.rest_apart
+#check Frankl.SharpRay.System.has_block
+#check Frankl.SharpRay.System.empty
+#check Frankl.SharpRay.System.remove
+#check Frankl.SharpRay.System.hit
+#check Frankl.SharpRay.System.same
+#check Frankl.SharpRay.System.subtract
+#check Frankl.SharpRay.System.include
+#check Frankl.SharpRay.in_orbit
+#check Frankl.SharpRay.orbit_off
+#check Frankl.SharpRay.System.orbit_size
+#check Frankl.SharpRay.System.orbit_sub
+#check Frankl.SharpRay.System.mixed_many
+#check Frankl.SharpRay.System.two_splits
+#check Frankl.SharpRay.System.two_base
+#check Frankl.SharpRay.Split.endpoints
+#check Frankl.SharpRay.Split.size
+#check Frankl.SharpRay.Split.board_size
+#check Frankl.SharpRay.Split.witness
+#check Frankl.SharpRay.System.preserve_one
+#check Frankl.SharpRay.outside_disjoint
+#check Frankl.SharpRay.outside_max
+#check Frankl.SharpRay.holds_support
+#check Frankl.SharpRay.System.upper
+#check Frankl.SharpRay.join_top
+#check Frankl.SharpRay.upper_bound
+#check Frankl.SharpRay.Split.all_present
+#check Frankl.SharpRay.System.top_print
+#check Frankl.SharpRay.System.deficit
+#check Frankl.SharpRay.union_size
+#check Frankl.SharpRay.different
+#check Frankl.SharpRay.Split.partners
+#check Frankl.SharpRay.Split.high_base
+#check Frankl.SharpRay.Split.one_state
+#check Frankl.SharpRay.Split.first_states
+#check Frankl.SharpRay.Split.outside_nonempty
+#check Frankl.SharpRay.Split.full
+#check Frankl.SharpRay.UpperCube.count
+#check Frankl.SharpRay.Split.many
+#check Frankl.SharpRay.peel
+#check Frankl.SharpRay.side_inj
+#check Frankl.SharpRay.side_size
+#check Frankl.SharpRay.side_sub
+#check Frankl.SharpRay.side_stable
+#check Frankl.SharpRay.side_bias
+#check Frankl.SharpRay.mem_same
+#check Frankl.SharpRay.mixed_apart
+#check Frankl.SharpRay.same_parts
+#check Frankl.SharpRay.partition_eq
+#check Frankl.SharpRay.partition_size
+#check Frankl.SharpRay.partition_bias
+#check Frankl.SharpRay.cut_count
+#check Frankl.SharpRay.cut_slack
+#check Frankl.SharpRay.cut_nat
+#check Frankl.SharpRay.cut_tight
+#check Frankl.SharpRay.three_slacks
+#check Frankl.SharpRay.absent_closed
+#check Frankl.SharpRay.through_pair
+#check Frankl.SharpRay.singleton_support
+#check Frankl.SharpRay.out_of_base
+#check Frankl.SharpRay.System.exact_pieces
+#check Frankl.SharpRay.System.pieces
+#check Frankl.SharpRay.layer_at
+#check Frankl.SharpRay.layer_count
+#check Frankl.SharpRay.layer_zero
+#check Frankl.SharpRay.SwapBlock.sdiff
+#check Frankl.SharpRay.bias_sub
+#check Frankl.SharpRay.block_chunk
+#check Frankl.SharpRay.SwapBlock.at_least
+#check Frankl.SharpRay.SwapBlock.two
+#check Frankl.SharpRay.SwapBlock.intact_at_two
+#check Frankl.SharpRay.Pieces.addA
+#check Frankl.SharpRay.mixed_pick
+#check Frankl.SharpRay.Pieces.all_top
+#check Frankl.SharpRay.Pieces.to_top
+#check Frankl.SharpRay.Pieces.A_pos
+#check Frankl.SharpRay.Pieces.fourB
+#check Frankl.SharpRay.layer_pair_size
+#check Frankl.SharpRay.Pieces.fourA
+#check Frankl.SharpRay.no_gap
+#check Frankl.SharpRay.Pieces.diff
+#check Frankl.SharpRay.Pieces.six
+#check Frankl.SharpRay.Pieces.rest
+#check Frankl.SharpRay.Pieces.inner
+#check Frankl.SharpRay.Pieces.mid_card
+#check Frankl.SharpRay.Pieces.mid_swap
+#check Frankl.SharpRay.Pieces.extra
+#check Frankl.SharpRay.Pieces.mid_bias
+#check Frankl.SharpRay.cut_down
+#check Frankl.SharpRay.size_two_shape
+#check Frankl.SharpRay.missing_two
+#check Frankl.SharpRay.Pieces.include_three
+#check Frankl.SharpRay.Pieces.finish
+#check Frankl.SharpRay.Pieces.six_case
+#check Frankl.SharpRay.Pieces.bound
+#check Frankl.SharpRay.one_auxiliary
+#check Frankl.SharpRay.System.bound
+#check Frankl.SharpRay.six_size
+#check Frankl.SharpRay.six_core
+#check Frankl.SharpRay.six_bias
+#check Frankl.SharpRay.six_closed
+#check Frankl.SharpRay.all_in
+#check Frankl.SharpRay.all_fit
+#check Frankl.SharpRay.all_base
+#check Frankl.SharpRay.all_empty
+#check Frankl.SharpRay.all_closed
+#check Frankl.SharpRay.Blocks.split
+#check Frankl.SharpRay.Blocks.remove
+#check Frankl.SharpRay.Blocks.add
+#check Frankl.SharpRay.Blocks.intact
+#check Frankl.SharpRay.all_insert
+#check Frankl.SharpRay.two_fit
+#check Frankl.SharpRay.Blocks.size
+#check Frankl.SharpRay.Blocks.zero
+#check Frankl.SharpRay.rename_inter
+#check Frankl.SharpRay.first_four
+#check Frankl.SharpRay.six_internal
+#check Frankl.SharpRay.labels_all
+#check Frankl.SharpRay.block_sep
+#check Frankl.SharpRay.labels_sep
+#check Frankl.SharpRay.labels_card
+#check Frankl.SharpRay.rename_bias
+#check Frankl.SharpRay.restrict_box
+#check Frankl.SharpRay.box_assoc
+#check Frankl.SharpRay.two_product
+#check Frankl.SharpRay.board_eq
+#check Frankl.SharpRay.internal_exact
+#check Frankl.SharpRay.build_fit
+#check Frankl.SharpRay.family_closed
+#check Frankl.SharpRay.build_closed
+#check Frankl.SharpRay.build_size
+#check Frankl.SharpRay.separate_aux
+#check Frankl.SharpRay.extra_aux
+#check Frankl.SharpRay.separate_first
+#check Frankl.SharpRay.aux_blocks
+#check Frankl.SharpRay.base_blocks
+#check Frankl.SharpRay.aux_count
+#check Frankl.SharpRay.base_size
+#check Frankl.SharpRay.ExactRay.system
+#check Frankl.SharpRay.ExactRay.lower
+#check Frankl.SharpRay.old_mark
+#check Frankl.SharpRay.other_mark
+#check Frankl.SharpRay.build_exact
+#check Frankl.SharpRay.extra_labels
+#check Frankl.SharpRay.ninefold
+#check Frankl.SharpRay.outside_size
+#check Frankl.SharpRay.System.base_bias
+#check Frankl.SharpRay.single_trace
+#check Frankl.SharpRay.Split.fresh
+#check Frankl.SharpRay.outside_removed
+#check Frankl.SharpRay.System.fresh
+#check Frankl.SharpRay.sharp_both
+#check Frankl.SharpRay.UpperCube.in_rest
+#check Frankl.SharpRay.Split.strict
+#check Frankl.SharpRay.separates_remove
+#check Frankl.SharpRay.separates_back
+#check Frankl.SharpRay.System.unique_split
+#check Frankl.SharpRay.Pieces.zero_middle
+#check Frankl.SharpRay.Pieces.close
+#check Frankl.SharpRay.Pieces.rigidity
+#check Frankl.SharpRay.NoInnerSplit.out
+#check Frankl.SharpRay.Pieces.mid_toggle
+#check Frankl.SharpRay.only_layer
+#check Frankl.SharpRay.binary_form
+#check Frankl.SharpRay.left_only
+#check Frankl.SharpRay.Pieces.traces
+#check Frankl.SharpRay.TwoTraces.lower
+#check Frankl.SharpRay.TwoTraces.union
+#check Frankl.SharpRay.TwoTraces.incomparable
+#check Frankl.SharpRay.restrict_twice
+#check Frankl.SharpRay.System.restrict_eq
+#check Frankl.SharpRay.System.equality

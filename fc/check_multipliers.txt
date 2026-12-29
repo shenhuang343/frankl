@@ -1,0 +1,13 @@
+two pairs   65536 subfamilies   17 closed under toggles and unions   98 nested choices
+distinct count differences, p = 1..14 [2, 5, 12, 27, 56, 108, 195, 331, 532, 817, 1206, 1721, 2387, 3231]
+rank  0   checked 0..5        largest gap      -1   gaps      0
+rank  1   checked 0..14       largest gap       1   gaps      1
+rank  2   checked 0..40       largest gap      11   gaps      6
+rank  3   checked 0..116      largest gap      49   gaps     25
+rank  4   checked 0..340      largest gap     179   gaps     90
+rank  5   checked 0..1004     largest gap     601   gaps    301
+rank  6   checked 0..2980     largest gap    1931   gaps    966
+rank  7   checked 0..8876     largest gap    6049   gaps   3025
+rank  8   checked 0..26500    largest gap   18659   gaps   9330
+rank  9   checked 0..79244    largest gap   57001   gaps  28501
+rank 10   checked 0..237220   largest gap  173051   gaps  86526

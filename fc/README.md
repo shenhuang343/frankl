@@ -4,6 +4,10 @@
 
 [A flow criterion and finite witnesses for Frankl-completeness](../docs/frankl-flow-v1.pdf) · [Source](../docs/frankl-flow-v1.tex) · [Rebuild and check the tables](verification.md#flow-preprint)
 
+**[The sharp ninefold bound and equality cases](ninefold.md)**. Optimize the number of rows and new columns for the least positive bias on one endpoint of a matching. [中文](ninefold-zh.md) · [Lean bounds](../formal/Frankl/FreshMinimum.lean) · [Equality](../formal/Frankl/RayRigidity.lean) · [Checks](verification.md#ninefold-bound)
+
+**[Simultaneous ties](neutral.md) and [universal integer multipliers](multipliers.md)**. Prescribe all internal rows. An extension with no strict majority on the marks exists exactly when an extension ties all of them. The full list of multipliers that work for every admissible integer target follows from a product decomposition and an additive semigroup. [中文](multipliers-zh.md) · [Lean](../formal/Frankl/UniversalCriterion.lean) · [Checks](verification.md#ties-and-multipliers)
+
 **[Prescribing every marked count relative to half](bias.md)**. A union-closed family fails FC if and only if every common-parity integer bias vector is possible with precisely this internal family. For example, every marked column can be absent from exactly one more row than it is present in. [中文](bias-zh.md) · [Lean](../formal/Frankl/ExactBias.lean) · [Checks](verification.md#exact-marked-biases)
 
 **[Prescribed internal rows and strict majority](atoms.md)**. Deletion of short rows and a single residual FC test characterize when all marked columns can stay at or below half. The extension can keep exactly the prescribed internal family. [中文](atoms-zh.md) · [Lean](../formal/Frankl/PatternCriterion.lean) · [Checks](verification.md#prescribed-internal-rows)
