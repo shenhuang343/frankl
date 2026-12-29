@@ -6527,3 +6527,198 @@ import Frankl
 #check Frankl.FourLevels.sufficient6
 #check Frankl.FourLevels.valid8
 #check Frankl.FourLevels.sufficient8
+
+#print axioms Frankl.FiniteThreshold.dominant_norm
+#print axioms Frankl.FiniteThreshold.replace_bound
+#print axioms Frankl.FiniteThreshold.some_waste
+#print axioms Frankl.FiniteThreshold.det_lower
+#print axioms Frankl.FiniteThreshold.row_waste
+#print axioms Frankl.FiniteThreshold.closed_waste
+#print axioms Frankl.FiniteThreshold.next_iff
+#print axioms Frankl.FiniteThreshold.starts
+#print axioms Frankl.FiniteThreshold.sites_in
+#print axioms Frankl.FiniteThreshold.short_closed
+#print axioms Frankl.FiniteThreshold.row_mono
+#print axioms Frankl.FiniteThreshold.Rows.unity
+#print axioms Frankl.FiniteThreshold.Pruning.initial
+#print axioms Frankl.FiniteThreshold.Pruning.nearby
+#print axioms Frankl.FiniteThreshold.telescope
+#print axioms Frankl.FiniteThreshold.Pruning.range_step
+#print axioms Frankl.FiniteThreshold.Pruning.range_sum
+#print axioms Frankl.FiniteThreshold.Pruning.gain_up
+#print axioms Frankl.FiniteThreshold.Pruning.along
+#print axioms Frankl.FiniteThreshold.Pruning.near
+#print axioms Frankl.FiniteThreshold.Pruning.gain_lower
+#print axioms Frankl.FiniteThreshold.Pruning.round
+#print axioms Frankl.FiniteThreshold.expected_split
+#print axioms Frankl.FiniteThreshold.partial_hit
+#print axioms Frankl.FiniteThreshold.few_hits
+#print axioms Frankl.FiniteThreshold.missed
+#print axioms Frankl.FiniteThreshold.cover_sites
+#print axioms Frankl.FiniteThreshold.aggregate_sum
+#print axioms Frankl.FiniteThreshold.Pieces.mono
+#print axioms Frankl.FiniteThreshold.Pieces.rows
+#print axioms Frankl.FiniteThreshold.Pieces.pick
+#print axioms Frankl.FiniteThreshold.Pieces.delete
+#print axioms Frankl.FiniteThreshold.Pieces.integral
+#print axioms Frankl.FiniteThreshold.one_top
+#print axioms Frankl.FiniteThreshold.total_removed
+#print axioms Frankl.FiniteThreshold.pick_shift
+#print axioms Frankl.FiniteThreshold.group_step
+#print axioms Frankl.FiniteThreshold.heights
+#print axioms Frankl.FiniteThreshold.Heights.level
+#print axioms Frankl.FiniteThreshold.Heights.range
+#print axioms Frankl.FiniteThreshold.den_gt
+#print axioms Frankl.FiniteThreshold.price_step
+#print axioms Frankl.FiniteThreshold.bottom_choice
+#print axioms Frankl.FiniteThreshold.bottom_eq
+#print axioms Frankl.FiniteThreshold.bottom_spend
+#print axioms Frankl.FiniteThreshold.compress
+#print axioms Frankl.FiniteThreshold.common_exists
+#print axioms Frankl.FiniteThreshold.ValidSets.prices
+#print axioms Frankl.FiniteThreshold.ValidSets.pieces
+#print axioms Frankl.FiniteThreshold.compress_bounded
+#print axioms Frankl.FiniteThreshold.price_le_scale
+#print axioms Frankl.FiniteThreshold.strict_failure
+#print axioms Frankl.FiniteThreshold.copy_price
+#print axioms Frankl.FiniteThreshold.Table.fee_nonneg
+#print axioms Frankl.FiniteThreshold.Table.price_copy
+#print axioms Frankl.FiniteThreshold.Table.copy_size
+#print axioms Frankl.FiniteThreshold.Table.copy_spend
+#print axioms Frankl.FiniteThreshold.Table.copy_full
+#print axioms Frankl.FiniteThreshold.Table.pin_inj
+#print axioms Frankl.FiniteThreshold.Table.mem_edge
+#print axioms Frankl.FiniteThreshold.Table.edge_size
+#print axioms Frankl.FiniteThreshold.Table.pair
+#print axioms Frankl.FiniteThreshold.Table.unique
+#print axioms Frankl.FiniteThreshold.Table.has
+#print axioms Frankl.FiniteThreshold.Table.origin
+#print axioms Frankl.FiniteThreshold.Table.count
+#print axioms Frankl.FiniteThreshold.Table.uniform
+#print axioms Frankl.FiniteThreshold.Table.linear
+#print axioms Frankl.FiniteThreshold.Table.offer
+#print axioms Frankl.FiniteThreshold.Table.star_inj
+#print axioms Frankl.FiniteThreshold.Table.star_image
+#print axioms Frankl.FiniteThreshold.Table.affordable
+#print axioms Frankl.FiniteThreshold.Table.used
+#print axioms Frankl.FiniteThreshold.Table.nonempty
+#print axioms Frankl.FiniteThreshold.Table.failure
+#print axioms Frankl.FiniteThreshold.Table.support_count
+#print axioms Frankl.FiniteThreshold.Table.bound_full
+#print axioms Frankl.FiniteThreshold.Table.bound
+#print axioms Frankl.FiniteThreshold.parts_iff
+#print axioms Frankl.FiniteThreshold.parts_inj
+#print axioms Frankl.FiniteThreshold.parts_image
+#print axioms Frankl.FiniteThreshold.full_parts
+#print axioms Frankl.FiniteThreshold.asks
+#print axioms Frankl.FiniteThreshold.asks_into
+#print axioms Frankl.FiniteThreshold.ask_valid
+#print axioms Frankl.FiniteThreshold.spend_eq
+#print axioms Frankl.FiniteThreshold.read_table
+#print axioms Frankl.FiniteThreshold.one_edge
+#print axioms Frankl.FiniteThreshold.general_upper
+#print axioms Frankl.FiniteThreshold.sup_one
+#print axioms Frankl.FiniteThreshold.sup_is_bound
+#print axioms Frankl.FiniteThreshold.value_bound
+#print axioms Frankl.FiniteThreshold.approx_le
+#print axioms Frankl.FiniteThreshold.arithmetic
+#print axioms Frankl.FiniteThreshold.compress_mean
+#print axioms Frankl.FiniteThreshold.approximation
+#print axioms Frankl.FiniteThreshold.arbitrary_accuracy
+#check Frankl.FiniteThreshold.dominant_norm
+#check Frankl.FiniteThreshold.replace_bound
+#check Frankl.FiniteThreshold.some_waste
+#check Frankl.FiniteThreshold.det_lower
+#check Frankl.FiniteThreshold.row_waste
+#check Frankl.FiniteThreshold.closed_waste
+#check Frankl.FiniteThreshold.next_iff
+#check Frankl.FiniteThreshold.starts
+#check Frankl.FiniteThreshold.sites_in
+#check Frankl.FiniteThreshold.short_closed
+#check Frankl.FiniteThreshold.row_mono
+#check Frankl.FiniteThreshold.Rows.unity
+#check Frankl.FiniteThreshold.Pruning.initial
+#check Frankl.FiniteThreshold.Pruning.nearby
+#check Frankl.FiniteThreshold.telescope
+#check Frankl.FiniteThreshold.Pruning.range_step
+#check Frankl.FiniteThreshold.Pruning.range_sum
+#check Frankl.FiniteThreshold.Pruning.gain_up
+#check Frankl.FiniteThreshold.Pruning.along
+#check Frankl.FiniteThreshold.Pruning.near
+#check Frankl.FiniteThreshold.Pruning.gain_lower
+#check Frankl.FiniteThreshold.Pruning.round
+#check Frankl.FiniteThreshold.expected_split
+#check Frankl.FiniteThreshold.partial_hit
+#check Frankl.FiniteThreshold.few_hits
+#check Frankl.FiniteThreshold.missed
+#check Frankl.FiniteThreshold.cover_sites
+#check Frankl.FiniteThreshold.aggregate_sum
+#check Frankl.FiniteThreshold.Pieces.mono
+#check Frankl.FiniteThreshold.Pieces.rows
+#check Frankl.FiniteThreshold.Pieces.pick
+#check Frankl.FiniteThreshold.Pieces.delete
+#check Frankl.FiniteThreshold.Pieces.integral
+#check Frankl.FiniteThreshold.one_top
+#check Frankl.FiniteThreshold.total_removed
+#check Frankl.FiniteThreshold.pick_shift
+#check Frankl.FiniteThreshold.group_step
+#check Frankl.FiniteThreshold.heights
+#check Frankl.FiniteThreshold.Heights.level
+#check Frankl.FiniteThreshold.Heights.range
+#check Frankl.FiniteThreshold.den_gt
+#check Frankl.FiniteThreshold.price_step
+#check Frankl.FiniteThreshold.bottom_choice
+#check Frankl.FiniteThreshold.bottom_eq
+#check Frankl.FiniteThreshold.bottom_spend
+#check Frankl.FiniteThreshold.compress
+#check Frankl.FiniteThreshold.common_exists
+#check Frankl.FiniteThreshold.ValidSets.prices
+#check Frankl.FiniteThreshold.ValidSets.pieces
+#check Frankl.FiniteThreshold.compress_bounded
+#check Frankl.FiniteThreshold.price_le_scale
+#check Frankl.FiniteThreshold.strict_failure
+#check Frankl.FiniteThreshold.copy_price
+#check Frankl.FiniteThreshold.Table.fee_nonneg
+#check Frankl.FiniteThreshold.Table.price_copy
+#check Frankl.FiniteThreshold.Table.copy_size
+#check Frankl.FiniteThreshold.Table.copy_spend
+#check Frankl.FiniteThreshold.Table.copy_full
+#check Frankl.FiniteThreshold.Table.pin_inj
+#check Frankl.FiniteThreshold.Table.mem_edge
+#check Frankl.FiniteThreshold.Table.edge_size
+#check Frankl.FiniteThreshold.Table.pair
+#check Frankl.FiniteThreshold.Table.unique
+#check Frankl.FiniteThreshold.Table.has
+#check Frankl.FiniteThreshold.Table.origin
+#check Frankl.FiniteThreshold.Table.count
+#check Frankl.FiniteThreshold.Table.uniform
+#check Frankl.FiniteThreshold.Table.linear
+#check Frankl.FiniteThreshold.Table.offer
+#check Frankl.FiniteThreshold.Table.star_inj
+#check Frankl.FiniteThreshold.Table.star_image
+#check Frankl.FiniteThreshold.Table.affordable
+#check Frankl.FiniteThreshold.Table.used
+#check Frankl.FiniteThreshold.Table.nonempty
+#check Frankl.FiniteThreshold.Table.failure
+#check Frankl.FiniteThreshold.Table.support_count
+#check Frankl.FiniteThreshold.Table.bound_full
+#check Frankl.FiniteThreshold.Table.bound
+#check Frankl.FiniteThreshold.parts_iff
+#check Frankl.FiniteThreshold.parts_inj
+#check Frankl.FiniteThreshold.parts_image
+#check Frankl.FiniteThreshold.full_parts
+#check Frankl.FiniteThreshold.asks
+#check Frankl.FiniteThreshold.asks_into
+#check Frankl.FiniteThreshold.ask_valid
+#check Frankl.FiniteThreshold.spend_eq
+#check Frankl.FiniteThreshold.read_table
+#check Frankl.FiniteThreshold.one_edge
+#check Frankl.FiniteThreshold.general_upper
+#check Frankl.FiniteThreshold.sup_one
+#check Frankl.FiniteThreshold.sup_is_bound
+#check Frankl.FiniteThreshold.value_bound
+#check Frankl.FiniteThreshold.approx_le
+#check Frankl.FiniteThreshold.arithmetic
+#check Frankl.FiniteThreshold.compress_mean
+#check Frankl.FiniteThreshold.approximation
+#check Frankl.FiniteThreshold.arbitrary_accuracy

@@ -1,0 +1,4 @@
+B 1 through 2 value 1 edge patterns 2 equalities 7
+B 3 through 6 value 6/5 edge patterns 16 equalities 58
+B 7 through 26 value 9/7 edge patterns 640 equalities 1208
+B 27 through 27 value 4/3 edge patterns 710 equalities 1305

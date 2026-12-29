@@ -4,6 +4,8 @@
 
 [A flow criterion and finite witnesses for Frankl-completeness](../docs/frankl-flow-v1.pdf) · [Source](../docs/frankl-flow-v1.tex) · [Rebuild and check the tables](verification.md#flow-preprint)
 
+**[Computing the threshold](computable.md)** at every uniformity $k\ge3$ by a finite rational linear program with a prescribed error. For triples the weight cutoffs are exactly 3, 7 and 27. [中文](computable-zh.md) · [Lean estimate](../formal/Frankl/MeanInterval.lean) · [LP generator](weight_program.py) · [Checks](verification.md#computing-the-threshold)
+
 **[Short choices in quadruples](quad.md)** give a sufficient condition $419n\le740m$ and a two-sided interval of width below $0.00002431$. There are also tighter intervals at $k=5,6,8$. [中文](quad-zh.md) · [Lean interval](../formal/Frankl/NewSmall.lean) · [Exact checks](verification.md#small-uniformities)
 
 **[The formal least upper bound](../formal/Frankl/ExactAverage.lean)** uses an [alternative realization](lift.md) by finite groups. It includes arbitrarily large connected minimal FC examples at the threshold and their single-edge deletions. [中文](lift-zh.md) · [Scope](verification.md#sharpness-in-lean)

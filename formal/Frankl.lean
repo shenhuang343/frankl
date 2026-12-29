@@ -112,3 +112,4 @@ public import Frankl.BalancedEnergy
 public import Frankl.CentralEntries
 public import Frankl.ExactAverage
 public import Frankl.NewSmall
+public import Frankl.MeanInterval

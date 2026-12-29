@@ -361,3 +361,22 @@ python3 -IBS fc/integer_lifts.py | diff -u fc/integer_lifts.txt -
 ```
 
 The [first checker](check_quads.py) recomputes the coefficients, verifies both short-choice comparisons in all 64 cases, and checks sizes, point pairs and all strict inequalities from the three lists. It compares the numerical entries in the four-uniform text files with the Lean input. For five and six the data checks use Python integers only. The [second checker](integer_lifts.py) verifies the previous lower example used for eight. The searches used to find the data and the selection of near-optimal rational test weights are outside these proofs.
+
+## Computing the threshold
+
+[English proof](computable.md) · [中文证明](computable-zh.md) · [Lean estimates](../formal/Frankl/MeanInterval.lean) · [Program](weight_program.py) · [Output](weight_program.txt)
+
+The 97 additional audited statements in `Frankl.FiniteThreshold` cover both inequalities for the value defined by a supremum over finite tables. In this namespace `r` is one less than the uniformity. The theorem `approximation` takes a positive common denominator satisfying the required divisibilities and positive integers $a,t$ with $a\le 2^t$ (the Lean hypotheses also allow $a=1,t=0$). The theorem `arbitrary_accuracy` gives existence of an integer cutoff for every positive real tolerance.
+
+* [IntegralSlack](../formal/Frankl/IntegralSlack.lean) proves the determinant bound and [ReachRows](../formal/Frankl/ReachRows.lean) applies it to small closed sets. [RoundPaths](../formal/Frankl/RoundPaths.lean) propagates slack and rounds by taking floors.
+* [FewMarks](../formal/Frankl/FewMarks.lean) finds a hitting set, [DropRows](../formal/Frankl/DropRows.lean) turns it into deletions, [HeightBands](../formal/Frankl/HeightBands.lean) bounds the number of rows cut by a shift and [CutSlabs](../formal/Frankl/CutSlabs.lean) rescales the potential. [BoundedSpend](../formal/Frankl/BoundedSpend.lean) combines the estimates.
+* [StrictFailure](../formal/Frankl/StrictFailure.lean) derives non-FC from strict inequalities. [PaymentTable](../formal/Frankl/PaymentTable.lean) pads the rows, [TableLift](../formal/Frankl/TableLift.lean) constructs a linear system, [TableBudget](../formal/Frankl/TableBudget.lean) verifies its charges and [TableMean](../formal/Frankl/TableMean.lean) proves the bound by taking arbitrarily many copies. [ReadTable](../formal/Frankl/ReadTable.lean) goes back from a compressed potential to a table. [MeanInterval](../formal/Frankl/MeanInterval.lean) proves both estimates starting from the set of averages of non-FC linear systems.
+
+The LP equivalence, size estimate and four exact ranges for triples are written arguments. With Python 3.10 or later, run the following from the root. The second command emits a small LP in text format.
+
+```sh
+python3 -IBS fc/weight_program.py | diff -u fc/weight_program.txt -
+python3 -IBS fc/weight_program.py --lp 3 27 > /tmp/triples.lp
+```
+
+For $B=2,6,26,27$ the checker enumerates the valid rows and bounds the total score on all point paths by integer dynamic programming. It also substitutes the proposed path solution into every generated equality before normalization. For $B=27$ this includes 710 row types and 1,305 equations. Section 7 proves the unbounded part $B\ge27$ analytically. Numerical optimization is unnecessary for these claims. No assertion of practical performance at the general worst-case cutoff is made.

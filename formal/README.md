@@ -174,7 +174,7 @@ The 46 statements for the [53/48 gap](../average/lines.md) include the [inductio
 
 ## Separate kernel checks
 
-The [kernel report](kernels.json) covers 3249 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps`, `Frankl.EarlyProjection.usual` and `Frankl.RepeatedBlocks.multiply_bound` list only `propext`. The proof `Frankl.FourLevels.input124` uses no axioms. The other 3245 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `c2c22fd6abc5fe5b3a878be67ef267618566e476e40fc7893f9455b9f12a62f0`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
+The [kernel report](kernels.json) covers 3346 audited statements together with their dependencies. The Lean default and paranoid checkers, lean4lean, nanoda, con-leche and con-ron accepted the export. The reports for `Frankl.SmallColumns.dyadic_caps`, `Frankl.EarlyProjection.usual` and `Frankl.RepeatedBlocks.multiply_bound` list only `propext`. The proof `Frankl.FourLevels.input124` uses no axioms. The other 3342 list `propext`, `Classical.choice` and `Quot.sound`. The uncompressed NDJSON export used for this run has SHA-256 `2fbf3bf1e0a43e11f651bfc373f2488e073ab6a2a61045863a33187fc0e29b4f`. Build and resolution show as skipped in the JSON because the kernel comparison operates on a completed export. The ordinary build and Lean replay run before it.
 
 On Linux with bubblewrap and user namespaces, run `bash replay.sh` from `formal/`. On a minimal host where mounting `/run/user` fails, the [wrapper](sandbox.py) provides an empty temporary parent for just that mount.
 
@@ -197,6 +197,8 @@ The [level set argument](../average/levels.md) adds 111 statements. [MeanCriteri
 [FullRows](Frankl/FullRows.lean) through [SixInternal](Frankl/SixInternal.lean) add 42 statements on the [largest increasing subfamily](../average/inside.md). [InsideSharp](Frankl/InsideSharp.lean) gives the exact supremum with an arbitrary lower cutoff on the number of rows. [Scope and checks](../average/verification.md#largest-increasing-subfamily).
 
 The [face criterion](../fc/README.md) adds 82 statements. [FaceNetwork](Frankl/FaceNetwork.lean) gives the fixed-weight and existence equivalences for arbitrary prescribed sets. [CompleteTest](Frankl/CompleteTest.lean) also supplies the characterization using one negative test per marked point. [Scope and independent checks](../fc/verification.md).
+
+The [algorithm for all uniformities](../fc/computable.md) adds 97 statements. [MeanInterval](Frankl/MeanInterval.lean) proves the two-sided error estimate and arbitrary precision for the supremum over tables with bounded integer weights. The equivalence to a finite LP and the exact values for triples have [separate proofs and checks](../fc/verification.md#computing-the-threshold).
 
 The [four-uniform interval and three further bounds](../fc/quad.md) add 39 statements. [NewSmall](Frankl/NewSmall.lean) includes the two-sided bound for quadruples, with the lower bound proved from [124 rows](Frankl/QuadData.lean). [Scope](../fc/verification.md#small-uniformities)
 
