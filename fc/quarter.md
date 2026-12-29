@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](quarter-zh.md) · [Lean theorem](../formal/Frankl/FourthDensity.lean) · [Equality](../formal/Frankl/FourthEquality.lean) · [Endpoint](../formal/Frankl/FourthFree.lean) · [Exact check](check_quarter.py) · [Scope](verification.md#quarter-threshold)
 
+> [Update](endpoint.md). The analytic argument now covers equality from five marks onward, with at most four marks left after removing free coordinates. The seven-mark part below is used in the combined proof.
+
 Let $V$ be a set of $n$ marked columns and $P$ any finite family of finite sets, called rows. Write $\langle P\rangle$ for all unions of subfamilies of $P$, including the empty union. The **internal density** of a family $B$ is $\rho_V(B)=|B\cap 2^V|/2^n$. A row meeting an outside column contributes nothing here.
 
 **Theorem 1.** Suppose that $n\ge2$ and $\rho_V(\langle P\rangle)>1/4$, or that $n\ge7$ and $\rho_V(\langle P\rangle)\ge1/4$. Then every finite union-closed family $H\supseteq P$ satisfies

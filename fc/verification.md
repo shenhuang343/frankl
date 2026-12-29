@@ -581,3 +581,16 @@ python3 -IBS fc/check_quarter.py | diff -u fc/check_quarter.txt -
 ```
 
 This independent Python 3.10+ calculation uses exact rational numbers and compares coefficients of monomials. It derives the polygon bounds, verifies 58 affine lines on their intervals and checks 142 polynomial identities with 3,646 positive coefficients. The checker handles the scalar comparison only. The Lean development also proves the reductions to that comparison. None of the numerical discovery code is required. These statements concern FC and the marked majority interval. They do not settle the general union-closed sets conjecture.
+
+## Inclusive endpoint
+
+[English proof](endpoint.md) · [中文证明](endpoint-zh.md) · [Lean](../formal/Frankl/SharpQuarter.lean) · [Residual shapes](../formal/Frankl/QuarterProduct.lean) · [Checker](check_endpoint.py) · [Expected output](check_endpoint.txt)
+
+The 203 selected statements in `Frankl.EndpointFC` prove the five- and six-mark endpoint calculations from the single-face criterion and edge inequalities. They give the inclusive quarter conclusion for five or more marks and the necessary product classification when no marked column has a strict majority. The [separate enumeration](#internal-density) at 15 rows on six marks is outside this analytic proof.
+
+```sh
+set -eo pipefail
+python3 -IBS fc/check_endpoint.py | diff -u fc/check_endpoint.txt -
+```
+
+The independent Python 3.10+ script enumerates increasing cuts through low and high sections. It checks the edge counts and 13,184 five-mark and 63,001 six-mark relaxed inequalities by integer arithmetic. It also checks the 82-row example of the two-triple trace by all pairwise unions and direct column counts. No data from this script enter the Lean proof.

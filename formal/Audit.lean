@@ -11885,3 +11885,410 @@ import Frankl
 #check Frankl.QuarterFC.five_clean
 #check Frankl.QuarterFC.six_left
 #check Frankl.QuarterFC.free_structure
+
+#print axioms Frankl.EndpointFC.total_rows
+#print axioms Frankl.EndpointFC.common_iff
+#print axioms Frankl.EndpointFC.erase_injective
+#print axioms Frankl.EndpointFC.small_row
+#print axioms Frankl.EndpointFC.coatom_floor
+#print axioms Frankl.EndpointFC.Four.peak
+#print axioms Frankl.EndpointFC.Four.pair
+#print axioms Frankl.EndpointFC.Four.high
+#print axioms Frankl.EndpointFC.Four.pos
+#print axioms Frankl.EndpointFC.mark_le_size
+#print axioms Frankl.EndpointFC.Four.limit
+#print axioms Frankl.EndpointFC.Four.count
+#print axioms Frankl.EndpointFC.Four.profile
+#print axioms Frankl.EndpointFC.Four.mid
+#print axioms Frankl.EndpointFC.Four.last
+#print axioms Frankl.EndpointFC.complement_size
+#print axioms Frankl.EndpointFC.Four.nine
+#print axioms Frankl.EndpointFC.Four.momentSum
+#print axioms Frankl.EndpointFC.Four.moment
+#print axioms Frankl.EndpointFC.Four.focus
+#print axioms Frankl.EndpointFC.Four.squares
+#print axioms Frankl.EndpointFC.gap
+#print axioms Frankl.EndpointFC.gap_prod
+#print axioms Frankl.EndpointFC.Four.even
+#print axioms Frankl.EndpointFC.Four.fifth
+#print axioms Frankl.EndpointFC.Four.seventh
+#print axioms Frankl.EndpointFC.Tall.unique
+#print axioms Frankl.EndpointFC.Tall.cover
+#print axioms Frankl.EndpointFC.Tall.miss
+#print axioms Frankl.EndpointFC.Tall.base
+#print axioms Frankl.EndpointFC.Tall.bonus
+#print axioms Frankl.EndpointFC.Tall.copy
+#print axioms Frankl.EndpointFC.Tall.other
+#print axioms Frankl.EndpointFC.Tall.triple
+#print axioms Frankl.EndpointFC.Tall.one_bad
+#print axioms Frankl.EndpointFC.Tall.exchange
+#print axioms Frankl.EndpointFC.Tariff.old
+#print axioms Frankl.EndpointFC.Tariff.base
+#print axioms Frankl.EndpointFC.Tariff.full
+#print axioms Frankl.EndpointFC.Tariff.plus
+#print axioms Frankl.EndpointFC.Tariff.new
+#print axioms Frankl.EndpointFC.Tariff.direct
+#print axioms Frankl.EndpointFC.Tariff.peakPrice
+#print axioms Frankl.EndpointFC.Tariff.pairPrice
+#print axioms Frankl.EndpointFC.sum_slack
+#print axioms Frankl.EndpointFC.Tariff.gain
+#print axioms Frankl.EndpointFC.Tariff.all
+#print axioms Frankl.EndpointFC.Tariff.spot
+#print axioms Frankl.EndpointFC.Tariff.fixed
+#print axioms Frankl.EndpointFC.Tariff.plain
+#print axioms Frankl.EndpointFC.Tariff.six
+#print axioms Frankl.EndpointFC.Tariff.curve
+#print axioms Frankl.EndpointFC.Tariff.steady
+#print axioms Frankl.EndpointFC.Tariff.off
+#print axioms Frankl.EndpointFC.Tariff.two
+#print axioms Frankl.EndpointFC.Tariff.byBound
+#print axioms Frankl.EndpointFC.Tariff.large
+#print axioms Frankl.EndpointFC.Tariff.ninePaid
+#print axioms Frankl.EndpointFC.Tariff.fourPaid
+#print axioms Frankl.EndpointFC.Tariff.more
+#print axioms Frankl.EndpointFC.Tariff.fivePaid
+#print axioms Frankl.EndpointFC.Tariff.sixElse
+#print axioms Frankl.EndpointFC.Tariff.sixExtra
+#print axioms Frankl.EndpointFC.Tariff.sixPaid
+#print axioms Frankl.EndpointFC.Tariff.heavy
+#print axioms Frankl.EndpointFC.Tariff.sevenPeak
+#print axioms Frankl.EndpointFC.Tariff.eightPeak
+#print axioms Frankl.EndpointFC.Tariff.strong
+#print axioms Frankl.EndpointFC.Tariff.three
+#print axioms Frankl.EndpointFC.Tariff.sevenPaid
+#print axioms Frankl.EndpointFC.Tariff.eightOne
+#print axioms Frankl.EndpointFC.Tariff.eightTwo
+#print axioms Frankl.EndpointFC.Tariff.eightPaid
+#print axioms Frankl.EndpointFC.Tariff.paid
+#print axioms Frankl.EndpointFC.Five.level
+#print axioms Frankl.EndpointFC.Five.tallLow
+#print axioms Frankl.EndpointFC.Five.cols
+#print axioms Frankl.EndpointFC.Five.lower
+#print axioms Frankl.EndpointFC.Five.cost
+#print axioms Frankl.EndpointFC.Five.selection
+#print axioms Frankl.EndpointFC.cover_strip
+#print axioms Frankl.EndpointFC.raw_room
+#print axioms Frankl.EndpointFC.Five.counts
+#print axioms Frankl.EndpointFC.make_price
+#print axioms Frankl.EndpointFC.Five.tariff
+#print axioms Frankl.EndpointFC.Five.faces
+#print axioms Frankl.EndpointFC.Tight.exactly
+#print axioms Frankl.EndpointFC.Tight.five
+#print axioms Frankl.EndpointFC.fail_insert
+#print axioms Frankl.EndpointFC.tight_failure
+#print axioms Frankl.EndpointFC.tight_clean
+#print axioms Frankl.EndpointFC.enough_insert
+#print axioms Frankl.EndpointFC.face_fc
+#print axioms Frankl.EndpointFC.face_clean
+#print axioms Frankl.EndpointFC.five
+#print axioms Frankl.EndpointFC.clean_five
+#print axioms Frankl.EndpointFC.CutFive.high
+#print axioms Frankl.EndpointFC.CutFive.pos
+#print axioms Frankl.EndpointFC.CutFive.count
+#print axioms Frankl.EndpointFC.CutFive.profile
+#print axioms Frankl.EndpointFC.CutFive.tail
+#print axioms Frankl.EndpointFC.short_profile
+#print axioms Frankl.EndpointFC.CutFive.minimum
+#print axioms Frankl.EndpointFC.CutFive.suppress
+#print axioms Frankl.EndpointFC.CutFive.buddy
+#print axioms Frankl.EndpointFC.Spread.top
+#print axioms Frankl.EndpointFC.Spread.coatom
+#print axioms Frankl.EndpointFC.Spread.minSize
+#print axioms Frankl.EndpointFC.Spread.coatoms
+#print axioms Frankl.EndpointFC.Spread.levels
+#print axioms Frankl.EndpointFC.Spread.boundary
+#print axioms Frankl.EndpointFC.add_size
+#print axioms Frankl.EndpointFC.add_mem
+#print axioms Frankl.EndpointFC.union_lower
+#print axioms Frankl.EndpointFC.few_shared
+#print axioms Frankl.EndpointFC.spread_count
+#print axioms Frankl.EndpointFC.Spread.implied
+#print axioms Frankl.EndpointFC.Spread.copies
+#print axioms Frankl.EndpointFC.Spread.endpoint
+#print axioms Frankl.EndpointFC.Spread.single
+#print axioms Frankl.EndpointFC.super_inter
+#print axioms Frankl.EndpointFC.Spread.double
+#print axioms Frankl.EndpointFC.Spread.range
+#print axioms Frankl.EndpointFC.Spread.lower
+#print axioms Frankl.EndpointFC.Spread.early
+#print axioms Frankl.EndpointFC.Spread.thirteen
+#print axioms Frankl.EndpointFC.Spread.late
+#print axioms Frankl.EndpointFC.CutFive.reflect
+#print axioms Frankl.EndpointFC.table_monotone
+#print axioms Frankl.EndpointFC.nondecreasing
+#print axioms Frankl.EndpointFC.weight_low
+#print axioms Frankl.EndpointFC.weight_high
+#print axioms Frankl.EndpointFC.w9
+#print axioms Frankl.EndpointFC.w10
+#print axioms Frankl.EndpointFC.w11
+#print axioms Frankl.EndpointFC.w12
+#print axioms Frankl.EndpointFC.w13
+#print axioms Frankl.EndpointFC.q10
+#print axioms Frankl.EndpointFC.q11
+#print axioms Frankl.EndpointFC.q12
+#print axioms Frankl.EndpointFC.q13
+#print axioms Frankl.EndpointFC.q14
+#print axioms Frankl.EndpointFC.Bill.flat
+#print axioms Frankl.EndpointFC.Bill.focus
+#print axioms Frankl.EndpointFC.Bill.single
+#print axioms Frankl.EndpointFC.Bill.twice
+#print axioms Frankl.EndpointFC.Bill.atPeak
+#print axioms Frankl.EndpointFC.omit_bound
+#print axioms Frankl.EndpointFC.omit_pos
+#print axioms Frankl.EndpointFC.Bill.discount
+#print axioms Frankl.EndpointFC.large_mark
+#print axioms Frankl.EndpointFC.Bill.frequency
+#print axioms Frankl.EndpointFC.Bill.twoMarks
+#print axioms Frankl.EndpointFC.Bill.thirteen
+#print axioms Frankl.EndpointFC.Bill.apart
+#print axioms Frankl.EndpointFC.Bill.big
+#print axioms Frankl.EndpointFC.Bill.seventeen
+#print axioms Frankl.EndpointFC.Bill.upperCommon
+#print axioms Frankl.EndpointFC.Bill.ninety
+#print axioms Frankl.EndpointFC.Bill.eleven
+#print axioms Frankl.EndpointFC.Bill.twelve
+#print axioms Frankl.EndpointFC.Bill.nine
+#print axioms Frankl.EndpointFC.Bill.ten
+#print axioms Frankl.EndpointFC.Bill.paid
+#print axioms Frankl.EndpointFC.LowerFive.first
+#print axioms Frankl.EndpointFC.LowerFive.spend
+#print axioms Frankl.EndpointFC.Invoice.rest
+#print axioms Frankl.EndpointFC.Invoice.shift
+#print axioms Frankl.EndpointFC.Invoice.bill
+#print axioms Frankl.EndpointFC.Six.level
+#print axioms Frankl.EndpointFC.Six.cols
+#print axioms Frankl.EndpointFC.Six.selection
+#print axioms Frankl.EndpointFC.Six.erase
+#print axioms Frankl.EndpointFC.without_eq
+#print axioms Frankl.EndpointFC.Six.lower
+#print axioms Frankl.EndpointFC.Six.invoice
+#print axioms Frankl.EndpointFC.Six.bill
+#print axioms Frankl.EndpointFC.Six.faces
+#print axioms Frankl.EndpointFC.Tight.six
+#print axioms Frankl.EndpointFC.positive
+#print axioms Frankl.EndpointFC.six
+#print axioms Frankl.EndpointFC.clean_six
+#print axioms Frankl.EndpointFC.inclusive
+#print axioms Frankl.EndpointFC.inclusive_unions
+#print axioms Frankl.EndpointFC.strict_sparsity
+#print axioms Frankl.EndpointFC.strict_without_empty
+#print axioms Frankl.EndpointFC.incompatible
+#print axioms Frankl.EndpointFC.strict_clean
+#print axioms Frankl.EndpointFC.four_left
+#print axioms Frankl.EndpointFC.free_structure
+#print axioms Frankl.EndpointFC.EndFamily.zero
+#print axioms Frankl.EndpointFC.EndFamily.count
+#print axioms Frankl.EndpointFC.EndFamily.lowCount
+#print axioms Frankl.EndpointFC.EndFamily.small
+#print axioms Frankl.EndpointFC.EndFamily.fourCount
+#print axioms Frankl.EndpointFC.EndFamily.done
+#print axioms Frankl.EndpointFC.EndFamily.pairs
+#print axioms Frankl.EndpointFC.EndFamily.triples
+#print axioms Frankl.EndpointFC.EndFamily.shape
+#print axioms Frankl.EndpointFC.residual_condition
+#print axioms Frankl.EndpointFC.internal_product
+#print axioms Frankl.EndpointFC.trace_product
+#print axioms Frankl.EndpointFC.strict_product_gap
+#check Frankl.EndpointFC.total_rows
+#check Frankl.EndpointFC.common_iff
+#check Frankl.EndpointFC.erase_injective
+#check Frankl.EndpointFC.small_row
+#check Frankl.EndpointFC.coatom_floor
+#check Frankl.EndpointFC.Four.peak
+#check Frankl.EndpointFC.Four.pair
+#check Frankl.EndpointFC.Four.high
+#check Frankl.EndpointFC.Four.pos
+#check Frankl.EndpointFC.mark_le_size
+#check Frankl.EndpointFC.Four.limit
+#check Frankl.EndpointFC.Four.count
+#check Frankl.EndpointFC.Four.profile
+#check Frankl.EndpointFC.Four.mid
+#check Frankl.EndpointFC.Four.last
+#check Frankl.EndpointFC.complement_size
+#check Frankl.EndpointFC.Four.nine
+#check Frankl.EndpointFC.Four.momentSum
+#check Frankl.EndpointFC.Four.moment
+#check Frankl.EndpointFC.Four.focus
+#check Frankl.EndpointFC.Four.squares
+#check Frankl.EndpointFC.gap
+#check Frankl.EndpointFC.gap_prod
+#check Frankl.EndpointFC.Four.even
+#check Frankl.EndpointFC.Four.fifth
+#check Frankl.EndpointFC.Four.seventh
+#check Frankl.EndpointFC.Tall.unique
+#check Frankl.EndpointFC.Tall.cover
+#check Frankl.EndpointFC.Tall.miss
+#check Frankl.EndpointFC.Tall.base
+#check Frankl.EndpointFC.Tall.bonus
+#check Frankl.EndpointFC.Tall.copy
+#check Frankl.EndpointFC.Tall.other
+#check Frankl.EndpointFC.Tall.triple
+#check Frankl.EndpointFC.Tall.one_bad
+#check Frankl.EndpointFC.Tall.exchange
+#check Frankl.EndpointFC.Tariff.old
+#check Frankl.EndpointFC.Tariff.base
+#check Frankl.EndpointFC.Tariff.full
+#check Frankl.EndpointFC.Tariff.plus
+#check Frankl.EndpointFC.Tariff.new
+#check Frankl.EndpointFC.Tariff.direct
+#check Frankl.EndpointFC.Tariff.peakPrice
+#check Frankl.EndpointFC.Tariff.pairPrice
+#check Frankl.EndpointFC.sum_slack
+#check Frankl.EndpointFC.Tariff.gain
+#check Frankl.EndpointFC.Tariff.all
+#check Frankl.EndpointFC.Tariff.spot
+#check Frankl.EndpointFC.Tariff.fixed
+#check Frankl.EndpointFC.Tariff.plain
+#check Frankl.EndpointFC.Tariff.six
+#check Frankl.EndpointFC.Tariff.curve
+#check Frankl.EndpointFC.Tariff.steady
+#check Frankl.EndpointFC.Tariff.off
+#check Frankl.EndpointFC.Tariff.two
+#check Frankl.EndpointFC.Tariff.byBound
+#check Frankl.EndpointFC.Tariff.large
+#check Frankl.EndpointFC.Tariff.ninePaid
+#check Frankl.EndpointFC.Tariff.fourPaid
+#check Frankl.EndpointFC.Tariff.more
+#check Frankl.EndpointFC.Tariff.fivePaid
+#check Frankl.EndpointFC.Tariff.sixElse
+#check Frankl.EndpointFC.Tariff.sixExtra
+#check Frankl.EndpointFC.Tariff.sixPaid
+#check Frankl.EndpointFC.Tariff.heavy
+#check Frankl.EndpointFC.Tariff.sevenPeak
+#check Frankl.EndpointFC.Tariff.eightPeak
+#check Frankl.EndpointFC.Tariff.strong
+#check Frankl.EndpointFC.Tariff.three
+#check Frankl.EndpointFC.Tariff.sevenPaid
+#check Frankl.EndpointFC.Tariff.eightOne
+#check Frankl.EndpointFC.Tariff.eightTwo
+#check Frankl.EndpointFC.Tariff.eightPaid
+#check Frankl.EndpointFC.Tariff.paid
+#check Frankl.EndpointFC.Five.level
+#check Frankl.EndpointFC.Five.tallLow
+#check Frankl.EndpointFC.Five.cols
+#check Frankl.EndpointFC.Five.lower
+#check Frankl.EndpointFC.Five.cost
+#check Frankl.EndpointFC.Five.selection
+#check Frankl.EndpointFC.cover_strip
+#check Frankl.EndpointFC.raw_room
+#check Frankl.EndpointFC.Five.counts
+#check Frankl.EndpointFC.make_price
+#check Frankl.EndpointFC.Five.tariff
+#check Frankl.EndpointFC.Five.faces
+#check Frankl.EndpointFC.Tight.exactly
+#check Frankl.EndpointFC.Tight.five
+#check Frankl.EndpointFC.fail_insert
+#check Frankl.EndpointFC.tight_failure
+#check Frankl.EndpointFC.tight_clean
+#check Frankl.EndpointFC.enough_insert
+#check Frankl.EndpointFC.face_fc
+#check Frankl.EndpointFC.face_clean
+#check Frankl.EndpointFC.five
+#check Frankl.EndpointFC.clean_five
+#check Frankl.EndpointFC.CutFive.high
+#check Frankl.EndpointFC.CutFive.pos
+#check Frankl.EndpointFC.CutFive.count
+#check Frankl.EndpointFC.CutFive.profile
+#check Frankl.EndpointFC.CutFive.tail
+#check Frankl.EndpointFC.short_profile
+#check Frankl.EndpointFC.CutFive.minimum
+#check Frankl.EndpointFC.CutFive.suppress
+#check Frankl.EndpointFC.CutFive.buddy
+#check Frankl.EndpointFC.Spread.top
+#check Frankl.EndpointFC.Spread.coatom
+#check Frankl.EndpointFC.Spread.minSize
+#check Frankl.EndpointFC.Spread.coatoms
+#check Frankl.EndpointFC.Spread.levels
+#check Frankl.EndpointFC.Spread.boundary
+#check Frankl.EndpointFC.add_size
+#check Frankl.EndpointFC.add_mem
+#check Frankl.EndpointFC.union_lower
+#check Frankl.EndpointFC.few_shared
+#check Frankl.EndpointFC.spread_count
+#check Frankl.EndpointFC.Spread.implied
+#check Frankl.EndpointFC.Spread.copies
+#check Frankl.EndpointFC.Spread.endpoint
+#check Frankl.EndpointFC.Spread.single
+#check Frankl.EndpointFC.super_inter
+#check Frankl.EndpointFC.Spread.double
+#check Frankl.EndpointFC.Spread.range
+#check Frankl.EndpointFC.Spread.lower
+#check Frankl.EndpointFC.Spread.early
+#check Frankl.EndpointFC.Spread.thirteen
+#check Frankl.EndpointFC.Spread.late
+#check Frankl.EndpointFC.CutFive.reflect
+#check Frankl.EndpointFC.table_monotone
+#check Frankl.EndpointFC.nondecreasing
+#check Frankl.EndpointFC.weight_low
+#check Frankl.EndpointFC.weight_high
+#check Frankl.EndpointFC.w9
+#check Frankl.EndpointFC.w10
+#check Frankl.EndpointFC.w11
+#check Frankl.EndpointFC.w12
+#check Frankl.EndpointFC.w13
+#check Frankl.EndpointFC.q10
+#check Frankl.EndpointFC.q11
+#check Frankl.EndpointFC.q12
+#check Frankl.EndpointFC.q13
+#check Frankl.EndpointFC.q14
+#check Frankl.EndpointFC.Bill.flat
+#check Frankl.EndpointFC.Bill.focus
+#check Frankl.EndpointFC.Bill.single
+#check Frankl.EndpointFC.Bill.twice
+#check Frankl.EndpointFC.Bill.atPeak
+#check Frankl.EndpointFC.omit_bound
+#check Frankl.EndpointFC.omit_pos
+#check Frankl.EndpointFC.Bill.discount
+#check Frankl.EndpointFC.large_mark
+#check Frankl.EndpointFC.Bill.frequency
+#check Frankl.EndpointFC.Bill.twoMarks
+#check Frankl.EndpointFC.Bill.thirteen
+#check Frankl.EndpointFC.Bill.apart
+#check Frankl.EndpointFC.Bill.big
+#check Frankl.EndpointFC.Bill.seventeen
+#check Frankl.EndpointFC.Bill.upperCommon
+#check Frankl.EndpointFC.Bill.ninety
+#check Frankl.EndpointFC.Bill.eleven
+#check Frankl.EndpointFC.Bill.twelve
+#check Frankl.EndpointFC.Bill.nine
+#check Frankl.EndpointFC.Bill.ten
+#check Frankl.EndpointFC.Bill.paid
+#check Frankl.EndpointFC.LowerFive.first
+#check Frankl.EndpointFC.LowerFive.spend
+#check Frankl.EndpointFC.Invoice.rest
+#check Frankl.EndpointFC.Invoice.shift
+#check Frankl.EndpointFC.Invoice.bill
+#check Frankl.EndpointFC.Six.level
+#check Frankl.EndpointFC.Six.cols
+#check Frankl.EndpointFC.Six.selection
+#check Frankl.EndpointFC.Six.erase
+#check Frankl.EndpointFC.without_eq
+#check Frankl.EndpointFC.Six.lower
+#check Frankl.EndpointFC.Six.invoice
+#check Frankl.EndpointFC.Six.bill
+#check Frankl.EndpointFC.Six.faces
+#check Frankl.EndpointFC.Tight.six
+#check Frankl.EndpointFC.positive
+#check Frankl.EndpointFC.six
+#check Frankl.EndpointFC.clean_six
+#check Frankl.EndpointFC.inclusive
+#check Frankl.EndpointFC.inclusive_unions
+#check Frankl.EndpointFC.strict_sparsity
+#check Frankl.EndpointFC.strict_without_empty
+#check Frankl.EndpointFC.incompatible
+#check Frankl.EndpointFC.strict_clean
+#check Frankl.EndpointFC.four_left
+#check Frankl.EndpointFC.free_structure
+#check Frankl.EndpointFC.EndFamily.zero
+#check Frankl.EndpointFC.EndFamily.count
+#check Frankl.EndpointFC.EndFamily.lowCount
+#check Frankl.EndpointFC.EndFamily.small
+#check Frankl.EndpointFC.EndFamily.fourCount
+#check Frankl.EndpointFC.EndFamily.done
+#check Frankl.EndpointFC.EndFamily.pairs
+#check Frankl.EndpointFC.EndFamily.triples
+#check Frankl.EndpointFC.EndFamily.shape
+#check Frankl.EndpointFC.residual_condition
+#check Frankl.EndpointFC.internal_product
+#check Frankl.EndpointFC.trace_product
+#check Frankl.EndpointFC.strict_product_gap

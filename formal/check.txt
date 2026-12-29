@@ -24536,24 +24536,837 @@ Frankl.QuarterFC.free_structure.{u_1} {α : Type u_1} [DecidableEq α] {H : Fran
   ∅ ∈ H ∧
     (Frankl.EqualFaces.rest V H).card ≤ 6 ∧
       ∀ X ∈ H, ∀ Y ⊆ Frankl.EqualFaces.free V H, X \ Frankl.EqualFaces.free V H ∪ Y ∈ H
+'Frankl.EndpointFC.total_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.common_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.erase_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.small_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.coatom_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Four.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Four.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Four.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Four.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.mark_le_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Four.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Four.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Four.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Four.mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Four.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.complement_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Four.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Four.momentSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Four.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Four.focus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Four.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.gap_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Four.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Four.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Four.seventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tall.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tall.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tall.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tall.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tall.bonus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tall.copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tall.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tall.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tall.one_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tall.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.peakPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.pairPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.sum_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.spot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.steady' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.byBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.ninePaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.fourPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.fivePaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.sixElse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.sixExtra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.sixPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.sevenPeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.eightPeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.sevenPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.eightOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.eightTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.eightPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tariff.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Five.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Five.tallLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Five.cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Five.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Five.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Five.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.cover_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.raw_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Five.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.make_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Five.tariff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Five.faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tight.exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tight.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.fail_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.tight_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.tight_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.enough_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.face_fc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.face_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.clean_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.CutFive.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.CutFive.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.CutFive.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.CutFive.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.CutFive.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.short_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.CutFive.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.CutFive.suppress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.CutFive.buddy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Spread.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Spread.coatom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Spread.minSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Spread.coatoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Spread.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Spread.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.add_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.add_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.union_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.few_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.spread_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Spread.implied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Spread.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Spread.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Spread.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.super_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Spread.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Spread.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Spread.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Spread.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Spread.thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Spread.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.CutFive.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.table_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.nondecreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.weight_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.weight_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.w9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.w10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.w11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.w12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.w13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.q10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.q11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.q12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.q13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.q14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Bill.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Bill.focus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Bill.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Bill.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Bill.atPeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.omit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.omit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Bill.discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.large_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Bill.frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Bill.twoMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Bill.thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Bill.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Bill.big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Bill.seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Bill.upperCommon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Bill.ninety' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Bill.eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Bill.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Bill.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Bill.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Bill.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.LowerFive.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.LowerFive.spend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Invoice.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Invoice.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Invoice.bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Six.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Six.cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Six.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Six.erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.without_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Six.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Six.invoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Six.bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Six.faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.Tight.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.clean_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.inclusive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.inclusive_unions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.strict_sparsity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.strict_without_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.strict_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.four_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.free_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.EndFamily.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.EndFamily.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.EndFamily.lowCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.EndFamily.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.EndFamily.fourCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.EndFamily.done' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.EndFamily.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.EndFamily.triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.EndFamily.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.residual_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.internal_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.trace_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.EndpointFC.strict_product_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.EndpointFC.total_rows.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (a : D ⊆ V.powerset) : Frankl.FinerFC.total V D = ∑ X ∈ D, (2 * ↑X.card - ↑V.card)
+Frankl.EndpointFC.common_iff.{u_1} {α : Type u_1} [DecidableEq α] (D : Frankl.CubeFamily α) (i : α) :
+  Frankl.SingleFace.mark i D = ↑(Finset.card D) ↔ ∀ X ∈ D, i ∈ X
+Frankl.EndpointFC.erase_injective.{u_1} {α : Type u_1} [DecidableEq α] {V W : Finset α} (w : W ⊆ V) :
+  Set.InjOn (fun i => V.erase i) ↑W
+Frankl.EndpointFC.small_row.{u_1} {α : Type u_1} [DecidableEq α] {X V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Four V D) (h : Finset.card D ≤ 8) (x : X ∈ D) (s : X.card ≤ 1) :
+  Finset.card D = 8 ∧ ∃ i ∈ V, Frankl.SingleFace.mark i D = ↑(Finset.card D)
+Frankl.EndpointFC.coatom_floor.{u_1} {α : Type u_1} [DecidableEq α] {V W : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Four V D) (m : ∀ X ∈ D, 2 ≤ X.card) (w : W ⊆ V)
+  (u : ∀ i ∈ W, Frankl.SingleFace.mark i D ≠ ↑(Finset.card D)) : 4 + 2 * ↑W.card ≤ Frankl.FinerFC.total V D
+Frankl.EndpointFC.Four.peak.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Four V D) (h : Finset.card D ≤ 8) (s : Frankl.FinerFC.total V D < 12) :
+  ∃ i ∈ V, Frankl.SingleFace.mark i D = ↑(Finset.card D)
+Frankl.EndpointFC.Four.pair.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Four V D) (h : Finset.card D = 4) (s : Frankl.FinerFC.total V D < 10) :
+  ∃ i ∈ V,
+    ∃ j ∈ V, i ≠ j ∧ Frankl.SingleFace.mark i D = ↑(Finset.card D) ∧ Frankl.SingleFace.mark j D = ↑(Finset.card D)
+Frankl.EndpointFC.Four.high.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Four V D) : Finset.card D ≤ 16
+Frankl.EndpointFC.Four.pos.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Four V D) (i : α) (hi : i ∈ V) : 0 ≤ Frankl.SingleFace.mark i D
+Frankl.EndpointFC.mark_le_size.{u_1} {α : Type u_1} [DecidableEq α] (i : α) (D : Frankl.CubeFamily α) :
+  Frankl.SingleFace.mark i D ≤ ↑(Finset.card D)
+Frankl.EndpointFC.Four.limit.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i j : α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Four V D) (hi : i ∈ V) (hj : j ∈ V) (ne : i ≠ j) :
+  Frankl.SingleFace.mark i D + Frankl.SingleFace.mark j D ≤ 8
+Frankl.EndpointFC.Four.count.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Four V D) : (V.powerset \ D).card + Finset.card D = 16
+Frankl.EndpointFC.Four.profile.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Four V D) : ↑(Frankl.EdgeStability.phi 4 (Finset.card D)) ≤ Frankl.FinerFC.total V D
+Frankl.EndpointFC.Four.mid.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Four V D) (a : 5 ≤ Finset.card D) (b : Finset.card D ≤ 10) (c : Finset.card D ≠ 8) :
+  10 ≤ Frankl.FinerFC.total V D
+Frankl.EndpointFC.Four.last.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Four V D) (a : 11 ≤ Finset.card D) : 2 * (16 - ↑(Finset.card D)) ≤ Frankl.FinerFC.total V D
+Frankl.EndpointFC.complement_size.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (a : D ⊆ V.powerset) : Finset.card (Frankl.SingleFace.model V D) + Finset.card D = 2 ^ V.card
+Frankl.EndpointFC.Four.nine.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Four V D) (h : Finset.card D = 9) (s : Frankl.FinerFC.total V D < 12) :
+  ∃ i ∈ V, Frankl.SingleFace.mark i D = 7
+Frankl.EndpointFC.Four.momentSum.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Four V D) (a b : ℝ) :
+  ∑ i ∈ V, (Frankl.SingleFace.mark i D - a) * (Frankl.SingleFace.mark i D - b) =
+    Frankl.FinerFC.second V D - (a + b) * Frankl.FinerFC.total V D + 4 * a * b
+Frankl.EndpointFC.Four.moment.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α} {a b : ℝ}
+  (v : Frankl.EndpointFC.Four V D)
+  (n : ∀ i ∈ V, 0 ≤ (Frankl.SingleFace.mark i D - a) * (Frankl.SingleFace.mark i D - b)) :
+  (a + b) * Frankl.FinerFC.total V D - 4 * a * b ≤ Frankl.FinerFC.second V D
+Frankl.EndpointFC.Four.focus.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} {D : Frankl.CubeFamily α}
+  {a b : ℝ} (v : Frankl.EndpointFC.Four V D)
+  (n : ∀ k ∈ V, 0 ≤ (Frankl.SingleFace.mark k D - a) * (Frankl.SingleFace.mark k D - b)) (hi : i ∈ V) :
+  (a + b) * Frankl.FinerFC.total V D - 4 * a * b + (Frankl.SingleFace.mark i D - a) * (Frankl.SingleFace.mark i D - b) ≤
+    Frankl.FinerFC.second V D
+Frankl.EndpointFC.Four.squares.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Four V D) :
+  4 * Frankl.FinerFC.total V D - 16 ≤ Frankl.FinerFC.second V D ∧
+    6 * Frankl.FinerFC.total V D - 36 ≤ Frankl.FinerFC.second V D
+Frankl.EndpointFC.gap.{u_1} {α : Type u_1} [DecidableEq α] (D : Frankl.CubeFamily α) (i : α) (k : ℕ)
+  (e : Finset.card D % 2 = k % 2) : Frankl.SingleFace.mark i D ≤ ↑k ∨ ↑k + 2 ≤ Frankl.SingleFace.mark i D
+Frankl.EndpointFC.gap_prod.{u_1} {α : Type u_1} [DecidableEq α] (D : Frankl.CubeFamily α) (i : α) (k : ℕ)
+  (e : Finset.card D % 2 = k % 2) : 0 ≤ (Frankl.SingleFace.mark i D - ↑k) * (Frankl.SingleFace.mark i D - (↑k + 2))
+Frankl.EndpointFC.Four.even.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Four V D) (e : Finset.card D % 2 = 0) :
+  6 * Frankl.FinerFC.total V D - 32 ≤ Frankl.FinerFC.second V D
+Frankl.EndpointFC.Four.fifth.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Four V D) (e : Finset.card D = 5) (hi : i ∈ V)
+  (u : Frankl.SingleFace.mark i D = ↑(Finset.card D)) : 4 * Frankl.FinerFC.total V D - 4 ≤ Frankl.FinerFC.second V D
+Frankl.EndpointFC.Four.seventh.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Four V D) (e : Finset.card D = 7) (hi : i ∈ V) :
+  6 * Frankl.FinerFC.total V D - 36 + 2 * (Frankl.SingleFace.mark i D - 3) ≤ Frankl.FinerFC.second V D
+Frankl.EndpointFC.Tall.unique.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {X V : Finset α} {i : α}
+  (p : Frankl.EndpointFC.Tall V A) (hi : i ∈ V) (x : X ∈ A) (u : i ∉ X) : X = V.erase i
+Frankl.EndpointFC.Tall.cover.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (p : Frankl.EndpointFC.Tall V A) (hi : i ∈ V) : Finset.card A ≤ (Frankl.TripleFC.coverAt V A i).card + 1
+Frankl.EndpointFC.Tall.miss.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {D : Frankl.CubeFamily α} (p : Frankl.EndpointFC.Tall V A) (hi : i ∈ V)
+  (x : Frankl.EndpointFC.credit V A D i < Finset.card A) : V.erase i ∈ A
+Frankl.EndpointFC.Tall.base.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (p : Frankl.EndpointFC.Tall V A) (D : Frankl.CubeFamily α) (hi : i ∈ V) :
+  Finset.card A ≤ Frankl.EndpointFC.credit V A D i + 1
+Frankl.EndpointFC.Tall.bonus.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i j : α}
+  (p : Frankl.EndpointFC.Tall V A) (hi : i ∈ V) (hj : j ∈ V) (e : i ≠ j) (x : V.erase i ∈ A) :
+  2 ≤ (Frankl.TripleFC.coverAt V A j).card
+Frankl.EndpointFC.Tall.copy.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i j : α}
+  {D : Frankl.CubeFamily α} (p : Frankl.EndpointFC.Tall V A) (hj : j ∈ V) (e : i ≠ j) (x : V.erase i ∈ A)
+  (t : Frankl.SingleFace.mark i D = ↑(Finset.card D)) : 1 ≤ (Frankl.TripleFC.coverAt V A j \ D).card
+Frankl.EndpointFC.Tall.other.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i j : α}
+  {D : Frankl.CubeFamily α} (p : Frankl.EndpointFC.Tall V A) (hj : j ∈ V) (e : i ≠ j) (x : V.erase i ∈ A)
+  (t : Frankl.SingleFace.mark i D = ↑(Finset.card D)) : Finset.card A ≤ Frankl.EndpointFC.credit V A D j
+Frankl.EndpointFC.Tall.triple.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i j : α}
+  {D : Frankl.CubeFamily α} (p : Frankl.EndpointFC.Tall V A) (hi : i ∈ V) (hj : j ∈ V) (e : i ≠ j) (x : V.erase i ∈ A)
+  (t : Frankl.SingleFace.mark i D = ↑(Finset.card D)) : 3 ≤ Frankl.EndpointFC.credit V A D j
+Frankl.EndpointFC.Tall.one_bad.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i j : α}
+  {D : Frankl.CubeFamily α} (p : Frankl.EndpointFC.Tall V A) (z : Finset.card A ≤ 2) (hi : i ∈ V) (hj : j ∈ V)
+  (e : i ≠ j) (x : Frankl.EndpointFC.credit V A D i < Finset.card A) : Finset.card A ≤ Frankl.EndpointFC.credit V A D j
+Frankl.EndpointFC.Tall.exchange.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i j : α}
+  {D : Frankl.CubeFamily α} (p : Frankl.EndpointFC.Tall V A) (hi : i ∈ V) (hj : j ∈ V) (e : i ≠ j)
+  (a : Frankl.SingleFace.mark i D = ↑(Finset.card D)) (b : Frankl.SingleFace.mark j D = ↑(Finset.card D))
+  (x : Frankl.EndpointFC.credit V A D i < Finset.card A) : Finset.card A + 1 ≤ Frankl.EndpointFC.credit V A D j
+Frankl.EndpointFC.Tariff.old.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} {a : ℝ} (t : Frankl.EndpointFC.Tariff V D A w q) (hi : i ∈ V)
+  (x : a ≤ 1) (c : ↑(Finset.card A) + a ≤ ↑(Frankl.EndpointFC.credit V A D i)) :
+  9 - (↑(Finset.card D) - Frankl.SingleFace.mark i D) / 2 + a ≤ q i
+Frankl.EndpointFC.Tariff.base.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (i : α) (hi : i ∈ V) :
+  8 - (↑(Finset.card D) - Frankl.SingleFace.mark i D) / 2 ≤ q i
+Frankl.EndpointFC.Tariff.full.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (hi : i ∈ V)
+  (x : Finset.card A ≤ Frankl.EndpointFC.credit V A D i) : 9 - (↑(Finset.card D) - Frankl.SingleFace.mark i D) / 2 ≤ q i
+Frankl.EndpointFC.Tariff.plus.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (hi : i ∈ V)
+  (x : Finset.card A + 1 ≤ Frankl.EndpointFC.credit V A D i) :
+  10 - (↑(Finset.card D) - Frankl.SingleFace.mark i D) / 2 ≤ q i
+Frankl.EndpointFC.Tariff.new.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} {a : ℝ} (t : Frankl.EndpointFC.Tariff V D A w q) (hi : i ∈ V)
+  (x : a ≤ 10) (y : a ≤ 2 + ↑w - ↑(Finset.card D) + Frankl.SingleFace.mark i D + ↑(Frankl.EndpointFC.credit V A D i)) :
+  a ≤ q i
+Frankl.EndpointFC.Tariff.direct.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (hi : i ∈ V) :
+  2 + ↑w - ↑(Finset.card D) + Frankl.SingleFace.mark i D ≤ q i
+Frankl.EndpointFC.Tariff.peakPrice.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (hi : i ∈ V)
+  (e : Frankl.SingleFace.mark i D = ↑(Finset.card D)) : 8 ≤ q i ∧ 2 + ↑w ≤ q i
+Frankl.EndpointFC.Tariff.pairPrice.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {i j : α} {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (hi : i ∈ V)
+  (hj : j ∈ V) (u : i ≠ j) (e : Frankl.SingleFace.mark i D = ↑(Finset.card D))
+  (f : Frankl.SingleFace.mark j D = ↑(Finset.card D)) : 18 ≤ q i + q j
+Frankl.EndpointFC.sum_slack.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (D : Frankl.CubeFamily α) (q : α → ℝ)
+  (a b : ℝ) :
+  ∑ i ∈ V, Frankl.EndpointFC.slack D q a b i =
+    Frankl.SingleFace.score V q D - a * Frankl.FinerFC.total V D - b * Frankl.FinerFC.second V D
+Frankl.EndpointFC.Tariff.gain.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} {a b : ℝ} (t : Frankl.EndpointFC.Tariff V D A w q) (hi : i ∈ V)
+  (x : 0 < Frankl.SingleFace.mark i D → a + b * Frankl.SingleFace.mark i D ≤ q i) :
+  0 ≤ Frankl.EndpointFC.slack D q a b i
+Frankl.EndpointFC.Tariff.all.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} {a b : ℝ} (t : Frankl.EndpointFC.Tariff V D A w q)
+  (x : ∀ j ∈ V, 0 < Frankl.SingleFace.mark j D → a + b * Frankl.SingleFace.mark j D ≤ q j) :
+  a * Frankl.FinerFC.total V D + b * Frankl.FinerFC.second V D ≤ Frankl.SingleFace.score V q D
+Frankl.EndpointFC.Tariff.spot.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} {a b : ℝ} (t : Frankl.EndpointFC.Tariff V D A w q) (hi : i ∈ V)
+  (x : ∀ j ∈ V, i ≠ j → 0 < Frankl.SingleFace.mark j D → a + b * Frankl.SingleFace.mark j D ≤ q j) :
+  a * Frankl.FinerFC.total V D + b * Frankl.FinerFC.second V D +
+      (q i - (a + b * Frankl.SingleFace.mark i D)) * Frankl.SingleFace.mark i D ≤
+    Frankl.SingleFace.score V q D
+Frankl.EndpointFC.Tariff.fixed.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} {a : ℝ} (t : Frankl.EndpointFC.Tariff V D A w q) (hi : i ∈ V)
+  (x : ∀ j ∈ V, i ≠ j → 0 < Frankl.SingleFace.mark j D → a ≤ q j) :
+  a * Frankl.FinerFC.total V D + (q i - a) * Frankl.SingleFace.mark i D ≤ Frankl.SingleFace.score V q D
+Frankl.EndpointFC.Tariff.plain.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) :
+  6 * Frankl.FinerFC.total V D ≤ Frankl.SingleFace.score V q D
+Frankl.EndpointFC.Tariff.six.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (hi : i ∈ V) :
+  6 * Frankl.FinerFC.total V D + (q i - 6) * Frankl.SingleFace.mark i D ≤ Frankl.SingleFace.score V q D
+Frankl.EndpointFC.Tariff.curve.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) :
+  (8 - ↑(Finset.card D) / 2) * Frankl.FinerFC.total V D + Frankl.FinerFC.second V D / 2 ≤ Frankl.SingleFace.score V q D
+Frankl.EndpointFC.Tariff.steady.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q)
+  (h : ∀ i ∈ V, Finset.card A ≤ Frankl.EndpointFC.credit V A D i) :
+  (9 - ↑(Finset.card D) / 2) * Frankl.FinerFC.total V D + Frankl.FinerFC.second V D / 2 ≤ Frankl.SingleFace.score V q D
+Frankl.EndpointFC.Tariff.off.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (hi : i ∈ V)
+  (h : ∀ j ∈ V, i ≠ j → Finset.card A ≤ Frankl.EndpointFC.credit V A D j) :
+  (9 - ↑(Finset.card D) / 2) * Frankl.FinerFC.total V D + Frankl.FinerFC.second V D / 2 - Frankl.SingleFace.mark i D ≤
+    Frankl.SingleFace.score V q D
+Frankl.EndpointFC.Tariff.two.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i j : α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (hi : i ∈ V) (hj : j ∈ V)
+  (e : i ≠ j) : q i * Frankl.SingleFace.mark i D + q j * Frankl.SingleFace.mark j D ≤ Frankl.SingleFace.score V q D
+Frankl.EndpointFC.Tariff.byBound.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) {u : ℕ} (f : w ≤ u)
+  (s : (↑u + 2) * (16 - ↑(Finset.card D)) ≤ Frankl.SingleFace.score V q D) : Frankl.EndpointFC.Paid V D w q
+Frankl.EndpointFC.Tariff.large.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (h : 10 ≤ Finset.card D) :
+  Frankl.EndpointFC.Paid V D w q
+Frankl.EndpointFC.Tariff.ninePaid.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (h : Finset.card D = 9) :
+  Frankl.EndpointFC.Paid V D w q
+Frankl.EndpointFC.Tariff.fourPaid.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (h : Finset.card D = 4) :
+  Frankl.EndpointFC.Paid V D w q
+Frankl.EndpointFC.Tariff.more.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (h : Finset.card D = 5)
+  (s : 12 ≤ Frankl.FinerFC.total V D) : Frankl.EndpointFC.Paid V D w q
+Frankl.EndpointFC.Tariff.fivePaid.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (h : Finset.card D = 5) :
+  Frankl.EndpointFC.Paid V D w q
+Frankl.EndpointFC.Tariff.sixElse.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i j : α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (h : Finset.card D = 6)
+  (hi : i ∈ V) (b : Frankl.EndpointFC.credit V A D i ≤ 1) (hj : j ∈ V) (e : i ≠ j)
+  (u : 0 < Frankl.SingleFace.mark j D) : 7 ≤ q j
+Frankl.EndpointFC.Tariff.sixExtra.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {i j : α} {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q)
+  (h : Finset.card D = 6) (hi : i ∈ V) (v : Frankl.SingleFace.mark i D = ↑(Finset.card D))
+  (y : Frankl.EndpointFC.credit V A D i = 0) (hj : j ∈ V) (e : i ≠ j) (u : 0 < Frankl.SingleFace.mark j D) : 9 ≤ q j
+Frankl.EndpointFC.Tariff.sixPaid.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (h : Finset.card D = 6) :
+  Frankl.EndpointFC.Paid V D w q
+Frankl.EndpointFC.Tariff.heavy.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (_t : Frankl.EndpointFC.Tariff V D A w q) (h : Finset.card D ≤ 8)
+  (n : ¬∃ i ∈ V, Frankl.SingleFace.mark i D = ↑(Finset.card D)) (i : α) (hi : i ∈ V) : Frankl.SingleFace.mark i D ≤ 6
+Frankl.EndpointFC.Tariff.sevenPeak.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (h : Finset.card D = 7)
+  (hi : i ∈ V) (e : Frankl.SingleFace.mark i D = ↑(Finset.card D)) : Frankl.EndpointFC.Paid V D w q
+Frankl.EndpointFC.Tariff.eightPeak.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (h : Finset.card D = 8)
+  (hi : i ∈ V) (e : Frankl.SingleFace.mark i D = ↑(Finset.card D)) : Frankl.EndpointFC.Paid V D w q
+Frankl.EndpointFC.Tariff.strong.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (u : Finset.card D = w)
+  (d : ∀ i ∈ V, Frankl.SingleFace.mark i D ≤ 6) (hi : i ∈ V) (x : 2 ≤ Frankl.EndpointFC.credit V A D i) :
+  4 + 1 * Frankl.SingleFace.mark i D ≤ q i
+Frankl.EndpointFC.Tariff.three.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (u : Finset.card D = w)
+  (d : ∀ i ∈ V, Frankl.SingleFace.mark i D ≤ 6) (z : 3 ≤ Finset.card A) :
+  4 * Frankl.FinerFC.total V D + Frankl.FinerFC.second V D ≤ Frankl.SingleFace.score V q D
+Frankl.EndpointFC.Tariff.sevenPaid.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (h : Finset.card D = 7) :
+  Frankl.EndpointFC.Paid V D w q
+Frankl.EndpointFC.Tariff.eightOne.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (h : Finset.card D = 8)
+  (d : ∀ i ∈ V, Frankl.SingleFace.mark i D ≤ 6) (s : 12 ≤ Frankl.FinerFC.total V D) (z : Finset.card A ≤ 1) (hi : i ∈ V)
+  (b : Frankl.EndpointFC.credit V A D i < Finset.card A) : 80 ≤ Frankl.SingleFace.score V q D
+Frankl.EndpointFC.Tariff.eightTwo.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (h : Finset.card D = 8)
+  (d : ∀ i ∈ V, Frankl.SingleFace.mark i D ≤ 6) (s : 12 ≤ Frankl.FinerFC.total V D) (z : Finset.card A = 2)
+  (e : Finset.card D = w) (hi : i ∈ V) (b : Frankl.EndpointFC.credit V A D i < Finset.card A) :
+  80 ≤ Frankl.SingleFace.score V q D
+Frankl.EndpointFC.Tariff.eightPaid.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) (h : Finset.card D = 8) :
+  Frankl.EndpointFC.Paid V D w q
+Frankl.EndpointFC.Tariff.paid.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {D : Frankl.CubeFamily α} {q : α → ℝ} {w : ℕ} (t : Frankl.EndpointFC.Tariff V D A w q) :
+  Frankl.EndpointFC.Paid V D w q
+Frankl.EndpointFC.Five.level.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (p : Frankl.EndpointFC.Five V P) (hi : i ∈ V) : (V.erase i).card = 4
+Frankl.EndpointFC.Five.tallLow.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (p : Frankl.EndpointFC.Five V P) (hi : i ∈ V) : Frankl.EndpointFC.Tall (V.erase i) (Frankl.EndpointFC.baseRows V P i)
+Frankl.EndpointFC.Five.cols.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (p : Frankl.EndpointFC.Five V P) (hi : i ∈ V) :
+  4 ≤ (Frankl.DenseFC.col P i).card ∧ (Frankl.EndpointFC.baseRows V P i).card + (Frankl.DenseFC.col P i).card = 7
+Frankl.EndpointFC.Five.lower.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (p : Frankl.EndpointFC.Five V P) (_hi : i ∈ V) : (Frankl.DenseFC.col P i).card ≤ Frankl.EndpointFC.scale V P i
+Frankl.EndpointFC.Five.cost.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : Frankl.EndpointFC.Five V P) (i : α) (hi : i ∈ V) : 6 ≤ Frankl.EndpointFC.weights V P i
+Frankl.EndpointFC.Five.selection.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (p : Frankl.EndpointFC.Five V P) (hi : i ∈ V) :
+  Frankl.QuarterFC.Half V P i (Frankl.face₀ (V.erase i) P) (Frankl.face₁ i (V.erase i) P)
+Frankl.EndpointFC.cover_strip.{u_1} {α : Type u_1} [DecidableEq α] (V : Finset α) (A : Frankl.CubeFamily α) (i : α) :
+  Frankl.TripleFC.coverAt V (Finset.erase A ∅) i = Frankl.TripleFC.coverAt V A i
+Frankl.EndpointFC.raw_room.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {D R : Frankl.CubeFamily α} {G : α → Frankl.CubeFamily α} (p : Frankl.QuarterFC.Upper V A R D G) (hi : i ∈ V) :
+  Finset.card A ≤ Finset.card (G i) + (Frankl.QuarterFC.withoutCol D i).card
+Frankl.EndpointFC.Five.counts.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i j : α}
+  {D : Frankl.CubeFamily α} (p : Frankl.EndpointFC.Five V P) (hi : i ∈ V) (d : Frankl.QuarterFC.lifted V P i ⊆ D)
+  (r : Frankl.Rising (V.erase i) D) (hj : j ∈ V.erase i) :
+  have a := Frankl.EndpointFC.credit (V.erase i) (Frankl.EndpointFC.baseRows V P i) D j;
+  have t := (Frankl.QuarterFC.withoutCol D j).card;
+  a + 7 ≤ (Frankl.TripleFC.coverAt V P j).card + t + (Frankl.EndpointFC.baseRows V P i).card ∧
+    a + Frankl.EndpointFC.scale V P i ≤ (Frankl.TripleFC.coverAt V P j).card + 2 * t
+Frankl.EndpointFC.make_price.{u_1} {α : Type u_1} [DecidableEq α] {a z w m : ℕ} (D : Frankl.CubeFamily α) (j : α)
+  (c : a + 7 ≤ m + (Frankl.QuarterFC.withoutCol D j).card + z)
+  (b : a + w ≤ m + 2 * (Frankl.QuarterFC.withoutCol D j).card) :
+  have q := ↑(min 8 m) + 2;
+  q = 10 ∨
+    9 - (↑(Finset.card D) - Frankl.SingleFace.mark j D) / 2 + ↑a - ↑z ≤ q ∧
+      2 + ↑w - ↑(Finset.card D) + Frankl.SingleFace.mark j D + ↑a ≤ q
+Frankl.EndpointFC.Five.tariff.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {D : Frankl.CubeFamily α} (p : Frankl.EndpointFC.Five V P) (hi : i ∈ V) (d : Frankl.QuarterFC.lifted V P i ⊆ D)
+  (r : Frankl.Rising (V.erase i) D) (f : D ⊆ (V.erase i).powerset) :
+  Frankl.EndpointFC.Tariff (V.erase i) D (Frankl.EndpointFC.baseRows V P i) (Frankl.EndpointFC.scale V P i)
+    (Frankl.EndpointFC.weights V P)
+Frankl.EndpointFC.Five.faces.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : Frankl.EndpointFC.Five V P) : Frankl.SingleFace.FaceTest V P (Frankl.EndpointFC.weights V P)
+Frankl.EndpointFC.Tight.exactly.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (t : Frankl.EndpointFC.Tight V H) (n : 2 ≤ V.card) (d : Frankl.QuarterFC.Enough V H) :
+  4 * (H ∩ V.powerset).card = 2 ^ V.card
+Frankl.EndpointFC.Tight.five.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (t : Frankl.EndpointFC.Tight V H) (n : V.card = 5) (d : Frankl.QuarterFC.Enough V H) :
+  Frankl.EndpointFC.Five V (H ∩ V.powerset)
+Frankl.EndpointFC.fail_insert.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (f : ¬Frankl.SingleFace.FC V H) : ¬Frankl.SingleFace.FC V (insert ∅ H)
+Frankl.EndpointFC.tight_failure.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (f : ¬Frankl.SingleFace.FC V H) : Frankl.EndpointFC.Tight V (insert ∅ H)
+Frankl.EndpointFC.tight_clean.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (n : 2 ≤ V.card) (d : Frankl.QuarterFC.Enough V H) (c : Frankl.LocalWeights.Joined H)
+  (r : Frankl.EqualFaces.AtMostHalf V H) (z : Frankl.AtomFC.NoSmall V H) : Frankl.EndpointFC.Tight V H
+Frankl.EndpointFC.enough_insert.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (d : Frankl.QuarterFC.Enough V H) : Frankl.QuarterFC.Enough V (insert ∅ H)
+Frankl.EndpointFC.face_fc.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α} {q : α → ℝ}
+  (f : Frankl.SingleFace.FaceTest V (H ∩ V.powerset) q) (v : V.Nonempty) (h : ∀ i ∈ V, 0 < q i) :
+  Frankl.SingleFace.FC V H
+Frankl.EndpointFC.face_clean.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α} {q : α → ℝ}
+  (f : Frankl.SingleFace.FaceTest V (H ∩ V.powerset) q) (v : V.Nonempty) (h : ∀ i ∈ V, 0 < q i)
+  (c : Frankl.LocalWeights.Joined H) (r : Frankl.EqualFaces.AtMostHalf V H) (t : Frankl.EndpointFC.Tight V H) : False
+Frankl.EndpointFC.five.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} (n : V.card = 5)
+  (d : 2 ^ V.card ≤ 4 * (P ∩ V.powerset).card) : Frankl.SingleFace.FC V P
+Frankl.EndpointFC.clean_five.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (n : V.card = 5) (d : Frankl.QuarterFC.Enough V H) (c : Frankl.LocalWeights.Joined H)
+  (r : Frankl.EqualFaces.AtMostHalf V H) (z : Frankl.AtomFC.NoSmall V H) : False
+Frankl.EndpointFC.CutFive.high.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.CutFive V D) : Finset.card D ≤ 32
+Frankl.EndpointFC.CutFive.pos.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.CutFive V D) (i : α) (hi : i ∈ V) : 0 ≤ Frankl.SingleFace.mark i D
+Frankl.EndpointFC.CutFive.count.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.CutFive V D) : (V.powerset \ D).card + Finset.card D = 32
+Frankl.EndpointFC.CutFive.profile.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.CutFive V D) : ↑(Frankl.EdgeStability.phi 5 (Finset.card D)) ≤ Frankl.FinerFC.total V D
+Frankl.EndpointFC.CutFive.tail.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.CutFive V D) (h : 22 ≤ Finset.card D) : 2 * (32 - ↑(Finset.card D)) ≤ Frankl.FinerFC.total V D
+Frankl.EndpointFC.short_profile {h : ℕ} (l : 9 ≤ h) (r : h ≤ 21) :
+  ↑(Frankl.EndpointFC.profileFive h) ≤ Frankl.EdgeStability.phi 5 h
+Frankl.EndpointFC.CutFive.minimum.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.CutFive V D) (h : Finset.card D ≤ 21) :
+  ↑(Frankl.EndpointFC.profileFive (Finset.card D)) ≤ Frankl.FinerFC.total V D
+Frankl.EndpointFC.CutFive.suppress.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.CutFive V D) (hi : i ∈ V) (u : Frankl.SingleFace.mark i D = ↑(Finset.card D)) :
+  ∃ E,
+    Frankl.EndpointFC.Four (V.erase i) E ∧
+      Finset.card E = Finset.card D ∧
+        (∀ j ∈ V.erase i, Frankl.SingleFace.mark j D = Frankl.SingleFace.mark j E) ∧
+          Frankl.FinerFC.total V D = ↑(Finset.card D) + Frankl.FinerFC.total (V.erase i) E
+Frankl.EndpointFC.CutFive.buddy.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.CutFive V D) (hi : i ∈ V) (u : Frankl.SingleFace.mark i D = ↑(Finset.card D))
+  (h : Finset.card D ≤ 10) (s : Frankl.FinerFC.total V D < ↑(Finset.card D) + 12) :
+  ∃ j ∈ V, i ≠ j ∧ Frankl.SingleFace.mark j D = 16 - ↑(Finset.card D)
+Frankl.EndpointFC.Spread.top.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Spread V D) : V ∈ D
+Frankl.EndpointFC.Spread.coatom.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Spread V D) (i : α) (hi : i ∈ V) : V.erase i ∈ D
+Frankl.EndpointFC.Spread.minSize.{u_1} {α : Type u_1} [DecidableEq α] {X V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Spread V D) (x : X ∈ D) : 2 ≤ X.card
+Frankl.EndpointFC.Spread.coatoms.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Spread V D) : 5 ≤ (Frankl.EndpointFC.rankRows D 4).card
+Frankl.EndpointFC.Spread.levels.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Spread V D) :
+  (Frankl.EndpointFC.rankRows D 2).card + (Frankl.EndpointFC.rankRows D 3).card + 6 ≤ Finset.card D
+Frankl.EndpointFC.Spread.boundary.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Spread V D) :
+  ↑(Finset.card D) + 14 - 2 * ↑(Frankl.EndpointFC.rankRows D 2).card ≤ Frankl.FinerFC.total V D
+Frankl.EndpointFC.add_size.{u_1} {α : Type u_1} [DecidableEq α] {X V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Spread V D) (x : X ∈ Frankl.EndpointFC.rankRows D 2) :
+  Finset.card (Frankl.EndpointFC.addOne V X) = 3
+Frankl.EndpointFC.add_mem.{u_1} {α : Type u_1} [DecidableEq α] {X Y V : Finset α} {D : Frankl.CubeFamily α}
+  (r : Frankl.Rising V D) (x : X ∈ Frankl.EndpointFC.rankRows D 2) (y : Y ∈ Frankl.EndpointFC.addOne V X) :
+  X ⊆ Y ∧ Y ∈ Frankl.EndpointFC.rankRows D 3
+Frankl.EndpointFC.union_lower.{u_1} {α : Type u_1} [DecidableEq α] {X Y : Finset α} (x : X.card = 2) (y : Y.card = 2)
+  (ne : X ≠ Y) : 3 ≤ (X ∪ Y).card
+Frankl.EndpointFC.few_shared.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {X V : Finset α}
+  {D : Frankl.CubeFamily α} (v : Frankl.EndpointFC.Spread V D) (x : X ∈ Frankl.EndpointFC.rankRows D 2)
+  (p : P ⊆ Frankl.EndpointFC.rankRows D 2) (u : X ∉ P) :
+  (Frankl.EndpointFC.addOne V X ∩ Finset.biUnion P (Frankl.EndpointFC.addOne V)).card ≤ Finset.card P
+Frankl.EndpointFC.spread_count.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  {D : Frankl.CubeFamily α} (v : Frankl.EndpointFC.Spread V D) (p : P ⊆ Frankl.EndpointFC.rankRows D 2) :
+  3 * Finset.card P ≤ (Finset.biUnion P (Frankl.EndpointFC.addOne V)).card + Frankl.EndpointFC.repeats (Finset.card P)
+Frankl.EndpointFC.Spread.implied.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Spread V D) {k : ℕ} (p : k ≤ (Frankl.EndpointFC.rankRows D 2).card) :
+  3 * k ≤ (Frankl.EndpointFC.rankRows D 3).card + Frankl.EndpointFC.repeats k
+Frankl.EndpointFC.Spread.copies.{u_1} {α : Type u_1} [DecidableEq α] {X V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Spread V D) (x : X ∈ Frankl.EndpointFC.rankRows D 2) :
+  (Frankl.QuarterMean.supersets V X).card = 8 ∧ Frankl.QuarterMean.supersets V X ⊆ D
+Frankl.EndpointFC.Spread.endpoint.{u_1} {α : Type u_1} [DecidableEq α] {X V : Finset α} {i j : α}
+  {D : Frankl.CubeFamily α} (v : Frankl.EndpointFC.Spread V D) (x : X ∈ Frankl.EndpointFC.rankRows D 2) (a : i ∈ X)
+  (b : j ∈ X) (u : i ≠ j) : 9 ≤ (Frankl.DenseFC.col D i).card
+Frankl.EndpointFC.Spread.single.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Spread V D) (p : 1 ≤ (Frankl.EndpointFC.rankRows D 2).card) :
+  ∃ i ∈ V, ∃ j ∈ V, i ≠ j ∧ 9 ≤ (Frankl.DenseFC.col D i).card ∧ 9 ≤ (Frankl.DenseFC.col D j).card
+Frankl.EndpointFC.super_inter.{u_1} {α : Type u_1} [DecidableEq α] {X Y V : Finset α} (t : X ⊆ V) (s : Y ⊆ V) :
+  Frankl.QuarterMean.supersets V X ∩ Frankl.QuarterMean.supersets V Y ⊆ Frankl.QuarterMean.supersets V (X ∪ Y)
+Frankl.EndpointFC.Spread.double.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Spread V D) (h : Finset.card D = 13) (p : 2 ≤ (Frankl.EndpointFC.rankRows D 2).card) :
+  ∃ i ∈ V, 12 ≤ (Frankl.DenseFC.col D i).card
+Frankl.EndpointFC.Spread.range.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Spread V D) :
+  (1 ≤ (Frankl.EndpointFC.rankRows D 2).card → 9 + (Frankl.EndpointFC.rankRows D 2).card ≤ Finset.card D) ∧
+    (2 ≤ (Frankl.EndpointFC.rankRows D 2).card → 11 + (Frankl.EndpointFC.rankRows D 2).card ≤ Finset.card D) ∧
+      (3 ≤ (Frankl.EndpointFC.rankRows D 2).card → 12 + (Frankl.EndpointFC.rankRows D 2).card ≤ Finset.card D)
+Frankl.EndpointFC.Spread.lower.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Spread V D) {k : ℕ} (d : k + 2 * (Frankl.EndpointFC.rankRows D 2).card ≤ Finset.card D + 14) :
+  ↑k ≤ Frankl.FinerFC.total V D
+Frankl.EndpointFC.Spread.early.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Spread V D) (h : Finset.card D ≤ 12) :
+  Finset.card D = 9 ∧ 23 ≤ Frankl.FinerFC.total V D ∨
+    10 ≤ Finset.card D ∧ 24 ≤ Frankl.FinerFC.total V D ∨
+      10 ≤ Finset.card D ∧
+        Finset.card D ≤ 11 ∧
+          ↑(Finset.card D) + 12 ≤ Frankl.FinerFC.total V D ∧ 1 ≤ (Frankl.EndpointFC.rankRows D 2).card
+Frankl.EndpointFC.Spread.thirteen.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Spread V D) (h : Finset.card D = 13) :
+  25 ≤ Frankl.FinerFC.total V D ∨ 23 ≤ Frankl.FinerFC.total V D ∧ ∃ i ∈ V, 12 ≤ (Frankl.DenseFC.col D i).card
+Frankl.EndpointFC.Spread.late.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.Spread V D) (h : 14 ≤ Finset.card D) : 38 - ↑(Finset.card D) ≤ Frankl.FinerFC.total V D
+Frankl.EndpointFC.CutFive.reflect.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  (v : Frankl.EndpointFC.CutFive V D) (h : Finset.card D = 17) (s : Frankl.FinerFC.total V D < 20) :
+  ∃ i ∈ V, Frankl.SingleFace.mark i D = 15
+Frankl.EndpointFC.table_monotone : Monotone Frankl.EndpointFC.table
+Frankl.EndpointFC.nondecreasing : Monotone Frankl.EndpointFC.weight6
+Frankl.EndpointFC.weight_low (n : ℕ) : 75 ≤ Frankl.EndpointFC.weight6 n
+Frankl.EndpointFC.weight_high (n : ℕ) : Frankl.EndpointFC.weight6 n ≤ 100
+Frankl.EndpointFC.w9 {n : ℕ} (h : n ≤ 9) : Frankl.EndpointFC.weight6 n ≤ 75
+Frankl.EndpointFC.w10 {n : ℕ} (h : n ≤ 10) : Frankl.EndpointFC.weight6 n ≤ 81
+Frankl.EndpointFC.w11 {n : ℕ} (h : n ≤ 11) : Frankl.EndpointFC.weight6 n ≤ 86
+Frankl.EndpointFC.w12 {n : ℕ} (h : n ≤ 12) : Frankl.EndpointFC.weight6 n ≤ 90
+Frankl.EndpointFC.w13 {n : ℕ} (h : n ≤ 13) : Frankl.EndpointFC.weight6 n ≤ 97
+Frankl.EndpointFC.q10 {n : ℕ} (h : 10 ≤ n) : 81 ≤ Frankl.EndpointFC.weight6 n
+Frankl.EndpointFC.q11 {n : ℕ} (h : 11 ≤ n) : 86 ≤ Frankl.EndpointFC.weight6 n
+Frankl.EndpointFC.q12 {n : ℕ} (h : 12 ≤ n) : 90 ≤ Frankl.EndpointFC.weight6 n
+Frankl.EndpointFC.q13 {n : ℕ} (h : 13 ≤ n) : 97 ≤ Frankl.EndpointFC.weight6 n
+Frankl.EndpointFC.q14 {n : ℕ} (h : 14 ≤ n) : 100 ≤ Frankl.EndpointFC.weight6 n
+Frankl.EndpointFC.Bill.flat.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α} {m : α → ℕ}
+  {w : ℕ} (v : Frankl.EndpointFC.Bill V D w m) :
+  75 * Frankl.FinerFC.total V D ≤ Frankl.SingleFace.score V (Frankl.EndpointFC.weight6 ∘ m) D
+Frankl.EndpointFC.Bill.focus.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} {D : Frankl.CubeFamily α}
+  {m : α → ℕ} {w : ℕ} {a b : ℝ} (v : Frankl.EndpointFC.Bill V D w m) (hi : i ∈ V)
+  (x : a ≤ Frankl.EndpointFC.weight6 (m i))
+  (y : ∀ j ∈ V, i ≠ j → 0 < Frankl.SingleFace.mark j D → b ≤ Frankl.EndpointFC.weight6 (m j)) :
+  a * Frankl.SingleFace.mark i D + b * (Frankl.FinerFC.total V D - Frankl.SingleFace.mark i D) ≤
+    Frankl.SingleFace.score V (Frankl.EndpointFC.weight6 ∘ m) D
+Frankl.EndpointFC.Bill.single.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} {D : Frankl.CubeFamily α}
+  {m : α → ℕ} {w : ℕ} {a : ℝ} (v : Frankl.EndpointFC.Bill V D w m) (hi : i ∈ V)
+  (x : a ≤ Frankl.EndpointFC.weight6 (m i)) :
+  a * Frankl.SingleFace.mark i D + 75 * (Frankl.FinerFC.total V D - Frankl.SingleFace.mark i D) ≤
+    Frankl.SingleFace.score V (Frankl.EndpointFC.weight6 ∘ m) D
+Frankl.EndpointFC.Bill.twice.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i j : α} {D : Frankl.CubeFamily α}
+  {m : α → ℕ} {w : ℕ} {a b : ℝ} (v : Frankl.EndpointFC.Bill V D w m) (hi : i ∈ V) (hj : j ∈ V) (e : i ≠ j)
+  (x : a ≤ Frankl.EndpointFC.weight6 (m i)) (y : b ≤ Frankl.EndpointFC.weight6 (m j)) :
+  75 * Frankl.FinerFC.total V D + (a - 75) * Frankl.SingleFace.mark i D + (b - 75) * Frankl.SingleFace.mark j D ≤
+    Frankl.SingleFace.score V (Frankl.EndpointFC.weight6 ∘ m) D
+Frankl.EndpointFC.Bill.atPeak.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} {D : Frankl.CubeFamily α}
+  {m : α → ℕ} {w : ℕ} (v : Frankl.EndpointFC.Bill V D w m) (hi : i ∈ V)
+  (u : Frankl.SingleFace.mark i D = ↑(Finset.card D)) : 12 ≤ m i ∧ w ≤ m i
+Frankl.EndpointFC.omit_bound.{u_1} {α : Type u_1} [DecidableEq α] (i : α) (D : Frankl.CubeFamily α) {k : ℕ}
+  (b : ↑(Finset.card D) - 2 * ↑k ≤ Frankl.SingleFace.mark i D) : (Frankl.QuarterFC.withoutCol D i).card ≤ k
+Frankl.EndpointFC.omit_pos.{u_1} {α : Type u_1} [DecidableEq α] {i : α} {D : Frankl.CubeFamily α} {k : ℕ}
+  (h : Finset.card D ≤ 2 * k + 2) (b : 0 < Frankl.SingleFace.mark i D) : (Frankl.QuarterFC.withoutCol D i).card ≤ k
+Frankl.EndpointFC.Bill.discount.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  {m : α → ℕ} {w : ℕ} {a : ℝ} (v : Frankl.EndpointFC.Bill V D w m) (x : Frankl.EndpointFC.weight6 w ≤ a)
+  (b : a * (32 - ↑(Finset.card D)) ≤ Frankl.SingleFace.score V (Frankl.EndpointFC.weight6 ∘ m) D) :
+  Frankl.EndpointFC.Paid6 V D w m
+Frankl.EndpointFC.large_mark.{u_1} {α : Type u_1} [DecidableEq α] {i : α} {D : Frankl.CubeFamily α} {k : ℕ}
+  (y : k ≤ (Frankl.DenseFC.col D i).card) : 2 * ↑k - ↑(Finset.card D) ≤ Frankl.SingleFace.mark i D
+Frankl.EndpointFC.Bill.frequency.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} {D : Frankl.CubeFamily α}
+  {m : α → ℕ} {w : ℕ} (v : Frankl.EndpointFC.Bill V D w m) (hi : i ∈ V) {k : ℕ}
+  (x : k ≤ (Frankl.DenseFC.col D i).card) : 12 + k ≤ m i + Finset.card D
+Frankl.EndpointFC.Bill.twoMarks.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  {m : α → ℕ} {w : ℕ} (v : Frankl.EndpointFC.Bill V D w m) (y : Frankl.EndpointFC.Spread V D) (l : 10 ≤ Finset.card D)
+  (h : Finset.card D ≤ 11) (s : ↑(Finset.card D) + 12 ≤ Frankl.FinerFC.total V D)
+  (p : 1 ≤ (Frankl.EndpointFC.rankRows D 2).card) : Frankl.EndpointFC.Paid6 V D w m
+Frankl.EndpointFC.Bill.thirteen.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  {m : α → ℕ} {w : ℕ} (v : Frankl.EndpointFC.Bill V D w m) (y : Frankl.EndpointFC.Spread V D) (h : Finset.card D = 13) :
+  Frankl.EndpointFC.Paid6 V D w m
+Frankl.EndpointFC.Bill.apart.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α} {m : α → ℕ}
+  {w : ℕ} (v : Frankl.EndpointFC.Bill V D w m) (y : Frankl.EndpointFC.Spread V D) : Frankl.EndpointFC.Paid6 V D w m
+Frankl.EndpointFC.Bill.big.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α} {m : α → ℕ}
+  {w : ℕ} (v : Frankl.EndpointFC.Bill V D w m) (h : 18 ≤ Finset.card D) : Frankl.EndpointFC.Paid6 V D w m
+Frankl.EndpointFC.Bill.seventeen.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α}
+  {m : α → ℕ} {w : ℕ} (v : Frankl.EndpointFC.Bill V D w m) (h : Finset.card D = 17) : Frankl.EndpointFC.Paid6 V D w m
+Frankl.EndpointFC.Bill.upperCommon.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} {D : Frankl.CubeFamily α}
+  {m : α → ℕ} {w : ℕ} (v : Frankl.EndpointFC.Bill V D w m) (hi : i ∈ V)
+  (u : Frankl.SingleFace.mark i D = ↑(Finset.card D)) (l : 13 ≤ Finset.card D) (h : Finset.card D ≤ 16) :
+  Frankl.EndpointFC.Paid6 V D w m
+Frankl.EndpointFC.Bill.ninety.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} {D : Frankl.CubeFamily α}
+  {m : α → ℕ} {w : ℕ} (v : Frankl.EndpointFC.Bill V D w m) (hi : i ∈ V)
+  (u : Frankl.SingleFace.mark i D = ↑(Finset.card D)) (p : m i = 12) (x : 11 ≤ w) (h : Finset.card D ≤ 12) :
+  90 * Frankl.FinerFC.total V D ≤ Frankl.SingleFace.score V (Frankl.EndpointFC.weight6 ∘ m) D
+Frankl.EndpointFC.Bill.eleven.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} {D : Frankl.CubeFamily α}
+  {m : α → ℕ} {w : ℕ} (v : Frankl.EndpointFC.Bill V D w m) (hi : i ∈ V)
+  (u : Frankl.SingleFace.mark i D = ↑(Finset.card D)) (h : Finset.card D = 11) : Frankl.EndpointFC.Paid6 V D w m
+Frankl.EndpointFC.Bill.twelve.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} {D : Frankl.CubeFamily α}
+  {m : α → ℕ} {w : ℕ} (v : Frankl.EndpointFC.Bill V D w m) (hi : i ∈ V)
+  (u : Frankl.SingleFace.mark i D = ↑(Finset.card D)) (h : Finset.card D = 12) : Frankl.EndpointFC.Paid6 V D w m
+Frankl.EndpointFC.Bill.nine.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} {D : Frankl.CubeFamily α}
+  {m : α → ℕ} {w : ℕ} (v : Frankl.EndpointFC.Bill V D w m) (hi : i ∈ V)
+  (u : Frankl.SingleFace.mark i D = ↑(Finset.card D)) (h : Finset.card D = 9) : Frankl.EndpointFC.Paid6 V D w m
+Frankl.EndpointFC.Bill.ten.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {i : α} {D : Frankl.CubeFamily α}
+  {m : α → ℕ} {w : ℕ} (v : Frankl.EndpointFC.Bill V D w m) (hi : i ∈ V)
+  (u : Frankl.SingleFace.mark i D = ↑(Finset.card D)) (h : Finset.card D = 10) : Frankl.EndpointFC.Paid6 V D w m
+Frankl.EndpointFC.Bill.paid.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} {D : Frankl.CubeFamily α} {m : α → ℕ}
+  {w : ℕ} (v : Frankl.EndpointFC.Bill V D w m) : Frankl.EndpointFC.Paid6 V D w m
+Frankl.EndpointFC.LowerFive.first.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  (p : Frankl.EndpointFC.LowerFive V A) (D : Frankl.CubeFamily α) (i : α) :
+  Finset.card A ≤ Frankl.EndpointFC.credit V A D i + (Frankl.QuarterFC.withoutCol A i).card
+Frankl.EndpointFC.LowerFive.spend.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {i j : α} {D : Frankl.CubeFamily α} (p : Frankl.EndpointFC.LowerFive V A) (hi : i ∈ V) (hj : j ∈ V) (ne : i ≠ j)
+  (u : Frankl.SingleFace.mark i D = ↑(Finset.card D)) :
+  Finset.card A + (Frankl.QuarterFC.withoutCol A i).card ≤ Frankl.EndpointFC.credit V A D j + 4 ∧
+    3 * (Frankl.QuarterFC.withoutCol A i).card ≤ Frankl.EndpointFC.credit V A D j + 3
+Frankl.EndpointFC.Invoice.rest.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {D : Frankl.CubeFamily α} {m : α → ℕ} {w x : ℕ} (p : Frankl.EndpointFC.Invoice V D A w x m) (hi : i ∈ V) :
+  12 ≤ m i + (Frankl.QuarterFC.withoutCol D i).card
+Frankl.EndpointFC.Invoice.shift.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α} {i j : α}
+  {D : Frankl.CubeFamily α} {m : α → ℕ} {w x : ℕ} (p : Frankl.EndpointFC.Invoice V D A w x m) (hi : i ∈ V)
+  (u : Frankl.SingleFace.mark i D = ↑(Finset.card D)) (y : m i ≤ 13) (hj : j ∈ V) (e : i ≠ j) :
+  13 ≤ m j + (Frankl.QuarterFC.withoutCol D j).card ∧
+    w + 3 ≤ m j + (Frankl.QuarterFC.withoutCol D j).card ∧
+      (m i = 12 → w + 6 ≤ m j + (Frankl.QuarterFC.withoutCol D j).card)
+Frankl.EndpointFC.Invoice.bill.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  {D : Frankl.CubeFamily α} {m : α → ℕ} {w x : ℕ} (p : Frankl.EndpointFC.Invoice V D A w x m)
+  (v : Frankl.EndpointFC.CutFive V D) (l : 9 ≤ w) (f : w ≤ Finset.card D) : Frankl.EndpointFC.Bill V D w m
+Frankl.EndpointFC.Six.level.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (p : Frankl.EndpointFC.Six V P) (hi : i ∈ V) : (V.erase i).card = 5
+Frankl.EndpointFC.Six.cols.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (p : Frankl.EndpointFC.Six V P) (hi : i ∈ V) :
+  9 ≤ (Frankl.DenseFC.col P i).card ∧ (Frankl.EndpointFC.baseRows V P i).card + (Frankl.DenseFC.col P i).card = 15
+Frankl.EndpointFC.Six.selection.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (p : Frankl.EndpointFC.Six V P) (hi : i ∈ V) :
+  Frankl.QuarterFC.Half V P i (Frankl.face₀ (V.erase i) P) (Frankl.face₁ i (V.erase i) P)
+Frankl.EndpointFC.Six.erase.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V W : Finset α} {i : α}
+  (p : Frankl.EndpointFC.Six V P) (u : W ⊆ V.erase i) (n : 2 ≤ W.card) :
+  4 * ((Frankl.EndpointFC.baseRows V P i ∩ W.powerset).card + 1) ≤ 2 ^ W.card
+Frankl.EndpointFC.without_eq.{u_1} {α : Type u_1} [DecidableEq α] {A : Frankl.CubeFamily α} {V : Finset α}
+  (u : A ⊆ V.powerset) (j : α) : Frankl.QuarterFC.withoutCol A j = A ∩ (V.erase j).powerset
+Frankl.EndpointFC.Six.lower.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  (p : Frankl.EndpointFC.Six V P) (hi : i ∈ V) :
+  Frankl.EndpointFC.LowerFive (V.erase i) (Frankl.EndpointFC.baseRows V P i)
+Frankl.EndpointFC.Six.invoice.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {D : Frankl.CubeFamily α} (p : Frankl.EndpointFC.Six V P) (hi : i ∈ V) (d : Frankl.QuarterFC.lifted V P i ⊆ D)
+  (r : Frankl.Rising (V.erase i) D) :
+  Frankl.EndpointFC.Invoice (V.erase i) D (Frankl.EndpointFC.baseRows V P i) (Frankl.EndpointFC.lengthAt V P i)
+    (Frankl.DenseFC.col P i).card (Frankl.EndpointFC.lengthAt V P)
+Frankl.EndpointFC.Six.bill.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} {i : α}
+  {D : Frankl.CubeFamily α} (p : Frankl.EndpointFC.Six V P) (hi : i ∈ V) (d : Frankl.QuarterFC.lifted V P i ⊆ D)
+  (r : Frankl.Rising (V.erase i) D) (f : D ⊆ (V.erase i).powerset) :
+  Frankl.EndpointFC.Bill (V.erase i) D (Frankl.EndpointFC.lengthAt V P i) (Frankl.EndpointFC.lengthAt V P)
+Frankl.EndpointFC.Six.faces.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (p : Frankl.EndpointFC.Six V P) :
+  Frankl.SingleFace.FaceTest V P (Frankl.EndpointFC.weight6 ∘ Frankl.EndpointFC.lengthAt V P)
+Frankl.EndpointFC.Tight.six.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (t : Frankl.EndpointFC.Tight V H) (n : V.card = 6) (d : Frankl.QuarterFC.Enough V H)
+  (a : ∀ W ⊆ V, W.card = 5 → ¬Frankl.QuarterFC.Enough W H) : Frankl.EndpointFC.Six V (H ∩ V.powerset)
+Frankl.EndpointFC.positive.{u_1} {α : Type u_1} [DecidableEq α] {V : Finset α} (P : Frankl.CubeFamily α) (i : α)
+  (_hi : i ∈ V) : 0 < (Frankl.EndpointFC.weight6 ∘ Frankl.EndpointFC.lengthAt V P) i
+Frankl.EndpointFC.six.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α} (n : V.card = 6)
+  (d : 2 ^ V.card ≤ 4 * (P ∩ V.powerset).card) : Frankl.SingleFace.FC V P
+Frankl.EndpointFC.clean_six.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (n : V.card = 6) (d : Frankl.QuarterFC.Enough V H) (c : Frankl.LocalWeights.Joined H)
+  (r : Frankl.EqualFaces.AtMostHalf V H) (z : Frankl.AtomFC.NoSmall V H) : False
+Frankl.EndpointFC.inclusive.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (n : 5 ≤ V.card) (d : 2 ^ V.card ≤ 4 * (P ∩ V.powerset).card) : Frankl.SingleFace.FC V P
+Frankl.EndpointFC.inclusive_unions.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V : Finset α}
+  (n : 5 ≤ V.card) (d : 2 ^ V.card ≤ 4 * (Frankl.FinerFC.unions P ∩ V.powerset).card) : Frankl.SingleFace.FC V P
+Frankl.EndpointFC.strict_sparsity.{u_1} {α : Type u_1} [DecidableEq α] {P : Frankl.CubeFamily α} {V W : Finset α}
+  (f : ¬Frankl.SingleFace.FC V P) (w : W ⊆ V) (n : 5 ≤ W.card) :
+  4 * (Frankl.FinerFC.unions P ∩ W.powerset).card < 2 ^ W.card
+Frankl.EndpointFC.strict_without_empty.{u_1} {α : Type u_1} [DecidableEq α] {H P : Frankl.CubeFamily α} {V : Finset α}
+  (n : 5 ≤ V.card) (d : 2 ^ V.card ≤ 4 * (Frankl.FinerFC.unions P ∩ V.powerset).card) (c : Frankl.LocalWeights.Joined H)
+  (s : P ⊆ H) (e : ∅ ∉ H) : ∃ i ∈ V, Finset.card H < 2 * {x ∈ H | i ∈ x}.card
+Frankl.EndpointFC.incompatible.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (n : 5 ≤ V.card) (d : 2 ^ V.card ≤ 4 * (H ∩ V.powerset).card) (c : Frankl.LocalWeights.Joined H)
+  (r : Frankl.EqualFaces.AtMostHalf V H) (z : Frankl.AtomFC.NoSmall V H) : False
+Frankl.EndpointFC.strict_clean.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (n : 5 ≤ V.card) (d : 2 ^ V.card ≤ 4 * (H ∩ V.powerset).card) (c : Frankl.LocalWeights.Joined H)
+  (z : Frankl.AtomFC.NoSmall V H) : ∃ i ∈ V, Finset.card H < 2 * {x ∈ H | i ∈ x}.card
+Frankl.EndpointFC.four_left.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (d : Frankl.QuarterFC.Enough V H) (c : Frankl.LocalWeights.Joined H) (r : Frankl.EqualFaces.AtMostHalf V H)
+  (z : Frankl.EqualFaces.NoSingle V H) : V.card ≤ 4
+Frankl.EndpointFC.free_structure.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (n : 2 ≤ V.card) (d : 2 ^ V.card ≤ 4 * (H ∩ V.powerset).card) (c : Frankl.LocalWeights.Joined H)
+  (r : Frankl.EqualFaces.AtMostHalf V H) :
+  ∅ ∈ H ∧
+    (Frankl.EqualFaces.rest V H).card ≤ 4 ∧
+      ∀ X ∈ H, ∀ Y ⊆ Frankl.EqualFaces.free V H, X \ Frankl.EqualFaces.free V H ∪ Y ∈ H
+Frankl.EndpointFC.EndFamily.zero.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (t : Frankl.EndpointFC.EndFamily V H) : ∅ ∈ H ∩ V.powerset
+Frankl.EndpointFC.EndFamily.count.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (t : Frankl.EndpointFC.EndFamily V H) (n : 3 ≤ V.card) : 4 * (H ∩ V.powerset).card = 2 ^ V.card
+Frankl.EndpointFC.EndFamily.lowCount.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (t : Frankl.EndpointFC.EndFamily V H) (n : V.card ≤ 3) : (H ∩ V.powerset).card ≤ 2
+Frankl.EndpointFC.EndFamily.small.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (t : Frankl.EndpointFC.EndFamily V H) (n : V.card ≤ 3) : Frankl.EndpointFC.Residual V (H ∩ V.powerset)
+Frankl.EndpointFC.EndFamily.fourCount.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (t : Frankl.EndpointFC.EndFamily V H) (n : V.card = 4) : (H ∩ V.powerset).card = 4
+Frankl.EndpointFC.EndFamily.done.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {X Y V : Finset α}
+  (t : Frankl.EndpointFC.EndFamily V H) (n : V.card = 4) (x : X ∈ H) (y : Y ∈ H) (p : X ≠ ∅) (q : Y ≠ ∅) (a : X ≠ V)
+  (b : Y ≠ V) (e : X ≠ Y) (j : X ∪ Y = V) : H ∩ V.powerset = {∅, X, Y, V}
+Frankl.EndpointFC.EndFamily.pairs.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {X V : Finset α}
+  (t : Frankl.EndpointFC.EndFamily V H) (n : V.card = 4) (s : X ⊆ V) (x : X ∈ H) (p : X.card = 2) :
+  Frankl.EndpointFC.Residual V (H ∩ V.powerset)
+Frankl.EndpointFC.EndFamily.triples.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (t : Frankl.EndpointFC.EndFamily V H) (n : V.card = 4) (no : ¬∃ X ⊆ V, X ∈ H ∧ X.card = 2) :
+  Frankl.EndpointFC.Residual V (H ∩ V.powerset)
+Frankl.EndpointFC.EndFamily.shape.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (t : Frankl.EndpointFC.EndFamily V H) : Frankl.EndpointFC.Residual V (H ∩ V.powerset)
+Frankl.EndpointFC.residual_condition.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (n : 2 ≤ V.card) (d : Frankl.QuarterFC.Enough V H) (c : Frankl.LocalWeights.Joined H)
+  (r : Frankl.EqualFaces.AtMostHalf V H) : Frankl.EndpointFC.EndFamily (Frankl.EqualFaces.rest V H) H
+Frankl.EndpointFC.internal_product.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (c : Frankl.LocalWeights.Joined H) (r : Frankl.EqualFaces.AtMostHalf V H) :
+  H ∩ V.powerset =
+    Frankl.Restricted.box (H ∩ (Frankl.EqualFaces.rest V H).powerset) (Frankl.EqualFaces.free V H).powerset
+Frankl.EndpointFC.trace_product.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (n : 2 ≤ V.card) (d : 2 ^ V.card ≤ 4 * (H ∩ V.powerset).card) (c : Frankl.LocalWeights.Joined H)
+  (r : Frankl.EqualFaces.AtMostHalf V H) :
+  ∅ ∈ H ∧
+    (Frankl.EqualFaces.rest V H).card ≤ 4 ∧
+      Frankl.EndpointFC.Residual (Frankl.EqualFaces.rest V H) (H ∩ (Frankl.EqualFaces.rest V H).powerset) ∧
+        H ∩ V.powerset =
+            Frankl.Restricted.box (H ∩ (Frankl.EqualFaces.rest V H).powerset) (Frankl.EqualFaces.free V H).powerset ∧
+          ∀ X ∈ H, ∀ Y ⊆ Frankl.EqualFaces.free V H, X \ Frankl.EqualFaces.free V H ∪ Y ∈ H
+Frankl.EndpointFC.strict_product_gap.{u_1} {α : Type u_1} [DecidableEq α] {H : Frankl.CubeFamily α} {V : Finset α}
+  (n : 2 ≤ V.card) (d : 2 ^ V.card ≤ 4 * (H ∩ V.powerset).card) (c : Frankl.LocalWeights.Joined H)
+  (u : ¬Frankl.EndpointFC.Residual (Frankl.EqualFaces.rest V H) (H ∩ (Frankl.EqualFaces.rest V H).powerset)) :
+  ∃ i ∈ V, Finset.card H < 2 * {x ∈ H | i ∈ x}.card
 replaying Frankl
 replaying Frankl.TraceSteps
 replaying Frankl.RealizedCritical
 replaying Frankl.SignalSign
+replaying Frankl.NearTable
 replaying Frankl.FloorMinimum
+replaying Frankl.QuarterFour
 replaying Frankl.LimitRates
 replaying Frankl.LinkCode
 replaying Frankl.StableCopies
+replaying Frankl.OverlapLabels
 replaying Frankl.FaceAlternative
 replaying Frankl.FourthDensity
 replaying Frankl.IntegerScores
 replaying Frankl.SixShape
 replaying Frankl.SlopeTargets
+replaying Frankl.NearRealize
 replaying Frankl.ReadD3
 replaying Frankl.FourRealization
 replaying Frankl.TraceCases30
 replaying Frankl.RateCells
 replaying Frankl.RoundedScores
+replaying Frankl.NearShared
 replaying Frankl.MassLines
 replaying Frankl.Fourth22Part1
 replaying Frankl.SecondMargins
@@ -24571,6 +25384,7 @@ replaying Frankl.GapLines
 replaying Frankl.TripleLimit
 replaying Frankl.LeafLoss
 replaying Frankl.DenseDefect
+replaying Frankl.OverlapWitness
 replaying Frankl.IntegralAlternative
 replaying Frankl.TestRotation
 replaying Frankl.FloorCodes
@@ -24581,6 +25395,7 @@ replaying Frankl.ReadD4
 replaying Frankl.NewSmall
 replaying Frankl.ResidualDensity
 replaying Frankl.SplitLines
+replaying Frankl.ExteriorTags
 replaying Frankl.TripleD3
 replaying Frankl.ExactCounts
 replaying Frankl.OutsideTop
@@ -24607,12 +25422,14 @@ replaying Frankl.BoxExtension
 replaying Frankl.Cone
 replaying Frankl.TraceTotals
 replaying Frankl.BlockToggle
+replaying Frankl.NearPairs
 replaying Frankl.BiasAddition
 replaying Frankl.CutChord
 replaying Frankl.DoubleProjection
 replaying Frankl.TripleCompare
 replaying Frankl.ExchangeStep
 replaying Frankl.MeanConcentration
+replaying Frankl.OverlapSums
 replaying Frankl.TriangleSort
 replaying Frankl.SignalCap
 replaying Frankl.MeanFaces
@@ -24628,6 +25445,7 @@ replaying Frankl.PairEnergy
 replaying Frankl.FreshBlock
 replaying Frankl.SliceChords
 replaying Frankl.TraceCharts0
+replaying Frankl.OverlapInternal
 replaying Frankl.CommonParabola
 replaying Frankl.LevelInduction
 replaying Frankl.BinaryVariance
@@ -24643,12 +25461,14 @@ replaying Frankl.TopInterval
 replaying Frankl.BlockLevels
 replaying Frankl.Dozen
 replaying Frankl.StrictAtoms
+replaying Frankl.NearBalance
 replaying Frankl.RemoteBoost
 replaying Frankl.SlotEquality
 replaying Frankl.FullCriterion
 replaying Frankl.MomentCost
 replaying Frankl.ReadP1
 replaying Frankl.CutWeights
+replaying Frankl.OverlapFrequency
 replaying Frankl.UpperMemory
 replaying Frankl.FloorPrice
 replaying Frankl.CommonKL
@@ -24673,15 +25493,20 @@ replaying Frankl.SevenRolle
 replaying Frankl.SplitLimit
 replaying Frankl.RelativeGain
 replaying Frankl.ZeroTrace
+replaying Frankl.NearPayment
 replaying Frankl.EntropyFifth
 replaying Frankl.NewQuad
 replaying Frankl.RowPower
 replaying Frankl.PathTables
 replaying Frankl.Window
 replaying Frankl.IndicatorEnergy
+replaying Frankl.NearNeutral
 replaying Frankl.TracePolynomial
 replaying Frankl.RelativeRows
+replaying Frankl.NearTip
 replaying Frankl.MeanCriterion
+replaying Frankl.NearDemand
+replaying Frankl.OverlapAssign
 replaying Frankl.DenseScores
 replaying Frankl.FifthBands
 replaying Frankl.SparseFailure
@@ -24690,16 +25515,20 @@ replaying Frankl.PlateauValues
 replaying Frankl.CopyLabels
 replaying Frankl.FourPetals
 replaying Frankl.TripleEvenLow
+replaying Frankl.OverlapTips
+replaying Frankl.OverlapPlan
 replaying Frankl.BlockLift
 replaying Frankl.Finite
 replaying Frankl.BlockScores
 replaying Frankl.Eleven
 replaying Frankl.CutCharge
 replaying Frankl.CentralValidity
+replaying Frankl.SextetEnds
 replaying Frankl.CommonBlocks
 replaying Frankl.BlockOrigin
 replaying Frankl.ExpansionGap
 replaying Frankl.SeventeenSixtieths
+replaying Frankl.QuintCenter
 replaying Frankl.TripleSmall
 replaying Frankl.SecondSaving
 replaying Frankl.Rising
@@ -24707,12 +25536,15 @@ replaying Frankl.FewMarks
 replaying Frankl.MinimumRows
 replaying Frankl.LastTwo
 replaying Frankl.MeanTest
+replaying Frankl.OverlapFull
+replaying Frankl.NearSharedRows
 replaying Frankl.TracePotential
 replaying Frankl.RealExpansion
 replaying Frankl.AdjacentRows
 replaying Frankl.StopRanks
 replaying Frankl.IndependentMean
 replaying Frankl.SparseBound
+replaying Frankl.NearPack
 replaying Frankl.FourthAssemble
 replaying Frankl.TripleMargins
 replaying Frankl.TripleWeights
@@ -24730,21 +25562,26 @@ replaying Frankl.Subcubes
 replaying Frankl.BlockMinimum
 replaying Frankl.TraceCases10
 replaying Frankl.StopWindow
+replaying Frankl.SextetRows
 replaying Frankl.SparseVaughan
 replaying Frankl.InitialRows
 replaying Frankl.TrianglePrice
 replaying Frankl.WeightedCuts
 replaying Frankl.ShadowLift
+replaying Frankl.NearOmissions
 replaying Frankl.ExactPlan
 replaying Frankl.GridValue
 replaying Frankl.RankBoundary
 replaying Frankl.ClassLines
+replaying Frankl.OverlapCross
+replaying Frankl.SextetScore
 replaying Frankl.SplitPairs
 replaying Frankl.TraceSlabs1
 replaying Frankl.BinaryAverage
 replaying Frankl.OppositeRows
 replaying Frankl.CentralLevels
 replaying Frankl.LevelIncrement
+replaying Frankl.SextetConsequence
 replaying Frankl.PairCases
 replaying Frankl.DerivativeProfile
 replaying Frankl.AvoidLoss
@@ -24755,6 +25592,7 @@ replaying Frankl.DirectionalBalance
 replaying Frankl.MedianCut
 replaying Frankl.TripleCapHigh
 replaying Frankl.SmallWitness
+replaying Frankl.OverlapUnpack
 replaying Frankl.TightCriterion
 replaying Frankl.SuffixFeedback
 replaying Frankl.TableMean
@@ -24766,12 +25604,15 @@ replaying Frankl.BiasDirections
 replaying Frankl.SidePair
 replaying Frankl.TemplateBudget
 replaying Frankl.DensePower
+replaying Frankl.NearEvaluate
+replaying Frankl.NearMeets
 replaying Frankl.BoundarySum
 replaying Frankl.ThirdSharp
 replaying Frankl.MinimumProjection
 replaying Frankl.HeightBands
 replaying Frankl.RankLoss
 replaying Frankl.FiveRows
+replaying Frankl.OverlapBits
 replaying Frankl.PriceLists
 replaying Frankl.TraceLines
 replaying Frankl.ExactExtension
@@ -24788,6 +25629,7 @@ replaying Frankl.TraceCases01
 replaying Frankl.AsymmetricGap
 replaying Frankl.SectionCaps
 replaying Frankl.Clipped
+replaying Frankl.PentagonPairs
 replaying Frankl.SignalChain
 replaying Frankl.TriangleSupport
 replaying Frankl.LayerBalance
@@ -24795,13 +25637,16 @@ replaying Frankl.Fourth11Part2
 replaying Frankl.Transversal
 replaying Frankl.ExternalPairs
 replaying Frankl.SignalFamily
+replaying Frankl.OverlapGroups
 replaying Frankl.TripleCensus
 replaying Frankl.SingletonLift
 replaying Frankl.FibreBudget
 replaying Frankl.Cut
 replaying Frankl.StrictFailure
+replaying Frankl.PentagonMirror
 replaying Frankl.Facets
 replaying Frankl.TripleLines
+replaying Frankl.PentagonLayers
 replaying Frankl.IntegralSlack
 replaying Frankl.ReadP3
 replaying Frankl.MarkedArrow
@@ -24812,6 +25657,7 @@ replaying Frankl.CentralArithmetic
 replaying Frankl.SecondScale
 replaying Frankl.LayerCases
 replaying Frankl.RotationPadding
+replaying Frankl.NearSupports
 replaying Frankl.MarkedWeight
 replaying Frankl.SlicePrice
 replaying Frankl.NormalizingRows
@@ -24823,7 +25669,9 @@ replaying Frankl.EvenLimits
 replaying Frankl.ClassCriterion
 replaying Frankl.RatioProfile
 replaying Frankl.Fourth22Part6
+replaying Frankl.OverlapClean
 replaying Frankl.OrthogonalDet
+replaying Frankl.ExteriorProfile
 replaying Frankl.PriceInterpolation
 replaying Frankl.UpperProfile
 replaying Frankl.TripleP2
@@ -24833,14 +25681,17 @@ replaying Frankl.SignalLog
 replaying Frankl.AdjacentBound
 replaying Frankl.TripleRows
 replaying Frankl.RateIntervals
+replaying Frankl.NearPush
 replaying Frankl.SixInternal
 replaying Frankl.BlockKnots
 replaying Frankl.SmallLevel
+replaying Frankl.SextetFaces
 replaying Frankl.TripleEquality
 replaying Frankl.MinimumShare
 replaying Frankl.StopEvents
 replaying Frankl.MomentGap
 replaying Frankl.DirectedSites
+replaying Frankl.OverlapSections
 replaying Frankl.CommonMean
 replaying Frankl.Intake
 replaying Frankl.ThreeRoles
@@ -24856,6 +25707,7 @@ replaying Frankl.CommonCoarse
 replaying Frankl.TopFour
 replaying Frankl.FourthZones
 replaying Frankl.ReadP4
+replaying Frankl.NearSize
 replaying Frankl.UniformGrid
 replaying Frankl.TraceCases20
 replaying Frankl.Transfer
@@ -24878,8 +25730,10 @@ replaying Frankl.GoldenRemainder
 replaying Frankl.DenseEquality
 replaying Frankl.DyadicDensity
 replaying Frankl.TripleFees
+replaying Frankl.OverlapCounts
 replaying Frankl.FourSums
 replaying Frankl.TwinRemainder
+replaying Frankl.NearTotals
 replaying Frankl.SmallMoment
 replaying Frankl.SixTail
 replaying Frankl.SectionFaces
@@ -24888,6 +25742,9 @@ replaying Frankl.PriceClosure
 replaying Frankl.LabelTransfer
 replaying Frankl.LayerOne
 replaying Frankl.RareBlock
+replaying Frankl.ExteriorCount
+replaying Frankl.SharpQuarter
+replaying Frankl.NearPrivate
 replaying Frankl.CoreSelection
 replaying Frankl.ShiftCapacity
 replaying Frankl.MorrisTests
@@ -24899,6 +25756,7 @@ replaying Frankl.HeightPayment
 replaying Frankl.TraceCases21
 replaying Frankl.OptimalShift
 replaying Frankl.SignalMean
+replaying Frankl.NearGap
 replaying Frankl.FourthHarris
 replaying Frankl.FullRows
 replaying Frankl.OptimalPlan
@@ -24930,6 +25788,7 @@ replaying Frankl.CubeMetric
 replaying Frankl.GapSpectrum
 replaying Frankl.Fourth22Part5
 replaying Frankl.WeakBias
+replaying Frankl.OverlapSharp
 replaying Frankl.TableCriteria
 replaying Frankl.FourthEquality
 replaying Frankl.LiftComponent
@@ -24938,6 +25797,7 @@ replaying Frankl.UniversalSharp
 replaying Frankl.CommonDrop
 replaying Frankl.FourthHalf
 replaying Frankl.RelabelTests
+replaying Frankl.OverlapBlocks
 replaying Frankl.ElevenFortieths
 replaying Frankl.ColumnPrices
 replaying Frankl.KeepPositions
@@ -24955,6 +25815,7 @@ replaying Frankl.FourthZone01
 replaying Frankl.CyclicComponent
 replaying Frankl.TightColumns
 replaying Frankl.CommonTree
+replaying Frankl.NearStars
 replaying Frankl.LargeGap
 replaying Frankl.Wide
 replaying Frankl.MarginTable
@@ -24967,6 +25828,7 @@ replaying Frankl.MeanIncrement
 replaying Frankl.CommonFamily
 replaying Frankl.BlockLine60
 replaying Frankl.TriangleCondition
+replaying Frankl.OverlapInverse
 replaying Frankl.PetalSquare
 replaying Frankl.IntervalBudget
 replaying Frankl.GeneratorMean
@@ -24976,6 +25838,7 @@ replaying Frankl.AtomCover
 replaying Frankl.LeastCopies
 replaying Frankl.Stabilize
 replaying Frankl.SingleBlock
+replaying Frankl.PentagonRange
 replaying Frankl.Fourth11Part1
 replaying Frankl.UpperRanks
 replaying Frankl.CompleteRows
@@ -24992,6 +25855,7 @@ replaying Frankl.SixLabels
 replaying Frankl.PairLines
 replaying Frankl.TriangleFrame
 replaying Frankl.RankDefect
+replaying Frankl.OverlapWings
 replaying Frankl.CutSlabs
 replaying Frankl.RoundBounds
 replaying Frankl.ElevenSixths
@@ -25000,15 +25864,19 @@ replaying Frankl.MarginGrid
 replaying Frankl.Vaughan
 replaying Frankl.FourthExcess
 replaying Frankl.RoundedEdges
+replaying Frankl.NearFrontier
 replaying Frankl.Arrows
 replaying Frankl.MiddleWidth
 replaying Frankl.QuarterBase
 replaying Frankl.FourthUpperRows
+replaying Frankl.OverlapCells
+replaying Frankl.QuintConsequence
 replaying Frankl.TripleP1
 replaying Frankl.TraceReduction
 replaying Frankl.AtomTransfer
 replaying Frankl.QuintScore
 replaying Frankl.ShadowBudget
+replaying Frankl.NearSix
 replaying Frankl.BiasDivisibility
 replaying Frankl.ExitFlow
 replaying Frankl.StrictBudget
@@ -25030,7 +25898,9 @@ replaying Frankl.FiveCuts
 replaying Frankl.TripleP4
 replaying Frankl.ShadowCriterion
 replaying Frankl.Fourth22Part7
+replaying Frankl.OverlapSupport
 replaying Frankl.ThirdCorners
+replaying Frankl.OverlapLayout
 replaying Frankl.TraceAffine
 replaying Frankl.RayEquality
 replaying Frankl.TraceClasses
@@ -25053,9 +25923,11 @@ replaying Frankl.CutTables
 replaying Frankl.QuarterInduct
 replaying Frankl.TripleBranches
 replaying Frankl.RayRigidity
+replaying Frankl.NearEx6
 replaying Frankl.SixEdges
 replaying Frankl.ShiftedCounts
 replaying Frankl.TagLift
+replaying Frankl.PentagonCut
 replaying Frankl.Profile
 replaying Frankl.MiddleDefect
 replaying Frankl.FaceNetwork
@@ -25066,12 +25938,15 @@ replaying Frankl.PairCurve
 replaying Frankl.PetalGrowth
 replaying Frankl.MissingRow
 replaying Frankl.StopScore
+replaying Frankl.QuintRows
 replaying Frankl.TwelvePoints
 replaying Frankl.UniformMargins
 replaying Frankl.PayingBlocks
+replaying Frankl.ExteriorProduct
 replaying Frankl.PairProducts
 replaying Frankl.AllRates
 replaying Frankl.TwoThree
+replaying Frankl.SextetCopies
 replaying Frankl.BoundedSpend
 replaying Frankl.PatternCriterion
 replaying Frankl.TwiceEdge
@@ -25080,6 +25955,7 @@ replaying Frankl.SparseShadow
 replaying Frankl.FourthFree
 replaying Frankl.Credit
 replaying Frankl.TraceFC
+replaying Frankl.QuintPeak
 replaying Frankl.ShadowScores
 replaying Frankl.StableSlacks
 replaying Frankl.PieceRigidity
@@ -25090,6 +25966,7 @@ replaying Frankl.Grouping
 replaying Frankl.BiasStep
 replaying Frankl.DropRows
 replaying Frankl.FirstCorner
+replaying Frankl.OverlapReduction
 replaying Frankl.ExactAverage
 replaying Frankl.RankMatching
 replaying Frankl.LayerTwo
@@ -25126,6 +26003,7 @@ replaying Frankl.SpectralError
 replaying Frankl.PetalDeficit
 replaying Frankl.Fourth03Part2
 replaying Frankl.DirectionCuts
+replaying Frankl.OverlapCost
 replaying Frankl.QuintCharge
 replaying Frankl.MissingRows
 replaying Frankl.WindowValues
@@ -25150,6 +26028,7 @@ replaying Frankl.ShortDemand
 replaying Frankl.CentralTable
 replaying Frankl.UnionDensity
 replaying Frankl.CubeEnergy
+replaying Frankl.QuarterProduct
 replaying Frankl.TwicePoint
 replaying Frankl.ThreeMarks
 replaying Frankl.Fibre
@@ -25164,12 +26043,15 @@ replaying Frankl.UniversalCriterion
 replaying Frankl.InsideBound
 replaying Frankl.TestBudget
 replaying Frankl.FifthGrid
+replaying Frankl.ExteriorMiddle
 replaying Frankl.CutEntry
 replaying Frankl.DefectSpectrum
 replaying Frankl.Support
 replaying Frankl.FourthRestriction
+replaying Frankl.ExteriorProjection
 replaying Frankl.Collision
 replaying Frankl.NearAverage
+replaying Frankl.SextetApart
 replaying Frankl.QuotaSplit
 replaying Frankl.PeelColumn
 replaying Frankl.BasePattern
@@ -25182,18 +26064,21 @@ replaying Frankl.MarkedGap
 replaying Frankl.HeightRepeat
 replaying Frankl.WholeChoices
 replaying Frankl.UniformFailure
+replaying Frankl.PentagonGains
 replaying Frankl.FourthZone11
 replaying Frankl.AssignList
 replaying Frankl.Tilt
 replaying Frankl.TripleDensity
 replaying Frankl.SmallProfile
 replaying Frankl.LayerPrice
+replaying Frankl.OverlapEquality
 replaying Frankl.BlockCharts
 replaying Frankl.CodedWitness
 replaying Frankl.Pairing
 replaying Frankl.FourthLift
 replaying Frankl.ReducedRows
 replaying Frankl.RegularThreshold
+replaying Frankl.NearCharge
 replaying Frankl.DensityCore
 replaying Frankl.QuadData
 replaying Frankl.ClassWeights
@@ -25219,8 +26104,10 @@ replaying Frankl.RoundPaths
 replaying Frankl.SplitRigidity
 replaying Frankl.PayingSingleton
 replaying Frankl.Fourth01Part2
+replaying Frankl.SextetMiddle
 replaying Frankl.CubeStack
 replaying Frankl.CommonMixture
+replaying Frankl.SextetLower
 replaying Frankl.PairCover
 replaying Frankl.MeanSlope
 replaying Frankl.ScalarPrice
@@ -25239,8 +26126,10 @@ replaying Frankl.Fourth01Part3
 replaying Frankl.TraceCases02
 replaying Frankl.BlockKernel
 replaying Frankl.ThreePieces
+replaying Frankl.OverlapSigns
 replaying Frankl.TripleP3
 replaying Frankl.PairedRows
+replaying Frankl.NearOnly
 replaying Frankl.RankPolynomial
 replaying Frankl.TripleSlack
 replaying Frankl.RepeatEnergy
@@ -25253,8 +26142,10 @@ replaying Frankl.LaterTrace
 replaying Frankl.TraceSlabs0
 replaying Frankl.PairSlacks
 replaying Frankl.TriangleBits
+replaying Frankl.ExteriorSmall
 replaying Frankl.CommonThreshold
 replaying Frankl.TraceCharts2
+replaying Frankl.OverlapLower
 replaying Frankl.MiddleLayer
 replaying Frankl.RelativeSize
 replaying Frankl.SixRows
@@ -25266,12 +26157,15 @@ replaying Frankl.CutDense
 replaying Frankl.SharpGlobal
 replaying Frankl.ExactInternal
 replaying Frankl.TraceCharts1
+replaying Frankl.ExteriorBuild
 replaying Frankl.GeneratorSum
 replaying Frankl.QuadArithmetic
 replaying Frankl.PairRates
 replaying Frankl.CutCriterion
+replaying Frankl.ExteriorExtract
 replaying Frankl.FaceTransfer
 replaying Frankl.GridCap
+replaying Frankl.NearEx7
 replaying Frankl.UncoveredStep
 replaying Frankl.LineCosts
 replaying Frankl.DistanceLayers
@@ -25294,6 +26188,9 @@ replaying Frankl.DenseSix
 replaying Frankl.FourthMargins
 replaying Frankl.QuarterShort
 replaying Frankl.EvenTransfer
+replaying Frankl.OverlapPack
+replaying Frankl.OverlapNumbers
+replaying Frankl.QuintTransfer
 replaying Frankl.FaceExtensions
 replaying Frankl.MiddleRegion
 replaying Frankl.TwoMarks
@@ -25316,6 +26213,8 @@ replaying Frankl.RaySums
 replaying Frankl.ReachRows
 replaying Frankl.QuintSides
 replaying Frankl.SectionMoments
+replaying Frankl.SextetWeight
+replaying Frankl.NearUsed
 replaying Frankl.ShortBlocks
 replaying Frankl.FiveEighteenths
 replaying Frankl.CutMix
@@ -25327,9 +26226,11 @@ replaying Frankl.PadBlocks
 replaying Frankl.HighRegion
 replaying Frankl.SixUnique
 replaying Frankl.SparseMorris
+replaying Frankl.ExteriorSplit
 replaying Frankl.TripleClosure
 replaying Frankl.RelativeDelete
 replaying Frankl.DenseShadow
+replaying Frankl.ExteriorEquivalent
 replaying Frankl.TripleSingleLow
 replaying Frankl.SmallDirection
 replaying Frankl.Fourth21Part1
@@ -25338,6 +26239,7 @@ replaying Frankl.Majorant
 replaying Frankl.FourthSorting
 replaying Frankl.MeanKnots
 replaying Frankl.CompleteTest
+replaying Frankl.QuarterShapes
 replaying Frankl.LocalMean
 replaying Frankl.UniformEvents
 replaying Frankl.TraceRegion
@@ -25353,6 +26255,7 @@ replaying Frankl.TriangleSigned
 replaying Frankl.OuterLayers
 replaying Frankl.ShadowEntry
 replaying Frankl.Atoms
+replaying Frankl.ExteriorMinimum
 replaying Frankl.BareThree
 replaying Frankl.DegreeWindow
 replaying Frankl.SignalFifth

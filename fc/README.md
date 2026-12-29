@@ -4,6 +4,8 @@
 
 [A flow criterion and finite witnesses for Frankl-completeness](../docs/frankl-flow-v1.pdf) · [Source](../docs/frankl-flow-v1.tex) · [Rebuild and check the tables](verification.md#flow-preprint)
 
+**[The endpoint on five and six marks](endpoint.md)** gives the inclusive quarter theorem from five marks onward. The residual classification is exact after removing free marks. [中文](endpoint-zh.md) · [Lean](../formal/Frankl/SharpQuarter.lean) · [Product](../formal/Frankl/QuarterProduct.lean) · [Checks](verification.md#inclusive-endpoint)
+
 **[The quarter threshold](quarter.md)** proves completeness at internal density $>1/4$ on two or more marks and $\ge1/4$ on seven or more marks. If the actual internal density lies in $(1/4,1/2)$, some marked column is a strict majority. [中文](quarter-zh.md) · [Lean](../formal/Frankl/FourthDensity.lean) · [Endpoint](../formal/Frankl/FourthFree.lean) · [Checks](verification.md#quarter-threshold)
 
 **[Internal density 39/148](census.md)** suffices on at least two marked columns. The proof uses one-, two- and three-column counts, and weights that also incorporate the size of each upward closure. [中文](census-zh.md) · [Identities](triple-identities.md) · [Lean](../formal/Frankl/TripleDensity.lean) · [Checks](verification.md#three-column-counts)

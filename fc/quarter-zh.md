@@ -2,6 +2,8 @@
 
 **未经独立人工同行评审的 AI 研究稿。** [English](quarter.md) · [Lean 主定理](../formal/Frankl/FourthDensity.lean) · [取等结构](../formal/Frankl/FourthEquality.lean) · [端点](../formal/Frankl/FourthFree.lean) · [精确核验](check_quarter.py) · [核验范围](verification.md#quarter-threshold)
 
+> [后续结果](endpoint-zh.md)已将等号的解析证明扩展到五列及以上，并将删除自由列后的余项降至至多四列。下文处理的七列及以上部分仍是合并证明的一环。
+
 设 $V$ 是由 $n$ 个标记列组成的集合，$P$ 是任意有限集合的有限族。称集合为行，元素为列。记 $\langle P\rangle$ 为从 $P$ 的子族取并得到的所有行，包括空并。定义**内部密度** $\rho_V(B)=|B\cap 2^V|/2^n$。一行只要含外部列就不计入，不能把它投影到 $V$ 上再计数。
 
 **定理 1。** 下列任一条件都足够。

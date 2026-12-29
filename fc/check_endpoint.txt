@@ -1,0 +1,3 @@
+five marks    168 upsets, 13184 bounds, 204 tight
+six marks     7581 upsets, 63001 bounds, 70 tight
+two triples   82 rows, marked degrees (41, 41, 41, 41)
