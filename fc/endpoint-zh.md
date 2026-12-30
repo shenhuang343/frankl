@@ -2,6 +2,8 @@
 
 **未经独立人工同行评审的 AI 研究稿。** [English](endpoint.md) · [Lean 主定理](../formal/Frankl/SharpQuarter.lean) · [Lean 分类](../formal/Frankl/QuarterProduct.lean) · [独立检查](check_endpoint.py) · [核验范围](verification.md#inclusive-endpoint)
 
+[英文预印本与引用](https://shenhuang343.github.io/frankl/fc-quarter.html) · [Hexagon 2612.12139v1](https://hexagonmath.org/2612.12139v1) · [PDF](../docs/fc-quarter-v1.pdf)
+
 设 $V$ 由 $n$ 个标记列组成。对任意有限集合的有限族 $P$，记 $\langle P\rangle$ 为其各子族的并所组成的集合族，包含空并。称完全落在 $V$ 内的集合为内部行。外部列数可为任意有限数。
 
 **定理 1。** 若 $n\ge5$，且 $|\langle P\rangle\cap 2^V|\ge2^{n-2}$，则每个包含 $P$ 的有限并封闭族 $H$ 都满足

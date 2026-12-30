@@ -46,7 +46,7 @@
     <div class="actions">
       <a class="primary" href="https://github.com/shenhuang343/frankl/blob/main/README.zh.md">阅读完整中文说明</a>
       <a href="Frankl-union-closed-sets.pdf">英文技术说明（24 页）</a>
-      <a href="#preprints">10 篇预印本</a>
+      <a href="#preprints">15 篇预印本</a>
       <a href="#drafts">3 篇研究稿</a>
       <a href="#citation">引用</a>
     </div>
@@ -60,9 +60,34 @@
 <section id="preprints">
   <div class="label">论文目录</div>
   <div>
-    <h2>十篇 Hexagon 预印本</h2>
+    <h2>十五篇 Hexagon 预印本</h2>
     <p class="note">点击标题可查看摘要、证明、TeX 源码和引用文件。</p>
     <ul class="paper-list">
+      <li>
+        <a href="fc-quarter.html">标记立方体四分之一密度下的 Frankl 完备性</a>
+        <a href="https://hexagonmath.org/2612.12139v1" aria-label="Hexagon 2612.12139v1">2612.12139v1</a>
+        <a href="fc-quarter-v1.pdf" aria-label="标记立方体四分之一密度下的 Frankl 完备性 PDF">PDF</a>
+      </li>
+      <li>
+        <a href="fc-two-triples.html">并封闭族中两个重叠三元集与 137 集最优下界</a>
+        <a href="https://hexagonmath.org/2612.12136v1" aria-label="Hexagon 2612.12136v1">2612.12136v1</a>
+        <a href="fc-two-triples-v1.pdf" aria-label="并封闭族中两个重叠三元集与 137 集最优下界 PDF">PDF</a>
+      </li>
+      <li>
+        <a href="fc-seven-marks.html">七个标记元素上的最大非 Frankl 完备族</a>
+        <a href="https://hexagonmath.org/2612.12142v1" aria-label="Hexagon 2612.12142v1">2612.12142v1</a>
+        <a href="fc-seven-marks-v1.pdf" aria-label="七个标记元素上的最大非 Frankl 完备族 PDF">PDF</a>
+      </li>
+      <li>
+        <a href="fc-fixed-pair.html">固定元素对的 Frankl 完备性判据与十二个标记以内的精确界</a>
+        <a href="https://hexagonmath.org/2612.12137v1" aria-label="Hexagon 2612.12137v1">2612.12137v1</a>
+        <a href="fc-fixed-pair-v1.pdf" aria-label="固定元素对的 Frankl 完备性判据与十二个标记以内的精确界 PDF">PDF</a>
+      </li>
+      <li>
+        <a href="fc-frequencies.html">并封闭扩张中指定元素频率的可实现性</a>
+        <a href="https://hexagonmath.org/2612.12138v1" aria-label="Hexagon 2612.12138v1">2612.12138v1</a>
+        <a href="fc-frequencies-v1.pdf" aria-label="并封闭扩张中指定元素频率的可实现性 PDF">PDF</a>
+      </li>
       <li>
         <a href="frankl-mean-15-8.html">Frankl 并封闭集猜想的 15/8 平均集大小判据</a>
         <a href="https://hexagonmath.org/2612.11168v1" aria-label="Hexagon 2612.11168v1">2612.11168v1</a>
@@ -239,6 +264,8 @@
     <h2><a href="frankl-flow.html">哪些指定集合能保证原底集内有高频元素？</a></h2>
     <p>判定 Frankl 完备族（FC 族）时，在 <i>n</i> 个标记点上指定一些集合，允许扩张时增加新点。是否每个并封闭扩张中都有一个原标记点至少出现一半？这个问题可以用一个线性规划判定。不完备时，至多用 <i>n</i>² + 1 个点就能见证失败。若指定集合全是三元集，增加 12 个点就够了。</p>
     <p>流判据和点数的二次上界已有 Lean 证明。三元族的结果使用 Long 的分类，七类分量的构造已形式化。这些研究稿尚未经独立人工同行评审。</p>
+    <p>在至少五个标记点上，若给定集合的并（含空并）覆盖标记点全部子集的<a href="fc-quarter.html">四分之一</a>，就能保证某个标记点至少出现一半。若只统计包含某一固定点对的子集，则<a href="fc-fixed-pair.html">该类子集的 433/512</a> 已足够。后一个判据在 2 至 12 个标记点上给出精确数量。</p>
+    <p><a href="fc-seven-marks.html">七个标记点</a>上的非完备族最多有 28 个集合，重命名后只有一种极值情形。<a href="fc-frequencies.html">指定频率的研究</a>刻画了固定内部族时可以实现的出现与缺席次数之差。若仅有的两个三元集共享两个点，且这四个点的频率均低于一半，最少需要<a href="fc-two-triples.html">137 个集合</a>。</p>
     <p>对任意两条边至多交于一点的 <i>k</i> 元族，平均度达到一定值就能保证完备。取整修正后的充分界与不完备族平均度上确界的差为 O(<i>k</i>²/32<sup><i>k</i></sup>)。充分界已有 Lean 证明，构造和渐近估计采用书面证明。</p>
     <p>七元族的<a href="fc-exact-average.html">精确阈值</a>为 95025/9068。一个连通的极小完备族在 9,068 个点上达到这个值。上确界和任意大实例的构造已有 Lean 证明，最小规模另有书面论证。</p>
     <div class="links">

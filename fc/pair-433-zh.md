@@ -2,6 +2,8 @@
 
 **AI 研究稿，未经独立人工同行评审。** [English](pair-433.md) · [Lean](../formal/Frankl/Pair433.lean) · [算术核验](check_pair_433.py) · [验证范围](verification.md#the-433512-bound)
 
+[英文预印本与引用](https://shenhuang343.github.io/frankl/fc-fixed-pair.html) · [Hexagon 2612.12137v1](https://hexagonmath.org/2612.12137v1) · [PDF](../docs/fc-fixed-pair-v1.pdf)
+
 设 $V=W\sqcup\{p,q\}$，其中 $p\ne q$。给定有限族 $P$，取同时含 $p,q$ 的内部并，删去这两列得到
 $$
  A=\{X\subseteq W:X\cup\{p,q\}\in\langle P\rangle\}.

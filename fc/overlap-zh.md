@@ -2,6 +2,8 @@
 
 **AI 研究稿，未经独立人工同行评审。** [English](overlap.md) · [Blok 问题与元素数限制](overlap-size-zh.md) · [外部频率公式](overlap-exterior-zh.md) · [Lean](../formal/Frankl/OverlapWitness.lean) · [核验范围](verification.md#two-overlapping-triples)
 
+[英文预印本与引用](https://shenhuang343.github.io/frankl/fc-two-triples.html) · [Hexagon 2612.12136v1](https://hexagonmath.org/2612.12136v1) · [PDF](../docs/fc-two-triples-v1.pdf)
+
 用 $abc$ 表示 $\{a,b,c\}$，其余类似。设 $H$ 是有限并封闭族，每行是一个有限集合，互不重复。要求 $abc,abd\in H$，四个元素互异。记 $V=abcd$ 为标记列，$N=|H|$，$d_i$ 为含 $i$ 的行数。其余元素称为外部列。
 
 ## 1. 结论

@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文](pair-433-zh.md) · [Lean](../formal/Frankl/Pair433.lean) · [Arithmetic](check_pair_433.py) · [Verification](verification.md#the-433512-bound)
 
+[Preprint and citation](https://shenhuang343.github.io/frankl/fc-fixed-pair.html) · [Hexagon 2612.12137v1](https://hexagonmath.org/2612.12137v1) · [PDF](../docs/fc-fixed-pair-v1.pdf)
+
 Let $V=W\sqcup\{p,q\}$ with $p\ne q$. For a finite prescription $P$ count the internal unions containing both marks, after deleting them,
 $$
  A=\{X\subseteq W:X\cup\{p,q\}\in\langle P\rangle\}.

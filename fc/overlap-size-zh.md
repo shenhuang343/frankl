@@ -2,6 +2,8 @@
 
 **未经独立人工同行评审的 AI 研究稿。** [English](overlap-size.md) · [记号与行数下界](overlap-zh.md) · [Lean 总定理](../formal/Frankl/NearFrontier.lean) · [核验范围](verification.md#two-overlapping-triples)
 
+[英文预印本与引用](https://shenhuang343.github.io/frankl/fc-two-triples.html) · [Hexagon 2612.12136v1](https://hexagonmath.org/2612.12136v1) · [PDF](../docs/fc-two-triples-v1.pdf)
+
 [Thomas Blok 在 2025 年提问](https://mathoverflow.net/q/490226)，能否构造一个并封闭族，只有 $abc,abd$ 两个三元集，而且 $a,b,c,d$ 各自都出现在严格少于一半的行中？[他自己的构造](https://mathoverflow.net/a/490227)用了 11 个元素、153 行，并猜测 153 可能最小。**限定总共至多 11 个元素时，153 确实最小。**
 
 | 可用元素总数上限 | 最少行数 | 本文例子中每个标记的出现次数 |

@@ -1,0 +1,480 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=25mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{pine}{HTML}{006453}
+\definecolor{ink}{HTML}{122F35}
+\usepackage[colorlinks=true,allcolors=pine,pdfencoding=auto,
+ pdftitle={Two overlapping triples in union-closed families and a sharp 137-set bound},
+ pdfauthor={Shenhao Huang},pdfsubject={Research draft, version 1. Primarily AI-generated, without independent human peer review.},
+ pdfkeywords={union-closed sets, Blok, Frankl conjecture, overlapping triples, marked frequency}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Union-closed sets \enspace / \enspace Two overlapping triples}
+\fancyhead[R]{\sffamily\small Shenhao Huang}
+\fancyfoot[L]{\small\sffamily\color{pine}Preprint v1 \enspace / \enspace 30 December 2026 \enspace / \enspace No independent human peer review}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rev}{782435c10c801c827ce650c4c2587f2c34072637f697d10e9ea1824675dbd7e7}
+\newcommand{\src}[2]{\href{https://github.com/shenhuang343/frankl/blob/\rev/#1}{#2}}
+\newcommand{\tree}{\href{https://github.com/shenhuang343/frankl/tree/\rev}{source tree}}
+
+\newcommand{\sid}[1]{\src{formal/Frankl/#1.lean}{\texttt{#1}}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\noindent{\sffamily\small\bfseries\color{pine} EXTREMAL SET THEORY \quad / \quad RESEARCH PREPRINT \quad / \quad v1}
+\par\medskip
+\noindent{\color{ink}\LARGE\bfseries Two overlapping triples in union-closed families\\[3pt]and a sharp 137-set bound}\par\medskip
+\noindent\href{https://orcid.org/0009-0009-0442-9959}{\textbf{Shenhao Huang}}
+\hfill 30 December 2026\par
+\noindent{\small Southwest Petroleum University \enspace $\cdot$ \enspace
+\href{https://orcid.org/0009-0009-0442-9959}{ORCID 0009-0009-0442-9959}}\par\medskip
+\hrule\smallskip
+\newcommand{\ep}{\varnothing}
+\newcommand{\tagset}{\mathcal T}
+\newcommand{\defi}{\operatorname{def}}
+\begin{abstract}
+How small can a union-closed family be if its only three-element
+members are $abc$ and $abd$, and each of these four points occurs
+in fewer than half its members? We obtain a minimum of 137 sets,
+attained on twelve points. With at most eleven points the minimum
+is 153, as in Blok's construction. With at most ten it is 201, and
+nine points are impossible. More generally, if the two triples
+are present and each marked point is absent from at least $k$ more
+sets than it belongs to, then at least $82+55k$ sets are needed
+for every positive integer $k$. We classify families attaining $82+55k$ and
+determine their least possible maximum frequency outside the four
+marks in terms of Frankl's problem on $k+2$ sets.
+\end{abstract}
+\noindent{\small\textbf{Status.} Primarily AI-generated with OpenAI Codex.
+Human checking and understanding are partial. This preprint has not
+undergone independent human peer review.}
+
+\section{The question and the finite correction}
+We work with a finite family $H$ of distinct finite sets, called rows.
+It is union-closed if the union of any two rows belongs to $H$.
+We abbreviate $\{a,b,c\}$ to $abc$, and similarly for other rows.
+Suppose that $abc,abd\in H$, where $V=abcd$ has four distinct
+\emph{marks}. Write $N=|H|$, let $d_i$ be the number of rows containing
+$i$, and put $\defi_i=N-2d_i$. The number of points is $|\bigcup H|$.
+
+Blok~\cite{blok,answer} asked for just these two triples with all
+four marks below half, and proposed that his 153-row example might
+be smallest. The number of available points matters.
+\begin{theorem}\label{frontier}
+If the only triples are $abc,abd$ and $\defi_i\ge1$ for all $i\in V$,
+the least possible $N$ is as follows.
+\[
+\begin{array}{c|cccc}
+\text{point budget}&\le9&10&11&\ge12\\ \hline
+\text{minimum}&\text{impossible}&201&153&137
+\end{array}
+\]
+\end{theorem}
+The minimizing examples have an exterior point above half.
+They therefore leave Frankl's union-closed sets conjecture open.
+We first drop the restriction on other triples.
+\begin{theorem}\label{finite}
+Fix an integer $k\ge1$ and suppose $\defi_i\ge k$ for all four marks.
+Then $N\ge82+55k$, with equality possible for every $k$.
+If $\ep\notin H$, the sharp bound is $136+55k$.
+\end{theorem}
+
+For $k=0$ the first conclusion requires that the internal rows,
+those contained in $V$, be precisely
+\[
+ P=\{\ep,abc,abd,abcd\}.
+\]
+We prove it under this assumption. The empty-row-free bound applies
+also at $k=0$ without this assumption.
+Writing $d=\max_{i\in V}d_i$, we obtain
+\begin{equation}\label{freq}
+ \frac dN\ \ge\ \min\left\{\frac12,\frac{27}{55}+\frac{41}{55N}\right\}.
+\end{equation}
+Indeed for $2d<N$ take $k=N-2d$ in Theorem~\ref{finite}.
+The second expression is exact for every $N=82+55k$, $k\ge1$.
+
+\paragraph{Earlier results.}
+Blok~\cite{blok} gave the weights $31,31,24,24$ and the lower
+bound $27/55$. Long~\cite[Theorem~1 and Tables~1, 3 and 4]{long}
+proved strictness and gave limiting constructions in a classification
+of triple systems, where this pair is case $D_2$. Long also credits
+Project Zeta's \emph{Two overlapping three-element members} for
+the two-triple infima~\cite[reference 10]{long}. Our argument uses
+the same weights. The correction in~\eqref{freq} comes from two
+different sections which must have positive cost. Keeping track
+of how their exterior parts combine will give the equality cases,
+the point budgets and an exact reduction to a smaller frequency
+problem.
+
+\section{Local signs and a forced full section}
+For each exterior set $X\subseteq(\bigcup H)\setminus V$ the section
+$B_X=\{T\subseteq V:X\cup T\in H\}$ is union-closed and stable under
+adjoining rows of $P$ by union. We call $X$ a tag, active when
+$B_X\ne\ep$. Unions of rows from $B_X,B_Y$ lie in $B_{X\cup Y}$.
+For a section $B$ let $b_i=2d_i(B)-|B|$ be its bias. Define
+\[
+ C=(b_a+b_b)/2,\qquad D=(b_a+b_b+b_c+b_d)/2,\qquad
+ s=|B|+7C+24D .
+\]
+Here $C$ counts rows containing both $a,b$ minus those missing both,
+and $D-C$ does the same for $c,d$. In particular $C,D$ are integers.
+The cost $s$ equals $31(d_a+d_b)+24(d_c+d_d)-54|B|$ in local counts.
+With $J=\{abc,abd,abcd\}$ the important sections are
+\[
+ M=J\cup 2^{cd},\qquad L=J\cup2^{abc},\qquad
+ R=J\cup2^{abd},\qquad F=2^V .
+\]
+\begin{center}
+\begin{tabular}{crcrrr}
+\toprule
+$B$ & $|B|$ & $(b_a,b_b,b_c,b_d)$ &$C$&$D$&$s$\\ \midrule
+$P$&4&$(2,2,0,0)$&2&2&66\\
+$M$&7&$(-1,-1,1,1)$&$-1$&0&0\\
+$L$&10&$(2,2,0,-6)$&2&$-1$&0\\
+$R$&10&$(2,2,-6,0)$&2&$-1$&0\\
+$F$&16&$(0,0,0,0)$&0&0&16\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{local}
+If $C<0$ then $C=-1$, $B\supseteq M$ and $D\ge0$.
+If $D<0$ then $B=L$ or $R$. Every cost is nonnegative, with zero
+precisely for $\ep,M,L,R$.
+\end{lemma}
+\begin{proof}
+Let $E,G$ be the rows missing both, respectively containing both,
+of $a,b$. Write $h,\ell$ for the analogous counts for the tips $c,d$.
+If $h=0$, every member of $E$ contains a tip, so adjoining the
+corresponding triple adds exactly $ab$. This injects $E$ into $G$,
+giving $D\ge C\ge0$. If $h>0$, union with a row on $ab$ forces $J$.
+
+For $C<0$ we must have $|E|=4$, $G=J$. Adjoining $cd$ to the $h$
+rows on $ab$ gives $h$ rows containing both tips, and $abcd$ is
+one more since $ab$ is absent. Thus $D\ge0$ and $s\ge |B|-7$.
+
+If $D<0$, we now have $C\ge0$. The row $cd$ is absent since it
+would give $\ell\ge h$. Hence $|E|\le2$, as both singletons $c,d$
+cannot occur. Since $|G|\ge3$ and $\ell\ge1$, we have $h\ge3$.
+This forces $ab$ to occur (otherwise both singleton rows $a,b$ occur).
+Now $|G|=4$ forces $h=4,\ell=1,|E|=2$ by $D<0$.
+One singleton tip, say $c$, generates $2^{abc}$ together with the
+rows on $ab$. Any row containing $d$ but missing $c$ must be $abd$,
+since adjoining $c$ gives the unique row $abcd$ containing both tips.
+This gives $L$ or, by symmetry, $R$. The table yields the claim.
+\end{proof}
+
+\begin{proof}[Lower bounds in Theorem~\ref{finite}]
+Assume first $B_{\ep}=P$, allowing $k=0$. Summing $C,D$ gives
+at most $-k,-2k$ respectively. Since $P$ contributes $2,2$, some
+section has negative $C$ and another negative $D$. By Lemma~\ref{local}
+one contains $2^{cd}$ and the other contains $2^{ab}$. Their tags
+therefore have a union with section $F$. It follows that
+\begin{equation}\label{bill}
+ 82=66+16\le\sum_X s(B_X)\le N-55k .
+\end{equation}
+Next let $k\ge1$ and $\ep\in H$. A negative-$D$ section exists by
+the global sum. It contains the empty trace and hence every internal
+row. Its only rows outside $P$ are singletons or pairs. An internal
+singleton forces its mark to reach half by adjoining it to rows missing
+it. An internal pair forces one endpoint to reach half by injecting
+rows missing both into rows containing both. Thus $B_\ep=P$.
+
+Finally insert a missing empty row. This increases every deficit
+by one, giving $N+1\ge82+55(k+1)$ even if $k=0$.
+\end{proof}
+
+\section{All equality families}
+Suppose $N=82+55k$ and the marks have deficits at least $k$, requiring
+$B_\ep=P$ when $k=0$. Equality in~\eqref{bill} forces every marked
+deficit to be $k$. There is exactly one full section. All other active
+sections besides $P,F$ have zero cost. If $m,u,v$ count sections
+$M,L,R$, summing $D,C$ and comparing the two tip counts gives
+\[
+ 2-u-v=-2k,\qquad 2-m+2(u+v)=-k,\qquad u=v .
+\]
+Thus $m=5k+6$ and $u=v=k+1$.
+
+Let $Z=(\bigcup H)\setminus V$. Every active section contains
+the empty trace. Thus tags ordered by inclusion have sections
+ordered by inclusion, and the unique full section is at $Z$.
+Replace each nonempty proper active tag $X$ by its omission $Z\setminus X$.
+\begin{proposition}\label{layout}
+All equality families are given by the following rules.
+Use $P$ at the empty tag and $F$ at $Z$. Assign disjoint groups of
+$5k+6,k+1,k+1$ distinct nonempty proper omissions to $M,L,R$
+respectively. Each group is closed under nonempty intersections.
+No point belongs to omissions in two different groups.
+Use no other active tags.
+\end{proposition}
+\begin{proof}
+The three section types are pairwise incomparable. Joining two tags
+of one type thus gives that type or $F$, and joining different types
+gives $F$. Complementation gives the stated rules. Conversely these
+rules ensure closure of every cross-union since $M,L,R$ are
+union-closed and contain $P$. The table gives the counts.
+\end{proof}
+In particular the least possible number of exterior points at equality is
+\begin{equation}\label{bits}
+ B(k)=\lceil\log_2(5k+7)\rceil+2\lceil\log_2(k+2)\rceil.
+\end{equation}
+Indeed a group of $r$ omissions needs at least $\lceil\log_2(r+1)\rceil$
+points of its own. On that many points use the binary masks
+$1,\ldots,r$, closed under nonempty intersections. This proves
+attainability in Theorem~\ref{finite}, including the empty-row-free
+case by deleting the empty row at deficit $k+1$. For $k\ge1$ each
+nonempty tag contains at least four exterior points, since the other
+two groups each need at least two. Thus no extra triple occurs.
+
+\section{What the next sixteen rows can buy}\label{near}
+We explain why the optimum changes abruptly with the point budget.
+Assume $B_\ep=P$ and marked deficits at least $k\ge0$.
+Choose one full section as in~\eqref{bill}. For the rest of this
+section sums omit it and the empty tag. Let $m$ now count sections
+with $C<0$, including those larger than $M$. Let $u,v$ still count
+$L,R$ and write $w=u+v$. For one of the remaining sections write
+$I,A,B$ for the indicators of $C<0$, type $L$, type $R$ respectively.
+Put
+\[
+ x=D+A+B,\qquad y=C+I-2(A+B),\qquad
+ z=d_c(B_X)-d_d(B_X)-3(A-B).
+\]
+\begin{lemma}\label{balance}
+We have $x,y\ge0$, $24x+8y\le s$ and, if $x=0$, $|z|\le3y$.
+\end{lemma}
+\begin{proof}
+For $L,R$ all three variables vanish. Otherwise Lemma~\ref{local}
+gives the signs and the cost inequality reduces to $|B_X|\ge C+8I$,
+which holds since $C<0$ forces at least seven rows and $C=-1$.
+
+Let $D=0$ off $L,R$ and take a nonempty section. It contains $abcd$.
+In the notation of Lemma~\ref{local}, $h=0$ would give $C\ge0$ and
+$\ell\ge1$, a contradiction. Thus $J$ is present. Between one and
+four rows contain just $c$ of the two tips, and likewise for $d$.
+This gives the last bound for $C>0$.
+
+For $C\le0$ at least three rows miss $a,b$, so $cd$ is present.
+Adjoining $cd$ to the rows on $ab$ accounts for all $\ell$ rows
+containing both tips if $C=0$, and misses only $abcd$ if $C=-1$.
+In the former case $ab$ must itself occur, so $|G|=4$. In the latter
+case $|E|=4$ by Lemma~\ref{local}. In either case $|E|=4$.
+The rows containing $c$ but not $d$ are now precisely those obtained
+by adjoining $c$ to a row on $ab$, together with $abc$. Indeed
+adjoining $cd$ to any such candidate identifies its part on $ab$
+except for the possible exception $abcd$. The same description
+holds for $d$ by symmetry, so $z=0$.
+\end{proof}
+
+The two bias sums and the cost bound give
+\begin{align}
+ w&\ge 2k+2+\sum x,\label{w}\\
+ m&\ge k+2+2w+\sum y\ge5k+6,\label{m}\\
+ \sum s&\le N-82-55k.\label{budget}
+\end{align}
+If $w=2k+2$ and $\sum y\le1$, then $\sum x=0$ and the global
+$D$ is $-2k$. Thus all marked deficits equal $k$. The tip counts
+agree, so $3|u-v|\le3\sum y\le3$ by Lemma~\ref{balance}. As $w$
+is even, $u=v=k+1$. This applies whenever $m\le5k+7$.
+
+\begin{proposition}\label{few}
+Using fewer than $B(k)$ exterior points forces $N\ge98+55k$.
+\end{proposition}
+\begin{proof}
+Suppose $N<98+55k$. By~\eqref{budget} we have $\sum x=0$ and
+$\sum y\le1$. Any $w>2k+2$ would put the global $D$ at most
+$-2k-1$ and subtract another 24 from the right of~\eqref{budget}.
+Hence $u=v=k+1$ as above. There is just one full section, since
+another would cost 16. The three groups counted by $m,u,v$ have
+the property that any two tags from different groups give a full
+section at their union. Indeed their sections contain two of
+$2^{cd},2^{abc},2^{abd}$ on grounds covering $V$.
+Each group's tags therefore lie strictly inside the unique full tag.
+Taking omissions relative to that tag, the three supports are disjoint.
+Counting as in~\eqref{bits} gives at least $B(k)$ exterior points.
+\end{proof}
+At $k=1$ we have $B(1)=8$. With at most eleven points this proves
+$N\ge153$, also valid without the empty row by Theorem~\ref{finite}.
+
+\section{Ten points and the three constructions}
+Now impose the condition that there are no other triples, and let
+$k=1$. First assume the empty row is present and the exterior ground
+$Z$ has at most six points. Use the groups of the previous section
+with omissions relative to all of $Z$, denoting their collections
+by $\mathcal A,\mathcal L,\mathcal R$ respectively. Every tag of
+these groups has size at least four. Indeed it is nonempty and its
+section contains rows of sizes zero, one and two, so a smaller tag
+would give an extra triple. No such tag equals $Z$ since its union
+with another group must have a full section. Hence the omissions
+are distinct singletons or pairs. By~\eqref{w} and~\eqref{m},
+\[
+ w\ge4,\qquad m\ge 3+2w\ge11,\qquad m\le12\Longrightarrow u=v=2 .
+\]
+With at most five exterior points only singletons could occur, ruling
+this out. Thus $|Z|=6$.
+
+Call a point shared if it belongs to omissions of at least two groups.
+Two such omissions from different groups meeting at $i$ intersect
+precisely in $\{i\}$. This forces a full section at $Z\setminus\{i\}$,
+so $\{i\}$ cannot itself be a group omission.
+
+\begin{lemma}
+At least four points are shared.
+\end{lemma}
+\begin{proof}
+Assume at most three. Put $U=\bigcup\mathcal A$,
+$T=\bigcup(\mathcal L\cup\mathcal R)$ and $I=U\cap T$.
+Four points support only ten singletons and pairs, so $|U|\ge5$.
+If every point of $T$ is shared, the last two groups consist of at
+least four pairs on at most three points, impossible.
+Take an unshared $p\in T$. Then $|U|=5$ and $T=I\cup\{p\}$.
+
+Inside $U$ there are at most $10+5-|I|$ possible omissions, since the
+singletons from $I$ are forbidden. At most $1+|I|$ more contain $p$.
+Thus $m+w\le16$, forcing $m\le12$ and $u=v=2$. One of the two last
+groups avoids $p$, so its two omissions are pairs on $I$. Therefore
+$|I|\ge3$. Now $U$ permits at most twelve omissions but already contains
+at least $m+2\ge13$.
+\end{proof}
+
+The four distinct full sections thus forced give a fifth at $Z$ by
+taking unions. Hence $N\ge55+66+5\cdot16=201$. If the empty row is
+absent, insert it. This changes neither triples nor exterior points,
+so the same impossibility holds up to nine points. On ten points
+use Proposition~\ref{few} at deficit two, since $B(2)=9$. This gives
+$N+1\ge208$.
+
+\paragraph{Attainment.}
+Number the exterior points by successive binary place values starting
+at one. For a set of points its mask is the sum of these values.
+Use $P$ at the empty tag. In the table, each entry specifies the
+\emph{omissions} carrying the indicated section. All other tags
+are inactive. Write $D_r$ for all masks on the first $r$ bits with
+exactly two set bits, and $[a,b]$ for an integer interval.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+Points & $M$ & $L$ & $R$ & $F$\\ \midrule
+10 & $(D_5\setminus\{3\})\cup\{8,16\}$ & $33,34$ & $36,3$ & $0,32,1,2,4$\\
+11 & $D_4\cup\{1,2,4,8,7\}$ & $16,80$ & $32,96$ & $0,64$\\
+12 & $\{16j:j\in[1,11]\}$ & $1,2$ & $4,8$ & $0$\\ \bottomrule
+\end{tabular}
+\end{center}
+Intersection within a column stays in that column or lands in $F$.
+Across columns it lands in $F$. For instance, on ten points the two
+omissions in $L$ meet at mask 32, and any intersection between $M$
+and the wings is empty or a singleton in $\{1,2,4\}$. These rules
+prove union closure. Every nonempty tag has size at least four.
+There are eleven $M$ sections and two each of $L,R$, giving
+$121+16f$ rows with $f$ full sections and four deficits of one.
+This proves Theorem~\ref{frontier}.
+
+If extra triples are allowed, even ten points admit 153 rows.
+Use $[1,7]\cup[33,36]$ for $M$, $8,40$ for $L$, $16,48$ for $R$
+and $0,32$ for $F$. The same intersection rules hold, but two
+extra triples now arise from the omissions 7 and 35, the only
+three-bit masks as determined by their tags.
+
+\section{Frequency outside the four marks}
+For $n\ge2$ let $q(n)$ be the minimum, over union-closed families
+of $n$ rows on arbitrary finite grounds, of the maximum point count.
+Chains ensure the minimum exists. Let $p(k)$ be the least maximum
+count of an \emph{exterior} point among the equality families of
+Proposition~\ref{layout}.
+\begin{theorem}
+For all $k\ge0$ we have
+\[
+ p(k)=58+45k+10q(k+2).
+\]
+Thus every minimizer has an exterior strict majority. Requiring an
+exterior count of at least $68+50k$ in every minimizer is equivalent
+to Frankl's conjecture for families of $k+2$ sets.
+\end{theorem}
+\begin{proof}
+Write $n=k+2$. Take the $n-1$ tags of type $L$, together with the
+full tag. Project to the union of the omissions of this group.
+The $n$ resulting sets remain distinct, since all deleted coordinates
+are common to all the tags. They form a union-closed family $A$ by
+the intersection rule. A point $i$ on this support misses just the
+four base rows and ten rows for each omission containing it. Thus
+\[
+ d_i(H)=N-4-10(n-d_i(A))=58+45k+10d_i(A).
+\]
+Taking a point of largest count proves the lower bound.
+
+Conversely take $A$ attaining $t=q(n)$. Its largest row is its ground.
+Use complements of its rows other than the largest, on disjoint copies
+of the ground, for the omissions in the $L,R$ groups. We need a
+union-closed family $G$ of $5n-3$ sets on a third ground with
+\[
+ 7(|G|-d_i(G))\ge10(n-t)
+\]
+at every point. Its nonempty complements give the remaining $5k+6$
+omissions, ensuring the same upper bound for every exterior count.
+For $n=2$ take a copy of $M$, of size seven and maximum count four.
+For $n\ge3$ take the product of $A$ with the five-row family
+$\{\ep,x,y,xy,xyzw\}$ on fresh points, forming all unions across
+the two factors. Delete three inclusion-minimal rows successively,
+each minimal at the time of deletion. A deleted row cannot be a union
+of surviving rows, so closure persists and the top row remains.
+On the first factor there are at least $5(n-t)-3$ absences per point,
+which suffices when $n-t\ge1$ and the claim is trivial otherwise.
+On the second there are at least $2n-3$ absences and
+$7(2n-3)\ge10(n-1)$ for $n\ge3$. This proves equality.
+
+Finally $q(n)\ge1$ gives the strict majority, and
+$p(k)\ge68+50k$ is equivalent to $2q(n)\ge n$.
+\end{proof}
+For example $q(3)=2$ since some nonempty row differs from the top
+and a chain starting with $\ep$ attains two. Hence every 137-row
+minimizer has an exterior point in at least 123 rows, sharply.
+
+\section{Verification and scope}
+\small
+The proofs above use direct counts. The \tree{} at revision
+\href{https://github.com/shenhuang343/frankl/commit/\rev}{\texttt{782435c10c801c82}}
+contains the \src{fc/overlap.md}{finite correction},
+\src{fc/overlap-size.md}{point budgets} and
+\src{fc/overlap-exterior.md}{exterior calculation}.
+In Lean~4 see \sid{OverlapFrequency} for the frequency inequality,
+\sid{OverlapInverse} for the classification, \sid{NearFrontier}
+for the three budgets (counted there in exterior points),
+\sid{ExteriorMinimum} and \sid{ExteriorEquivalent} for the reduction.
+The Lean existence statements use an infinite ambient type so that
+arbitrarily many fresh points can be chosen. Each family is finite.
+
+The \src{fc/check_overlap.py}{independent check} enumerates 2,217
+stable sections, verifies the displayed examples by expanding the
+rows and checks small instances of the general constructions.
+From the revision root, the following commands also print the
+ten-point example with marks numbered 1 through 4.
+\begin{verbatim}
+set -eo pipefail
+python3 -IBS fc/check_overlap.py | diff -u fc/check_overlap.txt -
+python3 -IBS fc/check_overlap.py --rows 10
+cd formal
+lake exe cache get
+lake build Frankl.NearFrontier Frankl.ExteriorSmall
+\end{verbatim}
+OpenAI Codex developed the arguments and generated most of the
+exposition, checks and formal proofs. Human understanding and
+verification are partial. There has been no independent human peer review.
+
+\vspace{-1.5ex}\begin{thebibliography}{9}
+\bibitem{blok} T.~Blok, \emph{Sharper version of Renaud-Sarvate Example},
+\href{https://mathoverflow.net/q/490226}{MathOverflow 490226} (2025).
+\bibitem{answer} T.~Blok, \emph{Answer to Sharper version of
+Renaud-Sarvate Example}, \href{https://mathoverflow.net/a/490227}{MathOverflow 490227}
+(2025).
+\bibitem{long} C.~D.~Long, \emph{Frankl-complete triple systems and
+sharp marked frequencies},
+\href{https://hexagonmath.org/2612.06648v2}{Hexagon 2612.06648v2} (2026).
+\end{thebibliography}
+\end{document}

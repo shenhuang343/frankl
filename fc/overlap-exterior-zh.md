@@ -2,6 +2,8 @@
 
 **AI 研究稿，未经独立人工同行评审。** [English](overlap-exterior.md) · [取等族分类](overlap-zh.md) · [Lean 最小值](../formal/Frankl/ExteriorMinimum.lean) · [等价定理](../formal/Frankl/ExteriorEquivalent.lean) · [核验范围](verification.md#two-overlapping-triples)
 
+[英文预印本与引用](https://shenhuang343.github.io/frankl/fc-two-triples.html) · [Hexagon 2612.12136v1](https://hexagonmath.org/2612.12136v1) · [PDF](../docs/fc-two-triples-v1.pdf)
+
 对 $n\ge2$，考虑恰有 $n$ 行的所有有限并封闭族，对每个族取各列出现次数的最大值，再把这些最大值的最小值记作 $q(n)$。底集大小不限。每个规模都有链作例子，次数又是整数，所以最小值存在。$n$ 行的 Frankl 猜想等价于 $2q(n)\ge n$。
 
 对 $k\ge0$，考察[精确行数界的取等族](overlap-zh.md)。要求共 $82+55k$ 行，内部族恰为 $P$，四个标记列各出现 $41+27k$ 次。现在只对**外部列**取最大出现次数，再在这些取等族中取最小值，记为 $p(k)$。则

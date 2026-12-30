@@ -2,6 +2,8 @@
 
 **未经独立人工同行评审的 AI 研究稿。** [English](neutral.md) · [严格多数判据](atoms-zh.md) · [统一倍数的完整分类](multipliers-zh.md) · [Lean 证明](../formal/Frankl/NeutralCriterion.lean) · [核验范围](verification.md#ties-and-multipliers)
 
+[英文预印本与引用](https://shenhuang343.github.io/frankl/fc-frequencies.html) · [Hexagon 2612.12138v1](https://hexagonmath.org/2612.12138v1) · [PDF](../docs/fc-frequencies-v1.pdf)
+
 固定有限标记列集 $V$ 和并封闭族 $P\subseteq2^V$。扩张 $H$ 是由有限集合组成的有限并封闭族，可以用新列，但必须满足 $H\cap2^V=P$，即内部行**恰好**是所指定的那些行。记
 $$
  b_i(H)=2|\{X\in H:i\in X\}|-|H|.

@@ -2,6 +2,8 @@
 
 **未经独立人工同行评审的 AI 研究稿。** [English](ninefold.md) · [统一倍数定理](multipliers-zh.md) · [Lean 最优界](../formal/Frankl/FreshMinimum.lean) · [Lean 取等分类](../formal/Frankl/RayRigidity.lean) · [核验范围](verification.md#ninefold-bound)
 
+[英文预印本与引用](https://shenhuang343.github.io/frankl/fc-frequencies.html) · [Hexagon 2612.12138v1](https://hexagonmath.org/2612.12138v1) · [PDF](../docs/fc-frequencies-v1.pdf)
+
 将标记列集 $V$ 分成 $s$ 个单点块和 $p\ge2$ 个互不相交的二元块。令 $P$ 包含所有整块的并，包括空并。扩张 $H$ 是有限并封闭族，可以任意增加新列，但**内部行恰好为 $P$**，即 $H\cap 2^V=P$。记列差值为 $b_l(H)=2|\{X\in H:l\in X\}|-|H|$。
 
 固定一对 $T=\{i,j\}$，要求 $b_i(H)>0$，其余标记列差值都为零。由[单对的必要条件](multipliers-zh.md)，这个正差值至少为

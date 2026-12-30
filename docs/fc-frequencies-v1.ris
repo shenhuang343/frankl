@@ -1,0 +1,19 @@
+TY  - UNPB
+AU  - Huang, Shenhao
+TI  - Prescribing element frequencies in union-closed extensions
+PY  - 2026
+DA  - 2026/12/30
+ET  - v1
+M3  - Preprint
+DB  - Hexagon
+AN  - hexagon:2612.12138v1
+UR  - https://hexagonmath.org/2612.12138v1
+L1  - https://shenhuang343.github.io/frankl/fc-frequencies-v1.pdf
+AB  - Fix the members of a union-closed family that lie entirely in a marked set. For each mark take the number of members containing it minus the number omitting it. We prove that failure of Frankl-completeness is equivalent to realizing every integer vector of these differences with common parity. If all marks can stay at or below half, they can all tie simultaneously. We characterize this case by deletion of short rows and one test of Frankl-completeness. We also determine all positive integers by which one can multiply every target satisfying the short-row inequalities to make it realizable. For the unions of at least two disjoint pairs, the smallest positive difference on one endpoint, with every other mark tied, requires exactly nine times as many rows as the prescribed family.
+N1  - Primarily AI-generated text. Some parts checked and understood by a human. No independent human peer review.
+KW  - Frankl-completeness
+KW  - element frequencies
+KW  - extremal set theory
+KW  - numerical semigroups
+KW  - union-closed sets
+ER  -

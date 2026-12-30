@@ -2,6 +2,8 @@
 
 **未经独立人工同行评审的 AI 研究稿。** [English](multipliers.md) · [同时取半](neutral-zh.md) · [Lean 分类](../formal/Frankl/UniversalCriterion.lean) · [计算程序](multipliers.py) · [核验范围](verification.md#ties-and-multipliers)
 
+[英文预印本与引用](https://shenhuang343.github.io/frankl/fc-frequencies.html) · [Hexagon 2612.12138v1](https://hexagonmath.org/2612.12138v1) · [PDF](../docs/fc-frequencies-v1.pdf)
+
 固定有限并封闭族 $P\subseteq2^V$。扩张 $H$ 是可以引入新列的有限并封闭族，内部行满足 $H\cap2^V=P$。标记列的差值为 $b_i(H)=2|\{X\in H:i\in X\}|-|H|$。称整数目标 $z$ 满足**短行条件**，若
 $$
  z_i\ge0\quad(\{i\}\in P),\qquad z_i+z_j\ge0\quad(\{i,j\}\in P,\ i\ne j).

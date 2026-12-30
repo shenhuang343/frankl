@@ -1,0 +1,534 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=25mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{pine}{HTML}{006453}
+\definecolor{ink}{HTML}{122F35}
+\usepackage[colorlinks=true,allcolors=pine,pdfencoding=auto,
+ pdftitle={The largest non-Frankl-complete families on seven elements},
+ pdfauthor={Shenhao Huang},pdfsubject={Research draft, version 1. Primarily AI-generated, without independent human peer review.},
+ pdfkeywords={Frankl-completeness, union-closed sets, extremal set theory, computer-assisted proof}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Union-closed sets \enspace / \enspace Seven marked elements}
+\fancyhead[R]{\sffamily\small Shenhao Huang}
+\fancyfoot[L]{\small\sffamily\color{pine}Preprint v1 \enspace / \enspace 30 December 2026 \enspace / \enspace No independent human peer review}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rev}{782435c10c801c827ce650c4c2587f2c34072637f697d10e9ea1824675dbd7e7}
+\newcommand{\src}[2]{\href{https://github.com/shenhuang343/frankl/blob/\rev/#1}{#2}}
+\newcommand{\tree}{\href{https://github.com/shenhuang343/frankl/tree/\rev}{source tree}}
+
+\newcommand{\sid}[1]{\src{formal/Frankl/#1.lean}{\texttt{#1}}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\noindent{\sffamily\small\bfseries\color{pine} EXTREMAL SET THEORY \quad / \quad RESEARCH PREPRINT \quad / \quad v1}
+\par\medskip
+\noindent{\color{ink}\LARGE\bfseries The largest non-Frankl-complete families\\[3pt]on seven elements}\par\medskip
+\noindent\href{https://orcid.org/0009-0009-0442-9959}{\textbf{Shenhao Huang}}
+\hfill 30 December 2026\par
+\noindent{\small Southwest Petroleum University \enspace $\cdot$ \enspace
+\href{https://orcid.org/0009-0009-0442-9959}{ORCID 0009-0009-0442-9959}}\par\medskip
+\hrule\smallskip
+\newcommand{\ep}{\varnothing}
+\begin{abstract}
+Given seven marked elements, how many subsets can we prescribe while
+still allowing a finite union-closed extension in which every mark
+occurs in fewer than half the sets? We obtain a maximum of 28, with
+one extremal family up to relabelling. Its row masks, written in decimal, are
+$0$ and the integers from $101$ to $127$. The computer-assisted proof
+uses integer weights and downward flows to certify all but one of
+$4{,}567{,}418$ candidates. We construct an extension with $168{,}385$
+sets for the remaining family. If ties are allowed and we count the
+actual sets contained in the seven marks, we find seven types at 28,
+and the only larger counts are 32, 64 and 128.
+\end{abstract}
+\noindent\textbf{Status.} Primarily AI-generated with OpenAI Codex.
+Human checking and understanding are partial. There has been no
+independent human peer review. The enumeration is outside Lean.
+
+\section{A maximum on a specified set of elements}
+Let $V$ be a set of $n$ marks. Call $B\subseteq 2^V$
+\emph{Frankl-complete} (FC) on $V$ if every finite union-closed
+family $H$ of finite sets containing $B$ has some $i\in V$ with
+\[
+ b_i(H):=2|\{X\in H:i\in X\}|-|H|\ge0.
+\]
+Union-closure means that the union of any two members is a member.
+Arbitrarily many additional elements are permitted. A member is a
+\emph{row}, internal if it is a subset of $V$. We write
+$M_n=\max\{|B|: B\text{ is non-FC on }V\}$ for $n\ge2$. Number marks
+starting at zero and denote a row $X$ by its mask $\sum_{i\in X}2^i$,
+written in decimal.
+
+\begin{theorem}\label{main}
+On seven marks $M_7=28$. Up to permutations of the marks the only
+maximizer is
+\begin{equation}\label{special}
+ B_*=\{0\}\cup\{101,102,\ldots,127\}.
+\end{equation}
+\end{theorem}
+The two highest bits occur together in every nonempty row, and the
+five remaining bits encode an integer at least five. In particular
+$B_*$ is union-closed. An element outside $V$ may occur in more than
+half the rows of an extension. Thus this problem leaves the general
+union-closed sets conjecture open.
+
+For an application, let $P$ be any finite prescription, possibly
+with outside elements. Count all unions of rows of $P$ lying in $2^V$,
+including the empty union, to obtain a family $B$. If $|B|\ge28$ and
+$B$ is not isomorphic to~\eqref{special}, then every union-closed
+extension $H$ of $P$ satisfies
+\[
+ 2|\{X\in H:i\in X\}|\ge |H\cup\{\ep\}|\qquad\text{for some }i\in V.
+\]
+Indeed $H\cup\{\ep\}$ contains $B$. In particular the majority is
+strict if $H$ omits the empty row.
+
+\section{Face tests and an explicit lower bound}
+Poonen's criterion~\cite{poonen,errata} uses weights on the marked
+elements. For related computational approaches see Pulaj~\cite{pulaj}
+and the verified classification on six elements by Mari\'c, Vu\v{c}kovi\'c
+and \v{Z}ivkovi\'c~\cite{six}. We use the single-face form
+of the test~\cite[Theorems 1 and 2]{flow}. Here is the precise input
+to the computation.
+
+For $i\in V$, let $R_i$ be the upward closure in $2^{V\setminus\{i\}}$
+of the rows $X\setminus\{i\}$ with $i\in X\in B$. A test has all
+rows avoiding $i$ and, on the other face, rows $X\cup\{i\}$ for
+$X\in D$, where $D$ is any increasing family containing $R_i$.
+It contains $B$ and is union-closed. Put
+\[
+ h=|D|,\qquad d_j=2|\{X\in D:j\in X\}|-h\quad(j\ne i).
+\]
+Each $d_j$ is nonnegative by the injection adjoining $j$.
+The score at weights $q\ge0$ is the scalar product of $q$ with
+the test biases,
+\begin{equation}\label{score}
+ S_i(D,q)=q_i(h-2^{n-1})+\sum_{j\ne i}q_j d_j .
+\end{equation}
+We use the following two equivalent ways to decide the question.
+\begin{itemize}
+\item $B$ is FC if and only if there exists a nonzero $q\ge0$
+with $S_i(D,q)\ge0$ for every $i$ and every admissible $D$.
+\item $B$ is non-FC if and only if there exists a single positive
+vector $q$ such that for each $i$ there is some admissible $D_i$
+with $S_i(D_i,q)<0$.
+\end{itemize}
+In the second statement the choice of $D_i$ can depend on $i$.
+The two certificates cannot coexist. Indeed if $p$ passed all tests,
+choose $i$ maximizing $p_i/q_i$. In direction $i$ the nonnegative
+off-diagonal entries give
+$S_i(D_i,p)\le (p_i/q_i)S_i(D_i,q)<0$.
+The existence part of this alternative uses~\cite{flow}. In the
+pinned source see \sid{CompleteTest} and \sid{FaceAlternative}.
+
+For $B_*$, choose $D_i=R_i$ and $q=(66,66,69,69,69,103,103)$.
+The seven scores, in order, are
+\[
+                  -2,\quad-2,\quad-21,\quad-16,\quad-16,\quad-1,\quad-1.
+\]
+This obstruction is also given in \sid{SevenObstruction}, using
+indices from one. The empty row does not affect the test.
+
+\paragraph{An extension one can count directly.}
+Take $B_*$ without exterior labels. For each direction $i$ form
+$c_i$ copies of its test, where
+\[
+                  c=(31,31,91,155,155,722,722).
+\]
+Assign to each $i$ a separate group of $\lfloor\log_2 c_i\rfloor+1$
+fresh labels. For copy $a$, $1\le a\le c_i$, give every row all
+labels except those in mask $a$ of group $i$. Include also the full
+marked cube carrying all labels. The resulting family is union-closed.
+Omission masks intersect under union. Within a group their intersection
+is empty or still in range, and between groups it is empty. Unions
+with unlabelled rows stay in their original test. Every exterior
+label set used for a copy is nonempty, and they are all distinct.
+Counting gives
+\[
+ |H|=28+128+\sum_i c_i(64+|R_i|)=168385,\qquad
+ b(H)=(-15,-15,-1,-1,-1,-1,-1).
+\]
+Here $b(H)$ lists the seven marked biases only. This verifies the
+lower bound without invoking the alternative.
+
+\section{Reducing the upper bound to a finite list}
+Suppose $|B|\ge28$ and all marks are below half in an extension.
+Adjoin all unions and the empty row to $B$. This preserves failure,
+as one may adjoin the empty row to the extension. We continue to
+write $B$ for the resulting family. A singleton would force a mark
+to occur at least half the time by adjoining it to every row missing
+it. For a pair, adjoining it injects the rows missing both into the
+rows containing both. Thus the two biases sum to a nonnegative
+number. Neither type of short row is possible.
+
+For any subset $T$ of the marks, the rows \emph{contained in} $T$
+must be non-FC on $T$ by the same extension. The quarter bound
+of~\cite{quarter}, strict above $1/4$ and inclusive from five marks
+onward, gives the following initial caps, counting the empty row.
+\[
+\begin{array}{c|rrrr}
+ |T| &3&4&5&6\\ \hline
+ |B\cap2^T|\text{ at most}&2&4&7&15
+\end{array}
+\]
+Only these four small bounds are needed. A separate calculation in
+Section~\ref{smaller} also supplies them.
+
+\paragraph{The lower section.}
+On six marks enumerate union-closed families containing the empty
+row and having 6 through 14 nonempty rows, subject to the caps and
+the ban on short rows. Insert new masks in decreasing order. The
+union of a new row with any earlier nonempty row is strictly larger
+in mask order than the new row. Require this union to be present
+already. This condition is necessary at every step and preserves
+closure. Check the caps on four and five marks at insertion. The
+cap on three marks follows from the ban on short rows.
+
+Recording families with columns in nondecreasing order of frequency,
+and identifying permutations among ties, gives 15,247 classes.
+Certificates described in Section~\ref{certificate} prove FC for
+14,236 of them, including every case of size 15. Retain the other
+1,011 classes with all their labellings. This proves the reduced cap
+14 on six marks, since smaller families outside the search meet it
+automatically. The retained list need not consist entirely of failures.
+
+\paragraph{The upper section.}
+Choose the positive vector in the negative alternative, and a mark
+$i$ of minimum weight. Write $A$ for the lower section avoiding $i$
+and $U$ for the upper section with $i$ removed. Thus $|A|\le14$ and
+$|U|\ge14$. For a negative test at $i$ we have $U\subseteq R_i\subseteq D$.
+Divide~\eqref{score} by $q_i$ and use $q_j/q_i\ge1$ and $d_j\ge0$.
+\begin{equation}\label{edge}
+                  h+\sum_{j\ne i}d_j<64,\qquad h\ge14 .
+\end{equation}
+An increasing family is specified by two increasing sections, the
+first contained in the second. Starting with the two families on zero
+marks gives all $7{,}828{,}354$ increasing families on six marks.
+Of these, $85{,}476$ satisfy~\eqref{edge}. Each has at most 21 rows,
+none empty. Hence $|A|\ge7$, as required to use the lower list.
+
+For each retained $D$, enumerate union-closed $U\subseteq D$ with
+at least 14 rows by removing masks in increasing order of deletion.
+A row $x$ may be deleted precisely when the union of its remaining
+proper subrows is different from $x$. Indeed if their union is $x$,
+use a shortest such expression. Joining all but the last term gives
+a proper subrow present by closure, yielding a two-row witness
+against the deletion. The converse is immediate. For completeness,
+fix a target $U$. When removing the next missing row $x$, every
+proper subrow still present belongs to $U$, since its mask is
+smaller than $x$. These subrows cannot generate $x$ by closure
+of $U$. Thus there is a valid path to each target. We record upper
+sections in nondecreasing column order. All relabellings of $D$
+occur in the search, so this retains every class.
+
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+$|U|$&14&15&16&17&18&19&20&21\\
+\midrule
+Classes&1803&1179&587&259&92&30&7&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Combining two lists.}
+Fix one labelling of each upper class. Try all labellings of every
+retained $A$ with $|A|+|U|\ge28$. Require $x\cup y\in U$ whenever
+$x\in A$ and $y\in U$. For each one-mark deletion, keep the rows
+avoiding that mark. If there are at least seven such rows require
+membership in the retained six-mark list. Smaller sections require
+no test. These are necessary conditions. To identify copies, sort
+columns by degree and minimize the family mask $\sum_{x\in B}2^x$
+over permutations within ties. This uses all possible alignments of
+the two sections, even when they have different automorphisms.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Rows&28&29&30&31&32&33\\
+\midrule
+Candidates&3,505,442&874,466&162,391&22,789&2,216&114\\
+\bottomrule
+\end{tabular}
+\end{center}
+No larger size survives. We must now show that the list, which is
+allowed to overcount failures, contains only one non-FC family.
+
+\section{Checking the positive certificates}\label{certificate}
+Fix $i$ and $q$. Each admissible $D$ is obtained from the full
+upper face by deleting a downset $E$ disjoint from $R_i$. The
+score for the full cube is zero. Thus passing the test amounts to
+\[
+ \sum_{X\in E} w_i(X)\le0,\qquad
+ w_i(X)=q_i+\sum_{j\ne i}q_j(2{\bf1}_{j\in X}-1).
+\]
+On vertices outside $R_i$, send each positive value to subsets,
+using each negative vertex at most to its capacity $-w_i(X)$.
+Every downset containing the source of a payment contains its
+destination. Such an allocation therefore certifies every test
+in the direction at once. One can try a direct allocation first.
+If that fails, discard it and use a network with arcs going down
+along single-bit deletions. The supersource supplies the positive
+values, the negative values give capacities to the sink, and the
+downward arcs have capacity at least the total supply. A flow
+saturating the supply proves the assertion by decomposition into
+paths. Only successful allocations are used to discard candidates.
+
+The checker first tries the integers
+\[
+ q_i=\min\{48,\max\{32,|\{X\in B:i\in X\}|+|R_i|\}\}.
+\]
+They pass for $4{,}561{,}673$ of the $4{,}567{,}418$ candidates.
+The \src{fc/seven_density.weights}{weight file} supplies another
+5,744 records on seven marks and the 14,236 used on six marks.
+Each gives the dimension, the family mask in hexadecimal and the
+decimal weights in that labelling. The checker validates the weights
+before identifying the isomorphism class. It rejects repeated or
+unused records. Each weight is at most $10^{13}$, so total supply
+is at most $64\cdot7\cdot10^{13}<2^{63}$.
+
+The sole remaining class is checked to be~\eqref{special}. Any
+initial failure of size at least 28 must coincide with its enlarged
+family, since the latter still has just 28 rows. This proves
+Theorem~\ref{main} subject to the finite calculation.
+
+\section{A separate calculation through six marks}\label{smaller}
+We give details because the equality question with ties needs the
+maximizers as well as the bounds. The following table counts
+isomorphism classes. A floor is the minimum total size searched.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$&Floor&Caps&Tested&Non-FC&$M_n$&Maximizers\\
+\midrule
+3&1&1&2&2&2&1\\
+4&1&3&5&5&4&1\\
+5&4&13&49&20&7&3\\
+6&14&310&3498&2&14&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Again take a mark of least weight in the negative alternative.
+With $r=n-1$ the resulting $D$ satisfies $h+\sum d_j<2^r$.
+In fact $h<2^r/3$. To see this, $\sum d_j$ is the number of edges
+crossing the boundary of $D$, since $D$ is increasing. Write
+$\phi(z)$ for the minimum edge boundary at density $z$, normalized
+by the number of vertices. The binary edge theorem~\cite{hart}
+gives the minimum on an initial binary segment. By complementation
+and by splitting the segment at a half cube,
+\[
+ \phi(z)=\phi(1-z),\qquad
+ \phi(z)=z+\tfrac12\phi(2z)\quad(0\le z\le1/2).
+\]
+For dyadic $z$, $\phi(z)\ge z$ up to $2/3$ and $\phi(z)\ge2z$
+up to $1/3$. Indeed induct simultaneously on the denominator.
+The first inequality is immediate up to $1/2$, and on
+$[1/2,2/3]$ use $1-z+\phi(2z-1)/2$ with the second inequality.
+For the second use the first at $2z$. The base cases are immediate.
+Thus for $z\ge1/3$ symmetry gives $\phi(z)\ge1-z$, contradicting
+the strict score bound if $z=h/2^r$.
+
+Any such $D$ extends to an increasing family of exactly
+$\lfloor2^r/3\rfloor$ rows by adding maximal missing rows. These
+larger families are the caps in the table. Generate their bitwise
+complements as downsets in increasing mask order, requiring every
+immediate predecessor of each new row. Start with the only possibility
+$\{0\}$ on two marks. For each lower representative from the preceding
+stage try all subsets of all caps above it in the same coordinates.
+The lower section is large enough for the preceding list. It contains
+the empty row, and for the step to six the size is at least
+$14-\lfloor32/3\rfloor=4$. Test size, absence of short rows, closure
+and all other one-column deletions against the preceding size bound
+and, when at or above its floor, that list.
+
+After deduplication, solve the face alternatives on each candidate
+with \src{fc/solve.py}{the solver} and check each integer certificate
+with \src{fc/verify.py}{the separate verifier}. The latter uses
+the equivalent edge-capacity formulation of~\cite{flow} for positive
+certificates. For negative ones it checks both the scores and that a
+positive integer combination of the test biases is strictly negative
+in every coordinate. Each stage gives examples at or above its floor,
+so no maximizer is omitted. The three- and four-mark maxima are
+$\{0,7\}$ and $\{0,13,14,15\}$. Those on five and six marks appear
+in the next section.
+
+\section{If equality at half is permitted}
+Now prescribe the \emph{actual} internal family $P=H\cap2^V$
+and assume $b_i(H)\le0$ for all $i\in V$. Merely asking for
+containment would allow taking the full cube, with all biases zero.
+For disjoint grounds the product of two families means all unions
+of a row from each. A free factor is the full cube on some marks.
+
+\begin{theorem}\label{ties}
+If $|V|=7$, then $|P|\le28$ or $|P|\in\{32,64,128\}$. The following
+table lists all seven types at 28 up to permutations. Multiply each
+entry by the free factor on the remaining marks.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Marks used & Internal masks before adding the free factor & Choices\\
+\midrule
+5 & $\{0,x,27,\ldots,31\}$ & $x=19,23,26$\\
+6 & $\{0,x,52,\ldots,63\}$ & $x=47,51$\\
+6 & $(\{0,13,14,15\}\times 2^{\{4,5\}})\setminus\{16,32\}$ & one\\
+7 & $B_*$ & one\\
+\bottomrule
+\end{tabular}
+\end{center}
+More generally, if at most seven marks lie outside all singleton
+and pair rows of $P$, the only possible densities $|P|/2^{|V|}$
+above $7/32$ are $1/4,1/2,1$. Equality at $7/32$ has the same
+list with the free factors adjusted to the available marks.
+\end{theorem}
+
+\begin{proof}
+We use the short-row criterion of~\cite{bias}. Its necessary
+conditions say that deletion of any singleton or pair row from
+each row preserves membership in $P$, and that $P_0=P\cap2^W$
+is non-FC on the set $W$ of marks in no such row. See also
+\sid{PatternCriterion}. To see the deletion condition, the
+injections adjoining a singleton or pair must be bijections because
+all marks are at or below half. This gives deletion on every row
+containing the short row. In the pair case, a row containing just
+one endpoint can first be enlarged by union with the pair.
+All covered marks tie. The residual non-FC assertion uses the
+strict gain in~\cite{bias}.
+
+Singleton marks give free factors by deletion and union. After
+removing them, the remaining pair rows are disjoint. Otherwise
+deleting one from another produces a singleton. Write $t$ for
+the number of these blocks and $w=|W|$. Over the empty row on $W$,
+only whole blocks can occur, since one could remove the other
+blocks to expose a singleton. If $P_0$ has no nonempty row, $P$
+is empty or exactly the free factor times the binary choices of
+whole blocks. The nonzero density is $2^{-t}$.
+
+Otherwise $w\ge3$. After deleting all blocks the remaining row
+lies in $P_0$. Each nonempty row there has at most $4^t$ lifts
+after the free factor has been suppressed. As $P_0$ remains
+non-FC after adjoining the empty row, the number of nonempty rows
+is at most $M_w-1$. Consequently
+\begin{equation}\label{density}
+ \frac{|P|}{2^{|V|}}\le
+ \frac{2^t+(M_w-1)4^t}{2^{w+2t}}
+ =\frac{M_w-1+2^{-t}}{2^w}.
+\end{equation}
+Equality requires an empty row, a maximizing $P_0$ and full lifts
+of all its nonempty rows. For $5\le w\le7$ the right side is
+at most $7/32$, with equality only for $t=0$. The first, second
+and fourth lines now follow from Section~\ref{smaller} and
+Theorem~\ref{main}. For $w=3,4$ and $t=0$ the density is at most
+$1/4$ and a multiple of $1/16$. If $t\ge1$, the bound is at most
+$3/16$ for $w=3$ and $7/32$ for $w=4$. In the latter case equality
+requires $t=1$ and the four-mark maximizer. Full lifts of its
+nonempty rows and the two choices over its empty row give the
+third line.
+
+Every maximizer has an extension making all its own marks strictly
+deficient. It has no additional internal rows by maximality.
+For the exceptional third line take such an extension of the
+four-mark maximizer, form the product with the full cube on a fresh
+pair and remove the two new singleton rows. No singleton is a union
+of other rows, so closure persists. Each new mark loses one occurrence
+as the size drops by two, and still ties. An old bias $b$ becomes
+$4b+2<0$. Free factors preserve signs and give ties on all new
+marks. The seven types are distinct, as can be seen by removing
+singleton factors and checking permutations on each remaining
+ground. Finally 32, 64 and 128 are attained on seven marks using
+two, one or zero pair blocks and making all other marks free.
+\end{proof}
+
+\paragraph{Explicit examples.}
+The construction in Section~2 works also on the smaller maximizing
+families. The table gives the number of copies per direction using
+the first nonempty mask to identify each base. For the four-mark
+base perform the pair operation in the proof. The final column counts
+all rows after extending to seven marks, including exterior rows.
+A zero multiplicity needs no labels.
+\begin{center}
+\begin{tabular}{rrlr}
+\toprule
+Base marks&Mask&Copies&Total rows\\
+\midrule
+4&13&$3,3,8,8$&2,044\\
+5&19&$32,32,33,38,72$&17,988\\
+5&23&$8,8,16,16,23$&6,148\\
+5&26&$0,3,3,8,8$&2,044\\
+6&47&$18,18,96,96,206,235$&57,986\\
+6&51&$3,3,9,9,34,34$&8,184\\
+7&101&$31,31,91,155,155,722,722$&168,385\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are witness sizes. Their minimality is not asserted.
+
+\section{Reproduction and scope}
+All links to code refer to the \tree{} at revision
+\href{https://github.com/shenhuang343/frankl/commit/\rev}{\texttt{782435c10c801c82}}.
+The \src{fc/seven-density.md}{research note} describes the
+\src{fc/check_seven_density.cpp}{C++ checker}, the
+\src{fc/check_density.py}{smaller search} and the
+\src{fc/check_seven_traces.py}{explicit expansion}.
+The SHA-256 digest of \src{fc/seven_density.weights}{the weight file} is\\
+{\small\texttt{06fc6c30f86e22b1cf124da2a20fd2086e76a4efcce82805bcb053327f5f765f}.}
+
+From the repository root, using Bash, Python 3.10 or newer and a
+C++20 compiler with unsigned 128-bit integers, run
+\begingroup\small
+\begin{verbatim}
+set -eo pipefail
+python3 -IBS fc/check_density.py | diff -u fc/check_density.txt -
+g++ -std=c++20 -O3 -Wall -Wextra -Werror fc/check_seven_density.cpp -o ./seven
+./seven fc/seven_density.weights | diff -u fc/check_seven_density.txt -
+python3 -IBS fc/check_seven_traces.py | diff -u fc/check_seven_traces.txt -
+\end{verbatim}
+\endgroup
+The last script expands the actual rows, checks the biases and
+compares all permutations of the traces. The separate Lean modules
+prove the test, the lower obstruction and the quarter bound.
+The upper enumeration, the smaller search and the classification
+in Theorem~\ref{ties} are outside Lean. OpenAI Codex developed the
+arguments and generated most of the text, code and formal proofs.
+Human checks and understanding cover only part of this work.
+This preprint has not undergone independent human peer review.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{hart} S.~Hart, \emph{A note on the edges of the $n$-cube},
+Discrete Math. \textbf{14} (1976), 157--163.
+\bibitem{flow} S.~Huang,
+\src{docs/frankl-flow-v1.pdf}{\emph{A flow criterion and finite
+witnesses for Frankl-completeness}}, research draft v1 (2026).
+\bibitem{quarter} S.~Huang, \emph{Frankl-completeness at one quarter
+of the marked cube}, \href{https://hexagonmath.org/2612.12139v1}{Hexagon 2612.12139v1},
+submitted (2026). See the \src{fc/quarter.md}{quarter bound},
+\src{fc/endpoint.md}{inclusive endpoint} and \sid{SharpQuarter}.
+\bibitem{bias} S.~Huang, \emph{Prescribing element frequencies in
+union-closed extensions}, \href{https://hexagonmath.org/2612.12138v1}{Hexagon 2612.12138v1},
+submitted (2026). See the \src{fc/atoms.md}{short-row criterion}.
+\bibitem{six} F.~Mari\'c, B.~Vu\v{c}kovi\'c and M.~\v{Z}ivkovi\'c,
+\emph{Fully automatic, verified classification of all Frankl-complete
+(FC(6)) set families},
+\href{https://arxiv.org/abs/1902.08765v1}{arXiv:1902.08765v1} (2019).
+\bibitem{poonen} B.~Poonen, \emph{Union-closed families},
+J. Combin. Theory Ser. A \textbf{59} (1992), 253--268.
+\href{https://doi.org/10.1016/0097-3165(92)90068-6}{doi:10.1016/0097-3165(92)90068-6}.
+\bibitem{errata} B.~Poonen, \emph{Remarks and errata},
+\href{https://math.mit.edu/~poonen/papers/errata.pdf\#page=2}{correction to
+\emph{Union-closed families}}, Theorem~1, condition 2.
+\bibitem{pulaj} J.~Pulaj,
+\emph{Cutting planes for families implying Frankl's conjecture},
+\href{https://arxiv.org/abs/1702.05947v2}{arXiv:1702.05947v2} (2018).
+\end{thebibliography}
+\endgroup
+\end{document}

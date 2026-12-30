@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文](ninefold-zh.md) · [Multiplier theorem](multipliers.md) · [Sharp bounds in Lean](../formal/Frankl/FreshMinimum.lean) · [Equality in Lean](../formal/Frankl/RayRigidity.lean) · [Checks](verification.md#ninefold-bound)
 
+[Preprint and citation](https://shenhuang343.github.io/frankl/fc-frequencies.html) · [Hexagon 2612.12138v1](https://hexagonmath.org/2612.12138v1) · [PDF](../docs/fc-frequencies-v1.pdf)
+
 Partition the marked columns $V$ into $s$ singletons and $p\ge2$ disjoint pairs. Write $P$ for all unions of the blocks, including the empty union. The extension $H$ must be a finite union-closed family with **exactly** these internal rows, $H\cap 2^V=P$. All new columns are allowed. Write $b_l(H)=2|\{X\in H:l\in X\}|-|H|$.
 
 Fix a pair $T=\{i,j\}$. We require $b_i(H)>0$ and $b_l(H)=0$ on every other marked column. By the [pair obstruction](multipliers.md#2-the-obstruction-from-a-single-pair), the smallest possible positive bias is at least

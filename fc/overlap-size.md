@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文](overlap-size-zh.md) · [Notation and finite bound](overlap.md) · [Lean theorem](../formal/Frankl/NearFrontier.lean) · [Checks](verification.md#two-overlapping-triples)
 
+[Preprint and citation](https://shenhuang343.github.io/frankl/fc-two-triples.html) · [Hexagon 2612.12136v1](https://hexagonmath.org/2612.12136v1) · [PDF](../docs/fc-two-triples-v1.pdf)
+
 [Thomas Blok](https://mathoverflow.net/q/490226) asked in 2025 for a union-closed family whose only three-sets are $abc,abd$ and in which each of $a,b,c,d$ occurs in strictly fewer than half the rows. His [own construction](https://mathoverflow.net/a/490227) has 153 rows on eleven points. He suggested that 153 might be smallest. It is smallest **with that ground budget**.
 
 | Maximum number of points | Minimum rows | Count at each mark in the examples |

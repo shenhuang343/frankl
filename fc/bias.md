@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](bias-zh.md) · [Ordinary FC](README.md) · [Strict majority](atoms.md) · [Lean equivalence](../formal/Frankl/ExactBias.lean) · [Finite bound](../formal/Frankl/NearColumns.lean) · [Checks](verification.md#exact-marked-biases)
 
+[Preprint and citation](https://shenhuang343.github.io/frankl/fc-frequencies.html) · [Hexagon 2612.12138v1](https://hexagonmath.org/2612.12138v1) · [PDF](../docs/fc-frequencies-v1.pdf)
+
 Fix a finite union-closed family $P\subseteq 2^V$, with $n=|V|\ge1$. A finite union-closed family $H$ of finite sets may use extra columns. Its **internal** rows are $H\cap2^V$. We will require these to equal $P$ exactly. Let
 $$
  r_i(H)=|\{X\in H:i\in X\}|,\qquad b_i(H)=2r_i(H)-|H|\quad(i\in V).

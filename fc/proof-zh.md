@@ -4,17 +4,17 @@
 
 [流判据与有限见证（12 页英文稿）](../docs/frankl-flow-v1.pdf) · [TeX 源码](../docs/frankl-flow-v1.tex) · [复编与表格复算](verification.md#flow-preprint)
 
-[固定两列的极值比例](pair-limit-zh.md) · [433/512 判据](pair-433-zh.md) · [Lean](../formal/Frankl/PairLargest.lean) · [流证书与二进制递推](check_pair_limit.py) · [验证范围](verification.md#the-fixed-pair-limits)
+[固定两列的极值比例](pair-limit-zh.md) · [433/512 判据](pair-433-zh.md) · [Lean](../formal/Frankl/PairLargest.lean) · [流证书与二进制递推](check_pair_limit.py) · [验证范围](verification.md#the-fixed-pair-limits) · [Hexagon 2612.12137v1](https://hexagonmath.org/2612.12137v1)
 
 [固定两列的 217/256 判据](pair-density-zh.md) · [Lean](../formal/Frankl/PairDensity.lean) · [流证书核验](check_pair_density.py) · [核验范围](verification.md#the-217256-bound)
 
 [固定两列的 55/64 判据](pair-face-zh.md) · [Lean](../formal/Frankl/PairFiftyFive.lean) · [独立程序](check_pair_face.py) · [核验范围](verification.md#density-over-a-pair)
 
-[七列不完备族的唯一极值](seven-density-zh.md) · [C++ 检查程序](check_seven_density.cpp) · [整数证书](seven_density.weights) · [平票情形](check_seven_traces.py) · [核验范围](verification.md#seven-column-maximum)
+[七列不完备族的唯一极值](seven-density-zh.md) · [C++ 检查程序](check_seven_density.cpp) · [整数证书](seven_density.weights) · [平票情形](check_seven_traces.py) · [核验范围](verification.md#seven-column-maximum) · [Hexagon 2612.12142v1](https://hexagonmath.org/2612.12142v1)
 
-[两三元集的精确行数](overlap-zh.md) · [Blok 问题的全部规模](overlap-size-zh.md) · [外部频率与 Frankl 等价式](overlap-exterior-zh.md) · [Lean](../formal/Frankl/NearFrontier.lean) · [核验范围](verification.md#two-overlapping-triples)
+[两三元集的精确行数](overlap-zh.md) · [Blok 问题的全部规模](overlap-size-zh.md) · [外部频率与 Frankl 等价式](overlap-exterior-zh.md) · [Lean](../formal/Frankl/NearFrontier.lean) · [核验范围](verification.md#two-overlapping-triples) · [Hexagon 2612.12136v1](https://hexagonmath.org/2612.12136v1)
 
-[五列起四分之一即足够](endpoint-zh.md) · [Lean 主定理](../formal/Frankl/SharpQuarter.lean) · [完整分类](../formal/Frankl/QuarterProduct.lean) · [核验范围](verification.md#inclusive-endpoint)
+[五列起四分之一即足够](endpoint-zh.md) · [Lean 主定理](../formal/Frankl/SharpQuarter.lean) · [完整分类](../formal/Frankl/QuarterProduct.lean) · [核验范围](verification.md#inclusive-endpoint) · [Hexagon 2612.12139v1](https://hexagonmath.org/2612.12139v1)
 
 [四分之一界及严格多数区间](quarter-zh.md) · [Lean 主定理](../formal/Frankl/FourthDensity.lean) · [端点结构](../formal/Frankl/FourthFree.lean) · [核验范围](verification.md#quarter-threshold)
 
@@ -24,7 +24,7 @@
 
 [从至多一半到同时恰好一半](neutral-zh.md) · [统一倍数的完整分类](multipliers-zh.md) · [Lean 最优性](../formal/Frankl/UniversalSharp.lean)
 
-[逐列指定相对于一半的差值](bias-zh.md) · [有限规模上界](../formal/Frankl/NearColumns.lean) · [两个 17 列的构造](signed_seven.py)
+[逐列指定相对于一半的差值](bias-zh.md) · [有限规模上界](../formal/Frankl/NearColumns.lean) · [两个 17 列的构造](signed_seven.py) · [Hexagon 2612.12138v1](https://hexagonmath.org/2612.12138v1)
 
 [指定全部内部行时严格多数的充要判据](atoms-zh.md) · [内部密度 11/40 与取等分类](sections-zh.md) · [44 个恒等式](section-identities.md)
 

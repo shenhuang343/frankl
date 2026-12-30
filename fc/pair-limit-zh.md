@@ -2,6 +2,8 @@
 
 **AI 研究稿，未经独立人工同行评审。** [English](pair-limit.md) · [必要条件](../formal/Frankl/PairDualEquivalence.lean) · [构造](../formal/Frankl/PairObstructions.lean) · [极限](../formal/Frankl/PairLargest.lean) · [核验](verification.md#the-fixed-pair-limits)
 
+[英文预印本与引用](https://shenhuang343.github.io/frankl/fc-fixed-pair.html) · [Hexagon 2612.12137v1](https://hexagonmath.org/2612.12137v1) · [PDF](../docs/fc-fixed-pair-v1.pdf)
+
 设 $V=W\sqcup\{p,q\}$，$p\ne q$，$n=|V|$。取指定族 $P$ 中各子族的并，保留包含 $p,q$ 且包含于 $V$ 的行，再删去这两列，得到 $A\subseteq 2^W$。所谓失败，是指存在包含 $P$ 的有限并封闭扩张，使 **$V$ 中每个元素都出现不到一半**。扩张可以使用任意多个额外元素。这样的例子并未否定 Frankl 猜想。
 
 **结果。** 有一个显式定义的数 $L$，满足

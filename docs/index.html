@@ -142,7 +142,7 @@
     <div class="actions">
       <a class="primary" href="Frankl-union-closed-sets.pdf">Read the note (PDF, 24 pages)</a>
       <a href="Frankl-Shenhao-Huang.pdf">One-page summary</a>
-      <a href="#preprints">10 Hexagon preprints</a>
+      <a href="#preprints">15 Hexagon preprints</a>
       <a href="#drafts">3 research drafts</a>
       <a href="#citation">Cite</a>
     </div>
@@ -160,9 +160,34 @@
 <section id="preprints">
   <div class="label">Papers</div>
   <div>
-    <h2>Ten Hexagon preprints</h2>
+    <h2>Fifteen Hexagon preprints</h2>
     <p class="note">Each title opens the abstract, verification notes, TeX source and citation files. The <a href="#drafts">three repository drafts</a> are listed separately.</p>
     <ul class="paper-list">
+      <li>
+        <a href="fc-quarter.html">Frankl-completeness at one quarter of the marked cube</a>
+        <a href="https://hexagonmath.org/2612.12139v1" aria-label="Hexagon 2612.12139v1">2612.12139v1</a>
+        <a href="fc-quarter-v1.pdf" aria-label="Frankl-completeness at one quarter of the marked cube PDF">PDF</a>
+      </li>
+      <li>
+        <a href="fc-two-triples.html">Two overlapping triples in union-closed families and a sharp 137-set bound</a>
+        <a href="https://hexagonmath.org/2612.12136v1" aria-label="Hexagon 2612.12136v1">2612.12136v1</a>
+        <a href="fc-two-triples-v1.pdf" aria-label="Two overlapping triples in union-closed families and a sharp 137-set bound PDF">PDF</a>
+      </li>
+      <li>
+        <a href="fc-seven-marks.html">The largest non-Frankl-complete families on seven elements</a>
+        <a href="https://hexagonmath.org/2612.12142v1" aria-label="Hexagon 2612.12142v1">2612.12142v1</a>
+        <a href="fc-seven-marks-v1.pdf" aria-label="The largest non-Frankl-complete families on seven elements PDF">PDF</a>
+      </li>
+      <li>
+        <a href="fc-fixed-pair.html">Frankl-completeness above a fixed pair and sharp counts through twelve marks</a>
+        <a href="https://hexagonmath.org/2612.12137v1" aria-label="Hexagon 2612.12137v1">2612.12137v1</a>
+        <a href="fc-fixed-pair-v1.pdf" aria-label="Frankl-completeness above a fixed pair and sharp counts through twelve marks PDF">PDF</a>
+      </li>
+      <li>
+        <a href="fc-frequencies.html">Prescribing element frequencies in union-closed extensions</a>
+        <a href="https://hexagonmath.org/2612.12138v1" aria-label="Hexagon 2612.12138v1">2612.12138v1</a>
+        <a href="fc-frequencies-v1.pdf" aria-label="Prescribing element frequencies in union-closed extensions PDF">PDF</a>
+      </li>
       <li>
         <a href="frankl-mean-15-8.html">A 15/8 mean size criterion for Frankl's union-closed sets conjecture</a>
         <a href="https://hexagonmath.org/2612.11168v1" aria-label="Hexagon 2612.11168v1">2612.11168v1</a>
@@ -335,6 +360,8 @@
     <h2><a href="frankl-flow.html">Which prescribed sets force an abundant point?</a></h2>
     <p>A Frankl-complete family (FC family) forces an abundant point on its original support in every union-closed extension, even if new points are allowed. More generally, one may specify <i>n</i> marked points. One linear program decides this property for arbitrary prescriptions on the marks. When the property fails, a witness exists on at most <i>n</i>² + 1 points. For triples, twelve new points suffice.</p>
     <p>The flow equivalence and the quadratic bound have Lean proofs. The triple bound uses Long’s classification together with a formal proof for the seven connected types. These research drafts await independent human peer review.</p>
+    <p>On five or more marks, a <a href="fc-quarter.html">quarter of all subsets</a> suffices if we count distinct internal unions, including the empty union. When counting only subsets containing a fixed pair, <a href="fc-fixed-pair.html">433/512 of those subsets</a> suffices. The latter threshold gives sharp integer counts for two through twelve marks.</p>
+    <p>On <a href="fc-seven-marks.html">seven marks</a> a non-FC family has at most 28 sets, with a unique maximizer up to relabelling. A <a href="fc-frequencies.html">frequency criterion</a> describes which differences between presence and absence counts are attainable with the internal family fixed. If the only two triples share two points and all four marks fall below half, the minimum is <a href="fc-two-triples.html">137 sets</a>.</p>
     <p>For linear hypergraphs consisting of <i>k</i>-sets meeting in at most one point per pair, the corrected sufficient average degree is within O(<i>k</i>²/32<sup><i>k</i></sup>) of the supremum for non-FC systems. The upper bound has a Lean proof. The construction and asymptotic estimates use written arguments.</p>
     <p>The <a href="fc-exact-average.html">exact seven-uniform threshold</a> is 95,025/9,068. A connected minimal example attains it on 9,068 points. The least upper bound and the construction of arbitrarily large examples have a Lean proof. The argument for the smallest size is written separately.</p>
     <div class="links">

@@ -2,6 +2,8 @@
 
 **未经独立人工同行评审的 AI 研究稿。** [English](bias.md) · [普通完备性](proof-zh.md) · [严格多数](atoms-zh.md) · [Lean 等价定理](../formal/Frankl/ExactBias.lean) · [有限上界](../formal/Frankl/NearColumns.lean) · [核验范围](verification.md#exact-marked-biases)
 
+[英文预印本与引用](https://shenhuang343.github.io/frankl/fc-frequencies.html) · [Hexagon 2612.12138v1](https://hexagonmath.org/2612.12138v1) · [PDF](../docs/fc-frequencies-v1.pdf)
+
 固定并封闭族 $P\subseteq2^V$，其中 $n=|V|\ge1$。考虑由有限集组成的有限并封闭族 $H$，允许使用新列。其**内部行**组成 $H\cap2^V$，这里要求它恰好等于 $P$。记
 $$
  r_i(H)=|\{X\in H:i\in X\}|,\qquad b_i(H)=2r_i(H)-|H|\quad(i\in V).

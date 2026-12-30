@@ -2,6 +2,8 @@
 
 **未经独立人工同行评审的 AI 研究稿。** [English](atoms.md) · [普通完备性](proof-zh.md) · [Lean 判据](../formal/Frankl/PatternCriterion.lean) · [核验范围](verification.md#prescribed-internal-rows)
 
+[英文预印本与引用](https://shenhuang343.github.io/frankl/fc-frequencies.html) · [Hexagon 2612.12138v1](https://hexagonmath.org/2612.12138v1) · [PDF](../docs/fc-frequencies-v1.pdf)
+
 设 $V$ 是含 $n$ 个标记列的有限集，集合族中的每个有限集称为一行。若每个包含某族的有限并封闭族中，都有 $V$ 中的某列至少出现一半，就称该族在 $V$ 上 **Frankl 完备**，简称 FC。允许扩张引入新列。标记集为空时，没有族在这个标记集上完备。
 
 固定并封闭族 $P\subseteq2^V$。这里预先指定**全部且仅有**的内部行，要求扩张 $H$ 满足 $H\cap2^V=P$。研究严格多数时这个条件很重要。若可任意添加内部行，取整个立方体就能让每列恰好出现一半。

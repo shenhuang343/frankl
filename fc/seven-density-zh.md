@@ -2,6 +2,8 @@
 
 **AI 研究稿，未经独立人工同行评审。** [English](seven-density.md) · [C++ 检查程序](check_seven_density.cpp) · [整数证书](seven_density.weights) · [输出](check_seven_density.txt) · [核验范围](verification.md#seven-column-maximum)
 
+[英文预印本与引用](https://shenhuang343.github.io/frankl/fc-seven-marks.html) · [Hexagon 2612.12142v1](https://hexagonmath.org/2612.12142v1) · [PDF](../docs/fc-seven-marks-v1.pdf)
+
 设 $V$ 有 $n$ 个标记。一个族 $B\subseteq2^V$ 具有 Frankl 完备性（FC），是指每个包含 $B$ 的有限并封闭族都有某个标记出现在至少一半的行中。扩张可以任选有限个新元素。记不具备完备性的 $B$ 的最大行数为 $M_n$。
 
 **定理一（计算机辅助证明）。** $M_7=28$。在重标号意义下，取等族唯一。把七列编号为 $0,\ldots,6$，把行 $X$ 写成整数 $\sum_{i\in X}2^i$，这个族为

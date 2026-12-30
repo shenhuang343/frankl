@@ -2,9 +2,9 @@
 
 [English overview](README.md) · [中文导读](https://shenhuang343.github.io/frankl/zh.html) · [英文技术说明（24 页）](https://shenhuang343.github.io/frankl/Frankl-union-closed-sets.pdf) · [一页摘要](docs/Frankl-Shenhao-Huang.pdf) · [复算](#reproduction) · [Lean 4 / Mathlib](formal/README.md) · [引用](#citation)
 
-**[Hexagon 预印本](#hexagon-preprints)** · [15/8 平均大小判据](https://hexagonmath.org/2612.11168v1) · [最优内部界与稳定性](https://hexagonmath.org/2612.11167v1) · [731 集下界](https://hexagonmath.org/2612.10847) · [Ellis 猜想 11](https://hexagonmath.org/2612.10844) · [精确平均度阈值](https://hexagonmath.org/2612.10848) · [阈值可计算性](https://hexagonmath.org/2612.10849) · [极小 Frankl 完备族](https://hexagonmath.org/2612.10850)
+**[全部 15 篇 Hexagon 预印本](#hexagon-preprints)** · [四分之一界](https://hexagonmath.org/2612.12139v1) · [两个重叠三元集与 137 集下界](https://hexagonmath.org/2612.12136v1) · [七个标记的极值](https://hexagonmath.org/2612.12142v1) · [固定元素对](https://hexagonmath.org/2612.12137v1) · [指定元素频率](https://hexagonmath.org/2612.12138v1)
 
-**此前三篇** · [密度阈值](https://hexagonmath.org/2612.10095) · [653 集下界](https://hexagonmath.org/2612.10096) · [Chase–Lovett 余项](https://hexagonmath.org/2612.10038)
+**此前成果** · [731 集下界](https://hexagonmath.org/2612.10847v1) · [低于 4% 的密度阈值](https://hexagonmath.org/2612.10095v1) · [15/8 平均大小判据](https://hexagonmath.org/2612.11168v1) · [Ellis 猜想 11](https://hexagonmath.org/2612.10844v1) · [Chase–Lovett 余项](https://hexagonmath.org/2612.10038v1)
 
 **Shenhao Huang with Codex** · [ORCID 0009-0009-0442-9959](https://orcid.org/0009-0009-0442-9959) · 研究稿 · 2026 年 12 月 · [Zenodo DOI](https://doi.org/10.5281/zenodo.25703331)
 
@@ -26,19 +26,19 @@
 
 **任意指定集合族的 Frankl 完备性判据** · [中文证明](fc/proof-zh.md) · [英文证明](fc/README.md) · [Lean 等价定理](formal/Frankl/FaceNetwork.lean) · [算法和整数证书](fc/algorithm.md) · [核验范围](fc/verification.md)
 
-**[固定两列时的最大失败比例](fc/pair-limit-zh.md)**。给出常数 $L=0.8447440417156256\ldots$，对每个 $n\ge5$ 都构造出含固定两列的内部并恰有 $\lfloor L2^{n-2}\rfloor$ 个的失败例子。[433/512 判据](fc/pair-433-zh.md)给出十二列以内的匹配上界。最大失败比例有极限，位于 $[L,433/512]$。[Lean](formal/Frankl/PairLargest.lean) · [核验](fc/verification.md#the-fixed-pair-limits)
+**[固定两列时的最大失败比例](fc/pair-limit-zh.md)**。给出常数 $L=0.8447440417156256\ldots$，对每个 $n\ge5$ 都构造出含固定两列的内部并恰有 $\lfloor L2^{n-2}\rfloor$ 个的失败例子。[433/512 判据](fc/pair-433-zh.md)给出十二列以内的匹配上界。最大失败比例有极限，位于 $[L,433/512]$。[Lean](formal/Frankl/PairLargest.lean) · [核验](fc/verification.md#the-fixed-pair-limits) · [预印本与引用](https://shenhuang343.github.io/frankl/fc-fixed-pair.html)
 
 **[固定两列的充分比例降至 217/256](fc/pair-density-zh.md)**。九个标记时，含这两列的内部并集最少需要 **109** 个才能保证完备性。十个标记时恰需 **217** 个。[Lean](formal/Frankl/PairDensity.lean) · [流证书核验](fc/check_pair_density.py)
 
 **[含固定两列的面只需覆盖 55/64](fc/pair-face-zh.md)**。这个条件足以保证每个并封闭扩张里都有某个标记至少出现一半。八列时恰需 55 个这样的内部并集。[Lean 总定理](formal/Frankl/PairFiftyFive.lean) · [整数核验](fc/check_pair_face.py)
 
-**[七列的精确极值](fc/seven-density-zh.md)**。七列不完备族至多 **28 行**，取等族只有一个同构类。允许各列平票时，内部恰好 28 行有七种可能，29 至 31 行必有一列严格过半。[C++ 穷举](fc/check_seven_density.cpp) · [整数证书](fc/seven_density.weights) · [七份扩张](fc/check_seven_traces.py)。上界穷举在 Lean 之外。
+**[七列的精确极值](fc/seven-density-zh.md)**。七列不完备族至多 **28 行**，取等族只有一个同构类。允许标记列恰好出现一半时，内部恰好 28 行有七个同构类，29 至 31 行必有一列严格过半。上界穷举和允许取半时的分类均未在 Lean 中形式化。[C++ 穷举](fc/check_seven_density.cpp) · [整数证书](fc/seven_density.weights) · [七份扩张](fc/check_seven_traces.py) · [预印本与引用](https://shenhuang343.github.io/frankl/fc-seven-marks.html)
 
-**[Blok 的两三元集问题与最小规模](fc/overlap-size-zh.md)**。若只有两个三元集 $abc,abd$，且四个标记均低于一半，至多九个元素时无解。允许 10、11、12 个元素时最少分别需要 **201、153、137 行**。[有限修正及全部取等族](fc/overlap-zh.md) · [外部频率与 Frankl 等价式](fc/overlap-exterior-zh.md) · [Lean 总定理](formal/Frankl/NearFrontier.lean)
+**[Blok 的两三元集问题与最小规模](fc/overlap-size-zh.md)**。若只有两个三元集 $abc,abd$，且四个标记均低于一半，至多九个元素时无解。允许 10、11、12 个元素时最少分别需要 **201、153、137 行**。[有限修正及全部取等族](fc/overlap-zh.md) · [外部频率与 Frankl 等价式](fc/overlap-exterior-zh.md) · [Lean 总定理](formal/Frankl/NearFrontier.lean) · [预印本与引用](https://shenhuang343.github.io/frankl/fc-two-triples.html)
 
-**[五列起的四分之一端点和内部结构分类](fc/endpoint-zh.md)**。至少五列时，内部并恰好占幂集四分之一就足够。五、六列的解析证明都已形式化。标记列均不严格过半时，删去自由列后至多余四列，内部族只有四类形状。[Lean 主定理](formal/Frankl/SharpQuarter.lean) · [分类](formal/Frankl/QuarterProduct.lean)
+**[五列起的四分之一端点和内部结构分类](fc/endpoint-zh.md)**。至少五列时，只要内部并占幂集的比例达到四分之一，就能保证每个并封闭扩张里都有标记列至少出现一半。五、六列的解析证明都已形式化。标记列均不严格过半时，删去自由列后至多余四列，内部族只有四类形状。[Lean 主定理](formal/Frankl/SharpQuarter.lean) · [分类](formal/Frankl/QuarterProduct.lean) · [预印本与引用](https://shenhuang343.github.io/frankl/fc-quarter.html)
 
-**[Frankl 完备性的四分之一界](fc/quarter-zh.md)**。只要至少两列上的内部并占幂集的比例超过四分之一，就保证每个并封闭扩张中都有标记列至少出现一半。七列及以上时，恰好四分之一也足够。若扩张自身的内部密度严格介于四分之一和二分之一之间，必有标记列严格过半。[Lean](formal/Frankl/FourthDensity.lean) · [精确核验](fc/check_quarter.py)
+**[Frankl 完备性的四分之一界](fc/quarter-zh.md)**。只要至少两列上的内部并占幂集的比例超过四分之一，就保证每个并封闭扩张中都有标记列至少出现一半。二至四列时，恰好四分之一可能不够。若扩张自身的内部密度严格介于四分之一和二分之一之间，必有标记列严格过半。[Lean](formal/Frankl/FourthDensity.lean) · [精确核验](fc/check_quarter.py)
 
 **[内部密度 39/148 保证 Frankl 完备性](fc/census-zh.md)**。取至少两个标记列，统计由给定集合取并且完全落在标记列内的集合，包括空并。只要占标记列幂集的比例达到 39/148，每个并封闭扩张中都有某个标记列至少出现一半。扩张自身的内部密度落在 $[39/148,1/2)$ 时，有标记列严格过半。[Lean](formal/Frankl/TripleDensity.lean) · [有理恒等式表](fc/triple-identities.md)
 
@@ -46,7 +46,7 @@
 
 **[所有标记列同时取半](fc/neutral-zh.md)与[统一倍数的完整分类](fc/multipliers-zh.md)**。固定内部行时，若有扩张使所有标记列至多出现一半，就有扩张使它们同时恰好出现一半。对 $n\ge1$ 个标记列，在所有满足前提的内部族上统一实现短行条件允许的整数差值，最小倍数为 $2^{n-1}$。[Lean 分类](formal/Frankl/UniversalCriterion.lean) · [算例](fc/multiplier_examples.txt)
 
-**[逐列精确指定差值](fc/bias-zh.md)**。并封闭族不完备当且仅当任意同奇偶性的整数向量都能实现为各标记列的出现行数减去缺失行数，同时保持内部族不变。若 $n\ge13$，总共 $n^2+1$ 列足以同时实现全 $-1$。[Lean 定理](formal/Frankl/ExactBias.lean) · [构造器](fc/bias.py) · [两个 17 列例子](fc/signed_seven.txt)
+**[逐列精确指定差值](fc/bias-zh.md)**。并封闭族不完备当且仅当任意同奇偶性的整数向量都能实现为各标记列的出现行数减去缺失行数，同时保持内部族不变。若 $n\ge13$，总共 $n^2+1$ 列足以同时实现全 $-1$。[Lean 定理](formal/Frankl/ExactBias.lean) · [构造器](fc/bias.py) · [两个 17 列例子](fc/signed_seven.txt) · [预印本与引用](https://shenhuang343.github.io/frankl/fc-frequencies.html)
 
 **[固定内部族时严格多数的充要判据](fc/atoms-zh.md)**。一次短行删除检查和一次完备性测试，即可判定能否保持指定的全部内部行不变，让所有标记列至多出现一半。若能，至多用 $n^2+3$ 个新列即可。[Lean 等价定理](formal/Frankl/PatternCriterion.lean) · [5,100 个小例核验](fc/check_atoms.txt)
 
@@ -916,10 +916,17 @@ Huang, S. (2026). *Partial results on Frankl's union-closed sets conjecture* (Ve
 
 ### Hexagon preprints
 
-下列预印本均由 Shenhao Huang 署名。点击标题可阅读摘要和核验说明。引用具体结果时，请使用对应的 Hexagon 版本号。
+点击标题可阅读摘要和核验说明。引用具体结果时，请使用对应的 Hexagon 版本号。
+
+下表前五篇于 2026 年 12 月 30 日发布，基于[研究版本 782435c](https://github.com/shenhuang343/frankl/tree/782435c10c801c827ce650c4c2587f2c34072637f697d10e9ea1824675dbd7e7)。Hexagon 将 Shenhao Huang 列为贡献者，未声明人类作者身份。五篇均主要由 OpenAI Codex 生成，人工只核查并理解了部分内容，未经独立人类同行评审。
 
 | 预印本 | Hexagon | 文件 | 引用 |
 | --- | --- | --- | --- |
+| [Frankl-completeness at one quarter of the marked cube](https://shenhuang343.github.io/frankl/fc-quarter.html) | [2612.12139v1](https://hexagonmath.org/2612.12139v1) | [PDF](docs/fc-quarter-v1.pdf) · [TeX](docs/fc-quarter-v1.tex) | [BibTeX](docs/fc-quarter-v1.bib) · [RIS](docs/fc-quarter-v1.ris) |
+| [Two overlapping triples in union-closed families and a sharp 137-set bound](https://shenhuang343.github.io/frankl/fc-two-triples.html) | [2612.12136v1](https://hexagonmath.org/2612.12136v1) | [PDF](docs/fc-two-triples-v1.pdf) · [TeX](docs/fc-two-triples-v1.tex) | [BibTeX](docs/fc-two-triples-v1.bib) · [RIS](docs/fc-two-triples-v1.ris) |
+| [The largest non-Frankl-complete families on seven elements](https://shenhuang343.github.io/frankl/fc-seven-marks.html) | [2612.12142v1](https://hexagonmath.org/2612.12142v1) | [PDF](docs/fc-seven-marks-v1.pdf) · [TeX](docs/fc-seven-marks-v1.tex) | [BibTeX](docs/fc-seven-marks-v1.bib) · [RIS](docs/fc-seven-marks-v1.ris) |
+| [Frankl-completeness above a fixed pair and sharp counts through twelve marks](https://shenhuang343.github.io/frankl/fc-fixed-pair.html) | [2612.12137v1](https://hexagonmath.org/2612.12137v1) | [PDF](docs/fc-fixed-pair-v1.pdf) · [TeX](docs/fc-fixed-pair-v1.tex) | [BibTeX](docs/fc-fixed-pair-v1.bib) · [RIS](docs/fc-fixed-pair-v1.ris) |
+| [Prescribing element frequencies in union-closed extensions](https://shenhuang343.github.io/frankl/fc-frequencies.html) | [2612.12138v1](https://hexagonmath.org/2612.12138v1) | [PDF](docs/fc-frequencies-v1.pdf) · [TeX](docs/fc-frequencies-v1.tex) | [BibTeX](docs/fc-frequencies-v1.bib) · [RIS](docs/fc-frequencies-v1.ris) |
 | [A 15/8 mean size criterion for Frankl's union-closed sets conjecture](https://shenhuang343.github.io/frankl/frankl-mean-15-8.html) | [2612.11168v1](https://hexagonmath.org/2612.11168v1) | [PDF](https://shenhuang343.github.io/frankl/frankl-mean-15-8-v1.pdf) · [TeX](docs/frankl-mean-15-8-v1.tex) | [BibTeX](docs/frankl-mean-15-8-v1.bib) · [RIS](docs/frankl-mean-15-8-v1.ris) |
 | [Sharp mean size under an internal shadow condition for union-closed families](https://shenhuang343.github.io/frankl/frankl-internal-mean.html) | [2612.11167v1](https://hexagonmath.org/2612.11167v1) | [PDF](https://shenhuang343.github.io/frankl/frankl-internal-mean-v1.pdf) · [TeX](docs/frankl-internal-mean-v1.tex) | [BibTeX](docs/frankl-internal-mean-v1.bib) · [RIS](docs/frankl-internal-mean-v1.ris) |
 | [Projection lifts and a 731-set bound for Frankl's conjecture](https://shenhuang343.github.io/frankl/frankl-731.html) | [2612.10847v1](https://hexagonmath.org/2612.10847v1) | [PDF](https://shenhuang343.github.io/frankl/frankl-731-v1.pdf) · [TeX](docs/frankl-731-v1.tex) | [BibTeX](docs/frankl-731-v1.bib) · [RIS](docs/frankl-731-v1.ris) |

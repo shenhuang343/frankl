@@ -12,19 +12,19 @@ The [12-page flow draft](docs/frankl-flow-v1.pdf) ([TeX](docs/frankl-flow-v1.tex
 
 [The face criterion](fc/README.md) applies to arbitrary prescribed sets. At fixed nonnegative weights it replaces the stable tests in Poonen's criterion by $n$ flow problems. The [formal proof](formal/Frankl/FaceNetwork.lean) includes necessity of common weights for all extensions and the exact equivalence with flows. [Algorithms and examples](fc/algorithm.md) · [Scope and reproduction](fc/verification.md) · [中文证明](fc/proof-zh.md)
 
-[The fixed-pair limits](fc/pair-limit.md) prove convergence for the maximum failure fraction and give explicit failures in every dimension from five marks. [The 433/512 criterion](fc/pair-433.md) gives matching counts through twelve. [Lean](formal/Frankl/PairLargest.lean) · [Checks](fc/verification.md#the-fixed-pair-limits)
+[The fixed-pair limits](fc/pair-limit.md) prove convergence for the maximum failure fraction and give explicit failures in every dimension from five marks. [The 433/512 criterion](fc/pair-433.md) gives matching counts through twelve. [Lean](formal/Frankl/PairLargest.lean) · [Checks](fc/verification.md#the-fixed-pair-limits) · [Hexagon 2612.12137v1](https://hexagonmath.org/2612.12137v1)
 
 [The 217/256 bound](fc/pair-density.md) lowers the sufficient density over two specified marks, giving sharp integer thresholds through ten. [Lean](formal/Frankl/PairDensity.lean) · [Checks](fc/verification.md#the-217256-bound)
 
 [Density on a face over a pair](fc/pair-face.md) suffices at $55/64$ in all dimensions. The corresponding integer threshold is sharp through eight marks. [Lean](formal/Frankl/PairFiftyFive.lean) · [Checks](fc/verification.md#density-over-a-pair)
 
-[The maximum on seven columns](fc/seven-density.md) is 28 rows, uniquely attained. The proof combines a [Lean witness](formal/Frankl/SevenObstruction.lean) with an exhaustive [C++ upper bound](fc/check_seven_density.cpp) outside Lean. [Strict majority and examples](fc/check_seven_traces.py) · [Reproduction](fc/verification.md#seven-column-maximum)
+[A non-FC family on seven marks](fc/seven-density.md) has at most 28 sets. The maximizer is unique up to relabelling. The proof combines a [Lean witness](formal/Frankl/SevenObstruction.lean) with an exhaustive [C++ search](fc/check_seven_density.cpp) outside Lean. [Strict majority and examples](fc/check_seven_traces.py) · [Reproduction](fc/verification.md#seven-column-maximum) · [Hexagon 2612.12142v1](https://hexagonmath.org/2612.12142v1)
 
-[Two triples sharing two points](fc/overlap.md) gives the sharp $82+55k$ row bound for deficit $k\ge1$. [Blok's question](fc/overlap-size.md) has exact minima 201, 153 and 137 on ten, eleven and twelve points. The [exterior minimum](fc/overlap-exterior.md) recovers Frankl at each size. [Lean theorem](formal/Frankl/NearFrontier.lean) · [Checks](fc/verification.md#two-overlapping-triples)
+Suppose a union-closed family contains [two triples sharing two points](fc/overlap.md). For each of the four points, count the sets that omit it and subtract the number that contain it. If all four differences are at least $k\ge1$, the family has at least $82+55k$ sets. [Blok's question](fc/overlap-size.md) has exact minima 201, 153 and 137 on ten, eleven and twelve points. The [exterior minimum](fc/overlap-exterior.md) recovers Frankl at each size. [Lean theorem](formal/Frankl/NearFrontier.lean) · [Checks](fc/verification.md#two-overlapping-triples) · [Hexagon 2612.12136v1](https://hexagonmath.org/2612.12136v1)
 
-[The inclusive endpoint](fc/endpoint.md) completes the analytic proof at one quarter from five marks. Removing all free marks leaves a [list of four forms](formal/Frankl/QuarterShapes.lean) whenever every marked column has frequency at most one half. [Product](formal/Frankl/QuarterProduct.lean) · [Checks](fc/verification.md#inclusive-endpoint)
+[The inclusive endpoint](fc/endpoint.md) completes the analytic proof at one quarter from five marks. Removing all free marks leaves a [list of four forms](formal/Frankl/QuarterShapes.lean) whenever every marked column has frequency at most one half. [Product](formal/Frankl/QuarterProduct.lean) · [Checks](fc/verification.md#inclusive-endpoint) · [Hexagon 2612.12139v1](https://hexagonmath.org/2612.12139v1)
 
-[The quarter threshold](fc/quarter.md) gives a sharp dimension-independent strict bound. Equality also suffices from seven marks onward. [Free coordinates](formal/Frankl/FourthFree.lean) · [Small counterexamples](formal/Frankl/FourthSharp.lean) · [Exact check](fc/check_quarter.py)
+[The quarter threshold](fc/quarter.md) gives a sharp dimension-independent strict bound. With two to four marks the conclusion can fail at equality. [Free coordinates](formal/Frankl/FourthFree.lean) · [Small counterexamples](formal/Frankl/FourthSharp.lean) · [Exact check](fc/check_quarter.py)
 
 [Using three-column counts](fc/census.md) lowers the sufficient internal density to $39/148$ and extends the classification when every marked column occurs at most half the time. [55 identities](fc/triple-identities.md) · [Lean](formal/Frankl/TripleEquality.lean)
 
@@ -32,7 +32,7 @@ The [12-page flow draft](docs/frankl-flow-v1.pdf) ([TeX](docs/frankl-flow-v1.tex
 
 [Simultaneous ties](fc/neutral.md) and [the exact list of universal multipliers](fc/multipliers.md) extend the strict majority criterion to integer targets. [Lean](formal/Frankl/UniversalCriterion.lean) · [Examples](fc/multiplier_examples.py)
 
-[Prescribing every marked count relative to half](fc/bias.md) characterizes non-FC systems through exact common-parity vectors and gives a quadratic bound on the total number of columns for the all-minus-one target. [Lean](formal/Frankl/NearColumns.lean) · [Code](fc/bias.py) · [Two examples](fc/signed_seven.py)
+[Prescribing every marked count relative to half](fc/bias.md) characterizes non-FC systems through exact common-parity vectors and gives a quadratic bound on the total number of columns for the all-minus-one target. [Lean](formal/Frankl/NearColumns.lean) · [Code](fc/bias.py) · [Two examples](fc/signed_seven.py) · [Hexagon 2612.12138v1](https://hexagonmath.org/2612.12138v1)
 
 [Strict majority with prescribed internal rows](fc/atoms.md) is equivalent to failure of short-row deletion or completeness of the residual family. [Lean](formal/Frankl/PatternCriterion.lean) · [Finite examples](fc/check_atoms.txt)
 

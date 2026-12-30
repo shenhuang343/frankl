@@ -1,0 +1,19 @@
+TY  - UNPB
+AU  - Huang, Shenhao
+TI  - Frankl-completeness above a fixed pair and sharp counts through twelve marks
+PY  - 2026
+DA  - 2026/12/30
+ET  - v1
+M3  - Preprint
+DB  - Hexagon
+AN  - hexagon:2612.12137v1
+UR  - https://hexagonmath.org/2612.12137v1
+L1  - https://shenhuang343.github.io/frankl/fc-fixed-pair-v1.pdf
+AB  - Fix a pair among n marked elements. If a union-closed family contains at least (433/512) × 2ⁿ⁻² distinct subsets of the marks containing the pair, some mark occurs in at least half the family, even when other sets use arbitrarily many unmarked elements. Rounding up gives the sharp count for 2 ≤ n ≤ 12. We reduce the weight criterion for Frankl-completeness to two inequalities on smaller cubes and bound a sum of squared directional imbalances by reflection. A construction from binary segments gives failures of marked abundance with ⌊L × 2ⁿ⁻²⌋ prescribed sets above the pair for every n ≥ 5. The maximum fraction allowing failure converges monotonically to a limit in [L, 433/512], where L ≈ 0.844744041716.
+N1  - Primarily AI-generated text. Some parts checked and understood by a human. No independent human peer review.
+KW  - Frankl-completeness
+KW  - element frequency
+KW  - extremal combinatorics
+KW  - fixed pair
+KW  - union-closed sets
+ER  -

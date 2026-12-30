@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](multipliers-zh.md) · [Exact ties](neutral.md) · [Lean classification](../formal/Frankl/UniversalCriterion.lean) · [Calculator](multipliers.py) · [Checks](verification.md#ties-and-multipliers)
 
+[Preprint and citation](https://shenhuang343.github.io/frankl/fc-frequencies.html) · [Hexagon 2612.12138v1](https://hexagonmath.org/2612.12138v1) · [PDF](../docs/fc-frequencies-v1.pdf)
+
 Fix a finite union-closed family $P\subseteq 2^V$. An extension $H$ is finite and union-closed, may use new columns, and has $H\cap2^V=P$. On marked columns the bias is $b_i(H)=2|\{X\in H:i\in X\}|-|H|$. An integer target $z$ is **admissible** if
 $$
  z_i\ge0\quad(\{i\}\in P),\qquad z_i+z_j\ge0\quad(\{i,j\}\in P,\ i\ne j).

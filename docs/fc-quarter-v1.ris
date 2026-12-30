@@ -1,0 +1,19 @@
+TY  - UNPB
+AU  - Huang, Shenhao
+TI  - Frankl-completeness at one quarter of the marked cube
+PY  - 2026
+DA  - 2026/12/30
+ET  - v1
+M3  - Preprint
+DB  - Hexagon
+AN  - hexagon:2612.12139v1
+UR  - https://hexagonmath.org/2612.12139v1
+L1  - https://shenhuang343.github.io/frankl/fc-quarter-v1.pdf
+AB  - Suppose the unions of a prescribed family, including the empty union, contain at least 2ⁿ⁻² distinct subsets of a set of n ≥ 5 marked elements. In every finite union-closed extension some mark occurs in at least half the sets, even if the extension uses arbitrarily many new elements. For two to four marks the same conclusion holds above one quarter and can fail at equality. We also classify the internal families of density at least one quarter when no mark has a strict majority. After removing freely varying marks, at most four marks remain. The proof uses weights from column counts and upward closures, a reflection estimate for the cube boundary, and 142 rational polynomial identities. The main implications have Lean 4 proofs.
+N1  - Primarily AI-generated text. Some parts checked and understood by a human. No independent human peer review.
+KW  - Frankl-completeness
+KW  - cube density
+KW  - extremal set theory
+KW  - strict majority
+KW  - union-closed sets
+ER  -

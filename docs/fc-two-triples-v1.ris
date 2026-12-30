@@ -1,0 +1,19 @@
+TY  - UNPB
+AU  - Huang, Shenhao
+TI  - Two overlapping triples in union-closed families and a sharp 137-set bound
+PY  - 2026
+DA  - 2026/12/30
+ET  - v1
+M3  - Preprint
+DB  - Hexagon
+AN  - hexagon:2612.12136v1
+UR  - https://hexagonmath.org/2612.12136v1
+L1  - https://shenhuang343.github.io/frankl/fc-two-triples-v1.pdf
+AB  - How small can a union-closed family be if its only three-element members are abc and abd, and each of these four points occurs in fewer than half its members? We obtain a minimum of 137 sets, attained on twelve points. With at most eleven points the minimum is 153, as in Blok's construction. With at most ten it is 201, and nine points are impossible. More generally, if the two triples are present and each marked point is absent from at least k more sets than it belongs to, then at least 82 + 55k sets are needed for every positive integer k. We classify families attaining 82 + 55k and determine their least possible maximum frequency outside the four marks in terms of Frankl's problem on k + 2 sets.
+N1  - Primarily AI-generated text. Some parts checked and understood by a human. No independent human peer review.
+KW  - Frankl conjecture
+KW  - Frankl-completeness
+KW  - extremal set theory
+KW  - overlapping triples
+KW  - union-closed sets
+ER  -

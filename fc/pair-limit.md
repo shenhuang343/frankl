@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文](pair-limit-zh.md) · [Necessary tests](../formal/Frankl/PairDualEquivalence.lean) · [Construction](../formal/Frankl/PairObstructions.lean) · [Limit](../formal/Frankl/PairLargest.lean) · [Checks](verification.md#the-fixed-pair-limits)
 
+[Preprint and citation](https://shenhuang343.github.io/frankl/fc-fixed-pair.html) · [Hexagon 2612.12137v1](https://hexagonmath.org/2612.12137v1) · [PDF](../docs/fc-fixed-pair-v1.pdf)
+
 Let $V=W\sqcup\{p,q\}$, $p\ne q$, $n=|V|$. We count the internal unions of a prescription $P$ that contain both $p,q$, deleting the pair after taking the unions. Denote the resulting family by $A\subseteq 2^W$. A failure means there is a finite union-closed extension of $P$ in which **each element of $V$ occurs in fewer than half the rows**. The extension may use arbitrarily many further elements. A failure of this kind does not disprove Frankl's conjecture.
 
 **Results.** There is an explicit number $L$ with

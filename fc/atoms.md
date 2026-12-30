@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](atoms-zh.md) · [Ordinary completeness](README.md) · [Lean criterion](../formal/Frankl/PatternCriterion.lean) · [Checks](verification.md#prescribed-internal-rows)
 
+[Preprint and citation](https://shenhuang343.github.io/frankl/fc-frequencies.html) · [Hexagon 2612.12138v1](https://hexagonmath.org/2612.12138v1) · [PDF](../docs/fc-frequencies-v1.pdf)
+
 Take a finite set $V$ of $n$ marked columns. The rows of a family are finite sets. A family on $V$ is **Frankl-complete** (FC) if every finite union-closed family containing it has some column in $V$ occurring at least half the time. The containing family may use new columns. On an empty set of marks no family is FC.
 
 Fix a union-closed family $P\subseteq 2^V$. Here we prescribe **exactly** the rows with no new columns, so an extension $H$ must satisfy $H\cap2^V=P$. This distinction matters for a strict majority. If all internal rows could be added freely, the entire cube would have every column at exactly half.

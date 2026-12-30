@@ -1,0 +1,19 @@
+TY  - UNPB
+AU  - Huang, Shenhao
+TI  - The largest non-Frankl-complete families on seven elements
+PY  - 2026
+DA  - 2026/12/30
+ET  - v1
+M3  - Preprint
+DB  - Hexagon
+AN  - hexagon:2612.12142v1
+UR  - https://hexagonmath.org/2612.12142v1
+L1  - https://shenhuang343.github.io/frankl/fc-seven-marks-v1.pdf
+AB  - Given seven marked elements, how many subsets can we prescribe while still allowing a finite union-closed extension in which every mark occurs in fewer than half the sets? We obtain a maximum of 28, with one extremal family up to relabelling. Its row masks, written in decimal, are 0 and the integers from 101 to 127. The computer-assisted proof uses integer weights and downward flows to certify all but one of 4,567,418 candidates. We construct an extension with 168,385 sets for the remaining family. If ties are allowed and we count the actual sets contained in the seven marks, we find seven types at 28, and the only larger counts are 32, 64 and 128.
+N1  - Primarily AI-generated text. Some parts checked and understood by a human. No independent human peer review.
+KW  - Frankl-completeness
+KW  - computer-assisted proof
+KW  - enumeration
+KW  - extremal set theory
+KW  - union-closed sets
+ER  -

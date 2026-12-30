@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文证明](neutral-zh.md) · [Strict majority criterion](atoms.md) · [Universal multipliers](multipliers.md) · [Lean](../formal/Frankl/NeutralCriterion.lean) · [Checks](verification.md#ties-and-multipliers)
 
+[Preprint and citation](https://shenhuang343.github.io/frankl/fc-frequencies.html) · [Hexagon 2612.12138v1](https://hexagonmath.org/2612.12138v1) · [PDF](../docs/fc-frequencies-v1.pdf)
+
 Let $V$ be a finite set of marked columns and let $P\subseteq 2^V$ be union-closed. An extension is a finite union-closed family $H$ of finite sets, allowed to use new columns, with **exactly** $P$ as its internal rows, $H\cap2^V=P$. Write
 $$
  b_i(H)=2|\{X\in H:i\in X\}|-|H|.

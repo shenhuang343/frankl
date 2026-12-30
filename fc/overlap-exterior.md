@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文](overlap-exterior-zh.md) · [The minimizers](overlap.md) · [Lean minimum](../formal/Frankl/ExteriorMinimum.lean) · [Equivalence](../formal/Frankl/ExteriorEquivalent.lean) · [Checks](verification.md#two-overlapping-triples)
 
+[Preprint and citation](https://shenhuang343.github.io/frankl/fc-two-triples.html) · [Hexagon 2612.12136v1](https://hexagonmath.org/2612.12136v1) · [PDF](../docs/fc-two-triples-v1.pdf)
+
 For $n\ge2$, define $q(n)$ to be the least possible maximum column count among all union-closed families with exactly $n$ rows. We allow arbitrary finite grounds. The minimum exists, since a chain gives each size and the possible counts are integers. Frankl at size $n$ says $2q(n)\ge n$.
 
 For $k\ge0$ consider all equality families from [the finite bound](overlap.md#4-all-minimizers) with $82+55k$ rows, exact internal rows $P$ and four marked counts $41+27k$. Write $p(k)$ for the minimum possible maximum count **over exterior points only**. Then

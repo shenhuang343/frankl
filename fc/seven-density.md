@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文](seven-density-zh.md) · [C++ checker](check_seven_density.cpp) · [Integer certificates](seven_density.weights) · [Output](check_seven_density.txt) · [Scope](verification.md#seven-column-maximum)
 
+[Preprint and citation](https://shenhuang343.github.io/frankl/fc-seven-marks.html) · [Hexagon 2612.12142v1](https://hexagonmath.org/2612.12142v1) · [PDF](../docs/fc-seven-marks-v1.pdf)
+
 Let $M_n$ be the largest size of a family $B\subseteq 2^V$ on $n$ marks that is **not Frankl-complete** (FC). Failure means that a finite union-closed extension exists in which every mark occurs strictly less than half the time. Any number of additional columns is allowed.
 
 **Theorem 1 (computer-assisted).** $M_7=28$, with exactly one maximizer up to permutations. Number the columns $0,\ldots,6$ and encode a row $X$ by $\sum_{i\in X}2^i$. The maximizing family is

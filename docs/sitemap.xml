@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://shenhuang343.github.io/frankl/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://shenhuang343.github.io/frankl/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://shenhuang343.github.io/frankl/density.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://shenhuang343.github.io/frankl/counterexample.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://shenhuang343.github.io/frankl/entropy.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://shenhuang343.github.io/frankl/entropy-remainder.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://shenhuang343.github.io/frankl/entropy-remainder-v1.pdf</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://shenhuang343.github.io/frankl/zh.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://shenhuang343.github.io/frankl/zh.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://shenhuang343.github.io/frankl/Frankl-union-closed-sets.pdf</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://shenhuang343.github.io/frankl/Frankl-Shenhao-Huang.pdf</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://shenhuang343.github.io/frankl/frankl-density-v1.pdf</loc><lastmod>2026-12-28</lastmod></url>
@@ -21,7 +21,7 @@
   <url><loc>https://shenhuang343.github.io/frankl/fc-computable-v1.pdf</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://shenhuang343.github.io/frankl/fc-minimal.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://shenhuang343.github.io/frankl/fc-minimal-v1.pdf</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://shenhuang343.github.io/frankl/frankl-flow.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://shenhuang343.github.io/frankl/frankl-flow.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://shenhuang343.github.io/frankl/frankl-flow-v1.pdf</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://shenhuang343.github.io/frankl/frankl-average.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://shenhuang343.github.io/frankl/frankl-average-v1.pdf</loc><lastmod>2026-12-28</lastmod></url>
@@ -31,4 +31,14 @@
   <url><loc>https://shenhuang343.github.io/frankl/frankl-mean-15-8-v1.pdf</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://shenhuang343.github.io/frankl/frankl-internal-mean.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://shenhuang343.github.io/frankl/frankl-internal-mean-v1.pdf</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://shenhuang343.github.io/frankl/fc-quarter.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://shenhuang343.github.io/frankl/fc-quarter-v1.pdf</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://shenhuang343.github.io/frankl/fc-two-triples.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://shenhuang343.github.io/frankl/fc-two-triples-v1.pdf</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://shenhuang343.github.io/frankl/fc-seven-marks.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://shenhuang343.github.io/frankl/fc-seven-marks-v1.pdf</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://shenhuang343.github.io/frankl/fc-fixed-pair.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://shenhuang343.github.io/frankl/fc-fixed-pair-v1.pdf</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://shenhuang343.github.io/frankl/fc-frequencies.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://shenhuang343.github.io/frankl/fc-frequencies-v1.pdf</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>

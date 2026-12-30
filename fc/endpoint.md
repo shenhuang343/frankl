@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文](endpoint-zh.md) · [Lean threshold](../formal/Frankl/SharpQuarter.lean) · [Lean classification](../formal/Frankl/QuarterProduct.lean) · [Independent checks](check_endpoint.py) · [Scope](verification.md#inclusive-endpoint)
 
+[Preprint and citation](https://shenhuang343.github.io/frankl/fc-quarter.html) · [Hexagon 2612.12139v1](https://hexagonmath.org/2612.12139v1) · [PDF](../docs/fc-quarter-v1.pdf)
+
 Let $V$ have $n$ marks. For a finite family of finite sets $P$, let $\langle P\rangle$ contain all unions from $P$, including the empty union. An internal row is a member contained in $V$. The other rows can use arbitrarily many additional columns.
 
 **Theorem 1.** Suppose $n\ge5$ and $|\langle P\rangle\cap 2^V|\ge 2^{n-2}$. Every finite union-closed $H$ containing $P$ satisfies

@@ -2,6 +2,8 @@
 
 **AI research draft without independent human peer review.** [中文](overlap-zh.md) · [Ground size and Blok's question](overlap-size.md) · [Exterior frequencies](overlap-exterior.md) · [Lean](../formal/Frankl/OverlapWitness.lean) · [Checks](verification.md#two-overlapping-triples)
 
+[Preprint and citation](https://shenhuang343.github.io/frankl/fc-two-triples.html) · [Hexagon 2612.12136v1](https://hexagonmath.org/2612.12136v1) · [PDF](../docs/fc-two-triples-v1.pdf)
+
 Write $abc$ for $\{a,b,c\}$ and similarly for other sets. A row is one member of a finite union-closed family $H$ of distinct finite sets. Suppose $abc,abd\in H$ for four distinct marks, put $V=abcd$, $N=|H|$, and let $d_i$ count the rows containing $i$. All other points are exterior.
 
 ## 1. Results
