@@ -1,6 +1,6 @@
 # Frankl 并封闭集猜想的部分结果
 
-[English overview](README.md) · [中文导读](https://shenhuang343.github.io/frankl/zh.html) · [英文技术说明（24 页）](https://shenhuang343.github.io/frankl/Frankl-union-closed-sets.pdf) · [一页摘要](docs/Frankl-Shenhao-Huang.pdf) · [复算](#reproduction) · [Lean 4 / Mathlib](formal/README.md) · [引用](#citation)
+[English overview](README.md) · [论文目录与全文](https://shenhuang343.github.io/frankl/publications.html) · [中文导读](https://shenhuang343.github.io/frankl/zh.html) · [英文技术说明（24 页）](https://shenhuang343.github.io/frankl/Frankl-union-closed-sets.pdf) · [一页摘要](docs/Frankl-Shenhao-Huang.pdf) · [复算](#reproduction) · [Lean 4 / Mathlib](formal/README.md) · [引用](#citation)
 
 **[全部 15 篇 Hexagon 预印本](#hexagon-preprints)** · [四分之一界](https://hexagonmath.org/2612.12139v1) · [两个重叠三元集与 137 集下界](https://hexagonmath.org/2612.12136v1) · [七个标记的极值](https://hexagonmath.org/2612.12142v1) · [固定元素对](https://hexagonmath.org/2612.12137v1) · [指定元素频率](https://hexagonmath.org/2612.12138v1)
 

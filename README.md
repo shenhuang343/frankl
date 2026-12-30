@@ -1,6 +1,6 @@
 # Frankl's union-closed sets conjecture
 
-[中文全文 · 并封闭集猜想（并闭集猜想）](README.zh.md) · [Project page](https://shenhuang343.github.io/frankl/) · [Technical note (24-page PDF)](https://shenhuang343.github.io/frankl/Frankl-union-closed-sets.pdf) · [One-page summary](https://shenhuang343.github.io/frankl/Frankl-Shenhao-Huang.pdf) · [Reproduction](#reproduction) · [Cite](#citation)
+[中文全文 · 并封闭集猜想（并闭集猜想）](README.zh.md) · [Publications and PDFs](https://shenhuang343.github.io/frankl/publications.html) · [Project page](https://shenhuang343.github.io/frankl/) · [Technical note (24-page PDF)](https://shenhuang343.github.io/frankl/Frankl-union-closed-sets.pdf) · [One-page summary](https://shenhuang343.github.io/frankl/Frankl-Shenhao-Huang.pdf) · [Reproduction](#reproduction) · [Cite](#citation)
 
 **[All 15 Hexagon preprints](#hexagon-preprints)** · [Quarter threshold](https://hexagonmath.org/2612.12139v1) · [Two triples and 137 sets](https://hexagonmath.org/2612.12136v1) · [Seven marks](https://hexagonmath.org/2612.12142v1) · [Fixed pair](https://hexagonmath.org/2612.12137v1) · [Prescribed frequencies](https://hexagonmath.org/2612.12138v1)
 

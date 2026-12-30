@@ -124,6 +124,10 @@ h1:lang(zh) { font-size: clamp(32px, 4.4vw, 46px) }
   body { width: 90%; font-size: 17px }
   .overview .hero, section { display: block }
   .hero { padding: 28px 0 22px }
+  .article .hero:has(.citation_title) { padding-top: 16px }
+  .article .citation_title { font-size: 27px; margin: 6px 0 8px }
+  .article .citation_title + .by { row-gap: 3px; margin-bottom: 8px }
+  .article .citation_title ~ .lead { font-size: 17px; line-height: 1.4 }
   .overview figure { display: none }
   section { padding: 24px 0 }
   .label { padding: 0 0 10px }

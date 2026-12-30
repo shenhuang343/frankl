@@ -12,6 +12,34 @@ lake env leanchecker --verbose Frankl
 
 The [recorded output](check.txt) gives the theorem types, axiom reports and kernel replay. None of these files import an earlier paper’s formalization. The modules use finite sets, natural numbers and the reals in Mathlib.
 
+## Paperlane cross-references
+
+The Lake project is in `formal/`. Check out the revision linked for each paper, then run the corresponding commands from the `formal/` directory.
+
+### The quarter threshold
+
+[Frankl-completeness at one quarter of the marked cube](https://hexagonmath.org/2612.12139v1) · [Paperlane](https://pragyaangaur.dev/paperlane/p/hexagon-2612.12139.html) · [Paper and proof links](https://shenhuang343.github.io/frankl/fc-quarter.html#evidence) · [Pinned project](https://github.com/shenhuang343/frankl/tree/782435c10c801c827ce650c4c2587f2c34072637f697d10e9ea1824675dbd7e7/formal)
+
+For at least five marks, [`Frankl.EndpointFC.inclusive_unions`](https://github.com/shenhuang343/frankl/blob/782435c10c801c827ce650c4c2587f2c34072637f697d10e9ea1824675dbd7e7/formal/Frankl/SharpQuarter.lean#L25) proves the inclusive quarter threshold. [`Frankl.QuarterFC.union_quarter`](https://github.com/shenhuang343/frankl/blob/782435c10c801c827ce650c4c2587f2c34072637f697d10e9ea1824675dbd7e7/formal/Frankl/FourthDensity.lean#L76) handles strict inequality from two marks, and [`Frankl.EndpointFC.trace_product`](https://github.com/shenhuang343/frankl/blob/782435c10c801c827ce650c4c2587f2c34072637f697d10e9ea1824675dbd7e7/formal/Frankl/QuarterProduct.lean#L54) gives the structural conclusion under the no-strict-majority hypothesis.
+
+```sh
+lake exe cache get
+lake build Frankl.QuarterProduct Frankl.FourthSharp
+```
+
+### The 653-set bound
+
+[Counterexamples to Frankl's union-closed sets conjecture need at least 653 sets](https://hexagonmath.org/2612.10096v1) · [Paperlane](https://pragyaangaur.dev/paperlane/p/hexagon-2612.10096.html) · [Paper and proof links](https://shenhuang343.github.io/frankl/counterexample.html#lean) · [Pinned project](https://github.com/shenhuang343/frankl/tree/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/formal)
+
+**Partial formalization.** [EmptyTilt](https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/formal/Frankl/EmptyTilt.lean) treats the exceptional numerator. [WeightedBit](https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/formal/Frankl/WeightedBit.lean#L87) proves a weighted entropy estimate assuming the diagonal bound. [FeedbackEntropy](https://github.com/shenhuang343/frankl/blob/33c3f9a86779084b33ac42a5543cdb409d1313da81182f1f7f78f83fa2894460/formal/Frankl/FeedbackEntropy.lean#L58) proves the iteration and final test under supplied hypotheses. The full 653-set argument also requires mathematical reductions and numerical certificates outside these modules.
+
+```sh
+lake exe cache get
+lake build Frankl.EmptyTilt Frankl.WeightedBit Frankl.FeedbackEntropy
+```
+
+## Module inventory
+
 | Module | What the checked statements cover |
 |---|---|
 | [Profile](Frankl/Profile.lean) | Binary edge numbers, the two-face inequality and the gap at a power of two |
