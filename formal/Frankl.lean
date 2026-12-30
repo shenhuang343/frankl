@@ -132,3 +132,6 @@ public import Frankl.RayRigidity
 public import Frankl.TripleEquality
 public import Frankl.FourthFree
 public import Frankl.QuarterProduct
+public import Frankl.NearFrontier
+public import Frankl.ExteriorSmall
+public import Frankl.PairDensity

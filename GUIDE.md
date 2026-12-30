@@ -4,13 +4,21 @@
 
 ## Scope and dependencies
 
-These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [6123 separately checked statements](formal/README.md) cover the quantitative binary entropy bound, the two reductions from pointwise tests to bounds for column distances, selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
+These research drafts give partial results on Frankl’s union-closed sets conjecture. They have not undergone human peer review. The [geometric audit](audit/density-zh.md) gives written proofs of the steps taken from Long v2, with [selected lemmas verified in Lean](formal/README.md). The finite-size argument uses Dumitru v2, Propositions 2.2 and 2.3. The [entropy audit](audit/entropy-zh.md) traces the proof through Shao–Zhou v1 and includes [new numerical checkers](audit/entropy/README.md). Dumitru’s Lean project retains an explicit `EntropyInputs` hypothesis. The [6708 separately checked statements](formal/README.md) cover the quantitative binary entropy bound, the two reductions from pointwise tests to bounds for column distances, selected lemmas and the full finite signal, shared-threshold and representative count theorems. The other proofs still include written arguments.
 
 ## Frankl-completeness
 
 The [12-page flow draft](docs/frankl-flow-v1.pdf) ([TeX](docs/frankl-flow-v1.tex)) proves the criterion for general prescriptions, gives the finite bounds, and explains a seven-point example. The twelve-point bound uses the connected triple classification. [Table checks and rebuilding](fc/verification.md#flow-preprint)
 
 [The face criterion](fc/README.md) applies to arbitrary prescribed sets. At fixed nonnegative weights it replaces the stable tests in Poonen's criterion by $n$ flow problems. The [formal proof](formal/Frankl/FaceNetwork.lean) includes necessity of common weights for all extensions and the exact equivalence with flows. [Algorithms and examples](fc/algorithm.md) · [Scope and reproduction](fc/verification.md) · [中文证明](fc/proof-zh.md)
+
+[The 217/256 bound](fc/pair-density.md) lowers the sufficient density over two specified marks, giving sharp integer thresholds through ten. [Lean](formal/Frankl/PairDensity.lean) · [Checks](fc/verification.md#the-217256-bound)
+
+[Density on a face over a pair](fc/pair-face.md) suffices at $55/64$ in all dimensions. The corresponding integer threshold is sharp through eight marks. [Lean](formal/Frankl/PairFiftyFive.lean) · [Checks](fc/verification.md#density-over-a-pair)
+
+[The maximum on seven columns](fc/seven-density.md) is 28 rows, uniquely attained. The proof combines a [Lean witness](formal/Frankl/SevenObstruction.lean) with an exhaustive [C++ upper bound](fc/check_seven_density.cpp) outside Lean. [Strict majority and examples](fc/check_seven_traces.py) · [Reproduction](fc/verification.md#seven-column-maximum)
+
+[Two triples sharing two points](fc/overlap.md) gives the sharp $82+55k$ row bound for deficit $k\ge1$. [Blok's question](fc/overlap-size.md) has exact minima 201, 153 and 137 on ten, eleven and twelve points. The [exterior minimum](fc/overlap-exterior.md) recovers Frankl at each size. [Lean theorem](formal/Frankl/NearFrontier.lean) · [Checks](fc/verification.md#two-overlapping-triples)
 
 [The inclusive endpoint](fc/endpoint.md) completes the analytic proof at one quarter from five marks. Removing all free marks leaves a [list of four forms](formal/Frankl/QuarterShapes.lean) whenever every marked column has frequency at most one half. [Product](formal/Frankl/QuarterProduct.lean) · [Checks](fc/verification.md#inclusive-endpoint)
 

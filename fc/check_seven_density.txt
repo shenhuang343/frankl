@@ -1,0 +1,9 @@
+Checked weight records  14236 on six and 5744 on seven
+Six-point classes  15247 examined, 1011 retained
+Increasing sections  7828354 examined, 85476 retained
+Upper classes from 14 to 21 rows  1803 1179 587 259 92 30 7 1
+Seven-point candidates  4567418
+Negative scores  -2 -2 -21 -16 -16 -1 -1
+Counts by size  28 -> 3505442  29 -> 874466  30 -> 162391  31 -> 22789  32 -> 2216  33 -> 114
+Default weights  4561673    Extra records  5744    Exceptions  1
+Maximum 28 rows on seven points, one class up to relabelling

@@ -26,6 +26,14 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 
 **[A network criterion for Frankl-completeness](fc/README.md)** reduces arbitrary prescribed sets on $n$ marks to a linear program with $O(n^2 2^n)$ variables and constraints. The fixed-weight version preserves each feasible vector. [Lean equivalences](formal/Frankl/FaceNetwork.lean) · [中文证明](fc/proof-zh.md) · [Exact solver and certificates](fc/algorithm.md) · [Checks](fc/verification.md)
 
+**[217/256 suffices over a fixed pair](fc/pair-density.md)**. The least sufficient counts of internal unions on that face are **109 on nine marks** and **217 on ten**. A single weight vector works for all increasing tests. [Lean](formal/Frankl/PairDensity.lean) · [Flow checks](fc/check_pair_density.py) · [中文](fc/pair-density-zh.md)
+
+**[A face over a pair](fc/pair-face.md)**. If at least **55/64** of the possible internal rows containing two fixed marks occur as unions, some mark reaches half in every union-closed extension. In eight columns the sharp count is **55**. [Lean](formal/Frankl/PairFiftyFive.lean) · [Integer checks](fc/check_pair_face.py) · [中文](fc/pair-face-zh.md)
+
+**[The exact seven-column maximum](fc/seven-density.md)**. A non-FC family on seven marks has at most **28 rows** and there is one maximizer up to permutations. At this size exactly seven internal families can avoid a strict majority, allowing ties. [Integer checker](fc/check_seven_density.cpp) · [Witnesses](fc/check_seven_traces.py) · [中文](fc/seven-density-zh.md). The upper enumeration is outside Lean.
+
+**[Blok's two triples and a sharp row bound](fc/overlap-size.md)**. For a union-closed family with just two three-sets $abc,abd$ and all four marks below half, the minimum numbers of rows on at most 10, 11 and 12 points are **201, 153 and 137**. Nine points are impossible. [Finite correction and all minimizers](fc/overlap.md) · [Exact relation to Frankl on the exterior](fc/overlap-exterior.md) · [Lean](formal/Frankl/NearFrontier.lean) · [中文](fc/overlap-size-zh.md)
+
 **[The inclusive endpoint and a complete list of dense internal families](fc/endpoint.md)**. One quarter suffices from **five marks** onward, now with analytic proofs in Lean for both small dimensions. Without a strict majority, removing the free coordinates leaves at most four marks and four possible forms. [中文](fc/endpoint-zh.md) · [Threshold](formal/Frankl/SharpQuarter.lean) · [Classification](formal/Frankl/QuarterProduct.lean)
 
 **[The quarter threshold for Frankl-completeness](fc/quarter.md)**. More than a quarter of the marked cube in internal unions suffices on at least two marks. With seven or more marks equality suffices too. For an extension's own internal rows, density strictly between one quarter and one half forces a strict majority. [中文](fc/quarter-zh.md) · [Lean](formal/Frankl/FourthDensity.lean) · [Exact arithmetic](fc/check_quarter.py)
@@ -137,7 +145,7 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 
 ## Lean 4 and Mathlib
 
-The [audit](formal/Audit.lean) lists 6123 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
+The [audit](formal/Audit.lean) lists 6708 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
 
 | Lean declaration | Scope |
 | --- | --- |

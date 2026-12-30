@@ -594,3 +594,61 @@ python3 -IBS fc/check_endpoint.py | diff -u fc/check_endpoint.txt -
 ```
 
 The independent Python 3.10+ script enumerates increasing cuts through low and high sections. It checks the edge counts and 13,184 five-mark and 63,001 six-mark relaxed inequalities by integer arithmetic. It also checks the 82-row example of the two-triple trace by all pairwise unions and direct column counts. No data from this script enter the Lean proof.
+
+## Two overlapping triples
+
+[Finite correction](overlap.md) · [Blok's question](overlap-size.md) · [Exterior minimum](overlap-exterior.md) · [中文](overlap-size-zh.md) · [Checker](check_overlap.py) · [Expected output](check_overlap.txt)
+
+The formal part has 377 selected statements. The 189 in `Frankl.TwoTriples` derive the local signs, [frequency bound](../formal/Frankl/OverlapFrequency.lean), row and label minima, and two directions of the equality classification for the $82+55k$ bound. The 55 in `Frankl.Exterior` [encode and recover](../formal/Frankl/ExteriorEquivalent.lean) arbitrary finite union-closed families in the outer degree problem. The 133 in `Frankl.NearOverlap` prove the [gap below the label minimum](../formal/Frankl/NearGap.lean) and the exact [joint ground and row budgets](../formal/Frankl/NearFrontier.lean). The ground budgets in `Feasible` count exterior points only. The Lean existence statements use an infinite supply of labels and bound the number actually used. Each construction uses finitely many points. The lower bounds work in arbitrary ambient types.
+
+```sh
+set -eo pipefail
+python3 -IBS fc/check_overlap.py | diff -u fc/check_overlap.txt -
+python3 -IBS fc/check_overlap.py --rows 10
+```
+
+The Python 3.10+ check examines every subfamily of the four-dimensional cube. It checks the sign and remainder inequalities on all 2,217 stable sections, including the empty family. For each of the 4,943 union-closed inputs with at least two rows it tests the reverse construction and projection. One lift per input size from 2 to 16 is expanded into rows and checked by all pairs. The three optimal examples for Blok's conditions, his original eleven-point construction and the ten-point example with additional triples are expanded separately. The script also checks equality for $0\le k\le11$ with the prescribed internal rows and the corresponding deletions of the empty row for positive $k$. The printed examples use labels starting at one. Replace `10` by `11` or `12` for either of the other sizes.
+
+The script supplies no input to Lean. Its checks of Blok's own labels and the variant with additional triples are separate from the formal existence proofs. Neither the correspondence with the literature nor any statement of historical status is part of the kernel checks.
+
+## Seven-column maximum
+
+[Proof](seven-density.md) · [中文](seven-density-zh.md) · [Checker](check_seven_density.cpp) · [Weights](seven_density.weights) · [Output](check_seven_density.txt) · [Trace examples](check_seven_traces.txt)
+
+The upper enumeration and the list of seven possible traces at density $7/32$ with ties are outside Lean. The [single-face alternative](../formal/Frankl/FaceAlternative.lean), [quarter sparsity](../formal/Frankl/SharpQuarter.lean), [lower obstruction](../formal/Frankl/SevenObstruction.lean) and [criterion for ties](../formal/Frankl/PatternCriterion.lean) have formal proofs. The upper enumeration uses the six-column cap of 15 from the quarter theorem, then checks the sharper cap 14 itself. The equality list with ties also uses the [smaller enumerations](check_density.py) on three to six marks.
+
+```sh
+set -eo pipefail
+python3 -IBS fc/check_density.py | diff -u fc/check_density.txt -
+g++ -std=c++20 -O3 -Wall -Wextra -Werror fc/check_seven_density.cpp -o /tmp/seven
+/tmp/seven fc/seven_density.weights | diff -u fc/check_seven_density.txt -
+python3 -IBS fc/check_seven_traces.py | diff -u fc/check_seven_traces.txt -
+```
+
+Use a compiler with 128-bit unsigned integers and Python 3.10 or later. The C++ program regenerates the candidates and checks every one of the 19,980 supplied vectors. Only the vectors and family masks are read from the file. The [trace script](check_seven_traces.py) reconstructs actual extensions by disjoint label groups, checks closure within each type of fibre, and verifies marked counts and the seven distinct isomorphism classes. Cross-type closure uses the intersections of omitted labels as proved in the note. The construction does not search for a smallest extension.
+
+## Density over a pair
+
+[Proof](pair-face.md) · [中文](pair-face-zh.md) · [Script](check_pair_face.py) · [Expected output](check_pair_face.txt)
+
+The 70 selected statements in `Frankl.PairFC` prove the [7/8 result](../formal/Frankl/PairThreshold.lean) without a grid. The 73 in `Frankl.PairGrid` give the [55/64 criterion](../formal/Frankl/PairFiftyFive.lean), including unions of prescribed rows, the empty-row improvement, the strict majority for internal rows of minimum nonzero size at least three, and a bound on every smaller marked face in a failure. The [integer table](../formal/Frankl/PairNodes.lean) is encoded in six-digit fields starting at the right. Its values include the added quadratic. All discrete comparisons reduce within the kernel. [Interpolation](../formal/Frankl/PairRounding.lean) treats arbitrary real arguments. The proof reads no numerical input.
+
+```sh
+set -eo pipefail
+python3 -IBS fc/check_pair_face.py | diff -u fc/check_pair_face.txt -
+```
+
+The independent Python 3.10+ script checks the table, the example where the fixed marks are both below half, all allowed tests through four other marks and both energy estimates for every increasing family through dimension six. For the [small sharp counts](pair-face.md) the positive direction follows by rounding the Lean threshold. The failures use the [smaller computations](check_density.txt), the [seven-column example and its products](../formal/Frankl/SevenObstruction.lean), and the binary encodings in the note. The list of least counts and the 1,776-row example are outside the pair modules.
+
+## The 217/256 bound
+
+[Proof](pair-density.md) · [中文](pair-density-zh.md) · [Script](check_pair_density.py) · [Expected output](check_pair_density.txt)
+
+The 65 selected statements in `Frankl.PairLimit` include the [extra grid estimate](../formal/Frankl/PairMiddleArc.lean), [reflection and edge estimates](../formal/Frankl/PairLastArc.lean), [single-face tests](../formal/Frankl/PairTransfer.lean) and [theorem](../formal/Frankl/PairDensity.lean). The theorem treats arbitrary finite grounds and positive weights. The failure counts on nine and ten marks use the [earlier enlargement](../formal/Frankl/SevenObstruction.lean). The rounded list is given in the note.
+
+```sh
+set -eo pipefail
+python3 -IBS fc/check_pair_density.py | diff -u fc/check_pair_density.txt -
+```
+
+The separate Python 3.10+ calculation checks the polynomial bounds on all new intervals in exact arithmetic. It constructs weights and verified integer flows for every allowed input face on two to six marks and for selected faces on seven through ten marks, including all three schedules. The latter samples are deterministic. Counts include repeated samples where the interval choices coincide. This calculation uses the existing cut and flow routines. The Lean proof does not call the scripts.

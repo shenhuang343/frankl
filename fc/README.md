@@ -4,6 +4,14 @@
 
 [A flow criterion and finite witnesses for Frankl-completeness](../docs/frankl-flow-v1.pdf) · [Source](../docs/frankl-flow-v1.tex) · [Rebuild and check the tables](verification.md#flow-preprint)
 
+**[Lowering the sufficient fraction to 217/256](pair-density.md)**. The exact numbers of internal unions over the fixed pair that suffice on nine and ten marks are 109 and 217. [中文](pair-density-zh.md) · [Lean](../formal/Frankl/PairDensity.lean) · [Checks](verification.md#the-217256-bound)
+
+**[Containing a fixed pair](pair-face.md)**. Prescribing at least 55/64 of that face suffices for completeness on the marks. This uses a boundary estimate with a sum of squared directional imbalances. [中文](pair-face-zh.md) · [Lean](../formal/Frankl/PairFiftyFive.lean) · [Checks](verification.md#density-over-a-pair)
+
+**[Seven marked columns](seven-density.md)** have exact non-FC maximum 28 with one extremizer. With ties allowed there are seven possible internal patterns at this size. [中文](seven-density-zh.md) · [C++ upper bound](check_seven_density.cpp) · [Lean lower bound](../formal/Frankl/SevenObstruction.lean) · [Examples](check_seven_traces.py) · [Scope](verification.md#seven-column-maximum)
+
+**[Two triples, four marks and the first possible failure at 137 rows](overlap.md)**. The finite correction to $27/55$ has an equality classification. [Ground limits](overlap-size.md) give exact solutions for [Blok's question](https://mathoverflow.net/q/490226). The [outer frequency formula](overlap-exterior.md) is equivalent to a problem on $k+2$ rows. [中文](overlap-size-zh.md) · [Lean](../formal/Frankl/NearFrontier.lean) · [Checks](verification.md#two-overlapping-triples)
+
 **[The endpoint on five and six marks](endpoint.md)** gives the inclusive quarter theorem from five marks onward. The residual classification is exact after removing free marks. [中文](endpoint-zh.md) · [Lean](../formal/Frankl/SharpQuarter.lean) · [Product](../formal/Frankl/QuarterProduct.lean) · [Checks](verification.md#inclusive-endpoint)
 
 **[The quarter threshold](quarter.md)** proves completeness at internal density $>1/4$ on two or more marks and $\ge1/4$ on seven or more marks. If the actual internal density lies in $(1/4,1/2)$, some marked column is a strict majority. [中文](quarter-zh.md) · [Lean](../formal/Frankl/FourthDensity.lean) · [Endpoint](../formal/Frankl/FourthFree.lean) · [Checks](verification.md#quarter-threshold)

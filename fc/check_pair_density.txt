@@ -1,0 +1,5 @@
+Schedule 1 intervals 20 smallest positive margin 1/320
+Schedule 2 intervals 14 smallest positive margin 275/224
+Middle schedule, eight grid intervals. Last range, minimum margin 7155/131072
+All faces on at most six marks by schedule [(1, 62), (3, 87)]
+Selected faces on seven to ten marks by schedule [(1, 153), (2, 22), (3, 38)]

@@ -1,0 +1,9 @@
+residual first labels rows and seven signed biases
+6 13 12 2044 -12 -12 -12 -12 0 0 0
+5 19 31 17988 -4 -4 -4 -12 -4 0 0
+5 23 23 6148 -4 -4 -4 -4 -4 0 0
+5 26 12 2044 -4 -12 -12 -12 -12 0 0
+6 47 40 57986 -10 -10 -2 -2 -2 -2 0
+6 51 24 8184 -8 -8 -8 -8 -12 -12 0
+7 101 53 168385 -15 -15 -1 -1 -1 -1 -1
+Seven distinct classes with actual extensions

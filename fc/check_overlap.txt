@@ -1,0 +1,7 @@
+10 points  201 rows  exactly 123,124  marked counts 100 each
+11 points  153 rows  exactly 123,124  marked counts 76 each
+12 points  137 rows  exactly 123,124  marked counts 68 each
+Blok example verified separately, also 153 rows on ten points with four triples
+Optimal sizes for k = 0..11 and empty-row deletions for k = 1..11 verified
+Local sections  2217 stable, four zero scores including the empty family
+Outer reduction  4943 closed inputs, 15 expanded lifts

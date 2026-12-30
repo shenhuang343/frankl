@@ -4,6 +4,14 @@
 
 [流判据与有限见证（12 页英文稿）](../docs/frankl-flow-v1.pdf) · [TeX 源码](../docs/frankl-flow-v1.tex) · [复编与表格复算](verification.md#flow-preprint)
 
+[固定两列的 217/256 判据](pair-density-zh.md) · [Lean](../formal/Frankl/PairDensity.lean) · [流证书核验](check_pair_density.py) · [核验范围](verification.md#the-217256-bound)
+
+[固定两列的 55/64 判据](pair-face-zh.md) · [Lean](../formal/Frankl/PairFiftyFive.lean) · [独立程序](check_pair_face.py) · [核验范围](verification.md#density-over-a-pair)
+
+[七列不完备族的唯一极值](seven-density-zh.md) · [C++ 检查程序](check_seven_density.cpp) · [整数证书](seven_density.weights) · [平票情形](check_seven_traces.py) · [核验范围](verification.md#seven-column-maximum)
+
+[两三元集的精确行数](overlap-zh.md) · [Blok 问题的全部规模](overlap-size-zh.md) · [外部频率与 Frankl 等价式](overlap-exterior-zh.md) · [Lean](../formal/Frankl/NearFrontier.lean) · [核验范围](verification.md#two-overlapping-triples)
+
 [五列起四分之一即足够](endpoint-zh.md) · [Lean 主定理](../formal/Frankl/SharpQuarter.lean) · [完整分类](../formal/Frankl/QuarterProduct.lean) · [核验范围](verification.md#inclusive-endpoint)
 
 [四分之一界及严格多数区间](quarter-zh.md) · [Lean 主定理](../formal/Frankl/FourthDensity.lean) · [端点结构](../formal/Frankl/FourthFree.lean) · [核验范围](verification.md#quarter-threshold)

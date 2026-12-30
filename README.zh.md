@@ -26,6 +26,14 @@
 
 **任意指定集合族的 Frankl 完备性判据** · [中文证明](fc/proof-zh.md) · [英文证明](fc/README.md) · [Lean 等价定理](formal/Frankl/FaceNetwork.lean) · [算法和整数证书](fc/algorithm.md) · [核验范围](fc/verification.md)
 
+**[固定两列的充分比例降至 217/256](fc/pair-density-zh.md)**。九个标记时，含这两列的内部并集最少需要 **109** 个才能保证完备性。十个标记时恰需 **217** 个。[Lean](formal/Frankl/PairDensity.lean) · [流证书核验](fc/check_pair_density.py)
+
+**[含固定两列的面只需覆盖 55/64](fc/pair-face-zh.md)**。这个条件足以保证每个并封闭扩张里都有某个标记至少出现一半。八列时恰需 55 个这样的内部并集。[Lean 总定理](formal/Frankl/PairFiftyFive.lean) · [整数核验](fc/check_pair_face.py)
+
+**[七列的精确极值](fc/seven-density-zh.md)**。七列不完备族至多 **28 行**，取等族只有一个同构类。允许各列平票时，内部恰好 28 行有七种可能，29 至 31 行必有一列严格过半。[C++ 穷举](fc/check_seven_density.cpp) · [整数证书](fc/seven_density.weights) · [七份扩张](fc/check_seven_traces.py)。上界穷举在 Lean 之外。
+
+**[Blok 的两三元集问题与最小规模](fc/overlap-size-zh.md)**。若只有两个三元集 $abc,abd$，且四个标记均低于一半，至多九个元素时无解。允许 10、11、12 个元素时最少分别需要 **201、153、137 行**。[有限修正及全部取等族](fc/overlap-zh.md) · [外部频率与 Frankl 等价式](fc/overlap-exterior-zh.md) · [Lean 总定理](formal/Frankl/NearFrontier.lean)
+
 **[五列起的四分之一端点和内部结构分类](fc/endpoint-zh.md)**。至少五列时，内部并恰好占幂集四分之一就足够。五、六列的解析证明都已形式化。标记列均不严格过半时，删去自由列后至多余四列，内部族只有四类形状。[Lean 主定理](formal/Frankl/SharpQuarter.lean) · [分类](formal/Frankl/QuarterProduct.lean)
 
 **[Frankl 完备性的四分之一界](fc/quarter-zh.md)**。只要至少两列上的内部并占幂集的比例超过四分之一，就保证每个并封闭扩张中都有标记列至少出现一半。七列及以上时，恰好四分之一也足够。若扩张自身的内部密度严格介于四分之一和二分之一之间，必有标记列严格过半。[Lean](formal/Frankl/FourthDensity.lean) · [精确核验](fc/check_quarter.py)
@@ -130,7 +138,7 @@
 | 横截数为 $t$，空行处非零的 $d$ 次多项式，其非零行在任一横截集上至少留下 $2^{t-d}$ 个互异投影 | [多项式定理](free/polynomial-zh.md) · [内部计数](free/residues-zh.md) | [Trace polynomials](free/polynomial.md) · [Internal row counts](free/residues.md) | [Lean](formal/Frankl/TracePolynomial.lean) · [四份证书](free/residues.txt) |
 | 十列取六列自由至 1,094 行 | [十列取六](free/six_in_ten-zh.md) | [Six free among ten](free/six_in_ten.md) | [整数和有理数核算](free/six_in_ten.txt) |
 | 十二列取七列自由至 750 行，十四列取八列至 800 行，另有十三及十六列结论 | [外部行对](free/pairs-zh.md) | [Nested pairs](free/pairs.md) | [两次核算](free/pairs.txt) |
-| 6123 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [6123 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
+| 6708 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [6708 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
 
 <details>
 <summary>更多中文证明与核验入口</summary>
@@ -139,7 +147,7 @@
 
 </details>
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 6123 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 6708 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -716,6 +724,32 @@ $$
 [中文证明](fc/endpoint-zh.md) · [Lean 主定理](formal/Frankl/SharpQuarter.lean) · [四种结构](formal/Frankl/QuarterProduct.lean) · [程序](fc/check_endpoint.py) · [核验范围](fc/verification.md#inclusive-endpoint)
 
 五列上 8 行、六列上 16 行时，可直接用切面的边界和上闭包权重证明完备性。六列的 15 行界另有有限枚举。本轮还把上一节的六列余项降为四列，并列出全部形状。特别地，空行、两个相交于两点的三元集和它们的并可以作为一个 82 行并封闭族的内部行，四列各出现 41 次。
+
+## 71. 两个三元集共用一对元素
+
+[中文证明](fc/overlap-zh.md) · [最小规模](fc/overlap-size-zh.md) · [外部频率](fc/overlap-exterior-zh.md) · [核验范围](fc/verification.md#two-overlapping-triples)
+
+只要求包含 $abc,abd$，且四个标记各自的出现次数 $d_i$ 满足 $N-2d_i\ge k\ge1$，就有 $N\ge82+55k$。若缺空行，下界升为 $136+55k$。两个界都可以达到。[Blok 的原题](https://mathoverflow.net/q/490226)还排除了其他三元集。[他的 153 行例子](https://mathoverflow.net/a/490227)在十一元素限制下最优。放宽到十二元素后，最少为 137 行。
+
+对行数恰好取等的族，设 $q(n)$ 为任意 $n$ 行并封闭族中最大元素出现次数的最小值。外部列最高次数的最小值恰为 $58+45k+10q(k+2)$。因此证明它至少达到 $68+50k$ 与解决 $k+2$ 行的 Frankl 猜想等价。
+
+## 72. 七个标记的完备性极值
+
+[中文证明](fc/seven-density-zh.md) · [完整输出](fc/check_seven_density.txt) · [七种取等情形](fc/check_seven_traces.txt) · [核验范围](fc/verification.md#seven-column-maximum)
+
+选取负分测试向量中权重最低的列。其上截面必包含在一个至多 21 行的上闭族中。穷举保留 4,567,418 个候选同构类，用整数权重和向下的流验证每一类，只剩下空行与编号 101 至 127 的行。该族有一份 168,385 行的实际扩张，七个标记全部不足一半。
+
+## 73. 固定两列的密度判据
+
+[中文证明](fc/pair-face-zh.md) · [网格不等式](formal/Frankl/PairGridBound.lean) · [短证明](formal/Frankl/PairThreshold.lean) · [核验范围](fc/verification.md#density-over-a-pair)
+
+在任意多个标记里固定两个，只数同时含它们的内部并集。只要达到该面的 $55/64$ 就能保证完备性。所需的行可以只占全立方体的 $55/256$。两至八列的精确充分行数依次为 1、2、4、7、14、28、55。达到一半的元素有时必须到另外几列中找。
+
+## 74. 固定两列的 217/256 判据
+
+[中文证明](fc/pair-density-zh.md) · [末段估计](formal/Frankl/PairLastArc.lean) · [总定理](formal/Frankl/PairDensity.lean) · [核验范围](fc/verification.md#the-217256-bound)
+
+对同时含指定两列的面，按各上半面缺失比例的最大值分三种情况选权重。将网格插值、反射不等式和二进制边界函数合用，可将充分比例从 $55/64$ 降至 $217/256$。由七列的不完备例子作扩张，得到九列的 108 行和十列的 216 行都可能失败。
 
 ## 核验方法 · Reproduction
 
