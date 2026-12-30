@@ -652,3 +652,29 @@ python3 -IBS fc/check_pair_density.py | diff -u fc/check_pair_density.txt -
 ```
 
 The separate Python 3.10+ calculation checks the polynomial bounds on all new intervals in exact arithmetic. It constructs weights and verified integer flows for every allowed input face on two to six marks and for selected faces on seven through ten marks, including all three schedules. The latter samples are deterministic. Counts include repeated samples where the interval choices coincide. This calculation uses the existing cut and flow routines. The Lean proof does not call the scripts.
+
+## The 433/512 bound
+
+[Proof](pair-433.md) · [中文](pair-433-zh.md) · [Script](check_pair_433.py) · [Output](check_pair_433.txt)
+
+The 97 selected statements in `Frankl.PairClosure` include [the sharper moment estimate](../formal/Frankl/PairReflection.lean), [control of the other directions](../formal/Frankl/PairCrossCount.lean), [the final interval](../formal/Frankl/PairPrincipalEnd.lean) and [the general theorem](../formal/Frankl/Pair433.lean).
+
+```sh
+set -eo pipefail
+python3 -IBS fc/check_pair_433.py | diff -u fc/check_pair_433.txt -
+```
+
+The separate rational calculation checks 23 profile bounds at 2,998 endpoints and changes of slope, counting repeated points on different intervals. It minimizes the 41 auxiliary and seven principal quadratics and checks the cubic and bivariate identities by polynomial interpolation. Lean derives the profile estimates directly from doubling and reflection.
+
+## The fixed-pair limits
+
+[Proof](pair-limit.md) · [中文](pair-limit-zh.md) · [Script](check_pair_limit.py) · [Output](check_pair_limit.txt)
+
+The 82 selected statements in `Frankl.PairCore` and 59 in `Frankl.PairLimits` include [the two tests](../formal/Frankl/PairDualEquivalence.lean), [the obstruction](../formal/Frankl/PairNeeded.lean), [the exact counts from five to twelve](../formal/Frankl/PairExactTwelve.lean), [strict endpoints](../formal/Frankl/PairGridStrict.lean) and [convergence of the normalized maxima](../formal/Frankl/PairLargest.lean). Failure uses arbitrary finite extensions on an infinite supply of labels. The Lean extremal statements use natural number labels. The [128-step count](../formal/Frankl/PairLimitDigits.lean) is evaluated by the kernel.
+
+```sh
+set -eo pipefail
+python3 -IBS fc/check_pair_limit.py | diff -u fc/check_pair_limit.txt -
+```
+
+The Python 3.10+ check exhausts the earlier binary counts through dimension 19 and checks both recurrence endpoints against direct bit imbalances through dimension 160. All interval comparisons are rational. The printed decimal endpoints are rounded for display. For five through twelve marks it checks union closure by pairs and supplies integer certificates of failure using the existing multiplier and verification routines. On the sufficient side it checks flows on all 149 allowed inputs through six marks and 26 deterministic selections through twelve, with examples of all five weight choices. Only the small range is exhaustive. No script is needed by the Lean proofs.

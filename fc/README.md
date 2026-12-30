@@ -4,6 +4,8 @@
 
 [A flow criterion and finite witnesses for Frankl-completeness](../docs/frankl-flow-v1.pdf) · [Source](../docs/frankl-flow-v1.tex) · [Rebuild and check the tables](verification.md#flow-preprint)
 
+**[Extremal failure above a pair](pair-limit.md)**. The [433/512 criterion](pair-433.md) and an obstruction from the lowest two bits give the exact counts through twelve marks. The construction also gives a lower limit within 0.0009591 of the extremal limit. [中文](pair-limit-zh.md) · [Lean](../formal/Frankl/PairLargest.lean) · [Checks](verification.md#the-fixed-pair-limits)
+
 **[Lowering the sufficient fraction to 217/256](pair-density.md)**. The exact numbers of internal unions over the fixed pair that suffice on nine and ten marks are 109 and 217. [中文](pair-density-zh.md) · [Lean](../formal/Frankl/PairDensity.lean) · [Checks](verification.md#the-217256-bound)
 
 **[Containing a fixed pair](pair-face.md)**. Prescribing at least 55/64 of that face suffices for completeness on the marks. This uses a boundary estimate with a sum of squared directional imbalances. [中文](pair-face-zh.md) · [Lean](../formal/Frankl/PairFiftyFive.lean) · [Checks](verification.md#density-over-a-pair)

@@ -1,0 +1,13 @@
+Lower endpoint at d = 160 0.844744041715625600724382725848983392358510142397037821589837
+Upper endpoint at d = 160 0.844744041715625600724382725848983392358510142397379935472729
+First strict point by enumeration through d = 19, by recurrence through d = 160
+All inputs on two through six marks by case [(1, 87), (5, 62)]
+Marks 5 failure 6 sufficient 7
+Marks 6 failure 13 sufficient 14
+Marks 7 failure 27 sufficient 28
+Marks 8 failure 54 sufficient 55
+Marks 9 failure 108 sufficient 109
+Marks 10 failure 216 sufficient 217
+Marks 11 failure 432 sufficient 433
+Marks 12 failure 865 sufficient 866
+Selected inputs by case [(1, 9), (2, 1), (3, 5), (4, 2), (5, 9)]

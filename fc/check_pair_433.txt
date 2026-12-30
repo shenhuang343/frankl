@@ -1,0 +1,4 @@
+Boundary lines 23 checks 2998
+Auxiliary intervals 41 smallest positive minimum 1/64
+Principal quadratic intervals 7 large direction margin 22481/176947200
+Final interval after dropping nonnegative terms 105369/2621440

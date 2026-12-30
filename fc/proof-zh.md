@@ -4,6 +4,8 @@
 
 [流判据与有限见证（12 页英文稿）](../docs/frankl-flow-v1.pdf) · [TeX 源码](../docs/frankl-flow-v1.tex) · [复编与表格复算](verification.md#flow-preprint)
 
+[固定两列的极值比例](pair-limit-zh.md) · [433/512 判据](pair-433-zh.md) · [Lean](../formal/Frankl/PairLargest.lean) · [流证书与二进制递推](check_pair_limit.py) · [验证范围](verification.md#the-fixed-pair-limits)
+
 [固定两列的 217/256 判据](pair-density-zh.md) · [Lean](../formal/Frankl/PairDensity.lean) · [流证书核验](check_pair_density.py) · [核验范围](verification.md#the-217256-bound)
 
 [固定两列的 55/64 判据](pair-face-zh.md) · [Lean](../formal/Frankl/PairFiftyFive.lean) · [独立程序](check_pair_face.py) · [核验范围](verification.md#density-over-a-pair)
