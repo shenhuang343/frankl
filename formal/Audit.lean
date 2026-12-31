@@ -13940,3 +13940,992 @@ import Frankl
 #check Frankl.PairLimits.below_optimum
 #check Frankl.PairLimits.peak_small
 #check Frankl.PairLimits.gap_width
+
+#print axioms Frankl.PairOpt.lack_bounds
+#print axioms Frankl.PairOpt.lack_mono
+#print axioms Frankl.PairOpt.lack_cube
+#print axioms Frankl.PairOpt.Reached.enough
+#print axioms Frankl.PairOpt.Enough.small
+#print axioms Frankl.PairOpt.Reached.omitted
+#print axioms Frankl.PairOpt.sections
+#print axioms Frankl.PairOpt.lower_total
+#print axioms Frankl.PairOpt.Enough.capped
+#print axioms Frankl.PairOpt.Enough.room
+#print axioms Frankl.PairOpt.Enough.le_cap
+#print axioms Frankl.PairOpt.Enough.cuts
+#print axioms Frankl.PairOpt.Side.top
+#print axioms Frankl.PairOpt.Side.upper
+#print axioms Frankl.PairOpt.Side.pos
+#print axioms Frankl.PairOpt.Side.denom
+#print axioms Frankl.PairOpt.Side.profile
+#print axioms Frankl.PairOpt.Feasible.max
+#print axioms Frankl.PairOpt.constant_ok
+#print axioms Frankl.PairOpt.start_floor
+#print axioms Frankl.PairOpt.start_feasible
+#print axioms Frankl.PairOpt.Enough.third
+#print axioms Frankl.PairOpt.cash_mono
+#print axioms Frankl.PairOpt.greatest_capped
+#print axioms Frankl.PairOpt.greatest_exists
+#print axioms Frankl.PairOpt.Greatest.floor
+#print axioms Frankl.PairOpt.Greatest.start
+#print axioms Frankl.PairOpt.Greatest.upper
+#print axioms Frankl.PairOpt.Greatest.raise
+#print axioms Frankl.PairOpt.Greatest.tight
+#print axioms Frankl.PairOpt.Tight.shortfall
+#print axioms Frankl.PairOpt.Tight.shortfall_pos
+#print axioms Frankl.PairOpt.Side.cost
+#print axioms Frankl.PairOpt.Tight.large
+#print axioms Frankl.PairOpt.Greatest.ceiling
+#print axioms Frankl.PairOpt.basic_floor
+#print axioms Frankl.PairOpt.floor20
+#print axioms Frankl.PairOpt.floor22
+#print axioms Frankl.PairOpt.floor91
+#print axioms Frankl.PairOpt.floor23
+#print axioms Frankl.PairOpt.floor47
+#print axioms Frankl.PairOpt.steep22
+#print axioms Frankl.PairOpt.steep91
+#print axioms Frankl.PairOpt.steep23
+#print axioms Frankl.PairOpt.steep47
+#print axioms Frankl.PairOpt.line20
+#print axioms Frankl.PairOpt.line22
+#print axioms Frankl.PairOpt.line23
+#print axioms Frankl.PairOpt.line47
+#print axioms Frankl.PairOpt.Greatest.line
+#print axioms Frankl.PairOpt.Greatest.fixed_low
+#print axioms Frankl.PairOpt.Greatest.special
+#print axioms Frankl.PairOpt.violation_exists
+#print axioms Frankl.PairOpt.Violation.floor
+#print axioms Frankl.PairOpt.Violation.nonzero
+#print axioms Frankl.PairOpt.Violation.low
+#print axioms Frankl.PairOpt.Violation.cost
+#print axioms Frankl.PairOpt.witness_exists
+#print axioms Frankl.PairOpt.Witness.upper
+#print axioms Frankl.PairOpt.Witness.le_cap
+#print axioms Frankl.PairOpt.Witness.capped
+#print axioms Frankl.PairOpt.split_lack
+#print axioms Frankl.PairOpt.split_cash
+#print axioms Frankl.PairOpt.split_low
+#print axioms Frankl.PairOpt.split_high
+#print axioms Frankl.PairOpt.reassemble
+#print axioms Frankl.PairOpt.Violation.positive_section
+#print axioms Frankl.PairOpt.Violation.separated
+#print axioms Frankl.PairOpt.missing_count
+#print axioms Frankl.PairOpt.missing_mark
+#print axioms Frankl.PairOpt.full_of_zero
+#print axioms Frankl.PairOpt.fixed_full
+#print axioms Frankl.PairOpt.fixed_absent
+#print axioms Frankl.PairOpt.support_exists
+#print axioms Frankl.PairOpt.Support.same
+#print axioms Frankl.PairOpt.Support.cut
+#print axioms Frankl.PairOpt.Support.power
+#print axioms Frankl.PairOpt.Support.size
+#print axioms Frankl.PairOpt.Support.direction
+#print axioms Frankl.PairOpt.Support.value
+#print axioms Frankl.PairOpt.Violation.few
+#print axioms Frankl.PairOpt.Violation.residual
+#print axioms Frankl.PairOpt.Deficit.below
+#print axioms Frankl.PairOpt.Deficit.of_cut
+#print axioms Frankl.PairOpt.Witness.line
+#print axioms Frankl.PairOpt.Witness.deficit
+#print axioms Frankl.PairOpt.Witness.residual_bound
+#print axioms Frankl.PairOpt.Witness.residual_line
+#print axioms Frankl.PairOpt.Witness.smaller
+#print axioms Frankl.PairOpt.Witness.max_rest
+#print axioms Frankl.PairOpt.moment_upper
+#print axioms Frankl.PairOpt.Witness.rest_bound
+#print axioms Frankl.PairOpt.Witness.fixed_omissions
+#print axioms Frankl.PairOpt.low_margin
+#print axioms Frankl.PairOpt.Witness.mid
+#print axioms Frankl.PairOpt.first_margin
+#print axioms Frankl.PairOpt.second_margin
+#print axioms Frankl.PairOpt.third_margin
+#print axioms Frankl.PairOpt.Witness.no_middle
+#print axioms Frankl.PairOpt.Witness.either
+#print axioms Frankl.PairOpt.Deficit.exclude
+#print axioms Frankl.PairOpt.no_zero
+#print axioms Frankl.PairOpt.no_one
+#print axioms Frankl.PairOpt.no_two
+#print axioms Frankl.PairOpt.above_half
+#print axioms Frankl.PairOpt.two_profile
+#print axioms Frankl.PairOpt.Witness.fixed25
+#print axioms Frankl.PairOpt.Witness.two_fixed
+#print axioms Frankl.PairOpt.Witness.low_two
+#print axioms Frankl.PairOpt.Witness.cap22
+#print axioms Frankl.PairOpt.Witness.min22
+#print axioms Frankl.PairOpt.Witness.fixed122
+#print axioms Frankl.PairOpt.Witness.low_zero
+#print axioms Frankl.PairOpt.Witness.low_one
+#print axioms Frankl.PairOpt.Witness.low_pair
+#print axioms Frankl.PairOpt.Witness.lower
+#print axioms Frankl.PairOpt.high_zero
+#print axioms Frankl.PairOpt.high_one
+#print axioms Frankl.PairOpt.Witness.cap47
+#print axioms Frankl.PairOpt.Witness.min47
+#print axioms Frankl.PairOpt.Witness.high_zero
+#print axioms Frankl.PairOpt.Witness.high_one_bound
+#print axioms Frankl.PairOpt.nonempty_of_interior
+#print axioms Frankl.PairOpt.dominant
+#print axioms Frankl.PairOpt.split_direction
+#print axioms Frankl.PairOpt.Dominant.lower
+#print axioms Frankl.PairOpt.Dominant.divide
+#print axioms Frankl.PairOpt.big_one
+#print axioms Frankl.PairOpt.near_eighth
+#print axioms Frankl.PairOpt.one_conflict
+#print axioms Frankl.PairOpt.Witness.high_one
+#print axioms Frankl.PairOpt.last_arc
+#print axioms Frankl.PairOpt.flat_extra
+#print axioms Frankl.PairOpt.tail_extra
+#print axioms Frankl.PairOpt.two_heavy
+#print axioms Frankl.PairOpt.two_strong
+#print axioms Frankl.PairOpt.boost_direction
+#print axioms Frankl.PairOpt.Witness.high_pair
+#print axioms Frankl.PairOpt.Witness.three
+#print axioms Frankl.PairThree.Core.count
+#print axioms Frankl.PairThree.Core.bottom
+#print axioms Frankl.PairThree.Core.hole_size
+#print axioms Frankl.PairThree.Core.initial
+#print axioms Frankl.PairThree.Core.profile
+#print axioms Frankl.PairThree.Core.start_cost
+#print axioms Frankl.PairThree.Core.positive_gap
+#print axioms Frankl.PairThree.Core.cost
+#print axioms Frankl.PairThree.Core.v_cap
+#print axioms Frankl.PairThree.Core.sum_bound
+#print axioms Frankl.PairThree.Core.choose
+#print axioms Frankl.PairThree.Chosen.mem
+#print axioms Frankl.PairThree.Chosen.off
+#print axioms Frankl.PairThree.Chosen.less
+#print axioms Frankl.PairThree.Chosen.low
+#print axioms Frankl.PairThree.Chosen.high
+#print axioms Frankl.PairThree.Chosen.weak_gap
+#print axioms Frankl.PairThree.Chosen.initial_hole
+#print axioms Frankl.PairThree.Chosen.gap_cost
+#print axioms Frankl.PairThree.Chosen.hole_bound
+#print axioms Frankl.PairThree.Chosen.fit_stack
+#print axioms Frankl.PairThree.Chosen.inside_stack
+#print axioms Frankl.PairThree.Chosen.stack_size
+#print axioms Frankl.PairThree.Chosen.positive_mark
+#print axioms Frankl.PairThree.Chosen.remaining
+#print axioms Frankl.PairThree.Chosen.raise23
+#print axioms Frankl.PairThree.Chosen.raise47
+#print axioms Frankl.PairThree.Chosen.high_floor
+#print axioms Frankl.PairThree.Chosen.side_low
+#print axioms Frankl.PairThree.Chosen.side_high
+#print axioms Frankl.PairThree.Chosen.edge_seven
+#print axioms Frankl.PairThree.Chosen.gap_high
+#print axioms Frankl.PairThree.Chosen.tiny
+#print axioms Frankl.PairThree.Chosen.gap_small
+#print axioms Frankl.PairThree.Chosen.side_rim
+#print axioms Frankl.PairThree.Chosen.rest
+#print axioms Frankl.PairThree.Chosen.plus_rest
+#print axioms Frankl.PairThree.Chosen.four_rest
+#print axioms Frankl.PairThree.Chosen.near_limit
+#print axioms Frankl.PairThree.part_mem
+#print axioms Frankl.PairThree.part_fit
+#print axioms Frankl.PairThree.part_none
+#print axioms Frankl.PairThree.part_cut
+#print axioms Frankl.PairThree.part_mono
+#print axioms Frankl.PairThree.part_grow
+#print axioms Frankl.PairThree.part_low
+#print axioms Frankl.PairThree.part_high
+#print axioms Frankl.PairThree.net_split
+#print axioms Frankl.PairThree.net_all
+#print axioms Frankl.PairThree.net_total
+#print axioms Frankl.PairThree.part_card
+#print axioms Frankl.PairThree.part_difference
+#print axioms Frankl.PairThree.side_part
+#print axioms Frankl.PairThree.Core.dim
+#print axioms Frankl.PairThree.Chosen.restrict
+#print axioms Frankl.PairThree.Core.fixed_member
+#print axioms Frankl.PairThree.Chosen.spans
+#print axioms Frankl.PairThree.erase_free
+#print axioms Frankl.PairThree.Chosen.minor
+#print axioms Frankl.PairThree.Chosen.critical
+#print axioms Frankl.PairThree.bonus_pos
+#print axioms Frankl.PairThree.nested_low
+#print axioms Frankl.PairThree.two_low
+#print axioms Frankl.PairThree.ratio_two
+#print axioms Frankl.PairThree.Chosen.sub
+#print axioms Frankl.PairThree.Chosen.removed
+#print axioms Frankl.PairThree.Chosen.two
+#print axioms Frankl.PairThree.critical_pay
+#print axioms Frankl.PairThree.Chosen.part_bound
+#print axioms Frankl.PairThree.Chosen.empty_part
+#print axioms Frankl.PairThree.Chosen.special_part
+#print axioms Frankl.PairThree.cube_sum_size
+#print axioms Frankl.PairThree.triple_coefficient
+#print axioms Frankl.PairThree.sum_patterns
+#print axioms Frankl.PairThree.Chosen.minor_pay
+#print axioms Frankl.PairThree.erase_layout
+#print axioms Frankl.PairThree.Chosen.exterior_test
+#print axioms Frankl.PairThree.Chosen.rate
+#print axioms Frankl.PairThree.Chosen.exterior
+#print axioms Frankl.PairThree.Core.fixed_lower
+#print axioms Frankl.PairThree.Chosen.pay_at
+#print axioms Frankl.PairThree.Chosen.pay
+#print axioms Frankl.PairThree.Chosen.paid
+#print axioms Frankl.PairThree.profile_join
+#print axioms Frankl.PairThree.AtScale.next
+#print axioms Frankl.PairThree.AtScale.higher
+#print axioms Frankl.PairThree.add_profile
+#print axioms Frankl.PairThree.subtract_profile
+#print axioms Frankl.PairThree.shrink_profile
+#print axioms Frankl.PairThree.below_crossing
+#print axioms Frankl.PairThree.Chosen.crossing
+#print axioms Frankl.PairThree.Chosen.impossible
+#print axioms Frankl.PairThree.no_witness
+#print axioms Frankl.PairThree.principal
+#print axioms Frankl.PairThree.greatest_dual
+#print axioms Frankl.PairThree.dual_exists
+#print axioms Frankl.PairSharp.short
+#print axioms Frankl.PairSharp.at_target
+#print axioms Frankl.PairSharp.full_face
+#print axioms Frankl.PairSharp.prices
+#print axioms Frankl.PairSharp.threshold_face
+#print axioms Frankl.PairSharp.prescribed
+#print axioms Frankl.PairSharp.augmented
+#print axioms Frankl.PairSharp.sparse
+#print axioms Frankl.PairSharp.strict
+#print axioms Frankl.PairSharp.strict_max
+#print axioms Frankl.PairSharp.below
+#print axioms Frankl.PairSharp.limit_eq
+#print axioms Frankl.PairSharp.tends
+#print axioms Frankl.PairSharp.peak_le
+#print axioms Frankl.PairSharp.target_bounds
+#print axioms Frankl.PairSharp.target_pos
+#print axioms Frankl.PairSharp.sufficient
+#print axioms Frankl.PairSharp.transversal_mass
+#print axioms Frankl.PairSharp.short_transversal
+#print axioms Frankl.PairSharp.tiny_floor
+#print axioms Frankl.PairSharp.tiny_example
+#print axioms Frankl.PairSharp.example_at
+#print axioms Frankl.PairSharp.maximum
+#print axioms Frankl.PairSharp.exact_count
+#print axioms Frankl.PairSharp.count_marks
+#print axioms Frankl.PairSharp.between
+#print axioms Frankl.PairSharp.not_dyadic
+#print axioms Frankl.PairSharp.recurrence
+#print axioms Frankl.PairSharp.every_scale
+#print axioms Frankl.PairSharp.smaller
+#print axioms Frankl.PairSharp.down_one
+#print axioms Frankl.PairSharp.down
+#print axioms Frankl.PairSharp.attainable
+#print axioms Frankl.PairSharp.all_failures
+#print axioms Frankl.PairMorphology.one_point
+#print axioms Frankl.PairMorphology.point_profile
+#print axioms Frankl.PairMorphology.nonempty_boundary
+#print axioms Frankl.PairMorphology.nonempty_cost
+#print axioms Frankl.PairMorphology.sheet_count
+#print axioms Frankl.PairMorphology.trace_cost
+#print axioms Frankl.PairMorphology.AtLeast.bound
+#print axioms Frankl.PairMorphology.AtLeast.close
+#print axioms Frankl.PairMorphology.one_more
+#print axioms Frankl.PairMorphology.no_extra
+#print axioms Frankl.PairMorphology.crosses
+#print axioms Frankl.PairMorphology.above_crossing
+#print axioms Frankl.PairMorphology.full_of_limit
+#print axioms Frankl.PairMorphology.saturated
+#print axioms Frankl.PairMorphology.no_residue
+#print axioms Frankl.PairMorphology.empty_zero
+#print axioms Frankl.PairMorphology.small_slack
+#print axioms Frankl.PairMorphology.side_slack
+#print axioms Frankl.PairMorphology.tiny_deficit
+#print axioms Frankl.PairMorphology.tiny_bonus
+#print axioms Frankl.PairMorphology.part_zero
+#print axioms Frankl.PairMorphology.full_rate
+#print axioms Frankl.PairMorphology.strict_charge
+#print axioms Frankl.PairMorphology.lower_section
+#print axioms Frankl.PairMorphology.shape
+#print axioms Frankl.PairMorphology.missing_upper
+#print axioms Frankl.PairMorphology.lo9
+#print axioms Frankl.PairMorphology.AtLeast.enough
+#print axioms Frankl.PairMorphology.extract
+#print axioms Frankl.PairMorphology.model_of_failure
+#print axioms Frankl.PairMorphology.Model.closed
+#print axioms Frankl.PairMorphology.Model.fit
+#print axioms Frankl.PairMorphology.Model.fails
+#print axioms Frankl.PairMorphology.gate_count
+#print axioms Frankl.PairMorphology.Model.cardinality
+#print axioms Frankl.PairMorphology.characterization
+#print axioms Frankl.PairMorphology.projects
+#print axioms Frankl.PairUnique.Layout.off
+#print axioms Frankl.PairUnique.Layout.not_full
+#print axioms Frankl.PairUnique.Layout.single
+#print axioms Frankl.PairUnique.Layout.section
+#print axioms Frankl.PairUnique.Layout.dense
+#print axioms Frankl.PairUnique.Layout.hit
+#print axioms Frankl.PairUnique.Layout.direction
+#print axioms Frankl.PairUnique.Layout.unique
+#print axioms Frankl.PairUnique.Layout.exact_size
+#print axioms Frankl.PairUnique.Layout.fit
+#print axioms Frankl.PairUnique.Layout.unique_test
+#print axioms Frankl.PairUnique.Layout.test
+#print axioms Frankl.PairUnique.Layout.complete
+#print axioms Frankl.PairEnumeration.check
+#print axioms Frankl.PairEnumeration.remaining
+#print axioms Frankl.PairEnumeration.ok
+#print axioms Frankl.PairEnumeration.more
+#print axioms Frankl.PairEnumeration.budget_ge
+#print axioms Frankl.PairEnumeration.moment_scaled
+#print axioms Frankl.PairEnumeration.counts_moment
+#print axioms Frankl.PairEnumeration.cut_scaled
+#print axioms Frankl.PairEnumeration.cut_profile
+#print axioms Frankl.PairEnumeration.twice
+#print axioms Frankl.PairEnumeration.split_price
+#print axioms Frankl.PairEnumeration.record
+#print axioms Frankl.PairEnumeration.lower_record
+#print axioms Frankl.PairEnumeration.lower_pass
+#print axioms Frankl.PairEnumeration.final_pass
+#print axioms Frankl.PairEnumeration.residual_case
+#print axioms Frankl.PairFinite.Base.short
+#print axioms Frankl.PairFinite.obtain_case
+#print axioms Frankl.PairFinite.Case.big
+#print axioms Frankl.PairFinite.Case.cap
+#print axioms Frankl.PairFinite.Case.capped
+#print axioms Frankl.PairFinite.arc_57
+#print axioms Frankl.PairFinite.Case.lower
+#print axioms Frankl.PairFinite.Case.count
+#print axioms Frankl.PairFinite.Case.min22
+#print axioms Frankl.PairFinite.Case.fixed
+#print axioms Frankl.PairFinite.Case.min23
+#print axioms Frankl.PairFinite.Case.min47
+#print axioms Frankl.PairFinite.Case.fixed_rates
+#print axioms Frankl.PairFinite.Case.rates
+#print axioms Frankl.PairFinite.Case.missing_upper
+#print axioms Frankl.PairFinite.Case.few_fixed
+#print axioms Frankl.PairFinite.Case.units
+#print axioms Frankl.PairFinite.Case.scaled
+#print axioms Frankl.PairFinite.Case.scaled_up
+#print axioms Frankl.PairFinite.Case.side
+#print axioms Frankl.PairFinite.r_pos
+#print axioms Frankl.PairFinite.budget_size
+#print axioms Frankl.PairFinite.boundary_budget
+#print axioms Frankl.PairFinite.Case.budget
+#print axioms Frankl.PairFinite.case_three
+#print axioms Frankl.PairFinite.Case.fork
+#print axioms Frankl.PairFour.split16_check
+#print axioms Frankl.PairFour.split16_bounds
+#print axioms Frankl.PairFour.Small.pattern
+#print axioms Frankl.PairFour.all_fixed
+#print axioms Frankl.PairFour.Small.flat
+#print axioms Frankl.PairFour.Small.full
+#print axioms Frankl.PairFour.four_eq
+#print axioms Frankl.PairFour.Small.pattern_eq
+#print axioms Frankl.PairFour.equal_lack
+#print axioms Frankl.PairFour.J_fourth
+#print axioms Frankl.PairFour.bottom_hit
+#print axioms Frankl.PairFour.finish
+#print axioms Frankl.PairFour.upper_size
+#print axioms Frankl.PairFour.two
+#print axioms Frankl.PairFour.choose
+#print axioms Frankl.PairFour.combined_bound
+#print axioms Frankl.PairFour.cap_from_side
+#print axioms Frankl.PairFour.promote
+#print axioms Frankl.PairFour.three
+#print axioms Frankl.PairFour.necessary
+#print axioms Frankl.PairFour.touch16
+#print axioms Frankl.PairFour.touch_boundary
+#print axioms Frankl.PairFour.touch_test
+#print axioms Frankl.PairFour.Form.failure
+#print axioms Frankl.PairFour.Form.level
+#print axioms Frankl.PairFour.Form.fit
+#print axioms Frankl.PairFour.Form.joined
+#print axioms Frankl.PairCounting.equal_limit
+#print axioms Frankl.PairCounting.fraction_eq
+#print axioms Frankl.PairCounting.lower_level
+#print axioms Frankl.PairCounting.size_eq
+#print axioms Frankl.PairCounting.touch_layout
+#print axioms Frankl.PairCounting.form_model
+#print axioms Frankl.PairCounting.middle_iff
+#print axioms Frankl.PairCounting.all_models
+#print axioms Frankl.PairCounting.indexed_iff
+#print axioms Frankl.PairCounting.codes_iff
+#print axioms Frankl.PairCounting.indexed_count
+#print axioms Frankl.PairCounting.number
+#print axioms Frankl.PairCounting.singleton_hit
+#print axioms Frankl.PairCounting.last_unique
+#print axioms Frankl.PairCounting.distinct
+#print axioms Frankl.PairCounting.examples_iff
+#print axioms Frankl.PairCounting.counted
+#print axioms Frankl.PairCounting.examples_match
+#print axioms Frankl.PairCounting.all_projects
+#print axioms Frankl.PairCounting.test
+#print axioms Frankl.PairAll.no_empty
+#print axioms Frankl.PairAll.all_nonempty
+#print axioms Frankl.PairAll.two_singles
+#print axioms Frankl.PairAll.small_iff
+#print axioms Frankl.PairAll.small_fit
+#print axioms Frankl.PairAll.small_count
+#print axioms Frankl.PairAll.contained
+#print axioms Frankl.PairAll.first_five
+#print axioms Frankl.PairAll.small_required
+#print axioms Frankl.PairAll.cheap
+#print axioms Frankl.PairAll.gate_sub
+#print axioms Frankl.PairAll.small_peak
+#print axioms Frankl.PairAll.small_model
+#print axioms Frankl.PairAll.small_failure
+#print axioms Frankl.PairAll.small_class
+#print axioms Frankl.PairAll.small_singles
+#print axioms Frankl.PairAll.small_number
+#print axioms Frankl.PairAll.small_list_iff
+#print axioms Frankl.PairAll.small_closed
+#print axioms Frankl.PairAll.Shape.closed
+#print axioms Frankl.PairAll.required
+#print axioms Frankl.PairAll.pure
+#print axioms Frankl.PairAll.projection
+#print axioms Frankl.PairAll.realizable
+#print axioms Frankl.PairSecond.loss_pos
+#print axioms Frankl.PairSecond.loss_double
+#print axioms Frankl.PairSecond.loss_between
+#print axioms Frankl.PairSecond.loss_price
+#print axioms Frankl.PairSecond.lift_gaps
+#print axioms Frankl.PairSecond.base_check
+#print axioms Frankl.PairSecond.base_gaps
+#print axioms Frankl.PairSecond.last_gaps
+#print axioms Frankl.PairSecond.cost992
+#print axioms Frankl.PairSecond.positions
+#print axioms Frankl.PairSecond.stable_grid
+#print axioms Frankl.PairSecond.narrow_of_cost
+#print axioms Frankl.PairSecond.Narrow.units
+#print axioms Frankl.PairSecond.Narrow.lower
+#print axioms Frankl.PairSecond.Narrow.pattern
+#print axioms Frankl.PairSecond.Narrow.parts
+#print axioms Frankl.PairSecond.Parts.total
+#print axioms Frankl.PairSecond.Parts.sizes
+#print axioms Frankl.PairSecond.Narrow.rim_eq
+#print axioms Frankl.PairSecond.sup_iff
+#print axioms Frankl.PairSecond.sup_fit
+#print axioms Frankl.PairSecond.sup_level
+#print axioms Frankl.PairSecond.forced_member
+#print axioms Frankl.PairSecond.Parts.rest
+#print axioms Frankl.PairSecond.Parts.shape
+#print axioms Frankl.PairSecond.Parts.selected
+#print axioms Frankl.PairSecond.needed
+#print axioms Frankl.PairSecond.upper_iff
+#print axioms Frankl.PairSecond.Choice.cut
+#print axioms Frankl.PairSecond.Choice.power
+#print axioms Frankl.PairSecond.Choice.missing
+#print axioms Frankl.PairSecond.Choice.volume
+#print axioms Frankl.PairSecond.Choice.internal
+#print axioms Frankl.PairSecond.Choice.external
+#print axioms Frankl.PairSecond.Choice.unit
+#print axioms Frankl.PairSecond.Choice.balanced
+#print axioms Frankl.PairSecond.Choice.small
+#print axioms Frankl.PairSecond.Choice.parts
+#print axioms Frankl.PairSecond.Choice.boundary
+#print axioms Frankl.PairSecond.Choice.test
+#print axioms Frankl.PairSecond.Choice.count
+#print axioms Frankl.PairSecond.pattern_iff
+#print axioms Frankl.PairSecond.explicit
+#print axioms Frankl.PairSecond.all_projections
+#print axioms Frankl.PairSecond.fraction
+#print axioms Frankl.PairSecondList.singletons
+#print axioms Frankl.PairSecondList.recover
+#print axioms Frankl.PairSecondList.recovered
+#print axioms Frankl.PairSecondList.layout
+#print axioms Frankl.PairSecondList.atSet_iff
+#print axioms Frankl.PairSecondList.options_iff
+#print axioms Frankl.PairSecondList.atSet_size
+#print axioms Frankl.PairSecondList.options_size
+#print axioms Frankl.PairSecondList.atPoint_iff
+#print axioms Frankl.PairSecondList.labels_iff
+#print axioms Frankl.PairSecondList.atPoint_size
+#print axioms Frankl.PairSecondList.label_count
+#print axioms Frankl.PairSecondList.values
+#print axioms Frankl.PairSecondList.unique
+#print axioms Frankl.PairSecondList.listed
+#print axioms Frankl.PairSecondList.match_all
+#print axioms Frankl.PairSecondList.count
+#check Frankl.PairOpt.lack_bounds
+#check Frankl.PairOpt.lack_mono
+#check Frankl.PairOpt.lack_cube
+#check Frankl.PairOpt.Reached.enough
+#check Frankl.PairOpt.Enough.small
+#check Frankl.PairOpt.Reached.omitted
+#check Frankl.PairOpt.sections
+#check Frankl.PairOpt.lower_total
+#check Frankl.PairOpt.Enough.capped
+#check Frankl.PairOpt.Enough.room
+#check Frankl.PairOpt.Enough.le_cap
+#check Frankl.PairOpt.Enough.cuts
+#check Frankl.PairOpt.Side.top
+#check Frankl.PairOpt.Side.upper
+#check Frankl.PairOpt.Side.pos
+#check Frankl.PairOpt.Side.denom
+#check Frankl.PairOpt.Side.profile
+#check Frankl.PairOpt.Feasible.max
+#check Frankl.PairOpt.constant_ok
+#check Frankl.PairOpt.start_floor
+#check Frankl.PairOpt.start_feasible
+#check Frankl.PairOpt.Enough.third
+#check Frankl.PairOpt.cash_mono
+#check Frankl.PairOpt.greatest_capped
+#check Frankl.PairOpt.greatest_exists
+#check Frankl.PairOpt.Greatest.floor
+#check Frankl.PairOpt.Greatest.start
+#check Frankl.PairOpt.Greatest.upper
+#check Frankl.PairOpt.Greatest.raise
+#check Frankl.PairOpt.Greatest.tight
+#check Frankl.PairOpt.Tight.shortfall
+#check Frankl.PairOpt.Tight.shortfall_pos
+#check Frankl.PairOpt.Side.cost
+#check Frankl.PairOpt.Tight.large
+#check Frankl.PairOpt.Greatest.ceiling
+#check Frankl.PairOpt.basic_floor
+#check Frankl.PairOpt.floor20
+#check Frankl.PairOpt.floor22
+#check Frankl.PairOpt.floor91
+#check Frankl.PairOpt.floor23
+#check Frankl.PairOpt.floor47
+#check Frankl.PairOpt.steep22
+#check Frankl.PairOpt.steep91
+#check Frankl.PairOpt.steep23
+#check Frankl.PairOpt.steep47
+#check Frankl.PairOpt.line20
+#check Frankl.PairOpt.line22
+#check Frankl.PairOpt.line23
+#check Frankl.PairOpt.line47
+#check Frankl.PairOpt.Greatest.line
+#check Frankl.PairOpt.Greatest.fixed_low
+#check Frankl.PairOpt.Greatest.special
+#check Frankl.PairOpt.violation_exists
+#check Frankl.PairOpt.Violation.floor
+#check Frankl.PairOpt.Violation.nonzero
+#check Frankl.PairOpt.Violation.low
+#check Frankl.PairOpt.Violation.cost
+#check Frankl.PairOpt.witness_exists
+#check Frankl.PairOpt.Witness.upper
+#check Frankl.PairOpt.Witness.le_cap
+#check Frankl.PairOpt.Witness.capped
+#check Frankl.PairOpt.split_lack
+#check Frankl.PairOpt.split_cash
+#check Frankl.PairOpt.split_low
+#check Frankl.PairOpt.split_high
+#check Frankl.PairOpt.reassemble
+#check Frankl.PairOpt.Violation.positive_section
+#check Frankl.PairOpt.Violation.separated
+#check Frankl.PairOpt.missing_count
+#check Frankl.PairOpt.missing_mark
+#check Frankl.PairOpt.full_of_zero
+#check Frankl.PairOpt.fixed_full
+#check Frankl.PairOpt.fixed_absent
+#check Frankl.PairOpt.support_exists
+#check Frankl.PairOpt.Support.same
+#check Frankl.PairOpt.Support.cut
+#check Frankl.PairOpt.Support.power
+#check Frankl.PairOpt.Support.size
+#check Frankl.PairOpt.Support.direction
+#check Frankl.PairOpt.Support.value
+#check Frankl.PairOpt.Violation.few
+#check Frankl.PairOpt.Violation.residual
+#check Frankl.PairOpt.Deficit.below
+#check Frankl.PairOpt.Deficit.of_cut
+#check Frankl.PairOpt.Witness.line
+#check Frankl.PairOpt.Witness.deficit
+#check Frankl.PairOpt.Witness.residual_bound
+#check Frankl.PairOpt.Witness.residual_line
+#check Frankl.PairOpt.Witness.smaller
+#check Frankl.PairOpt.Witness.max_rest
+#check Frankl.PairOpt.moment_upper
+#check Frankl.PairOpt.Witness.rest_bound
+#check Frankl.PairOpt.Witness.fixed_omissions
+#check Frankl.PairOpt.low_margin
+#check Frankl.PairOpt.Witness.mid
+#check Frankl.PairOpt.first_margin
+#check Frankl.PairOpt.second_margin
+#check Frankl.PairOpt.third_margin
+#check Frankl.PairOpt.Witness.no_middle
+#check Frankl.PairOpt.Witness.either
+#check Frankl.PairOpt.Deficit.exclude
+#check Frankl.PairOpt.no_zero
+#check Frankl.PairOpt.no_one
+#check Frankl.PairOpt.no_two
+#check Frankl.PairOpt.above_half
+#check Frankl.PairOpt.two_profile
+#check Frankl.PairOpt.Witness.fixed25
+#check Frankl.PairOpt.Witness.two_fixed
+#check Frankl.PairOpt.Witness.low_two
+#check Frankl.PairOpt.Witness.cap22
+#check Frankl.PairOpt.Witness.min22
+#check Frankl.PairOpt.Witness.fixed122
+#check Frankl.PairOpt.Witness.low_zero
+#check Frankl.PairOpt.Witness.low_one
+#check Frankl.PairOpt.Witness.low_pair
+#check Frankl.PairOpt.Witness.lower
+#check Frankl.PairOpt.high_zero
+#check Frankl.PairOpt.high_one
+#check Frankl.PairOpt.Witness.cap47
+#check Frankl.PairOpt.Witness.min47
+#check Frankl.PairOpt.Witness.high_zero
+#check Frankl.PairOpt.Witness.high_one_bound
+#check Frankl.PairOpt.nonempty_of_interior
+#check Frankl.PairOpt.dominant
+#check Frankl.PairOpt.split_direction
+#check Frankl.PairOpt.Dominant.lower
+#check Frankl.PairOpt.Dominant.divide
+#check Frankl.PairOpt.big_one
+#check Frankl.PairOpt.near_eighth
+#check Frankl.PairOpt.one_conflict
+#check Frankl.PairOpt.Witness.high_one
+#check Frankl.PairOpt.last_arc
+#check Frankl.PairOpt.flat_extra
+#check Frankl.PairOpt.tail_extra
+#check Frankl.PairOpt.two_heavy
+#check Frankl.PairOpt.two_strong
+#check Frankl.PairOpt.boost_direction
+#check Frankl.PairOpt.Witness.high_pair
+#check Frankl.PairOpt.Witness.three
+#check Frankl.PairThree.Core.count
+#check Frankl.PairThree.Core.bottom
+#check Frankl.PairThree.Core.hole_size
+#check Frankl.PairThree.Core.initial
+#check Frankl.PairThree.Core.profile
+#check Frankl.PairThree.Core.start_cost
+#check Frankl.PairThree.Core.positive_gap
+#check Frankl.PairThree.Core.cost
+#check Frankl.PairThree.Core.v_cap
+#check Frankl.PairThree.Core.sum_bound
+#check Frankl.PairThree.Core.choose
+#check Frankl.PairThree.Chosen.mem
+#check Frankl.PairThree.Chosen.off
+#check Frankl.PairThree.Chosen.less
+#check Frankl.PairThree.Chosen.low
+#check Frankl.PairThree.Chosen.high
+#check Frankl.PairThree.Chosen.weak_gap
+#check Frankl.PairThree.Chosen.initial_hole
+#check Frankl.PairThree.Chosen.gap_cost
+#check Frankl.PairThree.Chosen.hole_bound
+#check Frankl.PairThree.Chosen.fit_stack
+#check Frankl.PairThree.Chosen.inside_stack
+#check Frankl.PairThree.Chosen.stack_size
+#check Frankl.PairThree.Chosen.positive_mark
+#check Frankl.PairThree.Chosen.remaining
+#check Frankl.PairThree.Chosen.raise23
+#check Frankl.PairThree.Chosen.raise47
+#check Frankl.PairThree.Chosen.high_floor
+#check Frankl.PairThree.Chosen.side_low
+#check Frankl.PairThree.Chosen.side_high
+#check Frankl.PairThree.Chosen.edge_seven
+#check Frankl.PairThree.Chosen.gap_high
+#check Frankl.PairThree.Chosen.tiny
+#check Frankl.PairThree.Chosen.gap_small
+#check Frankl.PairThree.Chosen.side_rim
+#check Frankl.PairThree.Chosen.rest
+#check Frankl.PairThree.Chosen.plus_rest
+#check Frankl.PairThree.Chosen.four_rest
+#check Frankl.PairThree.Chosen.near_limit
+#check Frankl.PairThree.part_mem
+#check Frankl.PairThree.part_fit
+#check Frankl.PairThree.part_none
+#check Frankl.PairThree.part_cut
+#check Frankl.PairThree.part_mono
+#check Frankl.PairThree.part_grow
+#check Frankl.PairThree.part_low
+#check Frankl.PairThree.part_high
+#check Frankl.PairThree.net_split
+#check Frankl.PairThree.net_all
+#check Frankl.PairThree.net_total
+#check Frankl.PairThree.part_card
+#check Frankl.PairThree.part_difference
+#check Frankl.PairThree.side_part
+#check Frankl.PairThree.Core.dim
+#check Frankl.PairThree.Chosen.restrict
+#check Frankl.PairThree.Core.fixed_member
+#check Frankl.PairThree.Chosen.spans
+#check Frankl.PairThree.erase_free
+#check Frankl.PairThree.Chosen.minor
+#check Frankl.PairThree.Chosen.critical
+#check Frankl.PairThree.bonus_pos
+#check Frankl.PairThree.nested_low
+#check Frankl.PairThree.two_low
+#check Frankl.PairThree.ratio_two
+#check Frankl.PairThree.Chosen.sub
+#check Frankl.PairThree.Chosen.removed
+#check Frankl.PairThree.Chosen.two
+#check Frankl.PairThree.critical_pay
+#check Frankl.PairThree.Chosen.part_bound
+#check Frankl.PairThree.Chosen.empty_part
+#check Frankl.PairThree.Chosen.special_part
+#check Frankl.PairThree.cube_sum_size
+#check Frankl.PairThree.triple_coefficient
+#check Frankl.PairThree.sum_patterns
+#check Frankl.PairThree.Chosen.minor_pay
+#check Frankl.PairThree.erase_layout
+#check Frankl.PairThree.Chosen.exterior_test
+#check Frankl.PairThree.Chosen.rate
+#check Frankl.PairThree.Chosen.exterior
+#check Frankl.PairThree.Core.fixed_lower
+#check Frankl.PairThree.Chosen.pay_at
+#check Frankl.PairThree.Chosen.pay
+#check Frankl.PairThree.Chosen.paid
+#check Frankl.PairThree.profile_join
+#check Frankl.PairThree.AtScale.next
+#check Frankl.PairThree.AtScale.higher
+#check Frankl.PairThree.add_profile
+#check Frankl.PairThree.subtract_profile
+#check Frankl.PairThree.shrink_profile
+#check Frankl.PairThree.below_crossing
+#check Frankl.PairThree.Chosen.crossing
+#check Frankl.PairThree.Chosen.impossible
+#check Frankl.PairThree.no_witness
+#check Frankl.PairThree.principal
+#check Frankl.PairThree.greatest_dual
+#check Frankl.PairThree.dual_exists
+#check Frankl.PairSharp.short
+#check Frankl.PairSharp.at_target
+#check Frankl.PairSharp.full_face
+#check Frankl.PairSharp.prices
+#check Frankl.PairSharp.threshold_face
+#check Frankl.PairSharp.prescribed
+#check Frankl.PairSharp.augmented
+#check Frankl.PairSharp.sparse
+#check Frankl.PairSharp.strict
+#check Frankl.PairSharp.strict_max
+#check Frankl.PairSharp.below
+#check Frankl.PairSharp.limit_eq
+#check Frankl.PairSharp.tends
+#check Frankl.PairSharp.peak_le
+#check Frankl.PairSharp.target_bounds
+#check Frankl.PairSharp.target_pos
+#check Frankl.PairSharp.sufficient
+#check Frankl.PairSharp.transversal_mass
+#check Frankl.PairSharp.short_transversal
+#check Frankl.PairSharp.tiny_floor
+#check Frankl.PairSharp.tiny_example
+#check Frankl.PairSharp.example_at
+#check Frankl.PairSharp.maximum
+#check Frankl.PairSharp.exact_count
+#check Frankl.PairSharp.count_marks
+#check Frankl.PairSharp.between
+#check Frankl.PairSharp.not_dyadic
+#check Frankl.PairSharp.recurrence
+#check Frankl.PairSharp.every_scale
+#check Frankl.PairSharp.smaller
+#check Frankl.PairSharp.down_one
+#check Frankl.PairSharp.down
+#check Frankl.PairSharp.attainable
+#check Frankl.PairSharp.all_failures
+#check Frankl.PairMorphology.one_point
+#check Frankl.PairMorphology.point_profile
+#check Frankl.PairMorphology.nonempty_boundary
+#check Frankl.PairMorphology.nonempty_cost
+#check Frankl.PairMorphology.sheet_count
+#check Frankl.PairMorphology.trace_cost
+#check Frankl.PairMorphology.AtLeast.bound
+#check Frankl.PairMorphology.AtLeast.close
+#check Frankl.PairMorphology.one_more
+#check Frankl.PairMorphology.no_extra
+#check Frankl.PairMorphology.crosses
+#check Frankl.PairMorphology.above_crossing
+#check Frankl.PairMorphology.full_of_limit
+#check Frankl.PairMorphology.saturated
+#check Frankl.PairMorphology.no_residue
+#check Frankl.PairMorphology.empty_zero
+#check Frankl.PairMorphology.small_slack
+#check Frankl.PairMorphology.side_slack
+#check Frankl.PairMorphology.tiny_deficit
+#check Frankl.PairMorphology.tiny_bonus
+#check Frankl.PairMorphology.part_zero
+#check Frankl.PairMorphology.full_rate
+#check Frankl.PairMorphology.strict_charge
+#check Frankl.PairMorphology.lower_section
+#check Frankl.PairMorphology.shape
+#check Frankl.PairMorphology.missing_upper
+#check Frankl.PairMorphology.lo9
+#check Frankl.PairMorphology.AtLeast.enough
+#check Frankl.PairMorphology.extract
+#check Frankl.PairMorphology.model_of_failure
+#check Frankl.PairMorphology.Model.closed
+#check Frankl.PairMorphology.Model.fit
+#check Frankl.PairMorphology.Model.fails
+#check Frankl.PairMorphology.gate_count
+#check Frankl.PairMorphology.Model.cardinality
+#check Frankl.PairMorphology.characterization
+#check Frankl.PairMorphology.projects
+#check Frankl.PairUnique.Layout.off
+#check Frankl.PairUnique.Layout.not_full
+#check Frankl.PairUnique.Layout.single
+#check Frankl.PairUnique.Layout.section
+#check Frankl.PairUnique.Layout.dense
+#check Frankl.PairUnique.Layout.hit
+#check Frankl.PairUnique.Layout.direction
+#check Frankl.PairUnique.Layout.unique
+#check Frankl.PairUnique.Layout.exact_size
+#check Frankl.PairUnique.Layout.fit
+#check Frankl.PairUnique.Layout.unique_test
+#check Frankl.PairUnique.Layout.test
+#check Frankl.PairUnique.Layout.complete
+#check Frankl.PairEnumeration.check
+#check Frankl.PairEnumeration.remaining
+#check Frankl.PairEnumeration.ok
+#check Frankl.PairEnumeration.more
+#check Frankl.PairEnumeration.budget_ge
+#check Frankl.PairEnumeration.moment_scaled
+#check Frankl.PairEnumeration.counts_moment
+#check Frankl.PairEnumeration.cut_scaled
+#check Frankl.PairEnumeration.cut_profile
+#check Frankl.PairEnumeration.twice
+#check Frankl.PairEnumeration.split_price
+#check Frankl.PairEnumeration.record
+#check Frankl.PairEnumeration.lower_record
+#check Frankl.PairEnumeration.lower_pass
+#check Frankl.PairEnumeration.final_pass
+#check Frankl.PairEnumeration.residual_case
+#check Frankl.PairFinite.Base.short
+#check Frankl.PairFinite.obtain_case
+#check Frankl.PairFinite.Case.big
+#check Frankl.PairFinite.Case.cap
+#check Frankl.PairFinite.Case.capped
+#check Frankl.PairFinite.arc_57
+#check Frankl.PairFinite.Case.lower
+#check Frankl.PairFinite.Case.count
+#check Frankl.PairFinite.Case.min22
+#check Frankl.PairFinite.Case.fixed
+#check Frankl.PairFinite.Case.min23
+#check Frankl.PairFinite.Case.min47
+#check Frankl.PairFinite.Case.fixed_rates
+#check Frankl.PairFinite.Case.rates
+#check Frankl.PairFinite.Case.missing_upper
+#check Frankl.PairFinite.Case.few_fixed
+#check Frankl.PairFinite.Case.units
+#check Frankl.PairFinite.Case.scaled
+#check Frankl.PairFinite.Case.scaled_up
+#check Frankl.PairFinite.Case.side
+#check Frankl.PairFinite.r_pos
+#check Frankl.PairFinite.budget_size
+#check Frankl.PairFinite.boundary_budget
+#check Frankl.PairFinite.Case.budget
+#check Frankl.PairFinite.case_three
+#check Frankl.PairFinite.Case.fork
+#check Frankl.PairFour.split16_check
+#check Frankl.PairFour.split16_bounds
+#check Frankl.PairFour.Small.pattern
+#check Frankl.PairFour.all_fixed
+#check Frankl.PairFour.Small.flat
+#check Frankl.PairFour.Small.full
+#check Frankl.PairFour.four_eq
+#check Frankl.PairFour.Small.pattern_eq
+#check Frankl.PairFour.equal_lack
+#check Frankl.PairFour.J_fourth
+#check Frankl.PairFour.bottom_hit
+#check Frankl.PairFour.finish
+#check Frankl.PairFour.upper_size
+#check Frankl.PairFour.two
+#check Frankl.PairFour.choose
+#check Frankl.PairFour.combined_bound
+#check Frankl.PairFour.cap_from_side
+#check Frankl.PairFour.promote
+#check Frankl.PairFour.three
+#check Frankl.PairFour.necessary
+#check Frankl.PairFour.touch16
+#check Frankl.PairFour.touch_boundary
+#check Frankl.PairFour.touch_test
+#check Frankl.PairFour.Form.failure
+#check Frankl.PairFour.Form.level
+#check Frankl.PairFour.Form.fit
+#check Frankl.PairFour.Form.joined
+#check Frankl.PairCounting.equal_limit
+#check Frankl.PairCounting.fraction_eq
+#check Frankl.PairCounting.lower_level
+#check Frankl.PairCounting.size_eq
+#check Frankl.PairCounting.touch_layout
+#check Frankl.PairCounting.form_model
+#check Frankl.PairCounting.middle_iff
+#check Frankl.PairCounting.all_models
+#check Frankl.PairCounting.indexed_iff
+#check Frankl.PairCounting.codes_iff
+#check Frankl.PairCounting.indexed_count
+#check Frankl.PairCounting.number
+#check Frankl.PairCounting.singleton_hit
+#check Frankl.PairCounting.last_unique
+#check Frankl.PairCounting.distinct
+#check Frankl.PairCounting.examples_iff
+#check Frankl.PairCounting.counted
+#check Frankl.PairCounting.examples_match
+#check Frankl.PairCounting.all_projects
+#check Frankl.PairCounting.test
+#check Frankl.PairAll.no_empty
+#check Frankl.PairAll.all_nonempty
+#check Frankl.PairAll.two_singles
+#check Frankl.PairAll.small_iff
+#check Frankl.PairAll.small_fit
+#check Frankl.PairAll.small_count
+#check Frankl.PairAll.contained
+#check Frankl.PairAll.first_five
+#check Frankl.PairAll.small_required
+#check Frankl.PairAll.cheap
+#check Frankl.PairAll.gate_sub
+#check Frankl.PairAll.small_peak
+#check Frankl.PairAll.small_model
+#check Frankl.PairAll.small_failure
+#check Frankl.PairAll.small_class
+#check Frankl.PairAll.small_singles
+#check Frankl.PairAll.small_number
+#check Frankl.PairAll.small_list_iff
+#check Frankl.PairAll.small_closed
+#check Frankl.PairAll.Shape.closed
+#check Frankl.PairAll.required
+#check Frankl.PairAll.pure
+#check Frankl.PairAll.projection
+#check Frankl.PairAll.realizable
+#check Frankl.PairSecond.loss_pos
+#check Frankl.PairSecond.loss_double
+#check Frankl.PairSecond.loss_between
+#check Frankl.PairSecond.loss_price
+#check Frankl.PairSecond.lift_gaps
+#check Frankl.PairSecond.base_check
+#check Frankl.PairSecond.base_gaps
+#check Frankl.PairSecond.last_gaps
+#check Frankl.PairSecond.cost992
+#check Frankl.PairSecond.positions
+#check Frankl.PairSecond.stable_grid
+#check Frankl.PairSecond.narrow_of_cost
+#check Frankl.PairSecond.Narrow.units
+#check Frankl.PairSecond.Narrow.lower
+#check Frankl.PairSecond.Narrow.pattern
+#check Frankl.PairSecond.Narrow.parts
+#check Frankl.PairSecond.Parts.total
+#check Frankl.PairSecond.Parts.sizes
+#check Frankl.PairSecond.Narrow.rim_eq
+#check Frankl.PairSecond.sup_iff
+#check Frankl.PairSecond.sup_fit
+#check Frankl.PairSecond.sup_level
+#check Frankl.PairSecond.forced_member
+#check Frankl.PairSecond.Parts.rest
+#check Frankl.PairSecond.Parts.shape
+#check Frankl.PairSecond.Parts.selected
+#check Frankl.PairSecond.needed
+#check Frankl.PairSecond.upper_iff
+#check Frankl.PairSecond.Choice.cut
+#check Frankl.PairSecond.Choice.power
+#check Frankl.PairSecond.Choice.missing
+#check Frankl.PairSecond.Choice.volume
+#check Frankl.PairSecond.Choice.internal
+#check Frankl.PairSecond.Choice.external
+#check Frankl.PairSecond.Choice.unit
+#check Frankl.PairSecond.Choice.balanced
+#check Frankl.PairSecond.Choice.small
+#check Frankl.PairSecond.Choice.parts
+#check Frankl.PairSecond.Choice.boundary
+#check Frankl.PairSecond.Choice.test
+#check Frankl.PairSecond.Choice.count
+#check Frankl.PairSecond.pattern_iff
+#check Frankl.PairSecond.explicit
+#check Frankl.PairSecond.all_projections
+#check Frankl.PairSecond.fraction
+#check Frankl.PairSecondList.singletons
+#check Frankl.PairSecondList.recover
+#check Frankl.PairSecondList.recovered
+#check Frankl.PairSecondList.layout
+#check Frankl.PairSecondList.atSet_iff
+#check Frankl.PairSecondList.options_iff
+#check Frankl.PairSecondList.atSet_size
+#check Frankl.PairSecondList.options_size
+#check Frankl.PairSecondList.atPoint_iff
+#check Frankl.PairSecondList.labels_iff
+#check Frankl.PairSecondList.atPoint_size
+#check Frankl.PairSecondList.label_count
+#check Frankl.PairSecondList.values
+#check Frankl.PairSecondList.unique
+#check Frankl.PairSecondList.listed
+#check Frankl.PairSecondList.match_all
+#check Frankl.PairSecondList.count

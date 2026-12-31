@@ -4,6 +4,8 @@
 
 [流判据与有限见证（12 页英文稿）](../docs/frankl-flow-v1.pdf) · [TeX 源码](../docs/frankl-flow-v1.tex) · [复编与表格复算](verification.md#flow-preprint)
 
+[精确阈值](pair-optimum-zh.md) · [全维分类](pair-models-zh.md) · [十一列以内计数](pair-finite-zh.md) · [十二至十七列](pair-second-zh.md) · [Lean](../formal/Frankl/PairAll.lean) · [核验范围](verification.md#the-exact-fixed-pair-threshold)
+
 [固定两列的极值比例](pair-limit-zh.md) · [433/512 判据](pair-433-zh.md) · [Lean](../formal/Frankl/PairLargest.lean) · [流证书与二进制递推](check_pair_limit.py) · [验证范围](verification.md#the-fixed-pair-limits) · [Hexagon 2612.12137v1](https://hexagonmath.org/2612.12137v1)
 
 [固定两列的 217/256 判据](pair-density-zh.md) · [Lean](../formal/Frankl/PairDensity.lean) · [流证书核验](check_pair_density.py) · [核验范围](verification.md#the-217256-bound)

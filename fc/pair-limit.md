@@ -21,7 +21,7 @@ The largest possible failure fraction $|A|/2^{n-2}$ is nondecreasing in $n$. Its
 $$
  L\le R\le433/512,\qquad 0\le R-L<0.0009591 .
 $$
-The estimates here leave open whether $R=L$.
+The [sharp threshold proof](pair-optimum.md) gives $R=L$ and exact counts for every dimension.
 
 ## 1. A smaller weight criterion
 

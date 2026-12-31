@@ -1,0 +1,46 @@
+Rational interval checks and least positive minima
+constant 3856 55/512
+affine 2345 29697/524288
+small 657 1/64
+individual 496 27/320
+principal 9 1987039/3200000000
+profile 1489 1/1536
+direction 8 7925203/61440000000
+triple 1550 1/1024
+Total intervals 10410
+Marks 2 tested 2 from 0 rows, failures 1 verified FC flows 1
+Marks 3 tested 3 from 1 rows, failures 1 verified FC flows 2
+Marks 4 tested 5 from 3 rows, failures 1 verified FC flows 4
+Marks 5 tested 37 from 6 rows, failures 3 verified FC flows 34
+Marks 6 tested 697 from 13 rows, failures 6 verified FC flows 691
+Marks 7 tested 242825 from 27 rows, failures 30 verified FC flows 0
+Distinct auxiliary systems solved 589
+Marks and maximum failure counts
+2 0
+3 1
+4 3
+5 6
+6 13
+7 27
+8 54
+9 108
+10 216
+11 432
+12 865
+13 1730
+14 3460
+15 6920
+16 13840
+17 27680
+18 55361
+19 110722
+20 221444
+21 442889
+22 885778
+23 1771556
+24 3543113
+32 907037008
+64 3895694286329792700
+128 71862875489338264595523332591572346034
+162 1234594800092911372476669525942936605744868821884
+Failure witnesses verified for the binary construction on 5 through 13 marks

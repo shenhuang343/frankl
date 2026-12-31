@@ -678,3 +678,42 @@ python3 -IBS fc/check_pair_limit.py | diff -u fc/check_pair_limit.txt -
 ```
 
 The Python 3.10+ check exhausts the earlier binary counts through dimension 19 and checks both recurrence endpoints against direct bit imbalances through dimension 160. All interval comparisons are rational. The printed decimal endpoints are rounded for display. For five through twelve marks it checks union closure by pairs and supplies integer certificates of failure using the existing multiplier and verification routines. On the sufficient side it checks flows on all 149 allowed inputs through six marks and 26 deterministic selections through twelve, with examples of all five weight choices. Only the small range is exhaustive. No script is needed by the Lean proofs.
+
+## The exact fixed-pair threshold
+
+[Proof](pair-optimum.md) · [中文](pair-optimum-zh.md) · [Script](check_pair_optimum.py) · [Output](check_pair_optimum.txt)
+
+There are 139 selected statements in `Frankl.PairOpt` on maximal weights and minimal violations, 96 in `Frankl.PairThree` on the three fixed coordinates and 34 in `Frankl.PairSharp` on the sharp threshold. The proof uses the locally proved edge and second moment estimates. [Lean proves the count for every number of marks](../formal/Frankl/PairSharpCount.lean). Both the [sufficient condition](../formal/Frankl/PairSharpDensity.lean) and [the full range of failures](../formal/Frankl/PairSharpRange.lean) are included.
+
+```sh
+set -eo pipefail
+python3 -IBS fc/check_pair_optimum.py | diff -u fc/check_pair_optimum.txt -
+```
+
+The Python 3.10+ program checks 10,410 rational intervals, counting pieces from different inequalities separately, with a lower bound obtained from nine doubling steps. It also enumerates every pure input with at least the extremal number of rows on two through seven marks, including inputs without union closure. It solves the auxiliary inequalities by exact policy iteration and checks the principal tests. At seven marks, with no nonzero principal test, the constant auxiliary floor suffices. The finite test reduction only needs to be sufficient where the missing upper fractions do not exceed a third. Through six marks all verdicts are also checked with `solve.py` and `verify.py`. At seven marks this extra check applies to all 30 failures, with no claim of separately verifying flows on all other inputs. Every observed failure is matched to the explicit list. Separately the program compares the integer floor formula with finer brackets through 162 marks and checks explicit binary failure certificates through 13 marks.
+
+## Projections at the maximum
+
+[Classification](pair-models.md) · [Finite cases](pair-finite.md) · [中文](pair-models-zh.md) · [Script](check_pair_models.py) · [Output](check_pair_models.txt)
+
+The selected statements cover `Frankl.PairMorphology` (37), `Frankl.PairUnique` (13), `Frankl.PairEnumeration` (16), `Frankl.PairFinite` (26), `Frankl.PairFour` (27), `Frankl.PairCounting` (20) and `Frankl.PairAll` (24). The kernel evaluates the finite split tests directly. [Realizability](../formal/Frankl/PairAll.lean) uses an infinite supply of labels and finite extensions. The classification concerns the projected rows. A particular larger prescription can have the same projection and still be complete.
+
+```sh
+set -eo pipefail
+python3 -IBS fc/check_pair_models.py | diff -u fc/check_pair_models.txt -
+```
+
+The script checks 1,305 more interval pieces using the rational routines above, examines 2,829 triples with at most two fixed directions, and computes all nine split bounds in the upper section. It constructs 25,425 labelled projections as bit masks across seven through eleven marks and checks sizes and distinctness. Exhaustiveness in this range is proved in Lean. The script does not enumerate all possible prescriptions above seven marks. Neither Python program is called by Lean.
+
+## Twelve through seventeen marks
+
+[Proof](pair-second.md) · [中文](pair-second-zh.md) · [Script](check_pair_second.py) · [Output](check_pair_second.txt)
+
+The 45 selected statements in `Frankl.PairSecond` and 17 in `Frankl.PairSecondList` use [an even and odd recursion](../formal/Frankl/PairSplitLoss.lean) and 32 initial split checks. They give an [explicit list](../formal/Frankl/PairSecondModel.lean) and prove that [the labels count the projections exactly](../formal/Frankl/PairSecondCount.lean). The six numerical totals are evaluated by the Lean kernel.
+
+```sh
+set -eo pipefail
+python3 -IBS fc/check_pair_second.py | diff -u fc/check_pair_second.txt -
+```
+
+The script checks every directional split at each of the six dimensions directly. It uses the stabilizers of the coordinate parts to rederive the counts and compares every table entry with both language versions. It builds every projected family on twelve and thirteen marks and verifies distinctness using bit masks. Across the full range it reconstructs one potential and a multiplier certificate for each of the 15 permutation classes, using inclusion-exclusion to compute the imbalances and `verify.py` to check the resulting negative certificates by direct reconstruction. The subdivision by permutation type is given by the written argument and checked in Python. Lean proves the total count without quotienting by permutations.

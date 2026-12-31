@@ -1,0 +1,13 @@
+Dimension 9 omissions 31 admissible split sizes 0 15
+Dimension 10 omissions 62 admissible split sizes 0 30 31
+Dimension 11 omissions 124 admissible split sizes 0 60 62
+Dimension 12 omissions 248 admissible split sizes 0 120 124
+Dimension 13 omissions 496 admissible split sizes 0 240 248
+Dimension 14 omissions 992 admissible split sizes 0 480 496
+Marks, counts at intersection 0 1 2, total, certificates verified
+12 0 0 12600 12600 1
+13 0 69300 138600 207900 2
+14 83160 831600 831600 1746360 3
+15 1081080 5405400 3603600 10090080 3
+16 7567560 25225200 12612600 45405360 3
+17 37837800 94594500 37837800 170270100 3

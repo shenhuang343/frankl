@@ -1,0 +1,5 @@
+Additional rational intervals 1305
+Three fixed directions, scaled sizes [64]
+Other cases tested 2829 passing first split 24 survivors [(2, 80, 16, 86)]
+Split bounds at size 16 [64, 70, 72, 74, 72, 74, 72, 70, 64]
+Distinct projections at 7 through 11 marks [30, 300, 1575, 5880, 17640] total 25425
