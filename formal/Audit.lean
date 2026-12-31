@@ -14929,3 +14929,894 @@ import Frankl
 #check Frankl.PairSecondList.listed
 #check Frankl.PairSecondList.match_all
 #check Frankl.PairSecondList.count
+
+#print axioms Frankl.NearQuarter.line30
+#print axioms Frankl.NearQuarter.line33
+#print axioms Frankl.NearQuarter.line50
+#print axioms Frankl.NearQuarter.line65
+#print axioms Frankl.NearQuarter.line89
+#print axioms Frankl.NearQuarter.line94
+#print axioms Frankl.NearQuarter.line113
+#print axioms Frankl.NearQuarter.line164
+#print axioms Frankl.NearQuarter.line195
+#print axioms Frankl.NearQuarter.line216
+#print axioms Frankl.NearQuarter.line225
+#print axioms Frankl.NearQuarter.line326
+#print axioms Frankl.NearQuarter.pay01x1
+#print axioms Frankl.NearQuarter.pay01x2
+#print axioms Frankl.NearQuarter.pay01x3
+#print axioms Frankl.NearQuarter.pay01x4
+#print axioms Frankl.NearQuarter.pay01x5
+#print axioms Frankl.NearQuarter.pay01x6
+#print axioms Frankl.NearQuarter.pay01x7
+#print axioms Frankl.NearQuarter.pay01x8
+#print axioms Frankl.NearQuarter.pay01x9
+#print axioms Frankl.NearQuarter.pay01x10
+#print axioms Frankl.NearQuarter.pay01x11
+#print axioms Frankl.NearQuarter.pay01x12
+#print axioms Frankl.NearQuarter.pay01x13
+#print axioms Frankl.NearQuarter.pay01x14
+#print axioms Frankl.NearQuarter.pay01x15
+#print axioms Frankl.NearQuarter.pay01x16
+#print axioms Frankl.NearQuarter.pay01x17
+#print axioms Frankl.NearQuarter.pay01x18
+#print axioms Frankl.NearQuarter.pay01x19
+#print axioms Frankl.NearQuarter.pay01x20
+#print axioms Frankl.NearQuarter.pay01x21
+#print axioms Frankl.NearQuarter.pay01x22
+#print axioms Frankl.NearQuarter.pay01x23
+#print axioms Frankl.NearQuarter.pay01x24
+#print axioms Frankl.NearQuarter.pay01x25
+#print axioms Frankl.NearQuarter.pay01x26
+#print axioms Frankl.NearQuarter.pay01x27
+#print axioms Frankl.NearQuarter.pay01x28
+#print axioms Frankl.NearQuarter.pay01x29
+#print axioms Frankl.NearQuarter.pay01x30
+#print axioms Frankl.NearQuarter.pay01x31
+#print axioms Frankl.NearQuarter.pay01x32
+#print axioms Frankl.NearQuarter.pay01x33
+#print axioms Frankl.NearQuarter.pay01x34
+#print axioms Frankl.NearQuarter.pay01x35
+#print axioms Frankl.NearQuarter.pay01x36
+#print axioms Frankl.NearQuarter.block01
+#print axioms Frankl.NearQuarter.pay02x1
+#print axioms Frankl.NearQuarter.pay02x2
+#print axioms Frankl.NearQuarter.pay02x3
+#print axioms Frankl.NearQuarter.pay02x4
+#print axioms Frankl.NearQuarter.pay02x5
+#print axioms Frankl.NearQuarter.pay02x6
+#print axioms Frankl.NearQuarter.pay02x7
+#print axioms Frankl.NearQuarter.pay02x8
+#print axioms Frankl.NearQuarter.pay02x9
+#print axioms Frankl.NearQuarter.pay02x10
+#print axioms Frankl.NearQuarter.pay02x11
+#print axioms Frankl.NearQuarter.pay02x12
+#print axioms Frankl.NearQuarter.pay02x13
+#print axioms Frankl.NearQuarter.pay02x14
+#print axioms Frankl.NearQuarter.pay02x15
+#print axioms Frankl.NearQuarter.pay02x16
+#print axioms Frankl.NearQuarter.pay02x17
+#print axioms Frankl.NearQuarter.pay02x18
+#print axioms Frankl.NearQuarter.pay02x19
+#print axioms Frankl.NearQuarter.pay02x20
+#print axioms Frankl.NearQuarter.pay02x21
+#print axioms Frankl.NearQuarter.pay02x22
+#print axioms Frankl.NearQuarter.pay02x23
+#print axioms Frankl.NearQuarter.pay02x24
+#print axioms Frankl.NearQuarter.pay02x25
+#print axioms Frankl.NearQuarter.pay02x26
+#print axioms Frankl.NearQuarter.pay02x27
+#print axioms Frankl.NearQuarter.pay02x28
+#print axioms Frankl.NearQuarter.pay02x29
+#print axioms Frankl.NearQuarter.pay02x30
+#print axioms Frankl.NearQuarter.pay02x31
+#print axioms Frankl.NearQuarter.pay02x32
+#print axioms Frankl.NearQuarter.pay02x33
+#print axioms Frankl.NearQuarter.pay02x34
+#print axioms Frankl.NearQuarter.pay02x35
+#print axioms Frankl.NearQuarter.pay02x36
+#print axioms Frankl.NearQuarter.pay02x37
+#print axioms Frankl.NearQuarter.pay02x38
+#print axioms Frankl.NearQuarter.pay02x39
+#print axioms Frankl.NearQuarter.pay02x40
+#print axioms Frankl.NearQuarter.pay02x41
+#print axioms Frankl.NearQuarter.pay02x42
+#print axioms Frankl.NearQuarter.pay02x43
+#print axioms Frankl.NearQuarter.pay02x44
+#print axioms Frankl.NearQuarter.pay02x45
+#print axioms Frankl.NearQuarter.pay02x46
+#print axioms Frankl.NearQuarter.pay02x47
+#print axioms Frankl.NearQuarter.pay02x48
+#print axioms Frankl.NearQuarter.pay02x49
+#print axioms Frankl.NearQuarter.pay02x50
+#print axioms Frankl.NearQuarter.pay02x51
+#print axioms Frankl.NearQuarter.pay02x52
+#print axioms Frankl.NearQuarter.pay02x53
+#print axioms Frankl.NearQuarter.pay02x54
+#print axioms Frankl.NearQuarter.pay02x55
+#print axioms Frankl.NearQuarter.pay02x56
+#print axioms Frankl.NearQuarter.pay02x57
+#print axioms Frankl.NearQuarter.pay02x58
+#print axioms Frankl.NearQuarter.pay02x59
+#print axioms Frankl.NearQuarter.block02
+#print axioms Frankl.NearQuarter.pay03x1
+#print axioms Frankl.NearQuarter.pay03x2
+#print axioms Frankl.NearQuarter.pay03x3
+#print axioms Frankl.NearQuarter.pay03x4
+#print axioms Frankl.NearQuarter.pay03x5
+#print axioms Frankl.NearQuarter.pay03x6
+#print axioms Frankl.NearQuarter.pay03x7
+#print axioms Frankl.NearQuarter.pay03x8
+#print axioms Frankl.NearQuarter.pay03x9
+#print axioms Frankl.NearQuarter.pay03x10
+#print axioms Frankl.NearQuarter.pay03x11
+#print axioms Frankl.NearQuarter.pay03x12
+#print axioms Frankl.NearQuarter.pay03x13
+#print axioms Frankl.NearQuarter.pay03x14
+#print axioms Frankl.NearQuarter.pay03x15
+#print axioms Frankl.NearQuarter.pay03x16
+#print axioms Frankl.NearQuarter.pay03x17
+#print axioms Frankl.NearQuarter.pay03x18
+#print axioms Frankl.NearQuarter.pay03x19
+#print axioms Frankl.NearQuarter.pay03x20
+#print axioms Frankl.NearQuarter.pay03x21
+#print axioms Frankl.NearQuarter.pay03x22
+#print axioms Frankl.NearQuarter.pay03x23
+#print axioms Frankl.NearQuarter.pay03x24
+#print axioms Frankl.NearQuarter.pay03x25
+#print axioms Frankl.NearQuarter.pay03x26
+#print axioms Frankl.NearQuarter.pay03x27
+#print axioms Frankl.NearQuarter.pay03x28
+#print axioms Frankl.NearQuarter.pay03x29
+#print axioms Frankl.NearQuarter.pay03x30
+#print axioms Frankl.NearQuarter.pay03x31
+#print axioms Frankl.NearQuarter.pay03x32
+#print axioms Frankl.NearQuarter.pay03x33
+#print axioms Frankl.NearQuarter.pay03x34
+#print axioms Frankl.NearQuarter.pay03x35
+#print axioms Frankl.NearQuarter.pay03x36
+#print axioms Frankl.NearQuarter.pay03x37
+#print axioms Frankl.NearQuarter.pay03x38
+#print axioms Frankl.NearQuarter.pay03x39
+#print axioms Frankl.NearQuarter.pay03x40
+#print axioms Frankl.NearQuarter.pay03x41
+#print axioms Frankl.NearQuarter.pay03x42
+#print axioms Frankl.NearQuarter.pay03x43
+#print axioms Frankl.NearQuarter.pay03x44
+#print axioms Frankl.NearQuarter.pay03x45
+#print axioms Frankl.NearQuarter.pay03x46
+#print axioms Frankl.NearQuarter.pay03x47
+#print axioms Frankl.NearQuarter.pay03x48
+#print axioms Frankl.NearQuarter.pay03x49
+#print axioms Frankl.NearQuarter.pay03x50
+#print axioms Frankl.NearQuarter.pay03x51
+#print axioms Frankl.NearQuarter.pay03x52
+#print axioms Frankl.NearQuarter.pay03x53
+#print axioms Frankl.NearQuarter.pay03x54
+#print axioms Frankl.NearQuarter.pay03x55
+#print axioms Frankl.NearQuarter.pay03x56
+#print axioms Frankl.NearQuarter.pay03x57
+#print axioms Frankl.NearQuarter.pay03x58
+#print axioms Frankl.NearQuarter.pay03x59
+#print axioms Frankl.NearQuarter.pay03x60
+#print axioms Frankl.NearQuarter.pay03x61
+#print axioms Frankl.NearQuarter.pay03x62
+#print axioms Frankl.NearQuarter.pay03x63
+#print axioms Frankl.NearQuarter.pay03x64
+#print axioms Frankl.NearQuarter.pay03x65
+#print axioms Frankl.NearQuarter.block03
+#print axioms Frankl.NearQuarter.pay11x1
+#print axioms Frankl.NearQuarter.pay11x2
+#print axioms Frankl.NearQuarter.pay11x3
+#print axioms Frankl.NearQuarter.pay11x4
+#print axioms Frankl.NearQuarter.pay11x5
+#print axioms Frankl.NearQuarter.pay11x6
+#print axioms Frankl.NearQuarter.pay11x7
+#print axioms Frankl.NearQuarter.pay11x8
+#print axioms Frankl.NearQuarter.pay11x9
+#print axioms Frankl.NearQuarter.pay11x10
+#print axioms Frankl.NearQuarter.pay11x11
+#print axioms Frankl.NearQuarter.pay11x12
+#print axioms Frankl.NearQuarter.block11
+#print axioms Frankl.NearQuarter.pay12x1
+#print axioms Frankl.NearQuarter.pay12x2
+#print axioms Frankl.NearQuarter.pay12x3
+#print axioms Frankl.NearQuarter.pay12x4
+#print axioms Frankl.NearQuarter.pay12x5
+#print axioms Frankl.NearQuarter.pay12x6
+#print axioms Frankl.NearQuarter.pay12x7
+#print axioms Frankl.NearQuarter.pay12x8
+#print axioms Frankl.NearQuarter.pay12x9
+#print axioms Frankl.NearQuarter.pay12x10
+#print axioms Frankl.NearQuarter.pay12x11
+#print axioms Frankl.NearQuarter.pay12x12
+#print axioms Frankl.NearQuarter.pay12x13
+#print axioms Frankl.NearQuarter.pay12x14
+#print axioms Frankl.NearQuarter.pay12x15
+#print axioms Frankl.NearQuarter.pay12x16
+#print axioms Frankl.NearQuarter.block12
+#print axioms Frankl.NearQuarter.pay13x1
+#print axioms Frankl.NearQuarter.pay13x2
+#print axioms Frankl.NearQuarter.pay13x3
+#print axioms Frankl.NearQuarter.pay13x4
+#print axioms Frankl.NearQuarter.pay13x5
+#print axioms Frankl.NearQuarter.pay13x6
+#print axioms Frankl.NearQuarter.pay13x7
+#print axioms Frankl.NearQuarter.pay13x8
+#print axioms Frankl.NearQuarter.pay13x9
+#print axioms Frankl.NearQuarter.block13
+#print axioms Frankl.NearQuarter.pay21x1
+#print axioms Frankl.NearQuarter.pay21x2
+#print axioms Frankl.NearQuarter.pay21x3
+#print axioms Frankl.NearQuarter.pay21x4
+#print axioms Frankl.NearQuarter.pay21x5
+#print axioms Frankl.NearQuarter.pay21x6
+#print axioms Frankl.NearQuarter.pay21x7
+#print axioms Frankl.NearQuarter.pay21x8
+#print axioms Frankl.NearQuarter.pay21x9
+#print axioms Frankl.NearQuarter.pay21x10
+#print axioms Frankl.NearQuarter.pay21x11
+#print axioms Frankl.NearQuarter.pay21x12
+#print axioms Frankl.NearQuarter.pay21x13
+#print axioms Frankl.NearQuarter.pay21x14
+#print axioms Frankl.NearQuarter.pay21x15
+#print axioms Frankl.NearQuarter.pay21x16
+#print axioms Frankl.NearQuarter.pay21x17
+#print axioms Frankl.NearQuarter.pay21x18
+#print axioms Frankl.NearQuarter.pay21x19
+#print axioms Frankl.NearQuarter.pay21x20
+#print axioms Frankl.NearQuarter.block21
+#print axioms Frankl.NearQuarter.pay22x1
+#print axioms Frankl.NearQuarter.pay22x2
+#print axioms Frankl.NearQuarter.pay22x3
+#print axioms Frankl.NearQuarter.pay22x4
+#print axioms Frankl.NearQuarter.pay22x5
+#print axioms Frankl.NearQuarter.pay22x6
+#print axioms Frankl.NearQuarter.pay22x7
+#print axioms Frankl.NearQuarter.pay22x8
+#print axioms Frankl.NearQuarter.pay22x9
+#print axioms Frankl.NearQuarter.pay22x10
+#print axioms Frankl.NearQuarter.pay22x11
+#print axioms Frankl.NearQuarter.pay22x12
+#print axioms Frankl.NearQuarter.pay22x13
+#print axioms Frankl.NearQuarter.pay22x14
+#print axioms Frankl.NearQuarter.pay22x15
+#print axioms Frankl.NearQuarter.pay22x16
+#print axioms Frankl.NearQuarter.pay22x17
+#print axioms Frankl.NearQuarter.pay22x18
+#print axioms Frankl.NearQuarter.pay22x19
+#print axioms Frankl.NearQuarter.pay22x20
+#print axioms Frankl.NearQuarter.pay22x21
+#print axioms Frankl.NearQuarter.pay22x22
+#print axioms Frankl.NearQuarter.pay22x23
+#print axioms Frankl.NearQuarter.pay22x24
+#print axioms Frankl.NearQuarter.pay22x25
+#print axioms Frankl.NearQuarter.pay22x26
+#print axioms Frankl.NearQuarter.pay22x27
+#print axioms Frankl.NearQuarter.pay22x28
+#print axioms Frankl.NearQuarter.pay22x29
+#print axioms Frankl.NearQuarter.pay22x30
+#print axioms Frankl.NearQuarter.pay22x31
+#print axioms Frankl.NearQuarter.pay22x32
+#print axioms Frankl.NearQuarter.pay22x33
+#print axioms Frankl.NearQuarter.pay22x34
+#print axioms Frankl.NearQuarter.pay22x35
+#print axioms Frankl.NearQuarter.pay22x36
+#print axioms Frankl.NearQuarter.pay22x37
+#print axioms Frankl.NearQuarter.pay22x38
+#print axioms Frankl.NearQuarter.pay22x39
+#print axioms Frankl.NearQuarter.pay22x40
+#print axioms Frankl.NearQuarter.pay22x41
+#print axioms Frankl.NearQuarter.pay22x42
+#print axioms Frankl.NearQuarter.pay22x43
+#print axioms Frankl.NearQuarter.pay22x44
+#print axioms Frankl.NearQuarter.pay22x45
+#print axioms Frankl.NearQuarter.pay22x46
+#print axioms Frankl.NearQuarter.block22
+#print axioms Frankl.NearQuarter.pay23x1
+#print axioms Frankl.NearQuarter.pay23x2
+#print axioms Frankl.NearQuarter.pay23x3
+#print axioms Frankl.NearQuarter.pay23x4
+#print axioms Frankl.NearQuarter.pay23x5
+#print axioms Frankl.NearQuarter.pay23x6
+#print axioms Frankl.NearQuarter.pay23x7
+#print axioms Frankl.NearQuarter.pay23x8
+#print axioms Frankl.NearQuarter.pay23x9
+#print axioms Frankl.NearQuarter.pay23x10
+#print axioms Frankl.NearQuarter.pay23x11
+#print axioms Frankl.NearQuarter.pay23x12
+#print axioms Frankl.NearQuarter.pay23x13
+#print axioms Frankl.NearQuarter.pay23x14
+#print axioms Frankl.NearQuarter.pay23x15
+#print axioms Frankl.NearQuarter.pay23x16
+#print axioms Frankl.NearQuarter.pay23x17
+#print axioms Frankl.NearQuarter.pay23x18
+#print axioms Frankl.NearQuarter.pay23x19
+#print axioms Frankl.NearQuarter.pay23x20
+#print axioms Frankl.NearQuarter.pay23x21
+#print axioms Frankl.NearQuarter.pay23x22
+#print axioms Frankl.NearQuarter.pay23x23
+#print axioms Frankl.NearQuarter.pay23x24
+#print axioms Frankl.NearQuarter.pay23x25
+#print axioms Frankl.NearQuarter.pay23x26
+#print axioms Frankl.NearQuarter.pay23x27
+#print axioms Frankl.NearQuarter.pay23x28
+#print axioms Frankl.NearQuarter.pay23x29
+#print axioms Frankl.NearQuarter.pay23x30
+#print axioms Frankl.NearQuarter.block23
+#print axioms Frankl.NearQuarter.pay24x1
+#print axioms Frankl.NearQuarter.block24
+#print axioms Frankl.NearQuarter.gap_cross
+#print axioms Frankl.NearQuarter.edge_limits
+#print axioms Frankl.NearQuarter.other_mass
+#print axioms Frankl.NearQuarter.two_gap
+#print axioms Frankl.NearQuarter.strengthened
+#print axioms Frankl.NearQuarter.two_reflected
+#print axioms Frankl.NearQuarter.div_maximum
+#print axioms Frankl.NearQuarter.two_energy
+#print axioms Frankl.NearQuarter.elementary
+#print axioms Frankl.NearQuarter.square_budget
+#print axioms Frankl.NearQuarter.side_energies
+#print axioms Frankl.NearQuarter.near_middle
+#print axioms Frankl.NearQuarter.add_directions
+#print axioms Frankl.NearQuarter.density_profile
+#print axioms Frankl.NearQuarter.cut_sides
+#print axioms Frankl.NearQuarter.find_shape
+#print axioms Frankl.NearQuarter.Shape.ranges
+#print axioms Frankl.NearQuarter.Shape.squares
+#print axioms Frankl.NearQuarter.singleton_bound
+#print axioms Frankl.NearQuarter.two_cost
+#print axioms Frankl.NearQuarter.singles_at_two
+#print axioms Frankl.NearQuarter.tilted_le
+#print axioms Frankl.NearQuarter.pair_tilted
+#print axioms Frankl.NearQuarter.two_cols
+#print axioms Frankl.NearQuarter.rest_tilted
+#print axioms Frankl.NearQuarter.deleted_series
+#print axioms Frankl.NearQuarter.scale_series
+#print axioms Frankl.NearQuarter.both_series
+#print axioms Frankl.NearQuarter.extend_step
+#print axioms Frankl.NearQuarter.relax_series
+#print axioms Frankl.NearQuarter.original_series
+#print axioms Frankl.NearQuarter.upper_difference
+#print axioms Frankl.NearQuarter.upper_raw
+#print axioms Frankl.NearQuarter.upper_pair
+#print axioms Frankl.NearQuarter.Counts.cost
+#print axioms Frankl.NearQuarter.Counts.balance
+#print axioms Frankl.NearQuarter.Counts.terms
+#print axioms Frankl.NearQuarter.Shortfall.price_ceiling
+#print axioms Frankl.NearQuarter.Shortfall.basic
+#print axioms Frankl.NearQuarter.Shortfall.fixed
+#print axioms Frankl.NearQuarter.Shortfall.range_h
+#print axioms Frankl.NearQuarter.Shortfall.range_s
+#print axioms Frankl.NearQuarter.Shortfall.top_limit
+#print axioms Frankl.NearQuarter.fourfold
+#print axioms Frankl.NearQuarter.Shortfall.large_unsaturated
+#print axioms Frankl.NearQuarter.Shortfall.assign
+#print axioms Frankl.NearQuarter.allowance_le
+#print axioms Frankl.NearQuarter.Allocated.closed
+#print axioms Frankl.NearQuarter.Allocated.when_high
+#print axioms Frankl.NearQuarter.Allocated.tail
+#print axioms Frankl.NearQuarter.Allocated.main_change
+#print axioms Frankl.NearQuarter.Allocated.change
+#print axioms Frankl.NearQuarter.Allocated.z_bound
+#print axioms Frankl.NearQuarter.Allocated.full_series
+#print axioms Frankl.NearQuarter.Allocated.r_bound
+#print axioms Frankl.NearQuarter.Allocated.regular
+#print axioms Frankl.NearQuarter.Allocated.lower_pair
+#print axioms Frankl.NearQuarter.shift_series
+#print axioms Frankl.NearQuarter.Allocated.capped_slices
+#print axioms Frankl.NearQuarter.Allocated.restricted
+#print axioms Frankl.NearQuarter.Allocated.top
+#print axioms Frankl.NearQuarter.Allocated.bill
+#print axioms Frankl.NearQuarter.Allocated.bonuses
+#print axioms Frankl.NearQuarter.Allocated.active
+#print axioms Frankl.NearQuarter.Allocated.inactive
+#print axioms Frankl.NearQuarter.Allocated.combined
+#print axioms Frankl.NearQuarter.Allocated.upper_two
+#print axioms Frankl.NearQuarter.sum_prices
+#print axioms Frankl.NearQuarter.sum_peak
+#print axioms Frankl.NearQuarter.sum_bound
+#print axioms Frankl.NearQuarter.sum_second
+#print axioms Frankl.NearQuarter.Allocated.margin
+#print axioms Frankl.NearQuarter.Allocated.sheet
+#print axioms Frankl.NearQuarter.Allocated.smaller
+#print axioms Frankl.NearQuarter.Allocated.bigger
+#print axioms Frankl.NearQuarter.enlarge_peak
+#print axioms Frankl.NearQuarter.change_step
+#print axioms Frankl.NearQuarter.first_estimates
+#print axioms Frankl.NearQuarter.next_estimates
+#print axioms Frankl.NearQuarter.last_estimates
+#print axioms Frankl.NearQuarter.shrink_many
+#print axioms Frankl.NearQuarter.shrink_first
+#print axioms Frankl.NearQuarter.shrink_next
+#print axioms Frankl.NearQuarter.Allocated.remainder
+#print axioms Frankl.NearQuarter.Allocated.average
+#print axioms Frankl.NearQuarter.select_sample
+#print axioms Frankl.NearQuarter.small_rounding
+#print axioms Frankl.NearQuarter.least_ground
+#print axioms Frankl.NearQuarter.sample_on
+#print axioms Frankl.NearQuarter.minimal_sample
+#print axioms Frankl.NearQuarter.Sample.column
+#print axioms Frankl.NearQuarter.Sample.floor
+#print axioms Frankl.NearQuarter.Sample.count
+#print axioms Frankl.NearQuarter.Sample.own
+#print axioms Frankl.NearQuarter.Sample.rows_zero
+#print axioms Frankl.NearQuarter.PairOfFaces.lower
+#print axioms Frankl.NearQuarter.PairOfFaces.lift
+#print axioms Frankl.NearQuarter.PairOfFaces.upper
+#print axioms Frankl.NearQuarter.PairOfFaces.occurrences
+#print axioms Frankl.NearQuarter.PairOfFaces.include_low
+#print axioms Frankl.NearQuarter.PairOfFaces.extra
+#print axioms Frankl.NearQuarter.PairOfFaces.closures
+#print axioms Frankl.NearQuarter.PairOfFaces.charge
+#print axioms Frankl.NearQuarter.Sample.gives
+#print axioms Frankl.NearQuarter.threshold_delete
+#print axioms Frankl.NearQuarter.least_clean
+#print axioms Frankl.NearQuarter.clean_sample
+#print axioms Frankl.NearQuarter.free_count
+#print axioms Frankl.NearQuarter.restore_density
+#print axioms Frankl.NearQuarter.Sample.sufficient
+#print axioms Frankl.NearQuarter.Sample.incompatible
+#print axioms Frankl.NearQuarter.gap_from_tests
+#print axioms Frankl.NearQuarter.Allocated.first_range
+#print axioms Frankl.NearQuarter.Allocated.next_range
+#print axioms Frankl.NearQuarter.Allocated.last_range
+#print axioms Frankl.NearQuarter.Allocated.impossible
+#print axioms Frankl.NearQuarter.Counts.weighted
+#print axioms Frankl.NearQuarter.Sample.faces
+#print axioms Frankl.NearQuarter.Sample.complete
+#print axioms Frankl.NearQuarter.prescribed
+#print axioms Frankl.NearQuarter.generated
+#print axioms Frankl.NearQuarter.sparse
+#print axioms Frankl.NearQuarter.strict_without_empty
+#print axioms Frankl.NearQuarter.jump
+#print axioms Frankl.NearQuarter.strict_gap
+#print axioms Frankl.NearQuarter.spectrum
+#print axioms Frankl.NearQuarter.classification
+#print axioms Frankl.NearQuarter.strict_clean
+#print axioms Frankl.NearQuarter.strict_interval
+#check Frankl.NearQuarter.line30
+#check Frankl.NearQuarter.line33
+#check Frankl.NearQuarter.line50
+#check Frankl.NearQuarter.line65
+#check Frankl.NearQuarter.line89
+#check Frankl.NearQuarter.line94
+#check Frankl.NearQuarter.line113
+#check Frankl.NearQuarter.line164
+#check Frankl.NearQuarter.line195
+#check Frankl.NearQuarter.line216
+#check Frankl.NearQuarter.line225
+#check Frankl.NearQuarter.line326
+#check Frankl.NearQuarter.pay01x1
+#check Frankl.NearQuarter.pay01x2
+#check Frankl.NearQuarter.pay01x3
+#check Frankl.NearQuarter.pay01x4
+#check Frankl.NearQuarter.pay01x5
+#check Frankl.NearQuarter.pay01x6
+#check Frankl.NearQuarter.pay01x7
+#check Frankl.NearQuarter.pay01x8
+#check Frankl.NearQuarter.pay01x9
+#check Frankl.NearQuarter.pay01x10
+#check Frankl.NearQuarter.pay01x11
+#check Frankl.NearQuarter.pay01x12
+#check Frankl.NearQuarter.pay01x13
+#check Frankl.NearQuarter.pay01x14
+#check Frankl.NearQuarter.pay01x15
+#check Frankl.NearQuarter.pay01x16
+#check Frankl.NearQuarter.pay01x17
+#check Frankl.NearQuarter.pay01x18
+#check Frankl.NearQuarter.pay01x19
+#check Frankl.NearQuarter.pay01x20
+#check Frankl.NearQuarter.pay01x21
+#check Frankl.NearQuarter.pay01x22
+#check Frankl.NearQuarter.pay01x23
+#check Frankl.NearQuarter.pay01x24
+#check Frankl.NearQuarter.pay01x25
+#check Frankl.NearQuarter.pay01x26
+#check Frankl.NearQuarter.pay01x27
+#check Frankl.NearQuarter.pay01x28
+#check Frankl.NearQuarter.pay01x29
+#check Frankl.NearQuarter.pay01x30
+#check Frankl.NearQuarter.pay01x31
+#check Frankl.NearQuarter.pay01x32
+#check Frankl.NearQuarter.pay01x33
+#check Frankl.NearQuarter.pay01x34
+#check Frankl.NearQuarter.pay01x35
+#check Frankl.NearQuarter.pay01x36
+#check Frankl.NearQuarter.block01
+#check Frankl.NearQuarter.pay02x1
+#check Frankl.NearQuarter.pay02x2
+#check Frankl.NearQuarter.pay02x3
+#check Frankl.NearQuarter.pay02x4
+#check Frankl.NearQuarter.pay02x5
+#check Frankl.NearQuarter.pay02x6
+#check Frankl.NearQuarter.pay02x7
+#check Frankl.NearQuarter.pay02x8
+#check Frankl.NearQuarter.pay02x9
+#check Frankl.NearQuarter.pay02x10
+#check Frankl.NearQuarter.pay02x11
+#check Frankl.NearQuarter.pay02x12
+#check Frankl.NearQuarter.pay02x13
+#check Frankl.NearQuarter.pay02x14
+#check Frankl.NearQuarter.pay02x15
+#check Frankl.NearQuarter.pay02x16
+#check Frankl.NearQuarter.pay02x17
+#check Frankl.NearQuarter.pay02x18
+#check Frankl.NearQuarter.pay02x19
+#check Frankl.NearQuarter.pay02x20
+#check Frankl.NearQuarter.pay02x21
+#check Frankl.NearQuarter.pay02x22
+#check Frankl.NearQuarter.pay02x23
+#check Frankl.NearQuarter.pay02x24
+#check Frankl.NearQuarter.pay02x25
+#check Frankl.NearQuarter.pay02x26
+#check Frankl.NearQuarter.pay02x27
+#check Frankl.NearQuarter.pay02x28
+#check Frankl.NearQuarter.pay02x29
+#check Frankl.NearQuarter.pay02x30
+#check Frankl.NearQuarter.pay02x31
+#check Frankl.NearQuarter.pay02x32
+#check Frankl.NearQuarter.pay02x33
+#check Frankl.NearQuarter.pay02x34
+#check Frankl.NearQuarter.pay02x35
+#check Frankl.NearQuarter.pay02x36
+#check Frankl.NearQuarter.pay02x37
+#check Frankl.NearQuarter.pay02x38
+#check Frankl.NearQuarter.pay02x39
+#check Frankl.NearQuarter.pay02x40
+#check Frankl.NearQuarter.pay02x41
+#check Frankl.NearQuarter.pay02x42
+#check Frankl.NearQuarter.pay02x43
+#check Frankl.NearQuarter.pay02x44
+#check Frankl.NearQuarter.pay02x45
+#check Frankl.NearQuarter.pay02x46
+#check Frankl.NearQuarter.pay02x47
+#check Frankl.NearQuarter.pay02x48
+#check Frankl.NearQuarter.pay02x49
+#check Frankl.NearQuarter.pay02x50
+#check Frankl.NearQuarter.pay02x51
+#check Frankl.NearQuarter.pay02x52
+#check Frankl.NearQuarter.pay02x53
+#check Frankl.NearQuarter.pay02x54
+#check Frankl.NearQuarter.pay02x55
+#check Frankl.NearQuarter.pay02x56
+#check Frankl.NearQuarter.pay02x57
+#check Frankl.NearQuarter.pay02x58
+#check Frankl.NearQuarter.pay02x59
+#check Frankl.NearQuarter.block02
+#check Frankl.NearQuarter.pay03x1
+#check Frankl.NearQuarter.pay03x2
+#check Frankl.NearQuarter.pay03x3
+#check Frankl.NearQuarter.pay03x4
+#check Frankl.NearQuarter.pay03x5
+#check Frankl.NearQuarter.pay03x6
+#check Frankl.NearQuarter.pay03x7
+#check Frankl.NearQuarter.pay03x8
+#check Frankl.NearQuarter.pay03x9
+#check Frankl.NearQuarter.pay03x10
+#check Frankl.NearQuarter.pay03x11
+#check Frankl.NearQuarter.pay03x12
+#check Frankl.NearQuarter.pay03x13
+#check Frankl.NearQuarter.pay03x14
+#check Frankl.NearQuarter.pay03x15
+#check Frankl.NearQuarter.pay03x16
+#check Frankl.NearQuarter.pay03x17
+#check Frankl.NearQuarter.pay03x18
+#check Frankl.NearQuarter.pay03x19
+#check Frankl.NearQuarter.pay03x20
+#check Frankl.NearQuarter.pay03x21
+#check Frankl.NearQuarter.pay03x22
+#check Frankl.NearQuarter.pay03x23
+#check Frankl.NearQuarter.pay03x24
+#check Frankl.NearQuarter.pay03x25
+#check Frankl.NearQuarter.pay03x26
+#check Frankl.NearQuarter.pay03x27
+#check Frankl.NearQuarter.pay03x28
+#check Frankl.NearQuarter.pay03x29
+#check Frankl.NearQuarter.pay03x30
+#check Frankl.NearQuarter.pay03x31
+#check Frankl.NearQuarter.pay03x32
+#check Frankl.NearQuarter.pay03x33
+#check Frankl.NearQuarter.pay03x34
+#check Frankl.NearQuarter.pay03x35
+#check Frankl.NearQuarter.pay03x36
+#check Frankl.NearQuarter.pay03x37
+#check Frankl.NearQuarter.pay03x38
+#check Frankl.NearQuarter.pay03x39
+#check Frankl.NearQuarter.pay03x40
+#check Frankl.NearQuarter.pay03x41
+#check Frankl.NearQuarter.pay03x42
+#check Frankl.NearQuarter.pay03x43
+#check Frankl.NearQuarter.pay03x44
+#check Frankl.NearQuarter.pay03x45
+#check Frankl.NearQuarter.pay03x46
+#check Frankl.NearQuarter.pay03x47
+#check Frankl.NearQuarter.pay03x48
+#check Frankl.NearQuarter.pay03x49
+#check Frankl.NearQuarter.pay03x50
+#check Frankl.NearQuarter.pay03x51
+#check Frankl.NearQuarter.pay03x52
+#check Frankl.NearQuarter.pay03x53
+#check Frankl.NearQuarter.pay03x54
+#check Frankl.NearQuarter.pay03x55
+#check Frankl.NearQuarter.pay03x56
+#check Frankl.NearQuarter.pay03x57
+#check Frankl.NearQuarter.pay03x58
+#check Frankl.NearQuarter.pay03x59
+#check Frankl.NearQuarter.pay03x60
+#check Frankl.NearQuarter.pay03x61
+#check Frankl.NearQuarter.pay03x62
+#check Frankl.NearQuarter.pay03x63
+#check Frankl.NearQuarter.pay03x64
+#check Frankl.NearQuarter.pay03x65
+#check Frankl.NearQuarter.block03
+#check Frankl.NearQuarter.pay11x1
+#check Frankl.NearQuarter.pay11x2
+#check Frankl.NearQuarter.pay11x3
+#check Frankl.NearQuarter.pay11x4
+#check Frankl.NearQuarter.pay11x5
+#check Frankl.NearQuarter.pay11x6
+#check Frankl.NearQuarter.pay11x7
+#check Frankl.NearQuarter.pay11x8
+#check Frankl.NearQuarter.pay11x9
+#check Frankl.NearQuarter.pay11x10
+#check Frankl.NearQuarter.pay11x11
+#check Frankl.NearQuarter.pay11x12
+#check Frankl.NearQuarter.block11
+#check Frankl.NearQuarter.pay12x1
+#check Frankl.NearQuarter.pay12x2
+#check Frankl.NearQuarter.pay12x3
+#check Frankl.NearQuarter.pay12x4
+#check Frankl.NearQuarter.pay12x5
+#check Frankl.NearQuarter.pay12x6
+#check Frankl.NearQuarter.pay12x7
+#check Frankl.NearQuarter.pay12x8
+#check Frankl.NearQuarter.pay12x9
+#check Frankl.NearQuarter.pay12x10
+#check Frankl.NearQuarter.pay12x11
+#check Frankl.NearQuarter.pay12x12
+#check Frankl.NearQuarter.pay12x13
+#check Frankl.NearQuarter.pay12x14
+#check Frankl.NearQuarter.pay12x15
+#check Frankl.NearQuarter.pay12x16
+#check Frankl.NearQuarter.block12
+#check Frankl.NearQuarter.pay13x1
+#check Frankl.NearQuarter.pay13x2
+#check Frankl.NearQuarter.pay13x3
+#check Frankl.NearQuarter.pay13x4
+#check Frankl.NearQuarter.pay13x5
+#check Frankl.NearQuarter.pay13x6
+#check Frankl.NearQuarter.pay13x7
+#check Frankl.NearQuarter.pay13x8
+#check Frankl.NearQuarter.pay13x9
+#check Frankl.NearQuarter.block13
+#check Frankl.NearQuarter.pay21x1
+#check Frankl.NearQuarter.pay21x2
+#check Frankl.NearQuarter.pay21x3
+#check Frankl.NearQuarter.pay21x4
+#check Frankl.NearQuarter.pay21x5
+#check Frankl.NearQuarter.pay21x6
+#check Frankl.NearQuarter.pay21x7
+#check Frankl.NearQuarter.pay21x8
+#check Frankl.NearQuarter.pay21x9
+#check Frankl.NearQuarter.pay21x10
+#check Frankl.NearQuarter.pay21x11
+#check Frankl.NearQuarter.pay21x12
+#check Frankl.NearQuarter.pay21x13
+#check Frankl.NearQuarter.pay21x14
+#check Frankl.NearQuarter.pay21x15
+#check Frankl.NearQuarter.pay21x16
+#check Frankl.NearQuarter.pay21x17
+#check Frankl.NearQuarter.pay21x18
+#check Frankl.NearQuarter.pay21x19
+#check Frankl.NearQuarter.pay21x20
+#check Frankl.NearQuarter.block21
+#check Frankl.NearQuarter.pay22x1
+#check Frankl.NearQuarter.pay22x2
+#check Frankl.NearQuarter.pay22x3
+#check Frankl.NearQuarter.pay22x4
+#check Frankl.NearQuarter.pay22x5
+#check Frankl.NearQuarter.pay22x6
+#check Frankl.NearQuarter.pay22x7
+#check Frankl.NearQuarter.pay22x8
+#check Frankl.NearQuarter.pay22x9
+#check Frankl.NearQuarter.pay22x10
+#check Frankl.NearQuarter.pay22x11
+#check Frankl.NearQuarter.pay22x12
+#check Frankl.NearQuarter.pay22x13
+#check Frankl.NearQuarter.pay22x14
+#check Frankl.NearQuarter.pay22x15
+#check Frankl.NearQuarter.pay22x16
+#check Frankl.NearQuarter.pay22x17
+#check Frankl.NearQuarter.pay22x18
+#check Frankl.NearQuarter.pay22x19
+#check Frankl.NearQuarter.pay22x20
+#check Frankl.NearQuarter.pay22x21
+#check Frankl.NearQuarter.pay22x22
+#check Frankl.NearQuarter.pay22x23
+#check Frankl.NearQuarter.pay22x24
+#check Frankl.NearQuarter.pay22x25
+#check Frankl.NearQuarter.pay22x26
+#check Frankl.NearQuarter.pay22x27
+#check Frankl.NearQuarter.pay22x28
+#check Frankl.NearQuarter.pay22x29
+#check Frankl.NearQuarter.pay22x30
+#check Frankl.NearQuarter.pay22x31
+#check Frankl.NearQuarter.pay22x32
+#check Frankl.NearQuarter.pay22x33
+#check Frankl.NearQuarter.pay22x34
+#check Frankl.NearQuarter.pay22x35
+#check Frankl.NearQuarter.pay22x36
+#check Frankl.NearQuarter.pay22x37
+#check Frankl.NearQuarter.pay22x38
+#check Frankl.NearQuarter.pay22x39
+#check Frankl.NearQuarter.pay22x40
+#check Frankl.NearQuarter.pay22x41
+#check Frankl.NearQuarter.pay22x42
+#check Frankl.NearQuarter.pay22x43
+#check Frankl.NearQuarter.pay22x44
+#check Frankl.NearQuarter.pay22x45
+#check Frankl.NearQuarter.pay22x46
+#check Frankl.NearQuarter.block22
+#check Frankl.NearQuarter.pay23x1
+#check Frankl.NearQuarter.pay23x2
+#check Frankl.NearQuarter.pay23x3
+#check Frankl.NearQuarter.pay23x4
+#check Frankl.NearQuarter.pay23x5
+#check Frankl.NearQuarter.pay23x6
+#check Frankl.NearQuarter.pay23x7
+#check Frankl.NearQuarter.pay23x8
+#check Frankl.NearQuarter.pay23x9
+#check Frankl.NearQuarter.pay23x10
+#check Frankl.NearQuarter.pay23x11
+#check Frankl.NearQuarter.pay23x12
+#check Frankl.NearQuarter.pay23x13
+#check Frankl.NearQuarter.pay23x14
+#check Frankl.NearQuarter.pay23x15
+#check Frankl.NearQuarter.pay23x16
+#check Frankl.NearQuarter.pay23x17
+#check Frankl.NearQuarter.pay23x18
+#check Frankl.NearQuarter.pay23x19
+#check Frankl.NearQuarter.pay23x20
+#check Frankl.NearQuarter.pay23x21
+#check Frankl.NearQuarter.pay23x22
+#check Frankl.NearQuarter.pay23x23
+#check Frankl.NearQuarter.pay23x24
+#check Frankl.NearQuarter.pay23x25
+#check Frankl.NearQuarter.pay23x26
+#check Frankl.NearQuarter.pay23x27
+#check Frankl.NearQuarter.pay23x28
+#check Frankl.NearQuarter.pay23x29
+#check Frankl.NearQuarter.pay23x30
+#check Frankl.NearQuarter.block23
+#check Frankl.NearQuarter.pay24x1
+#check Frankl.NearQuarter.block24
+#check Frankl.NearQuarter.gap_cross
+#check Frankl.NearQuarter.edge_limits
+#check Frankl.NearQuarter.other_mass
+#check Frankl.NearQuarter.two_gap
+#check Frankl.NearQuarter.strengthened
+#check Frankl.NearQuarter.two_reflected
+#check Frankl.NearQuarter.div_maximum
+#check Frankl.NearQuarter.two_energy
+#check Frankl.NearQuarter.elementary
+#check Frankl.NearQuarter.square_budget
+#check Frankl.NearQuarter.side_energies
+#check Frankl.NearQuarter.near_middle
+#check Frankl.NearQuarter.add_directions
+#check Frankl.NearQuarter.density_profile
+#check Frankl.NearQuarter.cut_sides
+#check Frankl.NearQuarter.find_shape
+#check Frankl.NearQuarter.Shape.ranges
+#check Frankl.NearQuarter.Shape.squares
+#check Frankl.NearQuarter.singleton_bound
+#check Frankl.NearQuarter.two_cost
+#check Frankl.NearQuarter.singles_at_two
+#check Frankl.NearQuarter.tilted_le
+#check Frankl.NearQuarter.pair_tilted
+#check Frankl.NearQuarter.two_cols
+#check Frankl.NearQuarter.rest_tilted
+#check Frankl.NearQuarter.deleted_series
+#check Frankl.NearQuarter.scale_series
+#check Frankl.NearQuarter.both_series
+#check Frankl.NearQuarter.extend_step
+#check Frankl.NearQuarter.relax_series
+#check Frankl.NearQuarter.original_series
+#check Frankl.NearQuarter.upper_difference
+#check Frankl.NearQuarter.upper_raw
+#check Frankl.NearQuarter.upper_pair
+#check Frankl.NearQuarter.Counts.cost
+#check Frankl.NearQuarter.Counts.balance
+#check Frankl.NearQuarter.Counts.terms
+#check Frankl.NearQuarter.Shortfall.price_ceiling
+#check Frankl.NearQuarter.Shortfall.basic
+#check Frankl.NearQuarter.Shortfall.fixed
+#check Frankl.NearQuarter.Shortfall.range_h
+#check Frankl.NearQuarter.Shortfall.range_s
+#check Frankl.NearQuarter.Shortfall.top_limit
+#check Frankl.NearQuarter.fourfold
+#check Frankl.NearQuarter.Shortfall.large_unsaturated
+#check Frankl.NearQuarter.Shortfall.assign
+#check Frankl.NearQuarter.allowance_le
+#check Frankl.NearQuarter.Allocated.closed
+#check Frankl.NearQuarter.Allocated.when_high
+#check Frankl.NearQuarter.Allocated.tail
+#check Frankl.NearQuarter.Allocated.main_change
+#check Frankl.NearQuarter.Allocated.change
+#check Frankl.NearQuarter.Allocated.z_bound
+#check Frankl.NearQuarter.Allocated.full_series
+#check Frankl.NearQuarter.Allocated.r_bound
+#check Frankl.NearQuarter.Allocated.regular
+#check Frankl.NearQuarter.Allocated.lower_pair
+#check Frankl.NearQuarter.shift_series
+#check Frankl.NearQuarter.Allocated.capped_slices
+#check Frankl.NearQuarter.Allocated.restricted
+#check Frankl.NearQuarter.Allocated.top
+#check Frankl.NearQuarter.Allocated.bill
+#check Frankl.NearQuarter.Allocated.bonuses
+#check Frankl.NearQuarter.Allocated.active
+#check Frankl.NearQuarter.Allocated.inactive
+#check Frankl.NearQuarter.Allocated.combined
+#check Frankl.NearQuarter.Allocated.upper_two
+#check Frankl.NearQuarter.sum_prices
+#check Frankl.NearQuarter.sum_peak
+#check Frankl.NearQuarter.sum_bound
+#check Frankl.NearQuarter.sum_second
+#check Frankl.NearQuarter.Allocated.margin
+#check Frankl.NearQuarter.Allocated.sheet
+#check Frankl.NearQuarter.Allocated.smaller
+#check Frankl.NearQuarter.Allocated.bigger
+#check Frankl.NearQuarter.enlarge_peak
+#check Frankl.NearQuarter.change_step
+#check Frankl.NearQuarter.first_estimates
+#check Frankl.NearQuarter.next_estimates
+#check Frankl.NearQuarter.last_estimates
+#check Frankl.NearQuarter.shrink_many
+#check Frankl.NearQuarter.shrink_first
+#check Frankl.NearQuarter.shrink_next
+#check Frankl.NearQuarter.Allocated.remainder
+#check Frankl.NearQuarter.Allocated.average
+#check Frankl.NearQuarter.select_sample
+#check Frankl.NearQuarter.small_rounding
+#check Frankl.NearQuarter.least_ground
+#check Frankl.NearQuarter.sample_on
+#check Frankl.NearQuarter.minimal_sample
+#check Frankl.NearQuarter.Sample.column
+#check Frankl.NearQuarter.Sample.floor
+#check Frankl.NearQuarter.Sample.count
+#check Frankl.NearQuarter.Sample.own
+#check Frankl.NearQuarter.Sample.rows_zero
+#check Frankl.NearQuarter.PairOfFaces.lower
+#check Frankl.NearQuarter.PairOfFaces.lift
+#check Frankl.NearQuarter.PairOfFaces.upper
+#check Frankl.NearQuarter.PairOfFaces.occurrences
+#check Frankl.NearQuarter.PairOfFaces.include_low
+#check Frankl.NearQuarter.PairOfFaces.extra
+#check Frankl.NearQuarter.PairOfFaces.closures
+#check Frankl.NearQuarter.PairOfFaces.charge
+#check Frankl.NearQuarter.Sample.gives
+#check Frankl.NearQuarter.threshold_delete
+#check Frankl.NearQuarter.least_clean
+#check Frankl.NearQuarter.clean_sample
+#check Frankl.NearQuarter.free_count
+#check Frankl.NearQuarter.restore_density
+#check Frankl.NearQuarter.Sample.sufficient
+#check Frankl.NearQuarter.Sample.incompatible
+#check Frankl.NearQuarter.gap_from_tests
+#check Frankl.NearQuarter.Allocated.first_range
+#check Frankl.NearQuarter.Allocated.next_range
+#check Frankl.NearQuarter.Allocated.last_range
+#check Frankl.NearQuarter.Allocated.impossible
+#check Frankl.NearQuarter.Counts.weighted
+#check Frankl.NearQuarter.Sample.faces
+#check Frankl.NearQuarter.Sample.complete
+#check Frankl.NearQuarter.prescribed
+#check Frankl.NearQuarter.generated
+#check Frankl.NearQuarter.sparse
+#check Frankl.NearQuarter.strict_without_empty
+#check Frankl.NearQuarter.jump
+#check Frankl.NearQuarter.strict_gap
+#check Frankl.NearQuarter.spectrum
+#check Frankl.NearQuarter.classification
+#check Frankl.NearQuarter.strict_clean
+#check Frankl.NearQuarter.strict_interval

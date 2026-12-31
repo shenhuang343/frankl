@@ -717,3 +717,16 @@ python3 -IBS fc/check_pair_second.py | diff -u fc/check_pair_second.txt -
 ```
 
 The script checks every directional split at each of the six dimensions directly. It uses the stabilizers of the coordinate parts to rederive the counts and compares every table entry with both language versions. It builds every projected family on twelve and thirteen marks and verifies distinctness using bit masks. Across the full range it reconstructs one potential and a multiplier certificate for each of the 15 permutation classes, using inclusion-exclusion to compute the imbalances and `verify.py` to check the resulting negative certificates by direct reconstruction. The subdivision by permutation type is given by the written argument and checked in Python. Lean proves the total count without quotienting by permutations.
+
+## Density at 31/128
+
+[Proof](thirty-one.md) · [中文](thirty-one-zh.md) · [Lean conclusions](../formal/Frankl/ThirtyOneDensity.lean) · [Gap](../formal/Frankl/ThirtyOneGap.lean) · [Data](thirty-one.json) · [Checker](check_thirty_one.py) · [Output](check_thirty_one.txt)
+
+The 445 audited statements in `Frankl.NearQuarter` cover the reduction to a fixed-size sample, the geometry, both faces, the cap, the scalar inequalities and all branches through the final theorems. The sharp quarter proof supplies the smaller-dimensional cases. The argument uses neither the seven-column enumeration nor entropy inequalities.
+
+```sh
+set -eo pipefail
+python3 -IBS fc/check_thirty_one.py | diff -u fc/check_thirty_one.txt -
+```
+
+The separate script needs Python 3.10 or later with assertions enabled. It uses rational arithmetic and no third-party packages. It checks the 62 supporting lines on the intervals where they are used and all 294 polynomial identities, including their signs. It assumes the analytic inequalities supplied to the certificate. The Lean proof establishes those inequalities from the definitions and derives the final conclusion without importing the JSON. The AI research draft has not had independent human peer review.

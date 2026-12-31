@@ -26,6 +26,8 @@
 
 **任意指定集合族的 Frankl 完备性判据** · [中文证明](fc/proof-zh.md) · [英文证明](fc/README.md) · [Lean 等价定理](formal/Frankl/FaceNetwork.lean) · [算法和整数证书](fc/algorithm.md) · [核验范围](fc/verification.md)
 
+**[内部密度 31/128 的完备性判据](fc/thirty-one-zh.md)**。五列起，内部并达到标记立方体的 $31/128$ 即可保证完备性。若计算并封闭族本身的内部行，密度在 $[31/128,1/4)$ 内就能保证**严格多数**。[Lean](formal/Frankl/ThirtyOneDensity.lean) · [密度空档](formal/Frankl/ThirtyOneGap.lean) · [精确核验](fc/verification.md#density-at-31128)
+
 **[固定两列时的逐维精确阈值](fc/pair-optimum-zh.md)**。对每个 $n\ge2$，在 $n$ 个标记元素上，Frankl 完备性失败时含固定两列的内部并最多为 $\lfloor L2^{n-2}\rfloor$ 个，$L=0.8447440417156256\ldots$。给出[全部极值投影](fc/pair-models-zh.md)及[十一列以内](fc/pair-finite-zh.md)和[十二至十七列](fc/pair-second-zh.md)的计数。[Lean](formal/Frankl/PairAll.lean) · [核验](fc/verification.md#the-exact-fixed-pair-threshold)
 
 **[固定两列时的最大失败比例](fc/pair-limit-zh.md)**。给出常数 $L=0.8447440417156256\ldots$，对每个 $n\ge5$ 都构造出含固定两列的内部并恰有 $\lfloor L2^{n-2}\rfloor$ 个的失败例子。[433/512 判据](fc/pair-433-zh.md)给出十二列以内的匹配上界。最大失败比例有极限，位于 $[L,433/512]$。[Lean](formal/Frankl/PairLargest.lean) · [核验](fc/verification.md#the-fixed-pair-limits) · [预印本与引用](https://shenhuang343.github.io/frankl/fc-fixed-pair.html)
@@ -142,7 +144,7 @@
 | 横截数为 $t$，空行处非零的 $d$ 次多项式，其非零行在任一横截集上至少留下 $2^{t-d}$ 个互异投影 | [多项式定理](free/polynomial-zh.md) · [内部计数](free/residues-zh.md) | [Trace polynomials](free/polynomial.md) · [Internal row counts](free/residues.md) | [Lean](formal/Frankl/TracePolynomial.lean) · [四份证书](free/residues.txt) |
 | 十列取六列自由至 1,094 行 | [十列取六](free/six_in_ten-zh.md) | [Six free among ten](free/six_in_ten.md) | [整数和有理数核算](free/six_in_ten.txt) |
 | 十二列取七列自由至 750 行，十四列取八列至 800 行，另有十三及十六列结论 | [外部行对](free/pairs-zh.md) | [Nested pairs](free/pairs.md) | [两次核算](free/pairs.txt) |
-| 7440 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [7440 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
+| 7885 条形式化命题通过六种内核检查 | [命题清单](formal/Audit.lean) | [7885 Lean statements checked by six kernels](formal/README.md) | [报告](formal/kernels.json) |
 
 <details>
 <summary>更多中文证明与核验入口</summary>
@@ -151,7 +153,7 @@
 
 </details>
 
-**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 7440 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
+**依赖与可信范围。** [密度前提的逐步核验](audit/density-zh.md)从有限集合定义重证了所用的 Long 第 2 版引理 3–5、命题 6 和第 7 节的论证，其中部分步骤有 [Lean 证明](formal/README.md)。第二份证明使用 Dumitru 第 2 版命题 2.2、2.3。[熵前提核验](audit/entropy-zh.md)追到 Shao–Zhou 的原始引理，列出逐步推导和[另写的数值检查器](audit/entropy/README.md)。本项目的 7885 条形式化命题通过了[六种内核检查](formal/kernels.json)。这些核验只覆盖列明的范围。Dumitru 的 [Lean 项目](https://github.com/bogdan27182/ucs-1/tree/5c189b753b2d6ad8acfb61b228d5b57f6a676aa3/lean#what-is-assumed) 仍以 `EntropyInputs` 为假设。[固定版本的内核重放日志](audit/dumitru-lean.txt)列出了这些输入。
 
 设 $\mathcal F$ 是由有限集构成的非空有限并封闭族，即任意两个成员的并仍在族中。设 $I=\bigcup\mathcal F$ 非空，$n=|I|$，$N=|\mathcal F|$。Frankl 猜想断言，总有某个元素至少出现在一半成员中。记元素出现频率的最大值为 $p^*$。
 
@@ -778,6 +780,12 @@ $$
 [一般形式](fc/pair-models-zh.md) · [有限维数](fc/pair-finite-zh.md) · [Lean 充要条件](formal/Frankl/PairAll.lean) · [核验](fc/verification.md#projections-at-the-maximum)
 
 五列起，所有极值投影都可以沿一列切开，下半面为碰到指定两列的全部行，上半面为满足一条严格边界不等式的递增族。七列起切分唯一。固定标记及其中一对后，七至十一列分别有 30、300、1,575、5,880、17,640 个不同的极值投影。[十二至十七列](fc/pair-second-zh.md)的上半面由互不相交的四元集和五元集决定。[Lean 计数](formal/Frankl/PairSecondCount.lean) · [独立证书](fc/check_pair_second.py)
+
+## 79. 一般内部密度下降到 31/128
+
+[中文证明](fc/thirty-one-zh.md) · [英文证明](fc/thirty-one.md) · [两列反射](formal/Frankl/ThirtyOneHarris.lean) · [分区合并](formal/Frankl/ThirtyOneZones.lean) · [标记列上的完备性](formal/Frankl/ThirtyOneDensity.lean) · [严格多数](formal/Frankl/ThirtyOneGap.lean)
+
+对九个标记列，内部并的充分数量由 128 降到 124。取实际第二大不平衡度，对两个方向同时使用反射估计，再把权重达到上限时可保留的子集界和严格不等式一并代入 294 个区域。若没有严格多数且内部密度达到 $31/128$，则实际内部密度只能是 $1/4,1/2,1$，原有四类残余结构仍然适用。
 
 ## 核验方法 · Reproduction
 

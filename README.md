@@ -26,6 +26,8 @@ If a finite family of finite sets is closed under unions and has nonempty union,
 
 **[A network criterion for Frankl-completeness](fc/README.md)** reduces arbitrary prescribed sets on $n$ marks to a linear program with $O(n^2 2^n)$ variables and constraints. The fixed-weight version preserves each feasible vector. [Lean equivalences](formal/Frankl/FaceNetwork.lean) · [中文证明](fc/proof-zh.md) · [Exact solver and certificates](fc/algorithm.md) · [Checks](fc/verification.md)
 
+**[A density test at 31/128](fc/thirty-one.md)**. From five marks onward a fraction $31/128$ of the marked cube in distinct internal unions forces completeness. For the internal rows of the union-closed family itself, $[31/128,1/4)$ forces a **strict majority**. [中文](fc/thirty-one-zh.md) · [Lean](formal/Frankl/ThirtyOneDensity.lean) · [Gap](formal/Frankl/ThirtyOneGap.lean) · [Checks](fc/verification.md#density-at-31128)
+
 **[Exact threshold above a fixed pair](fc/pair-optimum.md)**. On every $n\ge2$ marks, the largest number of internal unions containing that pair in a failure of Frankl-completeness is $\lfloor L2^{n-2}\rfloor$, where $L=0.8447440417156256\ldots$. We give [all extremal projections](fc/pair-models.md) and counts [through eleven marks](fc/pair-finite.md) and [from twelve to seventeen](fc/pair-second.md). [Lean](formal/Frankl/PairAll.lean) · [Checks](fc/verification.md#the-exact-fixed-pair-threshold) · [中文](fc/pair-optimum-zh.md)
 
 **[Failure fractions above a pair](fc/pair-limit.md)**. Each dimension from five marks admits a failure at exactly $\lfloor L2^{n-2}\rfloor$ rows above two fixed marks, with $L=0.8447440417156256\ldots$. [A sufficient fraction of 433/512](fc/pair-433.md) gives a matching count through twelve marks. The normalized maximal failure has a limit in $[L,433/512]$. [Lean](formal/Frankl/PairLargest.lean) · [Checks](fc/verification.md#the-fixed-pair-limits) · [中文](fc/pair-limit-zh.md) · [Preprint and citation](https://shenhuang343.github.io/frankl/fc-fixed-pair.html)
@@ -149,7 +151,7 @@ The [full research guide](GUIDE.md) also covers [finite-size frequencies](hidden
 
 ## Lean 4 and Mathlib
 
-The [audit](formal/Audit.lean) lists 7440 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
+The [audit](formal/Audit.lean) lists 7885 statements. The [recorded kernel comparison](formal/kernels.json) reports six successful checks and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The project sources use no `sorry` or `native_decide`.
 
 | Lean declaration | Scope |
 | --- | --- |
